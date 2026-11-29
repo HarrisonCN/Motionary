@@ -1,7 +1,7 @@
 {
   "name": "motionary",
   "version": "17.20.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 429 animated Web Components (91 core, 338 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 435 animated Web Components (91 core, 344 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,66 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/ascii-print": {
+      "import": {
+        "types": "./dist/widgets/ascii-print.d.ts",
+        "default": "./dist/widgets/ascii-print.js"
+      },
+      "require": {
+        "types": "./dist/widgets/ascii-print.d.cts",
+        "default": "./dist/widgets/ascii-print.cjs"
+      }
+    },
+    "./widgets/dither-gradient": {
+      "import": {
+        "types": "./dist/widgets/dither-gradient.d.ts",
+        "default": "./dist/widgets/dither-gradient.js"
+      },
+      "require": {
+        "types": "./dist/widgets/dither-gradient.d.cts",
+        "default": "./dist/widgets/dither-gradient.cjs"
+      }
+    },
+    "./widgets/flashlight-tabs": {
+      "import": {
+        "types": "./dist/widgets/flashlight-tabs.d.ts",
+        "default": "./dist/widgets/flashlight-tabs.js"
+      },
+      "require": {
+        "types": "./dist/widgets/flashlight-tabs.d.cts",
+        "default": "./dist/widgets/flashlight-tabs.cjs"
+      }
+    },
+    "./widgets/edge-glow": {
+      "import": {
+        "types": "./dist/widgets/edge-glow.d.ts",
+        "default": "./dist/widgets/edge-glow.js"
+      },
+      "require": {
+        "types": "./dist/widgets/edge-glow.d.cts",
+        "default": "./dist/widgets/edge-glow.cjs"
+      }
+    },
+    "./widgets/contents-island": {
+      "import": {
+        "types": "./dist/widgets/contents-island.d.ts",
+        "default": "./dist/widgets/contents-island.js"
+      },
+      "require": {
+        "types": "./dist/widgets/contents-island.d.cts",
+        "default": "./dist/widgets/contents-island.cjs"
+      }
+    },
+    "./widgets/stretch-dots": {
+      "import": {
+        "types": "./dist/widgets/stretch-dots.d.ts",
+        "default": "./dist/widgets/stretch-dots.js"
+      },
+      "require": {
+        "types": "./dist/widgets/stretch-dots.d.cts",
+        "default": "./dist/widgets/stretch-dots.cjs"
       }
     },
     "./widgets/fling-ruler": {

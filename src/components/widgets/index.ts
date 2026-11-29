@@ -168,6 +168,12 @@ import { defineSpringGrid, type UsaSpringGridElement } from './spring-grid';
 import { defineChatHead, type UsaChatHeadElement } from './chat-head';
 import { defineFlingTabs, type UsaFlingTabsElement } from './fling-tabs';
 import { defineSwingSign, type UsaSwingSignElement } from './swing-sign';
+import { defineAsciiPrint, type UsaAsciiPrintElement } from './ascii-print';
+import { defineDitherGradient, type UsaDitherGradientElement } from './dither-gradient';
+import { defineFlashlightTabs, type UsaFlashlightTabsElement } from './flashlight-tabs';
+import { defineEdgeGlow, type UsaEdgeGlowElement } from './edge-glow';
+import { defineContentsIsland, type UsaContentsIslandElement } from './contents-island';
+import { defineStretchDots, type UsaStretchDotsElement } from './stretch-dots';
 import { defineSquishStepper, type UsaSquishStepperElement } from './squish-stepper';
 import { defineAnalogStick, type UsaAnalogStickElement } from './analog-stick';
 import { defineTransferButton, type UsaTransferButtonElement } from './transfer-button';
@@ -514,6 +520,13 @@ export { defineSpringGrid, type UsaSpringGridElement };
 export { defineChatHead, type UsaChatHeadElement };
 export { defineFlingTabs, type UsaFlingTabsElement };
 export { defineSwingSign, type UsaSwingSignElement };
+export { defineAsciiPrint, type UsaAsciiPrintElement };
+export { defineDitherGradient, type UsaDitherGradientElement };
+export { defineFlashlightTabs, type UsaFlashlightTabsElement };
+export { defineEdgeGlow, type UsaEdgeGlowElement };
+export { defineContentsIsland, type UsaContentsIslandElement };
+export { defineStretchDots, type UsaStretchDotsElement };
+export { ASCII_RAMP, ASCII_SCENES, PRINT_TAIL_ROWS, parseRamp, charFor, asciiRows, hash01, sceneLuma, printState, printHead, asciiFrame, pixelLuma, bayerMatrix, bayerAt, ditherPick, DITHER_COLORS, DITHER_SHAPES, parseColorList, parseRgb, gradientAt, GLOW_STATES, GLOW_COLORS, parseGlowState, envelope, glowLook, readProgress, sectionInView, percentText, slideFocus, dotGrow, nearestIndex, fillLabel, type AsciiScene, type GlowState } from './inspired-kit-21';
 export { stepDecimals, rulerRange, rulerValue, rulerIndex, rulerRest, parseDialOptions, dialAngle, dialDelta, detentAt, detentRotation, dialRest, gridSlot, slotAtPoint, slotStep, gridReorder, headRest, magnetPull, indicatorAt, pendulumStep, swingImpulse, pendulumAtRest, RULER_MAX_STEPS, type HeadSide } from './snap-kit-20';
 export { parseCorner, cornerPoint, pipCorner, cornerStep, islandShape, thumbMetrics, scrollForThumb, labelAt, slideOutcome, chainPath, linkSize, wrapOffset, cruise, PIP_CORNERS, type PipCorner } from './fling-kit-19';
 export { parseSnaps, sheetRest, pageAfter, dampedAt, pilePose, linesHeight } from './damped-kit-18';
@@ -801,6 +814,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.21': { 'usa-ascii-print': defineAsciiPrint, 'usa-dither-gradient': defineDitherGradient, 'usa-flashlight-tabs': defineFlashlightTabs, 'usa-edge-glow': defineEdgeGlow, 'usa-contents-island': defineContentsIsland, 'usa-stretch-dots': defineStretchDots },
   '17.20': { 'usa-fling-ruler': defineFlingRuler, 'usa-fling-dial': defineFlingDial, 'usa-spring-grid': defineSpringGrid, 'usa-chat-head': defineChatHead, 'usa-fling-tabs': defineFlingTabs, 'usa-swing-sign': defineSwingSign },
   '17.19': { 'usa-spring-pip': defineSpringPip, 'usa-spring-island': defineSpringIsland, 'usa-spring-peek': defineSpringPeek, 'usa-spring-scrollbar': defineSpringScrollbar, 'usa-slide-confirm': defineSlideConfirm, 'usa-spring-chain': defineSpringChain, 'usa-fling-marquee': defineFlingMarquee },
   '17.18': { 'usa-spring-collapse': defineSpringCollapse, 'usa-read-more': defineReadMore, 'usa-spring-sheet': defineSpringSheet, 'usa-spring-pager': defineSpringPager, 'usa-elastic-scroll': defineElasticScroll, 'usa-spring-stack': defineSpringStack },
@@ -1162,6 +1176,18 @@ declare global {
     'mo-fling-tabs': UsaFlingTabsElement;
     'usa-swing-sign': UsaSwingSignElement;
     'mo-swing-sign': UsaSwingSignElement;
+    'usa-ascii-print': UsaAsciiPrintElement;
+    'mo-ascii-print': UsaAsciiPrintElement;
+    'usa-dither-gradient': UsaDitherGradientElement;
+    'mo-dither-gradient': UsaDitherGradientElement;
+    'usa-flashlight-tabs': UsaFlashlightTabsElement;
+    'mo-flashlight-tabs': UsaFlashlightTabsElement;
+    'usa-edge-glow': UsaEdgeGlowElement;
+    'mo-edge-glow': UsaEdgeGlowElement;
+    'usa-contents-island': UsaContentsIslandElement;
+    'mo-contents-island': UsaContentsIslandElement;
+    'usa-stretch-dots': UsaStretchDotsElement;
+    'mo-stretch-dots': UsaStretchDotsElement;
     'usa-lens-stack': UsaLensStackElement;
     'mo-lens-stack': UsaLensStackElement;
     'usa-iris-diaphragm': UsaIrisDiaphragmElement;

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𝕏 灵感复刻 · Motionary</title>
+  <meta name="description" content="Motionary 17.21：从 𝕏 上的交互帖子复刻的六个部件，每个演示都注明灵感来源。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1b1b1a; background:#f1f0ec}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d4cc; flex-wrap:wrap}
+    a {color:#2c3a6b; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,h3,p {margin:0}
+    h1 {font:500 clamp(42px,7vw,88px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#55544e}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#fbfaf7; border:1px solid #e2e0d8; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; min-height:110px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6b6a62}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d6d4cc; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .row button[aria-pressed="true"] {background:#1b1b1a; color:#fff; border-color:#1b1b1a}
+    .row label {display:flex; gap:8px; align-items:center; font-size:.85rem; color:#55544e}
+    button:focus-visible,a:focus-visible,input:focus-visible {outline:2px solid #2c3a6b; outline-offset:4px}
+    /* the inspiration credit on every demo */
+    .credit {display:grid; gap:6px; padding:12px 14px; border-radius:14px; background:#f1efe8; border:1px dashed #cfccc1; font-size:.82rem; color:#55544e}
+    .credit b {font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8a887e}
+    .credit ul {list-style:none; margin:0; padding:0; display:grid; gap:6px}
+    .credit li {display:grid; gap:2px}
+    .credit .who {display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+    .credit .who strong {color:#1b1b1a}
+    .credit time {font:11px ui-monospace,monospace; color:#8a887e}
+    .credit .how {color:#6b6a62}
+    .x {display:inline-grid; place-items:center; width:18px; height:18px; border-radius:5px; background:#111; color:#fff; font-size:11px; font-weight:700}
+    .hero-dither {min-height:220px; display:grid; place-items:center; text-align:center; color:#fff; padding:28px}
+    .hero-dither strong {font:600 clamp(26px,4vw,40px)/1.1 Georgia,'Songti SC',serif; letter-spacing:-.02em; text-shadow:0 2px 18px rgb(0 0 0 / .45)}
+    .hero-dither span {display:block; margin-top:8px; font-size:.85rem; opacity:.85}
+    .chat {display:grid; gap:12px; padding:22px; border-radius:20px; background:#101014; color:#f4f4f5; min-height:150px}
+    .chat p {color:#c9c9d1; font-size:.9rem}
+    .article {height:340px; overflow:auto; padding:0 22px 22px; border-radius:18px; background:#fff; border:1px solid #e2e0d8}
+    .article h3 {margin:28px 0 10px; font-size:1.05rem}
+    .article h3:first-of-type {padding-top:64px}
+    .article p {font-size:.9rem; margin-bottom:12px}
+    .slide {height:150px; border-radius:18px; display:grid; place-items:end start; padding:16px; color:#1b1b1a; font-weight:600}
+    table.sources {width:100%; border-collapse:collapse; font-size:.85rem; background:#fbfaf7; border-radius:16px; overflow:hidden}
+    table.sources th, table.sources td {text-align:start; padding:10px 12px; border-bottom:1px solid #e2e0d8; vertical-align:top}
+    table.sources th {font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#8a887e; font-weight:600}
+    .table-wrap {overflow-x:auto}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#8a887e}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="snap.html">吸附与摆动</a> · <a href="fling.html">甩动回弹</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>𝕏 灵感复刻</h1>
+      <p>我们在 𝕏 上翻了一圈设计师和图形开发者分享的交互与动效帖子，挑了六个点子，用 Motionary 自己的元素基类、弹簧核心和帧调度器重新实现成可以直接用的部件：ASCII 打印、抖动渐变、手电筒标签栏、助手边缘流光、目录灵动岛和拉伸指示点。每个演示下面都写着灵感来源——是谁、哪条帖子、我们借鉴了什么。</p>
+      <p class="note">这些都是原创实现：只借鉴了帖子里的想法，没有使用原帖的代码、素材或文字；帖子的版权归原作者所有。键盘、读屏都能用；开启“减少动态效果”后直接显示最终状态。帖子于 2026-11-29 查阅。</p>
+    </header>
+
+    <h2 id="chars">字符与像素</h2>
+    <section class="grid" aria-label="字符与像素">
+      <article>
+        <div class="stage block"><mo-ascii-print id="ascii" scene="orb" cols="56" label="用 ASCII 字符画出的受光球体"></mo-ascii-print><div class="row" style="margin-top:12px"><button type="button" id="reprint">重新打印</button></div></div>
+        <p>ASCII 打印：字符按亮度从“ .:-=+*#%@”里挑；打印头从上往下一行行铺字，最新的两行还在跳动，然后才落定。没给 <code>src</code> 时显示一个光源绕着转的球体；字符是真实文本，可以选中复制。</p>
+        <output class="log" data-log="ascii"></output>
+        <aside class="credit" aria-label="灵感来源：ASCII 打印">
+          <b>灵感来源</b>
+          <ul>
+            <li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>Acerola</strong><a href="https://x.com/Acerola_t/status/1803039624677527926" target="_blank" rel="noopener noreferrer">@Acerola_t</a><time datetime="2024-06-18">2024-06-18</time></span><span>给 ASCII 着色器做的转场：画面像被一行行打印出来。</span></li>
+            <li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>Manoela Ilic</strong><a href="https://x.com/crnacura/status/1856663696841252989" target="_blank" rel="noopener noreferrer">@crnacura</a><time datetime="2024-11-13">2024-11-13</time></span><span>分享了用着色器做第一个 ASCII 动画的分步教程。</span></li>
+          </ul>
+          <span class="how">我们的做法：不用 WebGL，按格子采样亮度（图片走 canvas，内置场景直接算光照），输出成 <code>&lt;pre&gt;</code> 文本；“打印”是按字符序号推进的打印头加两行随机字符尾迹，约 24 帧/秒刷新。</span>
+        </aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-ascii-print scene="waves" cols="64" rows="22" invert trigger="manual" id="waves" label="两圈波纹交叠的 ASCII 动画"></mo-ascii-print><div class="row" style="margin-top:12px"><button type="button" id="print-waves">打印</button></div></div>
+        <p>同一个部件换成 <code>scene="waves"</code> 和 <code>invert</code>（浅底深字），<code>trigger="manual"</code> 时等你调用 <code>print()</code> 才打印。</p>
+        <output class="log" data-log="waves"></output>
+        <aside class="credit" aria-label="灵感来源：ASCII 打印（波纹）"><b>灵感来源</b><span>同上：<a href="https://x.com/Acerola_t/status/1803039624677527926" target="_blank" rel="noopener noreferrer">@Acerola_t</a> 的 ASCII 打印转场。</span></aside>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-dither-gradient colors="#0d0b1f, #4b2bd6, #ff6a3d, #ffd9a0" angle="160" pixel="5" class="hero-dither"><div><strong>只用四种颜色的渐变</strong><span>Bayer 4×4 有序抖动 · 5px 像素 · 缓慢流动</span></div></mo-dither-gradient></div>
+        <p>抖动渐变：只用你列出的几种颜色，相邻两色之间按 Bayer 矩阵的阈值决定每个像素取哪一色，于是平滑的过渡变成了 1-bit 游戏那种颗粒感；画在一张小画布上再放大，边缘保持锐利。没有 canvas 时退回同色的 CSS 渐变。</p>
+        <aside class="credit" aria-label="灵感来源：抖动渐变">
+          <b>灵感来源</b>
+          <ul><li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>Leon Lin</strong><a href="https://x.com/LexnLin/status/2033314487034417384" target="_blank" rel="noopener noreferrer">@LexnLin</a><time datetime="2026-03-15">2026-03-15</time></span><span>分享自己做背景用的工具，其中就有带抖动效果的渐变纹理。</span></li></ul>
+          <span class="how">我们的做法：把它做成一个能放内容的背景元素，颜色、角度、形状（线性 / 径向 / 圆锥）、像素大小和 2/4/8 阶 Bayer 矩阵都可调；流动是相位在两端来回反弹，画面不会跳变。</span>
+        </aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-dither-gradient colors="#fef3c7, #f59e0b, #9a3412, #1c1917" shape="radial" matrix="8" pixel="3" speed="0.6" style="height:170px" label="琥珀色的径向抖动渐变"></mo-dither-gradient></div>
+        <p>径向 + 8×8 矩阵 + 3px 像素：阶数越高，过渡越细。</p>
+        <aside class="credit" aria-label="灵感来源：抖动渐变（径向）"><b>灵感来源</b><span>同上：<a href="https://x.com/LexnLin/status/2033314487034417384" target="_blank" rel="noopener noreferrer">@LexnLin</a> 的抖动渐变纹理。</span></aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-dither-gradient colors="#020617, #0e7490, #a5f3fc" shape="conic" angle="30" matrix="2" pixel="6" style="height:170px"></mo-dither-gradient></div>
+        <p>圆锥 + 2×2 矩阵 + 6px 像素：颗粒最粗，复古味最重。</p>
+        <aside class="credit" aria-label="灵感来源：抖动渐变（圆锥）"><b>灵感来源</b><span>同上：<a href="https://x.com/LexnLin/status/2033314487034417384" target="_blank" rel="noopener noreferrer">@LexnLin</a>。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="light">光</h2>
+    <section class="grid" aria-label="光">
+      <article class="wide">
+        <div class="stage block"><mo-flashlight-tabs id="flash" label="产品页"><div data-tab="概览"><p>把指针移到上面的标签栏：光跟着指针走，文字在光经过时才亮，边框也会反光。</p></div><div data-tab="价格"><p>指针离开后，光沿弹簧滑回选中的标签。</p></div><div data-tab="更新日志"><p>键盘：方向键、Home、End 切换；聚焦时光也会跟过去。</p></div><div data-tab="文档"><p>面板就是你写的子元素，只是被显示或隐藏，事件和状态都保留。</p></div></mo-flashlight-tabs></div>
+        <p>手电筒标签栏：一条深色标签栏，文字默认是暗的，被指针“照到”的地方才亮起来；选中的标签下面垫着一块淡淡的胶囊。</p>
+        <output class="log" data-log="flash"></output>
+        <aside class="credit" aria-label="灵感来源：手电筒标签栏">
+          <b>灵感来源</b>
+          <ul><li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>rauno</strong><a href="https://x.com/raunofreiberg/status/1608799574684225544" target="_blank" rel="noopener noreferrer">@raunofreiberg</a><time datetime="2022-12-30">2022-12-30</time></span><span>开了一个交互原型实验场，第一个作品就是“手电筒标签栏”。</span></li></ul>
+          <span class="how">我们的做法：光的位置和亮度放在一组弹簧上，文字用 <code>background-clip: text</code> 叠一层随光移动的径向渐变，边框用遮罩只留一圈；是真正的 <code>tablist</code>，面板留在原地不复制。</span>
+        </aside>
+      </article>
+      <article class="wide">
+        <div class="stage block">
+          <mo-edge-glow id="glow" state="listening" level="0.3" label="语音助手" style="--usa-glow-radius:20px; max-width:560px; margin-inline:auto"><div class="chat"><strong>助手</strong><p>点下面的按钮切换状态；“模拟说话”会用随机音量喂给 <code>level</code>，看光晕怎么跟着呼吸。</p></div></mo-edge-glow>
+          <div class="row" style="margin-top:18px" role="group" aria-label="助手状态">
+            <button type="button" data-state="idle" aria-pressed="false">空闲</button>
+            <button type="button" data-state="listening" aria-pressed="true">聆听</button>
+            <button type="button" data-state="thinking" aria-pressed="false">思考</button>
+            <button type="button" data-state="speaking" aria-pressed="false">说话</button>
+            <button type="button" id="talk" aria-pressed="false">模拟说话</button>
+            <label>音量 <input type="range" id="level" min="0" max="100" value="30"></label>
+          </div>
+        </div>
+        <p>助手边缘流光：一圈慢慢转动的彩色边，加上向内的光和向外的雾。聆听时随音量呼吸（音量上升快、回落慢，像电平表），思考时转得快并闪烁，说话时随音量脉动；没给音量时自己轻轻起伏。加 <code>fixed</code> 就铺满整个屏幕边缘。</p>
+        <output class="log" data-log="glow"></output>
+        <aside class="credit" aria-label="灵感来源：助手边缘流光">
+          <b>灵感来源</b>
+          <ul>
+            <li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>Parker Ortolani</strong><a href="https://x.com/ParkerOrtolani/status/1797817769725190194" target="_blank" rel="noopener noreferrer">@ParkerOrtolani</a><time datetime="2024-06-04">2024-06-04</time></span><span>一个语音助手动画的概念稿：换上新配色，并在边框加上光晕。</span></li>
+            <li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>jhey</strong><a href="https://x.com/jh3yy/status/1714711273345065131" target="_blank" rel="noopener noreferrer">@jh3yy</a><time datetime="2023-10-18">2023-10-18</time></span><span>用 <code>@property</code> 给自定义属性声明类型，从而让渐变边框动起来。</span></li>
+          </ul>
+          <span class="how">我们的做法：三层圆锥渐变（锐利的边、向内的光、向外的雾）共用一个注册过的角度属性来转动，不占每帧脚本；只有音量包络在帧调度器上跑，停下就不再计算。配色是我们自己的，不模仿任何系统界面。</span>
+        </aside>
+      </article>
+    </section>
+
+    <h2 id="scroll">滚动</h2>
+    <section class="grid" aria-label="滚动">
+      <article class="wide">
+        <div class="stage block">
+          <div class="article" id="post" tabindex="0" aria-label="示例文章">
+            <mo-contents-island id="island" for="#post" selector="h3" label="目录"></mo-contents-island>
+            <h3>为什么要做目录岛</h3>
+            <p>长文章里最常见的问题是“我读到哪了”。目录岛把当前小节、阅读进度和完整目录收进一颗悬浮的胶囊里，不占版面。</p>
+            <p>往下滚动这块区域，胶囊里的标题会跟着换，进度环一点点填满。</p>
+            <h3>它怎么知道读到哪</h3>
+            <p>每次滚动（每帧最多一次）都量一下各个小标题离顶部有多远：最后一个越过顶部那条线的，就是正在读的小节；滚到底时算最后一节。</p>
+            <p>进度是内容已经滚过的比例，内容放得下时算 100%。</p>
+            <h3>展开和收起</h3>
+            <p>点一下胶囊，它的宽和高在同一组弹簧上长成目录；选一节就平滑滚过去，焦点移到那个标题上，胶囊再缩回去。Esc 或点外面也会收起。</p>
+            <p>切换小节时，收起状态的胶囊也会沿弹簧改变宽度，而不是突然跳变。</p>
+            <h3>放在哪里</h3>
+            <p>默认粘在它所在滚动区域的顶部；加 <code>fixed</code> 就固定在窗口顶部，<code>placement="bottom"</code> 则放到底部。</p>
+            <p>到这里就读完了，进度环应该是满的。</p>
+          </div>
+        </div>
+        <p>目录灵动岛：悬浮在长内容上方，显示正在读的小节、随阅读填满的进度环和百分比；点一下展开成目录。</p>
+        <output class="log" data-log="island"></output>
+        <aside class="credit" aria-label="灵感来源：目录灵动岛">
+          <b>灵感来源</b>
+          <ul><li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>jhey</strong><a href="https://x.com/jh3yy/status/1851104419770708075" target="_blank" rel="noopener noreferrer">@jh3yy</a><time datetime="2024-10-29">2024-10-29</time></span><span>一个“目录岛”：阅读百分比由 CSS 滚动驱动动画算出。</span></li></ul>
+          <span class="how">我们的做法：原帖用纯 CSS 的滚动时间线算百分比；我们还要知道当前小节、要能展开目录，所以改成被动滚动监听 + 每帧最多一次测量，展开用弹簧同时驱动宽和高，键盘和读屏都能操作。</span>
+        </aside>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-stretch-dots id="dots" label="作品集" dot-label="第 {n} 张，共 {total} 张"><div class="slide" style="background:#c7d2fe">01 · 靛蓝</div><div class="slide" style="background:#fbcfe8">02 · 粉</div><div class="slide" style="background:#bbf7d0">03 · 薄荷</div><div class="slide" style="background:#fde68a">04 · 琥珀</div><div class="slide" style="background:#bae6fd">05 · 天蓝</div><div class="slide" style="background:#e9d5ff">06 · 丁香</div></mo-stretch-dots></div>
+        <p>拉伸指示点：横向滑动上面的卡片，下面的点不是“到了才切换”，而是跟着滚动位置连续伸缩——当前这张的点拉成胶囊，两边的点同时缩回去。点任意一个点会滚到对应那张。</p>
+        <output class="log" data-log="dots"></output>
+        <aside class="credit" aria-label="灵感来源：拉伸指示点">
+          <b>灵感来源</b>
+          <ul><li><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>jhey</strong><a href="https://x.com/jh3yy/status/1749988654418985070" target="_blank" rel="noopener noreferrer">@jh3yy</a><time datetime="2024-01-24">2024-01-24</time></span><span>用滚动驱动动画和 flex 做出会伸展的滚动指示器。</span></li></ul>
+          <span class="how">我们的做法：每帧最多量一次各张卡片离视口中心多远，换算成 0–1 的“居中度”，再决定每个点的长度和颜色；也可以用 <code>for</code> 挂到你已有的横向滚动容器上。</span>
+        </aside>
+      </article>
+    </section>
+
+    <h2 id="sources">灵感来源总表</h2>
+    <p style="margin-bottom:16px">下表列出本页每个部件参考的 𝕏 帖子。点进去可以看原作者的演示；如果你是作者并希望调整这里的署名或描述，欢迎在仓库里提 issue。</p>
+    <div class="table-wrap">
+      <table class="sources">
+        <thead><tr><th scope="col">部件</th><th scope="col">作者</th><th scope="col">帖子</th><th scope="col">日期</th><th scope="col">借鉴的想法</th></tr></thead>
+        <tbody id="sourceRows">
+          <tr><td><code>&lt;mo-ascii-print&gt;</code></td><td>Acerola</td><td><a href="https://x.com/Acerola_t/status/1803039624677527926" target="_blank" rel="noopener noreferrer">@Acerola_t ↗</a></td><td>2024-06-18</td><td>ASCII 着色器的“打印”转场</td></tr>
+          <tr><td><code>&lt;mo-ascii-print&gt;</code></td><td>Manoela Ilic</td><td><a href="https://x.com/crnacura/status/1856663696841252989" target="_blank" rel="noopener noreferrer">@crnacura ↗</a></td><td>2024-11-13</td><td>着色器 ASCII 动画教程</td></tr>
+          <tr><td><code>&lt;mo-dither-gradient&gt;</code></td><td>Leon Lin</td><td><a href="https://x.com/LexnLin/status/2033314487034417384" target="_blank" rel="noopener noreferrer">@LexnLin ↗</a></td><td>2026-03-15</td><td>带抖动的渐变纹理背景</td></tr>
+          <tr><td><code>&lt;mo-flashlight-tabs&gt;</code></td><td>rauno</td><td><a href="https://x.com/raunofreiberg/status/1608799574684225544" target="_blank" rel="noopener noreferrer">@raunofreiberg ↗</a></td><td>2022-12-30</td><td>手电筒标签栏原型</td></tr>
+          <tr><td><code>&lt;mo-edge-glow&gt;</code></td><td>Parker Ortolani</td><td><a href="https://x.com/ParkerOrtolani/status/1797817769725190194" target="_blank" rel="noopener noreferrer">@ParkerOrtolani ↗</a></td><td>2024-06-04</td><td>带边框光晕的语音助手概念稿</td></tr>
+          <tr><td><code>&lt;mo-edge-glow&gt;</code></td><td>jhey</td><td><a href="https://x.com/jh3yy/status/1714711273345065131" target="_blank" rel="noopener noreferrer">@jh3yy ↗</a></td><td>2023-10-18</td><td>用 <code>@property</code> 让渐变边框转动</td></tr>
+          <tr><td><code>&lt;mo-contents-island&gt;</code></td><td>jhey</td><td><a href="https://x.com/jh3yy/status/1851104419770708075" target="_blank" rel="noopener noreferrer">@jh3yy ↗</a></td><td>2024-10-29</td><td>滚动驱动的目录岛</td></tr>
+          <tr><td><code>&lt;mo-stretch-dots&gt;</code></td><td>jhey</td><td><a href="https://x.com/jh3yy/status/1749988654418985070" target="_blank" rel="noopener noreferrer">@jh3yy ↗</a></td><td>2024-01-24</td><td>会伸展的滚动指示器</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Motionary 17.21 · 原创实现，不包含第三方代码、字体或素材；帖子与其中的作品归原作者所有。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/inspired-parts-17-21.md">docs/inspired-parts-17-21.md</a>。</footer>
+  <!-- every card gets the code drawer (HTML, ES module, React, Vue, desktop) with a copy button; it reads the markup before the elements are defined -->
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.21');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+
+    on('#ascii', 'complete', (d) => log('ascii', `打印完成：${d.cols} 列 × ${d.rows} 行`));
+    on('#waves', 'complete', (d) => log('waves', `打印完成：${d.cols} 列 × ${d.rows} 行`));
+    document.getElementById('reprint').addEventListener('click', () => document.getElementById('ascii').print());
+    document.getElementById('print-waves').addEventListener('click', () => document.getElementById('waves').print());
+
+    on('#flash', 'change', (d) => log('flash', `当前：${d.label}`));
+
+    const glow = document.getElementById('glow');
+    const level = document.getElementById('level');
+    const stateButtons = [...document.querySelectorAll('[data-state]')];
+    const NAMES = { idle: '空闲', listening: '聆听', thinking: '思考', speaking: '说话' };
+    on('#glow', 'change', (d) => {
+      log('glow', `状态：${NAMES[d.state]}`);
+      stateButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === d.state)));
+    });
+    stateButtons.forEach((b) => b.addEventListener('click', () => (glow.state = b.dataset.state)));
+    level.addEventListener('input', () => (glow.level = Number(level.value) / 100));
+    // "talk": random levels, as a microphone meter would give them
+    let talking = 0;
+    const talk = document.getElementById('talk');
+    talk.addEventListener('click', () => {
+      if (talking) {
+        clearInterval(talking);
+        talking = 0;
+        talk.setAttribute('aria-pressed', 'false');
+        glow.level = Number(level.value) / 100;
+        return;
+      }
+      glow.state = 'speaking';
+      talk.setAttribute('aria-pressed', 'true');
+      talking = setInterval(() => (glow.level = Math.random() < 0.25 ? 0.05 : 0.3 + Math.random() * 0.7), 120);
+    });
+
+    on('#island', 'section', (d) => log('island', `正在读：${d.title}`));
+    on('#island', 'toggle', (d) => log('island', d.expanded ? '目录已展开' : '目录已收起'));
+    on('#dots', 'change', (d) => log('dots', `第 ${d.index + 1} 张`));
+  </script>
+</body>
+</html>

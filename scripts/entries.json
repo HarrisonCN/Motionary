@@ -1587,6 +1587,84 @@
  },
  {
   "kind": "widget",
+  "name": "ascii-print",
+  "entry": "motionary/widgets/ascii-print",
+  "src": "src/entries/widgets/ascii-print.ts",
+  "tag": "usa-ascii-print",
+  "define": "defineAsciiPrint",
+  "types": [
+   "UsaAsciiPrintElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/ascii-print"
+ },
+ {
+  "kind": "widget",
+  "name": "dither-gradient",
+  "entry": "motionary/widgets/dither-gradient",
+  "src": "src/entries/widgets/dither-gradient.ts",
+  "tag": "usa-dither-gradient",
+  "define": "defineDitherGradient",
+  "types": [
+   "UsaDitherGradientElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/dither-gradient"
+ },
+ {
+  "kind": "widget",
+  "name": "flashlight-tabs",
+  "entry": "motionary/widgets/flashlight-tabs",
+  "src": "src/entries/widgets/flashlight-tabs.ts",
+  "tag": "usa-flashlight-tabs",
+  "define": "defineFlashlightTabs",
+  "types": [
+   "UsaFlashlightTabsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/flashlight-tabs"
+ },
+ {
+  "kind": "widget",
+  "name": "edge-glow",
+  "entry": "motionary/widgets/edge-glow",
+  "src": "src/entries/widgets/edge-glow.ts",
+  "tag": "usa-edge-glow",
+  "define": "defineEdgeGlow",
+  "types": [
+   "UsaEdgeGlowElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/edge-glow"
+ },
+ {
+  "kind": "widget",
+  "name": "contents-island",
+  "entry": "motionary/widgets/contents-island",
+  "src": "src/entries/widgets/contents-island.ts",
+  "tag": "usa-contents-island",
+  "define": "defineContentsIsland",
+  "types": [
+   "UsaContentsIslandElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/contents-island"
+ },
+ {
+  "kind": "widget",
+  "name": "stretch-dots",
+  "entry": "motionary/widgets/stretch-dots",
+  "src": "src/entries/widgets/stretch-dots.ts",
+  "tag": "usa-stretch-dots",
+  "define": "defineStretchDots",
+  "types": [
+   "UsaStretchDotsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/stretch-dots"
+ },
+ {
+  "kind": "widget",
   "name": "fling-ruler",
   "entry": "motionary/widgets/fling-ruler",
   "src": "src/entries/widgets/fling-ruler.ts",

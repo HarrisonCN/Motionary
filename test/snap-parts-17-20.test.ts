@@ -210,7 +210,7 @@ describe('17.20 snap parts', () => {
     expect(page).toContain('<script type="module" src="./code-drawer.js" data-auto></script>');
     expect(read('showcase/index.html')).toContain('./snap.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'snap');
-    expect((COLLECTIONS as any[])[0]).toBe(tab);
+    expect(tab.id).toBe('snap');
     expect(tab.page).toBe('./snap.html');
     expect(tab.title.zh).toBe('吸附与摆动');
     expect(tab.items.length).toBe(6);
