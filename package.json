@@ -7130,5 +7130,10 @@
     "usa-codemod-12": "./bin/usa-codemod-12.mjs",
     "usa-codemod-13": "./bin/usa-codemod-13.mjs",
     "mo-codemod": "./bin/mo-codemod.mjs"
+  },
+  "overrides": {
+    "vitest": {
+      "tinypool": "2.2.0"
+    }
   }
 }
