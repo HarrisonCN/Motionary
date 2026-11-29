@@ -5008,6 +5008,20 @@ A supplied route or metric curve with an action button.
 </usa-route-transition>
 ```
 
+### <mo-scatter-field> (legacy <usa-scatter-field>) — Scatter field
+
+A grid of icons that flee the pointer as it passes, like filings fleeing a magnet, and burst outward from a tap; every item springs back home with a soft overshoot. Enter or Space on the field scatters it from the centre.
+
+- Import: `import { defineScatterField } from 'motionary/components/widgets'; defineScatterField();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `columns`, `radius`, `strength`, `plain`, `label`, `haptics`
+- Events: `usa:scatter`
+- Methods: `scatter()`
+
+```html
+<mo-scatter-field columns="5" label="Apps"><span>✉️</span><span>🗺️</span><span>🎵</span><span>🖼️</span><span>📝</span><span>⏰</span><span>📷</span><span>🎮</span><span>☁️</span><span>🛒</span><span>📚</span><span>⚙️</span><span>💬</span><span>🎨</span><span>🧭</span></mo-scatter-field>
+```
+
 ### <mo-scene> (legacy <usa-scene>) — Cinematic scene
 
 9.1: a scroll-scrubbed cinematic shot — while the scene crosses the screen its image follows a camera move (dolly, pan, tilt, zoom, orbit) and captions fade in on cue.
