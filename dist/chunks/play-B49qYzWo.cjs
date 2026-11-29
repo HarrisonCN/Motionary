@@ -82,4 +82,4 @@ function sceneToAnimation(d) {
 }
 
 exports.sceneToAnimation = sceneToAnimation;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/play-B49qYzWo.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/play-B49qYzWo.cjs.map

@@ -103,4 +103,4 @@ function defineImageTunnel(tag = 'usa-image-tunnel') {
 }
 
 export { defineImageTunnel as d, tunnelPose as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/image-tunnel-BmavLE_p.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/image-tunnel-BmavLE_p.js.map

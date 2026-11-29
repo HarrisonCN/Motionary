@@ -874,4 +874,4 @@ exports.tokenRefPath = tokenRefPath;
 exports.validateMotionTokens = validateMotionTokens;
 exports.withMode = withMode;
 exports.withSceneTokens = withSceneTokens;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/components/motion-tokens.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/components/motion-tokens.cjs.map

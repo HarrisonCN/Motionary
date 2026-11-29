@@ -21,4 +21,4 @@ function defineSpringLab(tag = 'usa-spring-lab') {
 }
 
 export { defineSpringLab };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/spring-lab.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/spring-lab.js.map

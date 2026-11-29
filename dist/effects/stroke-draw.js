@@ -11,4 +11,4 @@ function registerStrokeDraw() {
 }
 
 export { effect, registerStrokeDraw as register, registerStrokeDraw };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/effects/stroke-draw.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/stroke-draw.js.map

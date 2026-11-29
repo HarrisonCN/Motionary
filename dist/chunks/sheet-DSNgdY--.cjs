@@ -271,4 +271,4 @@ exports.SHEET_SIDES = SHEET_SIDES;
 exports.defineModal = defineModal;
 exports.defineSheet = defineSheet;
 exports.delegateTriggers = delegateTriggers;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/sheet-DSNgdY--.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/sheet-DSNgdY--.cjs.map

@@ -408,4 +408,4 @@ exports.angleDelta = angleDelta;
 exports.bindGesture = bindGesture;
 exports.defineGestureFx = defineGestureFx;
 exports.flingVelocity = flingVelocity;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/cursor-CMx3d2dk.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/cursor-CMx3d2dk.cjs.map

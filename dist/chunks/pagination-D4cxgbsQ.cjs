@@ -134,4 +134,4 @@ function definePagination(tag = 'usa-pagination') {
 
 exports.definePagination = definePagination;
 exports.pageWindow = pageWindow;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/pagination-D4cxgbsQ.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/pagination-D4cxgbsQ.cjs.map

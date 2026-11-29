@@ -84,4 +84,4 @@ function defineSquishIndicator(tag = 'usa-squish-indicator') {
 }
 
 export { defineSquishIndicator as d, parseOptions as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/squish-indicator-DUzS-qtf.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/squish-indicator-DUzS-qtf.js.map

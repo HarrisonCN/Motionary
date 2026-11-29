@@ -112,4 +112,4 @@ function defineNavMorph(tag = 'usa-nav-morph') {
 
 exports.NAV_INDICATORS = NAV_INDICATORS;
 exports.defineNavMorph = defineNavMorph;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/nav-morph-tHfcsjbp.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/nav-morph-tHfcsjbp.cjs.map

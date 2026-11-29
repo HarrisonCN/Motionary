@@ -96,4 +96,4 @@ function defineShapeDivider(tag = 'usa-shape-divider') {
 }
 
 export { DIVIDER_SHAPES as D, dividerPath as a, defineShapeDivider as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/shape-divider-B7KD0GqU.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/shape-divider-B7KD0GqU.js.map

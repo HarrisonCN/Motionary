@@ -5,4 +5,4 @@ var widgets_odometer = require('../chunks/progress-ring-v9V65Sbr.cjs');
 
 
 exports.defineOdometer = widgets_odometer.defineOdometer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/odometer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/odometer.cjs.map

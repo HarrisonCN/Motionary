@@ -5,4 +5,4 @@ var widgets_scrollCue = require('../chunks/scroll-cue-CHgK9FzN.cjs');
 
 
 exports.defineScrollCue = widgets_scrollCue.defineScrollCue;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/scroll-cue.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/scroll-cue.cjs.map
