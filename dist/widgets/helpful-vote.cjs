@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var uiKit12 = require('../chunks/ui-kit-12-CLbcSb3N.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var uiKit12 = require('../chunks/ui-kit-12-CryrE7GC.cjs');
 
 const THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>';
 function defineHelpfulVote(tag = 'usa-helpful-vote') {

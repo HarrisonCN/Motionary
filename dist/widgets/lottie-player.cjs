@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_lottiePlayer = require('../chunks/lottie-player-DwTd7yHi.cjs');
+var widgets_lottiePlayer = require('../chunks/lottie-player-SiMz80AJ.cjs');
 
 
 

@@ -1,6 +1,6 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { c as css, m as mountLoader } from '../chunks/loaders-GsGWzSqf.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { c as css, m as mountLoader } from '../chunks/loaders-C-puqM0l.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 /** The figure-eight drawing: a faint track and a moving dash on the same path. */

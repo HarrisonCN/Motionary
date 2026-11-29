@@ -1,7 +1,7 @@
 'use strict';
 
 var components_dsl = require('./dsl.cjs');
-var core = require('../chunks/core-D6--jjZC.cjs');
+var core = require('../chunks/core-DzmHwVvE.cjs');
 
 /**
  * `motionary/tooling/design` (= `motionary/tooling/design`, 9.7) — design-tool

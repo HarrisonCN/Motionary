@@ -1,7 +1,7 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var shared = require('../chunks/shared-Bf72wLyt.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var shared = require('../chunks/shared-Cy83NvQG.cjs');
 
 /** Parse a figure like "$12.4k" / "−3.5%" / "1,204" → number + prefix / suffix / decimals (7.2). */
 function parseFigureText(s) {

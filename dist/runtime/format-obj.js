@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
 import { GlNode, texture, standardMaterial, computeNormals } from './gl.js';
 
 /**

@@ -1,4 +1,4 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 const GLYPHS = '01<>/\\[]{}#$%&*+=ABCDEFXYZ';
 /** The `k`-th frame of decoding `text` over `n` frames: resolved prefix + random glyphs (8.4). */

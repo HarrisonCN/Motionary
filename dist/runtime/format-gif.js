@@ -1,5 +1,5 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
-import { a as animatedImagePlayer, u as u8, c as composeFrames, d as bytesOf, f as fixDelay } from '../chunks/anim-image-BDHVrl60.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
+import { a as animatedImagePlayer, u as u8, c as composeFrames, d as bytesOf, f as fixDelay } from '../chunks/anim-image-BWGdJomR.js';
 
 /**
  * `motionary/runtime/format-gif` (10.4) — a complete GIF decoder written for

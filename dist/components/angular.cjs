@@ -1,8 +1,8 @@
 'use strict';
 
 var components = require('../components.cjs');
-var indexTags = require('../chunks/index-tags-hLIF2Clq.cjs');
-var bind = require('../chunks/bind-Ui43-n2d.cjs');
+var indexTags = require('../chunks/index-tags-B5-di3wJ.cjs');
+var bind = require('../chunks/bind-DhPgPAIn.cjs');
 
 /**
  * motionary/angular — Angular integration (v3.8; 11.5: top-level entry `motionary/angular`, parity with the

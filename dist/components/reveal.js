@@ -1,4 +1,4 @@
-import { f as defineElement, D as EASE_OUT, d as clamp, b as caf, I as queryAttr, r as raf } from '../chunks/base-SPDwWyB1.js';
+import { f as defineElement, D as EASE_OUT, d as clamp, b as caf, I as queryAttr, r as raf } from '../chunks/base-CyfWSCZg.js';
 
 /** Entrance effects shared by `<usa-reveal>` and `<usa-stagger>` (transform / opacity / filter only). */
 const REVEAL_EFFECTS = [

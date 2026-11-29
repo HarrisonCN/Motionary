@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
-var keyframes = require('../chunks/keyframes-TvnkaEBW.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
+var keyframes = require('../chunks/keyframes-FUdEp26U.cjs');
 
 /**
  * `motionary/runtime/format-css` (10.1) — import CSS `@keyframes` and Web

@@ -1,4 +1,4 @@
-import { p as prefersReducedMotion, D as EASE_OUT, m as motionScale, f as defineElement, r as raf } from '../chunks/base-SPDwWyB1.js';
+import { p as prefersReducedMotion, D as EASE_OUT, m as motionScale, f as defineElement, r as raf } from '../chunks/base-CyfWSCZg.js';
 
 /** FLIP keyframes from a previous box to the current one (pure). */
 function flipFrames(from, to, scale = true) {

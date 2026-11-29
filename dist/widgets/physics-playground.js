@@ -1,2 +1,2 @@
-export { d as definePhysicsPlayground } from '../chunks/physics-playground-KyBRCGCA.js';
+export { d as definePhysicsPlayground } from '../chunks/physics-playground-Dpu_DZ70.js';
 //# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/physics-playground.js.map

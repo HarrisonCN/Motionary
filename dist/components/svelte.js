@@ -1,6 +1,6 @@
 import { defineComponents } from '../components.js';
-import { b as bindUsa } from '../chunks/bind-B_CTL6Qn.js';
-export { u as usaEventName } from '../chunks/bind-B_CTL6Qn.js';
+import { b as bindUsa } from '../chunks/bind-Bg6VWJqs.js';
+export { u as usaEventName } from '../chunks/bind-Bg6VWJqs.js';
 
 /**
  * motionary/components/svelte — Svelte integration (v3.8).

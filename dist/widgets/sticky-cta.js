@@ -1,8 +1,8 @@
-import { f as defineElement, r as raf, b as caf } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { o as ownChildren } from '../chunks/kit-DugHPVcq.js';
-import { c as css } from '../chunks/ui-blocks-CBiLi5cj.js';
+import { f as defineElement, r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { o as ownChildren } from '../chunks/kit-BJWYhDYy.js';
+import { c as css } from '../chunks/ui-blocks-WmNvKtqK.js';
 
 function defineStickyCta(tag = 'usa-sticky-cta') {
     const ctor = defineElement(tag, Base => class StickyCta extends Base {

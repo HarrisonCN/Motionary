@@ -1,7 +1,7 @@
-import { a as SCENE_V2_LIMITS, m as migrateToSceneV2, n as normalizeSceneV2, v as validateSceneV2 } from '../chunks/v2-BRjQxrf_.js';
+import { a as SCENE_V2_LIMITS, m as migrateToSceneV2, n as normalizeSceneV2, v as validateSceneV2 } from '../chunks/v2-BDTBfit8.js';
 import { VARIANTS_META_KEY, validateVariants } from './studio-a11y.js';
-import { a as flattenSceneV3 } from '../chunks/v3-read-BqgIjLQP.js';
-export { f as flatSceneV3ToV2, s as sceneV2ToFlatV3 } from '../chunks/v3-read-BqgIjLQP.js';
+import { a as flattenSceneV3 } from '../chunks/v3-read-vLkSI8Wu.js';
+export { f as flatSceneV3ToV2, s as sceneV2ToFlatV3 } from '../chunks/v3-read-vLkSI8Wu.js';
 
 /**
  * 15.9: Scene Format v3 — DRAFT (then `motionary/scene/v3-preview`; stable here since 16.0, the preview path was removed in 17.0).

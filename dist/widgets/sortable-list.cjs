@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_sortableList = require('../chunks/sortable-list-De9Y-Kka.cjs');
+var widgets_sortableList = require('../chunks/sortable-list-BjY8GjwS.cjs');
 
 
 

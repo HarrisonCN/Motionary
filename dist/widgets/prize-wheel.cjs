@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_prizeWheel = require('../chunks/prize-wheel-W_4Wvldc.cjs');
+var widgets_prizeWheel = require('../chunks/prize-wheel-BwWWaSxv.cjs');
 
 
 

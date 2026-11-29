@@ -1,6 +1,6 @@
-import { r as raf, b as caf } from '../chunks/base-SPDwWyB1.js';
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { c as canvasBackground } from '../chunks/generative-Cppu_oFN.js';
+import { r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { c as canvasBackground } from '../chunks/generative-CpDA8XpN.js';
 
 /**
  * 6.8 — Interactive physics 2.0 (`motionary/components/fx-physics`) on a tiny

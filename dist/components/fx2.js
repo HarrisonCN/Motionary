@@ -1,6 +1,6 @@
-export { E as EFFECT_PACK_FORMAT, l as loadEffectPack, p as packManifest, v as validateManifest } from '../chunks/manifest-D9SNkSNr.js';
-import { G as GPU_FX, r as registerGpuPack } from '../chunks/gpu-CJnu4Ty1.js';
-export { a as GLSL_HEAD, W as WGSL_HEAD, f as fieldFallback, g as glslToWgsl, s as shaderBackground, b as supportsWebGL2, c as supportsWebGPU, w as webgpuBackground, d as wgslModule } from '../chunks/gpu-CJnu4Ty1.js';
+export { E as EFFECT_PACK_FORMAT, l as loadEffectPack, p as packManifest, v as validateManifest } from '../chunks/manifest-DcdJixtK.js';
+import { G as GPU_FX, r as registerGpuPack } from '../chunks/gpu-BnIGuL95.js';
+export { a as GLSL_HEAD, W as WGSL_HEAD, f as fieldFallback, g as glslToWgsl, s as shaderBackground, b as supportsWebGL2, c as supportsWebGPU, w as webgpuBackground, d as wgslModule } from '../chunks/gpu-BnIGuL95.js';
 import { TEXT3_FX, registerTextPack } from './fx-text.js';
 export { splitChars } from './fx-text.js';
 import { LIGHT_FX, registerLightPack } from './fx-light.js';
@@ -62,7 +62,7 @@ export { fpsMeter, offscreenRender, runInWorker } from './fx-perf.js';
 import { HOVER_FX, registerHoverPack } from './fx-hover.js';
 import { MATTER_FX, registerMatterPack } from './fx-matter.js';
 import { DRAW_FX, registerDrawPack } from './fx-draw.js';
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 /** The 6.x effect packs by name. */
 const EFFECT_PACKS = {

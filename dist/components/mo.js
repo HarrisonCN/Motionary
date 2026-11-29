@@ -1,4 +1,4 @@
-import { k as canDefine } from '../chunks/base-SPDwWyB1.js';
+import { k as canDefine } from '../chunks/base-CyfWSCZg.js';
 
 // Keep strings, comments, attribute selectors and escaped identifiers opaque. Braces / semicolons inside them
 // are content, not rule boundaries (and an attribute value that happens to name a component must stay unchanged).

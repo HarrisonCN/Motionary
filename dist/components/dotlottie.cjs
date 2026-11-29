@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var runtimeLink = require('../chunks/runtime-link-knRKz3xu.cjs');
-var widgets_lottiePlayer = require('../chunks/lottie-player-DwTd7yHi.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var runtimeLink = require('../chunks/runtime-link-ZEopzPqI.cjs');
+var widgets_lottiePlayer = require('../chunks/lottie-player-SiMz80AJ.cjs');
 
 function defineDotLottie(tag = 'usa-dotlottie') {
     return base.defineElement(tag, () => {

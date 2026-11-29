@@ -1,9 +1,9 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { c as createSpring } from '../chunks/spring-Bu3AwUgu.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { o as ownChildren, s as safeImageUrl } from '../chunks/kit-DugHPVcq.js';
-import { c as css } from '../chunks/motion-surfaces-D35JWuaW.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { o as ownChildren, s as safeImageUrl } from '../chunks/kit-BJWYhDYy.js';
+import { c as css } from '../chunks/motion-surfaces-mpqGFAk1.js';
 
 function defineHoverRevealList(tag = 'usa-hover-reveal-list') {
     const ctor = defineElement(tag, Base => class HoverRevealList extends Base {

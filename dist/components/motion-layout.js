@@ -1,6 +1,6 @@
-import { D as EASE_OUT, p as prefersReducedMotion } from '../chunks/base-SPDwWyB1.js';
+import { D as EASE_OUT, p as prefersReducedMotion } from '../chunks/base-CyfWSCZg.js';
 import { resolveDurationToken } from './tokens.js';
-import { t as toEasingFn, c as control } from '../chunks/index-1R6Lie-l.js';
+import { t as toEasingFn, c as control } from '../chunks/index-Bp0LKO-5.js';
 
 /**
  * `motionary/motion/layout` (= `motionary/components/motion-layout`, 14.2) — **Layout Motion 2.0** on Motion Engine v2.

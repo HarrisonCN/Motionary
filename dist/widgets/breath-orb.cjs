@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var loaders = require('../chunks/loaders-Bo75693N.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var loaders = require('../chunks/loaders-oqdY0xpZ.cjs');
 
 function defineBreathOrb(tag = 'usa-breath-orb') {
     const ctor = base.defineElement(tag, Base => class BreathOrb extends Base {

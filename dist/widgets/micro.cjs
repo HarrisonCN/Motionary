@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var micro = require('../chunks/micro-3qfNbgwt.cjs');
-var microKit16 = require('../chunks/micro-kit-16-CPdfvyga.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var micro = require('../chunks/micro-8pF-Tdmr.cjs');
+var microKit16 = require('../chunks/micro-kit-16-beJFG0Gp.cjs');
 
 function defineMicro(tag = 'usa-micro') {
     const ctor = base.defineElement(tag, (Base) => class Micro extends Base {

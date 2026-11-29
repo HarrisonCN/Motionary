@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** Scale factor of a two-finger pinch from start points (a1, a2) to current points (b1, b2) (8.7). */
 function pinchScale(a1, a2, b1, b2) {

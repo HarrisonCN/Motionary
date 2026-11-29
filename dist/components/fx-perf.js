@@ -1,5 +1,5 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { o as onFrame } from '../chunks/base-SPDwWyB1.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { o as onFrame } from '../chunks/base-CyfWSCZg.js';
 
 /** Run a pure function in a Web Worker; resolves with its (structured-cloneable) result (9.6). */
 function runInWorker(fn, ...args) {

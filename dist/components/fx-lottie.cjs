@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 const arr = (v) => (Array.isArray(v) ? v.map(Number) : [Number(v)]);
 /** Frames (t) → values for one transform property (static props give one key at t = ip) (9.2). */

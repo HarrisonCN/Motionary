@@ -1,5 +1,5 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
-import { P as Playable } from '../chunks/tween-DXR1TMAc.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
+import { P as Playable } from '../chunks/tween-DHM7HCFM.js';
 
 const ALLOWED = /*#__PURE__*/ new Set(['time', 'value', 'thisComp', 'thisLayer', 'thisProperty', 'Math', 'wiggle', 'loopOut', 'loopIn', 'loopOutDuration', 'loopInDuration', 'linear', 'ease', 'easeIn', 'easeOut', 'clamp', 'valueAtTime', 'framesToTime', 'timeToFrames', 'degreesToRadians', 'radiansToDegrees', 'add', 'sub', 'mul', 'div', 'length', 'true', 'false', '$bm_rt', 'index']);
 function lex(src) {

@@ -1,6 +1,6 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 /**
  * motionary/components/offscreen (13.4) — pauses scheduler work nobody can see.

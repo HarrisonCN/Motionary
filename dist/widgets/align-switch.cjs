@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_alignSwitch = require('../chunks/align-switch-CElDejnc.cjs');
+var widgets_alignSwitch = require('../chunks/align-switch-pFl3Yz1B.cjs');
 
 
 

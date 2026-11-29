@@ -1,6 +1,6 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 /**
  * motionary/components/perf — long-task helpers (13.4).

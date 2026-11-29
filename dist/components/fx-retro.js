@@ -1,4 +1,4 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 /** Keyframes stepping a CSS blur/contrast "pixel" filter from coarse to sharp (8.2). */
 function pixelSteps(steps = 6) {

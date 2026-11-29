@@ -1,5 +1,5 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { p as prefersReducedMotion, o as onFrame } from '../chunks/base-SPDwWyB1.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { p as prefersReducedMotion, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 
 /** Scroll progress of `el` through the viewport: 0 entering at the bottom → 1 leaving at the top (9.4). */
 function scrollProgress(el) {

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_presence = require('../chunks/presence-DKDktgSJ.cjs');
+var widgets_presence = require('../chunks/presence-TtKBSV7p.cjs');
 
 
 

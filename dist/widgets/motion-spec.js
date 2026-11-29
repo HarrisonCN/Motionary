@@ -1,4 +1,4 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { parseMotion } from '../components/dsl.js';
 import { motionToCss, easingPoints } from '../components/design.js';
 

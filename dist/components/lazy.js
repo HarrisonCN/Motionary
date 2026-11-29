@@ -1,4 +1,4 @@
-import { c as categoryForTag } from '../chunks/category-for-tag-WK7MtB-K.js';
+import { c as categoryForTag } from '../chunks/category-for-tag-BpuolxLk.js';
 
 const LOADERS = {
     reveal: () => import('./reveal.js'),

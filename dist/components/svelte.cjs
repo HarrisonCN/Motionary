@@ -1,7 +1,7 @@
 'use strict';
 
 var components = require('../components.cjs');
-var bind = require('../chunks/bind-Ui43-n2d.cjs');
+var bind = require('../chunks/bind-DhPgPAIn.cjs');
 
 /**
  * motionary/components/svelte — Svelte integration (v3.8).

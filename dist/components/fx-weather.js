@@ -1,6 +1,6 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { c as canvasBackground } from '../chunks/generative-Cppu_oFN.js';
-import { r as rand } from '../chunks/shared-CkKHWrtJ.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { c as canvasBackground } from '../chunks/generative-CpDA8XpN.js';
+import { r as rand } from '../chunks/shared-BMKOydGM.js';
 
 const bg = (name, description, defaults, spec) => ({
     name,

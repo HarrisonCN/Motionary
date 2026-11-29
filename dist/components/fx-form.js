@@ -1,4 +1,4 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 /** Decaying sideways shake keyframes (7.7). */
 function shakeFrames(distance = 8, steps = 5) {

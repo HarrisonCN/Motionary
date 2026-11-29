@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_horizontalScroll = require('../chunks/horizontal-scroll-DusRTZFC.cjs');
+var widgets_horizontalScroll = require('../chunks/horizontal-scroll-Ry6yJ8cj.cjs');
 
 
 

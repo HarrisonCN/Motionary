@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_commandPalette = require('../chunks/command-palette-CF3b-53a.cjs');
+var widgets_commandPalette = require('../chunks/command-palette-jzhF00lD.cjs');
 
 
 

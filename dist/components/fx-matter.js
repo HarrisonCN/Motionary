@@ -1,6 +1,6 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { p as prefersReducedMotion, g as getMotionSensitivity, r as raf, b as caf } from '../chunks/base-SPDwWyB1.js';
-import { f as finite, c as createMatterEngine } from '../chunks/engine-CUOpaIK4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { p as prefersReducedMotion, g as getMotionSensitivity, r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
+import { f as finite, c as createMatterEngine } from '../chunks/engine-WFaqRRAY.js';
 
 /** Finite, non-intercepting overlays. Cleanup preserves the target's nodes, focus and inline positioning. */
 function study(name, kind, description) {

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_xpBar = require('../chunks/xp-bar-CgH7Z424.cjs');
+var widgets_xpBar = require('../chunks/xp-bar-BghL6ui1.cjs');
 
 
 

@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-C3HvF5ae.js';
+import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-DXaw6pZe.js';
 import { mat4, quatSlerp } from './gl.js';
 
 /**

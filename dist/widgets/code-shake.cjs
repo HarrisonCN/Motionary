@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_codeShake = require('../chunks/code-shake-BXKp92Iq.cjs');
+var widgets_codeShake = require('../chunks/code-shake-CmlUBFmp.cjs');
 
 
 

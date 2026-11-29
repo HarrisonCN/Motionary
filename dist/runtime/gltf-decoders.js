@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
 
 /**
  * `motionary/runtime/gltf-decoders` (10.9) — hooks that let

@@ -1,4 +1,4 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 /** A deterministic PRNG in [0, 1) from a seed (8.5). */
 function paperRandom(seed) {

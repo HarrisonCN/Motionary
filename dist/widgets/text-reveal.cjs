@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_textReveal = require('../chunks/text-reveal-BHA_e_r_.cjs');
+var widgets_textReveal = require('../chunks/text-reveal-Drwbog4a.cjs');
 
 
 

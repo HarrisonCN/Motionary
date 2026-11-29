@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_suggestionChips = require('../chunks/suggestion-chips-a0-diVWW.cjs');
+var widgets_suggestionChips = require('../chunks/suggestion-chips-D5wfY3x_.cjs');
 
 
 

@@ -1,5 +1,5 @@
-import { a as timelineDocFromScene } from '../chunks/scene-COP9gX_F.js';
-import { n as normalizeTimelineDoc } from '../chunks/format-C6AKrjTW.js';
+import { a as timelineDocFromScene } from '../chunks/scene-D1p91hJJ.js';
+import { n as normalizeTimelineDoc } from '../chunks/format-BGXELuhk.js';
 
 /**
  * 15.2: cross-platform export 2.0 — `motionary/studio/native` (= `motionary/components/studio-native`).

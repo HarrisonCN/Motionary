@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
 
 /**
  * `motionary/runtime/text` (10.3) — split text into characters, words and

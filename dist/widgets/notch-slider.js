@@ -1,8 +1,8 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { c as createSpring } from '../chunks/spring-Bu3AwUgu.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { b as bound, r as roundTo, m as make, n as notchValues, a as nearestNotch, u as uniqueId } from '../chunks/moments-Cg_NlOYG.js';
-import { c as css } from '../chunks/moments-D7dR6K16.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { b as bound, r as roundTo, m as make, n as notchValues, a as nearestNotch, u as uniqueId } from '../chunks/moments-D6R8lJM9.js';
+import { c as css } from '../chunks/moments-DBC_opkg.js';
 
 function defineNotchSlider(tag = 'usa-notch-slider') {
     const ctor = defineElement(tag, Base => class NotchSlider extends Base {

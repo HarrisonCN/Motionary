@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_searchBar = require('../chunks/search-bar-prhV037u.cjs');
+var widgets_searchBar = require('../chunks/search-bar-Dz4Mm3ac.cjs');
 
 
 

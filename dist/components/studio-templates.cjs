@@ -1,6 +1,6 @@
 'use strict';
 
-var format = require('../chunks/format-CcfR6-Jx.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
 var components_studioAssets = require('./studio-assets.cjs');
 var components_studioExport = require('./studio-export.cjs');
 

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_pagination = require('../chunks/pagination-BH2ngIJB.cjs');
+var widgets_pagination = require('../chunks/pagination-D4cxgbsQ.cjs');
 
 
 

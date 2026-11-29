@@ -35,6 +35,11 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Dependency audit (blocking on high / critical runtime advisories; dev dependencies reported)
+        if: matrix.node == 22
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm audit --audit-level=high || echo "::warning title=npm audit::dev dependencies have high / critical advisories — run npm audit"
       - run: npm run typecheck
       - run: npm run build
       - run: npm test

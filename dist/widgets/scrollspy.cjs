@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var uiBlocks = require('../chunks/ui-blocks-DKqRP2UQ.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var uiBlocks = require('../chunks/ui-blocks-Cv8dJOqj.cjs');
 
 function defineScrollspy(tag = 'usa-scrollspy') {
     const ctor = base.defineElement(tag, Base => class Scrollspy extends Base {

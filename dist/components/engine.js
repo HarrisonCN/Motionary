@@ -1,5 +1,5 @@
-import { h as onClockChange, i as setClock, j as getClock, p as prefersReducedMotion, e as animateWithMotion } from '../chunks/base-SPDwWyB1.js';
-export { t as trackAnimation } from '../chunks/base-SPDwWyB1.js';
+import { h as onClockChange, i as setClock, j as getClock, p as prefersReducedMotion, e as animateWithMotion } from '../chunks/base-CyfWSCZg.js';
+export { t as trackAnimation } from '../chunks/base-CyfWSCZg.js';
 
 /**
  * `motionary/engine` (= `motionary/components/engine`, 8.0) — the unified

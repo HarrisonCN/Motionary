@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_globe = require('../chunks/globe-BMVmAz1A.cjs');
+var widgets_globe = require('../chunks/globe-PjMxheLu.cjs');
 
 
 

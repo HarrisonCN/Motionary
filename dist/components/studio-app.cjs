@@ -1,10 +1,10 @@
 'use strict';
 
 var components_studio = require('./studio.cjs');
-var format = require('../chunks/format-CcfR6-Jx.cjs');
-var history = require('../chunks/history-rim_8RCX.cjs');
-require('../chunks/ease-HwYZnZat.cjs');
-var project = require('../chunks/project-DIZ0UqvG.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
+var history = require('../chunks/history-Dkrgvpt9.cjs');
+require('../chunks/ease-D4hrCgB2.cjs');
+var project = require('../chunks/project-B3_LiPss.cjs');
 
 /**
  * `motionary/studio/app` (= `motionary/components/studio-app`, 15.0) — Motion Studio 2.0: one call puts the 14.x

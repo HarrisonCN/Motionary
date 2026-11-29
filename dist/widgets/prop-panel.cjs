@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_propPanel = require('../chunks/prop-panel-CaR91ZOI.cjs');
+var widgets_propPanel = require('../chunks/prop-panel-yIeljAtu.cjs');
 
 
 

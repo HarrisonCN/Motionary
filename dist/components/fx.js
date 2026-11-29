@@ -1,7 +1,7 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { playEffect, bindEffect, EFFECT_TRIGGERS, registerEffects } from '../chunks/registry-DmYdTtl4.js';
-export { EFFECT_KINDS, getEffect, hasEffect, listEffects, registerEffect } from '../chunks/registry-DmYdTtl4.js';
-import { B as BUILTIN_EFFECTS } from '../chunks/builtins-J8Y5msT6.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { playEffect, bindEffect, EFFECT_TRIGGERS, registerEffects } from '../chunks/registry-Cpusfm3q.js';
+export { EFFECT_KINDS, getEffect, hasEffect, listEffects, registerEffect } from '../chunks/registry-Cpusfm3q.js';
+import { B as BUILTIN_EFFECTS } from '../chunks/builtins-DS_t58ho.js';
 
 function defineFx(tag = 'usa-fx') {
     return defineElement(tag, (Base) => class UsaFx extends Base {

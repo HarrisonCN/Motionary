@@ -1,6 +1,6 @@
-import { getEffect, registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { p as prefersReducedMotion } from '../chunks/base-SPDwWyB1.js';
-import { b as origin, a as all } from '../chunks/shared-CkKHWrtJ.js';
+import { getEffect, registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { p as prefersReducedMotion } from '../chunks/base-CyfWSCZg.js';
+import { b as origin, a as all } from '../chunks/shared-BMKOydGM.js';
 
 const fade = (el, ctx, out) => ctx.animate(el, out ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: out ? 'forwards' : 'none' });
 const isOut = (o) => o.mode === 'out';
@@ -222,7 +222,7 @@ async function pageTransition(update, effect = 'ripple-dissolve', options = {}, 
     await update();
     const el = target || document.body.firstElementChild;
     if (el && def) {
-        const { playEffect } = await import('../chunks/registry-DmYdTtl4.js');
+        const { playEffect } = await import('../chunks/registry-Cpusfm3q.js');
         await playEffect(el, effect, { ...options, mode: 'in' });
     }
 }

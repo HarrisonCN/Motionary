@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var partsKit = require('../chunks/parts-kit-ChjBuIN0.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var partsKit = require('../chunks/parts-kit-Iyat7uvf.cjs');
 
 function defineInfiniteScroll(tag = 'usa-infinite-scroll') {
     const ctor = base.defineElement(tag, Base => class InfiniteScroll extends Base {

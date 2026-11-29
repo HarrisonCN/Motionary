@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
 
 /**
  * `motionary/runtime/format-scene` (10.7) — the versioned scene format

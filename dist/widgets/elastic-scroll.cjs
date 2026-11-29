@@ -1,11 +1,11 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var microKit16 = require('../chunks/micro-kit-16-QpCvprq4.cjs');
-var spring = require('../chunks/spring-DoapHVAk.cjs');
-var dampedKit18 = require('../chunks/damped-kit-18-CIpj0Cyz.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
+var spring = require('../chunks/spring-DBfvaO3n.cjs');
+var dampedKit18 = require('../chunks/damped-kit-18-C7L9pNgz.cjs');
 
 const IOS = () => typeof navigator !== 'undefined' && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 function defineElasticScroll(tag = 'usa-elastic-scroll') {

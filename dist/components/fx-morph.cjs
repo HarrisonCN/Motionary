@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
-var shared = require('../chunks/shared-jkgRH-Hx.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
+var shared = require('../chunks/shared-B3lH96XQ.cjs');
 
 const NS = 'http://www.w3.org/2000/svg';
 const raf = (f) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(f) : 0);

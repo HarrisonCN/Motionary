@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_tagCloud = require('../chunks/tag-cloud-BCnbjBD0.cjs');
+var widgets_tagCloud = require('../chunks/tag-cloud-DOzHJF5g.cjs');
 
 
 

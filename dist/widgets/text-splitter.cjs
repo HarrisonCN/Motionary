@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var runtimeLink = require('../chunks/runtime-link-knRKz3xu.cjs');
-var registry = require('../chunks/registry-DtrFPep7.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var runtimeLink = require('../chunks/runtime-link-ZEopzPqI.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
 
 var css = "usa-text-splitter{display:block;max-width:100%}usa-text-splitter .usa-split-word{white-space:nowrap}usa-text-splitter .usa-split-char,usa-text-splitter .usa-split-word,usa-text-splitter .usa-split-line{will-change:transform,opacity}usa-text-splitter .usa-rt-missing{margin:0 0 8px;padding:8px;border-radius:8px;background:#fef2f2;color:#991b1b;font:11px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}";
 

@@ -1,12 +1,12 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var kit = require('../chunks/kit-CujTUbPK.cjs');
-var kit12 = require('../chunks/kit-12-B4H_NaC_.cjs');
-var kit15 = require('../chunks/kit-15-D1Ovwhys.cjs');
-var uiKit15 = require('../chunks/ui-kit-15-D2S59TJU.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var kit = require('../chunks/kit-CQHL2NRT.cjs');
+var kit12 = require('../chunks/kit-12-AciliMoc.cjs');
+var kit15 = require('../chunks/kit-15-MEzLrdpE.cjs');
+var uiKit15 = require('../chunks/ui-kit-15-C728wd1l.cjs');
 
 function defineColorSwatches(tag = 'usa-color-swatches') {
     const ctor = base.defineElement(tag, Base => class ColorSwatches extends Base {

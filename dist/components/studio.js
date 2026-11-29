@@ -1,11 +1,11 @@
 import { createStudioCanvas } from './studio-canvas.js';
-import { h as historyKeyAction, e as setKeyframeEasing, s as setKeyframeProps, r as removeKeyframes, a as addKeyframe, u as updateLayers, f as addLayer, g as copyKeyframes, i as shiftKeyframes, j as editableKeyframes, p as pasteKeyframes } from '../chunks/history-C-nky56A.js';
-import { c as createTimelinePreview, s as sampleTimelineDoc } from '../chunks/preview-BNOUoHr9.js';
-import { t as timelineDocToScene } from '../chunks/scene-COP9gX_F.js';
-import { f as isLayerLocked, a as timelineDocDuration } from '../chunks/format-C6AKrjTW.js';
-import { p as parseBezier, C as CURVE_PRESETS, a as parseStudioProject, s as serializeStudioProject, b as sampleFrames, c as springParams, d as springBezier, e as bezierEasing, f as frameTime } from '../chunks/project-D8KHFDHI.js';
-export { S as STUDIO_PROJECT_FORMAT, g as STUDIO_PROJECT_VERSION, h as cleanUiState } from '../chunks/project-D8KHFDHI.js';
-import { s as sceneV2ToFlatV3 } from '../chunks/v3-read-BqgIjLQP.js';
+import { h as historyKeyAction, e as setKeyframeEasing, s as setKeyframeProps, r as removeKeyframes, a as addKeyframe, u as updateLayers, f as addLayer, g as copyKeyframes, i as shiftKeyframes, j as editableKeyframes, p as pasteKeyframes } from '../chunks/history-BMrPFP_2.js';
+import { c as createTimelinePreview, s as sampleTimelineDoc } from '../chunks/preview-BkBqVWbT.js';
+import { t as timelineDocToScene } from '../chunks/scene-D1p91hJJ.js';
+import { f as isLayerLocked, a as timelineDocDuration } from '../chunks/format-BGXELuhk.js';
+import { p as parseBezier, C as CURVE_PRESETS, a as parseStudioProject, s as serializeStudioProject, b as sampleFrames, c as springParams, d as springBezier, e as bezierEasing, f as frameTime } from '../chunks/project--VRyaEli.js';
+export { S as STUDIO_PROJECT_FORMAT, g as STUDIO_PROJECT_VERSION, h as cleanUiState } from '../chunks/project--VRyaEli.js';
+import { s as sceneV2ToFlatV3 } from '../chunks/v3-read-vLkSI8Wu.js';
 
 /**
  * motionary/studio (14.4) — Motion Studio 1.0: a timeline UI over the 13.6 timeline editor model, composed with the

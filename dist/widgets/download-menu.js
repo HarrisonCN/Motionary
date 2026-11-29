@@ -1,5 +1,5 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 
 var css = ":is(usa-download-menu,mo-download-menu){display:inline-block}:is(usa-download-menu,mo-download-menu) summary{cursor:pointer;border:1px solid currentColor;border-radius:.5em;padding:.55em .9em}:is(usa-download-menu,mo-download-menu) a{display:block;padding:.45em .9em;color:inherit}";
 

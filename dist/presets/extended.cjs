@@ -1,6 +1,6 @@
 'use strict';
 
-var presets = require('../chunks/presets-CUHys3sK.cjs');
+var presets = require('../chunks/presets-DxTE78sH.cjs');
 
 const EXTENDED_PRESETS = {
     // Fade

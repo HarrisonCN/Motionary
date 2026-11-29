@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_subscribe = require('../chunks/subscribe-TcPIBfdP.cjs');
+var widgets_subscribe = require('../chunks/subscribe-Dld_RdWa.cjs');
 
 
 

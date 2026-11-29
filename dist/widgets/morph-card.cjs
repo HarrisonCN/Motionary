@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_morphCard = require('../chunks/morph-card-DlOkzOOo.cjs');
+var widgets_morphCard = require('../chunks/morph-card-H-pnWEZ4.cjs');
 
 
 

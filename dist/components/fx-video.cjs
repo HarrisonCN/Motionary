@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 /** Scroll progress of `el` through the viewport: 0 entering at the bottom → 1 leaving at the top (9.4). */
 function scrollProgress(el) {

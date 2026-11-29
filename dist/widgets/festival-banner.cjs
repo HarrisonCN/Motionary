@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_festivalBanner = require('../chunks/festival-banner-DOMDAkz8.cjs');
+var widgets_festivalBanner = require('../chunks/festival-banner-Bt17Zp0y.cjs');
 
 
 

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_zoomLens = require('../chunks/zoom-lens-Vld6GmgE.cjs');
+var widgets_zoomLens = require('../chunks/zoom-lens-BGR_M3xS.cjs');
 
 
 

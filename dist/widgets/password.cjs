@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var formCraft = require('../chunks/form-craft-i3CaepYO.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var formCraft = require('../chunks/form-craft-kEFGgAXb.cjs');
 
 function definePassword(tag = 'usa-password') {
     const ctor = base.defineElement(tag, Base => class Password extends Base {

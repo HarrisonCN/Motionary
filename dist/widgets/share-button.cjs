@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_shareButton = require('../chunks/share-button-30Bq0Fao.cjs');
+var widgets_shareButton = require('../chunks/share-button-B_XiIJU2.cjs');
 
 
 

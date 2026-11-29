@@ -1,7 +1,7 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var indexTags = require('../chunks/index-tags-hLIF2Clq.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var indexTags = require('../chunks/index-tags-B5-di3wJ.cjs');
 
 /**
  * 4.9 — the 5.0 modern-browser baseline. `baselineReport()` lists which

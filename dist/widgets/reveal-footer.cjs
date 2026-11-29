@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_revealFooter = require('../chunks/reveal-footer-BvjeDtHz.cjs');
+var widgets_revealFooter = require('../chunks/reveal-footer-CQzB-bEF.cjs');
 
 
 

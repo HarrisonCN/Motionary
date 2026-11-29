@@ -1,6 +1,6 @@
 'use strict';
 
-var components_fxGpu = require('../chunks/gpu-B7egA-fl.cjs');
+var components_fxGpu = require('../chunks/gpu-ChugQvxX.cjs');
 var components_fxText = require('./fx-text.cjs');
 var components_fxLight = require('./fx-light.cjs');
 var components_fx3d = require('./fx-3d.cjs');

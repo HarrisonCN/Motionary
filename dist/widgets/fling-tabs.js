@@ -1,10 +1,10 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DrJflWG2.js';
-import { d as dampedAt, p as pageAfter } from '../chunks/damped-kit-18-ykWuNSDE.js';
-import { h as frameOnce } from '../chunks/fling-kit-19-Q_8uCj02.js';
-import { v as css, i as indicatorAt } from '../chunks/snap-kit-20-0ruReijY.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { d as dampedAt, p as pageAfter } from '../chunks/damped-kit-18-B4ETFWbu.js';
+import { h as frameOnce } from '../chunks/fling-kit-19-BgzHSLmT.js';
+import { v as css, i as indicatorAt } from '../chunks/snap-kit-20-BlqBMzrF.js';
 
 function defineFlingTabs(tag = 'usa-fling-tabs') {
     const ctor = defineElement(tag, (Base) => class FlingTabs extends Base {

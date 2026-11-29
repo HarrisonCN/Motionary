@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_commentThread = require('../chunks/comment-thread-BHsD8J70.cjs');
+var widgets_commentThread = require('../chunks/comment-thread-MW9GLlqk.cjs');
 
 
 

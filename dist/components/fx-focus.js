@@ -1,4 +1,4 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 function overlay(el, z = 1) {

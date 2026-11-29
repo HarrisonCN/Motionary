@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-C3HvF5ae.js';
+import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-DXaw6pZe.js';
 
 /**
  * `motionary/runtime/drag-snap` (10.8) — pointer drag with inertia and snap

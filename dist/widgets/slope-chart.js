@@ -1,9 +1,9 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { l as list, a as formatNumber } from '../chunks/kit-DugHPVcq.js';
-import { s as signedNumbers, k as spreadLabels, g as relativeChange } from '../chunks/kit-15-gywnm88n.js';
-import { c as css } from '../chunks/data-kit-15-BWDqo1L6.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { l as list, a as formatNumber } from '../chunks/kit-BJWYhDYy.js';
+import { s as signedNumbers, k as spreadLabels, g as relativeChange } from '../chunks/kit-15-BPl3SCSQ.js';
+import { c as css } from '../chunks/data-kit-15-nP1asY4w.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function defineSlopeChart(tag = 'usa-slope-chart') {

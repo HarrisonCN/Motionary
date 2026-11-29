@@ -1,5 +1,5 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
-import { g as getTicker } from '../chunks/ticker-cUbi6elg.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
+import { g as getTicker } from '../chunks/ticker-DKJNxwYJ.js';
 
 /**
  * `motionary/runtime/scroll` (10.2) — scroll-linked scenes, an original

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_donutChart = require('../chunks/donut-chart-C0aB3gHH.cjs');
+var widgets_donutChart = require('../chunks/donut-chart-Cw_sLg5F.cjs');
 
 
 

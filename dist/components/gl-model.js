@@ -1,6 +1,6 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { r as runtimeModule } from '../chunks/runtime-link-BQOcEOVq.js';
-import { c as css, d as defineGlScene } from '../chunks/gl-scene-CtZNwRjs.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { r as runtimeModule } from '../chunks/runtime-link-4mC78GH_.js';
+import { c as css, d as defineGlScene } from '../chunks/gl-scene-Ct0X-rId.js';
 
 function defineGlModel(tag = 'usa-gl-model') {
     return defineElement(tag, () => {

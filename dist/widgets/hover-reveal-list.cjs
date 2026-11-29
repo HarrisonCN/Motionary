@@ -1,11 +1,11 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var spring = require('../chunks/spring-DoapHVAk.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var kit = require('../chunks/kit-CujTUbPK.cjs');
-var motionSurfaces = require('../chunks/motion-surfaces-BSXtpQ2Z.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var spring = require('../chunks/spring-DBfvaO3n.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var kit = require('../chunks/kit-CQHL2NRT.cjs');
+var motionSurfaces = require('../chunks/motion-surfaces-Dy6O4prY.cjs');
 
 function defineHoverRevealList(tag = 'usa-hover-reveal-list') {
     const ctor = base.defineElement(tag, Base => class HoverRevealList extends Base {

@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
-var tween = require('../chunks/tween-D1_evnJE.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
+var tween = require('../chunks/tween-sna5AOG8.cjs');
 
 /**
  * `motionary/runtime/format-sprite` (10.3) — sprite sheets and image

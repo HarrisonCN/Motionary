@@ -1,10 +1,10 @@
 'use strict';
 
 var components_studioCanvas = require('./studio-canvas.cjs');
-var v2 = require('../chunks/v2-Z2M3Ef0Y.cjs');
+var v2 = require('../chunks/v2-B96SzLiK.cjs');
 var components_ai = require('./ai.cjs');
-var preview = require('../chunks/preview-DGpXA2hJ.cjs');
-var format = require('../chunks/format-CcfR6-Jx.cjs');
+var preview = require('../chunks/preview-BJclhf-B.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
 
 /**
  * 14.6 AI Studio assistant 2.0 — `motionary/studio/ai` (= `motionary/components/studio-ai`).

@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
-var tween = require('../chunks/tween-D1_evnJE.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
+var tween = require('../chunks/tween-sna5AOG8.cjs');
 
 const ALLOWED = /*#__PURE__*/ new Set(['time', 'value', 'thisComp', 'thisLayer', 'thisProperty', 'Math', 'wiggle', 'loopOut', 'loopIn', 'loopOutDuration', 'loopInDuration', 'linear', 'ease', 'easeIn', 'easeOut', 'clamp', 'valueAtTime', 'framesToTime', 'timeToFrames', 'degreesToRadians', 'radiansToDegrees', 'add', 'sub', 'mul', 'div', 'length', 'true', 'false', '$bm_rt', 'index']);
 function lex(src) {

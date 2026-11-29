@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var spring = require('../chunks/spring-DoapHVAk.cjs');
-var variants = require('../chunks/variants-OGnKHKwT.cjs');
-var viewport = require('../chunks/viewport-EFYGqMNa.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var spring = require('../chunks/spring-DBfvaO3n.cjs');
+var variants = require('../chunks/variants-WrlhzuSf.cjs');
+var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {

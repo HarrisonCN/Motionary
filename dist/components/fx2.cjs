@@ -1,7 +1,7 @@
 'use strict';
 
-var manifest = require('../chunks/manifest-DWZv7bHQ.cjs');
-var components_fxGpu = require('../chunks/gpu-B7egA-fl.cjs');
+var manifest = require('../chunks/manifest-CiMPKZ-e.cjs');
+var components_fxGpu = require('../chunks/gpu-ChugQvxX.cjs');
 var components_fxText = require('./fx-text.cjs');
 var components_fxLight = require('./fx-light.cjs');
 var components_fx3d = require('./fx-3d.cjs');
@@ -35,7 +35,7 @@ var components_fxPerf = require('./fx-perf.cjs');
 var components_fxHover = require('./fx-hover.cjs');
 var components_fxMatter = require('./fx-matter.cjs');
 var components_fxDraw = require('./fx-draw.cjs');
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** The 6.x effect packs by name. */
 const EFFECT_PACKS = {

@@ -1,5 +1,5 @@
-import { e as TimelineDocError } from '../chunks/format-C6AKrjTW.js';
-import { a as parseStudioProject, s as serializeStudioProject } from '../chunks/project-D8KHFDHI.js';
+import { e as TimelineDocError } from '../chunks/format-BGXELuhk.js';
+import { a as parseStudioProject, s as serializeStudioProject } from '../chunks/project--VRyaEli.js';
 
 /**
  * 14.5 project & asset workflow (`motionary/studio/assets`): image, SVG, font, video and audio references in a Studio

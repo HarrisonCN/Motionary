@@ -1,4 +1,4 @@
-import { c as registerPresets } from '../chunks/presets-BYBVJVeP.js';
+import { c as registerPresets } from '../chunks/presets-mzO79IaH.js';
 
 const EXTENDED_PRESETS = {
     // Fade

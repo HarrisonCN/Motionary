@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_pageFlip = require('../chunks/page-flip-QXGJ1FV5.cjs');
+var widgets_pageFlip = require('../chunks/page-flip-DKItifRV.cjs');
 
 
 

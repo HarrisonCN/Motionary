@@ -1,4 +1,4 @@
-import { c as configureComponents, M as MOTION_SENSITIVITY_LEVELS } from '../chunks/base-SPDwWyB1.js';
+import { c as configureComponents, M as MOTION_SENSITIVITY_LEVELS } from '../chunks/base-CyfWSCZg.js';
 
 /**
  * motionary/components/bridge — native shell bridges (4.7).

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_voiceButton = require('../chunks/voice-button-CjB9Skfp.cjs');
+var widgets_voiceButton = require('../chunks/voice-button-DjzT1exA.cjs');
 
 
 

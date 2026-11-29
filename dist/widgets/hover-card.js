@@ -1,7 +1,7 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { u as uniqueId } from '../chunks/moments-Cg_NlOYG.js';
-import { c as css } from '../chunks/ui-kit-15--UZAZBHt.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { u as uniqueId } from '../chunks/moments-D6R8lJM9.js';
+import { c as css } from '../chunks/ui-kit-15-C2QdYJkK.js';
 
 function defineHoverCard(tag = 'usa-hover-card') {
     const ctor = defineElement(tag, Base => class HoverCard extends Base {

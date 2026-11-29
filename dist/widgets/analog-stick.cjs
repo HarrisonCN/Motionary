@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_analogStick = require('../chunks/analog-stick-BjHCsEpF.cjs');
+var widgets_analogStick = require('../chunks/analog-stick-A258kDBV.cjs');
 
 
 

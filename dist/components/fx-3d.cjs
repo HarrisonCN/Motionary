@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
-var shared = require('../chunks/shared-jkgRH-Hx.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
+var shared = require('../chunks/shared-B3lH96XQ.cjs');
 var components_fxLight = require('./fx-light.cjs');
 
 /**
