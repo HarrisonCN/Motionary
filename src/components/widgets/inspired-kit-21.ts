@@ -142,7 +142,9 @@ export function asciiFrame(sample: (u: number, v: number) => number, cols: numbe
 
 /** Relative brightness (0–1) of an 8-bit RGBA pixel; transparent pixels count as empty. */
 export function pixelLuma(r: number, g: number, b: number, a = 255): number {
-  return clamp(((0.2126 * fin(r, 0) + 0.7152 * fin(g, 0) + 0.0722 * fin(b, 0)) / 255) * (clamp(fin(a, 255), 0, 255) / 255), 0, 1);
+  const l = ((0.2126 * fin(r, 0) + 0.7152 * fin(g, 0) + 0.0722 * fin(b, 0)) / 255) * (clamp(fin(a, 255), 0, 255) / 255);
+  // 4 decimals: the weights do not add up to exactly 1 in floating point (white would read 0.9999999999999999)
+  return clamp(Math.round(l * 10000) / 10000, 0, 1);
 }
 
 /* ---------------------------------------------------------------- dither */
