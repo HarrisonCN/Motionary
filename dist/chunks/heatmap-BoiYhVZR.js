@@ -134,4 +134,4 @@ function defineHeatmap(tag = 'usa-heatmap') {
 }
 
 export { defineHeatmap as d, heatLevel as h };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/heatmap-BoiYhVZR.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/heatmap-BoiYhVZR.js.map

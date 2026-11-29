@@ -129,4 +129,4 @@ function defineRippleGrid(tag = 'usa-ripple-grid') {
 
 exports.defineRippleGrid = defineRippleGrid;
 exports.rippleAt = rippleAt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/ripple-grid-Ci-NsXaE.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/ripple-grid-Ci-NsXaE.cjs.map

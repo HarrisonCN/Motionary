@@ -11,4 +11,4 @@ function registerFormCascade() {
 }
 
 export { effect, registerFormCascade as register, registerFormCascade };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/effects/form-cascade.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/form-cascade.js.map

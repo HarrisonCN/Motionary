@@ -228,4 +228,4 @@ function defineFlingTabs(tag = 'usa-fling-tabs') {
 }
 
 export { defineFlingTabs };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/fling-tabs.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/fling-tabs.js.map

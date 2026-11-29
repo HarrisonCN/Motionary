@@ -1,2 +1,2 @@
 export { d as defineColorPicker } from '../chunks/color-picker-B7G6yYU3.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/color-picker.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/color-picker.js.map

@@ -5,4 +5,4 @@ var widgets_downloadButton = require('../chunks/download-button-OmsvAX5E.cjs');
 
 
 exports.defineDownloadButton = widgets_downloadButton.defineDownloadButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/download-button.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/download-button.cjs.map

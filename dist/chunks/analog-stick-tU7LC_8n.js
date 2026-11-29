@@ -139,4 +139,4 @@ function defineAnalogStick(tag = 'usa-analog-stick') {
 }
 
 export { deadZone as a, defineAnalogStick as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/analog-stick-tU7LC_8n.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/analog-stick-tU7LC_8n.js.map

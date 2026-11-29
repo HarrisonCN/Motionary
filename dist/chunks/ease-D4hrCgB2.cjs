@@ -91,4 +91,4 @@ exports.EASES = EASES;
 exports.cubicBezier = cubicBezier;
 exports.parseEase = parseEase;
 exports.steps = steps;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/ease-D4hrCgB2.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/ease-D4hrCgB2.cjs.map

@@ -207,4 +207,4 @@ function defineLineChart(tag = 'usa-line-chart') {
 
 exports.defineLineChart = defineLineChart;
 exports.parseSeries = parseSeries;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/line-chart-DKDJtiKR.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/line-chart-DKDJtiKR.cjs.map

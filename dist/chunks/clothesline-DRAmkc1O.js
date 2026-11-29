@@ -157,4 +157,4 @@ function defineClothesline(tag = 'usa-clothesline') {
 }
 
 export { swingStep as a, defineClothesline as d, sagAt as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/clothesline-DRAmkc1O.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/clothesline-DRAmkc1O.js.map

@@ -76,4 +76,4 @@ function defineScrollVelocity(tag = 'usa-scroll-velocity') {
 
 exports.defineScrollVelocity = defineScrollVelocity;
 exports.velocityAmount = velocityAmount;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/scroll-velocity-Dt5Q1yCk.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/scroll-velocity-Dt5Q1yCk.cjs.map

@@ -92,4 +92,4 @@ function defineCountdown(tag = 'usa-countdown') {
 }
 
 export { defineCountdown as d, splitTime as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/countdown-Bc2KlK9L.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/countdown-Bc2KlK9L.js.map

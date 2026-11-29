@@ -5,4 +5,4 @@ var widgets_productGallery = require('../chunks/product-gallery-DsFtqPvF.cjs');
 
 
 exports.defineProductGallery = widgets_productGallery.defineProductGallery;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/product-gallery.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/product-gallery.cjs.map

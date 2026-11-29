@@ -13,4 +13,4 @@ function categoryForTag(tag) {
 }
 
 exports.categoryForTag = categoryForTag;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/category-for-tag-hISuGuYY.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/category-for-tag-hISuGuYY.cjs.map

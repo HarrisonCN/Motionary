@@ -38,4 +38,4 @@ function defineDownloadMenu(tag = 'usa-download-menu') {
 }
 
 exports.defineDownloadMenu = defineDownloadMenu;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/download-menu.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/download-menu.cjs.map

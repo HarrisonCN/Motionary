@@ -66,4 +66,4 @@ function defineScrollBg(tag = 'usa-scroll-bg') {
 }
 
 export { defineScrollBg as d, sectionAt as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/chunks/scroll-bg-CHaqINoF.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/scroll-bg-CHaqINoF.js.map

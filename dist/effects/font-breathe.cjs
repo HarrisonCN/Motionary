@@ -15,4 +15,4 @@ function registerFontBreathe() {
 exports.effect = effect;
 exports.register = registerFontBreathe;
 exports.registerFontBreathe = registerFontBreathe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/effects/font-breathe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/font-breathe.cjs.map

@@ -15,4 +15,4 @@ function registerHighlightSweep() {
 exports.effect = effect;
 exports.register = registerHighlightSweep;
 exports.registerHighlightSweep = registerHighlightSweep;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/effects/highlight-sweep.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/highlight-sweep.cjs.map

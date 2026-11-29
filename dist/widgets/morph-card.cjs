@@ -5,4 +5,4 @@ var widgets_morphCard = require('../chunks/morph-card-H-pnWEZ4.cjs');
 
 
 exports.defineMorphCard = widgets_morphCard.defineMorphCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/morph-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/morph-card.cjs.map

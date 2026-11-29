@@ -15,4 +15,4 @@ function registerShatter() {
 exports.effect = effect;
 exports.register = registerShatter;
 exports.registerShatter = registerShatter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/effects/shatter.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/shatter.cjs.map

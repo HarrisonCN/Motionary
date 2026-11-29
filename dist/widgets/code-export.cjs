@@ -5,4 +5,4 @@ var widgets_codeExport = require('../chunks/code-export-Ca5GV4nz.cjs');
 
 
 exports.defineCodeExport = widgets_codeExport.defineCodeExport;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/code-export.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/code-export.cjs.map

@@ -211,4 +211,4 @@ function defineSpringSheet(tag = 'usa-spring-sheet') {
 }
 
 exports.defineSpringSheet = defineSpringSheet;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/spring-sheet.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/spring-sheet.cjs.map

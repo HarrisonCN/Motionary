@@ -115,4 +115,4 @@ function defineTerminal(tag = 'usa-terminal') {
 }
 
 export { defineTerminal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/terminal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/terminal.js.map
