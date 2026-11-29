@@ -3653,6 +3653,14 @@ interface LegacyAttributes {
         links?: string | boolean | number;
         selector?: string | boolean | number;
     };
+    'usa-scatter-field': {
+        columns?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        plain?: string | boolean | number;
+        radius?: string | boolean | number;
+        strength?: string | boolean | number;
+    };
     'usa-scene': {
         autoplay?: string | boolean | number;
         camera?: string | boolean | number;
@@ -5510,6 +5518,9 @@ interface LegacyEvents {
     'usa-route-transition': {
         'usa:navigate': CustomEvent<any>;
         'usa:navigated': CustomEvent<any>;
+    };
+    'usa-scatter-field': {
+        'usa:scatter': CustomEvent<any>;
     };
     'usa-scene': {
         'usa:shot': CustomEvent<any>;

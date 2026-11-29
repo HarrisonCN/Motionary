@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 17.21 force parts: `mo-scatter-field`, a grid of items (icons, emoji, images) that flee the pointer as it passes and burst outward from a tap, each pulled back home by its own damped spring with a soft overshoot and a small tilt, registered with `defineWidgets('17.21')`. Items keep their links and buttons; the field is a focusable group and Enter / Space scatters it from the centre; `scatter(x, y)` sends a shock wave from any point and `usa:scatter` reports it. Attributes `columns`, `radius`, `strength`, `plain`, `label`, `haptics`. Under reduced motion the items stay in place. The pure helpers `scatterColumns`, `repelOffset`, `shockKick`, `settleStep`, `bodyAtRest`, `scatterTilt` and `SCATTER_MAX_COLUMNS` are exported from `motionary/components/widgets`. Demo: `showcase/force.html` (linked from the home page) and a Store card.
 ## [17.20.0] - 2026-11-29 — Snap parts
 
 - Release: 17.18.0 was prepared on main (#215) but never tagged or published, so 17.20.0 is the first release after 17.17.0 and ships the 17.18, 17.19 and 17.20 parts below and under 17.18.0.

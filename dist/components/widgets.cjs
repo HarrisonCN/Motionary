@@ -167,6 +167,7 @@ var widgets_springGrid = require('../widgets/spring-grid.cjs');
 var widgets_chatHead = require('../widgets/chat-head.cjs');
 var widgets_flingTabs = require('../widgets/fling-tabs.cjs');
 var widgets_swingSign = require('../widgets/swing-sign.cjs');
+var widgets_scatterField = require('../chunks/scatter-field-CpdE2U-k.cjs');
 var widgets_squishStepper = require('../widgets/squish-stepper.cjs');
 var widgets_analogStick = require('../chunks/analog-stick-A258kDBV.cjs');
 var widgets_transferButton = require('../widgets/transfer-button.cjs');
@@ -822,6 +823,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
+    '17.21': { 'usa-scatter-field': widgets_scatterField.defineScatterField },
     '17.20': { 'usa-fling-ruler': widgets_flingRuler.defineFlingRuler, 'usa-fling-dial': widgets_flingDial.defineFlingDial, 'usa-spring-grid': widgets_springGrid.defineSpringGrid, 'usa-chat-head': widgets_chatHead.defineChatHead, 'usa-fling-tabs': widgets_flingTabs.defineFlingTabs, 'usa-swing-sign': widgets_swingSign.defineSwingSign },
     '17.19': { 'usa-spring-pip': widgets_springPip.defineSpringPip, 'usa-spring-island': widgets_springIsland.defineSpringIsland, 'usa-spring-peek': widgets_springPeek.defineSpringPeek, 'usa-spring-scrollbar': widgets_springScrollbar.defineSpringScrollbar, 'usa-slide-confirm': widgets_slideConfirm.defineSlideConfirm, 'usa-spring-chain': widgets_springChain.defineSpringChain, 'usa-fling-marquee': widgets_flingMarquee.defineFlingMarquee },
     '17.18': { 'usa-spring-collapse': widgets_springCollapse.defineSpringCollapse, 'usa-read-more': widgets_readMore.defineReadMore, 'usa-spring-sheet': widgets_springSheet.defineSpringSheet, 'usa-spring-pager': widgets_springPager.defineSpringPager, 'usa-elastic-scroll': widgets_elasticScroll.defineElasticScroll, 'usa-spring-stack': widgets_springStack.defineSpringStack },
@@ -1096,6 +1098,14 @@ exports.defineSpringGrid = widgets_springGrid.defineSpringGrid;
 exports.defineChatHead = widgets_chatHead.defineChatHead;
 exports.defineFlingTabs = widgets_flingTabs.defineFlingTabs;
 exports.defineSwingSign = widgets_swingSign.defineSwingSign;
+exports.SCATTER_MAX_COLUMNS = widgets_scatterField.SCATTER_MAX_COLUMNS;
+exports.bodyAtRest = widgets_scatterField.bodyAtRest;
+exports.defineScatterField = widgets_scatterField.defineScatterField;
+exports.repelOffset = widgets_scatterField.repelOffset;
+exports.scatterColumns = widgets_scatterField.scatterColumns;
+exports.scatterTilt = widgets_scatterField.scatterTilt;
+exports.settleStep = widgets_scatterField.settleStep;
+exports.shockKick = widgets_scatterField.shockKick;
 exports.defineSquishStepper = widgets_squishStepper.defineSquishStepper;
 exports.deadZone = widgets_analogStick.deadZone;
 exports.defineAnalogStick = widgets_analogStick.defineAnalogStick;
