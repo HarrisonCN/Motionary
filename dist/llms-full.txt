@@ -696,6 +696,20 @@ A slim bar that rolls between messages, pauses on hover or focus and can be dism
 <mo-announcement-bar dismissible><span>New: 21 components</span><a href="#">Read the changelog</a></mo-announcement-bar>
 ```
 
+### <mo-ascii-print> (legacy <usa-ascii-print>) — ASCII print
+
+An image or a lit sphere drawn in characters, as an ASCII shader does, that prints itself in line by line behind a glowing print head, the freshest lines still flickering. Real text you can select and copy.
+
+- Import: `import { defineAsciiPrint } from 'motionary/components/widgets'; defineAsciiPrint();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `src`, `scene`, `cols`, `rows`, `ramp`, `invert`, `duration`, `trigger`, `paused`, `label`
+- Events: `usa:complete`
+- Methods: `print()`, `text()`
+
+```html
+<mo-ascii-print scene="orb" cols="56" label="A lit sphere in ASCII"></mo-ascii-print>
+```
+
 ### <mo-audio> (legacy <usa-audio>) — Beat-triggered effects
 
 5.6: <usa-audio> renders a toggle (a user gesture starts Web Audio), detects beats and plays any registered effect on children with data-usa-beat="effect". JS: bindBeat(el, "pop"). Beats play nothing under reduced motion.
@@ -1503,6 +1517,20 @@ Explicit essential and optional choices; no cookies, storage or services are cha
 <mo-consent label="Your preferences"></mo-consent>
 ```
 
+### <mo-contents-island> (legacy <usa-contents-island>) — Contents island
+
+A floating island over long content with the section you are reading, a ring that fills as you read and the percentage. Tap it and it grows on a spring into the table of contents.
+
+- Import: `import { defineContentsIsland } from 'motionary/components/widgets'; defineContentsIsland();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `for`, `selector`, `label`, `expanded`, `fixed`, `placement`, `offset`, `feel`, `haptics`
+- Events: `usa:section`, `usa:toggle`
+- Methods: `toggle()`, `refresh()`
+
+```html
+<div id="island-demo" style="height:260px; overflow:auto; padding:0 16px; border-radius:16px; background:#f6f5f1"><mo-contents-island for="#island-demo" label="Contents"></mo-contents-island><h2 style="padding-top:64px">Getting started</h2><p style="height:220px">Scroll this box.</p><h2>Configuration</h2><p style="height:220px">The island shows the section.</p><h2>Deploying</h2><p style="height:220px">Tap it for the contents.</p></div>
+```
+
 ### <mo-context-menu> (legacy <usa-context-menu>) — Context menu
 
 Right-click, long press or the Menu key opens an ARIA menu that grows from the pointer.
@@ -1807,6 +1835,19 @@ The image bulges and splits into RGB around the pointer. Without WebGL (or a cro
 </usa-distort>
 ```
 
+### <mo-dither-gradient> (legacy <usa-dither-gradient>) — Dither gradient
+
+A gradient in only the colours you list, blended by an ordered (Bayer) dither of chunky pixels like 1-bit game art, drifting slowly. A background for cards and heroes; its children sit on top.
+
+- Import: `import { defineDitherGradient } from 'motionary/components/widgets'; defineDitherGradient();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `colors`, `shape`, `angle`, `pixel`, `matrix`, `speed`, `paused`, `label`
+- Methods: `redraw()`
+
+```html
+<mo-dither-gradient colors="#0d0b1f, #4b2bd6, #ff6a3d, #ffd9a0" angle="160" pixel="5" style="height:180px; display:grid; place-items:center; color:#fff"><strong>Dithered</strong></mo-dither-gradient>
+```
+
 ### <mo-dock> (legacy <usa-dock>) — macOS-style dock
 
 6.6: items magnify with a smooth cosine falloff as the pointer moves along the dock, neighbours make room, labels pop above the hovered item and a click bounces it. Keyboard focus magnifies too.
@@ -1998,6 +2039,19 @@ A sun slides behind a moon as the switch turns on; a native switch button undern
 
 ```html
 <mo-eclipse-toggle label="Night mode"></mo-eclipse-toggle>
+```
+
+### <mo-edge-glow> (legacy <usa-edge-glow>) — Edge glow
+
+A soft rim of turning colours around a card, a chat box or the whole screen that shows what a voice assistant is doing: it breathes with the mic level while listening, spins while thinking and pulses while speaking.
+
+- Import: `import { defineEdgeGlow } from 'motionary/components/widgets'; defineEdgeGlow();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `state`, `level`, `colors`, `fixed`, `label`
+- Events: `usa:change`
+
+```html
+<mo-edge-glow state="listening" level="0.4" label="Assistant" style="--usa-glow-radius:18px"><div style="padding:28px; border-radius:18px; background:#111; color:#fff">Ask me anything…</div></mo-edge-glow>
 ```
 
 ### <mo-elastic-accordion> (legacy <usa-elastic-accordion>) — Elastic accordion
@@ -2223,6 +2277,19 @@ Toggle chips that filter a list by data-tags; leaving items fade and the rest cl
 
 ```html
 <mo-filter-chips options="UI, Motion" multiple></mo-filter-chips><ul><li data-tags="UI">Sidebar</li><li data-tags="Motion">Path motion</li></ul>
+```
+
+### <mo-flashlight-tabs> (legacy <usa-flashlight-tabs>) — Flashlight tabs
+
+A dark tab bar lit by a flashlight that follows the pointer: the names stay dim until the light passes, the edge catches it, and it glides back to the chosen tab on a spring. A real tab list with arrow keys.
+
+- Import: `import { defineFlashlightTabs } from 'motionary/components/widgets'; defineFlashlightTabs();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `index`, `tabs`, `label`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-flashlight-tabs label="Sections"><div data-tab="Overview"><p>Move the pointer over the tabs.</p></div><div data-tab="Pricing"><p>The light follows it.</p></div><div data-tab="Changelog"><p>And glides back when it leaves.</p></div></mo-flashlight-tabs>
 ```
 
 ### <mo-flight-status> (legacy <usa-flight-status>) — Flight status
@@ -6267,6 +6334,20 @@ A password field whose four segments fill and change colour with strength.
 
 ```html
 <mo-strength-meter label="Password"></mo-strength-meter>
+```
+
+### <mo-stretch-dots> (legacy <usa-stretch-dots>) — Stretch dots
+
+Scroll indicators that stretch with the scroll: the dot of the slide in view grows into a pill while its neighbours shrink, continuously, so the dots move with your finger. Dots are buttons that scroll to their slide.
+
+- Import: `import { defineStretchDots } from 'motionary/components/widgets'; defineStretchDots();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `for`, `stretch`, `label`, `dot-label`, `haptics`
+- Events: `usa:change`
+- Methods: `go()`
+
+```html
+<mo-stretch-dots label="Gallery"><div style="height:140px; border-radius:16px; background:#c7d2fe"></div><div style="height:140px; border-radius:16px; background:#fbcfe8"></div><div style="height:140px; border-radius:16px; background:#bbf7d0"></div><div style="height:140px; border-radius:16px; background:#fde68a"></div><div style="height:140px; border-radius:16px; background:#bae6fd"></div></mo-stretch-dots>
 ```
 
 ### <mo-subscribe> (legacy <usa-subscribe>) — Newsletter sign-up
