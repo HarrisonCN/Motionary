@@ -1,6 +1,6 @@
 # Motionary 17.x 维护计划
 
-更新时间：2026-11-08。17.2.1 样式修复已随 [PR #177](https://github.com/HarrisonCN/Motionary/pull/177) 合并，提交 `548ea6be`，13 项检查通过。发布状态以 Release 为准。
+更新时间：2026-11-29。npm `latest` 为 17.17.0；main 上的 17.18.0 发布提交（[#215](https://github.com/HarrisonCN/Motionary/pull/215)）未打 tag、未发布，之后又合并了 17.20（[#216](https://github.com/HarrisonCN/Motionary/pull/216)），三批改为随 17.20.0 一起发布。发布状态以 Release 为准。
 本计划基于当前源码、测试、CI 和 [稳定性约定](stability.md)，替代旧计划中尚未执行的版本预测。
 版本号是目标范围；未合并、未发布的工作不标记为已发布。
 
@@ -24,7 +24,7 @@
 | M17-003 / 17.2 | 编辑、保存、迁移、重开和导出的一致性 | P1 | 复用 Scene v2/v3 与 Studio 工程语料，覆盖截断文件、未知版本、资源缺失和部分 AI 提案；校验失败工程不变，撤销恢复，支持子集的帧摘要一致，导出逐项报告损失 | 本轮验证多人保存、合并和重开。迁移与导出仍待验证 |
 | M17-004 / 17.3 | 与 Gateway 17.x 的可重复互通 | P1 | 固定双方 commit / package 版本；覆盖工具发现、版本校验、Scene v3、结构化编辑提案、requestId 溯源、取消及错误回传；人工接受之前零工程写入 | 待双方传输修复通过 |
 | M17-005 / 17.4（条件） | 现有组件的移动端与无障碍收尾 | P1 | 根据 M17-002/003 的证据修复键盘、缩放、reduced-motion 与触控问题；iOS VoiceOver / Android TalkBack / 强制颜色分别记录设备、系统、操作与结果；无真实设备时保留待验证 | 待实际测试条件 |
-| 持续维护 / 17.x patch | 依赖、文档和发布质量 | P2 | 审核依赖升级，生成文档一致，体积实测准确；保持 v16-lts 严重缺陷 / 安全修复策略；版本和发布状态一致 | 按需 |
+| 持续维护 / 17.x patch | 依赖、文档和发布质量 | P2 | 审核依赖升级，生成文档一致，体积实测准确；保持 v16-lts 严重缺陷 / 安全修复策略；版本和发布状态一致 | 2026-11-29 一轮见下方“依赖与发布维护（2026-11-29）” |
 
 ## M17-001 验收记录
 
@@ -72,6 +72,23 @@
 - 特效包 `motionary/fx/hover`：text-roll、image-swap、focus-reveal、grid-warp、googly-eyes。
 - `defineComponents()` / `defineWidgets()` 先启用 `mo-*`；单组件 / 分类入口保持原体积，需要时调用 `defineMoAliases()`。清单新增 `name`（`mo-*`），MCP 校验接受 `mo-*`，`mo-codemod tags` 批量改名。
 - 展示页：多选 → 复制为 AI 提示词 + 分享链接。
+
+## 依赖与发布维护（2026-11-29）
+
+- Dependabot：[#203](https://github.com/HarrisonCN/Motionary/pull/203)（scorecard-action 2.6.0）与
+  [#204](https://github.com/HarrisonCN/Motionary/pull/204)（11 个开发依赖，含 three 0.187、rollup 4.68、Playwright 1.65）
+  更新到最新 main 后全部检查通过再合并。
+- 关闭过期 PR：[#189](https://github.com/HarrisonCN/Motionary/pull/189)（17.3.1 已另行合入 `0834a1a31`，分支与 main
+  冲突约 1,200 个文件）与 [#188](https://github.com/HarrisonCN/Motionary/pull/188)（要更正的 README 段落已不存在）。
+- MCP `search_components`：#189 最后一个提交只部分进入 main，查询中间的 `mo-*` 标签不会映射（`menu mo-download-menu`
+  排在首位的是 `usa-menu`）。改为在词边界处替换所有 `mo-`，回归用例修复前失败、修复后通过。
+- 开发依赖安全公告：vitest 3.2.7 带入的 tinypool 1.1.1 有 critical（原型污染导致 RCE）；vitest 4 / 5 要求 Node 24 / 26，
+  与 CI 的 Node 20 / 22 矩阵不兼容，因此用 `overrides` 把 vitest 的 tinypool 固定到已修复的 2.2.0（支持 Node 20+），
+  完整单测 2,719 / 2,719 在修改前后都通过。其余可修复的传递依赖升到已修复版本：body-parser 2.4.0、zod 4.6.7（high），
+  hono 4.13.23、@hono/node-server、fast-uri 3.1.9、ip-address 10.7.7、qs、serialize-javascript 7.1.4、seroval 1.6.12（moderate）。
+  剩余 2 项 moderate 在 @vitest/mocker 3.x，只能随 vitest 4（需 Node 24）修复；CI 去掉 Node 20 / 22 后再升级。
+- CI 新增依赖审计（Node 22）：运行时依赖出现 high / critical 即阻断；开发依赖只以警告报告，避免工具链公告阻断所有 PR。
+- npm dist-tag：`next` 原指向 17.1.0（早于 `latest`），已改为与 `latest` 相同（17.17.0，motionary 与 use-scroll-animate）。
 
 ## 每轮完成条件
 
