@@ -1,4 +1,4 @@
-# Motionary components (429)
+# Motionary components (430)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -185,6 +185,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-ride-status>`](usa-ride-status.md) — Ride status
 - [`<mo-rive>`](usa-rive.md) — Rive player (official runtime) · Requires: @rive-app/canvas
 - [`<mo-route-sparkline>`](usa-route-sparkline.md) — Route sparkline
+- [`<mo-scatter-field>`](usa-scatter-field.md) — Scatter field
 - [`<mo-scene>`](usa-scene.md) — Cinematic scene
 - [`<mo-scrub-number>`](usa-scrub-number.md) — Scrub number
 - [`<mo-search-bar>`](usa-search-bar.md) — Expanding search bar

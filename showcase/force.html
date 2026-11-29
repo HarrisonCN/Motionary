@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>斥力场 · Motionary</title>
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1b1b1a; background:#f1f0ec}
+    body {margin:0}
+    main,nav {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d4cc; flex-wrap:wrap}
+    a {color:#2c3a6b; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:500 clamp(42px,7vw,88px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#55544e}
+    .intro p {margin-top:20px}
+    .feelbar {position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 0; background:color-mix(in srgb,#f1f0ec 88%,transparent); backdrop-filter:blur(8px)}
+    .feelbar span {font-size:.85rem; color:#55544e}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#fbfaf7; border:1px solid #e2e0d8; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; min-height:110px; min-width:0}
+    article .stage.block {display:block}
+    article p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6b6a62}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d6d4cc; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #2c3a6b; outline-offset:4px}
+    .looks {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    .look {display:grid; gap:16px; justify-items:stretch; padding:22px; border-radius:22px; background:var(--mo-kit-paper,#fff); color:var(--mo-kit-ink,#18181b)}
+    .look small {font:12px ui-monospace,monospace; opacity:.7}
+    .feed {padding:16px; display:grid; gap:10px}
+    .feed div {height:14px; border-radius:7px; background:#e8e6df}
+    .feed div:nth-child(3n) {width:70%}
+    .avatar {display:grid; place-items:center; width:100%; height:100%; border-radius:50%; background:linear-gradient(135deg,#6366f1,#ec4899); color:#fff; font-weight:700}
+    .sign {font:700 1.5rem/1.1 Georgia,'Songti SC',serif; letter-spacing:.04em}
+    @media(max-width:430px) {main,nav {width:calc(100% - 28px)}}
+    .field-card {padding:12px 0}
+    .dark {background:#121214; border-color:#121214; color:#f1f0ec}
+    .dark p {color:#b6b4ab}
+</style>
+</head>
+<body>
+  <nav aria-label="页面导航"><a href="./">Motionary</a><span><a href="snap.html">吸附与摆动</a> · <a href="fling.html">甩动回弹</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro"><h1>斥力场</h1><p>一组图标排成网格，每个图标都是挂在自己阻尼弹簧上的小质点：光标经过时附近的图标被推开，像被磁铁驱散的铁屑；点击时从落点发出冲击波把它们炸散，然后各自带着一点回弹回到原位。图标里的链接和按钮照常可点；聚焦整个阵列后按回车或空格，从中心散开。开启“减少动态效果”后图标保持不动。</p></header>
+
+    <h2 id="field">斥力散开阵列</h2>
+    <section class="grid" aria-label="斥力散开阵列">
+      <article class="wide"><div class="stage block field-card"><mo-scatter-field id="apps" columns="6" label="应用" style="--usa-scatter-size:58px"><span>✉️</span><span>🗺️</span><span>🎵</span><span>🖼️</span><span>📝</span><span>⏰</span><span>📷</span><span>🎮</span><span>☁️</span><span>🛒</span><span>📚</span><span>⚙️</span><span>💬</span><span>🎨</span><span>🧭</span><span>🔔</span><span>📈</span><span>🔒</span></mo-scatter-field><div class="row" style="margin-top:14px"><button type="button" id="burst">从中心散开</button></div></div><p>把鼠标在图标上方划过，附近的图标会被推开再弹回；点任意位置，冲击波从那里向外扩散。<code>radius</code> 决定光标能影响多远，<code>strength</code> 决定推得多狠。</p><output class="log" data-log="apps"></output></article>
+      <article><div class="stage block field-card"><mo-scatter-field plain columns="5" radius="120" strength="1.6" label="表情" style="--usa-scatter-size:44px; --usa-scatter-gap:6px"><span>😀</span><span>😎</span><span>🤩</span><span>🥳</span><span>😴</span><span>🤔</span><span>😇</span><span>🤠</span><span>🥶</span><span>🤯</span></mo-scatter-field></div><p>去掉底板（<code>plain</code>），半径更大、力度更强：像一把被风吹散的豆子。</p><output class="log" data-log="emoji"></output></article>
+      <article class="dark"><div class="stage block field-card"><mo-scatter-field plain columns="8" radius="70" strength="0.8" label="星点" style="--usa-scatter-size:22px; --usa-scatter-gap:10px; color:#f5d76e"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></mo-scatter-field></div><p>小半径、轻力度的星点：只有光标正下方的几颗会躲开，点一下像往夜空里丢了颗石子。</p><output class="log" data-log="stars"></output></article>
+    </section>
+  </main>
+  <!-- every card gets the code drawer (HTML, ES module, React, Vue, desktop) with a copy button; it reads the markup before the elements are defined -->
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets, adoptLooks } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.21');
+    adoptLooks('ui');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#apps', 'scatter', (d) => log('apps', `冲击波起点：(${d.x}, ${d.y})`));
+    on('mo-scatter-field[label="表情"]', 'scatter', (d) => log('emoji', `散开：(${d.x}, ${d.y})`));
+    on('mo-scatter-field[label="星点"]', 'scatter', (d) => log('stars', `落点：(${d.x}, ${d.y})`));
+    document.getElementById('burst').addEventListener('click', () => document.getElementById('apps').scatter());
+  </script>
+</body>
+</html>

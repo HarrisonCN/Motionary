@@ -1,0 +1,22 @@
+/* 17.21 force parts: scatter-field.
+   All motion comes from per-item damped springs in script; CSS only lays the field out and sets the look, from the look tokens. */
+:is(usa-scatter-field, mo-scatter-field) {display:block; min-width:0}
+.usa-fckit {
+  --fc-ink: var(--mo-kit-ink, #18181b);
+  --fc-paper: var(--mo-kit-paper, #ffffff);
+  --fc-accent: var(--mo-kit-accent, #4f46e5);
+  --fc-soft: var(--mo-kit-soft, color-mix(in srgb, var(--fc-ink) 7%, var(--fc-paper)));
+  --fc-line: var(--mo-kit-line, color-mix(in srgb, var(--fc-ink) 16%, transparent));
+  --fc-radius: var(--mo-kit-radius, 14px);
+  --fc-shadow: var(--mo-kit-shadow, 0 10px 26px -12px color-mix(in srgb, var(--fc-ink) 45%, transparent));
+  box-sizing:border-box; color:var(--fc-ink); font:inherit;
+}
+.usa-fckit *, .usa-fckit *::before, .usa-fckit *::after {box-sizing:border-box}
+.usa-fckit:focus-visible {outline:2px solid var(--fc-accent); outline-offset:3px}
+
+/* scatter-field */
+.usa-scatter {position:relative; display:grid; grid-template-columns:repeat(var(--usa-scatter-cols, 4), var(--usa-scatter-size, 56px)); gap:var(--usa-scatter-gap, 14px); justify-content:center; padding:var(--usa-scatter-pad, 20px); border-radius:var(--fc-radius); background:var(--usa-scatter-bg, transparent); touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent}
+.usa-scatter-item {display:grid; place-items:center; width:var(--usa-scatter-size, 56px); aspect-ratio:1; border-radius:calc(var(--fc-radius) * .9); background:var(--fc-soft); border:1px solid var(--fc-line); box-shadow:var(--fc-shadow); font-size:calc(var(--usa-scatter-size, 56px) * .5); line-height:1; will-change:transform; transform-origin:50% 50%}
+.usa-scatter-item > * {max-width:100%; max-height:100%}
+.usa-scatter-item img, .usa-scatter-item svg {width:62%; height:62%; object-fit:contain; pointer-events:none}
+.usa-scatter[data-plain] .usa-scatter-item {background:none; border:0; box-shadow:none}
