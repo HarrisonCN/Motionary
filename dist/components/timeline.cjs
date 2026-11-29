@@ -1,7 +1,7 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var core = require('../chunks/core-D6--jjZC.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var core = require('../chunks/core-DzmHwVvE.cjs');
 
 var css = "usa-timeline{display:block}usa-timeline[scrub]{position:relative}@media (prefers-reduced-motion:reduce){usa-timeline [data-tl]{opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important}}";
 

@@ -1,5 +1,5 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { c as configureComponents, i as setClock } from '../chunks/base-SPDwWyB1.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { c as configureComponents, i as setClock } from '../chunks/base-CyfWSCZg.js';
 
 const MOVE = /^(transform|translate|scale|rotate|offset|offsetPath|offsetDistance|clipPath|top|left|right|bottom|margin.*|perspective)$/;
 /** Keyframes with all movement removed (opacity / colour / shadow kept; blur removed from filters) (9.5). */

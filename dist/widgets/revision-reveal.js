@@ -1,7 +1,7 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as matterTextClass } from '../chunks/matter-text-DCeZNAkM.js';
-import { c as css } from '../chunks/matter-s1ApmJnh.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as matterTextClass } from '../chunks/matter-text-DKwIi0eM.js';
+import { c as css } from '../chunks/matter-H-lVMFlT.js';
 
 function defineRevisionReveal(tag = 'usa-revision-reveal') {
     const ctor = defineElement(tag, Base => {

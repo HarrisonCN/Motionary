@@ -1,6 +1,6 @@
 import { defineComponents } from '../components.js';
-import { C as COMPONENT_CATEGORIES } from '../chunks/index-tags-B-JBecYg.js';
-export { b as bindUsa, u as usaEventName } from '../chunks/bind-B_CTL6Qn.js';
+import { C as COMPONENT_CATEGORIES } from '../chunks/index-tags-CfIDDCLe.js';
+export { b as bindUsa, u as usaEventName } from '../chunks/bind-Bg6VWJqs.js';
 
 /**
  * motionary/angular — Angular integration (v3.8; 11.5: top-level entry `motionary/angular`, parity with the

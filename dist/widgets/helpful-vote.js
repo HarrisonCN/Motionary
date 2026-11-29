@@ -1,7 +1,7 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { c as css } from '../chunks/ui-kit-12-D3RTFFIw.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { c as css } from '../chunks/ui-kit-12-CxdK6tkV.js';
 
 const THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>';
 function defineHelpfulVote(tag = 'usa-helpful-vote') {

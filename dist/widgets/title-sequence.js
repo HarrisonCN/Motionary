@@ -1,5 +1,5 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 
 var css = ":is(usa-title-sequence,mo-title-sequence){display:block;background:var(--mo-title-bg,#181716);color:var(--mo-title-color,#faf6ed);padding:clamp(1rem,4vw,3rem)}:is(usa-title-sequence,mo-title-sequence) summary{font:italic clamp(1.5rem,5vw,3.5rem)/1.15 Georgia,serif;cursor:pointer;padding:.35em 0;border-block-end:1px solid currentColor}:is(usa-title-sequence,mo-title-sequence) details>:not(summary){max-width:62ch;line-height:1.55}";
 

@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** Evenly spread spark directions with a little jitter (8.1). */
 function sparkVectors(n, radius, seed = 1) {

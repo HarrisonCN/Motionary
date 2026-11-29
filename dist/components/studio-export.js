@@ -1,6 +1,6 @@
-import { a as timelineDocDuration, h as isLayerActive, r as resolveRandom, e as TimelineDocError } from '../chunks/format-C6AKrjTW.js';
-import { s as sampleTimelineDoc, i as interpolateValue } from '../chunks/preview-BNOUoHr9.js';
-import { a as parseStudioProject, f as frameTime } from '../chunks/project-D8KHFDHI.js';
+import { a as timelineDocDuration, h as isLayerActive, r as resolveRandom, e as TimelineDocError } from '../chunks/format-BGXELuhk.js';
+import { s as sampleTimelineDoc, i as interpolateValue } from '../chunks/preview-BkBqVWbT.js';
+import { a as parseStudioProject, f as frameTime } from '../chunks/project--VRyaEli.js';
 import { unpackStudioProject, collectAssetRefs, isExternalAsset, normalizeAssetPath, AssetPathError, assetKind, toBase64 } from './studio-assets.js';
 
 /**

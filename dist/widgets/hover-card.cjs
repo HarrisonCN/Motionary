@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var uiKit15 = require('../chunks/ui-kit-15-D2S59TJU.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var uiKit15 = require('../chunks/ui-kit-15-C728wd1l.cjs');
 
 function defineHoverCard(tag = 'usa-hover-card') {
     const ctor = base.defineElement(tag, Base => class HoverCard extends Base {

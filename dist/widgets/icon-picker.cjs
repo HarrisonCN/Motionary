@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_iconPicker = require('../chunks/icon-picker-BH1MftbE.cjs');
+var widgets_iconPicker = require('../chunks/icon-picker-CxvPcmNq.cjs');
 
 
 

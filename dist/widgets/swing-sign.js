@@ -1,8 +1,8 @@
-import { f as defineElement, C as srText, o as onFrame } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DrJflWG2.js';
-import { v as css, j as pendulumAtRest, u as swingImpulse, k as pendulumStep } from '../chunks/snap-kit-20-0ruReijY.js';
+import { f as defineElement, C as srText, o as onFrame } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { v as css, j as pendulumAtRest, u as swingImpulse, k as pendulumStep } from '../chunks/snap-kit-20-BlqBMzrF.js';
 
 function defineSwingSign(tag = 'usa-swing-sign') {
     const ctor = defineElement(tag, (Base) => class SwingSign extends Base {

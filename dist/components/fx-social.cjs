@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** Fan-out angles (deg) for `n` floating emoji, centred on straight up (7.4). */
 function fanAngles(n, spread = 60) {

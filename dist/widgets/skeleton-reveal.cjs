@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_skeletonReveal = require('../chunks/skeleton-reveal-04UV72HA.cjs');
+var widgets_skeletonReveal = require('../chunks/skeleton-reveal-gq1Ri9Wz.cjs');
 
 
 

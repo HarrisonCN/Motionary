@@ -1,5 +1,5 @@
-import { a as addKeyframe, s as setKeyframeProps, u as updateLayers, m as moveLayer, b as bindHistoryKeys, c as uniqueId } from '../chunks/history-C-nky56A.js';
-import { f as isLayerLocked, e as TimelineDocError } from '../chunks/format-C6AKrjTW.js';
+import { a as addKeyframe, s as setKeyframeProps, u as updateLayers, m as moveLayer, b as bindHistoryKeys, c as uniqueId } from '../chunks/history-BMrPFP_2.js';
+import { f as isLayerLocked, e as TimelineDocError } from '../chunks/format-BGXELuhk.js';
 
 /**
  * motionary/studio/canvas (14.3) — the foundations of the Studio canvas: visual selection, marquee and multi-select,

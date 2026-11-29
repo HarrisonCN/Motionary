@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_imageTunnel = require('../chunks/image-tunnel-B24fEP_Y.cjs');
+var widgets_imageTunnel = require('../chunks/image-tunnel-XtMcUQzo.cjs');
 
 
 

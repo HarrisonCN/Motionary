@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
-var animImage = require('../chunks/anim-image-CswqTJJW.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
+var animImage = require('../chunks/anim-image-C7V9rrzp.cjs');
 
 /**
  * `motionary/runtime/format-webp` (10.4) — animated WebP loader written for

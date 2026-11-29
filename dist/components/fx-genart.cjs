@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 const PALETTES = {
     sunset: ['#ff6b6b', '#feca57', '#ff9ff3', '#5f27cd', '#1dd1a1'],

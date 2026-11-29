@@ -1,5 +1,5 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
-import { a as animatedImagePlayer, b as browserDecode, c as composeFrames, d as bytesOf, u as u8, f as fixDelay, e as crc32 } from '../chunks/anim-image-BDHVrl60.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
+import { a as animatedImagePlayer, b as browserDecode, c as composeFrames, d as bytesOf, u as u8, f as fixDelay, e as crc32 } from '../chunks/anim-image-BWGdJomR.js';
 
 /**
  * `motionary/runtime/format-apng` (10.4) — animated PNG (APNG) loader written

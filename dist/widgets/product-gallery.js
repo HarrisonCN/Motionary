@@ -1,2 +1,2 @@
-export { d as defineProductGallery } from '../chunks/product-gallery-DUr6hkuf.js';
+export { d as defineProductGallery } from '../chunks/product-gallery-DaHCilqc.js';
 //# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/product-gallery.js.map

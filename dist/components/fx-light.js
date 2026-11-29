@@ -1,7 +1,7 @@
-import { r as raf, b as caf } from '../chunks/base-SPDwWyB1.js';
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { c as canvasBackground, h as hexRgb } from '../chunks/generative-Cppu_oFN.js';
-import { o as overlay } from '../chunks/shared-CkKHWrtJ.js';
+import { r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { c as canvasBackground, h as hexRgb } from '../chunks/generative-CpDA8XpN.js';
+import { o as overlay } from '../chunks/shared-BMKOydGM.js';
 
 /**
  * 6.4 — Light & materials (`motionary/components/fx-light`), registered

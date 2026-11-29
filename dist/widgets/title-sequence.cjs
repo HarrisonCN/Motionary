@@ -1,7 +1,7 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 
 var css = ":is(usa-title-sequence,mo-title-sequence){display:block;background:var(--mo-title-bg,#181716);color:var(--mo-title-color,#faf6ed);padding:clamp(1rem,4vw,3rem)}:is(usa-title-sequence,mo-title-sequence) summary{font:italic clamp(1.5rem,5vw,3.5rem)/1.15 Georgia,serif;cursor:pointer;padding:.35em 0;border-block-end:1px solid currentColor}:is(usa-title-sequence,mo-title-sequence) details>:not(summary){max-width:62ch;line-height:1.55}";
 

@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
 
 /**
  * `motionary/runtime/lottie-state` (10.9) — dotLottie **themes** (slots) and a

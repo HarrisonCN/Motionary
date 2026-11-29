@@ -1,8 +1,8 @@
 'use strict';
 
 var solidJs = require('solid-js');
-var core = require('./chunks/core-BjcOCpJt.cjs');
-var stagger = require('./chunks/stagger-DFKwqOQG.cjs');
+var core = require('./chunks/core-y-P3IM7G.cjs');
+var stagger = require('./chunks/stagger-CZAiLcZw.cjs');
 
 /**
  * motionary - Solid integration

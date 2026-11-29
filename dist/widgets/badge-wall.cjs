@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_badgeWall = require('../chunks/badge-wall-nHmls1DJ.cjs');
+var widgets_badgeWall = require('../chunks/badge-wall-WVQHsC7x.cjs');
 
 
 

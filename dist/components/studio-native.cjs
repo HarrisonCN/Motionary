@@ -1,7 +1,7 @@
 'use strict';
 
-var scene = require('../chunks/scene-C_jNHfn4.cjs');
-var format = require('../chunks/format-CcfR6-Jx.cjs');
+var scene = require('../chunks/scene-Dlal4xr_.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
 
 /**
  * 15.2: cross-platform export 2.0 — `motionary/studio/native` (= `motionary/components/studio-native`).

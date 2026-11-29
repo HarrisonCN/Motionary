@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_carousel = require('../chunks/carousel-CtzI1LxO.cjs');
+var widgets_carousel = require('../chunks/carousel-ByIjb6xW.cjs');
 
 
 

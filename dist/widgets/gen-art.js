@@ -1,4 +1,4 @@
-import { f as defineElement, b as caf, r as raf } from '../chunks/base-SPDwWyB1.js';
+import { f as defineElement, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { PALETTES, seededRandom } from '../components/fx-genart.js';
 
 var css = "usa-gen-art{position:relative;display:block;min-height:120px;border-radius:12px;overflow:hidden;cursor:pointer;outline:none}usa-gen-art>canvas{display:block;width:100%;height:100%;position:absolute;inset:0}usa-gen-art:focus-visible{box-shadow:0 0 0 3px #6366f1}";

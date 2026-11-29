@@ -1,6 +1,6 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { c as css, a as activityClass, w as workoutView } from '../chunks/activity-G3K6LHEP.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { c as css, a as activityClass, w as workoutView } from '../chunks/activity-Bt4v9PM0.js';
 
 function defineWorkoutPlayer(tag = 'usa-workout-player') {
     const ctor = defineElement(tag, Base => {

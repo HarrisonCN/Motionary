@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
 var runtime_gl = require('./gl.cjs');
 
 /**

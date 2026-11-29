@@ -1,7 +1,7 @@
-import { r as raf, b as caf } from '../chunks/base-SPDwWyB1.js';
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { c as canvasBackground } from '../chunks/generative-Cppu_oFN.js';
-import { g as getAudio } from '../chunks/audio-BiO_x6I0.js';
+import { r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { c as canvasBackground } from '../chunks/generative-CpDA8XpN.js';
+import { g as getAudio } from '../chunks/audio-DotGTdgU.js';
 
 /**
  * 7.1 — Music visualization (`motionary/fx/music`, also

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_lyrics = require('../chunks/lyrics-CchUHmvY.cjs');
+var widgets_lyrics = require('../chunks/lyrics-C43Md46Q.cjs');
 
 
 

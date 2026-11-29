@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_locationCard = require('../chunks/location-card-ChfmioKU.cjs');
+var widgets_locationCard = require('../chunks/location-card-C1sy9Iv8.cjs');
 
 
 

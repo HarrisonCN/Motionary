@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_rive = require('../chunks/rive-xzduMxFp.cjs');
+var widgets_rive = require('../chunks/rive-DBylV2qX.cjs');
 
 
 

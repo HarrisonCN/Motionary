@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-DtrFPep7.cjs');
-var ticker = require('../chunks/ticker-pmLPstjA.cjs');
+var registry = require('../chunks/registry-BySlbJYk.cjs');
+var ticker = require('../chunks/ticker-CORVPa1s.cjs');
 
 /**
  * `motionary/runtime/scroll` (10.2) — scroll-linked scenes, an original

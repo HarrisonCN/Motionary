@@ -1,6 +1,6 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 /** Entrance effects shared by `<usa-reveal>` and `<usa-stagger>` (transform / opacity / filter only). */
 const REVEAL_EFFECTS = [

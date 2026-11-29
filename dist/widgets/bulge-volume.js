@@ -1,8 +1,8 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { c as createSpring } from '../chunks/spring-Bu3AwUgu.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { b as bound, m as make, u as uniqueId } from '../chunks/moments-Cg_NlOYG.js';
-import { c as css } from '../chunks/moments-D7dR6K16.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { b as bound, m as make, u as uniqueId } from '../chunks/moments-D6R8lJM9.js';
+import { c as css } from '../chunks/moments-DBC_opkg.js';
 
 function defineBulgeVolume(tag = 'usa-bulge-volume') {
     const ctor = defineElement(tag, Base => class BulgeVolume extends Base {

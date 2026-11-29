@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_menu = require('../chunks/menu-9GcThZZr.cjs');
+var widgets_menu = require('../chunks/menu-DYv6-gIb.cjs');
 
 
 

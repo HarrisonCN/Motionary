@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_workerCanvas = require('../chunks/worker-canvas-DgGkosGe.cjs');
+var widgets_workerCanvas = require('../chunks/worker-canvas-DvcTtztC.cjs');
 
 
 

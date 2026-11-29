@@ -1,6 +1,6 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 // Keep strings, comments, attribute selectors and escaped identifiers opaque. Braces / semicolons inside them
 // are content, not rule boundaries (and an attribute value that happens to name a component must stay unchanged).

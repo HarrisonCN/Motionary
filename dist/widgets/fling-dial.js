@@ -1,8 +1,8 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DrJflWG2.js';
-import { v as css, p as parseDialOptions, a as detentRotation, b as dialAngle, c as dialDelta, e as dialRest, d as detentAt } from '../chunks/snap-kit-20-0ruReijY.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { v as css, p as parseDialOptions, a as detentRotation, b as dialAngle, c as dialDelta, e as dialRest, d as detentAt } from '../chunks/snap-kit-20-BlqBMzrF.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 function defineFlingDial(tag = 'usa-fling-dial') {

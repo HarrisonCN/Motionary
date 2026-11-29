@@ -1,2 +1,2 @@
-export { d as defineSuggestionChips } from '../chunks/suggestion-chips-BEes6d7i.js';
+export { d as defineSuggestionChips } from '../chunks/suggestion-chips-lJ00UsqC.js';
 //# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/suggestion-chips.js.map

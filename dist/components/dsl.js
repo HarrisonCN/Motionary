@@ -1,4 +1,4 @@
-import { hasEffect, bindEffect, EFFECT_TRIGGERS } from '../chunks/registry-DmYdTtl4.js';
+import { hasEffect, bindEffect, EFFECT_TRIGGERS } from '../chunks/registry-Cpusfm3q.js';
 
 /**
  * `motionary/dsl` (= `motionary/components/dsl`, 9.0) — the declarative

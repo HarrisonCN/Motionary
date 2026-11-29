@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var loaders = require('../chunks/loaders-Bo75693N.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var loaders = require('../chunks/loaders-oqdY0xpZ.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 /** The figure-eight drawing: a faint track and a moving dash on the same path. */

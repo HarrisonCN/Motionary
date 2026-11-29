@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_radar = require('../chunks/radar-CGKx_0Ug.cjs');
+var widgets_radar = require('../chunks/radar-Ce8W68C5.cjs');
 
 
 

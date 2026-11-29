@@ -1,9 +1,9 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var motionKit12 = require('../chunks/motion-kit-12-MnOftQWG.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var motionKit12 = require('../chunks/motion-kit-12-noaWxsRN.cjs');
 
 function defineLetterSwap(tag = 'usa-letter-swap') {
     const ctor = base.defineElement(tag, Base => class LetterSwap extends Base {

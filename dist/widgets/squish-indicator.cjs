@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_squishIndicator = require('../chunks/squish-indicator-T2majnp5.cjs');
+var widgets_squishIndicator = require('../chunks/squish-indicator-YpVHP13z.cjs');
 
 
 

@@ -1,5 +1,5 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { p as prefersReducedMotion, g as getMotionSensitivity } from '../chunks/base-SPDwWyB1.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { p as prefersReducedMotion, g as getMotionSensitivity } from '../chunks/base-CyfWSCZg.js';
 
 const positions = /*#__PURE__*/ new WeakMap();
 function feedback(name, path, color) {

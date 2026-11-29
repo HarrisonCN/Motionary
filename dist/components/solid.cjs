@@ -2,7 +2,7 @@
 
 var solidJs = require('solid-js');
 var components = require('../components.cjs');
-var bind = require('../chunks/bind-Ui43-n2d.cjs');
+var bind = require('../chunks/bind-DhPgPAIn.cjs');
 
 /**
  * motionary/components/solid — Solid integration (v3.8).

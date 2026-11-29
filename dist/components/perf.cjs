@@ -1,7 +1,7 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var categoryForTag = require('../chunks/category-for-tag-D_QJPwpZ.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var categoryForTag = require('../chunks/category-for-tag-hISuGuYY.cjs');
 
 /**
  * motionary/components/perf — performance toolkit (4.5).

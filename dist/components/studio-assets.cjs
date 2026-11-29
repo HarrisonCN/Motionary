@@ -1,7 +1,7 @@
 'use strict';
 
-var format = require('../chunks/format-CcfR6-Jx.cjs');
-var project = require('../chunks/project-DIZ0UqvG.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
+var project = require('../chunks/project-B3_LiPss.cjs');
 
 /**
  * 14.5 project & asset workflow (`motionary/studio/assets`): image, SVG, font, video and audio references in a Studio

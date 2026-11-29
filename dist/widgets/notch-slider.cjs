@@ -1,10 +1,10 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var spring = require('../chunks/spring-DoapHVAk.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments$1 = require('../chunks/moments-eoZA2npZ.cjs');
-var moments = require('../chunks/moments-Rge1M2_3.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var spring = require('../chunks/spring-DBfvaO3n.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments$1 = require('../chunks/moments-pX3vrL6a.cjs');
+var moments = require('../chunks/moments-CecUTrD_.cjs');
 
 function defineNotchSlider(tag = 'usa-notch-slider') {
     const ctor = base.defineElement(tag, Base => class NotchSlider extends Base {

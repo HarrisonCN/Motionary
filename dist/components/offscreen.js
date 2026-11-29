@@ -1,5 +1,5 @@
-import { s as setPauseHook, o as onFrame$1, r as raf$1 } from '../chunks/base-SPDwWyB1.js';
-export { b as caf } from '../chunks/base-SPDwWyB1.js';
+import { s as setPauseHook, o as onFrame$1, r as raf$1 } from '../chunks/base-CyfWSCZg.js';
+export { b as caf } from '../chunks/base-CyfWSCZg.js';
 
 /**
  * motionary/components/offscreen (13.4) — pauses scheduler work nobody can see.

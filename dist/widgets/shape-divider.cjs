@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_shapeDivider = require('../chunks/shape-divider-uvGuEyLe.cjs');
+var widgets_shapeDivider = require('../chunks/shape-divider-DCyAeCfM.cjs');
 
 
 

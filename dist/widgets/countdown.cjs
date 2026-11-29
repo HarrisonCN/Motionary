@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_countdown = require('../chunks/countdown-B3c7zXfX.cjs');
+var widgets_countdown = require('../chunks/countdown-CHs1xAOh.cjs');
 
 
 

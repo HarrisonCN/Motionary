@@ -1,7 +1,7 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 
 var css = ":is(usa-download-menu,mo-download-menu){display:inline-block}:is(usa-download-menu,mo-download-menu) summary{cursor:pointer;border:1px solid currentColor;border-radius:.5em;padding:.55em .9em}:is(usa-download-menu,mo-download-menu) a{display:block;padding:.45em .9em;color:inherit}";
 

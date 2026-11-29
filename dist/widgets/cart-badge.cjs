@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_cartBadge = require('../chunks/cart-badge-B9j90whk.cjs');
+var widgets_cartBadge = require('../chunks/cart-badge-C3Vxboek.cjs');
 
 
 

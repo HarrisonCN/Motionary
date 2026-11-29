@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_segmented = require('../chunks/segmented-JA4E5-4e.cjs');
+var widgets_segmented = require('../chunks/segmented-2eigaD8B.cjs');
 
 
 

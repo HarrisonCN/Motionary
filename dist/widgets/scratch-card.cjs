@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_scratchCard = require('../chunks/scratch-card-CKGkO0fI.cjs');
+var widgets_scratchCard = require('../chunks/scratch-card-Ch9DOlrI.cjs');
 
 
 

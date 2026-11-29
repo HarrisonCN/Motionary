@@ -1,8 +1,8 @@
 'use strict';
 
-var v2 = require('../chunks/v2-Z2M3Ef0Y.cjs');
+var v2 = require('../chunks/v2-B96SzLiK.cjs');
 var components_studioA11y = require('./studio-a11y.cjs');
-var v3Read = require('../chunks/v3-read-BNhrN3tL.cjs');
+var v3Read = require('../chunks/v3-read-C0ipqkN3.cjs');
 
 /**
  * 15.9: Scene Format v3 — DRAFT (then `motionary/scene/v3-preview`; stable here since 16.0, the preview path was removed in 17.0).

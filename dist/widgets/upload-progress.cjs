@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_uploadProgress = require('../chunks/upload-progress-Dw3IXtf8.cjs');
+var widgets_uploadProgress = require('../chunks/upload-progress-D82m-deu.cjs');
 
 
 

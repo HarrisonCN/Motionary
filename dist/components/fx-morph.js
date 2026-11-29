@@ -1,5 +1,5 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { a as all } from '../chunks/shared-CkKHWrtJ.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { a as all } from '../chunks/shared-BMKOydGM.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const raf = (f) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(f) : 0);

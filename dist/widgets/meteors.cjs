@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_meteors = require('../chunks/meteors-9gvhAzs7.cjs');
+var widgets_meteors = require('../chunks/meteors-_SZe1vD2.cjs');
 
 
 

@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-C3HvF5ae.js';
+import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-DXaw6pZe.js';
 
 /**
  * `motionary/runtime/format-scene` (10.7) — the versioned scene format

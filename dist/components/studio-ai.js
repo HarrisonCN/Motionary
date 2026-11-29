@@ -1,8 +1,8 @@
 import { applyCanvasOps } from './studio-canvas.js';
-import { e as diffJson, v as validateSceneV2 } from '../chunks/v2-BRjQxrf_.js';
+import { e as diffJson, v as validateSceneV2 } from '../chunks/v2-BDTBfit8.js';
 import { describeMotion } from './ai.js';
-import { s as sampleTimelineDoc } from '../chunks/preview-BNOUoHr9.js';
-import { i as isValidEasing, a as timelineDocDuration, v as validateTimelineDoc, e as TimelineDocError, f as isLayerLocked } from '../chunks/format-C6AKrjTW.js';
+import { s as sampleTimelineDoc } from '../chunks/preview-BkBqVWbT.js';
+import { i as isValidEasing, a as timelineDocDuration, v as validateTimelineDoc, e as TimelineDocError, f as isLayerLocked } from '../chunks/format-BGXELuhk.js';
 
 /**
  * 14.6 AI Studio assistant 2.0 — `motionary/studio/ai` (= `motionary/components/studio-ai`).

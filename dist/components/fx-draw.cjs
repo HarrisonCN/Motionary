@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 const positions = /*#__PURE__*/ new WeakMap();
 function feedback(name, path, color) {

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_icon = require('../chunks/icon-DrmwqnI9.cjs');
+var widgets_icon = require('../chunks/icon-C5cxnpzA.cjs');
 
 
 

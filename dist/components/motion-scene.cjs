@@ -1,7 +1,7 @@
 'use strict';
 
-var components_motion = require('../chunks/index-Ci8k-y1X.cjs');
-var play = require('../chunks/play-CTz93Nas.cjs');
+var components_motion = require('../chunks/index-CXmJsDaU.cjs');
+var play = require('../chunks/play-B49qYzWo.cjs');
 
 /**
  * `motionary/motion/scene` (= `motionary/components/motion-scene`, 14.0) — `playScene()`: play a

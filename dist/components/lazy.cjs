@@ -1,6 +1,6 @@
 'use strict';
 
-var categoryForTag = require('../chunks/category-for-tag-D_QJPwpZ.cjs');
+var categoryForTag = require('../chunks/category-for-tag-hISuGuYY.cjs');
 
 const LOADERS = {
     reveal: () => Promise.resolve().then(function () { return require('./reveal.cjs'); }),

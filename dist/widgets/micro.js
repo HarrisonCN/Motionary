@@ -1,7 +1,7 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as micro } from '../chunks/micro-DxpcOO8J.js';
-import { c as css } from '../chunks/micro-kit-16-BwBnmnaq.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as micro } from '../chunks/micro-Cyx7zFOA.js';
+import { c as css } from '../chunks/micro-kit-16-BqF1L40_.js';
 
 function defineMicro(tag = 'usa-micro') {
     const ctor = defineElement(tag, (Base) => class Micro extends Base {

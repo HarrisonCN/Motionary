@@ -1,4 +1,4 @@
-import { v as validateTimelineDoc, a as timelineDocDuration } from '../chunks/format-C6AKrjTW.js';
+import { v as validateTimelineDoc, a as timelineDocDuration } from '../chunks/format-BGXELuhk.js';
 import { packStudioProject, isExternalAsset, normalizeAssetPath, toBase64, fromBase64, unpackStudioProject } from './studio-assets.js';
 import { exportStandalone } from './studio-export.js';
 

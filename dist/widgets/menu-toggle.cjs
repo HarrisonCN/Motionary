@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_menuToggle = require('../chunks/menu-toggle-DcMQeRDt.cjs');
+var widgets_menuToggle = require('../chunks/menu-toggle-C1fRD0N3.cjs');
 
 
 

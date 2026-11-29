@@ -1,4 +1,4 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { parseMotion, bindMotion } from '../components/dsl.js';
 
 var css = "usa-motion{display:block}";

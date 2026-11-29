@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_connectBeam = require('../chunks/connect-beam-Xo0kaiGE.cjs');
+var widgets_connectBeam = require('../chunks/connect-beam-CVaOuWVY.cjs');
 
 
 

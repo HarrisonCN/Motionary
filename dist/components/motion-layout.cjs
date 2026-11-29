@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 var components_tokens = require('./tokens.cjs');
-var components_motion = require('../chunks/index-Ci8k-y1X.cjs');
+var components_motion = require('../chunks/index-CXmJsDaU.cjs');
 
 /**
  * `motionary/motion/layout` (= `motionary/components/motion-layout`, 14.2) — **Layout Motion 2.0** on Motion Engine v2.

@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
-var base = require('../chunks/base-DzZEJhQB.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
 
 /** Run a pure function in a Web Worker; resolves with its (structured-cloneable) result (9.6). */
 function runInWorker(fn, ...args) {

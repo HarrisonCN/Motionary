@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_rippleGrid = require('../chunks/ripple-grid-DGPzYWE9.cjs');
+var widgets_rippleGrid = require('../chunks/ripple-grid-Ci-NsXaE.cjs');
 
 
 

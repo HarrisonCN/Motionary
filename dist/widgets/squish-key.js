@@ -1,8 +1,8 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { p as pressSpring, t as tap } from '../chunks/tactile-BYcJBRbl.js';
-import { c as css } from '../chunks/tactile-CJEqqRov.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { p as pressSpring, t as tap } from '../chunks/tactile-DJ1Lb1Uw.js';
+import { c as css } from '../chunks/tactile-BkwFDbes.js';
 
 function defineSquishKey(tag = 'usa-squish-key') {
     const ctor = defineElement(tag, Base => class SquishKey extends Base {

@@ -1,4 +1,4 @@
-import { G as GPU_FX } from '../chunks/gpu-CJnu4Ty1.js';
+import { G as GPU_FX } from '../chunks/gpu-BnIGuL95.js';
 import { TEXT3_FX } from './fx-text.js';
 import { LIGHT_FX } from './fx-light.js';
 import { DEPTH3_FX } from './fx-3d.js';

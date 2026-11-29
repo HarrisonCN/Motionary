@@ -1,8 +1,8 @@
 import { createStudio } from './studio.js';
-import { j as createTimelineDoc } from '../chunks/format-C6AKrjTW.js';
-import { d as createTimelineHistory } from '../chunks/history-C-nky56A.js';
-import '../chunks/ease-XN8_0sXu.js';
-import { f as frameTime } from '../chunks/project-D8KHFDHI.js';
+import { j as createTimelineDoc } from '../chunks/format-BGXELuhk.js';
+import { d as createTimelineHistory } from '../chunks/history-BMrPFP_2.js';
+import '../chunks/ease-DCKEa3qe.js';
+import { f as frameTime } from '../chunks/project--VRyaEli.js';
 
 /**
  * `motionary/studio/app` (= `motionary/components/studio-app`, 15.0) — Motion Studio 2.0: one call puts the 14.x

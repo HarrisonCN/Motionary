@@ -1,4 +1,4 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { lottieToKeyframes, lottieToSvg } from '../components/fx-lottie.js';
 
 var css = "usa-lottie{display:inline-block;line-height:0;max-width:100%}usa-lottie .usa-lt-svg{max-width:100%;height:auto;overflow:visible}usa-lottie [data-layer]{transform-box:view-box;transform-origin:0 0}";

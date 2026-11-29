@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_sparkline = require('../chunks/sparkline-b6jIA0JR.cjs');
+var widgets_sparkline = require('../chunks/sparkline-DBceMJ6E.cjs');
 
 
 

@@ -1,11 +1,11 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var kit = require('../chunks/kit-CujTUbPK.cjs');
-var kit12 = require('../chunks/kit-12-B4H_NaC_.cjs');
-var dataKit15 = require('../chunks/data-kit-15-IPVVtUNE.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var kit = require('../chunks/kit-CQHL2NRT.cjs');
+var kit12 = require('../chunks/kit-12-AciliMoc.cjs');
+var dataKit15 = require('../chunks/data-kit-15-BlhcYxaI.cjs');
 
 function defineBulletChart(tag = 'usa-bullet-chart') {
     const ctor = base.defineElement(tag, Base => class BulletChart extends Base {

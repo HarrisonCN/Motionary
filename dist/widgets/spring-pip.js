@@ -1,10 +1,10 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DrJflWG2.js';
-import { d as dampedAt } from '../chunks/damped-kit-18-ykWuNSDE.js';
-import { p as parseCorner, a as cornerPoint, b as cornerStep, f as pipCorner, h as frameOnce } from '../chunks/fling-kit-19-Q_8uCj02.js';
-import { c as css } from '../chunks/fling-kit-19-5HLYwuL1.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { d as dampedAt } from '../chunks/damped-kit-18-B4ETFWbu.js';
+import { p as parseCorner, a as cornerPoint, b as cornerStep, f as pipCorner, h as frameOnce } from '../chunks/fling-kit-19-BgzHSLmT.js';
+import { c as css } from '../chunks/fling-kit-19-CkngnRmX.js';
 
 function defineSpringPip(tag = 'usa-spring-pip') {
     const ctor = defineElement(tag, (Base) => class SpringPip extends Base {

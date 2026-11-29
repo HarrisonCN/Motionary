@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_tip = require('../chunks/tip-C4ZmZX3u.cjs');
+var widgets_tip = require('../chunks/tip-BC-haGI8.cjs');
 
 
 

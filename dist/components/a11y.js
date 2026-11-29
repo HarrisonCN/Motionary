@@ -1,6 +1,6 @@
-import { F as deprecate, G as FOCUSABLE, g as getMotionSensitivity, M as MOTION_SENSITIVITY_LEVELS, c as configureComponents, H as adoptStyles } from '../chunks/base-SPDwWyB1.js';
-export { u as adaptKeyframes } from '../chunks/base-SPDwWyB1.js';
-import { C as COMPONENT_CATEGORIES } from '../chunks/index-tags-B-JBecYg.js';
+import { F as deprecate, G as FOCUSABLE, g as getMotionSensitivity, M as MOTION_SENSITIVITY_LEVELS, c as configureComponents, H as adoptStyles } from '../chunks/base-CyfWSCZg.js';
+export { u as adaptKeyframes } from '../chunks/base-CyfWSCZg.js';
+import { C as COMPONENT_CATEGORIES } from '../chunks/index-tags-CfIDDCLe.js';
 
 /**
  * 4.9 — the 5.0 modern-browser baseline. `baselineReport()` lists which

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_jsonViewer = require('../chunks/json-viewer-DUfov1T4.cjs');
+var widgets_jsonViewer = require('../chunks/json-viewer-CfCOzcYY.cjs');
 
 
 

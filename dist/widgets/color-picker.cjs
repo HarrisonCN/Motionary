@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_colorPicker = require('../chunks/color-picker-8N-NOvcQ.cjs');
+var widgets_colorPicker = require('../chunks/color-picker-CDp9g8MW.cjs');
 
 
 

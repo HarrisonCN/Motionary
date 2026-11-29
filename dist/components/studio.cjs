@@ -1,12 +1,12 @@
 'use strict';
 
 var components_studioCanvas = require('./studio-canvas.cjs');
-var history = require('../chunks/history-rim_8RCX.cjs');
-var preview = require('../chunks/preview-DGpXA2hJ.cjs');
-var scene = require('../chunks/scene-C_jNHfn4.cjs');
-var format = require('../chunks/format-CcfR6-Jx.cjs');
-var project = require('../chunks/project-DIZ0UqvG.cjs');
-var v3Read = require('../chunks/v3-read-BNhrN3tL.cjs');
+var history = require('../chunks/history-Dkrgvpt9.cjs');
+var preview = require('../chunks/preview-BJclhf-B.cjs');
+var scene = require('../chunks/scene-Dlal4xr_.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
+var project = require('../chunks/project-B3_LiPss.cjs');
+var v3Read = require('../chunks/v3-read-C0ipqkN3.cjs');
 
 /**
  * motionary/studio (14.4) — Motion Studio 1.0: a timeline UI over the 13.6 timeline editor model, composed with the

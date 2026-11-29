@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_circularText = require('../chunks/circular-text-BU1a47tg.cjs');
+var widgets_circularText = require('../chunks/circular-text-BXBdUXpy.cjs');
 
 
 

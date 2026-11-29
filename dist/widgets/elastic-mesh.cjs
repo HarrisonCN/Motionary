@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var matter = require('../chunks/matter-CeAHN-RP.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var matter = require('../chunks/matter-CYz01f7J.cjs');
 
 function defineElasticMesh(tag = 'usa-elastic-mesh') {
     const ctor = base.defineElement(tag, Base => {

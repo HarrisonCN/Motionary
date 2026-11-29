@@ -1,7 +1,7 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { c as css } from '../chunks/motion-kit-12-C9izfNaB.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { c as css } from '../chunks/motion-kit-12-eXmmCC5w.js';
 
 function defineLetterSwap(tag = 'usa-letter-swap') {
     const ctor = defineElement(tag, Base => class LetterSwap extends Base {

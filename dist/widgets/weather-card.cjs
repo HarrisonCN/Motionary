@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_weatherCard = require('../chunks/weather-card-DjTGZGrl.cjs');
+var widgets_weatherCard = require('../chunks/weather-card-BdgucLqE.cjs');
 
 
 

@@ -1,8 +1,8 @@
-import { f as defineElement } from '../chunks/base-SPDwWyB1.js';
-import { d as defineMoName } from '../chunks/mo-name-DT5wwaGR.js';
-import { m as make } from '../chunks/moments-Cg_NlOYG.js';
-import { c as cellMark, j as rowDiffers } from '../chunks/kit-15-gywnm88n.js';
-import { c as css } from '../chunks/ui-kit-15--UZAZBHt.js';
+import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
+import { m as make } from '../chunks/moments-D6R8lJM9.js';
+import { c as cellMark, j as rowDiffers } from '../chunks/kit-15-BPl3SCSQ.js';
+import { c as css } from '../chunks/ui-kit-15-C2QdYJkK.js';
 
 function defineComparisonTable(tag = 'usa-comparison-table') {
     const ctor = defineElement(tag, Base => class ComparisonTable extends Base {

@@ -1,11 +1,11 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var moments = require('../chunks/moments-eoZA2npZ.cjs');
-var microKit16 = require('../chunks/micro-kit-16-QpCvprq4.cjs');
-var flingKit19$1 = require('../chunks/fling-kit-19-BgC3V4FD.cjs');
-var flingKit19 = require('../chunks/fling-kit-19-Cojn_2Zy.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var moments = require('../chunks/moments-pX3vrL6a.cjs');
+var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
+var flingKit19$1 = require('../chunks/fling-kit-19-Dn1Z-N7u.cjs');
+var flingKit19 = require('../chunks/fling-kit-19-DRM7l7Sh.cjs');
 
 function defineSpringScrollbar(tag = 'usa-spring-scrollbar') {
     const ctor = base.defineElement(tag, (Base) => class SpringScrollbar extends Base {

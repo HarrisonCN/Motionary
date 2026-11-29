@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_hueOrbit = require('../chunks/hue-orbit-BGfcmKZH.cjs');
+var widgets_hueOrbit = require('../chunks/hue-orbit-BZXTvmDF.cjs');
 
 
 

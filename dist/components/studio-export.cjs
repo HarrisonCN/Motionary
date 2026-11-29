@@ -1,8 +1,8 @@
 'use strict';
 
-var format = require('../chunks/format-CcfR6-Jx.cjs');
-var preview = require('../chunks/preview-DGpXA2hJ.cjs');
-var project = require('../chunks/project-DIZ0UqvG.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
+var preview = require('../chunks/preview-BJclhf-B.cjs');
+var project = require('../chunks/project-B3_LiPss.cjs');
 var components_studioAssets = require('./studio-assets.cjs');
 
 /**

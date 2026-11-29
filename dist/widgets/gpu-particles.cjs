@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_gpuParticles = require('../chunks/gpu-particles-DGwFsyz_.cjs');
+var widgets_gpuParticles = require('../chunks/gpu-particles-BNeNYjzn.cjs');
 
 
 

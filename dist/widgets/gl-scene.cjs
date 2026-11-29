@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_glScene = require('../chunks/gl-scene-dTdLmEDF.cjs');
+var widgets_glScene = require('../chunks/gl-scene-DLhKEWb_.cjs');
 
 
 

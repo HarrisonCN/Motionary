@@ -1,6 +1,6 @@
 'use strict';
 
-var v2 = require('../chunks/v2-Z2M3Ef0Y.cjs');
+var v2 = require('../chunks/v2-B96SzLiK.cjs');
 
 /**
  * 13.9 (DRAFT): JSON Schema (draft 2020-12) of `motionary-scene` v2, for editors

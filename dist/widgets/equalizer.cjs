@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_equalizer = require('../chunks/equalizer-DbABxC9W.cjs');
+var widgets_equalizer = require('../chunks/equalizer-DcVb7jHq.cjs');
 
 
 

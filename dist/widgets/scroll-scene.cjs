@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_scrollScene = require('../chunks/scroll-scene-7KqOhVbh.cjs');
+var widgets_scrollScene = require('../chunks/scroll-scene--QuInRde.cjs');
 
 
 

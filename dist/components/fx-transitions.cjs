@@ -1,8 +1,8 @@
 'use strict';
 
-var registry = require('../chunks/registry-_XKU28ZC.cjs');
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var shared = require('../chunks/shared-jkgRH-Hx.cjs');
+var registry = require('../chunks/registry-BEkUBqxa.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var shared = require('../chunks/shared-B3lH96XQ.cjs');
 
 const fade = (el, ctx, out) => ctx.animate(el, out ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: out ? 'forwards' : 'none' });
 const isOut = (o) => o.mode === 'out';
@@ -224,7 +224,7 @@ async function pageTransition(update, effect = 'ripple-dissolve', options = {}, 
     await update();
     const el = target || document.body.firstElementChild;
     if (el && def) {
-        const { playEffect } = await Promise.resolve().then(function () { return require('../chunks/registry-_XKU28ZC.cjs'); });
+        const { playEffect } = await Promise.resolve().then(function () { return require('../chunks/registry-BEkUBqxa.cjs'); });
         await playEffect(el, effect, { ...options, mode: 'in' });
     }
 }

@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var runtimeLink = require('../chunks/runtime-link-knRKz3xu.cjs');
-var widgets_glScene = require('../chunks/gl-scene-dTdLmEDF.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var runtimeLink = require('../chunks/runtime-link-ZEopzPqI.cjs');
+var widgets_glScene = require('../chunks/gl-scene-DLhKEWb_.cjs');
 
 function defineGlModel(tag = 'usa-gl-model') {
     return base.defineElement(tag, () => {

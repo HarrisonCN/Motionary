@@ -1,4 +1,4 @@
-import { n as now } from '../chunks/base-SPDwWyB1.js';
+import { n as now } from '../chunks/base-CyfWSCZg.js';
 
 /**
  * motionary/components/perf — long-task helpers (13.4).

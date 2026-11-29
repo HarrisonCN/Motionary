@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DXaw6pZe.js';
 
 /**
  * `motionary/runtime/lottie-state` (10.9) — dotLottie **themes** (slots) and a

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_lottieIcon = require('../chunks/lottie-icon-tbOmn1bQ.cjs');
+var widgets_lottieIcon = require('../chunks/lottie-icon-BuhN8B4x.cjs');
 
 
 

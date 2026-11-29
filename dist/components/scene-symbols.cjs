@@ -1,6 +1,6 @@
 'use strict';
 
-var v3Read = require('../chunks/v3-read-BNhrN3tL.cjs');
+var v3Read = require('../chunks/v3-read-C0ipqkN3.cjs');
 
 /**
  * 16.1: Symbols — one definition, many instances, on Scene v3 without a format change: a symbol is a

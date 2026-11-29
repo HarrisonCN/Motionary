@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_bgGenerator = require('../chunks/bg-generator-D4ssmvZk.cjs');
+var widgets_bgGenerator = require('../chunks/bg-generator-BmxkIksO.cjs');
 
 
 

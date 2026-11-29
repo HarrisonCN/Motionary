@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_otp = require('../chunks/otp-W5drE539.cjs');
+var widgets_otp = require('../chunks/otp-BC4o6tAr.cjs');
 
 
 

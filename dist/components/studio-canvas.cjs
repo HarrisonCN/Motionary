@@ -1,7 +1,7 @@
 'use strict';
 
-var history = require('../chunks/history-rim_8RCX.cjs');
-var format = require('../chunks/format-CcfR6-Jx.cjs');
+var history = require('../chunks/history-Dkrgvpt9.cjs');
+var format = require('../chunks/format-Ba0BneC5.cjs');
 
 /**
  * motionary/studio/canvas (14.3) — the foundations of the Studio canvas: visual selection, marquee and multi-select,

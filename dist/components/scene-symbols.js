@@ -1,4 +1,4 @@
-import { a as flattenSceneV3 } from '../chunks/v3-read-BqgIjLQP.js';
+import { a as flattenSceneV3 } from '../chunks/v3-read-vLkSI8Wu.js';
 
 /**
  * 16.1: Symbols — one definition, many instances, on Scene v3 without a format change: a symbol is a

@@ -1,6 +1,6 @@
 'use strict';
 
-var core = require('./chunks/core-BjcOCpJt.cjs');
+var core = require('./chunks/core-y-P3IM7G.cjs');
 
 /**
  * motionary - `<scroll-animate>` Web Component

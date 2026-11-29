@@ -1,8 +1,8 @@
 'use strict';
 
-var base = require('../chunks/base-DzZEJhQB.cjs');
-var moName = require('../chunks/mo-name-DR9ysd5S.cjs');
-var luminous = require('../chunks/luminous-B_-9G2GO.cjs');
+var base = require('../chunks/base-Gf7P220y.cjs');
+var moName = require('../chunks/mo-name-CzrokCbG.cjs');
+var luminous = require('../chunks/luminous-BLq8s0Ke.cjs');
 
 function defineParticleIcon(tag = 'usa-particle-icon') {
     const ctor = base.defineElement(tag, Base => {

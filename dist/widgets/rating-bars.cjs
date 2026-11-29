@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_ratingBars = require('../chunks/rating-bars-DawbbIeq.cjs');
+var widgets_ratingBars = require('../chunks/rating-bars-CIFf6H3E.cjs');
 
 
 

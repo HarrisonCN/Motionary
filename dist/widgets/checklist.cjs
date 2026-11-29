@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_checklist = require('../chunks/checklist-Ce3olL3a.cjs');
+var widgets_checklist = require('../chunks/checklist-DiQjZlzn.cjs');
 
 
 

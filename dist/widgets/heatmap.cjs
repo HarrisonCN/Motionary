@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_heatmap = require('../chunks/heatmap-CkBFS5Lo.cjs');
+var widgets_heatmap = require('../chunks/heatmap-CgmZdlNt.cjs');
 
 
 

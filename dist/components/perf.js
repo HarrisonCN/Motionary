@@ -1,6 +1,6 @@
-import { o as onFrame, B as setStyleLoader, v as animationBudget, w as getMotionIntensity, c as configureComponents, y as setAnimationBudget, q as activeAnimations } from '../chunks/base-SPDwWyB1.js';
-export { x as schedulerStats, z as setFrameBudget } from '../chunks/base-SPDwWyB1.js';
-import { c as categoryForTag } from '../chunks/category-for-tag-WK7MtB-K.js';
+import { o as onFrame, B as setStyleLoader, v as animationBudget, w as getMotionIntensity, c as configureComponents, y as setAnimationBudget, q as activeAnimations } from '../chunks/base-CyfWSCZg.js';
+export { x as schedulerStats, z as setFrameBudget } from '../chunks/base-CyfWSCZg.js';
+import { c as categoryForTag } from '../chunks/category-for-tag-BpuolxLk.js';
 
 /**
  * motionary/components/perf — performance toolkit (4.5).

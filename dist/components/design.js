@@ -1,5 +1,5 @@
 import { serializeMotion, parseMotion } from './dsl.js';
-import { T as TIMELINE_PRESETS } from '../chunks/core-Bj5_9QHr.js';
+import { T as TIMELINE_PRESETS } from '../chunks/core-Dcyu5ESI.js';
 
 /**
  * `motionary/tooling/design` (= `motionary/tooling/design`, 9.7) — design-tool

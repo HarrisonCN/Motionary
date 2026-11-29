@@ -1,5 +1,5 @@
-import { registerEffects } from '../chunks/registry-DmYdTtl4.js';
-import { r as raf, b as caf } from '../chunks/base-SPDwWyB1.js';
+import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
+import { r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
 
 const active = /*#__PURE__*/ new WeakMap();
 /** Wire enter (pointerenter / focusin) and leave (pointerleave / focusout) once per element and effect. */

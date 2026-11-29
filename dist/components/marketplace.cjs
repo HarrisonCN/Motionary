@@ -1,7 +1,7 @@
 'use strict';
 
-var manifest = require('../chunks/manifest-DWZv7bHQ.cjs');
-var sign = require('../chunks/sign-RAkQIWrM.cjs');
+var manifest = require('../chunks/manifest-CiMPKZ-e.cjs');
+var sign = require('../chunks/sign-CAz_Rbup.cjs');
 
 const MARKETPLACE_FORMAT = 'motionary/marketplace';
 const L = (name, title, description, entry, register, effects, tags, since) => ({ name, title, description, entry, register, effects: effects.split(' '), tags: tags.split(' '), since, author: 'Motionary', official: true });
