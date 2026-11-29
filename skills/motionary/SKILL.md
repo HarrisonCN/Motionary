@@ -69,8 +69,15 @@ A few starting points:
 | Collaboration and input | `<mo-tour>`, `<mo-signature-pad>`, `<mo-wheel-picker>`, `<mo-mention-input>`, `<mo-emoji-picker>`, `<mo-comment-thread>`, `<mo-diff-viewer>` |
 | Charts | `<mo-line-chart>`, `<mo-funnel-chart>`, `<mo-treemap>`, `<mo-gantt>`, `<mo-waffle-chart>` |
 | Playful motion | `<mo-split-flap>`, `<mo-scratch-card>`, `<mo-page-flip>`, `<mo-circular-text>`, `<mo-pixel-transition>`, `<mo-magnet-lines>`, `<mo-text-pressure>`, `<mo-shuffle-grid>` |
-| Icons | `<mo-icon name="bell" motion="ring">` (503 icons in 24 categories, 12 motions), `<mo-icon-picker>` |
-| Ready-made looks for those widgets | `look="neon-ocean"` (1020 names) after `adoptLooks()`, or `applyLook(el, name)` from `motionary/components/widgets` |
+| Everyday UI parts | `<mo-radial-menu>`, `<mo-hover-card>`, `<mo-toggle-group>`, `<mo-time-picker>`, `<mo-color-swatches>`, `<mo-calendar-strip>`, `<mo-comparison-table>` |
+| More charts | `<mo-radial-bars>`, `<mo-bar-race>`, `<mo-bullet-chart>`, `<mo-slope-chart>`, `<mo-dot-plot>` |
+| Spring micro-interactions | `<mo-micro fx="press hover lift">` around any content (also `magnetic`, `tilt`, `glow`, `squish`, `drag`, `focus`; `feedback="shake"` plays an impulse), `<mo-micro-switch>`, `<mo-micro-checkbox>`, `<mo-micro-input>`, `<mo-micro-button>`, `<mo-micro-slider>`, `<mo-micro-segmented>`, `<mo-micro-stepper>`; `feel="crisp|snappy|smooth|bouncy|playful|calm|heavy"` or `data-mo-feel` on a parent |
+| Spring parts | `<mo-spring-like count="12">`, `<mo-spring-rating value="4">`, `<mo-spring-copy text="…">`, `<mo-spring-tags value="a,b">`, `<mo-spring-code length="6">` (`accept()` / `reject()`), `<mo-spring-list items="a|b|c">`, `<mo-spring-swipe actions="Archive|Delete:danger">`, `<mo-spring-toasts>` (`show(text, { tone })`), `<mo-spring-accordion open="0">`, `<mo-spring-counter value="1280" group=",">`; all take `feel` and the looks |
+| Damped expand and sliding | `<mo-spring-collapse label="…">`, `<mo-read-more lines="3">`, `<mo-spring-sheet snaps="0.5, 0.92">` (children with `data-sheet` go in the sheet), `<mo-spring-pager>` (each child a page), `<mo-elastic-scroll height="320px">` (`usa:edge` for pull-to-refresh), `<mo-spring-stack>` (each child a card); `springExpand(el)` / `springAllDetails()` from `motionary/components/interaction` give any box or `<details>` the same damped open |
+| Fling and settle | `<mo-spring-pip>` (the `data-pip` child is the floating window), `<mo-spring-island>` (`data-compact` child is the pill), `<mo-spring-peek>` (`data-peek` child is the held preview), `<mo-spring-scrollbar height="320px">` (`data-label` children or h2/h3 name the sections), `<mo-slide-confirm label="Slide to pay">`, `<mo-spring-chain links="14">`, `<mo-fling-marquee speed="60">`; register with `defineWidgets('17.19')` |
+| Snap and swing | `<mo-fling-ruler min="30" max="150" step="0.5" unit="kg">`, `<mo-fling-dial options="S, M, L">`, `<mo-spring-grid columns="4">` (each child a tile, `data-key` names it), `<mo-chat-head count="3">` (the `data-head` child is the avatar), `<mo-fling-tabs>` (children with `data-tab="Name"` are the panels), `<mo-swing-sign>` (the `data-back` child is the back face); register with `defineWidgets('17.20')` |
+| Icons | `<mo-icon name="bell" motion="ring">` (753 icons in 34 categories, 12 motions), `<mo-icon-picker>` |
+| Ready-made looks for those widgets | `look="neon-ocean"` (2040 names; each also sets `--mo-feel`) after `adoptLooks()`, or `applyLook(el, name)` from `motionary/components/widgets` |
 
 ## 3. Rules
 

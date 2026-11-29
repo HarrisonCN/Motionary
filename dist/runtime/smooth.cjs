@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-DwHA8zW-.cjs');
+var registry = require('../chunks/registry-DtrFPep7.cjs');
 var ease = require('../chunks/ease-HwYZnZat.cjs');
 
 /**
@@ -112,8 +112,8 @@ class SmoothScroll {
         return !this.stopped && !this.reduced;
     }
     wheel(e) {
-        if (!this.active || e.ctrlKey)
-            return; // ctrl+wheel = zoom
+        if (!this.active || e.ctrlKey || e.defaultPrevented)
+            return; // ctrl+wheel = zoom; a component (a knob, a picker, a map) already took the wheel
         // leave nested scrollables / opted-out regions alone
         for (let n = e.target; n && n !== this.el; n = n.parentElement) {
             if (n.hasAttribute?.('data-smooth-ignore'))
@@ -281,4 +281,4 @@ exports.SmoothScroll = SmoothScroll;
 exports.allSmooth = allSmooth;
 exports.smooth = smooth;
 exports.smoothScroll = smoothScroll;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/runtime/smooth.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/runtime/smooth.cjs.map

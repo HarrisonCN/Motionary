@@ -124,6 +124,13 @@ function smoothScroll(options = {}) {
     const onWheel = (e) => {
         if (e.ctrlKey || e.defaultPrevented)
             return;
+        // 17.18: nested scrollers (code boxes, side panels) and [data-smooth-ignore] keep their native wheel
+        for (let n = e.target; n && n !== el && n !== document.body; n = n.parentElement) {
+            if (n.hasAttribute?.('data-smooth-ignore'))
+                return;
+            if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY))
+                return;
+        }
         if (!id)
             target = current = get();
         e.preventDefault();
@@ -839,4 +846,4 @@ exports.setMotionLevel = setMotionLevel;
 exports.smoothScroll = smoothScroll;
 exports.supportsViewTransitions = supportsViewTransitions;
 exports.themeTransition = themeTransition;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/components/page.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/components/page.cjs.map

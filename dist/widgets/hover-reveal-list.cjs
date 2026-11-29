@@ -109,4 +109,4 @@ function defineHoverRevealList(tag = 'usa-hover-reveal-list') {
 }
 
 exports.defineHoverRevealList = defineHoverRevealList;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/widgets/hover-reveal-list.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/widgets/hover-reveal-list.cjs.map

@@ -116,8 +116,57 @@ var widgets_pixelTransition = require('../widgets/pixel-transition.cjs');
 var widgets_magnetLines = require('../widgets/magnet-lines.cjs');
 var widgets_textPressure = require('../widgets/text-pressure.cjs');
 var widgets_shuffleGrid = require('../widgets/shuffle-grid.cjs');
-var widgets_icon = require('../chunks/icon-B5mClvXb.cjs');
-var widgets_iconPicker = require('../chunks/icon-picker-DU1LBm-R.cjs');
+var widgets_icon = require('../chunks/icon-DrmwqnI9.cjs');
+var widgets_iconPicker = require('../chunks/icon-picker-BH1MftbE.cjs');
+var widgets_radialMenu = require('../widgets/radial-menu.cjs');
+var widgets_hoverCard = require('../widgets/hover-card.cjs');
+var widgets_toggleGroup = require('../widgets/toggle-group.cjs');
+var widgets_timePicker = require('../widgets/time-picker.cjs');
+var widgets_colorSwatches = require('../widgets/color-swatches.cjs');
+var widgets_calendarStrip = require('../widgets/calendar-strip.cjs');
+var widgets_comparisonTable = require('../widgets/comparison-table.cjs');
+var widgets_radialBars = require('../widgets/radial-bars.cjs');
+var widgets_barRace = require('../widgets/bar-race.cjs');
+var widgets_bulletChart = require('../widgets/bullet-chart.cjs');
+var widgets_slopeChart = require('../widgets/slope-chart.cjs');
+var widgets_dotPlot = require('../widgets/dot-plot.cjs');
+var widgets_micro = require('../widgets/micro.cjs');
+var widgets_microSwitch = require('../widgets/micro-switch.cjs');
+var widgets_microCheckbox = require('../widgets/micro-checkbox.cjs');
+var widgets_microInput = require('../widgets/micro-input.cjs');
+var widgets_microButton = require('../widgets/micro-button.cjs');
+var widgets_microSlider = require('../widgets/micro-slider.cjs');
+var widgets_microSegmented = require('../widgets/micro-segmented.cjs');
+var widgets_microStepper = require('../widgets/micro-stepper.cjs');
+var widgets_springLike = require('../widgets/spring-like.cjs');
+var widgets_springRating = require('../widgets/spring-rating.cjs');
+var widgets_springCopy = require('../widgets/spring-copy.cjs');
+var widgets_springTags = require('../widgets/spring-tags.cjs');
+var widgets_springCode = require('../widgets/spring-code.cjs');
+var widgets_springList = require('../widgets/spring-list.cjs');
+var widgets_springSwipe = require('../widgets/spring-swipe.cjs');
+var widgets_springToasts = require('../widgets/spring-toasts.cjs');
+var widgets_springAccordion = require('../widgets/spring-accordion.cjs');
+var widgets_springCounter = require('../widgets/spring-counter.cjs');
+var widgets_springCollapse = require('../widgets/spring-collapse.cjs');
+var widgets_readMore = require('../widgets/read-more.cjs');
+var widgets_springSheet = require('../widgets/spring-sheet.cjs');
+var widgets_springPager = require('../widgets/spring-pager.cjs');
+var widgets_elasticScroll = require('../widgets/elastic-scroll.cjs');
+var widgets_springStack = require('../widgets/spring-stack.cjs');
+var widgets_springPip = require('../widgets/spring-pip.cjs');
+var widgets_springIsland = require('../widgets/spring-island.cjs');
+var widgets_springPeek = require('../widgets/spring-peek.cjs');
+var widgets_springScrollbar = require('../widgets/spring-scrollbar.cjs');
+var widgets_slideConfirm = require('../widgets/slide-confirm.cjs');
+var widgets_springChain = require('../widgets/spring-chain.cjs');
+var widgets_flingMarquee = require('../widgets/fling-marquee.cjs');
+var widgets_flingRuler = require('../widgets/fling-ruler.cjs');
+var widgets_flingDial = require('../widgets/fling-dial.cjs');
+var widgets_springGrid = require('../widgets/spring-grid.cjs');
+var widgets_chatHead = require('../widgets/chat-head.cjs');
+var widgets_flingTabs = require('../widgets/fling-tabs.cjs');
+var widgets_swingSign = require('../widgets/swing-sign.cjs');
 var widgets_squishStepper = require('../widgets/squish-stepper.cjs');
 var widgets_analogStick = require('../chunks/analog-stick-BjHCsEpF.cjs');
 var widgets_transferButton = require('../widgets/transfer-button.cjs');
@@ -228,20 +277,20 @@ var widgets_motionSpec = require('../widgets/motion-spec.cjs');
 var widgets_nativePreview = require('../widgets/native-preview.cjs');
 var widgets_pluginCard = require('../widgets/plugin-card.cjs');
 var widgets_installButton = require('../widgets/install-button.cjs');
-var widgets_scrollScene = require('../chunks/scroll-scene-BhVNm0uC.cjs');
+var widgets_scrollScene = require('../chunks/scroll-scene-7KqOhVbh.cjs');
 var widgets_motionInspector = require('../widgets/motion-inspector.cjs');
 var widgets_routeTransition = require('../widgets/route-transition.cjs');
 var widgets_textSplitter = require('../widgets/text-splitter.cjs');
 var widgets_scrollRing = require('../widgets/scroll-ring.cjs');
 var widgets_parallaxLayers = require('../widgets/parallax-layers.cjs');
 var widgets_smoothScroll = require('../widgets/smooth-scroll.cjs');
-var widgets_glScene = require('../chunks/gl-scene-Hq4e8Y-O.cjs');
+var widgets_glScene = require('../chunks/gl-scene-dTdLmEDF.cjs');
 var widgets_gpuParticles = require('../chunks/gpu-particles-DGwFsyz_.cjs');
 var widgets_shaderBackdrop = require('../chunks/shader-backdrop-Ct8UIKNL.cjs');
-var widgets_lottiePlayer = require('../chunks/lottie-player-DDZt4_L7.cjs');
+var widgets_lottiePlayer = require('../chunks/lottie-player-DwTd7yHi.cjs');
 var widgets_rive = require('../chunks/rive-xzduMxFp.cjs');
 var widgets_tokenEditor = require('../widgets/token-editor.cjs');
-var widgets_physicsPlayground = require('../chunks/physics-playground-CeF9qooW.cjs');
+var widgets_physicsPlayground = require('../chunks/physics-playground-H6WHpjh_.cjs');
 var widgets_fileTree = require('../widgets/file-tree.cjs');
 var widgets_downloadMenu = require('../widgets/download-menu.cjs');
 var widgets_titleSequence = require('../widgets/title-sequence.cjs');
@@ -284,7 +333,12 @@ var widgets_particleButton = require('../widgets/particle-button.cjs');
 var widgets_haloSegmented = require('../widgets/halo-segmented.cjs');
 var widgets_haloSlider = require('../widgets/halo-slider.cjs');
 var widgets_orbitProgress = require('../widgets/orbit-progress.cjs');
+var snapKit20 = require('../chunks/snap-kit-20-CfLyvsrA.cjs');
+var flingKit19 = require('../chunks/fling-kit-19-BgC3V4FD.cjs');
+var dampedKit18 = require('../chunks/damped-kit-18-CM0mPVmn.cjs');
+var springKit17 = require('../chunks/spring-kit-17-Y1urAq72.cjs');
 var kit12 = require('../chunks/kit-12-B4H_NaC_.cjs');
+var kit15 = require('../chunks/kit-15-D1Ovwhys.cjs');
 var kit13 = require('../chunks/kit-13-CsarW7Cz.cjs');
 var base = require('../chunks/base-DzZEJhQB.cjs');
 var kit = require('../chunks/kit-CujTUbPK.cjs');
@@ -294,8 +348,9 @@ var viewport = require('../chunks/viewport-EFYGqMNa.cjs');
  * 17.11 looks: ready-made styles for the 17.11 widgets (and every other widget that reads the kit tokens).
  *
  * A look is a palette (its colors) combined with a treatment (its surfaces and effects: borders, shadows, glow,
- * frosted glass, type, picture filters, loop speed). Three families of seventeen treatments each, over twenty palettes,
- * give 340 looks per family (17.11 shipped nine treatments over twelve palettes; 17.14 added eight of each):
+ * frosted glass, type, picture filters, loop speed). Three families of seventeen treatments each, over forty palettes,
+ * give 680 looks per family (17.11 shipped nine treatments over twelve palettes; 17.14 added eight of each; 17.15 and
+ * 17.17 added ten palettes each; 17.17 gives every look a micro-interaction feel):
  *
  * - `ui` for page blocks: solid, outline, soft, glass, neon, brutal, paper, gradient, terminal, clay, neumorph, retro,
  *   pill, editorial, sketch, luxe, synth
@@ -331,9 +386,31 @@ const LOOK_PALETTES = {
     teal: ['#042f2e', '#effcfa', '#0e7490', '#5eead4'],
     aurora: ['#e0f2fe', '#06121f', '#a78bfa', '#34d399'],
     velvet: ['#fce7f3', '#1a0b16', '#f472b6', '#fbbf24'],
+    // 17.15
+    lavender: ['#1e1b3a', '#f7f5ff', '#6d28d9', '#c4b5fd'],
+    moss: ['#18230f', '#f6f8ef', '#3f6212', '#d9f99d'],
+    copper: ['#2a160c', '#fdf6f0', '#9a3412', '#fdba74'],
+    lagoon: ['#062430', '#f0fbfc', '#155e75', '#67e8f9'],
+    berry: ['#2a0a1f', '#fdf2f8', '#9d174d', '#f9a8d4'],
+    sage: ['#1a2620', '#f4f7f4', '#3f6b56', '#a7c4b5'],
+    espresso: ['#2b1d16', '#faf6f2', '#6f4e37', '#d6b48c'],
+    navy: ['#0a1433', '#f5f7fc', '#1e3a8a', '#fbbf24'],
+    obsidian: ['#e5e7eb', '#0a0a0c', '#a3e635', '#38bdf8'],
+    abyss: ['#ccfbf1', '#03141a', '#2dd4bf', '#818cf8'],
+    // 17.17
+    jade: ['#052e1f', '#effdf6', '#047857', '#6ee7b7'],
+    saffron: ['#2e1a02', '#fffaeb', '#a16207', '#fde047'],
+    denim: ['#0f1b2d', '#f4f7fb', '#2f5d8a', '#93c5fd'],
+    orchid: ['#2e0b33', '#fcf4ff', '#86198f', '#e9a8f5'],
+    rust: ['#2b1206', '#fdf5f0', '#9a3b12', '#fbbf24'],
+    spruce: ['#06211f', '#f0f8f7', '#115e59', '#5eead4'],
+    flamingo: ['#3a0d1c', '#fff3f6', '#be185d', '#f9a8c9'],
+    periwinkle: ['#16183a', '#f5f6ff', '#3f4bb8', '#b4bcfb'],
+    onyx: ['#f4f4f5', '#0c0c0e', '#fda4af', '#fcd34d'],
+    nebula: ['#ede9fe', '#0d0a1f', '#c084fc', '#67e8f9'],
 };
 /** The palettes with a dark paper. */
-const DARK_PALETTES = ['midnight', 'ember', 'aurora', 'velvet'];
+const DARK_PALETTES = ['midnight', 'ember', 'aurora', 'velvet', 'obsidian', 'abyss', 'onyx', 'nebula'];
 /* ---------- color math (hex in, hex or rgb() out) ---------- */
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const hexOf = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
@@ -355,6 +432,18 @@ function hueOf(hex) {
     const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
     return Math.round((h * 60 + 360) % 360);
 }
+/** WCAG contrast ratio of two hex colors. */
+function contrastRatio(a, b) {
+    const lum = (hex) => {
+        const [r, g, b2] = rgbOf(hex).map((v) => {
+            const c = v / 255;
+            return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b2;
+    };
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+}
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const NONE = '0 0 0 transparent';
 /** A dark surface tinted by `tint`, with light ink and the bright accent: shared by neon, terminal, cyber, console. */
@@ -364,7 +453,10 @@ const darkSet = (p, base, tint, amount, ink) => {
 };
 /** A light surface even for the dark palettes: deep ink and a deep accent. */
 const lightSet = (p, paper) => {
-    const accent = p.dark ? mixHex(p.accent, 0.62, '#111111') : p.accent;
+    let accent = p.dark ? mixHex(p.accent, 0.62, '#111111') : p.accent;
+    // a very bright accent (obsidian's lime) is still too light for white text after that mix: deepen it until it reads
+    for (let t = 0.56; p.dark && t > 0.2 && contrastRatio('#ffffff', accent) < 4.5; t -= 0.06)
+        accent = mixHex(p.accent, t, '#111111');
     return { dark: false, paper, bg: paper, ink: p.dark ? mixHex(p.accent, 0.22, '#14121a') : p.ink, accent, onAccent: '#ffffff' };
 };
 const LOOK_TREATMENTS = {
@@ -563,6 +655,24 @@ const LOOK_TREATMENTS = {
         comic: (p) => ({ mediaFilter: 'contrast(1.45) saturate(1.7) brightness(1.03)', bw: '3px', line: p.ink, radius: '4px', mediaRadius: '0px', shadow: `5px 5px 0 ${p.ink}`, frame: '#ffffff', speed: '1.2', font: '"Bangers", "Comic Neue", "Comic Sans MS", cursive' }),
     },
 };
+/**
+ * 17.17: how each treatment moves. Every look sets `--mo-feel`, which the spring core (`micro()`, the spring widgets)
+ * reads, so a brutal look lands heavy, a clay look plays, a terminal look snaps: the motion matches the surface.
+ */
+const LOOK_FEELS = {
+    ui: {
+        solid: 'default', outline: 'crisp', soft: 'calm', glass: 'smooth', neon: 'snappy', brutal: 'heavy', paper: 'calm', gradient: 'bouncy', terminal: 'crisp',
+        clay: 'playful', neumorph: 'smooth', retro: 'snappy', pill: 'bouncy', editorial: 'calm', sketch: 'playful', luxe: 'heavy', synth: 'bouncy',
+    },
+    parts: {
+        flat: 'default', elevated: 'smooth', outlined: 'crisp', frosted: 'smooth', cyber: 'snappy', blocky: 'heavy', pastel: 'playful', window: 'snappy', console: 'crisp',
+        tonal: 'calm', acrylic: 'smooth', cupertino: 'bouncy', compact: 'crisp', skeuo: 'heavy', inset: 'calm', hairline: 'crisp', dusk: 'calm',
+    },
+    motion: {
+        vivid: 'bouncy', noir: 'calm', sepia: 'calm', duotone: 'smooth', glow: 'smooth', polaroid: 'playful', film: 'heavy', blueprint: 'crisp', holo: 'playful',
+        charcoal: 'heavy', infrared: 'snappy', blockbuster: 'heavy', dreamy: 'calm', matte: 'smooth', thermal: 'snappy', nightvision: 'crisp', comic: 'playful',
+    },
+};
 const LOOK_FAMILIES = /*#__PURE__*/ Object.keys(LOOK_TREATMENTS);
 /* ---------- lookup ---------- */
 let index = null;
@@ -596,6 +706,7 @@ function build() {
                     mediaRadius: '14px',
                     frame: '#ffffff',
                     speed: '1',
+                    feel: LOOK_FEELS[family][treatment] ?? 'default',
                     ...t,
                 };
                 m.set(name, { name, family, treatment, palette, ...spec });
@@ -639,6 +750,8 @@ function lookRule(name) {
     decl.push('color:var(--mo-kit-ink)');
     if (l.font)
         decl.push(`font-family:${l.font}`);
+    if (l.feel)
+        decl.push(`--mo-feel:${l.feel}`);
     return `:where([look="${name}"],[data-mo-look="${name}"]){${decl.join(';')}}`;
 }
 /** The stylesheet for every look, or one family's. */
@@ -709,6 +822,12 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
+    '17.20': { 'usa-fling-ruler': widgets_flingRuler.defineFlingRuler, 'usa-fling-dial': widgets_flingDial.defineFlingDial, 'usa-spring-grid': widgets_springGrid.defineSpringGrid, 'usa-chat-head': widgets_chatHead.defineChatHead, 'usa-fling-tabs': widgets_flingTabs.defineFlingTabs, 'usa-swing-sign': widgets_swingSign.defineSwingSign },
+    '17.19': { 'usa-spring-pip': widgets_springPip.defineSpringPip, 'usa-spring-island': widgets_springIsland.defineSpringIsland, 'usa-spring-peek': widgets_springPeek.defineSpringPeek, 'usa-spring-scrollbar': widgets_springScrollbar.defineSpringScrollbar, 'usa-slide-confirm': widgets_slideConfirm.defineSlideConfirm, 'usa-spring-chain': widgets_springChain.defineSpringChain, 'usa-fling-marquee': widgets_flingMarquee.defineFlingMarquee },
+    '17.18': { 'usa-spring-collapse': widgets_springCollapse.defineSpringCollapse, 'usa-read-more': widgets_readMore.defineReadMore, 'usa-spring-sheet': widgets_springSheet.defineSpringSheet, 'usa-spring-pager': widgets_springPager.defineSpringPager, 'usa-elastic-scroll': widgets_elasticScroll.defineElasticScroll, 'usa-spring-stack': widgets_springStack.defineSpringStack },
+    '17.17': { 'usa-spring-like': widgets_springLike.defineSpringLike, 'usa-spring-rating': widgets_springRating.defineSpringRating, 'usa-spring-copy': widgets_springCopy.defineSpringCopy, 'usa-spring-tags': widgets_springTags.defineSpringTags, 'usa-spring-code': widgets_springCode.defineSpringCode, 'usa-spring-list': widgets_springList.defineSpringList, 'usa-spring-swipe': widgets_springSwipe.defineSpringSwipe, 'usa-spring-toasts': widgets_springToasts.defineSpringToasts, 'usa-spring-accordion': widgets_springAccordion.defineSpringAccordion, 'usa-spring-counter': widgets_springCounter.defineSpringCounter },
+    '17.16': { 'usa-micro': widgets_micro.defineMicro, 'usa-micro-switch': widgets_microSwitch.defineMicroSwitch, 'usa-micro-checkbox': widgets_microCheckbox.defineMicroCheckbox, 'usa-micro-input': widgets_microInput.defineMicroInput, 'usa-micro-button': widgets_microButton.defineMicroButton, 'usa-micro-slider': widgets_microSlider.defineMicroSlider, 'usa-micro-segmented': widgets_microSegmented.defineMicroSegmented, 'usa-micro-stepper': widgets_microStepper.defineMicroStepper },
+    '17.15': { 'usa-radial-menu': widgets_radialMenu.defineRadialMenu, 'usa-hover-card': widgets_hoverCard.defineHoverCard, 'usa-toggle-group': widgets_toggleGroup.defineToggleGroup, 'usa-time-picker': widgets_timePicker.defineTimePicker, 'usa-color-swatches': widgets_colorSwatches.defineColorSwatches, 'usa-calendar-strip': widgets_calendarStrip.defineCalendarStrip, 'usa-comparison-table': widgets_comparisonTable.defineComparisonTable, 'usa-radial-bars': widgets_radialBars.defineRadialBars, 'usa-bar-race': widgets_barRace.defineBarRace, 'usa-bullet-chart': widgets_bulletChart.defineBulletChart, 'usa-slope-chart': widgets_slopeChart.defineSlopeChart, 'usa-dot-plot': widgets_dotPlot.defineDotPlot },
     '17.14': { 'usa-icon': widgets_icon.defineIcon, 'usa-icon-picker': widgets_iconPicker.defineIconPicker },
     '17.13': { 'usa-tour': widgets_tour.defineTour, 'usa-signature-pad': widgets_signaturePad.defineSignaturePad, 'usa-wheel-picker': widgets_wheelPicker.defineWheelPicker, 'usa-mention-input': widgets_mentionInput.defineMentionInput, 'usa-emoji-picker': widgets_emojiPicker.defineEmojiPicker, 'usa-comment-thread': widgets_commentThread.defineCommentThread, 'usa-diff-viewer': widgets_diffViewer.defineDiffViewer, 'usa-line-chart': widgets_lineChart.defineLineChart, 'usa-funnel-chart': widgets_funnelChart.defineFunnelChart, 'usa-treemap': widgets_treemap.defineTreemap, 'usa-gantt': widgets_gantt.defineGantt, 'usa-waffle-chart': widgets_waffleChart.defineWaffleChart, 'usa-split-flap': widgets_splitFlap.defineSplitFlap, 'usa-scratch-card': widgets_scratchCard.defineScratchCard, 'usa-page-flip': widgets_pageFlip.definePageFlip, 'usa-circular-text': widgets_circularText.defineCircularText, 'usa-pixel-transition': widgets_pixelTransition.definePixelTransition, 'usa-magnet-lines': widgets_magnetLines.defineMagnetLines, 'usa-text-pressure': widgets_textPressure.defineTextPressure, 'usa-shuffle-grid': widgets_shuffleGrid.defineShuffleGrid },
     '17.12': { 'usa-progress-tabs': widgets_progressTabs.defineProgressTabs, 'usa-code-tabs': widgets_codeTabs.defineCodeTabs, 'usa-helpful-vote': widgets_helpfulVote.defineHelpfulVote, 'usa-share-button': widgets_shareButton.defineShareButton, 'usa-inline-edit': widgets_inlineEdit.defineInlineEdit, 'usa-tag-cloud': widgets_tagCloud.defineTagCloud, 'usa-heatmap': widgets_heatmap.defineHeatmap, 'usa-donut-chart': widgets_donutChart.defineDonutChart, 'usa-sortable-list': widgets_sortableList.defineSortableList, 'usa-zoom-lens': widgets_zoomLens.defineZoomLens, 'usa-rating-bars': widgets_ratingBars.defineRatingBars, 'usa-checklist': widgets_checklist.defineChecklist, 'usa-meteors': widgets_meteors.defineMeteors, 'usa-connect-beam': widgets_connectBeam.defineConnectBeam, 'usa-retro-grid': widgets_retroGrid.defineRetroGrid, 'usa-orbit-rings': widgets_orbitRings.defineOrbitRings, 'usa-letter-swap': widgets_letterSwap.defineLetterSwap, 'usa-ripple-grid': widgets_rippleGrid.defineRippleGrid },
@@ -928,6 +1047,55 @@ exports.searchIcons = widgets_icon.searchIcons;
 exports.defineIconPicker = widgets_iconPicker.defineIconPicker;
 exports.gridStep = widgets_iconPicker.gridStep;
 exports.iconCopyText = widgets_iconPicker.iconCopyText;
+exports.defineRadialMenu = widgets_radialMenu.defineRadialMenu;
+exports.defineHoverCard = widgets_hoverCard.defineHoverCard;
+exports.defineToggleGroup = widgets_toggleGroup.defineToggleGroup;
+exports.defineTimePicker = widgets_timePicker.defineTimePicker;
+exports.defineColorSwatches = widgets_colorSwatches.defineColorSwatches;
+exports.defineCalendarStrip = widgets_calendarStrip.defineCalendarStrip;
+exports.defineComparisonTable = widgets_comparisonTable.defineComparisonTable;
+exports.defineRadialBars = widgets_radialBars.defineRadialBars;
+exports.defineBarRace = widgets_barRace.defineBarRace;
+exports.defineBulletChart = widgets_bulletChart.defineBulletChart;
+exports.defineSlopeChart = widgets_slopeChart.defineSlopeChart;
+exports.defineDotPlot = widgets_dotPlot.defineDotPlot;
+exports.defineMicro = widgets_micro.defineMicro;
+exports.defineMicroSwitch = widgets_microSwitch.defineMicroSwitch;
+exports.defineMicroCheckbox = widgets_microCheckbox.defineMicroCheckbox;
+exports.defineMicroInput = widgets_microInput.defineMicroInput;
+exports.defineMicroButton = widgets_microButton.defineMicroButton;
+exports.defineMicroSlider = widgets_microSlider.defineMicroSlider;
+exports.defineMicroSegmented = widgets_microSegmented.defineMicroSegmented;
+exports.defineMicroStepper = widgets_microStepper.defineMicroStepper;
+exports.defineSpringLike = widgets_springLike.defineSpringLike;
+exports.defineSpringRating = widgets_springRating.defineSpringRating;
+exports.defineSpringCopy = widgets_springCopy.defineSpringCopy;
+exports.defineSpringTags = widgets_springTags.defineSpringTags;
+exports.defineSpringCode = widgets_springCode.defineSpringCode;
+exports.defineSpringList = widgets_springList.defineSpringList;
+exports.defineSpringSwipe = widgets_springSwipe.defineSpringSwipe;
+exports.defineSpringToasts = widgets_springToasts.defineSpringToasts;
+exports.defineSpringAccordion = widgets_springAccordion.defineSpringAccordion;
+exports.defineSpringCounter = widgets_springCounter.defineSpringCounter;
+exports.defineSpringCollapse = widgets_springCollapse.defineSpringCollapse;
+exports.defineReadMore = widgets_readMore.defineReadMore;
+exports.defineSpringSheet = widgets_springSheet.defineSpringSheet;
+exports.defineSpringPager = widgets_springPager.defineSpringPager;
+exports.defineElasticScroll = widgets_elasticScroll.defineElasticScroll;
+exports.defineSpringStack = widgets_springStack.defineSpringStack;
+exports.defineSpringPip = widgets_springPip.defineSpringPip;
+exports.defineSpringIsland = widgets_springIsland.defineSpringIsland;
+exports.defineSpringPeek = widgets_springPeek.defineSpringPeek;
+exports.defineSpringScrollbar = widgets_springScrollbar.defineSpringScrollbar;
+exports.defineSlideConfirm = widgets_slideConfirm.defineSlideConfirm;
+exports.defineSpringChain = widgets_springChain.defineSpringChain;
+exports.defineFlingMarquee = widgets_flingMarquee.defineFlingMarquee;
+exports.defineFlingRuler = widgets_flingRuler.defineFlingRuler;
+exports.defineFlingDial = widgets_flingDial.defineFlingDial;
+exports.defineSpringGrid = widgets_springGrid.defineSpringGrid;
+exports.defineChatHead = widgets_chatHead.defineChatHead;
+exports.defineFlingTabs = widgets_flingTabs.defineFlingTabs;
+exports.defineSwingSign = widgets_swingSign.defineSwingSign;
 exports.defineSquishStepper = widgets_squishStepper.defineSquishStepper;
 exports.deadZone = widgets_analogStick.deadZone;
 exports.defineAnalogStick = widgets_analogStick.defineAnalogStick;
@@ -1163,11 +1331,85 @@ exports.defineParticleButton = widgets_particleButton.defineParticleButton;
 exports.defineHaloSegmented = widgets_haloSegmented.defineHaloSegmented;
 exports.defineHaloSlider = widgets_haloSlider.defineHaloSlider;
 exports.defineOrbitProgress = widgets_orbitProgress.defineOrbitProgress;
+exports.RULER_MAX_STEPS = snapKit20.RULER_MAX_STEPS;
+exports.detentAt = snapKit20.detentAt;
+exports.detentRotation = snapKit20.detentRotation;
+exports.dialAngle = snapKit20.dialAngle;
+exports.dialDelta = snapKit20.dialDelta;
+exports.dialRest = snapKit20.dialRest;
+exports.gridReorder = snapKit20.gridReorder;
+exports.gridSlot = snapKit20.gridSlot;
+exports.headRest = snapKit20.headRest;
+exports.indicatorAt = snapKit20.indicatorAt;
+exports.magnetPull = snapKit20.magnetPull;
+exports.parseDialOptions = snapKit20.parseDialOptions;
+exports.pendulumAtRest = snapKit20.pendulumAtRest;
+exports.pendulumStep = snapKit20.pendulumStep;
+exports.rulerIndex = snapKit20.rulerIndex;
+exports.rulerRange = snapKit20.rulerRange;
+exports.rulerRest = snapKit20.rulerRest;
+exports.rulerValue = snapKit20.rulerValue;
+exports.slotAtPoint = snapKit20.slotAtPoint;
+exports.slotStep = snapKit20.slotStep;
+exports.stepDecimals = snapKit20.stepDecimals;
+exports.swingImpulse = snapKit20.swingImpulse;
+exports.PIP_CORNERS = flingKit19.PIP_CORNERS;
+exports.chainPath = flingKit19.chainPath;
+exports.cornerPoint = flingKit19.cornerPoint;
+exports.cornerStep = flingKit19.cornerStep;
+exports.cruise = flingKit19.cruise;
+exports.islandShape = flingKit19.islandShape;
+exports.labelAt = flingKit19.labelAt;
+exports.linkSize = flingKit19.linkSize;
+exports.parseCorner = flingKit19.parseCorner;
+exports.pipCorner = flingKit19.pipCorner;
+exports.scrollForThumb = flingKit19.scrollForThumb;
+exports.slideOutcome = flingKit19.slideOutcome;
+exports.thumbMetrics = flingKit19.thumbMetrics;
+exports.wrapOffset = flingKit19.wrapOffset;
+exports.dampedAt = dampedKit18.dampedAt;
+exports.linesHeight = dampedKit18.linesHeight;
+exports.pageAfter = dampedKit18.pageAfter;
+exports.parseSnaps = dampedKit18.parseSnaps;
+exports.pilePose = dampedKit18.pilePose;
+exports.sheetRest = dampedKit18.sheetRest;
+exports.addTags = springKit17.addTags;
+exports.alignDigits = springKit17.alignDigits;
+exports.burstPoints = springKit17.burstPoints;
+exports.codeChars = springKit17.codeChars;
+exports.compactCount = springKit17.compactCount;
+exports.counterText = springKit17.counterText;
+exports.openSet = springKit17.openSet;
+exports.parseTags = springKit17.parseTags;
+exports.ratingAt = springKit17.ratingAt;
+exports.shiftFor = springKit17.shiftFor;
+exports.slotAt = springKit17.slotAt;
+exports.stackLayout = springKit17.stackLayout;
+exports.starFill = springKit17.starFill;
+exports.swipeOpen = springKit17.swipeOpen;
 exports.copyText = kit12.copyText;
 exports.moveItem = kit12.moveItem;
 exports.numbers = kit12.numbers;
 exports.rovingIndex = kit12.rovingIndex;
 exports.seeded = kit12.seeded;
+exports.arcDash = kit15.arcDash;
+exports.cellMark = kit15.cellMark;
+exports.dayText = kit15.dayText;
+exports.formatTime = kit15.formatTime;
+exports.frameValues = kit15.frameValues;
+exports.hour12 = kit15.hour12;
+exports.inkOn = kit15.inkOn;
+exports.luminance = kit15.luminance;
+exports.parseDay = kit15.parseDay;
+exports.raceRanks = kit15.raceRanks;
+exports.radialSpots = kit15.radialSpots;
+exports.relativeChange = kit15.relativeChange;
+exports.rowDiffers = kit15.rowDiffers;
+exports.signedNumbers = kit15.signedNumbers;
+exports.spreadLabels = kit15.spreadLabels;
+exports.stepTime = kit15.stepTime;
+exports.timeParts = kit15.timeParts;
+exports.weekStartOf = kit15.weekStartOf;
 exports.angleTo = kit13.angleTo;
 exports.changedSpan = kit13.changedSpan;
 exports.clampTo = kit13.clampTo;
@@ -1196,6 +1438,7 @@ exports.tween = kit.tween;
 exports.viewportHeight = viewport.viewportHeight;
 exports.watchViewport = viewport.watchViewport;
 exports.LOOK_FAMILIES = LOOK_FAMILIES;
+exports.LOOK_FEELS = LOOK_FEELS;
 exports.LOOK_PALETTES = LOOK_PALETTES;
 exports.LOOK_TREATMENTS = LOOK_TREATMENTS;
 exports.WIDGETS = WIDGETS;
@@ -1208,4 +1451,4 @@ exports.lookNames = lookNames;
 exports.lookRule = lookRule;
 exports.lookTokens = lookTokens;
 exports.looksCss = looksCss;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/components/widgets.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/components/widgets.cjs.map

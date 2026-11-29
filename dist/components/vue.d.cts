@@ -401,6 +401,10 @@ interface UsaPressElement extends UsaElement {
  * motionary/components/interaction — micro-interactions.
  * `<usa-ripple>`, `<usa-magnetic>`, `<usa-tilt>`, `<usa-spotlight>`,
  * `<usa-press>`.
+ * 17.16: the micro-interaction engine — `micro(el, 'press hover glow …')`, `applyMicro()` for `data-mo-micro`
+ * markup and `feedback(el, 'shake' | 'pop' | …)` spring impulses.
+ * 17.18: `springExpand()` / `springDetails()` / `springAllDetails()` — damped expand and collapse for boxes and
+ * native `<details>`.
  */
 
 declare global {
@@ -778,6 +782,9 @@ interface UsaOverscrollElement extends UsaElement {
  * (spring-back, inertia, snap) and `<usa-overscroll>` (elastic edges), plus
  * the spring core: `spring()`, `springEasing()`, `createSpring()`,
  * `SPRING_PRESETS`, `projectInertia()`, `snapTo()`, `rubberBand()`.
+ * 17.16 adds the exact spring solver of the micro-interaction system: `springSolution()`, `springFromFeel()` /
+ * `springFeel()` (duration + bounce), `microSpring()`, `MICRO_SPRINGS`, `MICRO_FEELS`, `settleTime()`,
+ * `microEasing()` and `createSpringGroup()`.
  */
 
 declare global {
@@ -1747,6 +1754,19 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         values?: string | boolean | number;
     };
+    'usa-bar-race': {
+        colors?: string | boolean | number;
+        'frame-label'?: string | boolean | number;
+        frames?: string | boolean | number;
+        interval?: string | boolean | number;
+        label?: string | boolean | number;
+        labels?: string | boolean | number;
+        'pause-label'?: string | boolean | number;
+        'play-label'?: string | boolean | number;
+        top?: string | boolean | number;
+        unit?: string | boolean | number;
+        values?: string | boolean | number;
+    };
     'usa-bento': {
         collapse?: string | boolean | number;
         columns?: string | boolean | number;
@@ -1806,6 +1826,19 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-bullet-chart': {
+        colors?: string | boolean | number;
+        label?: string | boolean | number;
+        labels?: string | boolean | number;
+        max?: string | boolean | number;
+        'met-label'?: string | boolean | number;
+        'missed-label'?: string | boolean | number;
+        ranges?: string | boolean | number;
+        'target-label'?: string | boolean | number;
+        targets?: string | boolean | number;
+        unit?: string | boolean | number;
+        values?: string | boolean | number;
+    };
     'usa-button': {
         deform?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -1814,6 +1847,20 @@ interface LegacyAttributes {
         reset?: string | boolean | number;
         shape?: string | boolean | number;
         state?: string | boolean | number;
+    };
+    'usa-calendar-strip': {
+        days?: string | boolean | number;
+        label?: string | boolean | number;
+        locale?: string | boolean | number;
+        marks?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        name?: string | boolean | number;
+        'next-label'?: string | boolean | number;
+        'prev-label'?: string | boolean | number;
+        start?: string | boolean | number;
+        value?: string | boolean | number;
+        'week-start'?: string | boolean | number;
     };
     'usa-card': {
         color?: string | boolean | number;
@@ -1872,6 +1919,14 @@ interface LegacyAttributes {
         placeholder?: string | boolean | number;
         rows?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-chat-head': {
+        count?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        inset?: string | boolean | number;
+        label?: string | boolean | number;
+        side?: string | boolean | number;
     };
     'usa-check': {
         kind?: string | boolean | number;
@@ -1954,6 +2009,15 @@ interface LegacyAttributes {
     'usa-color-picker': {
         swatches?: string | boolean | number;
     };
+    'usa-color-swatches': {
+        colors?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        names?: string | boolean | number;
+        shape?: string | boolean | number;
+        size?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-combobox': {
         disabled?: string | boolean | number;
         hint?: string | boolean | number;
@@ -1988,6 +2052,13 @@ interface LegacyAttributes {
         labels?: string | boolean | number;
         orientation?: string | boolean | number;
         position?: string | boolean | number;
+    };
+    'usa-comparison-table': {
+        'badge-label'?: string | boolean | number;
+        'diff-label'?: string | boolean | number;
+        differences?: string | boolean | number;
+        highlight?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-connect-beam': {
         colors?: string | boolean | number;
@@ -2150,6 +2221,16 @@ interface LegacyAttributes {
         gap?: string | boolean | number;
         radius?: string | boolean | number;
     };
+    'usa-dot-plot': {
+        compare?: string | boolean | number;
+        label?: string | boolean | number;
+        labels?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        series?: string | boolean | number;
+        unit?: string | boolean | number;
+        values?: string | boolean | number;
+    };
     'usa-dotlottie': {
         'state-machine'?: string | boolean | number;
         theme?: string | boolean | number;
@@ -2211,6 +2292,12 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         paused?: string | boolean | number;
         strength?: string | boolean | number;
+    };
+    'usa-elastic-scroll': {
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        height?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-elastic-slider': {
         disabled?: string | boolean | number;
@@ -2300,6 +2387,40 @@ interface LegacyAttributes {
         status?: string | boolean | number;
         to?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-fling-dial': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        options?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-fling-marquee': {
+        gap?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        paused?: string | boolean | number;
+        speed?: string | boolean | number;
+    };
+    'usa-fling-ruler': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        major?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        spacing?: string | boolean | number;
+        step?: string | boolean | number;
+        unit?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-fling-tabs': {
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        index?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-fluid-type': {
         accent?: string | boolean | number;
@@ -2529,6 +2650,12 @@ interface LegacyAttributes {
     'usa-hotspots': {
         label?: string | boolean | number;
         pulse?: string | boolean | number;
+    };
+    'usa-hover-card': {
+        'close-delay'?: string | boolean | number;
+        open?: string | boolean | number;
+        'open-delay'?: string | boolean | number;
+        placement?: string | boolean | number;
     };
     'usa-hover-reveal-list': {
         label?: string | boolean | number;
@@ -2866,6 +2993,106 @@ interface LegacyAttributes {
         max?: string | boolean | number;
         running?: string | boolean | number;
         title?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-micro': {
+        axis?: string | boolean | number;
+        bounds?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feedback?: string | boolean | number;
+        feel?: string | boolean | number;
+        fx?: string | boolean | number;
+        haptics?: string | boolean | number;
+        'hover-scale'?: string | boolean | number;
+        lift?: string | boolean | number;
+        'press-scale'?: string | boolean | number;
+        reach?: string | boolean | number;
+        snap?: string | boolean | number;
+        spring?: string | boolean | number;
+        strength?: string | boolean | number;
+        tilt?: string | boolean | number;
+    };
+    'usa-micro-button': {
+        disabled?: string | boolean | number;
+        'error-label'?: string | boolean | number;
+        feel?: string | boolean | number;
+        fx?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'loading-label'?: string | boolean | number;
+        reset?: string | boolean | number;
+        state?: string | boolean | number;
+        'success-label'?: string | boolean | number;
+        variant?: string | boolean | number;
+    };
+    'usa-micro-checkbox': {
+        checked?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        indeterminate?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-micro-input': {
+        autocomplete?: string | boolean | number;
+        disabled?: string | boolean | number;
+        error?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        hint?: string | boolean | number;
+        label?: string | boolean | number;
+        maxlength?: string | boolean | number;
+        minlength?: string | boolean | number;
+        name?: string | boolean | number;
+        pattern?: string | boolean | number;
+        required?: string | boolean | number;
+        success?: string | boolean | number;
+        type?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-micro-segmented': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        options?: string | boolean | number;
+        value?: string | boolean | number;
+        values?: string | boolean | number;
+    };
+    'usa-micro-slider': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        name?: string | boolean | number;
+        step?: string | boolean | number;
+        unit?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-micro-stepper': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        name?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-micro-switch': {
+        checked?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        size?: string | boolean | number;
         value?: string | boolean | number;
     };
     'usa-milestones': {
@@ -3252,6 +3479,23 @@ interface LegacyAttributes {
         speed?: string | boolean | number;
         targets?: string | boolean | number;
     };
+    'usa-radial-bars': {
+        colors?: string | boolean | number;
+        label?: string | boolean | number;
+        labels?: string | boolean | number;
+        max?: string | boolean | number;
+        size?: string | boolean | number;
+        unit?: string | boolean | number;
+        values?: string | boolean | number;
+    };
+    'usa-radial-menu': {
+        icon?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
+        radius?: string | boolean | number;
+        spread?: string | boolean | number;
+        start?: string | boolean | number;
+    };
     'usa-range-slider': {
         disabled?: string | boolean | number;
         high?: string | boolean | number;
@@ -3288,6 +3532,13 @@ interface LegacyAttributes {
         counts?: string | boolean | number;
         emojis?: string | boolean | number;
         picker?: string | boolean | number;
+    };
+    'usa-read-more': {
+        feel?: string | boolean | number;
+        less?: string | boolean | number;
+        lines?: string | boolean | number;
+        more?: string | boolean | number;
+        open?: string | boolean | number;
     };
     'usa-red-envelope': {
         amount?: string | boolean | number;
@@ -3600,6 +3851,15 @@ interface LegacyAttributes {
         type?: string | boolean | number;
         values?: string | boolean | number;
     };
+    'usa-slide-confirm': {
+        confirmed?: string | boolean | number;
+        disabled?: string | boolean | number;
+        done?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        threshold?: string | boolean | number;
+    };
     'usa-slider': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -3607,6 +3867,15 @@ interface LegacyAttributes {
         min?: string | boolean | number;
         step?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-slope-chart': {
+        after?: string | boolean | number;
+        before?: string | boolean | number;
+        'from-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        labels?: string | boolean | number;
+        'to-label'?: string | boolean | number;
+        unit?: string | boolean | number;
     };
     'usa-smooth-scroll': {
         anchors?: string | boolean | number;
@@ -3697,12 +3966,182 @@ interface LegacyAttributes {
         stiffness?: string | boolean | number;
         trigger?: string | boolean | number;
     };
+    'usa-spring-accordion': {
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        multiple?: string | boolean | number;
+        open?: string | boolean | number;
+    };
+    'usa-spring-chain': {
+        feel?: string | boolean | number;
+        label?: string | boolean | number;
+        links?: string | boolean | number;
+        size?: string | boolean | number;
+    };
+    'usa-spring-code': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        group?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        length?: string | boolean | number;
+        mask?: string | boolean | number;
+        mode?: string | boolean | number;
+        name?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-spring-collapse': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
+    };
+    'usa-spring-copy': {
+        'copied-label'?: string | boolean | number;
+        disabled?: string | boolean | number;
+        'failed-label'?: string | boolean | number;
+        feel?: string | boolean | number;
+        for?: string | boolean | number;
+        fx?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        reset?: string | boolean | number;
+        'show-text'?: string | boolean | number;
+        text?: string | boolean | number;
+    };
+    'usa-spring-counter': {
+        decimals?: string | boolean | number;
+        feel?: string | boolean | number;
+        'from-zero'?: string | boolean | number;
+        group?: string | boolean | number;
+        label?: string | boolean | number;
+        prefix?: string | boolean | number;
+        suffix?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-spring-grid': {
+        columns?: string | boolean | number;
+        feel?: string | boolean | number;
+        gap?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'row-height'?: string | boolean | number;
+    };
+    'usa-spring-island': {
+        close?: string | boolean | number;
+        expanded?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+    };
     'usa-spring-lab': {
         damping?: string | boolean | number;
         disabled?: string | boolean | number;
         label?: string | boolean | number;
         mass?: string | boolean | number;
         stiffness?: string | boolean | number;
+    };
+    'usa-spring-like': {
+        compact?: string | boolean | number;
+        count?: string | boolean | number;
+        disabled?: string | boolean | number;
+        dots?: string | boolean | number;
+        feel?: string | boolean | number;
+        fx?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        liked?: string | boolean | number;
+    };
+    'usa-spring-list': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        gap?: string | boolean | number;
+        haptics?: string | boolean | number;
+        items?: string | boolean | number;
+        label?: string | boolean | number;
+    };
+    'usa-spring-pager': {
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        index?: string | boolean | number;
+        label?: string | boolean | number;
+    };
+    'usa-spring-peek': {
+        close?: string | boolean | number;
+        delay?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+    };
+    'usa-spring-pip': {
+        corner?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        inset?: string | boolean | number;
+        label?: string | boolean | number;
+    };
+    'usa-spring-rating': {
+        clearable?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        half?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        readonly?: string | boolean | number;
+        'show-value'?: string | boolean | number;
+        size?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-spring-scrollbar': {
+        feel?: string | boolean | number;
+        height?: string | boolean | number;
+        label?: string | boolean | number;
+    };
+    'usa-spring-sheet': {
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
+        snaps?: string | boolean | number;
+        trigger?: string | boolean | number;
+    };
+    'usa-spring-stack': {
+        feel?: string | boolean | number;
+        gap?: string | boolean | number;
+        haptics?: string | boolean | number;
+        less?: string | boolean | number;
+        more?: string | boolean | number;
+        open?: string | boolean | number;
+        peek?: string | boolean | number;
+    };
+    'usa-spring-swipe': {
+        actions?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
+    };
+    'usa-spring-tags': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        'max-length'?: string | boolean | number;
+        name?: string | boolean | number;
+        placeholder?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-spring-toasts': {
+        duration?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        position?: string | boolean | number;
     };
     'usa-squish-indicator': {
         disabled?: string | boolean | number;
@@ -3835,6 +4274,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         paused?: string | boolean | number;
     };
+    'usa-swing-sign': {
+        feel?: string | boolean | number;
+        flipped?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        length?: string | boolean | number;
+    };
     'usa-swipe-deck': {
         label?: string | boolean | number;
         threshold?: string | boolean | number;
@@ -3953,6 +4399,17 @@ interface LegacyAttributes {
         reverse?: string | boolean | number;
         scale?: string | boolean | number;
     };
+    'usa-time-picker': {
+        'am-label'?: string | boolean | number;
+        'hour-label'?: string | boolean | number;
+        hour12?: string | boolean | number;
+        label?: string | boolean | number;
+        'minute-label'?: string | boolean | number;
+        name?: string | boolean | number;
+        'pm-label'?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-timeline': {
         duration?: string | boolean | number;
         overlap?: string | boolean | number;
@@ -3978,6 +4435,16 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         max?: string | boolean | number;
         position?: string | boolean | number;
+    };
+    'usa-toggle-group': {
+        label?: string | boolean | number;
+        multiple?: string | boolean | number;
+        name?: string | boolean | number;
+        options?: string | boolean | number;
+        required?: string | boolean | number;
+        size?: string | boolean | number;
+        value?: string | boolean | number;
+        values?: string | boolean | number;
     };
     'usa-token-editor': {
         apply?: string | boolean | number;
@@ -4177,6 +4644,9 @@ interface LegacyEvents {
         'usa:unlock': CustomEvent<any>;
     };
     'usa-bar-chart': {};
+    'usa-bar-race': {
+        'usa:frame': CustomEvent<any>;
+    };
     'usa-bento': {};
     'usa-bezier-lab': {
         'usa:action': CustomEvent<any>;
@@ -4199,9 +4669,16 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
     };
+    'usa-bullet-chart': {
+        'usa:select': CustomEvent<any>;
+    };
     'usa-button': {
         'usa:state': CustomEvent<any>;
         'usa:submit': CustomEvent<any>;
+    };
+    'usa-calendar-strip': {
+        'usa:change': CustomEvent<any>;
+        'usa:page': CustomEvent<any>;
     };
     'usa-card': {
         'usa:collapse': CustomEvent<any>;
@@ -4234,6 +4711,12 @@ interface LegacyEvents {
     'usa-chat-composer': {
         'usa:send': CustomEvent<any>;
         'usa:stop': CustomEvent<any>;
+    };
+    'usa-chat-head': {
+        'usa:dismiss': CustomEvent<any>;
+        'usa:dock': CustomEvent<any>;
+        'usa:restore': CustomEvent<any>;
+        'usa:tap': CustomEvent<any>;
     };
     'usa-check': {
         'usa:complete': CustomEvent<any>;
@@ -4278,6 +4761,9 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
     };
+    'usa-color-swatches': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-combobox': {
         'usa:change': CustomEvent<any>;
         'usa:query': CustomEvent<any>;
@@ -4294,6 +4780,9 @@ interface LegacyEvents {
     };
     'usa-compare': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-comparison-table': {
+        'usa:filter': CustomEvent<any>;
     };
     'usa-connect-beam': {};
     'usa-consent': {
@@ -4371,6 +4860,9 @@ interface LegacyEvents {
         'usa:select': CustomEvent<any>;
     };
     'usa-dot-network': {};
+    'usa-dot-plot': {
+        'usa:select': CustomEvent<any>;
+    };
     'usa-dotlottie': {
         'usa:custom': CustomEvent<any>;
         'usa:error': CustomEvent<any>;
@@ -4405,6 +4897,9 @@ interface LegacyEvents {
     'usa-elastic-mesh': {
         'usa:action': CustomEvent<any>;
         'usa:change': CustomEvent<any>;
+    };
+    'usa-elastic-scroll': {
+        'usa:edge': CustomEvent<any>;
     };
     'usa-elastic-slider': {
         'usa:change': CustomEvent<any>;
@@ -4445,6 +4940,20 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:complete': CustomEvent<any>;
         'usa:tick': CustomEvent<any>;
+    };
+    'usa-fling-dial': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
+    'usa-fling-marquee': {
+        'usa:pause': CustomEvent<any>;
+    };
+    'usa-fling-ruler': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
+    'usa-fling-tabs': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-fluid-type': {
         'usa:action': CustomEvent<any>;
@@ -4545,6 +5054,9 @@ interface LegacyEvents {
     'usa-hotspots': {
         'usa:close': CustomEvent<any>;
         'usa:open': CustomEvent<any>;
+    };
+    'usa-hover-card': {
+        'usa:toggle': CustomEvent<any>;
     };
     'usa-hover-reveal-list': {
         'usa:change': CustomEvent<any>;
@@ -4694,6 +5206,36 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:complete': CustomEvent<any>;
         'usa:tick': CustomEvent<any>;
+    };
+    'usa-micro': {
+        'usa:drag-end': CustomEvent<any>;
+        'usa:press': CustomEvent<any>;
+        'usa:release': CustomEvent<any>;
+    };
+    'usa-micro-button': {
+        'usa:action': CustomEvent<any>;
+        'usa:state': CustomEvent<any>;
+    };
+    'usa-micro-checkbox': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-micro-input': {
+        'usa:input': CustomEvent<any>;
+        'usa:invalid': CustomEvent<any>;
+        'usa:valid': CustomEvent<any>;
+    };
+    'usa-micro-segmented': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-micro-slider': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
+    'usa-micro-stepper': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-micro-switch': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-milestones': {
         'usa:reach': CustomEvent<any>;
@@ -4884,6 +5426,13 @@ interface LegacyEvents {
     'usa-radar': {
         'usa:ping': CustomEvent<any>;
     };
+    'usa-radial-bars': {
+        'usa:select': CustomEvent<any>;
+    };
+    'usa-radial-menu': {
+        'usa:select': CustomEvent<any>;
+        'usa:toggle': CustomEvent<any>;
+    };
     'usa-range-slider': {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
@@ -4897,6 +5446,9 @@ interface LegacyEvents {
     };
     'usa-reactions': {
         'usa:react': CustomEvent<any>;
+    };
+    'usa-read-more': {
+        'usa:toggle': CustomEvent<any>;
     };
     'usa-red-envelope': {
         'usa:open': CustomEvent<any>;
@@ -5034,9 +5586,16 @@ interface LegacyEvents {
     'usa-sketch-chart': {
         'usa:drawn': CustomEvent<any>;
     };
+    'usa-slide-confirm': {
+        'usa:confirm': CustomEvent<any>;
+        'usa:reset': CustomEvent<any>;
+    };
     'usa-slider': {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
+    };
+    'usa-slope-chart': {
+        'usa:select': CustomEvent<any>;
     };
     'usa-smooth-scroll': {
         'usa:ready': CustomEvent<any>;
@@ -5071,9 +5630,72 @@ interface LegacyEvents {
     'usa-spring': {
         'usa:complete': CustomEvent<any>;
     };
+    'usa-spring-accordion': {
+        'usa:toggle': CustomEvent<any>;
+    };
+    'usa-spring-chain': {};
+    'usa-spring-code': {
+        'usa:change': CustomEvent<any>;
+        'usa:complete': CustomEvent<any>;
+    };
+    'usa-spring-collapse': {
+        'usa:toggle': CustomEvent<any>;
+    };
+    'usa-spring-copy': {
+        'usa:copy': CustomEvent<any>;
+    };
+    'usa-spring-counter': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-spring-grid': {
+        'usa:reorder': CustomEvent<any>;
+    };
+    'usa-spring-island': {
+        'usa:toggle': CustomEvent<any>;
+    };
     'usa-spring-lab': {
         'usa:action': CustomEvent<any>;
         'usa:change': CustomEvent<any>;
+    };
+    'usa-spring-like': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-spring-list': {
+        'usa:reorder': CustomEvent<any>;
+    };
+    'usa-spring-pager': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-spring-peek': {
+        'usa:tap': CustomEvent<any>;
+        'usa:toggle': CustomEvent<any>;
+    };
+    'usa-spring-pip': {
+        'usa:corner': CustomEvent<any>;
+    };
+    'usa-spring-rating': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-spring-scrollbar': {
+        'usa:section': CustomEvent<any>;
+    };
+    'usa-spring-sheet': {
+        'usa:snap': CustomEvent<any>;
+    };
+    'usa-spring-stack': {
+        'usa:toggle': CustomEvent<any>;
+    };
+    'usa-spring-swipe': {
+        'usa:action': CustomEvent<any>;
+        'usa:toggle': CustomEvent<any>;
+    };
+    'usa-spring-tags': {
+        'usa:change': CustomEvent<any>;
+        'usa:reject': CustomEvent<any>;
+    };
+    'usa-spring-toasts': {
+        'usa:dismiss': CustomEvent<any>;
+        'usa:show': CustomEvent<any>;
     };
     'usa-squish-indicator': {
         'usa:change': CustomEvent<any>;
@@ -5139,6 +5761,9 @@ interface LegacyEvents {
         'usa:tick': CustomEvent<any>;
     };
     'usa-sweep-lines': {};
+    'usa-swing-sign': {
+        'usa:flip': CustomEvent<any>;
+    };
     'usa-swipe-deck': {
         'usa:empty': CustomEvent<any>;
         'usa:swipe': CustomEvent<any>;
@@ -5190,6 +5815,9 @@ interface LegacyEvents {
     'usa-three-dot-bounce': {};
     'usa-tile-relay': {};
     'usa-tilt': {};
+    'usa-time-picker': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-timeline': {
         'usa:complete': CustomEvent<any>;
     };
@@ -5204,6 +5832,9 @@ interface LegacyEvents {
     };
     'usa-toaster': {
         'usa:toast': CustomEvent<any>;
+    };
+    'usa-toggle-group': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-token-editor': {
         'usa:change': CustomEvent<any>;

@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary は、スクロールして画面に入ってきたコンテンツをアニメーションで表示し、さらに <!--fact:public-->380<!--/fact--> 個の `<mo-*>` カスタム要素を提供します。ボタン、カード、フォーム、ローダー、ページブロック、物理演算、ページ遷移、ジェネレーティブ背景、Lottie、WebGL などがそろっています。素の HTML でも、React・Vue・Svelte・Solid・Angular でも、Electron・Tauri・WebView2 といったデスクトップの Web ビューでもそのまま動きます。ランタイム依存はゼロ。すべてのエントリポイントは tree-shaking でき、CI で gzip サイズが計測されます。どのアニメーションも `prefers-reduced-motion` を尊重します。
+Motionary は、スクロールして画面に入ってきたコンテンツをアニメーションで表示し、さらに <!--fact:public-->429<!--/fact--> 個の `<mo-*>` カスタム要素を提供します。ボタン、カード、フォーム、ローダー、ページブロック、物理演算、ページ遷移、ジェネレーティブ背景、Lottie、WebGL などがそろっています。素の HTML でも、React・Vue・Svelte・Solid・Angular でも、Electron・Tauri・WebView2 といったデスクトップの Web ビューでもそのまま動きます。ランタイム依存はゼロ。すべてのエントリポイントは tree-shaking でき、CI で gzip サイズが計測されます。どのアニメーションも `prefers-reduced-motion` を尊重します。
 
 各バージョンの変更点：[CHANGELOG.md](./CHANGELOG.md) · サプライチェーン：[docs/supply-chain.md](./docs/supply-chain.md) · SRI ハッシュ付き CDN：[docs/cdn-sri.md](./docs/cdn-sri.md) · AOS・GSAP・Lenis・Motion との比較：[docs/compare](./docs/compare/README.md) · オンラインで試す：[StackBlitz の例](./examples/stackblitz/README.md)。
 
@@ -38,9 +38,9 @@ Motionary は、スクロールして画面に入ってきたコンテンツを�
 |---|---|---|
 | **スクロール表示** | 14 系統・214 個のプリセット：コアに 33 個、`motionary/presets/extended` にさらに 181 個（フェード、ズーム、3D フリップ、clip-path の図形、ブラーとマスク、バウンス、グリッチ、スクロール連動の `scrub-*`）。ほかに `timeline()`、`staggerChildren()`、`parallax()` | [プリセット](./docs/presets.md) · [API](./docs/API.md) |
 | **コアコンポーネント** | `motionary/components` の <!--fact:core-->91<!--/fact--> 個の要素。テキスト、ボタン、カード、背景、トランジション、ジェスチャー、SVG、WebGL などのカテゴリ単位でインポート | [コンポーネント](#コンポーネント) |
-| **ウィジェット** | <!--fact:widgets-->289<!--/fact--> 個の要素。それぞれ独立したエントリ `motionary/widgets/<name>` を持つ：ページブロック、インターフェース部品、フォーム、データとメディア、奥行きのモーション、ローダー、触感コントロール、ライブアクティビティカード、3D インストゥルメント | [コレクション](#コレクション) |
+| **ウィジェット** | <!--fact:widgets-->338<!--/fact--> 個の要素。それぞれ独立したエントリ `motionary/widgets/<name>` を持つ：ページブロック、インターフェース部品、フォーム、データとメディア、奥行きのモーション、ローダー、触感コントロール、ライブアクティビティカード、3D インストゥルメント | [コレクション](#コレクション) |
 | **エフェクト** | <!--fact:effects-->159<!--/fact--> 個のエフェクト。それぞれ独立したエントリ `motionary/effects/<name>` を持ち、`<mo-fx>` で任意の要素にも付けられる | [アニメーションストア](https://harrisoncn.github.io/Motionary/showcase/) |
-| **スタイルバリアントとスタイルプリセット** | 6 つの組み込みスタイルバリアント（`minimal`、`neon`、`glass`、`brutalist`、`fluent`、`material`）。共通のデザイントークンで切り替え。さらにウィジェット向けの 1020 種のスタイルプリセット：20 パレット × 17 トリートメント × 3 ファミリー | [スタイルバリアント](#スタイルバリアント) · [スタイルプリセット](#スタイルプリセット) |
+| **スタイルバリアントとスタイルプリセット** | 6 つの組み込みスタイルバリアント（`minimal`、`neon`、`glass`、`brutalist`、`fluent`、`material`）。共通のデザイントークンで切り替え。さらにウィジェット向けの 2040 種のスタイルプリセット：40 パレット × 17 トリートメント × 3 ファミリー | [スタイルバリアント](#スタイルバリアント) · [スタイルプリセット](#スタイルプリセット) |
 | **Motion Core とランタイム** | `motionary/core` の `createMotion()`（約 2.5 KB gzip）と、`motionary/runtime` および 3 階層の <!--fact:runtimeModules-->21<!--/fact--> モジュール：スクロールシーン、スムーズスクロール、テキスト分割、SVG、スプライト、GIF / APNG / WebP、Lottie、WebGL2、glTF / OBJ、2D 物理 | [ランタイム](#ランタイムと階層) |
 | **フレームワーク** | `motionary/react`、`motionary/vue`、`motionary/svelte`、`motionary/solid`、`motionary/angular` と要素ラッパー。サーバーでインポートしても何も起きません | [フレームワーク](#フレームワーク) |
 | **AI ワークフロー** | すべてのプレイグラウンドにある「AI プロンプトとしてコピー」、Agent Skill、読み取り専用の MCP サーバー、ローカルで動くテキストからモーションへの変換 | [AI ワークフロー](#ai-ワークフロー) |
@@ -193,7 +193,7 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 | [タイムラインエディタ](https://harrisoncn.github.io/Motionary/showcase/playground.html) | ビジュアルなキーフレームエディタ。`<mo-player>` 用の JSON を書き出す |
 | [スクロールストーリー](https://harrisoncn.github.io/Motionary/showcase/story.html) | `<mo-story>` のスクロールストーリーテンプレート |
 | [スタイル比較](https://harrisoncn.github.io/Motionary/showcase/styles.html) | 1 つのコンポーネントを 6 つのスタイルバリアントで並べ、それぞれにコピーボタン付き |
-| [スタイルプリセット](https://harrisoncn.github.io/Motionary/showcase/looks.html) | 1020 種すべて。1 つ選ぶと、ページ上の実際のウィジェットがその見た目に切り替わる |
+| [スタイルプリセット](https://harrisoncn.github.io/Motionary/showcase/looks.html) | 2040 種すべて。1 つ選ぶと、ページ上の実際のウィジェットがその見た目に切り替わる |
 | [クロスプラットフォームプレビュー](https://harrisoncn.github.io/Motionary/showcase/xplat.html) | 1 つのプリセットを Web、ミニプログラム、HarmonyOS ArkUI で表示 |
 | [demo/index.html](./demo/index.html) | 全プリセット、ビルド不要（ローカルで開く） |
 
@@ -250,10 +250,16 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 | コレクション | 内容 | ラボ · ドキュメント |
 |---|---|---|
-| アイコン（17.14–17.15） | 503 アイコン：24 カテゴリのオリジナル線画アイコン（矢印、インターフェース、メディア、ファイル、コミュニケーション、デバイス、天気、コマース、エディタ、地図と旅行、人物、自然、図形、時間、さらに 17.15 で追加した開発、セキュリティ、健康、飲食、家庭、スポーツ、教育、金融、グラフとデータ、ツール）。24px グリッドで統一し、文字色で描画。`mo-icon` はループ、ホバー、クリック、表示時に 12 種のモーション（回転、パルス、鼓動、バウンス、揺れ、シェイク、ベル、浮遊、フリップ、線描き、ポップ、点滅）を再生し、`mo-icon-picker` は英語・中国語で検索して名前、タグ、SVG をコピーできます | [ラボ](https://harrisoncn.github.io/Motionary/showcase/icons.html) · [ドキュメント](./docs/icons-17-14.md) |
-| スタジオ：コラボ、チャート、遊び心のあるモーション（17.13） | 20 ウィジェット：コラボと入力（プロダクトツアー、署名パッド、ホイールピッカー、メンション入力、絵文字ピッカー、コメントスレッド、差分ビューア）、データチャート（折れ線、ファネル、ツリーマップ、ガント、ワッフル）と遊び心のあるモーション（スプリットフラップ、スクラッチカード、ページめくり、円形テキスト、ピクセル切り替え、マグネットライン、テキストプレッシャー、シャッフルグリッド）。1020 種のスタイルプリセットに対応 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/studio.html) · [ドキュメント](./docs/studio-17-13.md) |
+| スナップ＆スイング（17.20） | はじく・回す・ドラッグすると、ぴたりと収まるか本物の物理で揺れる 6 ウィジェット：針の下を滑る目盛り、クリック感のあるダイヤル、ホーム画面のように並べ替えるグリッド、端に寄るか閉じるターゲットに吸い込まれるチャットヘッド、スワイプに追従するインジケーター付きタブ、振り子のように揺れる看板。キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [ドキュメント](./docs/snap-parts-17-20.md) |
+| フリングパーツ（17.19） | はじいて動かせ、最後はばねで落ち着く 7 ウィジェット：隅に飛んでいくピクチャー・イン・ピクチャー、カードに広がるピル、長押しプレビュー、セクション名が出るばねのスクロールバー、スライドで確定、ポインターを追うチェーン、ドラッグしてはじけるマーキー。キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [ドキュメント](./docs/fling-parts-17-19.md) |
+| 減衰パーツ（17.18） | 減衰のある物理的なスライドを持つ 6 ウィジェット：折りたたみパネル、続きを読む、スナップ位置付きボトムシート、両端がゴムのように伸びるページャー、弾性スクロール領域、順に広がるカードの山。任意のボックスや `<details>` 用の `springExpand()` も。キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [ドキュメント](./docs/damped-motion-17-18.md) |
+| ばねパーツ（17.17） | ばねコア上の 10 ウィジェット：はじけるいいねボタン、星評価、コピーボタン、タグ入力、ワンタイムコード入力、ドラッグとキーボードで並べ替えるリスト、スワイプで操作を出す行、トーストの山、アコーディオン、回転するカウンター。中断でき、キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止。2040 種のルックに対応 | [デモ](https://harrisoncn.github.io/Motionary/showcase/springs.html) · [ドキュメント](./docs/spring-parts-17-17.md) |
+| マイクロインタラクション（17.16） | 8 ウィジェットと新しいばねコア：正確なばねソルバー、調整済みの 16 種のばねと 7 種の手触り。`micro()` で任意の要素に押下、ホバー、浮き上がり、マグネット、傾き、グロー、つぶれ、慣性付きドラッグ、フォーカスを付与。フィードバック（首振り、うなずき、ポップなど）とばねコントロール（スイッチ、チェックボックス、入力、状態ボタン、スライダー、セグメント、ステッパー）。中断でき速度を保ち、視差効果を減らす設定では静止。2040 種のルックに対応 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/micro.html) · [ドキュメント](./docs/micro-17-16.md) |
+| ツールキット：UI パーツとチャート（17.15） | 12 ウィジェット：日常の UI パーツ（ラジアルメニュー、ホバーカード、トグルグループ、時刻ピッカー、カラースウォッチ、カレンダーストリップ、比較表）とデータチャート（ラジアルバー、バーチャートレース、ブレットチャート、スロープチャート、ドットプロット）。2040 種のスタイルプリセットに対応 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/toolkit.html) · [ドキュメント](./docs/toolkit-17-15.md) |
+| アイコン（17.14–17.17） | 753 アイコン：34 カテゴリのオリジナル線画アイコン（矢印、インターフェース、メディア、ファイル、コミュニケーション、デバイス、天気、コマース、エディタ、地図と旅行、人物、自然、図形、時間、さらに 17.15 で追加した開発、セキュリティ、健康、飲食、家庭、スポーツ、教育、金融、グラフとデータ、ツール、17.17 で追加した動物、音楽、ゲーム、交通、オフィス、科学、建物、お祝い、服飾、ジェスチャー）。24px グリッドで統一し、文字色で描画。`mo-icon` はループ、ホバー、クリック、表示時に 12 種のモーション（回転、パルス、鼓動、バウンス、揺れ、シェイク、ベル、浮遊、フリップ、線描き、ポップ、点滅）を再生し、`mo-icon-picker` は英語・中国語で検索して名前、タグ、SVG をコピーできます | [ラボ](https://harrisoncn.github.io/Motionary/showcase/icons.html) · [ドキュメント](./docs/icons-17-14.md) |
+| スタジオ：コラボ、チャート、遊び心のあるモーション（17.13） | 20 ウィジェット：コラボと入力（プロダクトツアー、署名パッド、ホイールピッカー、メンション入力、絵文字ピッカー、コメントスレッド、差分ビューア）、データチャート（折れ線、ファネル、ツリーマップ、ガント、ワッフル）と遊び心のあるモーション（スプリットフラップ、スクラッチカード、ページめくり、円形テキスト、ピクセル切り替え、マグネットライン、テキストプレッシャー、シャッフルグリッド）。2040 種のスタイルプリセットに対応 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/studio.html) · [ドキュメント](./docs/studio-17-13.md) |
 | パーツとホームのコレクション（17.12） | 18 ウィジェット：UI パーツ（プログレスタブ、コードタブ、役に立った投票、共有ボタン、インライン編集、タグクラウド）、データと操作（ヒートマップ、ドーナツチャート、並べ替えリスト、ズームレンズ、評価バー、チェックリスト）、モーション（流れ星、コネクトビーム、レトログリッド、オービットリング、レタースワップ、リップルグリッド） | [ラボ](https://harrisoncn.github.io/Motionary/showcase/parts.html) · [ドキュメント](./docs/parts-17-12.md) |
-| ブロック・部品・奥行き（17.11） | 20 ウィジェット：ページブロック（検索バー、購読フォーム、ダウンロードボタン、リビールフッター、シェイプディバイダー）、インターフェース部品（仮想リスト、無限スクロール、コンテキストメニュー、分割ペイン、デスクトップウィンドウ、モーフカード）、奥行きのモーション（スクロールズーム、画像トンネル、オービットギャラリー、ボーダービーム）。[1020 種のスタイルプリセット](#スタイルプリセット)に対応 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/blocks.html) · [ドキュメント](./docs/blocks-17-11.md) |
+| ブロック・部品・奥行き（17.11） | 20 ウィジェット：ページブロック（検索バー、購読フォーム、ダウンロードボタン、リビールフッター、シェイプディバイダー）、インターフェース部品（仮想リスト、無限スクロール、コンテキストメニュー、分割ペイン、デスクトップウィンドウ、モーフカード）、奥行きのモーション（スクロールズーム、画像トンネル、オービットギャラリー、ボーダービーム）。[2040 種のスタイルプリセット](#スタイルプリセット)に対応 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/blocks.html) · [ドキュメント](./docs/blocks-17-11.md) |
 | UI・コンポーネント・モーション（17.10） | 21 ウィジェット：ページブロック（サイドバー、スクロールスパイ、料金表、ベントーグリッド、追従 CTA）、データとメディア（ライトボックス、データテーブル、JSON ビューア、ホットスポット）、モーションサーフェス（横スクロール、画像トレイル、リキッドグラス、パスモーション） | [ラボ](https://harrisoncn.github.io/Motionary/showcase/kit.html) · [ドキュメント](./docs/kit-17-10.md) |
 | Moments & Tactile（17.9） | 34 ウィジェット：マイクロインタラクション、むにっとした触感コントロール、CSS だけのローダー、フォームの小さな演出（チップ入力、プラン選択、弾むスライダー、強度メーター） | [ラボ](https://harrisoncn.github.io/Motionary/showcase/moments.html) · [ドキュメント](./docs/moments-tactile.md) |
 | Spatial Instruments（17.8） | ドラッグで探る 3D カード 3 種とエフェクト 3 種。オプトインの Three.js レンダラーで描画 | [ラボ](https://harrisoncn.github.io/Motionary/showcase/instruments.html) · [ドキュメント](./docs/runtime/spatial-instruments.md) |
@@ -277,7 +283,7 @@ setVariant('glass'); // minimal · neon · glass · brutalist · fluent · mater
 
 ### スタイルプリセット
 
-ウィジェットには、すぐに使えるスタイルプリセットが 1020 種あります。20 パレット × 17 トリートメントを UI・コンポーネント・モーションの 3 ファミリーそれぞれに用意し、各 340 種です（17.14 で 8 パレットと各ファミリー 8 トリートメントを追加）。トリートメントは色だけでなく、枠線、角丸、影、グロー、すりガラス、書体、画像フィルター、フレーム、ループ速度まで変えます。どのプリセットも文字のコントラストは WCAG AA を満たします。プリセットは `--mo-kit-*` トークンだけを設定するので、このトークンを読むウィジェットならどれでも使えます。
+ウィジェットには、すぐに使えるスタイルプリセットが 2040 種あります。40 パレット × 17 トリートメントを UI・コンポーネント・モーションの 3 ファミリーそれぞれに用意し、各 680 種です（17.14 で 8 パレットと各ファミリー 8 トリートメント、17.15 と 17.17 でさらに 10 パレットずつ追加）。トリートメントは色だけでなく、枠線、角丸、影、グロー、すりガラス、書体、画像フィルター、フレーム、ループ速度まで変えます。どのプリセットも文字のコントラストは WCAG AA を満たします。プリセットは `--mo-kit-*` トークンだけを設定するので、このトークンを読むウィジェットならどれでも使えます。17.17 からは各プリセットが `--mo-feel` も設定するので、ばねパーツと `micro()` の手触りが見た目に合わせて変わります。
 
 ```js
 import { adoptLooks, applyLook } from 'motionary/components/widgets';
@@ -370,7 +376,7 @@ el.animate(intent.keyframes, intent.options);
 コンポーネント数と成果物のサイズに上限はありません。[`size-budget.json`](./size-budget.json) は過去の参考値を残し、CI は実測サイズを報告します。参考値を超えても CI は失敗しません（[サイズポリシー](./docs/size-policy.md)）。
 
 <!-- size-table:start -->
-17.9.0 ビルドでの実測値（minify ＋ gzip、`scripts/size.mjs --report` で生成）：
+17.18.0 ビルドでの実測値（minify ＋ gzip、`scripts/size.mjs --report` で生成）：
 
 | インポートするもの | gzip | 参考値 |
 |---|---:|---:|
@@ -382,9 +388,9 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/presets/extended`（181 プリセット） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（ランタイムのコア） | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全要素、CSS はオンデマンド） | 72.27 KB | 79.00 KB |
-| `motionary/components`（全要素 ＋ CSS） | 88.91 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN、すべて） | 112.42 KB | 115.75 KB |
+| `motionary/components/lite`（全要素、CSS はオンデマンド） | 79.67 KB | 79.00 KB |
+| `motionary/components`（全要素 ＋ CSS） | 96.58 KB | 93.75 KB |
+| `dist/components.umd.js`（CDN、すべて） | 120.24 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 既定ではスクロールリスナーを使わず（IntersectionObserver を使用）、アニメーションはコンポジタ上で動くプロパティ（`transform`、`opacity`、`filter`、`clip-path`）だけを使います。
@@ -397,7 +403,7 @@ el.animate(intent.keyframes, intent.options);
 
 ## バージョンとアップグレード
 
-- **npm dist-tags：** `latest` は現在のメジャーの最新リリースです（<!--ver:version-->17.9.0<!--/ver-->。14.1 からはマイナーリリースでも更新されます）。各マイナーには専用のタグ `v<major>-<minor>`（例：`v15-0`）があり、`v15-line` は 15.x 系、`v14-lts` は 14.9.x です。`motionary` と `use-scroll-animate` は常に同じバージョンで公開されます。
+- **npm dist-tags：** `latest` は現在のメジャーの最新リリースです（<!--ver:version-->17.18.0<!--/ver-->。14.1 からはマイナーリリースでも更新されます）。各マイナーには専用のタグ `v<major>-<minor>`（例：`v15-0`）があり、`v15-line` は 15.x 系、`v14-lts` は 14.9.x です。`motionary` と `use-scroll-animate` は常に同じバージョンで公開されます。
 - **CDN：** URL はメジャーに固定されます（`motionary@<!--ver:major-->17<!--/ver-->`）。正確なバージョン指定（`motionary@12.4.0`）も引き続き使えます。
 - **セマンティックバージョニング：** 破壊的変更はメジャーでのみ行い、移行ガイドと codemod を用意します。非推奨の API は次のメジャーまで残り、`@deprecated` の型が付きますが、実行時の警告は出ません。
 - **安定版と実験的機能：** スクロール API、`motionary/core`、プリセット、`motionary/motion`、`motionary/scene`、`motionary/runtime/*`、`<mo-*>` コンポーネントとウィジェット、フレームワークアダプター、CLI は安定版です。Motion Studio（`motionary/studio/*`）、AI アシスタントと provider、MCP サーバー、Figma プラグイン、クロスプラットフォームの書き出しは実験的で、マイナーリリースで変わることがあります（[docs/stability.md](./docs/stability.md)）。

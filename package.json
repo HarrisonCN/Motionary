@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.9.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 380 animated Web Components (91 core, 289 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.18.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 429 animated Web Components (91 core, 338 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,496 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/fling-ruler": {
+      "import": {
+        "types": "./dist/widgets/fling-ruler.d.ts",
+        "default": "./dist/widgets/fling-ruler.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fling-ruler.d.cts",
+        "default": "./dist/widgets/fling-ruler.cjs"
+      }
+    },
+    "./widgets/fling-dial": {
+      "import": {
+        "types": "./dist/widgets/fling-dial.d.ts",
+        "default": "./dist/widgets/fling-dial.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fling-dial.d.cts",
+        "default": "./dist/widgets/fling-dial.cjs"
+      }
+    },
+    "./widgets/spring-grid": {
+      "import": {
+        "types": "./dist/widgets/spring-grid.d.ts",
+        "default": "./dist/widgets/spring-grid.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-grid.d.cts",
+        "default": "./dist/widgets/spring-grid.cjs"
+      }
+    },
+    "./widgets/chat-head": {
+      "import": {
+        "types": "./dist/widgets/chat-head.d.ts",
+        "default": "./dist/widgets/chat-head.js"
+      },
+      "require": {
+        "types": "./dist/widgets/chat-head.d.cts",
+        "default": "./dist/widgets/chat-head.cjs"
+      }
+    },
+    "./widgets/fling-tabs": {
+      "import": {
+        "types": "./dist/widgets/fling-tabs.d.ts",
+        "default": "./dist/widgets/fling-tabs.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fling-tabs.d.cts",
+        "default": "./dist/widgets/fling-tabs.cjs"
+      }
+    },
+    "./widgets/swing-sign": {
+      "import": {
+        "types": "./dist/widgets/swing-sign.d.ts",
+        "default": "./dist/widgets/swing-sign.js"
+      },
+      "require": {
+        "types": "./dist/widgets/swing-sign.d.cts",
+        "default": "./dist/widgets/swing-sign.cjs"
+      }
+    },
+    "./widgets/spring-pip": {
+      "import": {
+        "types": "./dist/widgets/spring-pip.d.ts",
+        "default": "./dist/widgets/spring-pip.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-pip.d.cts",
+        "default": "./dist/widgets/spring-pip.cjs"
+      }
+    },
+    "./widgets/spring-island": {
+      "import": {
+        "types": "./dist/widgets/spring-island.d.ts",
+        "default": "./dist/widgets/spring-island.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-island.d.cts",
+        "default": "./dist/widgets/spring-island.cjs"
+      }
+    },
+    "./widgets/spring-peek": {
+      "import": {
+        "types": "./dist/widgets/spring-peek.d.ts",
+        "default": "./dist/widgets/spring-peek.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-peek.d.cts",
+        "default": "./dist/widgets/spring-peek.cjs"
+      }
+    },
+    "./widgets/spring-scrollbar": {
+      "import": {
+        "types": "./dist/widgets/spring-scrollbar.d.ts",
+        "default": "./dist/widgets/spring-scrollbar.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-scrollbar.d.cts",
+        "default": "./dist/widgets/spring-scrollbar.cjs"
+      }
+    },
+    "./widgets/slide-confirm": {
+      "import": {
+        "types": "./dist/widgets/slide-confirm.d.ts",
+        "default": "./dist/widgets/slide-confirm.js"
+      },
+      "require": {
+        "types": "./dist/widgets/slide-confirm.d.cts",
+        "default": "./dist/widgets/slide-confirm.cjs"
+      }
+    },
+    "./widgets/spring-chain": {
+      "import": {
+        "types": "./dist/widgets/spring-chain.d.ts",
+        "default": "./dist/widgets/spring-chain.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-chain.d.cts",
+        "default": "./dist/widgets/spring-chain.cjs"
+      }
+    },
+    "./widgets/fling-marquee": {
+      "import": {
+        "types": "./dist/widgets/fling-marquee.d.ts",
+        "default": "./dist/widgets/fling-marquee.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fling-marquee.d.cts",
+        "default": "./dist/widgets/fling-marquee.cjs"
+      }
+    },
+    "./widgets/spring-collapse": {
+      "import": {
+        "types": "./dist/widgets/spring-collapse.d.ts",
+        "default": "./dist/widgets/spring-collapse.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-collapse.d.cts",
+        "default": "./dist/widgets/spring-collapse.cjs"
+      }
+    },
+    "./widgets/read-more": {
+      "import": {
+        "types": "./dist/widgets/read-more.d.ts",
+        "default": "./dist/widgets/read-more.js"
+      },
+      "require": {
+        "types": "./dist/widgets/read-more.d.cts",
+        "default": "./dist/widgets/read-more.cjs"
+      }
+    },
+    "./widgets/spring-sheet": {
+      "import": {
+        "types": "./dist/widgets/spring-sheet.d.ts",
+        "default": "./dist/widgets/spring-sheet.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-sheet.d.cts",
+        "default": "./dist/widgets/spring-sheet.cjs"
+      }
+    },
+    "./widgets/spring-pager": {
+      "import": {
+        "types": "./dist/widgets/spring-pager.d.ts",
+        "default": "./dist/widgets/spring-pager.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-pager.d.cts",
+        "default": "./dist/widgets/spring-pager.cjs"
+      }
+    },
+    "./widgets/elastic-scroll": {
+      "import": {
+        "types": "./dist/widgets/elastic-scroll.d.ts",
+        "default": "./dist/widgets/elastic-scroll.js"
+      },
+      "require": {
+        "types": "./dist/widgets/elastic-scroll.d.cts",
+        "default": "./dist/widgets/elastic-scroll.cjs"
+      }
+    },
+    "./widgets/spring-stack": {
+      "import": {
+        "types": "./dist/widgets/spring-stack.d.ts",
+        "default": "./dist/widgets/spring-stack.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-stack.d.cts",
+        "default": "./dist/widgets/spring-stack.cjs"
+      }
+    },
+    "./widgets/spring-like": {
+      "import": {
+        "types": "./dist/widgets/spring-like.d.ts",
+        "default": "./dist/widgets/spring-like.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-like.d.cts",
+        "default": "./dist/widgets/spring-like.cjs"
+      }
+    },
+    "./widgets/spring-rating": {
+      "import": {
+        "types": "./dist/widgets/spring-rating.d.ts",
+        "default": "./dist/widgets/spring-rating.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-rating.d.cts",
+        "default": "./dist/widgets/spring-rating.cjs"
+      }
+    },
+    "./widgets/spring-copy": {
+      "import": {
+        "types": "./dist/widgets/spring-copy.d.ts",
+        "default": "./dist/widgets/spring-copy.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-copy.d.cts",
+        "default": "./dist/widgets/spring-copy.cjs"
+      }
+    },
+    "./widgets/spring-tags": {
+      "import": {
+        "types": "./dist/widgets/spring-tags.d.ts",
+        "default": "./dist/widgets/spring-tags.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-tags.d.cts",
+        "default": "./dist/widgets/spring-tags.cjs"
+      }
+    },
+    "./widgets/spring-code": {
+      "import": {
+        "types": "./dist/widgets/spring-code.d.ts",
+        "default": "./dist/widgets/spring-code.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-code.d.cts",
+        "default": "./dist/widgets/spring-code.cjs"
+      }
+    },
+    "./widgets/spring-list": {
+      "import": {
+        "types": "./dist/widgets/spring-list.d.ts",
+        "default": "./dist/widgets/spring-list.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-list.d.cts",
+        "default": "./dist/widgets/spring-list.cjs"
+      }
+    },
+    "./widgets/spring-swipe": {
+      "import": {
+        "types": "./dist/widgets/spring-swipe.d.ts",
+        "default": "./dist/widgets/spring-swipe.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-swipe.d.cts",
+        "default": "./dist/widgets/spring-swipe.cjs"
+      }
+    },
+    "./widgets/spring-toasts": {
+      "import": {
+        "types": "./dist/widgets/spring-toasts.d.ts",
+        "default": "./dist/widgets/spring-toasts.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-toasts.d.cts",
+        "default": "./dist/widgets/spring-toasts.cjs"
+      }
+    },
+    "./widgets/spring-accordion": {
+      "import": {
+        "types": "./dist/widgets/spring-accordion.d.ts",
+        "default": "./dist/widgets/spring-accordion.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-accordion.d.cts",
+        "default": "./dist/widgets/spring-accordion.cjs"
+      }
+    },
+    "./widgets/spring-counter": {
+      "import": {
+        "types": "./dist/widgets/spring-counter.d.ts",
+        "default": "./dist/widgets/spring-counter.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spring-counter.d.cts",
+        "default": "./dist/widgets/spring-counter.cjs"
+      }
+    },
+    "./widgets/micro": {
+      "import": {
+        "types": "./dist/widgets/micro.d.ts",
+        "default": "./dist/widgets/micro.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro.d.cts",
+        "default": "./dist/widgets/micro.cjs"
+      }
+    },
+    "./widgets/micro-switch": {
+      "import": {
+        "types": "./dist/widgets/micro-switch.d.ts",
+        "default": "./dist/widgets/micro-switch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-switch.d.cts",
+        "default": "./dist/widgets/micro-switch.cjs"
+      }
+    },
+    "./widgets/micro-checkbox": {
+      "import": {
+        "types": "./dist/widgets/micro-checkbox.d.ts",
+        "default": "./dist/widgets/micro-checkbox.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-checkbox.d.cts",
+        "default": "./dist/widgets/micro-checkbox.cjs"
+      }
+    },
+    "./widgets/micro-input": {
+      "import": {
+        "types": "./dist/widgets/micro-input.d.ts",
+        "default": "./dist/widgets/micro-input.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-input.d.cts",
+        "default": "./dist/widgets/micro-input.cjs"
+      }
+    },
+    "./widgets/micro-button": {
+      "import": {
+        "types": "./dist/widgets/micro-button.d.ts",
+        "default": "./dist/widgets/micro-button.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-button.d.cts",
+        "default": "./dist/widgets/micro-button.cjs"
+      }
+    },
+    "./widgets/micro-slider": {
+      "import": {
+        "types": "./dist/widgets/micro-slider.d.ts",
+        "default": "./dist/widgets/micro-slider.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-slider.d.cts",
+        "default": "./dist/widgets/micro-slider.cjs"
+      }
+    },
+    "./widgets/micro-segmented": {
+      "import": {
+        "types": "./dist/widgets/micro-segmented.d.ts",
+        "default": "./dist/widgets/micro-segmented.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-segmented.d.cts",
+        "default": "./dist/widgets/micro-segmented.cjs"
+      }
+    },
+    "./widgets/micro-stepper": {
+      "import": {
+        "types": "./dist/widgets/micro-stepper.d.ts",
+        "default": "./dist/widgets/micro-stepper.js"
+      },
+      "require": {
+        "types": "./dist/widgets/micro-stepper.d.cts",
+        "default": "./dist/widgets/micro-stepper.cjs"
+      }
+    },
+    "./widgets/radial-menu": {
+      "import": {
+        "types": "./dist/widgets/radial-menu.d.ts",
+        "default": "./dist/widgets/radial-menu.js"
+      },
+      "require": {
+        "types": "./dist/widgets/radial-menu.d.cts",
+        "default": "./dist/widgets/radial-menu.cjs"
+      }
+    },
+    "./widgets/hover-card": {
+      "import": {
+        "types": "./dist/widgets/hover-card.d.ts",
+        "default": "./dist/widgets/hover-card.js"
+      },
+      "require": {
+        "types": "./dist/widgets/hover-card.d.cts",
+        "default": "./dist/widgets/hover-card.cjs"
+      }
+    },
+    "./widgets/toggle-group": {
+      "import": {
+        "types": "./dist/widgets/toggle-group.d.ts",
+        "default": "./dist/widgets/toggle-group.js"
+      },
+      "require": {
+        "types": "./dist/widgets/toggle-group.d.cts",
+        "default": "./dist/widgets/toggle-group.cjs"
+      }
+    },
+    "./widgets/time-picker": {
+      "import": {
+        "types": "./dist/widgets/time-picker.d.ts",
+        "default": "./dist/widgets/time-picker.js"
+      },
+      "require": {
+        "types": "./dist/widgets/time-picker.d.cts",
+        "default": "./dist/widgets/time-picker.cjs"
+      }
+    },
+    "./widgets/color-swatches": {
+      "import": {
+        "types": "./dist/widgets/color-swatches.d.ts",
+        "default": "./dist/widgets/color-swatches.js"
+      },
+      "require": {
+        "types": "./dist/widgets/color-swatches.d.cts",
+        "default": "./dist/widgets/color-swatches.cjs"
+      }
+    },
+    "./widgets/calendar-strip": {
+      "import": {
+        "types": "./dist/widgets/calendar-strip.d.ts",
+        "default": "./dist/widgets/calendar-strip.js"
+      },
+      "require": {
+        "types": "./dist/widgets/calendar-strip.d.cts",
+        "default": "./dist/widgets/calendar-strip.cjs"
+      }
+    },
+    "./widgets/comparison-table": {
+      "import": {
+        "types": "./dist/widgets/comparison-table.d.ts",
+        "default": "./dist/widgets/comparison-table.js"
+      },
+      "require": {
+        "types": "./dist/widgets/comparison-table.d.cts",
+        "default": "./dist/widgets/comparison-table.cjs"
+      }
+    },
+    "./widgets/radial-bars": {
+      "import": {
+        "types": "./dist/widgets/radial-bars.d.ts",
+        "default": "./dist/widgets/radial-bars.js"
+      },
+      "require": {
+        "types": "./dist/widgets/radial-bars.d.cts",
+        "default": "./dist/widgets/radial-bars.cjs"
+      }
+    },
+    "./widgets/bar-race": {
+      "import": {
+        "types": "./dist/widgets/bar-race.d.ts",
+        "default": "./dist/widgets/bar-race.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bar-race.d.cts",
+        "default": "./dist/widgets/bar-race.cjs"
+      }
+    },
+    "./widgets/bullet-chart": {
+      "import": {
+        "types": "./dist/widgets/bullet-chart.d.ts",
+        "default": "./dist/widgets/bullet-chart.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bullet-chart.d.cts",
+        "default": "./dist/widgets/bullet-chart.cjs"
+      }
+    },
+    "./widgets/slope-chart": {
+      "import": {
+        "types": "./dist/widgets/slope-chart.d.ts",
+        "default": "./dist/widgets/slope-chart.js"
+      },
+      "require": {
+        "types": "./dist/widgets/slope-chart.d.cts",
+        "default": "./dist/widgets/slope-chart.cjs"
+      }
+    },
+    "./widgets/dot-plot": {
+      "import": {
+        "types": "./dist/widgets/dot-plot.d.ts",
+        "default": "./dist/widgets/dot-plot.js"
+      },
+      "require": {
+        "types": "./dist/widgets/dot-plot.d.cts",
+        "default": "./dist/widgets/dot-plot.cjs"
       }
     },
     "./widgets/icon": {

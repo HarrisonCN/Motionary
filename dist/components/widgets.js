@@ -168,10 +168,59 @@ import { definePixelTransition } from '../widgets/pixel-transition.js';
 import { defineMagnetLines } from '../widgets/magnet-lines.js';
 import { defineTextPressure } from '../widgets/text-pressure.js';
 import { defineShuffleGrid } from '../widgets/shuffle-grid.js';
-import { d as defineIcon } from '../chunks/icon-Za8WMwLC.js';
-export { I as ICONS, a as ICON_CATEGORIES, b as ICON_GROUPS, c as ICON_MOTIONS, e as ICON_SVG_ATTRS, f as ICON_TRIGGERS, i as iconCategory, g as iconElement, h as iconNames, j as iconParts, k as iconSvg, s as searchIcons } from '../chunks/icon-Za8WMwLC.js';
-import { d as defineIconPicker } from '../chunks/icon-picker-Cbu79YYV.js';
-export { g as gridStep, i as iconCopyText } from '../chunks/icon-picker-Cbu79YYV.js';
+import { d as defineIcon } from '../chunks/icon-D9R2AEr9.js';
+export { I as ICONS, a as ICON_CATEGORIES, b as ICON_GROUPS, c as ICON_MOTIONS, e as ICON_SVG_ATTRS, f as ICON_TRIGGERS, i as iconCategory, g as iconElement, h as iconNames, j as iconParts, k as iconSvg, s as searchIcons } from '../chunks/icon-D9R2AEr9.js';
+import { d as defineIconPicker } from '../chunks/icon-picker-DZVVQ2PA.js';
+export { g as gridStep, i as iconCopyText } from '../chunks/icon-picker-DZVVQ2PA.js';
+import { defineRadialMenu } from '../widgets/radial-menu.js';
+import { defineHoverCard } from '../widgets/hover-card.js';
+import { defineToggleGroup } from '../widgets/toggle-group.js';
+import { defineTimePicker } from '../widgets/time-picker.js';
+import { defineColorSwatches } from '../widgets/color-swatches.js';
+import { defineCalendarStrip } from '../widgets/calendar-strip.js';
+import { defineComparisonTable } from '../widgets/comparison-table.js';
+import { defineRadialBars } from '../widgets/radial-bars.js';
+import { defineBarRace } from '../widgets/bar-race.js';
+import { defineBulletChart } from '../widgets/bullet-chart.js';
+import { defineSlopeChart } from '../widgets/slope-chart.js';
+import { defineDotPlot } from '../widgets/dot-plot.js';
+import { defineMicro } from '../widgets/micro.js';
+import { defineMicroSwitch } from '../widgets/micro-switch.js';
+import { defineMicroCheckbox } from '../widgets/micro-checkbox.js';
+import { defineMicroInput } from '../widgets/micro-input.js';
+import { defineMicroButton } from '../widgets/micro-button.js';
+import { defineMicroSlider } from '../widgets/micro-slider.js';
+import { defineMicroSegmented } from '../widgets/micro-segmented.js';
+import { defineMicroStepper } from '../widgets/micro-stepper.js';
+import { defineSpringLike } from '../widgets/spring-like.js';
+import { defineSpringRating } from '../widgets/spring-rating.js';
+import { defineSpringCopy } from '../widgets/spring-copy.js';
+import { defineSpringTags } from '../widgets/spring-tags.js';
+import { defineSpringCode } from '../widgets/spring-code.js';
+import { defineSpringList } from '../widgets/spring-list.js';
+import { defineSpringSwipe } from '../widgets/spring-swipe.js';
+import { defineSpringToasts } from '../widgets/spring-toasts.js';
+import { defineSpringAccordion } from '../widgets/spring-accordion.js';
+import { defineSpringCounter } from '../widgets/spring-counter.js';
+import { defineSpringCollapse } from '../widgets/spring-collapse.js';
+import { defineReadMore } from '../widgets/read-more.js';
+import { defineSpringSheet } from '../widgets/spring-sheet.js';
+import { defineSpringPager } from '../widgets/spring-pager.js';
+import { defineElasticScroll } from '../widgets/elastic-scroll.js';
+import { defineSpringStack } from '../widgets/spring-stack.js';
+import { defineSpringPip } from '../widgets/spring-pip.js';
+import { defineSpringIsland } from '../widgets/spring-island.js';
+import { defineSpringPeek } from '../widgets/spring-peek.js';
+import { defineSpringScrollbar } from '../widgets/spring-scrollbar.js';
+import { defineSlideConfirm } from '../widgets/slide-confirm.js';
+import { defineSpringChain } from '../widgets/spring-chain.js';
+import { defineFlingMarquee } from '../widgets/fling-marquee.js';
+import { defineFlingRuler } from '../widgets/fling-ruler.js';
+import { defineFlingDial } from '../widgets/fling-dial.js';
+import { defineSpringGrid } from '../widgets/spring-grid.js';
+import { defineChatHead } from '../widgets/chat-head.js';
+import { defineFlingTabs } from '../widgets/fling-tabs.js';
+import { defineSwingSign } from '../widgets/swing-sign.js';
 import { defineSquishStepper } from '../widgets/squish-stepper.js';
 import { d as defineAnalogStick } from '../chunks/analog-stick-5SEt1E92.js';
 export { a as deadZone } from '../chunks/analog-stick-5SEt1E92.js';
@@ -327,25 +376,25 @@ import { defineMotionSpec } from '../widgets/motion-spec.js';
 import { defineNativePreview } from '../widgets/native-preview.js';
 import { definePluginCard } from '../widgets/plugin-card.js';
 import { defineInstallButton } from '../widgets/install-button.js';
-import { d as defineScrollScene } from '../chunks/scroll-scene-B2VLcxTK.js';
-export { p as parseScrub } from '../chunks/scroll-scene-B2VLcxTK.js';
+import { d as defineScrollScene } from '../chunks/scroll-scene-DAtMDXQu.js';
+export { p as parseScrub } from '../chunks/scroll-scene-DAtMDXQu.js';
 import { defineMotionInspector } from '../widgets/motion-inspector.js';
 import { defineRouteTransition } from '../widgets/route-transition.js';
 import { defineTextSplitter } from '../widgets/text-splitter.js';
 import { defineScrollRing } from '../widgets/scroll-ring.js';
 import { defineParallaxLayers } from '../widgets/parallax-layers.js';
 import { defineSmoothScroll } from '../widgets/smooth-scroll.js';
-import { d as defineGlScene } from '../chunks/gl-scene-3DPZsvnT.js';
+import { d as defineGlScene } from '../chunks/gl-scene-CtZNwRjs.js';
 import { d as defineGpuParticles } from '../chunks/gpu-particles-D1H4dnJY.js';
 export { P as PARTICLE_DRAW_WGSL, a as PARTICLE_SIM_WGSL } from '../chunks/gpu-particles-D1H4dnJY.js';
 import { d as defineShaderBackdrop } from '../chunks/shader-backdrop-BjSIcvSf.js';
 export { B as BACKDROP_PRESETS, P as POST_PASSES } from '../chunks/shader-backdrop-BjSIcvSf.js';
-import { d as defineLottiePlayer } from '../chunks/lottie-player-DJw3xJxZ.js';
+import { d as defineLottiePlayer } from '../chunks/lottie-player-CRIWVzRh.js';
 import { d as defineRive } from '../chunks/rive-D7DZNUuN.js';
 export { R as RIVE_CDN, a as RIVE_PEER, l as loadRiveRuntime, p as provideRiveRuntime } from '../chunks/rive-D7DZNUuN.js';
 import { defineTokenEditor } from '../widgets/token-editor.js';
-import { d as definePhysicsPlayground } from '../chunks/physics-playground-C_tKAAW3.js';
-export { P as PHYSICS_PRESETS } from '../chunks/physics-playground-C_tKAAW3.js';
+import { d as definePhysicsPlayground } from '../chunks/physics-playground-KyBRCGCA.js';
+export { P as PHYSICS_PRESETS } from '../chunks/physics-playground-KyBRCGCA.js';
 import { defineFileTree } from '../widgets/file-tree.js';
 import { defineDownloadMenu } from '../widgets/download-menu.js';
 import { defineTitleSequence } from '../widgets/title-sequence.js';
@@ -388,7 +437,12 @@ import { defineParticleButton } from '../widgets/particle-button.js';
 import { defineHaloSegmented } from '../widgets/halo-segmented.js';
 import { defineHaloSlider } from '../widgets/halo-slider.js';
 import { defineOrbitProgress } from '../widgets/orbit-progress.js';
+export { R as RULER_MAX_STEPS, d as detentAt, a as detentRotation, b as dialAngle, c as dialDelta, e as dialRest, g as gridReorder, f as gridSlot, h as headRest, i as indicatorAt, m as magnetPull, p as parseDialOptions, j as pendulumAtRest, k as pendulumStep, r as rulerIndex, l as rulerRange, n as rulerRest, o as rulerValue, s as slotAtPoint, q as slotStep, t as stepDecimals, u as swingImpulse } from '../chunks/snap-kit-20-0ruReijY.js';
+export { P as PIP_CORNERS, c as chainPath, a as cornerPoint, b as cornerStep, d as cruise, i as islandShape, l as labelAt, e as linkSize, p as parseCorner, f as pipCorner, s as scrollForThumb, g as slideOutcome, t as thumbMetrics, w as wrapOffset } from '../chunks/fling-kit-19-Q_8uCj02.js';
+export { d as dampedAt, l as linesHeight, p as pageAfter, a as parseSnaps, b as pilePose, s as sheetRest } from '../chunks/damped-kit-18-ykWuNSDE.js';
+export { a as addTags, b as alignDigits, c as burstPoints, d as codeChars, e as compactCount, f as counterText, o as openSet, p as parseTags, r as ratingAt, s as shiftFor, g as slotAt, h as stackLayout, i as starFill, j as swipeOpen } from '../chunks/spring-kit-17-B1KexqJR.js';
 export { c as copyText, m as moveItem, n as numbers, r as rovingIndex, s as seeded } from '../chunks/kit-12-C5AMRg3h.js';
+export { a as arcDash, c as cellMark, d as dayText, f as formatTime, b as frameValues, h as hour12, i as inkOn, l as luminance, p as parseDay, r as raceRanks, e as radialSpots, g as relativeChange, j as rowDiffers, s as signedNumbers, k as spreadLabels, m as stepTime, t as timeParts, w as weekStartOf } from '../chunks/kit-15-gywnm88n.js';
 export { a as angleTo, c as changedSpan, b as clampTo, d as dayNumber, e as diffLines, f as flapSteps, g as funnelRows, h as ganttSpan, l as linePath, m as matchNames, i as mentionQuery, n as niceTicks, p as pressureAt, s as shuffleOrder, j as squarify, k as strokeWidth, t as tourPlace, w as waffleCells, o as wheelIndex, q as wheelTilt } from '../chunks/kit-13-hC4WCTBH.js';
 import { H as adoptStyles } from '../chunks/base-SPDwWyB1.js';
 export { c as cleanColor, f as flip, m as measure, s as safeImageUrl, t as tween } from '../chunks/kit-DugHPVcq.js';
@@ -398,8 +452,9 @@ export { v as viewportHeight, w as watchViewport } from '../chunks/viewport-BAXH
  * 17.11 looks: ready-made styles for the 17.11 widgets (and every other widget that reads the kit tokens).
  *
  * A look is a palette (its colors) combined with a treatment (its surfaces and effects: borders, shadows, glow,
- * frosted glass, type, picture filters, loop speed). Three families of seventeen treatments each, over twenty palettes,
- * give 340 looks per family (17.11 shipped nine treatments over twelve palettes; 17.14 added eight of each):
+ * frosted glass, type, picture filters, loop speed). Three families of seventeen treatments each, over forty palettes,
+ * give 680 looks per family (17.11 shipped nine treatments over twelve palettes; 17.14 added eight of each; 17.15 and
+ * 17.17 added ten palettes each; 17.17 gives every look a micro-interaction feel):
  *
  * - `ui` for page blocks: solid, outline, soft, glass, neon, brutal, paper, gradient, terminal, clay, neumorph, retro,
  *   pill, editorial, sketch, luxe, synth
@@ -435,9 +490,31 @@ const LOOK_PALETTES = {
     teal: ['#042f2e', '#effcfa', '#0e7490', '#5eead4'],
     aurora: ['#e0f2fe', '#06121f', '#a78bfa', '#34d399'],
     velvet: ['#fce7f3', '#1a0b16', '#f472b6', '#fbbf24'],
+    // 17.15
+    lavender: ['#1e1b3a', '#f7f5ff', '#6d28d9', '#c4b5fd'],
+    moss: ['#18230f', '#f6f8ef', '#3f6212', '#d9f99d'],
+    copper: ['#2a160c', '#fdf6f0', '#9a3412', '#fdba74'],
+    lagoon: ['#062430', '#f0fbfc', '#155e75', '#67e8f9'],
+    berry: ['#2a0a1f', '#fdf2f8', '#9d174d', '#f9a8d4'],
+    sage: ['#1a2620', '#f4f7f4', '#3f6b56', '#a7c4b5'],
+    espresso: ['#2b1d16', '#faf6f2', '#6f4e37', '#d6b48c'],
+    navy: ['#0a1433', '#f5f7fc', '#1e3a8a', '#fbbf24'],
+    obsidian: ['#e5e7eb', '#0a0a0c', '#a3e635', '#38bdf8'],
+    abyss: ['#ccfbf1', '#03141a', '#2dd4bf', '#818cf8'],
+    // 17.17
+    jade: ['#052e1f', '#effdf6', '#047857', '#6ee7b7'],
+    saffron: ['#2e1a02', '#fffaeb', '#a16207', '#fde047'],
+    denim: ['#0f1b2d', '#f4f7fb', '#2f5d8a', '#93c5fd'],
+    orchid: ['#2e0b33', '#fcf4ff', '#86198f', '#e9a8f5'],
+    rust: ['#2b1206', '#fdf5f0', '#9a3b12', '#fbbf24'],
+    spruce: ['#06211f', '#f0f8f7', '#115e59', '#5eead4'],
+    flamingo: ['#3a0d1c', '#fff3f6', '#be185d', '#f9a8c9'],
+    periwinkle: ['#16183a', '#f5f6ff', '#3f4bb8', '#b4bcfb'],
+    onyx: ['#f4f4f5', '#0c0c0e', '#fda4af', '#fcd34d'],
+    nebula: ['#ede9fe', '#0d0a1f', '#c084fc', '#67e8f9'],
 };
 /** The palettes with a dark paper. */
-const DARK_PALETTES = ['midnight', 'ember', 'aurora', 'velvet'];
+const DARK_PALETTES = ['midnight', 'ember', 'aurora', 'velvet', 'obsidian', 'abyss', 'onyx', 'nebula'];
 /* ---------- color math (hex in, hex or rgb() out) ---------- */
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const hexOf = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
@@ -459,6 +536,18 @@ function hueOf(hex) {
     const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
     return Math.round((h * 60 + 360) % 360);
 }
+/** WCAG contrast ratio of two hex colors. */
+function contrastRatio(a, b) {
+    const lum = (hex) => {
+        const [r, g, b2] = rgbOf(hex).map((v) => {
+            const c = v / 255;
+            return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b2;
+    };
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+}
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const NONE = '0 0 0 transparent';
 /** A dark surface tinted by `tint`, with light ink and the bright accent: shared by neon, terminal, cyber, console. */
@@ -468,7 +557,10 @@ const darkSet = (p, base, tint, amount, ink) => {
 };
 /** A light surface even for the dark palettes: deep ink and a deep accent. */
 const lightSet = (p, paper) => {
-    const accent = p.dark ? mixHex(p.accent, 0.62, '#111111') : p.accent;
+    let accent = p.dark ? mixHex(p.accent, 0.62, '#111111') : p.accent;
+    // a very bright accent (obsidian's lime) is still too light for white text after that mix: deepen it until it reads
+    for (let t = 0.56; p.dark && t > 0.2 && contrastRatio('#ffffff', accent) < 4.5; t -= 0.06)
+        accent = mixHex(p.accent, t, '#111111');
     return { dark: false, paper, bg: paper, ink: p.dark ? mixHex(p.accent, 0.22, '#14121a') : p.ink, accent, onAccent: '#ffffff' };
 };
 const LOOK_TREATMENTS = {
@@ -667,6 +759,24 @@ const LOOK_TREATMENTS = {
         comic: (p) => ({ mediaFilter: 'contrast(1.45) saturate(1.7) brightness(1.03)', bw: '3px', line: p.ink, radius: '4px', mediaRadius: '0px', shadow: `5px 5px 0 ${p.ink}`, frame: '#ffffff', speed: '1.2', font: '"Bangers", "Comic Neue", "Comic Sans MS", cursive' }),
     },
 };
+/**
+ * 17.17: how each treatment moves. Every look sets `--mo-feel`, which the spring core (`micro()`, the spring widgets)
+ * reads, so a brutal look lands heavy, a clay look plays, a terminal look snaps: the motion matches the surface.
+ */
+const LOOK_FEELS = {
+    ui: {
+        solid: 'default', outline: 'crisp', soft: 'calm', glass: 'smooth', neon: 'snappy', brutal: 'heavy', paper: 'calm', gradient: 'bouncy', terminal: 'crisp',
+        clay: 'playful', neumorph: 'smooth', retro: 'snappy', pill: 'bouncy', editorial: 'calm', sketch: 'playful', luxe: 'heavy', synth: 'bouncy',
+    },
+    parts: {
+        flat: 'default', elevated: 'smooth', outlined: 'crisp', frosted: 'smooth', cyber: 'snappy', blocky: 'heavy', pastel: 'playful', window: 'snappy', console: 'crisp',
+        tonal: 'calm', acrylic: 'smooth', cupertino: 'bouncy', compact: 'crisp', skeuo: 'heavy', inset: 'calm', hairline: 'crisp', dusk: 'calm',
+    },
+    motion: {
+        vivid: 'bouncy', noir: 'calm', sepia: 'calm', duotone: 'smooth', glow: 'smooth', polaroid: 'playful', film: 'heavy', blueprint: 'crisp', holo: 'playful',
+        charcoal: 'heavy', infrared: 'snappy', blockbuster: 'heavy', dreamy: 'calm', matte: 'smooth', thermal: 'snappy', nightvision: 'crisp', comic: 'playful',
+    },
+};
 const LOOK_FAMILIES = /*#__PURE__*/ Object.keys(LOOK_TREATMENTS);
 /* ---------- lookup ---------- */
 let index = null;
@@ -700,6 +810,7 @@ function build() {
                     mediaRadius: '14px',
                     frame: '#ffffff',
                     speed: '1',
+                    feel: LOOK_FEELS[family][treatment] ?? 'default',
                     ...t,
                 };
                 m.set(name, { name, family, treatment, palette, ...spec });
@@ -743,6 +854,8 @@ function lookRule(name) {
     decl.push('color:var(--mo-kit-ink)');
     if (l.font)
         decl.push(`font-family:${l.font}`);
+    if (l.feel)
+        decl.push(`--mo-feel:${l.feel}`);
     return `:where([look="${name}"],[data-mo-look="${name}"]){${decl.join(';')}}`;
 }
 /** The stylesheet for every look, or one family's. */
@@ -813,6 +926,12 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
     '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
     '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+    '17.20': { 'usa-fling-ruler': defineFlingRuler, 'usa-fling-dial': defineFlingDial, 'usa-spring-grid': defineSpringGrid, 'usa-chat-head': defineChatHead, 'usa-fling-tabs': defineFlingTabs, 'usa-swing-sign': defineSwingSign },
+    '17.19': { 'usa-spring-pip': defineSpringPip, 'usa-spring-island': defineSpringIsland, 'usa-spring-peek': defineSpringPeek, 'usa-spring-scrollbar': defineSpringScrollbar, 'usa-slide-confirm': defineSlideConfirm, 'usa-spring-chain': defineSpringChain, 'usa-fling-marquee': defineFlingMarquee },
+    '17.18': { 'usa-spring-collapse': defineSpringCollapse, 'usa-read-more': defineReadMore, 'usa-spring-sheet': defineSpringSheet, 'usa-spring-pager': defineSpringPager, 'usa-elastic-scroll': defineElasticScroll, 'usa-spring-stack': defineSpringStack },
+    '17.17': { 'usa-spring-like': defineSpringLike, 'usa-spring-rating': defineSpringRating, 'usa-spring-copy': defineSpringCopy, 'usa-spring-tags': defineSpringTags, 'usa-spring-code': defineSpringCode, 'usa-spring-list': defineSpringList, 'usa-spring-swipe': defineSpringSwipe, 'usa-spring-toasts': defineSpringToasts, 'usa-spring-accordion': defineSpringAccordion, 'usa-spring-counter': defineSpringCounter },
+    '17.16': { 'usa-micro': defineMicro, 'usa-micro-switch': defineMicroSwitch, 'usa-micro-checkbox': defineMicroCheckbox, 'usa-micro-input': defineMicroInput, 'usa-micro-button': defineMicroButton, 'usa-micro-slider': defineMicroSlider, 'usa-micro-segmented': defineMicroSegmented, 'usa-micro-stepper': defineMicroStepper },
+    '17.15': { 'usa-radial-menu': defineRadialMenu, 'usa-hover-card': defineHoverCard, 'usa-toggle-group': defineToggleGroup, 'usa-time-picker': defineTimePicker, 'usa-color-swatches': defineColorSwatches, 'usa-calendar-strip': defineCalendarStrip, 'usa-comparison-table': defineComparisonTable, 'usa-radial-bars': defineRadialBars, 'usa-bar-race': defineBarRace, 'usa-bullet-chart': defineBulletChart, 'usa-slope-chart': defineSlopeChart, 'usa-dot-plot': defineDotPlot },
     '17.14': { 'usa-icon': defineIcon, 'usa-icon-picker': defineIconPicker },
     '17.13': { 'usa-tour': defineTour, 'usa-signature-pad': defineSignaturePad, 'usa-wheel-picker': defineWheelPicker, 'usa-mention-input': defineMentionInput, 'usa-emoji-picker': defineEmojiPicker, 'usa-comment-thread': defineCommentThread, 'usa-diff-viewer': defineDiffViewer, 'usa-line-chart': defineLineChart, 'usa-funnel-chart': defineFunnelChart, 'usa-treemap': defineTreemap, 'usa-gantt': defineGantt, 'usa-waffle-chart': defineWaffleChart, 'usa-split-flap': defineSplitFlap, 'usa-scratch-card': defineScratchCard, 'usa-page-flip': definePageFlip, 'usa-circular-text': defineCircularText, 'usa-pixel-transition': definePixelTransition, 'usa-magnet-lines': defineMagnetLines, 'usa-text-pressure': defineTextPressure, 'usa-shuffle-grid': defineShuffleGrid },
     '17.12': { 'usa-progress-tabs': defineProgressTabs, 'usa-code-tabs': defineCodeTabs, 'usa-helpful-vote': defineHelpfulVote, 'usa-share-button': defineShareButton, 'usa-inline-edit': defineInlineEdit, 'usa-tag-cloud': defineTagCloud, 'usa-heatmap': defineHeatmap, 'usa-donut-chart': defineDonutChart, 'usa-sortable-list': defineSortableList, 'usa-zoom-lens': defineZoomLens, 'usa-rating-bars': defineRatingBars, 'usa-checklist': defineChecklist, 'usa-meteors': defineMeteors, 'usa-connect-beam': defineConnectBeam, 'usa-retro-grid': defineRetroGrid, 'usa-orbit-rings': defineOrbitRings, 'usa-letter-swap': defineLetterSwap, 'usa-ripple-grid': defineRippleGrid },
@@ -839,5 +958,5 @@ function defineWidgets(release) {
                 fn(tag);
 }
 
-export { LOOK_FAMILIES, LOOK_PALETTES, LOOK_TREATMENTS, WIDGETS, WIDGET_TAGS, adoptLooks, applyLook, defineActivityWall, defineAddToCart, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineBadgeWall, defineBarChart, defineBento, defineBezierLab, defineBgGenerator, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineCarousel, defineCartBadge, defineCartDrawer, defineCenterBars, defineChapterNav, defineChatComposer, defineChecklist, defineChipInput, defineCircularText, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineConnectBeam, defineConsent, defineContextMenu, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiffViewer, defineDisclosure, defineDock, defineDonutChart, defineDownloadButton, defineDownloadMenu, defineEclipseToggle, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticSlider, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlightStatus, defineFluidType, defineFormStepper, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGenArt, defineGestureSticker, defineGlScene, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInlineEdit, defineInstallButton, defineIrisDiaphragm, defineJellyButton, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLeaderboard, defineLensStack, defineLetterSwap, defineLightbox, defineLineChart, defineLiquidGlass, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMessageList, defineMeteors, defineMeterCountdown, defineMilestones, defineModal, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePerfMonitor, definePhysicsPlayground, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProgressRing, defineProgressTabs, definePropPanel, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRouteSparkline, defineRouteTransition, defineScene, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSmoothScroll, defineSortableList, defineSparkline, defineSpatialCard, defineSplitFlap, defineSplitPane, defineSpringLab, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStories, defineStrengthMeter, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThreeDotBounce, defineTileRelay, defineTip, defineTitleSequence, defineToastStack, defineTokenEditor, defineTour, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineUploadProgress, defineValidationSummary, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZoomLens, lookInfo, lookNames, lookRule, lookTokens, looksCss };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/components/widgets.js.map
+export { LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, WIDGETS, WIDGET_TAGS, adoptLooks, applyLook, defineActivityWall, defineAddToCart, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineBadgeWall, defineBarChart, defineBarRace, defineBento, defineBezierLab, defineBgGenerator, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineCalendarStrip, defineCarousel, defineCartBadge, defineCartDrawer, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChipInput, defineCircularText, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContextMenu, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiffViewer, defineDisclosure, defineDock, defineDonutChart, defineDotPlot, defineDownloadButton, defineDownloadMenu, defineEclipseToggle, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFluidType, defineFormStepper, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGenArt, defineGestureSticker, defineGlScene, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInlineEdit, defineInstallButton, defineIrisDiaphragm, defineJellyButton, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLeaderboard, defineLensStack, defineLetterSwap, defineLightbox, defineLineChart, defineLiquidGlass, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMessageList, defineMeteors, defineMeterCountdown, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineModal, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePerfMonitor, definePhysicsPlayground, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProgressRing, defineProgressTabs, definePropPanel, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRouteSparkline, defineRouteTransition, defineScene, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlopeChart, defineSmoothScroll, defineSortableList, defineSparkline, defineSpatialCard, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStories, defineStrengthMeter, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThreeDotBounce, defineTileRelay, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineTour, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineUploadProgress, defineValidationSummary, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZoomLens, lookInfo, lookNames, lookRule, lookTokens, looksCss };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/components/widgets.js.map

@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-BvENHGcs.js';
+import { R as RUNTIME_VERSION, r as requireModule } from '../chunks/registry-C3HvF5ae.js';
 import { p as parseEase } from '../chunks/ease-XN8_0sXu.js';
 
 /**
@@ -110,8 +110,8 @@ class SmoothScroll {
         return !this.stopped && !this.reduced;
     }
     wheel(e) {
-        if (!this.active || e.ctrlKey)
-            return; // ctrl+wheel = zoom
+        if (!this.active || e.ctrlKey || e.defaultPrevented)
+            return; // ctrl+wheel = zoom; a component (a knob, a picker, a map) already took the wheel
         // leave nested scrollables / opted-out regions alone
         for (let n = e.target; n && n !== this.el; n = n.parentElement) {
             if (n.hasAttribute?.('data-smooth-ignore'))
@@ -276,4 +276,4 @@ const allSmooth = () => Array.from(instances);
 const smooth = { id: 'smooth', version: RUNTIME_VERSION, tier: 'standard', requires: ['core'], api: { smoothScroll, allSmooth, SmoothScroll } };
 
 export { SmoothScroll, allSmooth, smooth, smoothScroll };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/runtime/smooth.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/runtime/smooth.js.map

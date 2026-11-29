@@ -1587,6 +1587,643 @@
  },
  {
   "kind": "widget",
+  "name": "fling-ruler",
+  "entry": "motionary/widgets/fling-ruler",
+  "src": "src/entries/widgets/fling-ruler.ts",
+  "tag": "usa-fling-ruler",
+  "define": "defineFlingRuler",
+  "types": [
+   "UsaFlingRulerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fling-ruler"
+ },
+ {
+  "kind": "widget",
+  "name": "fling-dial",
+  "entry": "motionary/widgets/fling-dial",
+  "src": "src/entries/widgets/fling-dial.ts",
+  "tag": "usa-fling-dial",
+  "define": "defineFlingDial",
+  "types": [
+   "UsaFlingDialElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fling-dial"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-grid",
+  "entry": "motionary/widgets/spring-grid",
+  "src": "src/entries/widgets/spring-grid.ts",
+  "tag": "usa-spring-grid",
+  "define": "defineSpringGrid",
+  "types": [
+   "UsaSpringGridElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-grid"
+ },
+ {
+  "kind": "widget",
+  "name": "chat-head",
+  "entry": "motionary/widgets/chat-head",
+  "src": "src/entries/widgets/chat-head.ts",
+  "tag": "usa-chat-head",
+  "define": "defineChatHead",
+  "types": [
+   "UsaChatHeadElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/chat-head"
+ },
+ {
+  "kind": "widget",
+  "name": "fling-tabs",
+  "entry": "motionary/widgets/fling-tabs",
+  "src": "src/entries/widgets/fling-tabs.ts",
+  "tag": "usa-fling-tabs",
+  "define": "defineFlingTabs",
+  "types": [
+   "UsaFlingTabsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fling-tabs"
+ },
+ {
+  "kind": "widget",
+  "name": "swing-sign",
+  "entry": "motionary/widgets/swing-sign",
+  "src": "src/entries/widgets/swing-sign.ts",
+  "tag": "usa-swing-sign",
+  "define": "defineSwingSign",
+  "types": [
+   "UsaSwingSignElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/swing-sign"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-pip",
+  "entry": "motionary/widgets/spring-pip",
+  "src": "src/entries/widgets/spring-pip.ts",
+  "tag": "usa-spring-pip",
+  "define": "defineSpringPip",
+  "types": [
+   "UsaSpringPipElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-pip"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-island",
+  "entry": "motionary/widgets/spring-island",
+  "src": "src/entries/widgets/spring-island.ts",
+  "tag": "usa-spring-island",
+  "define": "defineSpringIsland",
+  "types": [
+   "UsaSpringIslandElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-island"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-peek",
+  "entry": "motionary/widgets/spring-peek",
+  "src": "src/entries/widgets/spring-peek.ts",
+  "tag": "usa-spring-peek",
+  "define": "defineSpringPeek",
+  "types": [
+   "UsaSpringPeekElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-peek"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-scrollbar",
+  "entry": "motionary/widgets/spring-scrollbar",
+  "src": "src/entries/widgets/spring-scrollbar.ts",
+  "tag": "usa-spring-scrollbar",
+  "define": "defineSpringScrollbar",
+  "types": [
+   "UsaSpringScrollbarElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-scrollbar"
+ },
+ {
+  "kind": "widget",
+  "name": "slide-confirm",
+  "entry": "motionary/widgets/slide-confirm",
+  "src": "src/entries/widgets/slide-confirm.ts",
+  "tag": "usa-slide-confirm",
+  "define": "defineSlideConfirm",
+  "types": [
+   "UsaSlideConfirmElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/slide-confirm"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-chain",
+  "entry": "motionary/widgets/spring-chain",
+  "src": "src/entries/widgets/spring-chain.ts",
+  "tag": "usa-spring-chain",
+  "define": "defineSpringChain",
+  "types": [
+   "UsaSpringChainElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-chain"
+ },
+ {
+  "kind": "widget",
+  "name": "fling-marquee",
+  "entry": "motionary/widgets/fling-marquee",
+  "src": "src/entries/widgets/fling-marquee.ts",
+  "tag": "usa-fling-marquee",
+  "define": "defineFlingMarquee",
+  "types": [
+   "UsaFlingMarqueeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fling-marquee"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-collapse",
+  "entry": "motionary/widgets/spring-collapse",
+  "src": "src/entries/widgets/spring-collapse.ts",
+  "tag": "usa-spring-collapse",
+  "define": "defineSpringCollapse",
+  "types": [
+   "UsaSpringCollapseElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-collapse"
+ },
+ {
+  "kind": "widget",
+  "name": "read-more",
+  "entry": "motionary/widgets/read-more",
+  "src": "src/entries/widgets/read-more.ts",
+  "tag": "usa-read-more",
+  "define": "defineReadMore",
+  "types": [
+   "UsaReadMoreElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/read-more"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-sheet",
+  "entry": "motionary/widgets/spring-sheet",
+  "src": "src/entries/widgets/spring-sheet.ts",
+  "tag": "usa-spring-sheet",
+  "define": "defineSpringSheet",
+  "types": [
+   "UsaSpringSheetElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-sheet"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-pager",
+  "entry": "motionary/widgets/spring-pager",
+  "src": "src/entries/widgets/spring-pager.ts",
+  "tag": "usa-spring-pager",
+  "define": "defineSpringPager",
+  "types": [
+   "UsaSpringPagerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-pager"
+ },
+ {
+  "kind": "widget",
+  "name": "elastic-scroll",
+  "entry": "motionary/widgets/elastic-scroll",
+  "src": "src/entries/widgets/elastic-scroll.ts",
+  "tag": "usa-elastic-scroll",
+  "define": "defineElasticScroll",
+  "types": [
+   "UsaElasticScrollElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/elastic-scroll"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-stack",
+  "entry": "motionary/widgets/spring-stack",
+  "src": "src/entries/widgets/spring-stack.ts",
+  "tag": "usa-spring-stack",
+  "define": "defineSpringStack",
+  "types": [
+   "UsaSpringStackElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-stack"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-like",
+  "entry": "motionary/widgets/spring-like",
+  "src": "src/entries/widgets/spring-like.ts",
+  "tag": "usa-spring-like",
+  "define": "defineSpringLike",
+  "types": [
+   "UsaSpringLikeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-like"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-rating",
+  "entry": "motionary/widgets/spring-rating",
+  "src": "src/entries/widgets/spring-rating.ts",
+  "tag": "usa-spring-rating",
+  "define": "defineSpringRating",
+  "types": [
+   "UsaSpringRatingElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-rating"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-copy",
+  "entry": "motionary/widgets/spring-copy",
+  "src": "src/entries/widgets/spring-copy.ts",
+  "tag": "usa-spring-copy",
+  "define": "defineSpringCopy",
+  "types": [
+   "UsaSpringCopyElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-copy"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-tags",
+  "entry": "motionary/widgets/spring-tags",
+  "src": "src/entries/widgets/spring-tags.ts",
+  "tag": "usa-spring-tags",
+  "define": "defineSpringTags",
+  "types": [
+   "UsaSpringTagsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-tags"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-code",
+  "entry": "motionary/widgets/spring-code",
+  "src": "src/entries/widgets/spring-code.ts",
+  "tag": "usa-spring-code",
+  "define": "defineSpringCode",
+  "types": [
+   "UsaSpringCodeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-code"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-list",
+  "entry": "motionary/widgets/spring-list",
+  "src": "src/entries/widgets/spring-list.ts",
+  "tag": "usa-spring-list",
+  "define": "defineSpringList",
+  "types": [
+   "UsaSpringListElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-list"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-swipe",
+  "entry": "motionary/widgets/spring-swipe",
+  "src": "src/entries/widgets/spring-swipe.ts",
+  "tag": "usa-spring-swipe",
+  "define": "defineSpringSwipe",
+  "types": [
+   "UsaSpringSwipeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-swipe"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-toasts",
+  "entry": "motionary/widgets/spring-toasts",
+  "src": "src/entries/widgets/spring-toasts.ts",
+  "tag": "usa-spring-toasts",
+  "define": "defineSpringToasts",
+  "types": [
+   "UsaSpringToastsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-toasts"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-accordion",
+  "entry": "motionary/widgets/spring-accordion",
+  "src": "src/entries/widgets/spring-accordion.ts",
+  "tag": "usa-spring-accordion",
+  "define": "defineSpringAccordion",
+  "types": [
+   "UsaSpringAccordionElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-accordion"
+ },
+ {
+  "kind": "widget",
+  "name": "spring-counter",
+  "entry": "motionary/widgets/spring-counter",
+  "src": "src/entries/widgets/spring-counter.ts",
+  "tag": "usa-spring-counter",
+  "define": "defineSpringCounter",
+  "types": [
+   "UsaSpringCounterElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spring-counter"
+ },
+ {
+  "kind": "widget",
+  "name": "micro",
+  "entry": "motionary/widgets/micro",
+  "src": "src/entries/widgets/micro.ts",
+  "tag": "usa-micro",
+  "define": "defineMicro",
+  "types": [
+   "UsaMicroElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-wrap"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-switch",
+  "entry": "motionary/widgets/micro-switch",
+  "src": "src/entries/widgets/micro-switch.ts",
+  "tag": "usa-micro-switch",
+  "define": "defineMicroSwitch",
+  "types": [
+   "UsaMicroSwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-checkbox",
+  "entry": "motionary/widgets/micro-checkbox",
+  "src": "src/entries/widgets/micro-checkbox.ts",
+  "tag": "usa-micro-checkbox",
+  "define": "defineMicroCheckbox",
+  "types": [
+   "UsaMicroCheckboxElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-checkbox"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-input",
+  "entry": "motionary/widgets/micro-input",
+  "src": "src/entries/widgets/micro-input.ts",
+  "tag": "usa-micro-input",
+  "define": "defineMicroInput",
+  "types": [
+   "UsaMicroInputElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-input"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-button",
+  "entry": "motionary/widgets/micro-button",
+  "src": "src/entries/widgets/micro-button.ts",
+  "tag": "usa-micro-button",
+  "define": "defineMicroButton",
+  "types": [
+   "UsaMicroButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-button"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-slider",
+  "entry": "motionary/widgets/micro-slider",
+  "src": "src/entries/widgets/micro-slider.ts",
+  "tag": "usa-micro-slider",
+  "define": "defineMicroSlider",
+  "types": [
+   "UsaMicroSliderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-slider"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-segmented",
+  "entry": "motionary/widgets/micro-segmented",
+  "src": "src/entries/widgets/micro-segmented.ts",
+  "tag": "usa-micro-segmented",
+  "define": "defineMicroSegmented",
+  "types": [
+   "UsaMicroSegmentedElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-segmented"
+ },
+ {
+  "kind": "widget",
+  "name": "micro-stepper",
+  "entry": "motionary/widgets/micro-stepper",
+  "src": "src/entries/widgets/micro-stepper.ts",
+  "tag": "usa-micro-stepper",
+  "define": "defineMicroStepper",
+  "types": [
+   "UsaMicroStepperElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/micro-stepper"
+ },
+ {
+  "kind": "widget",
+  "name": "radial-menu",
+  "entry": "motionary/widgets/radial-menu",
+  "src": "src/entries/widgets/radial-menu.ts",
+  "tag": "usa-radial-menu",
+  "define": "defineRadialMenu",
+  "types": [
+   "UsaRadialMenuElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/radial-menu"
+ },
+ {
+  "kind": "widget",
+  "name": "hover-card",
+  "entry": "motionary/widgets/hover-card",
+  "src": "src/entries/widgets/hover-card.ts",
+  "tag": "usa-hover-card",
+  "define": "defineHoverCard",
+  "types": [
+   "UsaHoverCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/hover-card"
+ },
+ {
+  "kind": "widget",
+  "name": "toggle-group",
+  "entry": "motionary/widgets/toggle-group",
+  "src": "src/entries/widgets/toggle-group.ts",
+  "tag": "usa-toggle-group",
+  "define": "defineToggleGroup",
+  "types": [
+   "UsaToggleGroupElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/toggle-group"
+ },
+ {
+  "kind": "widget",
+  "name": "time-picker",
+  "entry": "motionary/widgets/time-picker",
+  "src": "src/entries/widgets/time-picker.ts",
+  "tag": "usa-time-picker",
+  "define": "defineTimePicker",
+  "types": [
+   "UsaTimePickerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/time-picker"
+ },
+ {
+  "kind": "widget",
+  "name": "color-swatches",
+  "entry": "motionary/widgets/color-swatches",
+  "src": "src/entries/widgets/color-swatches.ts",
+  "tag": "usa-color-swatches",
+  "define": "defineColorSwatches",
+  "types": [
+   "UsaColorSwatchesElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/color-swatches"
+ },
+ {
+  "kind": "widget",
+  "name": "calendar-strip",
+  "entry": "motionary/widgets/calendar-strip",
+  "src": "src/entries/widgets/calendar-strip.ts",
+  "tag": "usa-calendar-strip",
+  "define": "defineCalendarStrip",
+  "types": [
+   "UsaCalendarStripElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/calendar-strip"
+ },
+ {
+  "kind": "widget",
+  "name": "comparison-table",
+  "entry": "motionary/widgets/comparison-table",
+  "src": "src/entries/widgets/comparison-table.ts",
+  "tag": "usa-comparison-table",
+  "define": "defineComparisonTable",
+  "types": [
+   "UsaComparisonTableElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/comparison-table"
+ },
+ {
+  "kind": "widget",
+  "name": "radial-bars",
+  "entry": "motionary/widgets/radial-bars",
+  "src": "src/entries/widgets/radial-bars.ts",
+  "tag": "usa-radial-bars",
+  "define": "defineRadialBars",
+  "types": [
+   "UsaRadialBarsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/radial-bars"
+ },
+ {
+  "kind": "widget",
+  "name": "bar-race",
+  "entry": "motionary/widgets/bar-race",
+  "src": "src/entries/widgets/bar-race.ts",
+  "tag": "usa-bar-race",
+  "define": "defineBarRace",
+  "types": [
+   "UsaBarRaceElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bar-race"
+ },
+ {
+  "kind": "widget",
+  "name": "bullet-chart",
+  "entry": "motionary/widgets/bullet-chart",
+  "src": "src/entries/widgets/bullet-chart.ts",
+  "tag": "usa-bullet-chart",
+  "define": "defineBulletChart",
+  "types": [
+   "UsaBulletChartElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bullet-chart"
+ },
+ {
+  "kind": "widget",
+  "name": "slope-chart",
+  "entry": "motionary/widgets/slope-chart",
+  "src": "src/entries/widgets/slope-chart.ts",
+  "tag": "usa-slope-chart",
+  "define": "defineSlopeChart",
+  "types": [
+   "UsaSlopeChartElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/slope-chart"
+ },
+ {
+  "kind": "widget",
+  "name": "dot-plot",
+  "entry": "motionary/widgets/dot-plot",
+  "src": "src/entries/widgets/dot-plot.ts",
+  "tag": "usa-dot-plot",
+  "define": "defineDotPlot",
+  "types": [
+   "UsaDotPlotElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/dot-plot"
+ },
+ {
+  "kind": "widget",
   "name": "icon",
   "entry": "motionary/widgets/icon",
   "src": "src/entries/widgets/icon.ts",

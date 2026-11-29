@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-BvENHGcs.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-C3HvF5ae.js';
 
 /**
  * @license
@@ -47304,4 +47304,4 @@ const spatialInstruments = {
 };
 
 export { createInstrument, spatialInstruments };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.9.0/dist/runtime/spatial-instruments.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.18.0/dist/runtime/spatial-instruments.js.map

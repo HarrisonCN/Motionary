@@ -2007,7 +2007,7 @@ type IconTrigger = (typeof ICON_TRIGGERS)[number];
 /** An icon's `<svg>` element, built with DOM calls (no markup parsing). Unknown names give an empty svg. */
 declare function iconElement(name: string): SVGSVGElement;
 /**
- * One icon from the built-in set of 503 line icons (`ICONS`, see docs/icons-17-14.md), drawn with `currentColor` so it
+ * One icon from the built-in set of 753 line icons (`ICONS`, see docs/icons-17-14.md), drawn with `currentColor` so it
  * takes the colour of the text around it. It can play one of twelve small motions: `spin`, `pulse`, `beat`, `bounce`,
  * `wiggle`, `shake`, `ring`, `float`, `flip`, `draw` (the lines trace themselves), `pop` and `blink`, either on a loop,
  * on hover or focus of the nearest button or link (or the icon itself), on click, or once when it scrolls into view.
@@ -2050,6 +2050,970 @@ interface UsaIconPickerElement extends UsaElement {
     search(query: string): void;
 }
 declare function defineIconPicker(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A round button that fans its own children out on a circle around it. The children (buttons or links) are moved into
+ * the menu and put back when the element is removed. The toggle says whether the menu is open (`aria-expanded`); the
+ * arrow keys move round the items, Home and End jump to the ends, Escape closes the menu and focus goes back to the
+ * toggle. Picking an item closes the menu, then fires `usa:select`.
+ *
+ * Attributes: `open`, `label` (Menu), `radius` (px; 84), `start` (degrees, 0 = east, -90 = north; -90),
+ * `spread` (degrees; 360), `icon` (the toggle's text; ＋).
+ * Events `usa:toggle` ({ open }), `usa:select` ({ index, label }).
+ */
+interface UsaRadialMenuElement extends UsaElement {
+    readonly open: boolean;
+    toggle(force?: boolean): void;
+}
+declare function defineRadialMenu(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A preview card that opens when the pointer rests on a trigger or the trigger takes keyboard focus, and closes a
+ * moment after both leave, so the pointer can move onto the card (to follow a link in it) without it vanishing. The
+ * child with `data-trigger` is the trigger and the child with `data-card` the card; the card describes the trigger
+ * (`aria-describedby`) and Escape closes it. Nothing opens on touch alone, so the trigger's own link still works.
+ *
+ * Attributes: `open-delay` (ms; 300), `close-delay` (ms; 200), `placement` (bottom | top | start | end; bottom),
+ * `open`.
+ * Event `usa:toggle` ({ open }).
+ */
+interface UsaHoverCardElement extends UsaElement {
+    readonly open: boolean;
+    show(): void;
+    hide(): void;
+}
+declare function defineHoverCard(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A row of toggle buttons, one pressed at a time or, with `multiple`, any number. Each button says whether it is
+ * pressed (`aria-pressed`); the arrow keys move between them and Space or Enter presses. With `required` the last
+ * pressed button cannot be let go, so there is always a value. With `name` the value goes into a hidden input for
+ * forms (several values joined by commas).
+ *
+ * Attributes: `options` (comma-separated labels), `values` (comma-separated values; the labels by default),
+ * `value` (comma-separated), `multiple`, `required`, `name`, `label` (Options), `size` (sm | md | lg; md).
+ * Event `usa:change` ({ value, index }) — `value` is an array of the pressed values; `index` the button just pressed.
+ */
+interface UsaToggleGroupElement extends UsaElement {
+    readonly value: string[];
+}
+declare function defineToggleGroup(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A compact time field: an hour and a minute spin button with small up / down buttons, plus an AM / PM switch when
+ * `hour12` is set. The arrow keys step (minutes by `step`, snapping to it), Page Up / Down step an hour, Home / End go
+ * to the ends, and typing digits sets a part directly. The value is always 24-hour "HH:MM"; with `name` it goes into a
+ * hidden input for forms.
+ *
+ * Attributes: `value` ("HH:MM"; 09:00), `step` (minutes; 5), `hour12`, `name`, `label` (Time), `hour-label` (Hours),
+ * `minute-label` (Minutes), `am-label` (AM), `pm-label` (PM).
+ * Event `usa:change` ({ value }).
+ */
+interface UsaTimePickerElement extends UsaElement {
+    readonly value: string;
+}
+declare function defineTimePicker(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A row of colour swatches to pick one from, like a product's colour choice. It is a radio group: the arrow keys move
+ * and pick, the picked swatch shows a check in black or white (whichever reads better on it) and its name next to the
+ * row. With `name` the picked colour goes into a hidden input for forms.
+ *
+ * Attributes: `colors` (comma-separated CSS colours), `names` (comma-separated), `value` (a colour from the list; the
+ * first by default), `name`, `label` (Colour), `shape` (circle | square; circle), `size` (px; 32).
+ * Event `usa:change` ({ value, index, name }).
+ */
+interface UsaColorSwatchesElement extends UsaElement {
+    readonly value: string;
+}
+declare function defineColorSwatches(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A strip of days to pick a date from, the kind booking and diary apps put above a list: a week (or `days` days) of
+ * weekday and date buttons, with back and forward buttons that move a whole strip. Today is marked, days in `marks`
+ * get a dot, and days outside `min` / `max` cannot be picked. The arrow keys move a day (paging when they run off the
+ * end) and Home / End jump to the ends of the strip. Dates are "YYYY-MM-DD"; weekday names come from `locale`.
+ *
+ * Attributes: `value`, `start` (the first day shown; otherwise the week holding `value` or today), `days` (3–14; 7),
+ * `week-start` (0 Sunday … 6 Saturday; 1), `marks` (comma-separated dates), `min`, `max`, `locale`, `label` (Dates),
+ * `prev-label` (Earlier), `next-label` (Later), `name`.
+ * Events `usa:change` ({ value }), `usa:page` ({ start }).
+ */
+interface UsaCalendarStripElement extends UsaElement {
+    readonly value: string;
+    readonly start: string;
+}
+declare function defineCalendarStrip(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Turns a plain HTML comparison table (plans, products, versions) into an easier one to read. Cells that say yes or no
+ * ("yes", "✓", "是" … / "no", "—", "否" …) get a green check or a grey cross, the words staying for screen readers; one
+ * column can be highlighted with a badge such as "Popular"; the first column sticks while the table scrolls sideways;
+ * and an "Only differences" switch hides the rows where every column says the same. The table itself is the content
+ * and is put back unchanged when the element is removed.
+ *
+ * Attributes: `highlight` (the column to highlight, counting the compared columns from 1), `badge-label` (Popular),
+ * `diff-label` (Only differences), `differences` (start with only the differences shown), `label`.
+ * Event `usa:filter` ({ differences, hidden }).
+ */
+interface UsaComparisonTableElement extends UsaElement {
+    readonly differences: boolean;
+}
+declare function defineComparisonTable(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Progress rings for a handful of measures at once, one inside the other, each sweeping three quarters of a circle in
+ * proportion to its value out of `max`, like an activity tracker. The arcs draw in when the chart scrolls into view.
+ * Beside the rings a legend lists each measure with its value; every legend row is a button that picks that ring and
+ * dims the others. The chart is labelled and the legend reads as text.
+ *
+ * Attributes: `values` (comma-separated), `max` (100, or a comma-separated max per ring), `labels`, `colors`, `unit`,
+ * `label` (Progress), `size` (px; 220).
+ * Event `usa:select` ({ index, value, max }).
+ */
+interface UsaRadialBarsElement extends UsaElement {
+}
+declare function defineRadialBars(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A bar chart race: the same names ranked frame after frame (years, months, rounds), the bars gliding past each other
+ * as the order changes, with the frame's name large in the corner. It plays by itself once it scrolls into view (not
+ * when reduced motion is asked for), and a play / pause button and a slider let you scrub through the frames. The
+ * moving bars are hidden from screen readers; the current frame is written out in order as text instead.
+ *
+ * Attributes: `labels` (comma-separated names), `frames` (frame names separated by `|`), `values` (one comma-separated
+ * list per frame, frames separated by `;`), `colors`, `top` (bars shown; 8), `interval` (ms per frame; 1600),
+ * `unit`, `label` (Ranking), `play-label` (Play), `pause-label` (Pause), `frame-label` (Frame).
+ * Event `usa:frame` ({ index, name, leader }).
+ */
+interface UsaBarRaceElement extends UsaElement {
+    readonly frame: number;
+    go(index: number): void;
+}
+declare function defineBarRace(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Bullet charts: one compact row per measure with its actual value as a dark bar, its target as a short upright line,
+ * and qualitative bands (poor, fair, good) behind them, the way dashboards show results against goals. A row whose
+ * value meets its target gets a check. The bars grow in when the chart scrolls into view; every row is a button that
+ * reports a pick, and its label reads value, target and whether it was met.
+ *
+ * Attributes: `values`, `targets`, `labels` (all comma-separated), `ranges` (band edges as fractions of `max` or plain
+ * numbers; 0.5,0.8,1), `max` (the largest value or target by default), `colors` (bar colours), `unit`,
+ * `label` (Results), `target-label` ("target {t}"), `met-label` (met), `missed-label` (below target).
+ * Event `usa:select` ({ index, value, target, met }).
+ */
+interface UsaBulletChartElement extends UsaElement {
+}
+declare function defineBulletChart(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A slope chart: each item is a line from its value at one point (before) to its value at another (after), so rises,
+ * falls and changes of order stand out at a glance. Lines that rise are green, lines that fall red, flat ones grey;
+ * the end labels are nudged apart so they never overlap. Below the chart each item is a button with its change in
+ * percent; picking one (or hovering its line) brings it forward and fades the rest.
+ *
+ * Attributes: `before`, `after`, `labels` (all comma-separated), `from-label` (Before), `to-label` (After), `unit`,
+ * `label` (Change).
+ * Event `usa:select` ({ index, before, after, change }) — `change` as a fraction of `before` (0.25 = +25%).
+ */
+interface UsaSlopeChartElement extends UsaElement {
+}
+declare function defineSlopeChart(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A dot plot: one row per item with its value as a dot on a shared scale, and with `compare` a second dot joined to
+ * the first by a bar, a "dumbbell" that shows the gap between two series (last year and this year, plan and actual).
+ * The dots slide in from the left edge when the chart scrolls into view; a legend names the two series, grid lines
+ * mark round numbers, and every row is a button that reports a pick and reads out both values.
+ *
+ * Attributes: `values`, `compare`, `labels` (all comma-separated), `series` (two comma-separated names),
+ * `min` / `max` (scale ends; from the data by default), `unit`, `label` (Comparison).
+ * Event `usa:select` ({ index, value, compare }) — `compare` is null without the `compare` attribute.
+ */
+interface UsaDotPlotElement extends UsaElement {
+}
+declare function defineDotPlot(tag?: string): CustomElementConstructor | undefined;
+
+type MicroFeedback = 'shake' | 'nod' | 'pop' | 'wiggle' | 'jelly' | 'nudge' | 'bump' | 'attention';
+
+/**
+ * `<mo-micro>` gives whatever it wraps spring micro-interactions from the 17.16 engine: press, hover, lift, magnetic,
+ * tilt, glow, squish, drag and focus, in any mix, all adding up in one transform. Feedback impulses (`shake`, `nod`,
+ * `pop`, `wiggle`, `jelly`, `nudge`, `bump`, `attention`) play through `feedback(kind)` or the `feedback` attribute.
+ *
+ * Attributes: `fx` (behaviours, space separated; press hover), `feel` (crisp | snappy | smooth | bouncy | playful |
+ * calm | heavy), `spring` (one spring for everything: a preset name or "380ms 0.3"), `haptics`, `disabled`,
+ * `press-scale` (0.96), `hover-scale` (1.03), `lift` (4), `strength` (magnet pull 0–1; 0.35), `reach` (14),
+ * `tilt` (8), `bounds` (parent | none), `snap` (drag grid px), `axis` (x | y | both), `feedback` (plays when set).
+ * Events: `usa:press`, `usa:release`, `usa:drag-end` ({ x, y }).
+ */
+interface UsaMicroElement extends UsaElement {
+    feedback(kind: MicroFeedback | string): void;
+    readonly position: {
+        x: number;
+        y: number;
+    };
+    moveTo(x: number, y: number, instant?: boolean): void;
+}
+declare function defineMicro(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A switch on real springs. The knob carries its speed (it stretches as it travels and squashes into the end), can be
+ * dragged with rubber-band ends and flicked, and widens while held. Space, Enter or a click toggles it.
+ *
+ * Attributes: `checked`, `disabled`, `label` (visible text; also its name), `name` + `value` (form value when on;
+ * "on"), `size` (sm | md | lg; md), `feel`, `haptics`. Event `usa:change` ({ checked }).
+ */
+interface UsaMicroSwitchElement extends UsaElement {
+    checked: boolean;
+    toggle(force?: boolean): void;
+}
+declare function defineMicroSwitch(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A checkbox whose box squashes under the finger, fills with a springy pop and then draws its tick; unchecking
+ * rubs the tick out first. `indeterminate` shows a bar (`aria-checked="mixed"`) until it is clicked.
+ *
+ * Attributes: `checked`, `indeterminate`, `disabled`, `label` (visible text), `name` + `value` (form value; "on"),
+ * `feel`, `haptics`. Event `usa:change` ({ checked }).
+ */
+interface UsaMicroCheckboxElement extends UsaElement {
+    checked: boolean;
+    indeterminate: boolean;
+}
+declare function defineMicroCheckbox(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A text field with spring feedback: the label floats up on a spring, the focus line grows out from where it was
+ * clicked, the field shakes once when it turns out invalid (the message is announced), a tick pops in when it is
+ * valid with `success`, and the character count bumps as it nears `maxlength`.
+ *
+ * Attributes: `label` (required for a name), `type` (text | email | password | url | tel | search | number),
+ * `value`, `name`, `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `hint`, `error` (message used
+ * when invalid; else the browser's), `success` (tick when valid), `disabled`, `feel`, `haptics`.
+ * Events: `usa:input` ({ value }), `usa:invalid` ({ message }), `usa:valid` ({ value }). Method `validate()`.
+ */
+interface UsaMicroInputElement extends UsaElement {
+    value: string;
+    validate(): boolean;
+}
+declare function defineMicroInput(tag?: string): CustomElementConstructor | undefined;
+
+type MicroButtonState = 'idle' | 'loading' | 'success' | 'error';
+/**
+ * An action button that shows the whole life of an action with springs: it dips when pressed, folds into a round
+ * spinner while the work runs, pops a tick on success or shakes with a cross on failure, then springs back to its
+ * label. Each state is announced. Give it the work with `run(task)` (a promise or a function returning one) — for
+ * instance from the `usa:action` event — or drive it with the `state` attribute.
+ *
+ * Attributes: `label`, `loading-label` (announced; Working…), `success-label` (Done), `error-label` (Try again),
+ * `state` (idle | loading | success | error), `reset` (ms before going back to idle; 1800; 0 stays), `variant`
+ * (solid | soft | ghost), `fx` (micro behaviours of the button; press hover focus), `disabled`, `feel`, `haptics`.
+ * Events: `usa:action` ({ run }) on click while idle, `usa:state` ({ state }).
+ */
+interface UsaMicroButtonElement extends UsaElement {
+    readonly state: MicroButtonState;
+    run(task: Promise<unknown> | (() => unknown)): Promise<boolean>;
+    setState(state: MicroButtonState): void;
+}
+declare function defineMicroButton(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A slider with springs all the way through: the thumb trails the finger by a hair and settles onto the step it was
+ * let go near, squashes with its speed, and a value bubble pops up while it moves. Dragging past an end stretches
+ * the whole track like rubber, and it wobbles back; pushing past an end with the keys gives the same little bump.
+ *
+ * Attributes: `min` (0), `max` (100), `step` (1), `value`, `label` (accessible name; Value), `unit` (added to the
+ * spoken and shown value), `name`, `disabled`, `feel`, `haptics`.
+ * Events: `usa:input` ({ value }) while it moves, `usa:change` ({ value }) when it is let go.
+ */
+interface UsaMicroSliderElement extends UsaElement {
+    value: number;
+}
+declare function defineMicroSlider(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A segmented control whose pill slides on two springs: the edge in front moves on a quick spring and the edge
+ * behind on a slower one, so the pill stretches toward the new choice and catches up with a soft overshoot. Options
+ * dip when pressed. A radio group: arrow keys move and choose, Home / End jump.
+ *
+ * Attributes: `options` (comma-separated labels), `values` (comma-separated; the labels by default), `value`,
+ * `label` (group name; Options), `name`, `disabled`, `feel`, `haptics`. Event `usa:change` ({ value, index }).
+ */
+interface UsaMicroSegmentedElement extends UsaElement {
+    value: string;
+}
+declare function defineMicroSegmented(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A number stepper whose digits roll on a spring (up for more, down for less) and whose buttons repeat faster and
+ * faster while held. At a limit the number leans against it and springs back instead of changing, so the end is felt
+ * rather than only greyed out. The number is a spin button: Up / Down, Page Up / Page Down, Home / End.
+ *
+ * Attributes: `min` (0), `max` (99), `step` (1), `value`, `label` (Quantity), `name`, `disabled`, `feel`, `haptics`.
+ * Event `usa:change` ({ value }).
+ */
+interface UsaMicroStepperElement extends UsaElement {
+    value: number;
+}
+declare function defineMicroStepper(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A like toggle with spring physics: the heart squashes on press, pops past full size when it fills, throws a ring
+ * and a burst of dots, and the count rolls to its new number (up when liking, down when taking it back). Unliking
+ * just deflates. Under reduced motion it switches without the burst.
+ *
+ * Attributes: `liked`, `count` (number shown beside the heart; leave out to hide it), `compact` (1.2k style),
+ * `label` (accessible name; Like), `dots` (burst size; 8), `fx` (micro behaviours; press hover focus), `disabled`,
+ * `feel`, `haptics`.
+ * Events: `usa:change` ({ liked, count }).
+ */
+interface UsaSpringLikeElement extends UsaElement {
+    liked: boolean;
+    readonly count: number;
+    toggle(force?: boolean): void;
+}
+declare function defineSpringLike(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A star rating whose stars are springs: hovering lifts and previews the stars under the pointer, choosing one pops
+ * the stars up to it one after another, and clearing deflates them. Works as a slider with the arrow keys, Home
+ * and End; with `half` the pointer picks half stars and the keys move by halves.
+ *
+ * Attributes: `value` (0 = none), `max` (5), `half`, `label` (accessible name; Rating), `readonly`, `clearable`
+ * (choosing the current value again clears it), `show-value` (shows "4 / 5" beside the stars), `size` (px; 30),
+ * `disabled`, `feel`, `haptics`.
+ * Events: `usa:change` ({ value }).
+ */
+interface UsaSpringRatingElement extends UsaElement {
+    value: number;
+}
+declare function defineSpringRating(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A copy-to-clipboard button: the copy icon springs away and a tick pops in when the text is on the clipboard, or
+ * the button shakes with a cross when the browser refuses. The outcome is announced and it springs back after a
+ * moment. Copies `text`, or the text of the element named by `for` (an id), or of its own `code` preview.
+ *
+ * Attributes: `text`, `for` (id of an element whose text or value is copied), `label` (Copy), `copied-label`
+ * (Copied), `failed-label` (Couldn't copy), `show-text` (shows the text in a code style), `reset` (ms; 1600),
+ * `fx` (micro behaviours; press hover focus), `disabled`, `feel`, `haptics`.
+ * Events: `usa:copy` ({ ok, text }).
+ */
+interface UsaSpringCopyElement extends UsaElement {
+    copy(): Promise<boolean>;
+}
+declare function defineSpringCopy(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A tag field where every chip is a spring: new tags pop in, removed ones shrink away, and a duplicate makes the
+ * chip that already has it shake. Enter, comma or a paste with commas adds tags; Backspace in the empty field
+ * first marks the last chip and then removes it. Each chip's × button removes it, and every change is announced.
+ *
+ * Attributes: `value` (comma-separated tags), `label` (accessible name; Tags), `placeholder` (Add a tag…), `max`
+ * (most tags), `max-length` (characters per tag; 40), `name` (adds a hidden input with the comma-joined tags),
+ * `disabled`, `feel`, `haptics`.
+ * Events: `usa:change` ({ tags, added, removed }), `usa:reject` ({ text, reason: 'duplicate' | 'full' }).
+ */
+interface UsaSpringTagsElement extends UsaElement {
+    tags: string[];
+    addTag(text: string): string[];
+    removeTag(index: number): void;
+}
+declare function defineSpringTags(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A one-time-code field of separate boxes on springs: each character pops into its box, focus hops on to the next
+ * one, a pasted or autofilled code fills every box in a ripple, Backspace steps back. `reject()` shakes the row and
+ * clears it, `accept()` nods and turns it green: call them from `usa:complete` once the code is checked.
+ *
+ * Attributes: `length` (6), `mode` (numeric | alphanumeric), `group` (boxes per group, with a dash between; 0),
+ * `label` (accessible name; Verification code), `value`, `name` (adds a hidden input), `mask` (shows dots),
+ * `disabled`, `feel`, `haptics`.
+ * Events: `usa:change` ({ value }), `usa:complete` ({ value }).
+ */
+interface UsaSpringCodeElement extends UsaElement {
+    value: string;
+    accept(): void;
+    reject(): void;
+    clear(): void;
+}
+declare function defineSpringCode(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A list you reorder by dragging the handles: the picked item lifts and tilts with its speed, the others spring out
+ * of its way, and on release it settles into its slot. With the keyboard, Space or Enter on a handle picks the item
+ * up, the arrow keys move it (the others make room the same way), Space or Enter drops it and Escape puts it back.
+ * Every move is announced.
+ *
+ * Content: the element's direct children become the items (their text is the item's name), or `items` gives
+ * pipe-separated names. Attributes: `items`, `label` (accessible name; Reorder list), `gap` (px; 8), `disabled`,
+ * `feel`, `haptics`.
+ * Events: `usa:reorder` ({ from, to, order }) — `order` lists the original indexes in their new order.
+ */
+interface UsaSpringListElement extends UsaElement {
+    readonly order: number[];
+    move(from: number, to: number): void;
+}
+declare function defineSpringList(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A list row that swipes open to reveal actions, on springs: the row follows the finger, stretches like rubber past
+ * the actions, and is flung open or shut by the speed of the release. The ⋯ button opens and closes it for the
+ * keyboard and screen readers, Escape closes it, and choosing an action closes it again.
+ *
+ * Content: the element's children are the row's content. Attributes: `actions` (pipe-separated labels, each may end
+ * with `:danger`, `:ok` or `:neutral` for its colour; Archive|Delete:danger), `open`, `label` (accessible name of the
+ * ⋯ button; More actions), `disabled`, `feel`, `haptics`.
+ * Events: `usa:action` ({ index, label }), `usa:toggle` ({ open }).
+ */
+interface UsaSpringSwipeElement extends UsaElement {
+    open: boolean;
+}
+declare function defineSpringSwipe(tag?: string): CustomElementConstructor | undefined;
+
+interface SpringToastOptions {
+    tone?: 'info' | 'success' | 'error' | 'warning';
+    /** ms before it leaves by itself; 0 keeps it until dismissed (default from the `duration` attribute). */
+    duration?: number;
+}
+/**
+ * A stack of toasts on springs: each new toast drops in with a little overshoot and pushes the others back into a
+ * tidy pile, which fans out while the pointer or focus is on it. A toast leaves after its time (paused while the
+ * stack is hovered or focused), with its × button, or by being swiped sideways — it follows the finger and is thrown
+ * off by the release speed. New toasts are announced politely, errors assertively.
+ *
+ * Attributes: `position` (top-start | top-center | top-end | bottom-start | bottom-center | bottom-end; bottom-end),
+ * `duration` (ms; 4000), `max` (toasts kept; 5), `label` (accessible name of the region; Notifications), `feel`,
+ * `haptics`.
+ * Events: `usa:show` ({ id, text, tone }), `usa:dismiss` ({ id, reason: 'timeout' | 'close' | 'swipe' | 'overflow' | 'clear' }).
+ */
+interface UsaSpringToastsElement extends UsaElement {
+    show(text: string, options?: SpringToastOptions): number;
+    dismiss(id: number): void;
+    clear(): void;
+}
+declare function defineSpringToasts(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * An accordion whose panels open on springs: the height follows a spring (so a fast toggle reverses smoothly from
+ * where it is), the content drifts in after it, and the chevron flips with a little overshoot. Headers are real
+ * buttons with `aria-expanded`; the arrow keys, Home and End move between them.
+ *
+ * Content: each direct child is a section; its `data-title` (or first heading) is the header and the rest its
+ * panel. Attributes: `open` (indexes of open sections, e.g. "0" or "0, 2"), `multiple` (several may be open),
+ * `feel`, `haptics`.
+ * Events: `usa:toggle` ({ index, open }).
+ */
+interface UsaSpringAccordionElement extends UsaElement {
+    readonly openIndexes: number[];
+    toggle(index: number, force?: boolean): void;
+}
+declare function defineSpringAccordion(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A number whose digits roll on springs: each digit column spins up or down to its new digit with a soft overshoot
+ * (the ones digit bounciest), and new columns grow in. Screen readers get the plain number. Set `value` (or the
+ * property) to roll; it rolls from its old value, and from 0 the first time it scrolls into view with `from-zero`.
+ *
+ * Attributes: `value` (0), `decimals` (0), `group` (thousands separator, e.g. "," ; none), `prefix`, `suffix`,
+ * `from-zero`, `label` (read before the number), `feel`.
+ * Events: `usa:change` ({ value }) when the value changes after the first render.
+ */
+interface UsaSpringCounterElement extends UsaElement {
+    value: number;
+}
+declare function defineSpringCounter(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * One collapsible panel with a damped open: the height follows a spring with a short overshoot, the content drifts
+ * in child by child, the chevron flips with a little bounce, and a second click mid-way reverses from where the
+ * panel is. The header is a real button with `aria-expanded` and `aria-controls`.
+ *
+ * Content: the element's children are the panel. Attributes: `label` (header text; Details), `open`, `disabled`,
+ * `feel`, `haptics`.
+ * Events: `usa:toggle` ({ open }).
+ */
+interface UsaSpringCollapseElement extends UsaElement {
+    open: boolean;
+    toggle(force?: boolean): void;
+}
+declare function defineSpringCollapse(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Long text clamped to a few lines that unfolds on a damped spring: the height eases open with a short settle, the
+ * fade at the bottom melts away as it goes, and "Show less" folds it back from wherever it is. When the text fits in
+ * the clamp, no button is shown. The toggle is a real button with `aria-expanded`; the full text stays in the DOM
+ * for screen readers and find-in-page.
+ *
+ * Content: the element's children are the text. Attributes: `lines` (lines shown when closed; 3), `more` (Read more),
+ * `less` (Show less), `open`, `feel`.
+ * Events: `usa:toggle` ({ open }).
+ */
+interface UsaReadMoreElement extends UsaElement {
+    open: boolean;
+    /** Whether the text is longer than the clamp (and so has a button). */
+    readonly clamped: boolean;
+}
+declare function defineReadMore(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A bottom sheet inside its own frame, with snap points and a damped, physical feel: it rises on a spring with a
+ * short settle, follows the finger, stretches like rubber past its top snap, and a release is carried by its speed
+ * to the nearest snap, or closes it when flicked down. The backdrop dims with it. The grabber is a button: Enter
+ * steps through the snaps, the arrow keys move up and down, Escape closes and focus returns to the trigger.
+ *
+ * Content: children with `data-sheet` go in the sheet; the rest stay on the page behind it, under a trigger button.
+ * Attributes: `snaps` (fractions or percentages of the frame's height; 0.5, 0.92), `open` (present to open; a number
+ * opens that snap), `label` (the sheet's accessible name; Sheet), `trigger` (the trigger's text; Open sheet),
+ * `feel`, `haptics`.
+ * Events: `usa:snap` ({ index }, -1 when closed).
+ */
+interface UsaSpringSheetElement extends UsaElement {
+    /** The snap the sheet rests at, -1 when closed. */
+    readonly snap: number;
+    show(index?: number): void;
+    close(): void;
+}
+declare function defineSpringSheet(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Pages that slide sideways with a damped, physical feel: the track follows the finger, resists like rubber past the
+ * first and last page, and a release is carried by its speed to the next page (one page per flick, as on a phone)
+ * with a short settle. The dots stretch toward the page they are heading for. Previous / next buttons and the dots are
+ * real buttons; the arrow keys, Home and End move between pages, and pages out of view are inert.
+ *
+ * Content: each direct child is a page. Attributes: `index` (the page shown; 0), `label` (the region's accessible
+ * name; Pages), `feel`, `haptics`.
+ * Events: `usa:change` ({ index }).
+ */
+interface UsaSpringPagerElement extends UsaElement {
+    index: number;
+    readonly count: number;
+    next(): void;
+    prev(): void;
+}
+declare function defineSpringPager(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A scroll area whose ends stretch like rubber: scrolling or dragging past the top or bottom pulls the content a
+ * little further with growing resistance, and it springs back with a damped settle when let go, on every platform
+ * (iOS already does this natively, so there it is left to the system). Scrolling itself stays native: the wheel,
+ * touch, the keyboard and scroll anchoring all work as usual, and the area is a focusable, labelled region.
+ *
+ * Content: the element's children scroll. Attributes: `height` (CSS length of the area; 320px), `label` (accessible
+ * name; Scrollable content), `feel`, `haptics`.
+ * Events: `usa:edge` ({ edge: 'top' | 'bottom' }) when a pull past an end goes further than 56 px.
+ */
+interface UsaElasticScrollElement extends UsaElement {
+    /** The scrolling box, for scrollTo() and scroll events. */
+    readonly scroller: HTMLElement | null;
+}
+declare function defineElasticScroll(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A pile of cards (notifications, updates) that fans open into a list on damped springs: each card slides to its
+ * place on its own, slightly later spring, so the list unrolls with a soft cascade and settles; closing gathers
+ * them back behind the first. Collapsed, only the first card is reachable; the toggle is a real button with
+ * `aria-expanded`, and clicking the pile opens it too.
+ *
+ * Content: each direct child is a card. Attributes: `open`, `more` (the toggle's text while closed; Show all),
+ * `less` (Show less), `peek` (px each hidden card shows below the one above; 10), `gap` (px between open cards; 10),
+ * `feel`, `haptics`.
+ * Events: `usa:toggle` ({ open }).
+ */
+interface UsaSpringStackElement extends UsaElement {
+    open: boolean;
+}
+declare function defineSpringStack(tag?: string): CustomElementConstructor | undefined;
+
+/** The four corners a floating window can dock to. */
+type PipCorner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+declare const PIP_CORNERS: readonly PipCorner[];
+/** A corner name from text such as "top left", "tl" or "bottom-right" (default bottom-right). */
+declare function parseCorner(text: string | null | undefined): PipCorner;
+/** Top-left position (px) of a `w` × `h` window docked to `corner` of a `fw` × `fh` frame, `inset` px from its edges. */
+declare function cornerPoint(corner: PipCorner, w: number, h: number, fw: number, fh: number, inset?: number): {
+    x: number;
+    y: number;
+};
+/**
+ * The corner a released window flies to: the one nearest to where its momentum would carry its centre. `x`, `y` are
+ * its top-left position, `vx`, `vy` its speed in px/s.
+ */
+declare function pipCorner(x: number, y: number, vx: number, vy: number, w: number, h: number, fw: number, fh: number): PipCorner;
+/** The corner an arrow key moves to from `corner` (the same corner when the key points off the frame). */
+declare function cornerStep(corner: PipCorner, key: string): PipCorner;
+/**
+ * The shape of an island morphing between its compact and expanded size: `t` = 0 is compact, 1 expanded (a spring
+ * may carry it a little past either end). The corner radius stays a pill while the box is short and eases to
+ * `radius` as it grows.
+ */
+declare function islandShape(t: number, compact: {
+    w: number;
+    h: number;
+}, expanded: {
+    w: number;
+    h: number;
+}, radius?: number): {
+    width: number;
+    height: number;
+    radius: number;
+};
+/** Length and offset (px) of a scrollbar thumb on a `track` px track; at least `min` px long. */
+declare function thumbMetrics(scrollTop: number, scrollHeight: number, clientHeight: number, track: number, min?: number): {
+    size: number;
+    offset: number;
+};
+/** The scroll position that puts the thumb at `offset` px (the inverse of `thumbMetrics`). */
+declare function scrollForThumb(offset: number, size: number, track: number, scrollHeight: number, clientHeight: number): number;
+/** The labelled section a scroll position is in: the last one whose top (px, ascending) is at or above it; -1 before the first. */
+declare function labelAt(tops: readonly number[], scrollTop: number, lead?: number): number;
+/**
+ * Whether a slide-to-confirm released at `x` px (of `max`) with speed `v` px/s confirms: when it is past `threshold`
+ * of the way, or its momentum would carry it to the end.
+ */
+declare function slideOutcome(x: number, v: number, max: number, threshold?: number): boolean;
+/** A smooth SVG path through points (quadratic curves through the midpoints), as a rope drawn through its links. */
+declare function chainPath(points: readonly {
+    x: number;
+    y: number;
+}[]): string;
+/** Size of link `i` of `n` in a chain whose head is `head` px: each link a little smaller, down to 35%. */
+declare function linkSize(i: number, n: number, head: number): number;
+/** `x` folded into `[0, period)`, for a loop that wraps around. */
+declare function wrapOffset(x: number, period: number): number;
+/**
+ * A speed easing toward `target` over a frame of `dt` ms, with time constant `tau` ms: a fling slows down and an
+ * idle marquee picks its cruise speed back up on the same damped curve, whatever the frame rate.
+ */
+declare function cruise(v: number, target: number, dt: number, tau?: number): number;
+
+/**
+ * A floating window (picture-in-picture style) inside its own frame. It follows the finger, stretches like rubber
+ * past the frame's edges, and a release is carried by its speed to the nearest corner, where it settles on a spring.
+ * The window is focusable: the arrow keys send it to the neighbouring corner.
+ *
+ * Content: the child with `data-pip` is the window; the rest is the page behind it. Attributes: `corner`
+ * (top-left, top-right, bottom-left or bottom-right; bottom-right), `inset` (px from the frame's edges; 12),
+ * `label` (the window's accessible name; Floating window), `feel`, `haptics`. Size the frame with
+ * `--usa-pip-height` and the window with `--usa-pip-width`.
+ * Events: `usa:corner` ({ corner }).
+ */
+interface UsaSpringPipElement extends UsaElement {
+    corner: PipCorner;
+}
+declare function defineSpringPip(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A pill that morphs into a card and back on one spring: width, height and corner radius move together and overshoot
+ * a little, the compact content fades out as the expanded content grows in. A press while it is compact plays a short
+ * squash (`pulse()`), as when a notification arrives. The compact face is a real button with `aria-expanded`;
+ * Escape, the close button or a press outside collapse it and focus returns to the button.
+ *
+ * Content: the child with `data-compact` is the compact face, the rest is the expanded card. Attributes: `expanded`
+ * (present to open), `label` (the button's accessible name when the compact face has no text), `close` (the close
+ * button's name; Collapse), `feel`, `haptics`. Set the expanded width with `--usa-island-width` and the colours with
+ * `--usa-island-bg` / `--usa-island-ink`.
+ * Events: `usa:toggle` ({ expanded }).
+ */
+interface UsaSpringIslandElement extends UsaElement {
+    expanded: boolean;
+    expand(): void;
+    collapse(): void;
+    toggle(): void;
+    /** A short squash, as a notification arriving. */
+    pulse(): void;
+}
+declare function defineSpringIsland(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Press and hold a card to peek at it: the card sinks a little while the press lasts, then a preview grows out of it
+ * on a spring, over a dimmed, blurred page. The preview follows the finger; pull it down (or tap outside, or press
+ * Escape) and it shrinks back into the card. A quick tap is left to the page (`usa:tap`). The card is focusable:
+ * Enter, Space or the context-menu key open the preview, which is a modal dialog, and focus returns to the card.
+ *
+ * Content: the child with `data-peek` is the preview; the rest is the card. Attributes: `delay` (ms the press must
+ * last; 420), `label` (the preview's accessible name; Preview), `close` (the close button's name; Close), `feel`,
+ * `haptics`. Set the preview's width with `--usa-peek-width`.
+ * Events: `usa:toggle` ({ open }), `usa:tap` ({}).
+ */
+interface UsaSpringPeekElement extends UsaElement {
+    readonly open: boolean;
+    show(): void;
+    close(): void;
+}
+declare function defineSpringPeek(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A scroll area with its own slim scrollbar on a spring: the thumb trails the scroll a moment and settles, squashes
+ * when a wheel or swipe pushes past an end, and fades out when the area is idle. Drag the thumb to scroll fast; a
+ * bubble beside it names the section under it (children with `data-label`, or the h2 / h3 headings). A press on the
+ * track pages toward it. Scrolling itself stays native, so the wheel, touch, keyboard and find-in-page work as usual;
+ * the custom bar is decoration for pointers and is hidden from screen readers.
+ *
+ * Content: anything; it scrolls. Attributes: `height` (the area's height; 320px), `label` (the region's accessible
+ * name; Scrollable content), `feel`.
+ * Events: `usa:section` ({ index, label }) when the labelled section at the top changes.
+ */
+interface UsaSpringScrollbarElement extends UsaElement {
+    readonly scroller: HTMLElement | null;
+    /** The labelled section at the top, -1 before the first. */
+    readonly section: number;
+}
+declare function defineSpringScrollbar(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Slide to confirm: a knob in a track that follows the finger, stretches like rubber past the end, and springs back
+ * with a wobble when let go too early. Past `threshold` of the way, or flicked hard enough to get there, it rides to
+ * the end and confirms. The prompt shimmers until then. The knob is a real button: Enter or Space confirms (the
+ * slide is for pointers), and the outcome is announced.
+ *
+ * Attributes: `label` (the prompt and the button's name; Slide to confirm), `done` (shown once confirmed;
+ * Confirmed), `threshold` (0.05–1 of the way; 0.8), `confirmed` (present when confirmed), `disabled`, `feel`,
+ * `haptics`. Size it with `--usa-slide-width` and `--usa-slide-h`.
+ * Events: `usa:confirm` ({}), `usa:reset` ({}).
+ */
+interface UsaSlideConfirmElement extends UsaElement {
+    readonly confirmed: boolean;
+    confirm(): void;
+    reset(): void;
+}
+declare function defineSlideConfirm(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A chain of links on damped springs that follows the pointer: the head chases it, each link chases the one before,
+ * so the tail swings, lags and settles like a rope. A press plucks it. With no pointer over it the head drifts along
+ * a slow figure-eight. Decorative: it is one image for screen readers, it pauses off screen, and under reduced motion
+ * it rests as a still curve.
+ *
+ * Attributes: `links` (3–40; 12), `size` (the head's size in px; 18), `label` (the image's accessible name; Spring
+ * chain), `feel`. Colour with `--usa-chain-color`, height with `--usa-chain-height`.
+ */
+interface UsaSpringChainElement extends UsaElement {
+    /** Give every link a push, as a press does. */
+    pluck(): void;
+}
+declare function defineSpringChain(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A marquee you can grab: it drifts at a cruise speed, follows the finger when dragged, keeps a flick's momentum and
+ * then eases back to its cruise speed on a damped curve, wrapping around without a seam. It slows to a stop under the
+ * pointer and while focus is inside, and a pause button stops it for good. The arrow keys give it a push. Under
+ * reduced motion it does not move and becomes a plain horizontal scroller.
+ *
+ * Content: the items (each direct child). Attributes: `speed` (cruise speed in px/s, negative for the other way;
+ * 40), `gap` (px between items; 24), `paused` (present to start paused), `label` (the region's accessible name;
+ * Scrolling list), `haptics`.
+ * Events: `usa:pause` ({ paused }).
+ */
+interface UsaFlingMarqueeElement extends UsaElement {
+    paused: boolean;
+    /** Push the marquee with a speed in px/s (positive moves the items toward the start). */
+    fling(velocity: number): void;
+}
+declare function defineFlingMarquee(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A ruler you fling to pick a value, as the weight and height pickers of health apps do: the scale follows the
+ * finger under a fixed needle, a flick keeps coasting with its speed, and it settles on the nearest step with a short
+ * spring. Past either end it stretches like rubber. A tap on the scale moves to the step under the finger. It is a
+ * real slider for the keyboard and screen readers: the arrow keys move one step, Page Up / Page Down one major step,
+ * Home and End to the ends.
+ *
+ * Attributes: `min` (0), `max` (100), `step` (1), `value` (min), `major` (steps between labelled ticks; 10),
+ * `spacing` (px between steps; 10), `unit` (shown after the value and read out with it), `label` (the slider's
+ * name; Value), `disabled`, `feel`, `haptics`. Height: `--usa-ruler-height`.
+ * Events: `usa:input` ({ value }, while dragging, each time a new step passes the needle), `usa:change` ({ value }).
+ */
+interface UsaFlingRulerElement extends UsaElement {
+    value: number;
+}
+declare function defineFlingRuler(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A rotary dial with detents, like a combination lock or a camera's mode dial. Drag it round and it turns with the
+ * finger; a flick keeps it spinning, and it clicks into the nearest detent with a short, bouncy settle (a haptic tick
+ * as each option passes the pointer, where `haptics` is set). A tap on an option turns to it. It is a slider for the
+ * keyboard and screen readers: the arrow keys turn one option (wrapping round), Home and End go to the first and last.
+ *
+ * Attributes: `options` (comma-separated labels; 0 to 9), `value` (the selected label; the first), `label` (the
+ * dial's name; Dial), `disabled`, `feel`, `haptics`. Size: `--usa-dial-size`.
+ * Events: `usa:input` ({ value, index }, while turning, as each option reaches the pointer), `usa:change` ({ value, index }).
+ */
+interface UsaFlingDialElement extends UsaElement {
+    value: string;
+    index: number;
+    readonly options: string[];
+}
+declare function defineFlingDial(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A grid of tiles you rearrange like the icons of a phone's home screen: pick a tile up (drag it with a mouse, or
+ * press and hold it on a touch screen), and it lifts and follows the finger while the others jiggle and spring out of
+ * its way into their new places; let go and it settles into its slot with the speed it was thrown at. With the
+ * keyboard, Space or Enter picks the focused tile up, the arrow keys move it through the grid (Home and End to the
+ * ends), Space or Enter drops it and Escape puts everything back; each step is announced.
+ *
+ * Content: each child is a tile (its `data-key` names it in `order` and the event; its `aria-label`, `data-label` or
+ * text is read out). Attributes: `columns` (1–12; 4), `gap` (px; 12), `row-height` (px; square tiles when unset),
+ * `label` (the list's name; Items), `feel`, `haptics`.
+ * Events: `usa:reorder` ({ from, to, order }, `order` being the keys in their new order).
+ */
+interface UsaSpringGridElement extends UsaElement {
+    /** The tiles' keys (`data-key`, else their first position) in their current order. */
+    readonly order: string[];
+}
+declare function defineSpringGrid(tag?: string): CustomElementConstructor | undefined;
+
+/** The most steps a ruler draws; a finer `step` over a long range is widened to stay under it. */
+declare const RULER_MAX_STEPS = 2000;
+/** Number of decimals a `step` needs to be shown exactly (0.25 → 2, 5 → 0). */
+declare function stepDecimals(step: number): number;
+/**
+ * A ruler's range: `min` and `max` in order, a positive `step` no finer than `RULER_MAX_STEPS` steps, and how many
+ * steps lie between them.
+ */
+declare function rulerRange(min: number, max: number, step: number): {
+    min: number;
+    max: number;
+    step: number;
+    steps: number;
+};
+/** The value of step `i` (clamped to the range), rounded to the step's decimals. */
+declare function rulerValue(i: number, min: number, step: number, steps: number): number;
+/** The step nearest to `value`. */
+declare function rulerIndex(value: number, min: number, step: number, steps: number): number;
+/**
+ * The step a ruler flung at `position` (in steps, possibly past an end) with `velocity` (steps per second) comes to
+ * rest on: its momentum carries it on, then it snaps to the nearest step inside the range.
+ */
+declare function rulerRest(position: number, velocity: number, steps: number): number;
+/** Split `"A, B, C"` into trimmed, non-empty option labels (2 to 36; falls back to 0 to 9). */
+declare function parseDialOptions(text: string | null | undefined): string[];
+/** Angle in degrees (0 = straight up, clockwise) of the point (`x`, `y`) seen from the centre (`cx`, `cy`). */
+declare function dialAngle(x: number, y: number, cx: number, cy: number): number;
+/** The shortest turn (degrees, −180 to 180) from angle `a` to angle `b`. */
+declare function dialDelta(a: number, b: number): number;
+/**
+ * The option a dial turned to `rotation` degrees points at, for `n` options spaced evenly round it. Turning the
+ * dial clockwise brings the options before the current one under the pointer, as on a real dial.
+ */
+declare function detentAt(rotation: number, n: number): number;
+/** The rotation (degrees) nearest to `rotation` that puts option `index` under the pointer. */
+declare function detentRotation(index: number, n: number, rotation?: number): number;
+/**
+ * Where a dial released at `rotation` with `velocity` (degrees per second) settles: its momentum spins it on, and it
+ * stops on the nearest detent.
+ */
+declare function dialRest(rotation: number, velocity: number, n: number): number;
+/** Top-left (px) of slot `i` in a grid of `cols` columns of `cell` × `rowH` px cells, `gap` px apart. */
+declare function gridSlot(i: number, cols: number, cell: number, gap: number, rowH?: number): {
+    x: number;
+    y: number;
+};
+/** The slot (0 to `count` − 1) whose cell is nearest to the point (`x`, `y`), in px from the grid's top-left. */
+declare function slotAtPoint(x: number, y: number, cols: number, cell: number, gap: number, count: number, rowH?: number): number;
+/** The slot an arrow key (or Home / End) moves a picked-up item to in a grid of `cols` columns and `count` items. */
+declare function slotStep(index: number, key: string, cols: number, count: number): number;
+/** The order of `n` items after the one at `from` moves to `to` (indices of the original items). */
+declare function gridReorder(n: number, from: number, to: number): number[];
+type HeadSide = 'left' | 'right';
+/**
+ * Where a chat head released at (`x`, `y`) (its top-left, px) with speed (`vx`, `vy`) px/s comes to rest in a
+ * `fw` × `fh` frame: against the side its momentum points at, at the height it would coast to, `inset` px from the
+ * edges. `size` is the head's diameter.
+ */
+declare function headRest(x: number, y: number, vx: number, vy: number, size: number, fw: number, fh: number, inset?: number): {
+    side: HeadSide;
+    x: number;
+    y: number;
+};
+/**
+ * How strongly a chat head at (`x`, `y`) (its centre) is drawn to a target at (`tx`, `ty`): 0 beyond `radius`,
+ * rising to 1 at the target.
+ */
+declare function magnetPull(x: number, y: number, tx: number, ty: number, radius: number): number;
+/**
+ * The tab indicator at scroll position `p` (in tabs, 0 = first; fractions while a swipe is under way) for tabs at
+ * `rects` (x and width, px). Between two tabs the leading edge runs ahead and the trailing edge catches up, so the
+ * indicator stretches in the middle of a move and is exactly the tab's size at rest.
+ */
+declare function indicatorAt(p: number, rects: readonly {
+    x: number;
+    w: number;
+}[]): {
+    x: number;
+    w: number;
+};
+/**
+ * One step of a damped pendulum: `angle` (radians from hanging straight down), `velocity` (rad/s), over `dt` ms, for
+ * a string `length` px long under gravity, losing `damping` of its speed per second. Sub-stepped, so a long frame
+ * stays stable.
+ */
+declare function pendulumStep(angle: number, velocity: number, dt: number, length: number, damping?: number): {
+    angle: number;
+    velocity: number;
+};
+/** The angular speed (rad/s) a push of `vx` px/s at the bottom of a sign on a `length` px string gives it, capped. */
+declare function swingImpulse(vx: number, length: number): number;
+/** True when a pendulum has all but stopped (so its frame loop can rest). */
+declare function pendulumAtRest(angle: number, velocity: number): boolean;
+
+/**
+ * A floating chat head, as messaging apps put on top of everything: a round button you drag anywhere in its frame.
+ * Let go and it is thrown to the left or right edge its speed points at, coasting up or down on the way, and docks
+ * there with a spring. While it is dragged a close target rises at the bottom; bring the head near it and the target
+ * pulls it in like a magnet, and letting go there dismisses it (`restore()` brings it back). A tap (or Enter / Space)
+ * reports `usa:tap`; the arrow keys move it between the sides and up and down, Delete dismisses it.
+ *
+ * Content: the child with `data-head` is drawn inside the head (an avatar or initials); the rest is the page behind
+ * it. Attributes: `side` (left or right; right), `count` (a badge; none at 0), `label` (the button's name; Chat),
+ * `inset` (px from the edges; 10), `feel`, `haptics`. Frame height: `--usa-chead-height`, head size: `--usa-chead-size`.
+ * Events: `usa:dock` ({ side }), `usa:dismiss` ({}), `usa:restore` ({}), `usa:tap` ({}).
+ */
+interface UsaChatHeadElement extends UsaElement {
+    side: HeadSide;
+    readonly dismissed: boolean;
+    dismiss(): void;
+    restore(): void;
+}
+declare function defineChatHead(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Tabs whose panels you swipe between, with an indicator tied to the swipe, as the top tabs of Android apps and
+ * many social apps work: drag the panels sideways and the pill under the tab names follows the finger, its leading
+ * edge running ahead and its trailing edge catching up so it stretches between two tabs. A flick goes to the next
+ * tab, past the first or last the panels resist like rubber, and the panel height eases to the new panel's. The
+ * tab names are a real tab list: the arrow keys, Home and End move between them, and hidden panels are inert.
+ *
+ * Content: each child with `data-tab="Name"` is a panel, its value the tab's name. Attributes: `index` (the tab
+ * shown; 0), `label` (the tab list's accessible name; Tabs), `feel`, `haptics`.
+ * Events: `usa:change` ({ index, label }).
+ */
+interface UsaFlingTabsElement extends UsaElement {
+    index: number;
+    readonly count: number;
+}
+declare function defineFlingTabs(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A sign hanging from a nail on two strings, like the "open / closed" card on a shop door: it swings as a real
+ * pendulum does, slowing down over a few swings. Grab it and drag it sideways, then let go and it swings back with
+ * the speed you gave it; a mouse brushing past nudges it. A click (or Enter / Space) turns it over to the back face
+ * with a flip and a small swing. Under reduced motion it hangs still and turns over at once.
+ *
+ * Content: the child with `data-back` is the back face; the rest is the front. Attributes: `flipped` (start on the
+ * back), `length` (px of string; 60), `label` (the sign's name; Sign), `feel`, `haptics`. Width:
+ * `--usa-swing-width`. Events: `usa:flip` ({ flipped }). Methods: `swing(force)` gives it a push (1 = a firm one;
+ * negative to the left).
+ */
+interface UsaSwingSignElement extends UsaElement {
+    flipped: boolean;
+    swing(force?: number): void;
+}
+declare function defineSwingSign(tag?: string): CustomElementConstructor | undefined;
 
 /**
  * A pair of squishy − / + keys around a number that rolls as it changes. Hold a key to repeat. Both keys are native
@@ -5866,6 +6830,109 @@ interface UsaOrbitProgressElement extends UsaElement {
 declare function defineOrbitProgress(tag?: string): CustomElementConstructor | undefined;
 
 /**
+ * Snap points of a sheet from text such as "0.4, 0.9" or "40%, 90%": fractions of the frame's height, kept in
+ * (0, 1], sorted, duplicates dropped. Falls back to `[0.5, 1]` when nothing usable is given.
+ */
+declare function parseSnaps(text: string | null | undefined): number[];
+/**
+ * Where a released sheet comes to rest: the snap (index into `snaps`) nearest to where its momentum would carry it,
+ * or -1 to close. `shown` is the visible fraction (0–1) and `velocity` how fast it grows, in fractions per second.
+ * A sheet may only close when `closable` and the projection falls below half of the lowest snap.
+ */
+declare function sheetRest(shown: number, velocity: number, snaps: readonly number[], closable?: boolean): number;
+/**
+ * The page a pager settles on after a drag: the page under its projected position, but never more than one page
+ * from where the drag began (`from`), so a hard flick turns one page, as on a phone. `offset` is the track's
+ * position in px (0 = first page, growing to the right), `velocity` in px/s.
+ */
+declare function pageAfter(offset: number, velocity: number, width: number, count: number, from: number): number;
+/**
+ * A position inside `[min, max]`, or past an end with rubber-band resistance (the further, the stiffer), as an
+ * iOS scroll view does. `dimension` is the size that sets how stiff the band is.
+ */
+declare function dampedAt(position: number, min: number, max: number, dimension: number, constant?: number): number;
+/**
+ * The layout of card `i` of `n` in a stack: collapsed, cards tuck behind the first (each `peek` px lower and a
+ * little smaller); open (`t` = 1), they lie one under another `gap` px apart. `heights` are the cards' heights.
+ * Returns the y offset in px and the scale; `t` in between blends the two.
+ */
+declare function pilePose(i: number, heights: readonly number[], t: number, peek?: number, gap?: number): {
+    y: number;
+    scale: number;
+    opacity: number;
+};
+/** Height of `lines` lines of text with the given line height in px (at least one line). */
+declare const linesHeight: (lines: number, lineHeight: number) => number;
+
+/**
+ * 17.17 helpers shared by the spring parts (like-button, star-rating, copy-button, tag-input, pin-input, reorder-list,
+ * swipe-item, toast-stack, spring-accordion, spring-counter). Pure functions with no DOM access, so they are easy to
+ * test. The motion itself comes from the 17.16 spring core (`createSpringGroup`, `micro()`, `feedback()`).
+ * Original implementations; see docs/spring-parts-17-17.md.
+ */
+/**
+ * Where the `n` dots of a burst fly to: evenly round a circle of `radius` px, the first one straight up, each with a
+ * small alternating inward step so the ring looks hand-thrown rather than ruled. Offsets from the centre, 0.1 px.
+ */
+declare function burstPoints(n: number, radius?: number): {
+    x: number;
+    y: number;
+}[];
+/** A count shown compactly: 999, 1.2k, 12k, 1.2M (`locale` digits are left to the caller). */
+declare function compactCount(n: number): string;
+/**
+ * The rating under a pointer at `x` px across a row `width` px wide with `max` stars: 1…max, or in halves with
+ * `half`. Positions left of the row give the lowest step, right of it `max`.
+ */
+declare function ratingAt(x: number, width: number, max?: number, half?: boolean): number;
+/** How full star `i` (0-based) is for a rating: 0, 0.5 or 1. */
+declare const starFill: (value: number, i: number) => number;
+/** Tags from text: split on commas or new lines, trimmed, inner spaces collapsed, empties dropped. */
+declare function parseTags(text: string): string[];
+/**
+ * Add the tags in `raw` to `tags`: case-insensitive duplicates are refused (their index is reported), each tag is cut
+ * to `maxLength` characters and nothing is added past `max` tags.
+ */
+declare function addTags(tags: readonly string[], raw: string, max?: number, maxLength?: number): {
+    tags: string[];
+    added: string[];
+    duplicate: number;
+    full: boolean;
+};
+/** The characters a one-time-code field keeps from typed or pasted text: digits, or letters and digits upper-cased. */
+declare function codeChars(text: string, mode?: 'numeric' | 'alphanumeric', length?: number): string[];
+/**
+ * The slot a dragged item belongs in: `tops` are the slot tops in px (in order), `y` is the dragged item's centre.
+ * The item takes the last slot whose middle it has passed.
+ */
+declare function slotAt(y: number, tops: readonly number[], heights: readonly number[]): number;
+/** Offsets that make room for an item being moved from `from` to `to`: the items between shift by `size` px. */
+declare function shiftFor(i: number, from: number, to: number, size: number): number;
+/**
+ * Whether a swiped row should end open: past half the actions' `width`, or flicked open at more than `fling` px/s;
+ * a flick the other way closes it. `offset` and `velocity` are positive toward open.
+ */
+declare function swipeOpen(offset: number, width: number, velocity?: number, fling?: number): boolean;
+/**
+ * Where toast `i` (0 = newest) of `count` sits in a stack: collapsed, the older ones peek out `peek` px behind the
+ * newest and shrink; expanded, they spread out with `gap` px between them. `heights` are the toasts' heights.
+ */
+declare function stackLayout(i: number, heights: readonly number[], expanded: boolean, gap?: number, peek?: number): {
+    y: number;
+    scale: number;
+    opacity: number;
+};
+/** A number as the characters a rolling counter shows: fixed `decimals`, optional thousands `group` separator. */
+declare function counterText(value: number, decimals?: number, group?: string): string;
+/**
+ * Line up two counter texts from the right so each digit column keeps its place value: shorter texts are padded
+ * with '' on the left. Returns the columns as [before, after] pairs.
+ */
+declare function alignDigits(before: string, after: string): [string, string][];
+/** Open panel indexes from an attribute like "0, 2"; with `multiple` false only the first one is kept. */
+declare function openSet(text: string, count: number, multiple?: boolean): number[];
+
+/**
  * 17.12 helpers shared by the tab, copy and list widgets (progress-tabs, code-tabs, share-button, sortable-list, …).
  * Original implementations; see docs/collections-17-12.md.
  */
@@ -5884,8 +6951,8 @@ declare function moveItem<T>(list: readonly T[], from: number, to: number): T[];
 declare function numbers(text: string, max?: number): number[];
 
 /**
- * The built-in icon set: 503 original line icons drawn on a 24 × 24 grid with a 2px round stroke, grouped in
- * 24 categories (17.14 drew the first 253 in 14 categories; 17.15 added 250 more in 10 new ones). Each icon is a short list of shapes separated by `;`:
+ * The built-in icon set: 753 original line icons drawn on a 24 × 24 grid with a 2px round stroke, grouped in
+ * 34 categories (17.14 drew the first 253 in 14 categories; 17.15 and 17.17 each added 250 more in 10 new ones). Each icon is a short list of shapes separated by `;`:
  *
  * - `c cx cy r` is a circle,
  * - `r x y width height [radius]` is a rectangle,
@@ -5894,7 +6961,7 @@ declare function numbers(text: string, max?: number): number[];
  * `iconParts()` turns one into element descriptions, `iconSvg()` into markup, and `searchIcons()` filters the set.
  * The shapes carry no colour: they are stroked with `currentColor`, so an icon takes the colour of its text.
  */
-type IconCategory = 'arrows' | 'interface' | 'media' | 'files' | 'communication' | 'devices' | 'weather' | 'commerce' | 'editor' | 'travel' | 'people' | 'nature' | 'shapes' | 'time' | 'development' | 'security' | 'health' | 'food' | 'household' | 'sports' | 'education' | 'finance' | 'charts' | 'tools';
+type IconCategory = 'arrows' | 'interface' | 'media' | 'files' | 'communication' | 'devices' | 'weather' | 'commerce' | 'editor' | 'travel' | 'people' | 'nature' | 'shapes' | 'time' | 'development' | 'security' | 'health' | 'food' | 'household' | 'sports' | 'education' | 'finance' | 'charts' | 'tools' | 'animals' | 'music' | 'gaming' | 'transport' | 'office' | 'science' | 'buildings' | 'celebration' | 'clothing' | 'gestures';
 /** Categories in display order, with English and Chinese names. */
 declare const ICON_CATEGORIES: readonly {
     id: IconCategory;
@@ -5932,6 +6999,82 @@ declare function iconSvg(name: string, opts?: {
  */
 declare function searchIcons(query?: string, category?: string): string[];
 
+/**
+ * 17.15 helpers shared by the toolkit widgets (radial-menu, time-picker, color-swatches, calendar-strip,
+ * comparison-table, radial-bars, bar-race, slope-chart, …). Pure functions with no DOM access, so they are easy to
+ * test. Original implementations; see docs/toolkit-17-15.md.
+ */
+/**
+ * Where `n` items sit on a circle of `radius` px, starting at `start` degrees (0 = east, -90 = north) and spread over
+ * `spread` degrees. A full circle (360) spaces them evenly without doubling the first spot; a part circle puts the
+ * first and last item on its two ends. Offsets are from the centre, rounded to 0.1 px.
+ */
+declare function radialSpots(n: number, radius?: number, start?: number, spread?: number): {
+    x: number;
+    y: number;
+    angle: number;
+}[];
+/** "HH:MM" (24-hour) as hours and minutes, or null when it is not a real time. */
+declare function timeParts(text: string): {
+    h: number;
+    m: number;
+} | null;
+/** Minutes since midnight back to "HH:MM", wrapping round the day either way. */
+declare function formatTime(minutes: number): string;
+/**
+ * Step a time by `delta` steps of `step` minutes in one `unit`: hours move by whole hours, minutes snap to the step
+ * grid first (so 10:07 with a 5-minute step goes up to 10:10 and down to 10:05) and wrap within the hour.
+ */
+declare function stepTime(text: string, unit: 'h' | 'm', delta: number, step?: number): string;
+/** A 24-hour hour as a 12-hour clock: hour 1–12 and whether it is after noon. */
+declare const hour12: (h: number) => {
+    hour: number;
+    pm: boolean;
+};
+/** Relative luminance of a `#rgb` / `#rrggbb` color (0 dark … 1 light), or NaN for anything else. */
+declare function luminance(hex: string): number;
+/** The ink (black or white) that reads best on a hex color; anything that is not hex gets white. */
+declare function inkOn(hex: string): '#000000' | '#ffffff';
+/** A "YYYY-MM-DD" day as a UTC day number (days since 1970-01-01), or NaN. */
+declare function parseDay(text: string): number;
+/** A UTC day number back to "YYYY-MM-DD". */
+declare function dayText(day: number): string;
+/** The day that starts the week holding `day`, with weeks starting on `weekStart` (0 Sunday … 6 Saturday; 1 by default). */
+declare function weekStartOf(day: number, weekStart?: number): number;
+/** Whether a table row's cells (after the first, which names the row) are not all the same, ignoring case and spaces. */
+declare function rowDiffers(cells: readonly string[]): boolean;
+/** A comparison cell that is really a yes or a no: "yes", "✓", "true", "是" … → 'yes'; "no", "✗", "—" … → 'no'; else ''. */
+declare function cellMark(text: string): 'yes' | 'no' | '';
+/**
+ * Stroke-dash numbers for an arc that covers `fraction` of a `sweep`-degree track on a circle of radius `r`:
+ * the visible length, the track length and the full circumference.
+ */
+declare function arcDash(fraction: number, r: number, sweep?: number): {
+    on: number;
+    track: number;
+    circumference: number;
+};
+/**
+ * The order of names for one frame of a bar race: indexes sorted by value, largest first, ties kept in input order,
+ * cut to the `top` places. Each entry carries its place and value.
+ */
+declare function raceRanks(values: readonly number[], top?: number): {
+    index: number;
+    value: number;
+    place: number;
+}[];
+/** Frames of numbers from text like "1,2,3; 4,5,6": frames split on ";", numbers on commas or spaces (non-numbers → 0). */
+declare function frameValues(text: string, maxFrames?: number, maxValues?: number): number[][];
+/**
+ * Push label positions apart so no two are closer than `gap`, keeping them inside [min, max] and their order. Used for
+ * the end labels of a slope chart. Returns new positions in the input order.
+ */
+declare function spreadLabels(ys: readonly number[], gap?: number, min?: number, max?: number): number[];
+/** Signed numbers (negatives kept) from a comma / space separated attribute; non-numbers become 0; at most `max`. */
+declare function signedNumbers(text: string, max?: number): number[];
+/** Change from `before` to `after` as a fraction of `before` (0.25 = +25%); 0 when `before` is 0. */
+declare const relativeChange: (before: number, after: number) => number;
+
 type LookFamily = 'ui' | 'parts' | 'motion';
 /** Palette: ink, paper, accent, second accent. `DARK_PALETTES` lists the dark ones. */
 declare const LOOK_PALETTES: {
@@ -5955,6 +7098,26 @@ declare const LOOK_PALETTES: {
     readonly teal: readonly ["#042f2e", "#effcfa", "#0e7490", "#5eead4"];
     readonly aurora: readonly ["#e0f2fe", "#06121f", "#a78bfa", "#34d399"];
     readonly velvet: readonly ["#fce7f3", "#1a0b16", "#f472b6", "#fbbf24"];
+    readonly lavender: readonly ["#1e1b3a", "#f7f5ff", "#6d28d9", "#c4b5fd"];
+    readonly moss: readonly ["#18230f", "#f6f8ef", "#3f6212", "#d9f99d"];
+    readonly copper: readonly ["#2a160c", "#fdf6f0", "#9a3412", "#fdba74"];
+    readonly lagoon: readonly ["#062430", "#f0fbfc", "#155e75", "#67e8f9"];
+    readonly berry: readonly ["#2a0a1f", "#fdf2f8", "#9d174d", "#f9a8d4"];
+    readonly sage: readonly ["#1a2620", "#f4f7f4", "#3f6b56", "#a7c4b5"];
+    readonly espresso: readonly ["#2b1d16", "#faf6f2", "#6f4e37", "#d6b48c"];
+    readonly navy: readonly ["#0a1433", "#f5f7fc", "#1e3a8a", "#fbbf24"];
+    readonly obsidian: readonly ["#e5e7eb", "#0a0a0c", "#a3e635", "#38bdf8"];
+    readonly abyss: readonly ["#ccfbf1", "#03141a", "#2dd4bf", "#818cf8"];
+    readonly jade: readonly ["#052e1f", "#effdf6", "#047857", "#6ee7b7"];
+    readonly saffron: readonly ["#2e1a02", "#fffaeb", "#a16207", "#fde047"];
+    readonly denim: readonly ["#0f1b2d", "#f4f7fb", "#2f5d8a", "#93c5fd"];
+    readonly orchid: readonly ["#2e0b33", "#fcf4ff", "#86198f", "#e9a8f5"];
+    readonly rust: readonly ["#2b1206", "#fdf5f0", "#9a3b12", "#fbbf24"];
+    readonly spruce: readonly ["#06211f", "#f0f8f7", "#115e59", "#5eead4"];
+    readonly flamingo: readonly ["#3a0d1c", "#fff3f6", "#be185d", "#f9a8c9"];
+    readonly periwinkle: readonly ["#16183a", "#f5f6ff", "#3f4bb8", "#b4bcfb"];
+    readonly onyx: readonly ["#f4f4f5", "#0c0c0e", "#fda4af", "#fcd34d"];
+    readonly nebula: readonly ["#ede9fe", "#0d0a1f", "#c084fc", "#67e8f9"];
 };
 type LookPalette = keyof typeof LOOK_PALETTES;
 /** What a look sets. Colors that a reader has to read against (`ink`, `paper`, `bg`, `cta`) are plain hex where they can be. */
@@ -5987,6 +7150,8 @@ interface LookSpec {
     beamA?: string;
     beamB?: string;
     font?: string;
+    /** 17.17: the micro-interaction feel (a `MICRO_FEELS` name, or `default` for the springs as tuned), set as `--mo-feel`. */
+    feel?: string;
 }
 interface LookInfo extends LookSpec {
     name: string;
@@ -6004,6 +7169,11 @@ interface Pal {
 }
 type Treatment = (p: Pal) => Partial<LookSpec>;
 declare const LOOK_TREATMENTS: Record<LookFamily, Record<string, Treatment>>;
+/**
+ * 17.17: how each treatment moves. Every look sets `--mo-feel`, which the spring core (`micro()`, the spring widgets)
+ * reads, so a brutal look lands heavy, a clay look plays, a terminal look snaps: the motion matches the surface.
+ */
+declare const LOOK_FEELS: Record<LookFamily, Record<string, string>>;
 declare const LOOK_FAMILIES: LookFamily[];
 /** Every look name, or a family's, in treatment then palette order. */
 declare function lookNames(family?: LookFamily): string[];
@@ -6276,6 +7446,104 @@ declare global {
         'mo-icon': UsaIconElement;
         'usa-icon-picker': UsaIconPickerElement;
         'mo-icon-picker': UsaIconPickerElement;
+        'usa-radial-menu': UsaRadialMenuElement;
+        'mo-radial-menu': UsaRadialMenuElement;
+        'usa-hover-card': UsaHoverCardElement;
+        'mo-hover-card': UsaHoverCardElement;
+        'usa-toggle-group': UsaToggleGroupElement;
+        'mo-toggle-group': UsaToggleGroupElement;
+        'usa-time-picker': UsaTimePickerElement;
+        'mo-time-picker': UsaTimePickerElement;
+        'usa-color-swatches': UsaColorSwatchesElement;
+        'mo-color-swatches': UsaColorSwatchesElement;
+        'usa-calendar-strip': UsaCalendarStripElement;
+        'mo-calendar-strip': UsaCalendarStripElement;
+        'usa-comparison-table': UsaComparisonTableElement;
+        'mo-comparison-table': UsaComparisonTableElement;
+        'usa-radial-bars': UsaRadialBarsElement;
+        'mo-radial-bars': UsaRadialBarsElement;
+        'usa-bar-race': UsaBarRaceElement;
+        'mo-bar-race': UsaBarRaceElement;
+        'usa-bullet-chart': UsaBulletChartElement;
+        'mo-bullet-chart': UsaBulletChartElement;
+        'usa-slope-chart': UsaSlopeChartElement;
+        'mo-slope-chart': UsaSlopeChartElement;
+        'usa-dot-plot': UsaDotPlotElement;
+        'mo-dot-plot': UsaDotPlotElement;
+        'usa-micro': UsaMicroElement;
+        'mo-micro': UsaMicroElement;
+        'usa-micro-switch': UsaMicroSwitchElement;
+        'mo-micro-switch': UsaMicroSwitchElement;
+        'usa-micro-checkbox': UsaMicroCheckboxElement;
+        'mo-micro-checkbox': UsaMicroCheckboxElement;
+        'usa-micro-input': UsaMicroInputElement;
+        'mo-micro-input': UsaMicroInputElement;
+        'usa-micro-button': UsaMicroButtonElement;
+        'mo-micro-button': UsaMicroButtonElement;
+        'usa-micro-slider': UsaMicroSliderElement;
+        'mo-micro-slider': UsaMicroSliderElement;
+        'usa-micro-segmented': UsaMicroSegmentedElement;
+        'mo-micro-segmented': UsaMicroSegmentedElement;
+        'usa-micro-stepper': UsaMicroStepperElement;
+        'mo-micro-stepper': UsaMicroStepperElement;
+        'usa-spring-like': UsaSpringLikeElement;
+        'mo-spring-like': UsaSpringLikeElement;
+        'usa-spring-rating': UsaSpringRatingElement;
+        'mo-spring-rating': UsaSpringRatingElement;
+        'usa-spring-copy': UsaSpringCopyElement;
+        'mo-spring-copy': UsaSpringCopyElement;
+        'usa-spring-tags': UsaSpringTagsElement;
+        'mo-spring-tags': UsaSpringTagsElement;
+        'usa-spring-code': UsaSpringCodeElement;
+        'mo-spring-code': UsaSpringCodeElement;
+        'usa-spring-list': UsaSpringListElement;
+        'mo-spring-list': UsaSpringListElement;
+        'usa-spring-swipe': UsaSpringSwipeElement;
+        'mo-spring-swipe': UsaSpringSwipeElement;
+        'usa-spring-toasts': UsaSpringToastsElement;
+        'mo-spring-toasts': UsaSpringToastsElement;
+        'usa-spring-accordion': UsaSpringAccordionElement;
+        'mo-spring-accordion': UsaSpringAccordionElement;
+        'usa-spring-counter': UsaSpringCounterElement;
+        'mo-spring-counter': UsaSpringCounterElement;
+        'usa-spring-collapse': UsaSpringCollapseElement;
+        'mo-spring-collapse': UsaSpringCollapseElement;
+        'usa-read-more': UsaReadMoreElement;
+        'mo-read-more': UsaReadMoreElement;
+        'usa-spring-sheet': UsaSpringSheetElement;
+        'mo-spring-sheet': UsaSpringSheetElement;
+        'usa-spring-pager': UsaSpringPagerElement;
+        'mo-spring-pager': UsaSpringPagerElement;
+        'usa-elastic-scroll': UsaElasticScrollElement;
+        'mo-elastic-scroll': UsaElasticScrollElement;
+        'usa-spring-stack': UsaSpringStackElement;
+        'mo-spring-stack': UsaSpringStackElement;
+        'usa-spring-pip': UsaSpringPipElement;
+        'mo-spring-pip': UsaSpringPipElement;
+        'usa-spring-island': UsaSpringIslandElement;
+        'mo-spring-island': UsaSpringIslandElement;
+        'usa-spring-peek': UsaSpringPeekElement;
+        'mo-spring-peek': UsaSpringPeekElement;
+        'usa-spring-scrollbar': UsaSpringScrollbarElement;
+        'mo-spring-scrollbar': UsaSpringScrollbarElement;
+        'usa-slide-confirm': UsaSlideConfirmElement;
+        'mo-slide-confirm': UsaSlideConfirmElement;
+        'usa-spring-chain': UsaSpringChainElement;
+        'mo-spring-chain': UsaSpringChainElement;
+        'usa-fling-marquee': UsaFlingMarqueeElement;
+        'mo-fling-marquee': UsaFlingMarqueeElement;
+        'usa-fling-ruler': UsaFlingRulerElement;
+        'mo-fling-ruler': UsaFlingRulerElement;
+        'usa-fling-dial': UsaFlingDialElement;
+        'mo-fling-dial': UsaFlingDialElement;
+        'usa-spring-grid': UsaSpringGridElement;
+        'mo-spring-grid': UsaSpringGridElement;
+        'usa-chat-head': UsaChatHeadElement;
+        'mo-chat-head': UsaChatHeadElement;
+        'usa-fling-tabs': UsaFlingTabsElement;
+        'mo-fling-tabs': UsaFlingTabsElement;
+        'usa-swing-sign': UsaSwingSignElement;
+        'mo-swing-sign': UsaSwingSignElement;
         'usa-lens-stack': UsaLensStackElement;
         'mo-lens-stack': UsaLensStackElement;
         'usa-iris-diaphragm': UsaIrisDiaphragmElement;
@@ -6500,5 +7768,5 @@ declare global {
     }
 }
 
-export { ALIGNMENTS, BACKDROP_PRESETS, CAROUSEL_EFFECTS, CUE_KINDS, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, LOOK_FAMILIES, LOOK_PALETTES, LOOK_TREATMENTS, LOTTIE_ICONS, MENU_EFFECTS, MODAL_EFFECTS, NAV_INDICATORS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PHYSICS_PRESETS, POST_PASSES, PRESENCE_STATES, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWITCH_VARIANTS, TAB_INDICATORS, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, adoptLooks, angleTo, applyLook, backgroundCss, badgeProgress, badgeText, beamPath, cartTotal, changedSpan, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, compareKeys, copyText, dayNumber, deadZone, defineActivityWall, defineAddToCart, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineBadgeWall, defineBarChart, defineBento, defineBezierLab, defineBgGenerator, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineCarousel, defineCartBadge, defineCartDrawer, defineCenterBars, defineChapterNav, defineChatComposer, defineChecklist, defineChipInput, defineCircularText, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineConnectBeam, defineConsent, defineContextMenu, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiffViewer, defineDisclosure, defineDock, defineDonutChart, defineDownloadButton, defineDownloadMenu, defineEclipseToggle, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticSlider, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlightStatus, defineFluidType, defineFormStepper, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGenArt, defineGestureSticker, defineGlScene, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInlineEdit, defineInstallButton, defineIrisDiaphragm, defineJellyButton, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLeaderboard, defineLensStack, defineLetterSwap, defineLightbox, defineLineChart, defineLiquidGlass, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMessageList, defineMeteors, defineMeterCountdown, defineMilestones, defineModal, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePerfMonitor, definePhysicsPlayground, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProgressRing, defineProgressTabs, definePropPanel, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRouteSparkline, defineRouteTransition, defineScene, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSmoothScroll, defineSortableList, defineSparkline, defineSpatialCard, defineSplitFlap, defineSplitPane, defineSpringLab, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStories, defineStrengthMeter, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThreeDotBounce, defineTileRelay, defineTip, defineTitleSequence, defineToastStack, defineTokenEditor, defineTour, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineUploadProgress, defineValidationSummary, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZoomLens, describeComponent, diffLines, digitsOf, dividerPath, donutArcs, dropIndex, elasticPath, exportComponent, fanPose, filterEmoji, flapSteps, flip, formatBytes, formatDistance, frontIndex, funnelRows, fuzzyMatch, ganttSpan, gridStep, haversine, heatLevel, hexToHsv, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, initials, invertRect, isEmail, jsonPath, keyLabels, lensOffset, levelFor, linePath, loadRiveRuntime, lookInfo, lookNames, lookRule, lookTokens, looksCss, matchNames, matchSuggestions, matchesKeys, measure, mentionQuery, meteorAt, monthGrid, moveItem, niceTicks, numbers, orbitAngle, pageWindow, parseChips, parseISODate, parseLRC, parseMarkers, parseOptions, parsePlans, parseProps, parseReactions, parseScrub, parseSeries, parseTargets, passwordScore, passwordStrength, percentLabel, placeMenu, pressureAt, project, provideRiveRuntime, rankRows, ratingSummary, relayOrder, replyCount, revealPieces, ringDash, ringRadius, rippleAt, riseProgress, rovingIndex, safeImageUrl, sagAt, sanitizeCode, searchIcons, sectionAt, seeded, shareUrl, shuffleOrder, sortKey, sparkPoints, splitChips, splitTime, squarify, stackPose, stackToast, stripClips, strokeWidth, swingStep, tagSize, tourPlace, trackOffset, tunnelPose, turnAngle, tween, velocityAmount, viewportHeight, virtualWindow, waffleCells, watchViewport, waveBars, wheelAngle, wheelIndex, wheelTilt, wrapIndex, zoomAt };
-export type { Alignment, BellNotice, BillingPeriod, BreadcrumbItem, CartItem, ChatMessage, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, FormChoice, FormIssue, GlobeMarker, IconCategory, IconMotion, IconPart, IconTrigger, LeaderRow, LookFamily, LookInfo, LookPalette, PaletteCommand, PerfStats, PlanOption, PresenceState, PropSpec, RadarTarget, SearchProvider, SearchResult, ShareTarget, SortDirection, StackToastOptions, StickerState, UsaActivityWallElement, UsaAddToCartElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaBadgeWallElement, UsaBarChartElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChecklistElement, UsaChipInputElement, UsaCircularTextElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaConnectBeamElement, UsaConsentElement, UsaContextMenuElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiffViewerElement, UsaDisclosureElement, UsaDockElement, UsaDonutChartElement, UsaDownloadButtonElement, UsaEclipseToggleElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticSliderElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlightStatusElement, UsaFluidTypeElement, UsaFormStepperElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGenArtElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLeaderboardElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightboxElement, UsaLineChartElement, UsaLiquidGlassElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMilestonesElement, UsaModalElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaRedEnvelopeElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaSceneElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSmoothScrollElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringLabElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStoriesElement, UsaStrengthMeterElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThreeDotBounceElement, UsaTileRelayElement, UsaTipElement, UsaToastStackElement, UsaTokenEditorElement, UsaTourElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZoomLensElement, VelocityMode, WallBadge };
+export { ALIGNMENTS, BACKDROP_PRESETS, CAROUSEL_EFFECTS, CUE_KINDS, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOTTIE_ICONS, MENU_EFFECTS, MODAL_EFFECTS, NAV_INDICATORS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PHYSICS_PRESETS, PIP_CORNERS, POST_PASSES, PRESENCE_STATES, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWITCH_VARIANTS, TAB_INDICATORS, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, addTags, adoptLooks, alignDigits, angleTo, applyLook, arcDash, backgroundCss, badgeProgress, badgeText, beamPath, burstPoints, cartTotal, cellMark, chainPath, changedSpan, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, codeChars, compactCount, compareKeys, copyText, cornerPoint, cornerStep, counterText, cruise, dampedAt, dayNumber, dayText, deadZone, defineActivityWall, defineAddToCart, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineBadgeWall, defineBarChart, defineBarRace, defineBento, defineBezierLab, defineBgGenerator, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineCalendarStrip, defineCarousel, defineCartBadge, defineCartDrawer, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChipInput, defineCircularText, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContextMenu, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiffViewer, defineDisclosure, defineDock, defineDonutChart, defineDotPlot, defineDownloadButton, defineDownloadMenu, defineEclipseToggle, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFluidType, defineFormStepper, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGenArt, defineGestureSticker, defineGlScene, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInlineEdit, defineInstallButton, defineIrisDiaphragm, defineJellyButton, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLeaderboard, defineLensStack, defineLetterSwap, defineLightbox, defineLineChart, defineLiquidGlass, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMessageList, defineMeteors, defineMeterCountdown, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineModal, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePerfMonitor, definePhysicsPlayground, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProgressRing, defineProgressTabs, definePropPanel, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRouteSparkline, defineRouteTransition, defineScene, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlopeChart, defineSmoothScroll, defineSortableList, defineSparkline, defineSpatialCard, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStories, defineStrengthMeter, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThreeDotBounce, defineTileRelay, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineTour, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineUploadProgress, defineValidationSummary, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZoomLens, describeComponent, detentAt, detentRotation, dialAngle, dialDelta, dialRest, diffLines, digitsOf, dividerPath, donutArcs, dropIndex, elasticPath, exportComponent, fanPose, filterEmoji, flapSteps, flip, formatBytes, formatDistance, formatTime, frameValues, frontIndex, funnelRows, fuzzyMatch, ganttSpan, gridReorder, gridSlot, gridStep, haversine, headRest, heatLevel, hexToHsv, hour12, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, invertRect, isEmail, islandShape, jsonPath, keyLabels, labelAt, lensOffset, levelFor, linePath, linesHeight, linkSize, loadRiveRuntime, lookInfo, lookNames, lookRule, lookTokens, looksCss, luminance, magnetPull, matchNames, matchSuggestions, matchesKeys, measure, mentionQuery, meteorAt, monthGrid, moveItem, niceTicks, numbers, openSet, orbitAngle, pageAfter, pageWindow, parseChips, parseCorner, parseDay, parseDialOptions, parseISODate, parseLRC, parseMarkers, parseOptions, parsePlans, parseProps, parseReactions, parseScrub, parseSeries, parseSnaps, parseTags, parseTargets, passwordScore, passwordStrength, pendulumAtRest, pendulumStep, percentLabel, pilePose, pipCorner, placeMenu, pressureAt, project, provideRiveRuntime, raceRanks, radialSpots, rankRows, ratingAt, ratingSummary, relativeChange, relayOrder, replyCount, revealPieces, ringDash, ringRadius, rippleAt, riseProgress, rovingIndex, rowDiffers, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, sagAt, sanitizeCode, scrollForThumb, searchIcons, sectionAt, seeded, shareUrl, sheetRest, shiftFor, shuffleOrder, signedNumbers, slideOutcome, slotAt, slotAtPoint, slotStep, sortKey, sparkPoints, splitChips, splitTime, spreadLabels, squarify, stackLayout, stackPose, stackToast, starFill, stepDecimals, stepTime, stripClips, strokeWidth, swingImpulse, swingStep, swipeOpen, tagSize, thumbMetrics, timeParts, tourPlace, trackOffset, tunnelPose, turnAngle, tween, velocityAmount, viewportHeight, virtualWindow, waffleCells, watchViewport, waveBars, weekStartOf, wheelAngle, wheelIndex, wheelTilt, wrapIndex, wrapOffset, zoomAt };
+export type { Alignment, BellNotice, BillingPeriod, BreadcrumbItem, CartItem, ChatMessage, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, FormChoice, FormIssue, GlobeMarker, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, LeaderRow, LookFamily, LookInfo, LookPalette, MicroButtonState, PaletteCommand, PerfStats, PipCorner, PlanOption, PresenceState, PropSpec, RadarTarget, SearchProvider, SearchResult, ShareTarget, SortDirection, SpringToastOptions, StackToastOptions, StickerState, UsaActivityWallElement, UsaAddToCartElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaBadgeWallElement, UsaBarChartElement, UsaBarRaceElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaCalendarStripElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChipInputElement, UsaCircularTextElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContextMenuElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiffViewerElement, UsaDisclosureElement, UsaDockElement, UsaDonutChartElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaEclipseToggleElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFluidTypeElement, UsaFormStepperElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGenArtElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLeaderboardElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightboxElement, UsaLineChartElement, UsaLiquidGlassElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaModalElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaSceneElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStoriesElement, UsaStrengthMeterElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThreeDotBounceElement, UsaTileRelayElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaTourElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZoomLensElement, VelocityMode, WallBadge };

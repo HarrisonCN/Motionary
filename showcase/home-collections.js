@@ -1,12 +1,21 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
  * the home page. The full pages stay as deep links. Nothing is loaded until the section comes near the screen: then only
  * the open tab's widget entries are imported from ../dist (or the CDN build as a fallback), one module per widget, and
  * the other tabs load when they are opened.
+ *
+ * 17.17: every card (and every look tile) has the code drawer of the component gallery and the Store: it opens
+ * into HTML / ES module / React / Vue / desktop code with a copy button.
  */
+import { components as springs } from './catalog/springs.js';
+import { components as snap } from './catalog/snap.js';
+import { components as fling } from './catalog/fling.js';
+import { components as damped } from './catalog/damped.js';
+import { components as micro } from './catalog/micro.js';
+import { components as toolkit } from './catalog/toolkit.js';
 import { components as icons } from './catalog/icons.js';
 import { components as studio } from './catalog/studio.js';
 import { components as parts } from './catalog/parts.js';
@@ -18,6 +27,7 @@ import { components as forms, wire as formsWire } from './catalog/forms.js';
 import { components as matter } from './catalog/matter.js';
 import { components as activity } from './catalog/activity.js';
 import { components as luminous } from './catalog/luminous.js';
+import { createDrawer, lookSnippets, LOOK_TABS } from './code-drawer.js';
 
 const LOCAL = new URL('../dist/', import.meta.url).href;
 const CDN = 'https://unpkg.com/motionary@17/dist/';
@@ -28,9 +38,51 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
   {
+    id: 'snap', since: '17.20', page: './snap.html',
+    title: { en: 'Snap & swing', zh: '吸附与摆动' },
+    blurb: { en: 'Rulers, dials, grids, tabs, a chat head and a hanging sign you can fling, spin and drag: they keep your speed, then snap into place or swing to a stop on real physics.', zh: '刻度尺、拨盘、网格、标签页、悬浮头像和挂牌都能甩、转、拖：保留手上的速度，再吸附到位，或按真实物理摆动后停下。' },
+    items: pick(snap, 'fling-ruler fling-dial spring-grid chat-head fling-tabs swing-sign'),
+    total: snap.length,
+  },
+  {
+    id: 'fling', since: '17.19', page: './fling.html',
+    title: { en: 'Fling & settle', zh: '甩动回弹' },
+    blurb: { en: 'Windows, pills, previews, scrollbars and marquees you can grab and throw: they keep your speed, stretch at the edges and settle on a spring.', zh: '小窗、胶囊、预览、滚动条和跑马灯都能抓住甩出去：保留手上的速度，碰到边缘有阻力，最后沿弹簧回稳。' },
+    items: pick(fling, 'spring-pip spring-island slide-confirm fling-marquee spring-peek spring-scrollbar spring-chain'),
+    total: fling.length,
+  },
+  {
+    id: 'damped', since: '17.18', page: './damped.html',
+    title: { en: 'Damped parts', zh: '阻尼部件' },
+    blurb: { en: 'Panels, sheets, pages and piles that open with a damped, physical slide: they follow the finger, stretch at the ends and settle instead of stopping dead.', zh: '面板、抽屉、分页和卡片堆都带阻尼滑动：跟手、两端有橡皮筋阻力，停下时轻轻回稳而不是戛然而止。' },
+    items: pick(damped, 'spring-collapse spring-sheet spring-pager spring-stack read-more elastic-scroll'),
+    total: damped.length,
+  },
+  {
+    id: 'springs', since: '17.17', page: './springs.html',
+    title: { en: 'Spring parts', zh: '弹簧部件' },
+    blurb: { en: 'Ten everyday parts on the spring core: likes that burst, stars that pop, lists that make room, toasts that pile up.', zh: '十个常用部件跑在弹簧核心上：点赞会炸开、星星会弹起、列表会让位、通知会叠成一摞。' },
+    items: pick(springs, 'spring-like spring-rating spring-copy spring-counter spring-tags spring-code spring-list spring-swipe spring-accordion'),
+    total: springs.length,
+  },
+  {
+    id: 'micro', since: '17.16', page: './micro.html',
+    title: { en: 'Micro-interactions', zh: '微交互' },
+    blurb: { en: 'Spring physics for every press, toggle, drag and error: interruptible, velocity-aware, calm under reduced motion.', zh: '按压、切换、拖拽、报错都用真实弹簧：可打断、保留速度，减少动态效果时安静切换。' },
+    items: pick(micro, 'micro-switch micro-checkbox micro-segmented micro-slider micro-stepper micro-button micro-input micro'),
+    total: micro.length,
+  },
+  {
+    id: 'toolkit', since: '17.15', page: './toolkit.html',
+    title: { en: 'New in 17.15', zh: '17.15 新品' },
+    blurb: { en: 'Everyday UI parts and five more data charts.', zh: '常用界面部件与五种数据图表。' },
+    items: pick(toolkit, 'bar-race comparison-table calendar-strip radial-bars bullet-chart slope-chart dot-plot toggle-group time-picker color-swatches radial-menu hover-card'),
+    total: toolkit.length,
+  },
+  {
     id: 'icons', since: '17.14', page: './icons.html',
-    title: { en: '503 icons', zh: '503 个图标' },
-    blurb: { en: 'Original line icons in 24 categories, with a searchable picker and twelve motions.', zh: '24 类原创线条图标，带可搜索的选择器和 12 种动效。' },
+    title: { en: '753 icons', zh: '753 个图标' },
+    blurb: { en: 'Original line icons in 34 categories, with a searchable picker and twelve motions.', zh: '34 类原创线条图标，带可搜索的选择器和 12 种动效。' },
     items: pick(icons, 'icon-picker icon'),
     total: icons.length,
   },
@@ -57,10 +109,10 @@ export const COLLECTIONS = [
   },
   {
     id: 'looks', since: '17.11', page: './looks.html',
-    title: { en: '1020 looks', zh: '1020 种外观' },
-    blurb: { en: 'Twenty palettes × seventeen treatments in each of three families (17.14 added 696). Click one to try it.', zh: '二十种配色 × 每类十七种处理，共三类（17.14 新增 696 种）。点一个试试。' },
+    title: { en: '2040 looks', zh: '2040 种外观' },
+    blurb: { en: 'Forty palettes × seventeen treatments in each of three families (17.17 added 510, and a feel for each). Click one to try it.', zh: '四十种配色 × 每类十七种处理，共三类（17.17 新增 510 种，每种还带手感）。点一个试试。' },
     items: [],
-    total: 1020,
+    total: 2040,
   },
   {
     id: 'kit', since: '17.10', page: './kit.html',
@@ -134,7 +186,7 @@ const STR = {
 };
 
 /** Demos that need more room than one grid column. */
-const WIDE = new Set(['icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
+const WIDE = new Set(['fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
 
 const LOOK_PICKS = ['solid-indigo', 'glass-ocean', 'neon-midnight', 'paper-amber', 'brutal-coral', 'terminal-forest', 'gradient-sunset', 'soft-rose', 'clay-cherry', 'neumorph-cobalt', 'retro-teal', 'synth-velvet', 'luxe-sand', 'editorial-olive', 'sketch-plum', 'pill-aurora'];
 
@@ -261,6 +313,8 @@ export function mountCollections(section) {
         tile.innerHTML = '<div class="col-look-stage"><mo-download-button duration="1200"></mo-download-button><mo-search-bar label="Search" shortcut="none"></mo-search-bar></div>';
         const cap = el('figcaption', 'col-look-name', name);
         tile.append(cap);
+        const drawer = createDrawer({ tabs: LOOK_TABS, snippets: lookSnippets({ name, info, tokens: w.lookTokens?.(name) || {}, count: w.lookNames?.(info.family).length }) });
+        if (drawer) tile.append(drawer.el);
         grid.append(tile);
       }
     } catch {
@@ -284,6 +338,8 @@ export function mountCollections(section) {
       const tag = el('code', 'col-tag', `<mo-${item.id}>`);
       const desc = el('p', 'col-desc', item.desc[L]);
       meta.append(nm, tag, desc);
+      const drawer = createDrawer({ id: item.id });
+      if (drawer) meta.append(drawer.el);
       card.append(stage, meta);
       s.grid.append(card);
       return { item, stage };

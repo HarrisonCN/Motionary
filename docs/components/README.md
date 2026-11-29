@@ -1,4 +1,4 @@
-# Motionary components (380)
+# Motionary components (429)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -44,12 +44,14 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-breadcrumbs>`](usa-breadcrumbs.md) — Breadcrumbs (animated, collapsing)
 - [`<mo-breath-orb>`](usa-breath-orb.md) — Breath orb
 - [`<mo-bulge-volume>`](usa-bulge-volume.md) — Bulge volume
+- [`<mo-calendar-strip>`](usa-calendar-strip.md) — Calendar strip
 - [`<mo-carousel>`](usa-carousel.md) — Carousel / slider
 - [`<mo-cart-badge>`](usa-cart-badge.md) — Cart badge
 - [`<mo-cart-drawer>`](usa-cart-drawer.md) — Cart drawer
 - [`<mo-center-bars>`](usa-center-bars.md) — Center bars
 - [`<mo-chapter-nav>`](usa-chapter-nav.md) — Chapter nav
 - [`<mo-chat-composer>`](usa-chat-composer.md) — AI chat composer
+- [`<mo-chat-head>`](usa-chat-head.md) — Chat head
 - [`<mo-checklist>`](usa-checklist.md) — Onboarding checklist
 - [`<mo-chip-input>`](usa-chip-input.md) — Chip input
 - [`<mo-clock-control>`](usa-clock-control.md) — Motion clock control
@@ -58,6 +60,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-code-tabs>`](usa-code-tabs.md) — Code tabs with copy
 - [`<mo-coffee-timer>`](usa-coffee-timer.md) — Coffee timer
 - [`<mo-color-picker>`](usa-color-picker.md) — Color picker
+- [`<mo-color-swatches>`](usa-color-swatches.md) — Colour swatches
 - [`<mo-combobox>`](usa-combobox.md) — Search combobox
 - [`<mo-command-palette>`](usa-command-palette.md) — Command palette (⌘K)
 - [`<mo-comment-thread>`](usa-comment-thread.md) — Comment thread
@@ -74,6 +77,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
 - [`<mo-eclipse-toggle>`](usa-eclipse-toggle.md) — Eclipse toggle
 - [`<mo-elastic-accordion>`](usa-elastic-accordion.md) — Elastic accordion
+- [`<mo-elastic-scroll>`](usa-elastic-scroll.md) — Elastic scroll
 - [`<mo-elastic-slider>`](usa-elastic-slider.md) — Elastic slider
 - [`<mo-emoji-picker>`](usa-emoji-picker.md) — Emoji picker
 - [`<mo-fab>`](usa-fab.md) — FAB speed dial
@@ -81,6 +85,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-field>`](usa-field.md) — Animated field
 - [`<mo-file-tree>`](usa-file-tree.md) — File tree
 - [`<mo-flight-status>`](usa-flight-status.md) — Flight status
+- [`<mo-fling-dial>`](usa-fling-dial.md) — Fling dial
+- [`<mo-fling-marquee>`](usa-fling-marquee.md) — Fling marquee
+- [`<mo-fling-ruler>`](usa-fling-ruler.md) — Fling ruler
+- [`<mo-fling-tabs>`](usa-fling-tabs.md) — Fling tabs
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
@@ -99,6 +107,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-hero-video>`](usa-hero-video.md) — Hero video
 - [`<mo-hold-action>`](usa-hold-action.md) — Hold action
 - [`<mo-hotspots>`](usa-hotspots.md) — Image hotspots
+- [`<mo-hover-card>`](usa-hover-card.md) — Hover card
 - [`<mo-hud-panel>`](usa-hud-panel.md) — HUD panel
 - [`<mo-hue-orbit>`](usa-hue-orbit.md) — Hue orbit
 - [`<mo-hydrate>`](usa-hydrate.md) — SSR hydration animation
@@ -121,6 +130,13 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-menu>`](usa-menu.md) — Dropdown menu
 - [`<mo-message-list>`](usa-message-list.md) — Chat thread
 - [`<mo-meter-countdown>`](usa-meter-countdown.md) — Meter countdown
+- [`<mo-micro-button>`](usa-micro-button.md) — Micro button
+- [`<mo-micro-checkbox>`](usa-micro-checkbox.md) — Micro checkbox
+- [`<mo-micro-input>`](usa-micro-input.md) — Micro input
+- [`<mo-micro-segmented>`](usa-micro-segmented.md) — Micro segmented
+- [`<mo-micro-slider>`](usa-micro-slider.md) — Micro slider
+- [`<mo-micro-stepper>`](usa-micro-stepper.md) — Micro stepper
+- [`<mo-micro-switch>`](usa-micro-switch.md) — Micro switch
 - [`<mo-motion>`](usa-motion.md) — Motion DSL
 - [`<mo-motion-inspector>`](usa-motion-inspector.md) — Motion inspector
 - [`<mo-motion-prefs>`](usa-motion-prefs.md) — Motion preference panel
@@ -163,6 +179,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-radar>`](usa-radar.md) — Radar scope
 - [`<mo-range-slider>`](usa-range-slider.md) — Interval slider
 - [`<mo-reactions>`](usa-reactions.md) — Emoji reactions
+- [`<mo-read-more>`](usa-read-more.md) — Read more
 - [`<mo-red-envelope>`](usa-red-envelope.md) — Red envelope (红包)
 - [`<mo-retro-button>`](usa-retro-button.md) — Retro buttons
 - [`<mo-ride-status>`](usa-ride-status.md) — Ride status
@@ -179,10 +196,31 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-sidebar>`](usa-sidebar.md) — Collapsible sidebar
 - [`<mo-six-dot-orbit>`](usa-six-dot-orbit.md) — Six dot orbit
 - [`<mo-sketch-chart>`](usa-sketch-chart.md) — Sketch chart
+- [`<mo-slide-confirm>`](usa-slide-confirm.md) — Slide to confirm
 - [`<mo-slider>`](usa-slider.md) — Slider
 - [`<mo-snap-carousel>`](usa-snap-carousel.md) — Snap carousel (drag · inertia · snap) · Requires: motionary/runtime/drag-snap
 - [`<mo-sparkline>`](usa-sparkline.md) — Sparkline
 - [`<mo-spatial-card>`](usa-spatial-card.md) — Spatial card
+- [`<mo-spring-accordion>`](usa-spring-accordion.md) — Spring accordion
+- [`<mo-spring-chain>`](usa-spring-chain.md) — Spring chain
+- [`<mo-spring-code>`](usa-spring-code.md) — Spring code
+- [`<mo-spring-collapse>`](usa-spring-collapse.md) — Spring collapse
+- [`<mo-spring-copy>`](usa-spring-copy.md) — Spring copy
+- [`<mo-spring-counter>`](usa-spring-counter.md) — Spring counter
+- [`<mo-spring-grid>`](usa-spring-grid.md) — Spring grid
+- [`<mo-spring-island>`](usa-spring-island.md) — Spring island
+- [`<mo-spring-like>`](usa-spring-like.md) — Spring like
+- [`<mo-spring-list>`](usa-spring-list.md) — Spring list
+- [`<mo-spring-pager>`](usa-spring-pager.md) — Spring pager
+- [`<mo-spring-peek>`](usa-spring-peek.md) — Spring peek
+- [`<mo-spring-pip>`](usa-spring-pip.md) — Spring PiP window
+- [`<mo-spring-rating>`](usa-spring-rating.md) — Spring rating
+- [`<mo-spring-scrollbar>`](usa-spring-scrollbar.md) — Spring scrollbar
+- [`<mo-spring-sheet>`](usa-spring-sheet.md) — Spring sheet
+- [`<mo-spring-stack>`](usa-spring-stack.md) — Spring stack
+- [`<mo-spring-swipe>`](usa-spring-swipe.md) — Spring swipe
+- [`<mo-spring-tags>`](usa-spring-tags.md) — Spring tags
+- [`<mo-spring-toasts>`](usa-spring-toasts.md) — Spring toasts
 - [`<mo-status-pill>`](usa-status-pill.md) — Status pill
 - [`<mo-step-track>`](usa-step-track.md) — Step track
 - [`<mo-stepper>`](usa-stepper.md) — Stepper / wizard
@@ -193,6 +231,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-suggestion-chips>`](usa-suggestion-chips.md) — Suggestion chips
 - [`<mo-sun-timeline>`](usa-sun-timeline.md) — Sun timeline
 - [`<mo-sweep-lines>`](usa-sweep-lines.md) — Sweep lines
+- [`<mo-swing-sign>`](usa-swing-sign.md) — Swing sign
 - [`<mo-tab-bar>`](usa-tab-bar.md) — Tabs with animated indicator
 - [`<mo-tabs>`](usa-tabs.md) — Tabs
 - [`<mo-tada-button>`](usa-tada-button.md) — Tada button
@@ -203,8 +242,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-theme-switcher>`](usa-theme-switcher.md) — Theme switcher
 - [`<mo-three-dot-bounce>`](usa-three-dot-bounce.md) — Three dot bounce
 - [`<mo-tile-relay>`](usa-tile-relay.md) — Tile relay
+- [`<mo-time-picker>`](usa-time-picker.md) — Time picker
 - [`<mo-tip>`](usa-tip.md) — Tooltip / popover 2.0
 - [`<mo-title-sequence>`](usa-title-sequence.md) — Title sequence
+- [`<mo-toggle-group>`](usa-toggle-group.md) — Toggle group
 - [`<mo-token-editor>`](usa-token-editor.md) — Motion token editor (W3C DTCG)
 - [`<mo-tour>`](usa-tour.md) — Product tour
 - [`<mo-transit-progress>`](usa-transit-progress.md) — Transit progress
@@ -265,7 +306,9 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-mask-reveal>`](usa-mask-reveal.md) — Mask reveal
 - [`<mo-morph>`](usa-morph.md) — Path morph
 - [`<mo-path-motion>`](usa-path-motion.md) — Path motion
+- [`<mo-radial-bars>`](usa-radial-bars.md) — Radial bars
 - [`<mo-shape-divider>`](usa-shape-divider.md) — Shape divider
+- [`<mo-slope-chart>`](usa-slope-chart.md) — Slope chart
 
 ## fx
 
@@ -279,9 +322,13 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 ## layout
 
 - [`<mo-auto-animate>`](usa-auto-animate.md) — Auto-animate
+- [`<mo-bar-race>`](usa-bar-race.md) — Bar chart race
 - [`<mo-bento>`](usa-bento.md) — Bento grid
+- [`<mo-bullet-chart>`](usa-bullet-chart.md) — Bullet chart
+- [`<mo-comparison-table>`](usa-comparison-table.md) — Comparison table
 - [`<mo-data-table>`](usa-data-table.md) — Sortable data table
 - [`<mo-diff-viewer>`](usa-diff-viewer.md) — Diff viewer
+- [`<mo-dot-plot>`](usa-dot-plot.md) — Dot plot
 - [`<mo-filter-chips>`](usa-filter-chips.md) — Filter chips
 - [`<mo-funnel-chart>`](usa-funnel-chart.md) — Funnel chart
 - [`<mo-heatmap>`](usa-heatmap.md) — Activity heatmap
@@ -333,6 +380,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-menu-toggle>`](usa-menu-toggle.md) — Hamburger → close
 - [`<mo-pixel-transition>`](usa-pixel-transition.md) — Pixel transition
 - [`<mo-pull-cord>`](usa-pull-cord.md) — Lamp pull-cord switch
+- [`<mo-radial-menu>`](usa-radial-menu.md) — Radial menu
 - [`<mo-share-button>`](usa-share-button.md) — Share button
 - [`<mo-squish-indicator>`](usa-squish-indicator.md) — Squish indicator
 - [`<mo-squish-key>`](usa-squish-key.md) — Squish key
@@ -411,6 +459,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-compare>`](usa-compare.md) — Before / after compare
 - [`<mo-equalizer>`](usa-equalizer.md) — Graphic equalizer
 - [`<mo-magnetic>`](usa-magnetic.md) — Magnetic button
+- [`<mo-micro>`](usa-micro.md) — Micro
 - [`<mo-press>`](usa-press.md) — Press feedback
 - [`<mo-ripple>`](usa-ripple.md) — Ripple
 - [`<mo-smooth-scroll>`](usa-smooth-scroll.md) — Smooth scroll · Requires: motionary/runtime/smooth

@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (289)
+## Widgets (338)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,55 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-fling-ruler>` | `motionary/widgets/fling-ruler` | `defineFlingRuler()` |
+| `<usa-fling-dial>` | `motionary/widgets/fling-dial` | `defineFlingDial()` |
+| `<usa-spring-grid>` | `motionary/widgets/spring-grid` | `defineSpringGrid()` |
+| `<usa-chat-head>` | `motionary/widgets/chat-head` | `defineChatHead()` |
+| `<usa-fling-tabs>` | `motionary/widgets/fling-tabs` | `defineFlingTabs()` |
+| `<usa-swing-sign>` | `motionary/widgets/swing-sign` | `defineSwingSign()` |
+| `<usa-spring-pip>` | `motionary/widgets/spring-pip` | `defineSpringPip()` |
+| `<usa-spring-island>` | `motionary/widgets/spring-island` | `defineSpringIsland()` |
+| `<usa-spring-peek>` | `motionary/widgets/spring-peek` | `defineSpringPeek()` |
+| `<usa-spring-scrollbar>` | `motionary/widgets/spring-scrollbar` | `defineSpringScrollbar()` |
+| `<usa-slide-confirm>` | `motionary/widgets/slide-confirm` | `defineSlideConfirm()` |
+| `<usa-spring-chain>` | `motionary/widgets/spring-chain` | `defineSpringChain()` |
+| `<usa-fling-marquee>` | `motionary/widgets/fling-marquee` | `defineFlingMarquee()` |
+| `<usa-spring-collapse>` | `motionary/widgets/spring-collapse` | `defineSpringCollapse()` |
+| `<usa-read-more>` | `motionary/widgets/read-more` | `defineReadMore()` |
+| `<usa-spring-sheet>` | `motionary/widgets/spring-sheet` | `defineSpringSheet()` |
+| `<usa-spring-pager>` | `motionary/widgets/spring-pager` | `defineSpringPager()` |
+| `<usa-elastic-scroll>` | `motionary/widgets/elastic-scroll` | `defineElasticScroll()` |
+| `<usa-spring-stack>` | `motionary/widgets/spring-stack` | `defineSpringStack()` |
+| `<usa-spring-like>` | `motionary/widgets/spring-like` | `defineSpringLike()` |
+| `<usa-spring-rating>` | `motionary/widgets/spring-rating` | `defineSpringRating()` |
+| `<usa-spring-copy>` | `motionary/widgets/spring-copy` | `defineSpringCopy()` |
+| `<usa-spring-tags>` | `motionary/widgets/spring-tags` | `defineSpringTags()` |
+| `<usa-spring-code>` | `motionary/widgets/spring-code` | `defineSpringCode()` |
+| `<usa-spring-list>` | `motionary/widgets/spring-list` | `defineSpringList()` |
+| `<usa-spring-swipe>` | `motionary/widgets/spring-swipe` | `defineSpringSwipe()` |
+| `<usa-spring-toasts>` | `motionary/widgets/spring-toasts` | `defineSpringToasts()` |
+| `<usa-spring-accordion>` | `motionary/widgets/spring-accordion` | `defineSpringAccordion()` |
+| `<usa-spring-counter>` | `motionary/widgets/spring-counter` | `defineSpringCounter()` |
+| `<usa-micro>` | `motionary/widgets/micro` | `defineMicro()` |
+| `<usa-micro-switch>` | `motionary/widgets/micro-switch` | `defineMicroSwitch()` |
+| `<usa-micro-checkbox>` | `motionary/widgets/micro-checkbox` | `defineMicroCheckbox()` |
+| `<usa-micro-input>` | `motionary/widgets/micro-input` | `defineMicroInput()` |
+| `<usa-micro-button>` | `motionary/widgets/micro-button` | `defineMicroButton()` |
+| `<usa-micro-slider>` | `motionary/widgets/micro-slider` | `defineMicroSlider()` |
+| `<usa-micro-segmented>` | `motionary/widgets/micro-segmented` | `defineMicroSegmented()` |
+| `<usa-micro-stepper>` | `motionary/widgets/micro-stepper` | `defineMicroStepper()` |
+| `<usa-radial-menu>` | `motionary/widgets/radial-menu` | `defineRadialMenu()` |
+| `<usa-hover-card>` | `motionary/widgets/hover-card` | `defineHoverCard()` |
+| `<usa-toggle-group>` | `motionary/widgets/toggle-group` | `defineToggleGroup()` |
+| `<usa-time-picker>` | `motionary/widgets/time-picker` | `defineTimePicker()` |
+| `<usa-color-swatches>` | `motionary/widgets/color-swatches` | `defineColorSwatches()` |
+| `<usa-calendar-strip>` | `motionary/widgets/calendar-strip` | `defineCalendarStrip()` |
+| `<usa-comparison-table>` | `motionary/widgets/comparison-table` | `defineComparisonTable()` |
+| `<usa-radial-bars>` | `motionary/widgets/radial-bars` | `defineRadialBars()` |
+| `<usa-bar-race>` | `motionary/widgets/bar-race` | `defineBarRace()` |
+| `<usa-bullet-chart>` | `motionary/widgets/bullet-chart` | `defineBulletChart()` |
+| `<usa-slope-chart>` | `motionary/widgets/slope-chart` | `defineSlopeChart()` |
+| `<usa-dot-plot>` | `motionary/widgets/dot-plot` | `defineDotPlot()` |
 | `<usa-icon>` | `motionary/widgets/icon` | `defineIcon()` |
 | `<usa-icon-picker>` | `motionary/widgets/icon-picker` | `defineIconPicker()` |
 | `<usa-tour>` | `motionary/widgets/tour` | `defineTour()` |
