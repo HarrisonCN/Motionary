@@ -173,6 +173,14 @@ var widgets_flashlightTabs = require('../widgets/flashlight-tabs.cjs');
 var widgets_edgeGlow = require('../widgets/edge-glow.cjs');
 var widgets_contentsIsland = require('../widgets/contents-island.cjs');
 var widgets_stretchDots = require('../widgets/stretch-dots.cjs');
+var widgets_inkSwitch = require('../widgets/ink-switch.cjs');
+var widgets_bloomToggle = require('../widgets/bloom-toggle.cjs');
+var widgets_rockerSwitch = require('../widgets/rocker-switch.cjs');
+var widgets_leafTabs = require('../widgets/leaf-tabs.cjs');
+var widgets_tideProgress = require('../widgets/tide-progress.cjs');
+var widgets_pebbleRating = require('../widgets/pebble-rating.cjs');
+var widgets_dominoRow = require('../widgets/domino-row.cjs');
+var widgets_flipCoin = require('../widgets/flip-coin.cjs');
 var widgets_scatterField = require('../chunks/scatter-field-CpdE2U-k.cjs');
 var widgets_squishStepper = require('../widgets/squish-stepper.cjs');
 var widgets_analogStick = require('../chunks/analog-stick-A258kDBV.cjs');
@@ -340,6 +348,7 @@ var widgets_particleButton = require('../widgets/particle-button.cjs');
 var widgets_haloSegmented = require('../widgets/halo-segmented.cjs');
 var widgets_haloSlider = require('../widgets/halo-slider.cjs');
 var widgets_orbitProgress = require('../widgets/orbit-progress.cjs');
+var momentsKit22 = require('../chunks/moments-kit-22-EqdBisD4.cjs');
 var inspiredKit21 = require('../chunks/inspired-kit-21-XNsaKhjX.cjs');
 var snapKit20 = require('../chunks/snap-kit-20-xrvmz2bp.cjs');
 var flingKit19 = require('../chunks/fling-kit-19-Dn1Z-N7u.cjs');
@@ -830,6 +839,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
+    '17.22': { 'usa-ink-switch': widgets_inkSwitch.defineInkSwitch, 'usa-bloom-toggle': widgets_bloomToggle.defineBloomToggle, 'usa-rocker-switch': widgets_rockerSwitch.defineRockerSwitch, 'usa-leaf-tabs': widgets_leafTabs.defineLeafTabs, 'usa-tide-progress': widgets_tideProgress.defineTideProgress, 'usa-pebble-rating': widgets_pebbleRating.definePebbleRating, 'usa-domino-row': widgets_dominoRow.defineDominoRow, 'usa-flip-coin': widgets_flipCoin.defineFlipCoin },
     '17.21': { 'usa-scatter-field': widgets_scatterField.defineScatterField, 'usa-ascii-print': widgets_asciiPrint.defineAsciiPrint, 'usa-dither-gradient': widgets_ditherGradient.defineDitherGradient, 'usa-flashlight-tabs': widgets_flashlightTabs.defineFlashlightTabs, 'usa-edge-glow': widgets_edgeGlow.defineEdgeGlow, 'usa-contents-island': widgets_contentsIsland.defineContentsIsland, 'usa-stretch-dots': widgets_stretchDots.defineStretchDots },
     '17.20': { 'usa-fling-ruler': widgets_flingRuler.defineFlingRuler, 'usa-fling-dial': widgets_flingDial.defineFlingDial, 'usa-spring-grid': widgets_springGrid.defineSpringGrid, 'usa-chat-head': widgets_chatHead.defineChatHead, 'usa-fling-tabs': widgets_flingTabs.defineFlingTabs, 'usa-swing-sign': widgets_swingSign.defineSwingSign },
     '17.19': { 'usa-spring-pip': widgets_springPip.defineSpringPip, 'usa-spring-island': widgets_springIsland.defineSpringIsland, 'usa-spring-peek': widgets_springPeek.defineSpringPeek, 'usa-spring-scrollbar': widgets_springScrollbar.defineSpringScrollbar, 'usa-slide-confirm': widgets_slideConfirm.defineSlideConfirm, 'usa-spring-chain': widgets_springChain.defineSpringChain, 'usa-fling-marquee': widgets_flingMarquee.defineFlingMarquee },
@@ -1111,6 +1121,14 @@ exports.defineFlashlightTabs = widgets_flashlightTabs.defineFlashlightTabs;
 exports.defineEdgeGlow = widgets_edgeGlow.defineEdgeGlow;
 exports.defineContentsIsland = widgets_contentsIsland.defineContentsIsland;
 exports.defineStretchDots = widgets_stretchDots.defineStretchDots;
+exports.defineInkSwitch = widgets_inkSwitch.defineInkSwitch;
+exports.defineBloomToggle = widgets_bloomToggle.defineBloomToggle;
+exports.defineRockerSwitch = widgets_rockerSwitch.defineRockerSwitch;
+exports.defineLeafTabs = widgets_leafTabs.defineLeafTabs;
+exports.defineTideProgress = widgets_tideProgress.defineTideProgress;
+exports.definePebbleRating = widgets_pebbleRating.definePebbleRating;
+exports.defineDominoRow = widgets_dominoRow.defineDominoRow;
+exports.defineFlipCoin = widgets_flipCoin.defineFlipCoin;
 exports.SCATTER_MAX_COLUMNS = widgets_scatterField.SCATTER_MAX_COLUMNS;
 exports.bodyAtRest = widgets_scatterField.bodyAtRest;
 exports.defineScatterField = widgets_scatterField.defineScatterField;
@@ -1354,6 +1372,21 @@ exports.defineParticleButton = widgets_particleButton.defineParticleButton;
 exports.defineHaloSegmented = widgets_haloSegmented.defineHaloSegmented;
 exports.defineHaloSlider = widgets_haloSlider.defineHaloSlider;
 exports.defineOrbitProgress = widgets_orbitProgress.defineOrbitProgress;
+exports.cairn = momentsKit22.cairn;
+exports.coinRotation = momentsKit22.coinRotation;
+exports.coinSide = momentsKit22.coinSide;
+exports.coverRadius = momentsKit22.coverRadius;
+exports.dominoDelay = momentsKit22.dominoDelay;
+exports.dominoLean = momentsKit22.dominoLean;
+exports.dominoRest = momentsKit22.dominoRest;
+exports.leafTurn = momentsKit22.leafTurn;
+exports.parseSide = momentsKit22.parseSide;
+exports.petalPose = momentsKit22.petalPose;
+exports.slosh = momentsKit22.slosh;
+exports.splashes = momentsKit22.splashes;
+exports.stepRating = momentsKit22.stepRating;
+exports.tideLevel = momentsKit22.tideLevel;
+exports.wavePath = momentsKit22.wavePath;
 exports.ASCII_RAMP = inspiredKit21.ASCII_RAMP;
 exports.ASCII_SCENES = inspiredKit21.ASCII_SCENES;
 exports.DITHER_COLORS = inspiredKit21.DITHER_COLORS;
