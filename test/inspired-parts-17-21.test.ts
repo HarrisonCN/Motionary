@@ -519,6 +519,12 @@ describe('17.21 inspired parts', () => {
     expect(el.expanded).toBe(true);
     expect(el.querySelectorAll('.usa-island-link')).toHaveLength(0);
     expect(el.querySelector('.usa-island-title')!.textContent).toBe('On this page');
+    // an invalid selector lists nothing instead of throwing, and leaves exactly one island
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect(() => el.setAttribute('selector', 'x-invalid-%')).not.toThrow();
+    expect(warn).toHaveBeenCalled();
+    expect(el.querySelectorAll('.usa-island')).toHaveLength(1);
+    expect(el.querySelectorAll('.usa-island-link')).toHaveLength(0);
   });
 
   it('stretch-dots draws one dot per slide, keeps the slides and moves to the one asked for', () => {

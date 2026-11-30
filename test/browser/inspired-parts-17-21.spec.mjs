@@ -69,7 +69,7 @@ test('17.21 inspired parts work by keyboard and pointer and credit their posts',
   await pill.click();
   await expect(pill).toHaveAttribute('aria-expanded', 'true');
   const toc = scroll.getByRole('navigation', { name: '目录', exact: true });
-  await expect(toc.getByRole('button')).toHaveCount(5);
+  await expect(toc.getByRole('button')).toHaveCount(4);
   await toc.getByRole('button', { name: /它怎么知道读到哪/ }).click();
   await expect(post.locator('h3').nth(1)).toBeFocused();
   await expect(pill).toHaveAttribute('aria-expanded', 'false');

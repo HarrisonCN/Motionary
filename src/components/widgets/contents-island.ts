@@ -120,12 +120,20 @@ export function defineContentsIsland(tag = 'usa-contents-island'): CustomElement
       box.append(pill, nav);
       root.append(box);
       this.append(root);
+      // registered as soon as the island is in place, so a mount that stops half way never leaves a second one behind
+      this.onCleanup(() => root.remove());
 
       let heads: HTMLElement[] = [];
       let links: HTMLButtonElement[] = [];
       let scroller = scrollerOf(content);
       const read = () => {
-        heads = ([...content.querySelectorAll(selector)] as HTMLElement[]).filter((h) => !this.contains(h));
+        let found: HTMLElement[] = [];
+        try {
+          found = [...content.querySelectorAll(selector)] as HTMLElement[];
+        } catch {
+          console.warn(`[motionary] <${this.localName}>: selector="${selector}" is not a valid CSS selector; no sections are listed. Use one like "h2" or "h2, h3".`);
+        }
+        heads = found.filter((h) => !this.contains(h));
         list.replaceChildren();
         links = heads.map((h, i) => {
           const li = make('li');
