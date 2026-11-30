@@ -74,4 +74,4 @@ function defineStepTrack(tag = 'usa-step-track') {
 }
 
 export { defineStepTrack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/step-track.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/step-track.js.map

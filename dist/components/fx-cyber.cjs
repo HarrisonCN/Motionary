@@ -136,4 +136,4 @@ function registerCyberPack() {
 exports.CYBER_FX = CYBER_FX;
 exports.decodeFrame = decodeFrame;
 exports.registerCyberPack = registerCyberPack;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/components/fx-cyber.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/components/fx-cyber.cjs.map

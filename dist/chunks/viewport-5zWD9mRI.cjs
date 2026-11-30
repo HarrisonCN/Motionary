@@ -62,4 +62,4 @@ function followPanel(p) {
 exports.followPanel = followPanel;
 exports.viewportHeight = viewportHeight;
 exports.watchViewport = watchViewport;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/viewport-5zWD9mRI.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/viewport-5zWD9mRI.cjs.map

@@ -11,4 +11,4 @@ function registerAuroraVeil() {
 }
 
 export { effect, registerAuroraVeil as register, registerAuroraVeil };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/aurora-veil.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/aurora-veil.js.map

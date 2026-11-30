@@ -1,5 +1,5 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-CvXmqQQZ.js';
-import { P as Playable } from '../chunks/tween-Bnn9pQHz.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-DNoEa5L8.js';
+import { P as Playable } from '../chunks/tween-B0dYU4wB.js';
 
 /**
  * `motionary/runtime/format-sprite` (10.3) — sprite sheets and image
@@ -211,4 +211,4 @@ function sequencePlayer(canvas, images, o = {}) {
 const formatSprite = { id: 'format-sprite', version: RUNTIME_VERSION, tier: 'standard', requires: ['core'], api: { parseSpriteSheet, gridSheet, frameOrder, drawFrame, spritePlayer, imageSequence, preloadImages, sequencePlayer } };
 
 export { drawFrame, formatSprite, frameOrder, gridSheet, imageSequence, parseSpriteSheet, preloadImages, sequencePlayer, spritePlayer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/runtime/format-sprite.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/runtime/format-sprite.js.map

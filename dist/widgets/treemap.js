@@ -72,4 +72,4 @@ function defineTreemap(tag = 'usa-treemap') {
 }
 
 export { defineTreemap };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/treemap.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/treemap.js.map

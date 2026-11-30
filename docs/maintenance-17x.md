@@ -1,6 +1,6 @@
 # Motionary 17.x 维护计划
 
-更新时间：2026-11-29。npm `latest` 为 17.17.0；main 上的 17.18.0 发布提交（[#215](https://github.com/HarrisonCN/Motionary/pull/215)）未打 tag、未发布，之后又合并了 17.20（[#216](https://github.com/HarrisonCN/Motionary/pull/216)），三批改为随 17.20.0 一起发布（版本同步见 17.20.0 发布 PR；tag、Release 与 npm 发布由维护者执行）。发布状态以 Release 为准。
+更新时间：2026-11-29。npm `latest` 为 17.17.0；main 上的 17.18.0 发布提交（[#215](https://github.com/HarrisonCN/Motionary/pull/215)）未打 tag、未发布，之后又合并了 17.20（[#216](https://github.com/HarrisonCN/Motionary/pull/216)），17.20.0 发布提交（#218）同样未打 tag、未发布；17.18–17.21 改为随 17.21.0 一起发布（tag、Release 与 npm 发布由维护者执行，npm 走 `publish.yml` 的 trusted publishing）。发布状态以 Release 为准。
 本计划基于当前源码、测试、CI 和 [稳定性约定](stability.md)，替代旧计划中尚未执行的版本预测。
 版本号是目标范围；未合并、未发布的工作不标记为已发布。
 

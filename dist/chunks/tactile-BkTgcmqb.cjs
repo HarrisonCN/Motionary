@@ -42,4 +42,4 @@ function tap(press) {
 
 exports.pressSpring = pressSpring;
 exports.tap = tap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/tactile-BkTgcmqb.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/tactile-BkTgcmqb.cjs.map

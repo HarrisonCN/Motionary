@@ -15,4 +15,4 @@ function registerSnowfall() {
 exports.effect = effect;
 exports.register = registerSnowfall;
 exports.registerSnowfall = registerSnowfall;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/snowfall.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/snowfall.cjs.map
