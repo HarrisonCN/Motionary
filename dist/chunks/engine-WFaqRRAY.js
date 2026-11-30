@@ -311,4 +311,4 @@ function createMatterEngine(kind, options = {}) {
 }
 
 export { cubicResponse as a, createMatterEngine as c, finite as f, springResponse as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/engine-WFaqRRAY.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/engine-WFaqRRAY.js.map

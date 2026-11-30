@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-BLzvYwAp.cjs');
-var keyframes = require('../chunks/keyframes-CO_FTnUM.cjs');
+var registry = require('../chunks/registry-DW_0aGaI.cjs');
+var keyframes = require('../chunks/keyframes-h_dtu2kx.cjs');
 
 /**
  * `motionary/runtime/format-css` (10.1) — import CSS `@keyframes` and Web
@@ -180,4 +180,4 @@ exports.parseKeyframes = parseKeyframes;
 exports.parseKeyframesBody = parseKeyframesBody;
 exports.playKeyframes = playKeyframes;
 exports.toWaapi = toWaapi;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/runtime/format-css.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/runtime/format-css.cjs.map

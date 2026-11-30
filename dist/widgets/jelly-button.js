@@ -47,4 +47,4 @@ function defineJellyButton(tag = 'usa-jelly-button') {
 }
 
 export { defineJellyButton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/jelly-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/jelly-button.js.map

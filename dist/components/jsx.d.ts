@@ -76,6 +76,18 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         tone?: string | boolean | number;
     };
+    'usa-ascii-print': {
+        cols?: string | boolean | number;
+        duration?: string | boolean | number;
+        invert?: string | boolean | number;
+        label?: string | boolean | number;
+        paused?: string | boolean | number;
+        ramp?: string | boolean | number;
+        rows?: string | boolean | number;
+        scene?: string | boolean | number;
+        src?: string | boolean | number;
+        trigger?: string | boolean | number;
+    };
     'usa-audio': {
         cooldown?: string | boolean | number;
         label?: string | boolean | number;
@@ -443,6 +455,17 @@ interface LegacyAttributes {
         marketing?: string | boolean | number;
         name?: string | boolean | number;
     };
+    'usa-contents-island': {
+        expanded?: string | boolean | number;
+        feel?: string | boolean | number;
+        fixed?: string | boolean | number;
+        for?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        offset?: string | boolean | number;
+        placement?: string | boolean | number;
+        selector?: string | boolean | number;
+    };
     'usa-context-menu': {
         label?: string | boolean | number;
         'long-press'?: string | boolean | number;
@@ -569,6 +592,16 @@ interface LegacyAttributes {
         spring?: string | boolean | number;
     };
     'usa-distort': {};
+    'usa-dither-gradient': {
+        angle?: string | boolean | number;
+        colors?: string | boolean | number;
+        label?: string | boolean | number;
+        matrix?: string | boolean | number;
+        paused?: string | boolean | number;
+        pixel?: string | boolean | number;
+        shape?: string | boolean | number;
+        speed?: string | boolean | number;
+    };
     'usa-dock': {
         bounce?: string | boolean | number;
         label?: string | boolean | number;
@@ -639,6 +672,13 @@ interface LegacyAttributes {
         checked?: string | boolean | number;
         disabled?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-edge-glow': {
+        colors?: string | boolean | number;
+        fixed?: string | boolean | number;
+        label?: string | boolean | number;
+        level?: string | boolean | number;
+        state?: string | boolean | number;
     };
     'usa-elastic-accordion': {
         disabled?: string | boolean | number;
@@ -742,6 +782,13 @@ interface LegacyAttributes {
         options?: string | boolean | number;
         target?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-flashlight-tabs': {
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        index?: string | boolean | number;
+        label?: string | boolean | number;
+        tabs?: string | boolean | number;
     };
     'usa-flight-status': {
         animated?: string | boolean | number;
@@ -2621,6 +2668,13 @@ interface LegacyAttributes {
         name?: string | boolean | number;
         placeholder?: string | boolean | number;
     };
+    'usa-stretch-dots': {
+        'dot-label'?: string | boolean | number;
+        for?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        stretch?: string | boolean | number;
+    };
     'usa-subscribe': {
         'button-label'?: string | boolean | number;
         invalid?: string | boolean | number;
@@ -3007,6 +3061,9 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:dismiss': CustomEvent<any>;
     };
+    'usa-ascii-print': {
+        'usa:complete': CustomEvent<any>;
+    };
     'usa-audio': {
         'usa:audio-error': CustomEvent<any>;
         'usa:beat': CustomEvent<any>;
@@ -3166,6 +3223,10 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:consent': CustomEvent<any>;
     };
+    'usa-contents-island': {
+        'usa:section': CustomEvent<any>;
+        'usa:toggle': CustomEvent<any>;
+    };
     'usa-context-menu': {
         'usa:close': CustomEvent<any>;
         'usa:open': CustomEvent<any>;
@@ -3232,6 +3293,7 @@ interface LegacyEvents {
         'usa:toggle': CustomEvent<any>;
     };
     'usa-distort': {};
+    'usa-dither-gradient': {};
     'usa-dock': {};
     'usa-donut-chart': {
         'usa:select': CustomEvent<any>;
@@ -3265,6 +3327,9 @@ interface LegacyEvents {
     };
     'usa-drawer': {};
     'usa-eclipse-toggle': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-edge-glow': {
         'usa:change': CustomEvent<any>;
     };
     'usa-elastic-accordion': {
@@ -3310,6 +3375,9 @@ interface LegacyEvents {
     };
     'usa-file-tree': {};
     'usa-filter-chips': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-flashlight-tabs': {
         'usa:change': CustomEvent<any>;
     };
     'usa-flight-status': {
@@ -4124,6 +4192,9 @@ interface LegacyEvents {
         'usa:step': CustomEvent<any>;
     };
     'usa-strength-meter': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-stretch-dots': {
         'usa:change': CustomEvent<any>;
     };
     'usa-subscribe': {

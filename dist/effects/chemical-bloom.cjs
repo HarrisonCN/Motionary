@@ -15,4 +15,4 @@ function registerChemicalBloom() {
 exports.effect = effect;
 exports.register = registerChemicalBloom;
 exports.registerChemicalBloom = registerChemicalBloom;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/chemical-bloom.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/chemical-bloom.cjs.map

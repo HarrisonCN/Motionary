@@ -5,4 +5,4 @@ var widgets_scrollBg = require('../chunks/scroll-bg-CUD2VV2a.cjs');
 
 
 exports.defineScrollBg = widgets_scrollBg.defineScrollBg;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/scroll-bg.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/scroll-bg.cjs.map
