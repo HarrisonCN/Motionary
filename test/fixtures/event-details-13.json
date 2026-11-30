@@ -2363,6 +2363,49 @@
       "usa:scatter": [
         "{x, y}"
       ]
+    },
+    "usa-ink-switch": {
+      "usa:change": [
+        "{checked}"
+      ]
+    },
+    "usa-bloom-toggle": {
+      "usa:change": [
+        "{checked}"
+      ]
+    },
+    "usa-rocker-switch": {
+      "usa:change": [
+        "{checked}"
+      ]
+    },
+    "usa-leaf-tabs": {
+      "usa:change": [
+        "{index, label}"
+      ]
+    },
+    "usa-tide-progress": {
+      "usa:complete": [
+        "{value}"
+      ]
+    },
+    "usa-pebble-rating": {
+      "usa:change": [
+        "{value}"
+      ]
+    },
+    "usa-domino-row": {
+      "usa:change": [
+        "{pressed}"
+      ],
+      "usa:complete": [
+        "{pressed}"
+      ]
+    },
+    "usa-flip-coin": {
+      "usa:flip": [
+        "{value}"
+      ]
     }
   }
 }

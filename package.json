@@ -3180,6 +3180,86 @@
         "default": "./dist/widgets/title-sequence.cjs"
       }
     },
+    "./widgets/ink-switch": {
+      "import": {
+        "types": "./dist/widgets/ink-switch.d.ts",
+        "default": "./dist/widgets/ink-switch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/ink-switch.d.cts",
+        "default": "./dist/widgets/ink-switch.cjs"
+      }
+    },
+    "./widgets/bloom-toggle": {
+      "import": {
+        "types": "./dist/widgets/bloom-toggle.d.ts",
+        "default": "./dist/widgets/bloom-toggle.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bloom-toggle.d.cts",
+        "default": "./dist/widgets/bloom-toggle.cjs"
+      }
+    },
+    "./widgets/rocker-switch": {
+      "import": {
+        "types": "./dist/widgets/rocker-switch.d.ts",
+        "default": "./dist/widgets/rocker-switch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/rocker-switch.d.cts",
+        "default": "./dist/widgets/rocker-switch.cjs"
+      }
+    },
+    "./widgets/leaf-tabs": {
+      "import": {
+        "types": "./dist/widgets/leaf-tabs.d.ts",
+        "default": "./dist/widgets/leaf-tabs.js"
+      },
+      "require": {
+        "types": "./dist/widgets/leaf-tabs.d.cts",
+        "default": "./dist/widgets/leaf-tabs.cjs"
+      }
+    },
+    "./widgets/tide-progress": {
+      "import": {
+        "types": "./dist/widgets/tide-progress.d.ts",
+        "default": "./dist/widgets/tide-progress.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tide-progress.d.cts",
+        "default": "./dist/widgets/tide-progress.cjs"
+      }
+    },
+    "./widgets/pebble-rating": {
+      "import": {
+        "types": "./dist/widgets/pebble-rating.d.ts",
+        "default": "./dist/widgets/pebble-rating.js"
+      },
+      "require": {
+        "types": "./dist/widgets/pebble-rating.d.cts",
+        "default": "./dist/widgets/pebble-rating.cjs"
+      }
+    },
+    "./widgets/domino-row": {
+      "import": {
+        "types": "./dist/widgets/domino-row.d.ts",
+        "default": "./dist/widgets/domino-row.js"
+      },
+      "require": {
+        "types": "./dist/widgets/domino-row.d.cts",
+        "default": "./dist/widgets/domino-row.cjs"
+      }
+    },
+    "./widgets/flip-coin": {
+      "import": {
+        "types": "./dist/widgets/flip-coin.d.ts",
+        "default": "./dist/widgets/flip-coin.js"
+      },
+      "require": {
+        "types": "./dist/widgets/flip-coin.d.cts",
+        "default": "./dist/widgets/flip-coin.cjs"
+      }
+    },
     "./widgets/scatter-field": {
       "import": {
         "types": "./dist/widgets/scatter-field.d.ts",

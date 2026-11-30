@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (345)
+## Widgets (353)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,14 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-ink-switch>` | `motionary/widgets/ink-switch` | `defineInkSwitch()` |
+| `<usa-bloom-toggle>` | `motionary/widgets/bloom-toggle` | `defineBloomToggle()` |
+| `<usa-rocker-switch>` | `motionary/widgets/rocker-switch` | `defineRockerSwitch()` |
+| `<usa-leaf-tabs>` | `motionary/widgets/leaf-tabs` | `defineLeafTabs()` |
+| `<usa-tide-progress>` | `motionary/widgets/tide-progress` | `defineTideProgress()` |
+| `<usa-pebble-rating>` | `motionary/widgets/pebble-rating` | `definePebbleRating()` |
+| `<usa-domino-row>` | `motionary/widgets/domino-row` | `defineDominoRow()` |
+| `<usa-flip-coin>` | `motionary/widgets/flip-coin` | `defineFlipCoin()` |
 | `<usa-scatter-field>` | `motionary/widgets/scatter-field` | `defineScatterField()` |
 | `<usa-ascii-print>` | `motionary/widgets/ascii-print` | `defineAsciiPrint()` |
 | `<usa-dither-gradient>` | `motionary/widgets/dither-gradient` | `defineDitherGradient()` |

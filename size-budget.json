@@ -3467,6 +3467,46 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/ink-switch' (per-entry, fixed)",
+    "import": "import { defineInkSwitch } from 'pkg/widgets/ink-switch'; console.log(defineInkSwitch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/bloom-toggle' (per-entry, fixed)",
+    "import": "import { defineBloomToggle } from 'pkg/widgets/bloom-toggle'; console.log(defineBloomToggle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/rocker-switch' (per-entry, fixed)",
+    "import": "import { defineRockerSwitch } from 'pkg/widgets/rocker-switch'; console.log(defineRockerSwitch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/leaf-tabs' (per-entry, fixed)",
+    "import": "import { defineLeafTabs } from 'pkg/widgets/leaf-tabs'; console.log(defineLeafTabs);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tide-progress' (per-entry, fixed)",
+    "import": "import { defineTideProgress } from 'pkg/widgets/tide-progress'; console.log(defineTideProgress);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/pebble-rating' (per-entry, fixed)",
+    "import": "import { definePebbleRating } from 'pkg/widgets/pebble-rating'; console.log(definePebbleRating);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/domino-row' (per-entry, fixed)",
+    "import": "import { defineDominoRow } from 'pkg/widgets/domino-row'; console.log(defineDominoRow);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/flip-coin' (per-entry, fixed)",
+    "import": "import { defineFlipCoin } from 'pkg/widgets/flip-coin'; console.log(defineFlipCoin);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/scatter-field' (per-entry, fixed)",
     "import": "import { defineScatterField } from 'pkg/widgets/scatter-field'; console.log(defineScatterField);",
     "limit": 0

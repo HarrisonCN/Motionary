@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观默 UI Moments 复刻 · Motionary</title>
+  <meta name="description" content="Motionary 17.22：复刻观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集里的八个交互，每个演示都注明灵感来源。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1b1b1a; background:#f1f0ec}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d4cc; flex-wrap:wrap}
+    a {color:#2c3a6b; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:500 clamp(40px,7vw,84px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#55544e}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#fbfaf7; border:1px solid #e2e0d8; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:120px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6b6a62}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d6d4cc; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #2c3a6b; outline-offset:4px}
+    .credit {display:grid; gap:6px; padding:12px 14px; border-radius:14px; background:#f1efe8; border:1px dashed #cfccc1; font-size:.82rem; color:#55544e}
+    .credit b {font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8a887e}
+    .credit .who {display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+    .credit .who strong {color:#1b1b1a}
+    .credit time {font:11px ui-monospace,monospace; color:#8a887e}
+    .credit .how {color:#6b6a62}
+    .x {display:inline-grid; place-items:center; width:18px; height:18px; border-radius:5px; background:#111; color:#fff; font-size:11px; font-weight:700}
+    table.sources {width:100%; border-collapse:collapse; font-size:.85rem; background:#fbfaf7; border-radius:16px; overflow:hidden}
+    table.sources th, table.sources td {text-align:start; padding:10px 12px; border-bottom:1px solid #e2e0d8; vertical-align:top}
+    table.sources th {font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#8a887e; font-weight:600}
+    .table-wrap {overflow-x:auto}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#8a887e}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="inspired.html">𝕏 灵感复刻</a> · <a href="moments.html">Moments（17.9）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>观默 UI Moments 复刻</h1>
+      <p>观默（<a href="https://x.com/guanmo_ai" target="_blank" rel="noopener noreferrer">@guanmo_ai</a>）在 𝕏 上持续分享 UI Moments 交互合集，并把它们做成了<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">可以直接上手玩的作品页</a>。Motionary 17.9 的 Moments 系列就来自他的第一批帖子；这一版从合集里挑出八个我们还没有的交互，用 Motionary 自己的元素基类和弹簧核心重新实现：墨滴开关、花朵开关、翘板开关、翻页标签、潮汐进度、石子评分、多米诺和抛硬币。每个演示下面都写着灵感来源。</p>
+      <p class="note">这些都是原创实现：只参考了合集里的作品名称和分类，没有使用原项目的代码、素材或文字；作品版权归原作者所有。键盘、读屏都能用；开启“减少动态效果”后直接显示最终状态。帖子于 2026-11-30 查阅。</p>
+    </header>
+
+    <h2 id="switches">三种开关</h2>
+    <section class="grid" aria-label="三种开关">
+      <article>
+        <div class="stage"><mo-ink-switch id="ink" label="墨水模式"></mo-ink-switch><mo-ink-switch label="已开启" checked style="--usa-inksw-ink:#0f766e"></mo-ink-switch></div>
+        <p>墨滴开关：打开时，一滴墨落在滑块要去的位置，随着滑块滑过去一路铺满轨道，身后甩出几颗小墨点；关闭时墨水退回滑块。是真正的 switch，回车、空格都能切换。</p>
+        <output class="log" data-log="ink"></output>
+        <aside class="credit" aria-label="灵感来源：墨滴开关"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「墨滴开关 Ink Switch」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：墨水是轨道里的一层，用 <code>clip-path: circle()</code> 从滑块中心向外扩，半径和滑块位置在同一组弹簧上；墨点用一次性动画甩出。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-bloom-toggle id="bloom" label="开花"></mo-bloom-toggle><mo-bloom-toggle petals="8" label="八瓣" checked style="--usa-bloom-color:#a78bfa"></mo-bloom-toggle></div>
+        <p>花朵开关：打开时花瓣一片接一片绕着花心展开并染上颜色，带一点回弹；关闭时收拢成绿色花苞。花瓣数可以是 5 到 8。</p>
+        <output class="log" data-log="bloom"></output>
+        <aside class="credit" aria-label="灵感来源：花朵开关"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「花朵开关 Bloom Toggle」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：一个 0–1 的“开放度”弹簧，换算成每片花瓣错开起步的角度、外移和缩放，弹簧的过冲就是花瓣的回弹。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-rocker-switch id="rocker" label="电源"></mo-rocker-switch><mo-rocker-switch label="照明" on-label="开" off-label="关" checked style="--usa-rocker-on:#f59e0b"></mo-rocker-switch></div>
+        <p>翘板开关：像插线板上的电源键，按板绕中线翘动，被按下的一半陷进去，指示灯随之亮起；按在已经按下的那一半上只会轻轻一顿。</p>
+        <output class="log" data-log="rocker"></output>
+        <aside class="credit" aria-label="灵感来源：翘板开关"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「翘板开关 Rocker Switch」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：按板的倾角在 −1…1 的弹簧上，驱动 <code>rotateX</code> 和上下两半的明暗渐变。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="views">翻页与进度</h2>
+    <section class="grid" aria-label="翻页与进度">
+      <article class="wide">
+        <div class="stage block"><mo-leaf-tabs id="leaf" label="章节"><div data-tab="第一章"><p>点后面的标签，这一页会绕着左边的书脊翻走，下一页再落下来。</p></div><div data-tab="第二章"><p>点前面的标签，就反方向翻回去。</p></div><div data-tab="第三章"><p>键盘：方向键、Home、End。面板就是你写的子元素，只是被显示或隐藏。</p></div></mo-leaf-tabs></div>
+        <p>翻页标签：切换时面板像书页一样翻动，前进向左翻、后退向右翻。</p>
+        <output class="log" data-log="leaf"></output>
+        <aside class="credit" aria-label="灵感来源：翻页标签"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「翻页标签 Leaf Tabs」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：旧页以一侧为轴 <code>rotateY</code> 翻到 90°，新页从另一侧翻回 0° 并略微过头再落定，翻动时压暗一点模拟阴影。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-tide-progress id="tide" value="35" label="上传进度"></mo-tide-progress></div>
+        <div class="row"><button type="button" data-tide="-20">−20</button><button type="button" data-tide="20">+20</button><button type="button" data-tide="100">装满</button></div>
+        <p>潮汐进度：水位沿弹簧升降，水面滚着两层波浪；一下子加很多时水会晃荡一阵再平静。</p>
+        <output class="log" data-log="tide"></output>
+        <aside class="credit" aria-label="灵感来源：潮汐进度"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「潮汐进度 Tide Progress」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：两条正弦波 SVG 路径裁在圆里，水位速度换算成额外的浪高再慢慢衰减；只在屏幕上可见时每帧更新。</span></aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-tide-progress shape="bar" value="70" label="下载进度" style="--usa-tide-color:#16a34a"></mo-tide-progress></div>
+        <p>同一个部件的长条形：<code>shape="bar"</code>。</p>
+        <aside class="credit" aria-label="灵感来源：潮汐进度（长条）"><b>灵感来源</b><span>同上：观默 UI Moments 的「潮汐进度」。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="play">评分与小游戏</h2>
+    <section class="grid" aria-label="评分与小游戏">
+      <article>
+        <div class="stage"><mo-pebble-rating id="pebble" value="2" label="心情平静程度" show-value></mo-pebble-rating></div>
+        <p>石子评分：选几级，就有几块石头一块接一块落到石堆上稳住；选低一点，上面的石头会被拿走。它是滑块：方向键、Home、End、数字键都能用。</p>
+        <output class="log" data-log="pebble"></output>
+        <aside class="credit" aria-label="灵感来源：石子评分"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「石子评分 Pebble Rating」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：石头大小自下而上递减、左右微微错开；新石头从上方按 90ms 间隔逐个落下，每块一根弹簧。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-domino-row id="domino" label="推倒" done-label="再立起来"></mo-domino-row></div>
+        <p>多米诺：按下后骨牌依次推倒，一块比一块快，每块都斜靠在下一块上（倾角按间距和高度算出来），最后一块平躺；再按一次从最后一块开始立起来。</p>
+        <output class="log" data-log="domino"></output>
+        <aside class="credit" aria-label="灵感来源：多米诺"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「多米诺 Domino Row」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：倾角 = asin(间距 ÷ 高度)，每块骨牌一根偏重的弹簧，起步时间逐块缩短，模拟越倒越快。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-flip-coin id="coin" heads="正" tails="反" heads-label="正面" tails-label="反面" label="抛硬币"></mo-flip-coin></div>
+        <p>抛硬币：飞起来旋转，落下时轻轻一压，随机停在正面或反面，影子跟着变大变小，结果会读出来。</p>
+        <output class="log" data-log="coin"></output>
+        <aside class="credit" aria-label="灵感来源：抛硬币"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-11-23">2026-11-23</time></span><span>UI Moments 合集中的「抛硬币 Flip Coin」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：抛物线高度加上减速的 <code>rotateY</code>，转数至少 4 圈并保证落在选中的一面；落地 220ms 的压扁回弹。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="sources">灵感来源</h2>
+    <p style="margin-bottom:16px">本页八个部件都来自观默的 UI Moments 合集。下表是相关的 𝕏 帖子；作品页列出了合集里的全部作品。如果你是作者并希望调整这里的署名或描述，欢迎在仓库里提 issue。</p>
+    <div class="table-wrap">
+      <table class="sources">
+        <thead><tr><th scope="col">帖子 / 页面</th><th scope="col">作者</th><th scope="col">日期</th><th scope="col">内容</th></tr></thead>
+        <tbody id="sourceRows">
+          <tr><td><a href="https://x.com/guanmo_ai/status/2124714808779972850" target="_blank" rel="noopener noreferrer">𝕏 帖子 ↗</a></td><td>观默 @guanmo_ai</td><td>2026-11-23</td><td>UI Moments 第四期：6×6 共 36 个可交互微动效的合集视频</td></tr>
+          <tr><td><a href="https://x.com/guanmo_ai/status/2125078202989048229" target="_blank" rel="noopener noreferrer">𝕏 帖子 ↗</a></td><td>观默 @guanmo_ai</td><td>2026-11-24</td><td>UI Moments 交互合集（Motionary 17.9 Moments 也来自这条）</td></tr>
+          <tr><td><a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页 ↗</a></td><td>观默</td><td>—</td><td>可交互的作品页：墨滴开关、花朵开关、翘板开关、翻页标签、潮汐进度、石子评分、多米诺、抛硬币等</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Motionary 17.22 · 原创实现，不包含第三方代码、字体或素材；作品归原作者所有。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/ui-moments-17-22.md">docs/ui-moments-17-22.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.22');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#ink', 'change', (d) => log('ink', d.checked ? '墨水模式：开' : '墨水模式：关'));
+    on('#bloom', 'change', (d) => log('bloom', d.checked ? '开花了' : '收起来了'));
+    on('#rocker', 'change', (d) => log('rocker', d.checked ? '电源：开' : '电源：关'));
+    on('#leaf', 'change', (d) => log('leaf', `翻到：${d.label}`));
+    const tide = document.getElementById('tide');
+    document.querySelectorAll('[data-tide]').forEach((b) => b.addEventListener('click', () => {
+      const n = Number(b.dataset.tide);
+      const next = n === 100 ? 100 : Math.max(0, Math.min(100, tide.value + n));
+      log('tide', `进度：${next}%`);
+      tide.value = next; // filling up reports usa:complete, which logs 装满了
+    }));
+    on('#tide', 'complete', () => log('tide', '装满了'));
+    on('#pebble', 'change', (d) => log('pebble', `${d.value} 块石头`));
+    on('#domino', 'change', (d) => log('domino', d.pressed ? '推倒中…' : '立起来中…'));
+    on('#domino', 'complete', (d) => log('domino', d.pressed ? '全部倒下' : '全部立好'));
+    on('#coin', 'flip', (d) => log('coin', d.value === 'heads' ? '正面' : '反面'));
+  </script>
+</body>
+</html>

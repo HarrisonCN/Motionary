@@ -250,6 +250,7 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 | 合集 | 内容 | 实验页 · 文档 |
 |---|---|---|
+| 观默 UI Moments（17.22） | 8 个复刻自观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集的部件，每个都注明出处：被墨水填满的开关、花瓣会绽开的开关、插线板式翘板开关、像书页一样翻动的标签页、会晃荡的水瓶进度、用石子堆成的评分、骨牌依次倒下又立起的按钮，以及可以抛的硬币。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo.html) · [文档](./docs/ui-moments-17-22.md) |
 | 𝕏 灵感复刻（17.21） | 6 个从 𝕏 上的交互帖子复刻的部件，每个都注明灵感来源：一行行“打印”出来的 ASCII 图片或球体、抖成粗像素的渐变、被跟随指针的手电筒照亮的深色标签栏、随麦克风音量呼吸的助手边缘流光、能展开成目录的悬浮目录岛，以及随滚动连续伸缩的指示点。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [文档](./docs/inspired-parts-17-21.md) |
 | 斥力场（17.21） | 1 个组件：一组图标会躲开经过的光标、被点击时从落点向外炸散，再各自沿阻尼弹簧回到原位；图标里的链接和按钮照常可点，按回车或空格从中心散开。开启“减少动态效果”后保持不动 | [演示](https://harrisoncn.github.io/Motionary/showcase/force.html) · [文档](./docs/force-parts-17-21.md) |
 | 吸附与摆动（17.20） | 6 个能甩、能转、能拖，最后吸附到位或按真实物理摆动的部件：在指针下滑行的刻度尺、带档位的拨盘、像手机桌面一样重排的网格、停靠到边缘或被磁吸进关闭圈的悬浮头像、指示条跟随滑动的标签页，以及像钟摆一样摆动的挂牌。支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [文档](./docs/snap-parts-17-20.md) |
