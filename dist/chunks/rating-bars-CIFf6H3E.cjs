@@ -81,4 +81,4 @@ function defineRatingBars(tag = 'usa-rating-bars') {
 
 exports.defineRatingBars = defineRatingBars;
 exports.ratingSummary = ratingSummary;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/rating-bars-CIFf6H3E.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/rating-bars-CIFf6H3E.cjs.map

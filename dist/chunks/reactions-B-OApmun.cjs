@@ -112,4 +112,4 @@ function defineReactions(tag = 'usa-reactions') {
 
 exports.defineReactions = defineReactions;
 exports.parseReactions = parseReactions;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/reactions-B-OApmun.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/reactions-B-OApmun.cjs.map

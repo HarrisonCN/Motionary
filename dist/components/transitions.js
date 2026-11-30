@@ -420,4 +420,4 @@ function defineTransitionComponents() {
 }
 
 export { defineAccordion, defineDialog, defineTransitionComponents, defineViewSwitch, flip, viewTransition };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/components/transitions.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/components/transitions.js.map

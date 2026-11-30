@@ -77,4 +77,4 @@ function defineBadgeWall(tag = 'usa-badge-wall') {
 
 exports.badgeProgress = badgeProgress;
 exports.defineBadgeWall = defineBadgeWall;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/badge-wall-WVQHsC7x.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/badge-wall-WVQHsC7x.cjs.map

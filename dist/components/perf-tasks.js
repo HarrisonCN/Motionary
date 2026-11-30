@@ -62,4 +62,4 @@ async function runChunked(items, fn, options = {}) {
 }
 
 export { runChunked, shouldYield, yieldToMain };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/components/perf-tasks.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/components/perf-tasks.js.map

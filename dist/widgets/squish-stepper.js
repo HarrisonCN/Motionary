@@ -122,4 +122,4 @@ function defineSquishStepper(tag = 'usa-squish-stepper') {
 }
 
 export { defineSquishStepper };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/squish-stepper.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/squish-stepper.js.map

@@ -155,4 +155,4 @@ exports.splashes = splashes;
 exports.stepRating = stepRating;
 exports.tideLevel = tideLevel;
 exports.wavePath = wavePath;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/moments-kit-22-EqdBisD4.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/moments-kit-22-EqdBisD4.cjs.map

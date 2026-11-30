@@ -5,4 +5,4 @@ var widgets_weatherCard = require('../chunks/weather-card-BdgucLqE.cjs');
 
 
 exports.defineWeatherCard = widgets_weatherCard.defineWeatherCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/weather-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/weather-card.cjs.map

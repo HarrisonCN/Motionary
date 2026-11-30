@@ -1,2 +1,2 @@
 export { d as defineTileRelay } from '../chunks/tile-relay-WOf2l3Q6.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/tile-relay.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/tile-relay.js.map

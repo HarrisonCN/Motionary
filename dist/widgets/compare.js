@@ -133,4 +133,4 @@ function defineCompare(tag = 'usa-compare') {
 }
 
 export { defineCompare };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/compare.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/compare.js.map

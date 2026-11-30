@@ -15,4 +15,4 @@ function registerTiltWobble() {
 exports.effect = effect;
 exports.register = registerTiltWobble;
 exports.registerTiltWobble = registerTiltWobble;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/tilt-wobble.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/effects/tilt-wobble.cjs.map

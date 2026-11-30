@@ -127,4 +127,4 @@ function defineDonutChart(tag = 'usa-donut-chart') {
 }
 
 export { donutArcs as a, defineDonutChart as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/donut-chart-DqIkkWMF.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/donut-chart-DqIkkWMF.js.map

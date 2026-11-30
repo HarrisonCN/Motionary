@@ -141,4 +141,4 @@ function defineProgressTabs(tag = 'usa-progress-tabs') {
 }
 
 exports.defineProgressTabs = defineProgressTabs;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/progress-tabs.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/progress-tabs.cjs.map
