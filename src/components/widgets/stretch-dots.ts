@@ -1,0 +1,163 @@
+import { defineElement, queryAttr, type UsaElement } from '../base';
+import { defineMoName } from './mo-name';
+import { make } from './moments';
+import { tick } from './micro-kit-16';
+import { frameOnce } from './fling-kit-19';
+import { dotGrow, fillLabel, nearestIndex, slideFocus } from './inspired-kit-21';
+import css from './inspired-kit-21.css?raw';
+
+/**
+ * Scroll indicators that stretch as you scroll: the dot of the slide in view grows into a pill while its
+ * neighbours shrink, continuously with the scroll position rather than switching at the end, so the dots move with
+ * your finger. Each child is a slide in a snapping horizontal scroller; or point `for` at a scroller you already
+ * have and only the dots are drawn. A dot is a button that scrolls to its slide (smoothly, unless reduced motion
+ * is on); the scroller itself scrolls with touch, trackpad and the arrow keys.
+ *
+ * Attributes: `for` (CSS selector of an existing horizontal scroller whose children are the slides), `stretch`
+ * (how long the current dot grows, in dots; 1–8; 3), `label` (Slides), `dot-label` (each dot's name, with `{n}` and
+ * `{total}`; Slide {n} of {total}), `haptics`. Sizes: `--usa-sdots-size` (slide width; 78%), `--usa-sdots-gap`,
+ * `--usa-sdots-dot`. Events: `usa:change` ({ index }). Properties: `index` (read), `count`. Methods:
+ * `go(index)`.
+ */
+export interface UsaStretchDotsElement extends UsaElement {
+  readonly index: number;
+  readonly count: number;
+  go(index: number): void;
+}
+
+export function defineStretchDots(tag = 'usa-stretch-dots'): CustomElementConstructor | undefined {
+  const ctor = defineElement(tag, (Base) => class StretchDots extends Base {
+    static get observedAttributes(): string[] {
+      return ['for', 'stretch', 'label', 'dot-label', 'haptics'];
+    }
+    private _index = 0;
+    private _count = 0;
+    private _go: ((i: number) => void) | null = null;
+    get index(): number {
+      return this._index;
+    }
+    get count(): number {
+      return this._count;
+    }
+    go(index: number): void {
+      this._go?.(Math.floor(Number(index)) || 0);
+    }
+    mount(): void {
+      const stretch = Math.min(8, Math.max(1, this.num('stretch', 3)));
+      const label = this.str('label', 'Slides');
+      const template = this.str('dot-label', 'Slide {n} of {total}');
+      const forSel = this.getAttribute('for');
+      const external = forSel ? queryAttr<HTMLElement>(forSel) : null;
+
+      const root = make('div', 'usa-xk usa-sdots');
+      let track: HTMLElement;
+      // the slides stay the same nodes: they are moved into the track and back out on teardown
+      const own: ChildNode[] = [];
+      if (external) track = external;
+      else {
+        track = make('div', 'usa-sdots-track');
+        track.tabIndex = 0;
+        track.setAttribute('role', 'region');
+        track.setAttribute('aria-roledescription', 'carousel');
+        track.setAttribute('aria-label', label);
+        own.push(...[...this.childNodes]);
+        track.append(...own);
+        root.append(track);
+      }
+      const slides = () => [...track.children] as HTMLElement[];
+      const n = (this._count = slides().length);
+      const dots = make('div', 'usa-sdots-dots');
+      dots.setAttribute('role', 'group');
+      dots.setAttribute('aria-label', label);
+      const buttons = Array.from({ length: n }, (_, i) => {
+        const b = make('button', 'usa-sdots-dot') as HTMLButtonElement;
+        b.type = 'button';
+        b.dataset.index = String(i);
+        b.setAttribute('aria-label', fillLabel(template, i + 1, n));
+        if (track.id) b.setAttribute('aria-controls', track.id);
+        dots.append(b);
+        return b;
+      });
+      root.append(dots);
+      this.append(root);
+      this._index = Math.min(this._index, Math.max(0, n - 1));
+
+      const update = () => {
+        const list = slides();
+        if (!list.length) return;
+        const view = track.getBoundingClientRect();
+        const mid = view.left + view.width / 2;
+        const centers = list.map((s) => {
+          const r = s.getBoundingClientRect();
+          return r.left + r.width / 2;
+        });
+        const size = list[0].getBoundingClientRect().width || view.width || 1;
+        centers.forEach((c, i) => {
+          const b = buttons[i];
+          if (!b) return;
+          const f = view.width ? slideFocus(c, mid, size) : i === this._index ? 1 : 0;
+          b.style.setProperty('--grow', String(dotGrow(f, stretch)));
+          b.style.setProperty('--f', String(f));
+        });
+        const k = view.width ? nearestIndex(centers, mid) : this._index;
+        if (k >= 0 && k !== this._index) {
+          this._index = k;
+          paint();
+          tick(this, 4);
+          this.emit('change', { index: k });
+        }
+      };
+      const paint = () => buttons.forEach((b, i) => (i === this._index ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      const schedule = frameOnce(update, this);
+      this.onCleanup(schedule.cancel);
+      this.listen(track, 'scroll', () => schedule.ask(), { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => schedule.ask());
+        ro.observe(track);
+        this.onCleanup(() => ro.disconnect());
+      }
+      const go = (i: number) => {
+        const list = slides();
+        const k = Math.min(list.length - 1, Math.max(0, i));
+        const s = list[k];
+        if (!s) return;
+        const view = track.getBoundingClientRect();
+        const r = s.getBoundingClientRect();
+        const delta = r.left + r.width / 2 - (view.left + view.width / 2);
+        // rects are physical px, so the same delta is right in right-to-left scrollers too
+        if (typeof track.scrollTo === 'function') track.scrollTo({ left: track.scrollLeft + delta, behavior: this.reduced ? 'auto' : 'smooth' });
+        else track.scrollLeft += delta;
+        if (!view.width && k !== this._index) {
+          // nothing to measure (hidden or not laid out): move the dots at once
+          this._index = k;
+          paint();
+          update();
+          this.emit('change', { index: k });
+        }
+      };
+      this._go = go;
+      this.listen(dots, 'click', (e: MouseEvent) => {
+        const b = (e.target as Element).closest?.('.usa-sdots-dot') as HTMLElement | null;
+        if (b) go(Number(b.dataset.index));
+      });
+      paint();
+      update();
+      // start on the remembered slide (a re-render keeps it); the first layout may not be ready yet
+      if (this._index > 0) {
+        const s = slides()[this._index];
+        if (s) {
+          const view = track.getBoundingClientRect();
+          const r = s.getBoundingClientRect();
+          track.scrollLeft += r.left + r.width / 2 - (view.left + view.width / 2);
+        }
+      }
+      this.onCleanup(() => {
+        if (own.length) this.append(...own);
+        root.remove();
+        this._go = null;
+      });
+    }
+  }, { id: 'inspired-kit-21', text: css });
+  defineMoName(tag, ctor);
+  return ctor;
+}

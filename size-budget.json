@@ -3437,6 +3437,36 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/ascii-print' (per-entry, fixed)",
+    "import": "import { defineAsciiPrint } from 'pkg/widgets/ascii-print'; console.log(defineAsciiPrint);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/dither-gradient' (per-entry, fixed)",
+    "import": "import { defineDitherGradient } from 'pkg/widgets/dither-gradient'; console.log(defineDitherGradient);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/flashlight-tabs' (per-entry, fixed)",
+    "import": "import { defineFlashlightTabs } from 'pkg/widgets/flashlight-tabs'; console.log(defineFlashlightTabs);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/edge-glow' (per-entry, fixed)",
+    "import": "import { defineEdgeGlow } from 'pkg/widgets/edge-glow'; console.log(defineEdgeGlow);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/contents-island' (per-entry, fixed)",
+    "import": "import { defineContentsIsland } from 'pkg/widgets/contents-island'; console.log(defineContentsIsland);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/stretch-dots' (per-entry, fixed)",
+    "import": "import { defineStretchDots } from 'pkg/widgets/stretch-dots'; console.log(defineStretchDots);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/scatter-field' (per-entry, fixed)",
     "import": "import { defineScatterField } from 'pkg/widgets/scatter-field'; console.log(defineScatterField);",
     "limit": 0

@@ -114,7 +114,8 @@ describe('17.21 force parts', () => {
   });
 
   it('registers the field under 17.21 with mo-* and usa-* names', () => {
-    expect(Object.keys(WIDGETS['17.21']).sort()).toEqual(TAGS.map((t) => `usa-${t}`).sort());
+    // 17.21 also holds the parts inspired by posts on X (test/inspired-parts-17-21.test.ts checks the whole group)
+    for (const t of TAGS) expect(Object.keys(WIDGETS['17.21'])).toContain(`usa-${t}`);
     for (const name of TAGS) {
       expect(customElements.get('mo-' + name)).toBeTruthy();
       expect(customElements.get('usa-' + name)).toBeTruthy();

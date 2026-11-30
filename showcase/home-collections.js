@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -11,6 +11,7 @@
  * into HTML / ES module / React / Vue / desktop code with a copy button.
  */
 import { components as springs } from './catalog/springs.js';
+import { components as inspired } from './catalog/inspired.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -37,6 +38,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'inspired', since: '17.21', page: './inspired.html',
+    title: { en: 'Inspired on 𝕏', zh: '𝕏 灵感复刻' },
+    blurb: { en: 'Six parts rebuilt from interaction ideas people posted on X: an ASCII print, a dithered gradient, flashlight tabs, an assistant edge glow, a contents island and stretching scroll dots. Every card names the post that inspired it.', zh: '从 𝕏 上大家分享的交互点子复刻的六个部件：ASCII 打印、抖动渐变、手电筒标签栏、助手边缘流光、目录灵动岛和拉伸指示点；每张卡片都注明了灵感来源的帖子。' },
+    items: pick(inspired, 'ascii-print dither-gradient flashlight-tabs edge-glow contents-island stretch-dots'),
+    total: inspired.length,
+  },
   {
     id: 'snap', since: '17.20', page: './snap.html',
     title: { en: 'Snap & swing', zh: '吸附与摆动' },
@@ -170,6 +178,7 @@ const STR = {
     loading: 'Loading…',
     failed: 'Could not load these widgets.',
     looksLabel: 'Look',
+    inspired: 'Inspired by',
   },
   zh: {
     kicker: '合集',
@@ -182,11 +191,12 @@ const STR = {
     loading: '加载中…',
     failed: '这些部件没能加载。',
     looksLabel: '外观',
+    inspired: '灵感来源',
   },
 };
 
 /** Demos that need more room than one grid column. */
-const WIDE = new Set(['fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
+const WIDE = new Set(['contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
 
 const LOOK_PICKS = ['solid-indigo', 'glass-ocean', 'neon-midnight', 'paper-amber', 'brutal-coral', 'terminal-forest', 'gradient-sunset', 'soft-rose', 'clay-cherry', 'neumorph-cobalt', 'retro-teal', 'synth-velvet', 'luxe-sand', 'editorial-olive', 'sketch-plum', 'pill-aurora'];
 
@@ -338,6 +348,20 @@ export function mountCollections(section) {
       const tag = el('code', 'col-tag', `<mo-${item.id}>`);
       const desc = el('p', 'col-desc', item.desc[L]);
       meta.append(nm, tag, desc);
+      // 17.21: parts recreated from posts on X credit the post on their card
+      if (item.inspiration?.length) {
+        const src = el('p', 'col-src', `${t('inspired')} `);
+        item.inspiration.forEach((p, i) => {
+          const a = el('a', '', `@${p.handle}`);
+          a.href = p.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.title = p.note[L] || p.note.en;
+          src.append(...(i ? [document.createTextNode(' · '), a] : [a]));
+        });
+        src.append(document.createTextNode(' · 𝕏'));
+        meta.append(src);
+      }
       const drawer = createDrawer({ id: item.id });
       if (drawer) meta.append(drawer.el);
       card.append(stage, meta);

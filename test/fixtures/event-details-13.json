@@ -2331,6 +2331,34 @@
         "{flipped}"
       ]
     },
+    "usa-ascii-print": {
+      "usa:complete": [
+        "{cols, rows}"
+      ]
+    },
+    "usa-contents-island": {
+      "usa:section": [
+        "{index, title}"
+      ],
+      "usa:toggle": [
+        "{expanded}"
+      ]
+    },
+    "usa-edge-glow": {
+      "usa:change": [
+        "{state}"
+      ]
+    },
+    "usa-flashlight-tabs": {
+      "usa:change": [
+        "{index, label}"
+      ]
+    },
+    "usa-stretch-dots": {
+      "usa:change": [
+        "{index}"
+      ]
+    },
     "usa-scatter-field": {
       "usa:scatter": [
         "{x, y}"

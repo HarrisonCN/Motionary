@@ -490,6 +490,8 @@ html[data-mo-damped] .detail-head { cursor: grab; touch-action: none; }
 .col-name { margin: 0; font-size: 0.98rem; }
 .col-tag { font-family: var(--mono); font-size: 0.76rem; color: var(--accent-2); }
 .col-desc { margin: 2px 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
+.col-src { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); }
+.col-src a { color: var(--accent-2); text-underline-offset: 0.2em; }
 .col-status { margin: 0; color: var(--muted); }
 .col-looks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .col-look { display: grid; gap: 10px; margin: 0; padding: 18px; border-radius: var(--radius); background: var(--look-bg, var(--surface)); border: 1px solid var(--line); }

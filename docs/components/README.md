@@ -1,4 +1,4 @@
-# Motionary components (430)
+# Motionary components (436)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -17,6 +17,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-acrylic>`](usa-acrylic.md) — Acrylic & Mica
 - [`<mo-aurora>`](usa-aurora.md) — Aurora
 - [`<mo-blobs>`](usa-blobs.md) — Fluid blobs
+- [`<mo-dither-gradient>`](usa-dither-gradient.md) — Dither gradient
 - [`<mo-dot-network>`](usa-dot-network.md) — Dot network
 - [`<mo-grain>`](usa-grain.md) — Film grain
 - [`<mo-grid-glow>`](usa-grid-glow.md) — Grid glow
@@ -65,6 +66,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-command-palette>`](usa-command-palette.md) — Command palette (⌘K)
 - [`<mo-comment-thread>`](usa-comment-thread.md) — Comment thread
 - [`<mo-consent>`](usa-consent.md) — Preference consent
+- [`<mo-contents-island>`](usa-contents-island.md) — Contents island
 - [`<mo-context-menu>`](usa-context-menu.md) — Context menu
 - [`<mo-copy-button>`](usa-copy-button.md) — Copy button
 - [`<mo-countdown>`](usa-countdown.md) — Flip countdown
@@ -76,6 +78,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-download-menu>`](usa-download-menu.md) — Download menu
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
 - [`<mo-eclipse-toggle>`](usa-eclipse-toggle.md) — Eclipse toggle
+- [`<mo-edge-glow>`](usa-edge-glow.md) — Edge glow
 - [`<mo-elastic-accordion>`](usa-elastic-accordion.md) — Elastic accordion
 - [`<mo-elastic-scroll>`](usa-elastic-scroll.md) — Elastic scroll
 - [`<mo-elastic-slider>`](usa-elastic-slider.md) — Elastic slider
@@ -84,6 +87,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-festival-banner>`](usa-festival-banner.md) — Festival banner
 - [`<mo-field>`](usa-field.md) — Animated field
 - [`<mo-file-tree>`](usa-file-tree.md) — File tree
+- [`<mo-flashlight-tabs>`](usa-flashlight-tabs.md) — Flashlight tabs
 - [`<mo-flight-status>`](usa-flight-status.md) — Flight status
 - [`<mo-fling-dial>`](usa-fling-dial.md) — Fling dial
 - [`<mo-fling-marquee>`](usa-fling-marquee.md) — Fling marquee
@@ -228,6 +232,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-sticky-wall>`](usa-sticky-wall.md) — Sticky-note wall
 - [`<mo-stories>`](usa-stories.md) — Stories viewer
 - [`<mo-strength-meter>`](usa-strength-meter.md) — Strength meter
+- [`<mo-stretch-dots>`](usa-stretch-dots.md) — Stretch dots
 - [`<mo-subscribe>`](usa-subscribe.md) — Newsletter sign-up
 - [`<mo-suggestion-chips>`](usa-suggestion-chips.md) — Suggestion chips
 - [`<mo-sun-timeline>`](usa-sun-timeline.md) — Sun timeline
@@ -310,6 +315,32 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-radial-bars>`](usa-radial-bars.md) — Radial bars
 - [`<mo-shape-divider>`](usa-shape-divider.md) — Shape divider
 - [`<mo-slope-chart>`](usa-slope-chart.md) — Slope chart
+
+## text
+
+- [`<mo-ascii-print>`](usa-ascii-print.md) — ASCII print
+- [`<mo-circular-text>`](usa-circular-text.md) — Circular text
+- [`<mo-counter>`](usa-counter.md) — Number counter
+- [`<mo-fluid-type>`](usa-fluid-type.md) — Fluid type
+- [`<mo-glitch>`](usa-glitch.md) — Glitch text
+- [`<mo-gradient-text>`](usa-gradient-text.md) — Gradient flow
+- [`<mo-handwriting>`](usa-handwriting.md) — Handwriting draw
+- [`<mo-letter-swap>`](usa-letter-swap.md) — Letter swap
+- [`<mo-lyrics>`](usa-lyrics.md) — Synced karaoke lyrics
+- [`<mo-odometer>`](usa-odometer.md) — Odometer counter
+- [`<mo-revision-reveal>`](usa-revision-reveal.md) — Revision reveal
+- [`<mo-scramble>`](usa-scramble.md) — Scramble / decode
+- [`<mo-scroll-highlight>`](usa-scroll-highlight.md) — Scroll highlight
+- [`<mo-shimmer-text>`](usa-shimmer-text.md) — Shimmer text
+- [`<mo-split-flap>`](usa-split-flap.md) — Split-flap board
+- [`<mo-split-text>`](usa-split-text.md) — Split-text reveal
+- [`<mo-tag-cloud>`](usa-tag-cloud.md) — Tag cloud
+- [`<mo-text-loupe>`](usa-text-loupe.md) — Text loupe
+- [`<mo-text-pressure>`](usa-text-pressure.md) — Text pressure
+- [`<mo-text-rotate>`](usa-text-rotate.md) — Rotating words
+- [`<mo-text-splitter>`](usa-text-splitter.md) — Text splitter · Requires: motionary/runtime/text
+- [`<mo-typewriter>`](usa-typewriter.md) — Typewriter
+- [`<mo-wave-text>`](usa-wave-text.md) — Wave text
 
 ## fx
 
@@ -415,31 +446,6 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-toast-stack>`](usa-toast-stack.md) — Toast stack
 - [`<mo-toaster>`](usa-toaster.md) — Toasts
 - [`<mo-weather-card>`](usa-weather-card.md) — Animated weather card
-
-## text
-
-- [`<mo-circular-text>`](usa-circular-text.md) — Circular text
-- [`<mo-counter>`](usa-counter.md) — Number counter
-- [`<mo-fluid-type>`](usa-fluid-type.md) — Fluid type
-- [`<mo-glitch>`](usa-glitch.md) — Glitch text
-- [`<mo-gradient-text>`](usa-gradient-text.md) — Gradient flow
-- [`<mo-handwriting>`](usa-handwriting.md) — Handwriting draw
-- [`<mo-letter-swap>`](usa-letter-swap.md) — Letter swap
-- [`<mo-lyrics>`](usa-lyrics.md) — Synced karaoke lyrics
-- [`<mo-odometer>`](usa-odometer.md) — Odometer counter
-- [`<mo-revision-reveal>`](usa-revision-reveal.md) — Revision reveal
-- [`<mo-scramble>`](usa-scramble.md) — Scramble / decode
-- [`<mo-scroll-highlight>`](usa-scroll-highlight.md) — Scroll highlight
-- [`<mo-shimmer-text>`](usa-shimmer-text.md) — Shimmer text
-- [`<mo-split-flap>`](usa-split-flap.md) — Split-flap board
-- [`<mo-split-text>`](usa-split-text.md) — Split-text reveal
-- [`<mo-tag-cloud>`](usa-tag-cloud.md) — Tag cloud
-- [`<mo-text-loupe>`](usa-text-loupe.md) — Text loupe
-- [`<mo-text-pressure>`](usa-text-pressure.md) — Text pressure
-- [`<mo-text-rotate>`](usa-text-rotate.md) — Rotating words
-- [`<mo-text-splitter>`](usa-text-splitter.md) — Text splitter · Requires: motionary/runtime/text
-- [`<mo-typewriter>`](usa-typewriter.md) — Typewriter
-- [`<mo-wave-text>`](usa-wave-text.md) — Wave text
 
 ## physics
 
