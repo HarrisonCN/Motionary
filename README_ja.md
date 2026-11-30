@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary は、スクロールして画面に入ってきたコンテンツをアニメーションで表示し、さらに <!--fact:public-->435<!--/fact--> 個の `<mo-*>` カスタム要素を提供します。ボタン、カード、フォーム、ローダー、ページブロック、物理演算、ページ遷移、ジェネレーティブ背景、Lottie、WebGL などがそろっています。素の HTML でも、React・Vue・Svelte・Solid・Angular でも、Electron・Tauri・WebView2 といったデスクトップの Web ビューでもそのまま動きます。ランタイム依存はゼロ。すべてのエントリポイントは tree-shaking でき、CI で gzip サイズが計測されます。どのアニメーションも `prefers-reduced-motion` を尊重します。
+Motionary は、スクロールして画面に入ってきたコンテンツをアニメーションで表示し、さらに <!--fact:public-->436<!--/fact--> 個の `<mo-*>` カスタム要素を提供します。ボタン、カード、フォーム、ローダー、ページブロック、物理演算、ページ遷移、ジェネレーティブ背景、Lottie、WebGL などがそろっています。素の HTML でも、React・Vue・Svelte・Solid・Angular でも、Electron・Tauri・WebView2 といったデスクトップの Web ビューでもそのまま動きます。ランタイム依存はゼロ。すべてのエントリポイントは tree-shaking でき、CI で gzip サイズが計測されます。どのアニメーションも `prefers-reduced-motion` を尊重します。
 
 各バージョンの変更点：[CHANGELOG.md](./CHANGELOG.md) · サプライチェーン：[docs/supply-chain.md](./docs/supply-chain.md) · SRI ハッシュ付き CDN：[docs/cdn-sri.md](./docs/cdn-sri.md) · AOS・GSAP・Lenis・Motion との比較：[docs/compare](./docs/compare/README.md) · オンラインで試す：[StackBlitz の例](./examples/stackblitz/README.md)。
 
@@ -38,7 +38,7 @@ Motionary は、スクロールして画面に入ってきたコンテンツを�
 |---|---|---|
 | **スクロール表示** | 14 系統・214 個のプリセット：コアに 33 個、`motionary/presets/extended` にさらに 181 個（フェード、ズーム、3D フリップ、clip-path の図形、ブラーとマスク、バウンス、グリッチ、スクロール連動の `scrub-*`）。ほかに `timeline()`、`staggerChildren()`、`parallax()` | [プリセット](./docs/presets.md) · [API](./docs/API.md) |
 | **コアコンポーネント** | `motionary/components` の <!--fact:core-->91<!--/fact--> 個の要素。テキスト、ボタン、カード、背景、トランジション、ジェスチャー、SVG、WebGL などのカテゴリ単位でインポート | [コンポーネント](#コンポーネント) |
-| **ウィジェット** | <!--fact:widgets-->344<!--/fact--> 個の要素。それぞれ独立したエントリ `motionary/widgets/<name>` を持つ：ページブロック、インターフェース部品、フォーム、データとメディア、奥行きのモーション、ローダー、触感コントロール、ライブアクティビティカード、3D インストゥルメント | [コレクション](#コレクション) |
+| **ウィジェット** | <!--fact:widgets-->345<!--/fact--> 個の要素。それぞれ独立したエントリ `motionary/widgets/<name>` を持つ：ページブロック、インターフェース部品、フォーム、データとメディア、奥行きのモーション、ローダー、触感コントロール、ライブアクティビティカード、3D インストゥルメント | [コレクション](#コレクション) |
 | **エフェクト** | <!--fact:effects-->159<!--/fact--> 個のエフェクト。それぞれ独立したエントリ `motionary/effects/<name>` を持ち、`<mo-fx>` で任意の要素にも付けられる | [アニメーションストア](https://harrisoncn.github.io/Motionary/showcase/) |
 | **スタイルバリアントとスタイルプリセット** | 6 つの組み込みスタイルバリアント（`minimal`、`neon`、`glass`、`brutalist`、`fluent`、`material`）。共通のデザイントークンで切り替え。さらにウィジェット向けの 2040 種のスタイルプリセット：40 パレット × 17 トリートメント × 3 ファミリー | [スタイルバリアント](#スタイルバリアント) · [スタイルプリセット](#スタイルプリセット) |
 | **Motion Core とランタイム** | `motionary/core` の `createMotion()`（約 2.5 KB gzip）と、`motionary/runtime` および 3 階層の <!--fact:runtimeModules-->21<!--/fact--> モジュール：スクロールシーン、スムーズスクロール、テキスト分割、SVG、スプライト、GIF / APNG / WebP、Lottie、WebGL2、glTF / OBJ、2D 物理 | [ランタイム](#ランタイムと階層) |
@@ -251,6 +251,7 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 | コレクション | 内容 | ラボ · ドキュメント |
 |---|---|---|
 | 𝕏 インスパイア（17.21） | X に投稿されたインタラクションのアイデアから作り直した 6 ウィジェット（それぞれ元の投稿を明記）：一行ずつ“印刷”される ASCII の画像や球体、粗いピクセルでディザリングしたグラデーション、ポインターを追う懐中電灯に照らされる暗いタブバー、マイク音量に合わせて呼吸するアシスタントのエッジグロー、目次に広がるフローティングの目次アイランド、スクロールに合わせて伸び縮みするドット。独自実装で、キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [ドキュメント](./docs/inspired-parts-17-21.md) |
+| フォースフィールド（17.21） | 1 個のウィジェット：アイコンのグリッドがポインターを避け、タップした位置から外へはじけ、それぞれの減衰ばねで元の位置へ戻ります。中のリンクやボタンはそのまま押せ、Enter / Space で中央から散らせます。動きを減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/force.html) · [ドキュメント](./docs/force-parts-17-21.md) |
 | スナップ＆スイング（17.20） | はじく・回す・ドラッグすると、ぴたりと収まるか本物の物理で揺れる 6 ウィジェット：針の下を滑る目盛り、クリック感のあるダイヤル、ホーム画面のように並べ替えるグリッド、端に寄るか閉じるターゲットに吸い込まれるチャットヘッド、スワイプに追従するインジケーター付きタブ、振り子のように揺れる看板。キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [ドキュメント](./docs/snap-parts-17-20.md) |
 | フリングパーツ（17.19） | はじいて動かせ、最後はばねで落ち着く 7 ウィジェット：隅に飛んでいくピクチャー・イン・ピクチャー、カードに広がるピル、長押しプレビュー、セクション名が出るばねのスクロールバー、スライドで確定、ポインターを追うチェーン、ドラッグしてはじけるマーキー。キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [ドキュメント](./docs/fling-parts-17-19.md) |
 | 減衰パーツ（17.18） | 減衰のある物理的なスライドを持つ 6 ウィジェット：折りたたみパネル、続きを読む、スナップ位置付きボトムシート、両端がゴムのように伸びるページャー、弾性スクロール領域、順に広がるカードの山。任意のボックスや `<details>` 用の `springExpand()` も。キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では静止 | [デモ](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [ドキュメント](./docs/damped-motion-17-18.md) |
@@ -389,9 +390,9 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/presets/extended`（181 プリセット） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（ランタイムのコア） | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全要素、CSS はオンデマンド） | 79.67 KB | 79.00 KB |
+| `motionary/components/lite`（全要素、CSS はオンデマンド） | 79.68 KB | 79.00 KB |
 | `motionary/components`（全要素 ＋ CSS） | 96.58 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN、すべて） | 120.24 KB | 115.75 KB |
+| `dist/components.umd.js`（CDN、すべて） | 120.25 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 既定ではスクロールリスナーを使わず（IntersectionObserver を使用）、アニメーションはコンポジタ上で動くプロパティ（`transform`、`opacity`、`filter`、`clip-path`）だけを使います。

@@ -1,7 +1,7 @@
 {
   "name": "motionary",
   "version": "17.20.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 435 animated Web Components (91 core, 344 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 436 animated Web Components (91 core, 345 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,16 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/scatter-field": {
+      "import": {
+        "types": "./dist/widgets/scatter-field.d.ts",
+        "default": "./dist/widgets/scatter-field.js"
+      },
+      "require": {
+        "types": "./dist/widgets/scatter-field.d.cts",
+        "default": "./dist/widgets/scatter-field.cjs"
       }
     },
     "./widgets/ascii-print": {

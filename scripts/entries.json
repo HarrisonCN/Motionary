@@ -1587,6 +1587,19 @@
  },
  {
   "kind": "widget",
+  "name": "scatter-field",
+  "entry": "motionary/widgets/scatter-field",
+  "src": "src/entries/widgets/scatter-field.ts",
+  "tag": "usa-scatter-field",
+  "define": "defineScatterField",
+  "types": [
+   "UsaScatterFieldElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/scatter-field"
+ },
+ {
+  "kind": "widget",
   "name": "ascii-print",
   "entry": "motionary/widgets/ascii-print",
   "src": "src/entries/widgets/ascii-print.ts",

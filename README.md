@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary reveals content as it scrolls into view and gives you <!--fact:public-->435<!--/fact--> animated `<mo-*>` custom elements:
+Motionary reveals content as it scrolls into view and gives you <!--fact:public-->436<!--/fact--> animated `<mo-*>` custom elements:
 buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL and more.
 It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
 There are no runtime dependencies, every entry point is tree-shakeable with its gzip size measured in CI, and every
@@ -48,7 +48,7 @@ Try it online: [StackBlitz examples](./examples/stackblitz/README.md).
 |---|---|---|
 | **Scroll reveal** | 214 presets in 14 families: 33 in the core and 181 more in `motionary/presets/extended` (fades, zooms, 3D flips, clip-path shapes, blur and mask, bounce, glitch, scroll-linked `scrub-*`). Plus `timeline()`, `staggerChildren()` and `parallax()` | [Presets](./docs/presets.md) · [API](./docs/API.md) |
 | **Core components** | <!--fact:core-->91<!--/fact--> elements in `motionary/components`, imported by category: text, buttons, cards, backgrounds, transitions, gestures, SVG, WebGL and more | [Components](#components) |
-| **Widgets** | <!--fact:widgets-->344<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
+| **Widgets** | <!--fact:widgets-->345<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
 | **Effects** | <!--fact:effects-->159<!--/fact--> effects, each with its own entry point `motionary/effects/<name>`, or on any element through `<mo-fx>` | [Animation Store](https://harrisoncn.github.io/Motionary/showcase/) |
 | **Style variants and looks** | Six built-in variants (`minimal`, `neon`, `glass`, `brutalist`, `fluent`, `material`) set through shared design tokens, plus 2040 looks for the kit widgets: 40 palettes × 17 treatments × 3 families | [Style variants](#style-variants) · [Looks](#looks) |
 | **Motion Core and runtime** | `createMotion()` from `motionary/core` (about 2.5 KB gzip), and `motionary/runtime` with <!--fact:runtimeModules-->21<!--/fact--> modules in three tiers: scroll scenes, smooth scrolling, text splitting, SVG, sprites, GIF / APNG / WebP, Lottie, WebGL2, glTF / OBJ, 2D physics | [Runtime](#runtime-and-tiers) |
@@ -272,6 +272,7 @@ Recent releases add widgets in themed sets. Each set has a lab page and an API p
 | Collection | What is in it | Lab · Docs |
 |---|---|---|
 | Inspired on 𝕏 (17.21) | 6 widgets rebuilt from interaction ideas posted on X, each crediting its post: an image or lit sphere printed in ASCII line by line, a gradient dithered into chunky pixels, a dark tab bar lit by a flashlight that follows the pointer, an assistant edge glow that breathes with the mic level, a floating contents island that grows into the table of contents, and scroll dots that stretch with the scroll. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [Docs](./docs/inspired-parts-17-21.md) |
+| Force fields (17.21) | 1 widget, a grid of icons that flee the pointer and burst outward from a tap, each pulled back home by its own damped spring; its links and buttons stay clickable, Enter or Space scatters it from the centre. Still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/force.html) · [Docs](./docs/force-parts-17-21.md) |
 | Snap & swing (17.20) | 6 widgets you can fling, spin and drag that snap into place or swing on real physics: a ruler that coasts under a needle, a detented dial, a grid you rearrange like a home screen, a chat head that docks to an edge or is pulled into a close target, tabs whose indicator follows the swipe and a sign that swings like a pendulum. Keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [Docs](./docs/snap-parts-17-20.md) |
 | Fling parts (17.19) | 7 widgets you can fling and that settle on a spring: a picture-in-picture window that snaps to a corner, a pill that grows into a card, press-and-hold preview, a springy scrollbar with section labels, slide to confirm, a chain that trails the pointer and a marquee you can drag and fling. Keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [Docs](./docs/fling-parts-17-19.md) |
 | Damped parts (17.18) | 6 widgets with a damped, physical slide: a collapsible panel, read-more text, a bottom sheet with snap points, a pager with rubber-band ends, an elastic scroll area and a card pile that unrolls. Plus `springExpand()` for any box or `<details>`. Keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [Docs](./docs/damped-motion-17-18.md) |
@@ -445,9 +446,9 @@ Measured on the 17.20.0 build (minified + gzip), generated by `scripts/size.mjs 
 | `motionary/presets/extended` (181 presets) | 4.69 KB | 5.25 KB |
 | `motionary/runtime` (runtime core) | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite` (every element, CSS on demand) | 79.67 KB | 79.00 KB |
+| `motionary/components/lite` (every element, CSS on demand) | 79.68 KB | 79.00 KB |
 | `motionary/components` (every element + CSS) | 96.58 KB | 93.75 KB |
-| `dist/components.umd.js` (CDN, everything) | 120.24 KB | 115.75 KB |
+| `dist/components.umd.js` (CDN, everything) | 120.25 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - No scroll listeners by default (IntersectionObserver instead), and animations stay on the compositor (`transform`,

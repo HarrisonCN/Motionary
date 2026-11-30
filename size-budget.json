@@ -3467,6 +3467,11 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/scatter-field' (per-entry, fixed)",
+    "import": "import { defineScatterField } from 'pkg/widgets/scatter-field'; console.log(defineScatterField);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/effects/iris-reveal' (per-entry, fixed)",
     "import": "import { registerIrisReveal } from 'pkg/effects/iris-reveal'; console.log(registerIrisReveal);",
     "limit": 0

@@ -229,7 +229,8 @@ describe('17.21 inspired parts', () => {
   });
 
   it('registers six widgets under 17.21 with mo-* and usa-* names', () => {
-    expect(Object.keys(WIDGETS['17.21']).sort()).toEqual(TAGS.map((t) => `usa-${t}`).sort());
+    // 17.21 is these six and the force field (test/force-parts-17-21.test.ts)
+    expect(Object.keys(WIDGETS['17.21']).sort()).toEqual([...TAGS, 'scatter-field'].map((t) => `usa-${t}`).sort());
     for (const name of TAGS) {
       expect(customElements.get('mo-' + name)).toBeTruthy();
       expect(customElements.get('usa-' + name)).toBeTruthy();

@@ -2358,6 +2358,11 @@
       "usa:change": [
         "{index}"
       ]
+    },
+    "usa-scatter-field": {
+      "usa:scatter": [
+        "{x, y}"
+      ]
     }
   }
 }
