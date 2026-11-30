@@ -164,4 +164,4 @@ function createPlayerCore(root, animation, o = {}, scene) {
 
 exports.ANIMATION_FORMAT = ANIMATION_FORMAT;
 exports.createPlayerCore = createPlayerCore;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/player-core-CaQM8CYl.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/player-core-CaQM8CYl.cjs.map

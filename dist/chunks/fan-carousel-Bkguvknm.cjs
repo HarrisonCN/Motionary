@@ -134,4 +134,4 @@ function defineFanCarousel(tag = 'usa-fan-carousel') {
 
 exports.defineFanCarousel = defineFanCarousel;
 exports.fanPose = fanPose;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/fan-carousel-Bkguvknm.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/fan-carousel-Bkguvknm.cjs.map

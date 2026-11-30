@@ -1,2 +1,2 @@
 export { d as defineSparkline } from '../chunks/sparkline-DvL51iaC.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/sparkline.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/sparkline.js.map

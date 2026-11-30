@@ -70,4 +70,4 @@ exports.stretch = stretch;
 exports.tick = tick;
 exports.uid = uid;
 exports.valueAt = valueAt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/chunks/micro-kit-16-mpI5HSiw.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/micro-kit-16-mpI5HSiw.cjs.map

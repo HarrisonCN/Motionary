@@ -1,2 +1,2 @@
 export { d as defineRatingBars } from '../chunks/rating-bars-ClpKL8sh.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/rating-bars.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/rating-bars.js.map

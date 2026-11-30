@@ -11,4 +11,4 @@ function registerHalftoneIn() {
 }
 
 export { effect, registerHalftoneIn as register, registerHalftoneIn };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/effects/halftone-in.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/halftone-in.js.map

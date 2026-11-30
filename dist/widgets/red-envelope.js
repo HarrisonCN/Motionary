@@ -68,4 +68,4 @@ function defineRedEnvelope(tag = 'usa-red-envelope') {
 }
 
 export { defineRedEnvelope };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.20.0/dist/widgets/red-envelope.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/red-envelope.js.map
