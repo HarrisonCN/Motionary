@@ -151,6 +151,15 @@ interface LegacyAttributes {
         colors?: string | boolean | number;
         speed?: string | boolean | number;
     };
+    'usa-bloom-toggle': {
+        checked?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        'hide-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        petals?: string | boolean | number;
+    };
     'usa-border-beam': {
         colors?: string | boolean | number;
         duration?: string | boolean | number;
@@ -586,6 +595,15 @@ interface LegacyAttributes {
         orientation?: string | boolean | number;
         range?: string | boolean | number;
     };
+    'usa-domino-row': {
+        count?: string | boolean | number;
+        disabled?: string | boolean | number;
+        'done-label'?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        pressed?: string | boolean | number;
+    };
     'usa-donut-chart': {
         'center-label'?: string | boolean | number;
         colors?: string | boolean | number;
@@ -814,6 +832,16 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         index?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-flip-coin': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        heads?: string | boolean | number;
+        'heads-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        tails?: string | boolean | number;
+        'tails-label'?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-fluid-type': {
         accent?: string | boolean | number;
@@ -1144,6 +1172,14 @@ interface LegacyAttributes {
         seed?: string | boolean | number;
         strength?: string | boolean | number;
     };
+    'usa-ink-switch': {
+        checked?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        'hide-label'?: string | boolean | number;
+        label?: string | boolean | number;
+    };
     'usa-inline-edit': {
         'allow-empty'?: string | boolean | number;
         label?: string | boolean | number;
@@ -1191,6 +1227,12 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         limit?: string | boolean | number;
         me?: string | boolean | number;
+    };
+    'usa-leaf-tabs': {
+        duration?: string | boolean | number;
+        haptics?: string | boolean | number;
+        index?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-lens-stack': {
         label?: string | boolean | number;
@@ -1726,6 +1768,16 @@ interface LegacyAttributes {
         'resume-label'?: string | boolean | number;
         scope?: string | boolean | number;
     };
+    'usa-pebble-rating': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        readonly?: string | boolean | number;
+        'show-value'?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-perf-monitor': {
         corner?: string | boolean | number;
         warn?: string | boolean | number;
@@ -2006,6 +2058,16 @@ interface LegacyAttributes {
         'runtime-src'?: string | boolean | number;
         src?: string | boolean | number;
         'state-machine'?: string | boolean | number;
+    };
+    'usa-rocker-switch': {
+        checked?: string | boolean | number;
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        'hide-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        'off-label'?: string | boolean | number;
+        'on-label'?: string | boolean | number;
     };
     'usa-route-sparkline': {
         animated?: string | boolean | number;
@@ -2792,6 +2854,13 @@ interface LegacyAttributes {
         duration?: string | boolean | number;
         label?: string | boolean | number;
         paused?: string | boolean | number;
+    };
+    'usa-tide-progress': {
+        'hide-value'?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        shape?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-tile-relay': {
         duration?: string | boolean | number;
