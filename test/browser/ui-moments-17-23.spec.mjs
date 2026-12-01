@@ -14,6 +14,7 @@ test('17.23 UI Moments parts work by keyboard and pointer and credit 观默', as
   await expect(logOf('string')).toHaveText('拨动力度：70%');
   await drag.getByRole('button', { name: '重拨', exact: true }).click();
   await expect(logOf('string')).toHaveText('拨动力度：100%');
+  await string.scrollIntoViewIfNeeded();
   const box = await string.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
@@ -25,6 +26,8 @@ test('17.23 UI Moments parts work by keyboard and pointer and credit 观默', as
   // merge drops: a toggle button; dragging the small drop onto the big one merges them
   const drops = drag.getByRole('button', { name: '融合水滴', exact: true });
   await expect(drops).toHaveAttribute('aria-pressed', 'false');
+  // page.mouse works in viewport coordinates, so the drop has to be on screen first
+  await drops.scrollIntoViewIfNeeded();
   const d = await drops.boundingBox();
   await page.mouse.move(d.x + (142 / 200) * d.width, d.y + d.height / 2);
   await page.mouse.down();
@@ -41,6 +44,7 @@ test('17.23 UI Moments parts work by keyboard and pointer and credit 观默', as
   const jelly = drag.getByRole('button', { name: '戳一下果冻', exact: true });
   await jelly.click();
   await expect(logOf('jelly')).toHaveText('被压扁了一下');
+  await jelly.scrollIntoViewIfNeeded();
   const j = await jelly.boundingBox();
   await page.mouse.move(j.x + j.width / 2, j.y + j.height / 2);
   await page.mouse.down();
