@@ -2406,6 +2406,58 @@
       "usa:flip": [
         "{value}"
       ]
+    },
+    "usa-bell-toggle": {
+      "usa:change": [
+        "{pressed}"
+      ]
+    },
+    "usa-elastic-string": {
+      "usa:pluck": [
+        "{strength}"
+      ]
+    },
+    "usa-jelly-cube": {
+      "usa:poke": [
+        "{x, y}"
+      ]
+    },
+    "usa-merge-drops": {
+      "usa:change": [
+        "{merged}"
+      ]
+    },
+    "usa-paper-plane": {
+      "usa:send": [
+        "{}"
+      ],
+      "usa:sent": [
+        "{}"
+      ]
+    },
+    "usa-scrub-wave": {
+      "usa:ended": [
+        "{}"
+      ],
+      "usa:play": [
+        "{playing}"
+      ],
+      "usa:seek": [
+        "{time}"
+      ]
+    },
+    "usa-tristate-check": {
+      "usa:change": [
+        "{checked, state}"
+      ]
+    },
+    "usa-zoom-slider": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:input": [
+        "{value}"
+      ]
     }
   }
 }

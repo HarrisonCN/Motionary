@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观默 UI Moments 复刻 · 续 · Motionary</title>
+  <meta name="description" content="Motionary 17.23：再复刻观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集里的八个交互，每个演示都注明灵感来源。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1b1b1a; background:#f1f0ec}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d4cc; flex-wrap:wrap}
+    a {color:#2c3a6b; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:500 clamp(40px,7vw,84px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#55544e}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#fbfaf7; border:1px solid #e2e0d8; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:120px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6b6a62}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d6d4cc; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #2c3a6b; outline-offset:4px}
+    .credit {display:grid; gap:6px; padding:12px 14px; border-radius:14px; background:#f1efe8; border:1px dashed #cfccc1; font-size:.82rem; color:#55544e}
+    .credit b {font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8a887e}
+    .credit .who {display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+    .credit .who strong {color:#1b1b1a}
+    .credit time {font:11px ui-monospace,monospace; color:#8a887e}
+    .credit .how {color:#6b6a62}
+    .x {display:inline-grid; place-items:center; width:18px; height:18px; border-radius:5px; background:#111; color:#fff; font-size:11px; font-weight:700}
+    table.sources {width:100%; border-collapse:collapse; font-size:.85rem; background:#fbfaf7; border-radius:16px; overflow:hidden}
+    table.sources th, table.sources td {text-align:start; padding:10px 12px; border-bottom:1px solid #e2e0d8; vertical-align:top}
+    table.sources th {font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#8a887e; font-weight:600}
+    .table-wrap {overflow-x:auto}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#8a887e}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="guanmo.html">观默 UI Moments（17.22）</a> · <a href="inspired.html">𝕏 灵感复刻</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>观默 UI Moments 复刻 · 续</h1>
+      <p>观默（<a href="https://x.com/guanmo_ai" target="_blank" rel="noopener noreferrer">@guanmo_ai</a>）这周把 UI Moments 合集又打磨了一遍，<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>现在收录了 325 个可交互的界面动效。17.22 复刻了其中八个；这一版接着从合集里挑出八个 Motionary 还没有的，用自己的元素基类和弹簧核心重新实现：弹性琴弦、融合水滴、果冻方块、音波拖动条、缩放滑块、纸飞机发送、铃铛开关和全选复选框。每个演示下面都写着灵感来源。</p>
+      <p class="note">这些都是原创实现：只参考了合集里的作品名称和分类，没有使用原项目的代码、素材或文字；作品版权归原作者所有。键盘、读屏都能用；开启“减少动态效果”后直接显示最终状态。帖子于 2026-12-01 查阅。</p>
+    </header>
+
+    <h2 id="drag">拉、拖、戳</h2>
+    <section class="grid" aria-label="拉、拖、戳">
+      <article class="wide">
+        <div class="stage block"><mo-elastic-string id="string" label="拨动琴弦" style="--usa-estring-height:140px"></mo-elastic-string><div class="row" style="margin-top:10px"><button type="button" data-pluck="0.4">轻拨</button><button type="button" data-pluck="1">重拨</button><button type="button" data-tension="2.4">调紧</button><button type="button" data-tension="0.5">调松</button></div></div>
+        <p>弹性琴弦：按住弦往上或往下拉，弦会从两颗钉子直直折到你按住的位置，越往外越拉不动；松手后弦来回摆过原位，越摆越小，像拨过的琴弦。回车、空格也能拨；调紧后摆得更快。</p>
+        <output class="log" data-log="string"></output>
+        <aside class="credit" aria-label="灵感来源：弹性琴弦"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「弹性琴弦 Elastic String」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：拉的时候弦是一条折线，拉出的距离过半后按指数曲线加阻力；松手后换成一条二次曲线，中点按 e<sup>−t/380ms</sup>·cos(2πft) 衰减振动，频率跟张力的平方根成正比，和真的弦一样。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-merge-drops id="drops" label="融合水滴"></mo-merge-drops><mo-merge-drops merged label="已融合" style="--usa-merge-color:#0ea5e9; --usa-merge-width:160px"></mo-merge-drops></div>
+        <p>融合水滴：把右边的小水滴拖向大水滴，越靠近，大水滴越往它那边探，两者之间拉出一道液桥；够近时松手，小水滴被吸进去，合成一滴更大的。点一下（或回车、空格）也能融合和分开，是一个 toggle 按钮。</p>
+        <output class="log" data-log="drops"></output>
+        <aside class="credit" aria-label="灵感来源：融合水滴"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「融合水滴 Merge Drops」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：两个圆放进一个“模糊 + 阈值”的 SVG 滤镜里，靠近时边缘就粘成液桥；合并后大水滴的半径取两者面积之和（√(R²+r²)），用果冻弹簧胀开。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-jelly-cube id="jelly" label="戳一下果冻"></mo-jelly-cube><mo-jelly-cube label="葡萄果冻" style="--usa-jelly-color:#a855f7; --usa-jelly-size:56px"></mo-jelly-cube></div>
+        <p>果冻方块：拖着果冻走，它被一根看不见的橡皮筋牵着，跑得越快越沿着方向拉长、横向变细；松手后晃着弹回原位，影子跟着离开和回来。点一下会被压扁再弹起；方向键可以把它推出去。</p>
+        <output class="log" data-log="jelly"></output>
+        <aside class="credit" aria-label="灵感来源：果冻方块"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「果冻方块 Jelly Cube」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：位置在两根弹簧上，每帧读出速度，算成沿运动方向的拉伸（最多 28%）和横向收缩（1/√拉伸，保持体积不变），再用“旋转—缩放—转回”的 transform 叠上去。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="sliders">两种滑块</h2>
+    <section class="grid" aria-label="两种滑块">
+      <article class="wide">
+        <div class="stage block"><mo-scrub-wave id="wave" duration="42" label="语音消息" play-label="播放" pause-label="暂停"></mo-scrub-wave><mo-scrub-wave duration="95" value="31" seed="7" bars="64" label="播客片段" play-label="播放" pause-label="暂停" style="--usa-scrub-color:#ea580c; margin-top:12px"></mo-scrub-wave></div>
+        <p>音波拖动条：像聊天软件里的语音消息，波形本身就是进度条。播放时已播部分逐格填色；指针移到波形上，下面几根柱子会鼓起来；按住拖动就能跳转，松手接着播。波形是真正的 slider，方向键一秒一跳；用 <code>for</code> 指向页面上的 &lt;audio&gt; 或 &lt;video&gt; 就会接管它（这里没有接媒体，用的是静音计时）。</p>
+        <output class="log" data-log="wave"></output>
+        <aside class="credit" aria-label="灵感来源：音波拖动条"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「音波拖动条 Scrub Wave」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：柱高由种子生成（中间更响，像人声），也可以用 <code>peaks</code> 传入真实音量；指针附近的柱子按余弦包络放大，放大程度和指针位置都在弹簧上，移入移出是顺滑的。</span></aside>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-zoom-slider id="zoom" value="100" min="25" max="200" step="5" label="缩放"></mo-zoom-slider><mo-zoom-slider value="1.5" min="0.5" max="4" step="0.25" unit="×" ticks="31" label="倍速" style="--usa-zoom-color:#16a34a"></mo-zoom-slider></div>
+        <p>缩放滑块：一排刻度就是滑轨，手柄附近的刻度像 macOS 程序坞的图标一样立起来，拖动时立得更高、范围更大；上方气泡实时显示数值，松手后手柄弹到最近的一档。两端的 − 和 + 按钮一次走一档；键盘方向键、Page、Home、End 都可用。</p>
+        <output class="log" data-log="zoom"></output>
+        <aside class="credit" aria-label="灵感来源：缩放滑块"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「缩放滑块 Zoom Slider」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：刻度的高度 = (1 − 距离/范围)²，手柄位置和“激活度”各是一根弹簧，所以按下时刻度先长高、松手后慢慢落回去。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="buttons">按钮与勾选</h2>
+    <section class="grid" aria-label="按钮与勾选">
+      <article>
+        <div class="stage"><mo-paper-plane id="plane" label="发送" sending-label="发送中…" sent-label="已发送"></mo-paper-plane><mo-paper-plane id="plane-manual" manual label="提交" sending-label="提交中…" sent-label="已提交" style="--usa-plane-color:#0f172a"></mo-paper-plane></div>
+        <p>纸飞机发送：按下后纸飞机先往后一沉蓄力，再沿弧线向右上方爬升飞走，机头跟着航线转，越飞越小；文字滑出，换成带对勾的“已发送”，过一会儿新的纸飞机滑回来。第二个按钮是 <code>manual</code> 模式，停在“提交中…”，等脚本调用 <code>done()</code>（这里 1.2 秒后模拟请求完成）。</p>
+        <output class="log" data-log="plane"></output>
+        <aside class="credit" aria-label="灵感来源：纸飞机发送"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「纸飞机发送 Paper Plane Send」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：航线是一条二次曲线，机头角度取曲线的切线方向；状态（idle → sending → sent）放在 <code>aria-live</code> 区域里读出来。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-bell-toggle id="bell" count="3" label="通知"></mo-bell-toggle><mo-bell-toggle pressed="false" label="免打扰" style="--usa-bell-color:#7c3aed"></mo-bell-toggle><div class="row" style="width:100%"><button type="button" data-bell="1">来一条消息</button><button type="button" data-bell="0">清空</button><button type="button" data-ring>摇一下</button></div></div>
+        <p>铃铛开关：打开通知时铃铛像阻尼摆一样摇起来，铃舌慢半拍、摆得更远；关闭时一道斜线划过铃铛，铃铛微微下垂、变成空心。来了新消息角标会弹出来，开着的话还会轻轻再摇一下；超过 99 显示 99+。</p>
+        <output class="log" data-log="bell"></output>
+        <aside class="credit" aria-label="灵感来源：铃铛开关"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「铃铛开关 Bell Toggle」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：摆角 = A·e<sup>−t/420ms</sup>·sin(2πft)，铃舌相位滞后 90°；斜线用 <code>pathLength</code> + <code>stroke-dashoffset</code> 画出来，和角标的弹出都在弹簧上。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-tristate-check id="tri" label="全选" items="苹果|梨|李子|桃" checked="1|3"></mo-tristate-check></div>
+        <p>全选复选框：只勾了一部分时，“全选”显示一道横杠（mixed）；把剩下的勾上，横杠会弯成对勾，是同一条线变形过去的。点“全选”会让每一项像波浪一样依次勾上，全都勾着时再点就全部清掉。每个框都是真正的 checkbox。</p>
+        <output class="log" data-log="tri"></output>
+        <aside class="credit" aria-label="灵感来源：全选复选框"><b>灵感来源</b><span class="who"><span class="x" aria-hidden="true">𝕏</span><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">@guanmo_ai</a><time datetime="2026-12-01">2026-12-01</time></span><span>UI Moments 合集中的「全选复选框 Tri-state Checkbox」（<a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页</a>）。</span><span class="how">我们的做法：横杠和对勾都是三个点的折线，三个点在两种形状之间插值；“全选”时逐项错开 45ms 起步，形成一道波。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="sources">灵感来源</h2>
+    <p style="margin-bottom:16px">本页八个部件都来自观默的 UI Moments 合集。下表是相关的 𝕏 帖子；作品页列出了合集里的全部作品。如果你是作者并希望调整这里的署名或描述，欢迎在仓库里提 issue。</p>
+    <div class="table-wrap">
+      <table class="sources">
+        <thead><tr><th scope="col">帖子 / 页面</th><th scope="col">作者</th><th scope="col">日期</th><th scope="col">内容</th></tr></thead>
+        <tbody id="sourceRows">
+          <tr><td><a href="https://x.com/guanmo_ai/status/2127631023814868996" target="_blank" rel="noopener noreferrer">𝕏 帖子 ↗</a></td><td>观默 @guanmo_ai</td><td>2026-12-01</td><td>把 UI Moments 仓库优化得更丝滑，附作品页录屏（界面交互图鉴，收录 325 个）</td></tr>
+          <tr><td><a href="https://x.com/guanmo_ai/status/2125078202989048229" target="_blank" rel="noopener noreferrer">𝕏 帖子 ↗</a></td><td>观默 @guanmo_ai</td><td>2026-11-24</td><td>UI Moments 交互合集（17.22 和 17.9 Moments 也来自这条）</td></tr>
+          <tr><td><a href="https://guanmo-ai.github.io/ui-moments/" target="_blank" rel="noopener noreferrer">作品页 ↗</a></td><td>观默</td><td>—</td><td>可交互的作品页：弹性琴弦、融合水滴、果冻方块、音波拖动条、缩放滑块、纸飞机发送、铃铛开关、全选复选框等</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Motionary 17.23 · 原创实现，不包含第三方代码、字体或素材；作品归原作者所有。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/ui-moments-17-23.md">docs/ui-moments-17-23.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.23');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const string = document.getElementById('string');
+    document.querySelectorAll('[data-pluck]').forEach((b) => b.addEventListener('click', () => string.pluck(Number(b.dataset.pluck))));
+    document.querySelectorAll('[data-tension]').forEach((b) => b.addEventListener('click', () => { string.setAttribute('tension', b.dataset.tension); log('string', `张力：${b.dataset.tension}`); }));
+    on('#string', 'pluck', (d) => log('string', `拨动力度：${Math.round(d.strength * 100)}%`));
+    on('#drops', 'change', (d) => log('drops', d.merged ? '融成一滴了' : '又分开了'));
+    on('#jelly', 'poke', (d) => log('jelly', d.x || d.y ? `从 (${d.x}, ${d.y}) 弹回来` : '被压扁了一下'));
+    on('#wave', 'play', (d) => log('wave', d.playing ? '播放中' : '已暂停'));
+    on('#wave', 'seek', (d) => log('wave', `跳到 ${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}`));
+    on('#wave', 'ended', () => log('wave', '播完了'));
+    on('#zoom', 'input', (d) => log('zoom', `拖动中：${d.value}%`));
+    on('#zoom', 'change', (d) => log('zoom', `缩放：${d.value}%`));
+    on('#plane', 'send', () => log('plane', '起飞'));
+    on('#plane', 'sent', () => log('plane', '已送达'));
+    const manual = document.getElementById('plane-manual');
+    on('#plane-manual', 'send', () => { log('plane', '等待请求完成…'); setTimeout(() => manual.done(), 1200); });
+    on('#plane-manual', 'sent', () => log('plane', '请求完成'));
+    const bell = document.getElementById('bell');
+    on('#bell', 'change', (d) => log('bell', d.pressed ? '通知：开' : '通知：关'));
+    document.querySelectorAll('[data-bell]').forEach((b) => b.addEventListener('click', () => { bell.count = b.dataset.bell === '1' ? bell.count + 1 : 0; log('bell', `未读：${bell.count}`); }));
+    document.querySelector('[data-ring]').addEventListener('click', () => bell.ring());
+    on('#tri', 'change', (d) => log('tri', d.state === 'all' ? '全部选中' : d.state === 'none' ? '一个都没选' : `已选：${d.checked.join('、')}`));
+  </script>
+</body>
+</html>

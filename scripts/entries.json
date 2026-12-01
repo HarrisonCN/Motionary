@@ -1587,6 +1587,110 @@
  },
  {
   "kind": "widget",
+  "name": "elastic-string",
+  "entry": "motionary/widgets/elastic-string",
+  "src": "src/entries/widgets/elastic-string.ts",
+  "tag": "usa-elastic-string",
+  "define": "defineElasticString",
+  "types": [
+   "UsaElasticStringElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/elastic-string"
+ },
+ {
+  "kind": "widget",
+  "name": "merge-drops",
+  "entry": "motionary/widgets/merge-drops",
+  "src": "src/entries/widgets/merge-drops.ts",
+  "tag": "usa-merge-drops",
+  "define": "defineMergeDrops",
+  "types": [
+   "UsaMergeDropsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/merge-drops"
+ },
+ {
+  "kind": "widget",
+  "name": "jelly-cube",
+  "entry": "motionary/widgets/jelly-cube",
+  "src": "src/entries/widgets/jelly-cube.ts",
+  "tag": "usa-jelly-cube",
+  "define": "defineJellyCube",
+  "types": [
+   "UsaJellyCubeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/jelly-cube"
+ },
+ {
+  "kind": "widget",
+  "name": "scrub-wave",
+  "entry": "motionary/widgets/scrub-wave",
+  "src": "src/entries/widgets/scrub-wave.ts",
+  "tag": "usa-scrub-wave",
+  "define": "defineScrubWave",
+  "types": [
+   "UsaScrubWaveElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/scrub-wave"
+ },
+ {
+  "kind": "widget",
+  "name": "zoom-slider",
+  "entry": "motionary/widgets/zoom-slider",
+  "src": "src/entries/widgets/zoom-slider.ts",
+  "tag": "usa-zoom-slider",
+  "define": "defineZoomSlider",
+  "types": [
+   "UsaZoomSliderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/zoom-slider"
+ },
+ {
+  "kind": "widget",
+  "name": "paper-plane",
+  "entry": "motionary/widgets/paper-plane",
+  "src": "src/entries/widgets/paper-plane.ts",
+  "tag": "usa-paper-plane",
+  "define": "definePaperPlane",
+  "types": [
+   "UsaPaperPlaneElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/paper-plane"
+ },
+ {
+  "kind": "widget",
+  "name": "bell-toggle",
+  "entry": "motionary/widgets/bell-toggle",
+  "src": "src/entries/widgets/bell-toggle.ts",
+  "tag": "usa-bell-toggle",
+  "define": "defineBellToggle",
+  "types": [
+   "UsaBellToggleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bell-toggle"
+ },
+ {
+  "kind": "widget",
+  "name": "tristate-check",
+  "entry": "motionary/widgets/tristate-check",
+  "src": "src/entries/widgets/tristate-check.ts",
+  "tag": "usa-tristate-check",
+  "define": "defineTristateCheck",
+  "types": [
+   "UsaTristateCheckElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tristate-check"
+ },
+ {
+  "kind": "widget",
   "name": "ink-switch",
   "entry": "motionary/widgets/ink-switch",
   "src": "src/entries/widgets/ink-switch.ts",

@@ -3512,6 +3512,46 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/elastic-string' (per-entry, fixed)",
+    "import": "import { defineElasticString } from 'pkg/widgets/elastic-string'; console.log(defineElasticString);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/merge-drops' (per-entry, fixed)",
+    "import": "import { defineMergeDrops } from 'pkg/widgets/merge-drops'; console.log(defineMergeDrops);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/jelly-cube' (per-entry, fixed)",
+    "import": "import { defineJellyCube } from 'pkg/widgets/jelly-cube'; console.log(defineJellyCube);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/scrub-wave' (per-entry, fixed)",
+    "import": "import { defineScrubWave } from 'pkg/widgets/scrub-wave'; console.log(defineScrubWave);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/zoom-slider' (per-entry, fixed)",
+    "import": "import { defineZoomSlider } from 'pkg/widgets/zoom-slider'; console.log(defineZoomSlider);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/paper-plane' (per-entry, fixed)",
+    "import": "import { definePaperPlane } from 'pkg/widgets/paper-plane'; console.log(definePaperPlane);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/bell-toggle' (per-entry, fixed)",
+    "import": "import { defineBellToggle } from 'pkg/widgets/bell-toggle'; console.log(defineBellToggle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tristate-check' (per-entry, fixed)",
+    "import": "import { defineTristateCheck } from 'pkg/widgets/tristate-check'; console.log(defineTristateCheck);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/effects/iris-reveal' (per-entry, fixed)",
     "import": "import { registerIrisReveal } from 'pkg/effects/iris-reveal'; console.log(registerIrisReveal);",
     "limit": 0

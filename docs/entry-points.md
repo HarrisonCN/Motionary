@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (353)
+## Widgets (361)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,14 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-elastic-string>` | `motionary/widgets/elastic-string` | `defineElasticString()` |
+| `<usa-merge-drops>` | `motionary/widgets/merge-drops` | `defineMergeDrops()` |
+| `<usa-jelly-cube>` | `motionary/widgets/jelly-cube` | `defineJellyCube()` |
+| `<usa-scrub-wave>` | `motionary/widgets/scrub-wave` | `defineScrubWave()` |
+| `<usa-zoom-slider>` | `motionary/widgets/zoom-slider` | `defineZoomSlider()` |
+| `<usa-paper-plane>` | `motionary/widgets/paper-plane` | `definePaperPlane()` |
+| `<usa-bell-toggle>` | `motionary/widgets/bell-toggle` | `defineBellToggle()` |
+| `<usa-tristate-check>` | `motionary/widgets/tristate-check` | `defineTristateCheck()` |
 | `<usa-ink-switch>` | `motionary/widgets/ink-switch` | `defineInkSwitch()` |
 | `<usa-bloom-toggle>` | `motionary/widgets/bloom-toggle` | `defineBloomToggle()` |
 | `<usa-rocker-switch>` | `motionary/widgets/rocker-switch` | `defineRockerSwitch()` |

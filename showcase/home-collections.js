@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -13,6 +13,7 @@
 import { components as springs } from './catalog/springs.js';
 import { components as inspired } from './catalog/inspired.js';
 import { components as guanmo } from './catalog/guanmo.js';
+import { components as guanmoMore } from './catalog/guanmo-more.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -39,6 +40,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'guanmo-more', since: '17.23', page: './guanmo-more.html',
+    title: { en: 'More UI Moments by Guanmo', zh: '观默 UI Moments · 续' },
+    blurb: { en: 'Eight more interactions rebuilt from 观默 (@guanmo_ai)\'s UI Moments gallery on X: an elastic string, merging drops, a jelly cube, a waveform scrubber, a zoom slider, a paper plane send button, a bell toggle and a select-all checkbox. Every card credits the gallery.', zh: '再复刻观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集里的八个交互：弹性琴弦、融合水滴、果冻方块、音波拖动条、缩放滑块、纸飞机发送、铃铛开关和全选复选框；每张卡片都注明了出处。' },
+    items: pick(guanmoMore, 'elastic-string merge-drops jelly-cube scrub-wave zoom-slider paper-plane bell-toggle tristate-check'),
+    total: guanmoMore.length,
+  },
   {
     id: 'guanmo', since: '17.22', page: './guanmo.html',
     title: { en: 'UI Moments by Guanmo', zh: '观默 UI Moments' },
@@ -204,7 +212,7 @@ const STR = {
 };
 
 /** Demos that need more room than one grid column. */
-const WIDE = new Set(['leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
+const WIDE = new Set(['elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
 
 const LOOK_PICKS = ['solid-indigo', 'glass-ocean', 'neon-midnight', 'paper-amber', 'brutal-coral', 'terminal-forest', 'gradient-sunset', 'soft-rose', 'clay-cherry', 'neumorph-cobalt', 'retro-teal', 'synth-velvet', 'luxe-sand', 'editorial-olive', 'sketch-plum', 'pill-aurora'];
 
