@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.22.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 444 animated Web Components (91 core, 353 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.23.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 452 animated Web Components (91 core, 361 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,86 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/elastic-string": {
+      "import": {
+        "types": "./dist/widgets/elastic-string.d.ts",
+        "default": "./dist/widgets/elastic-string.js"
+      },
+      "require": {
+        "types": "./dist/widgets/elastic-string.d.cts",
+        "default": "./dist/widgets/elastic-string.cjs"
+      }
+    },
+    "./widgets/merge-drops": {
+      "import": {
+        "types": "./dist/widgets/merge-drops.d.ts",
+        "default": "./dist/widgets/merge-drops.js"
+      },
+      "require": {
+        "types": "./dist/widgets/merge-drops.d.cts",
+        "default": "./dist/widgets/merge-drops.cjs"
+      }
+    },
+    "./widgets/jelly-cube": {
+      "import": {
+        "types": "./dist/widgets/jelly-cube.d.ts",
+        "default": "./dist/widgets/jelly-cube.js"
+      },
+      "require": {
+        "types": "./dist/widgets/jelly-cube.d.cts",
+        "default": "./dist/widgets/jelly-cube.cjs"
+      }
+    },
+    "./widgets/scrub-wave": {
+      "import": {
+        "types": "./dist/widgets/scrub-wave.d.ts",
+        "default": "./dist/widgets/scrub-wave.js"
+      },
+      "require": {
+        "types": "./dist/widgets/scrub-wave.d.cts",
+        "default": "./dist/widgets/scrub-wave.cjs"
+      }
+    },
+    "./widgets/zoom-slider": {
+      "import": {
+        "types": "./dist/widgets/zoom-slider.d.ts",
+        "default": "./dist/widgets/zoom-slider.js"
+      },
+      "require": {
+        "types": "./dist/widgets/zoom-slider.d.cts",
+        "default": "./dist/widgets/zoom-slider.cjs"
+      }
+    },
+    "./widgets/paper-plane": {
+      "import": {
+        "types": "./dist/widgets/paper-plane.d.ts",
+        "default": "./dist/widgets/paper-plane.js"
+      },
+      "require": {
+        "types": "./dist/widgets/paper-plane.d.cts",
+        "default": "./dist/widgets/paper-plane.cjs"
+      }
+    },
+    "./widgets/bell-toggle": {
+      "import": {
+        "types": "./dist/widgets/bell-toggle.d.ts",
+        "default": "./dist/widgets/bell-toggle.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bell-toggle.d.cts",
+        "default": "./dist/widgets/bell-toggle.cjs"
+      }
+    },
+    "./widgets/tristate-check": {
+      "import": {
+        "types": "./dist/widgets/tristate-check.d.ts",
+        "default": "./dist/widgets/tristate-check.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tristate-check.d.cts",
+        "default": "./dist/widgets/tristate-check.cjs"
       }
     },
     "./widgets/ink-switch": {

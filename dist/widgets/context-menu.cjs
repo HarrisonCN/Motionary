@@ -5,4 +5,4 @@ var widgets_contextMenu = require('../chunks/context-menu-BxSXxQOQ.cjs');
 
 
 exports.defineContextMenu = widgets_contextMenu.defineContextMenu;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/context-menu.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/context-menu.cjs.map

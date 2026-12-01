@@ -10,6 +10,7 @@ import { components as instruments } from './catalog/instruments.js';
 import { components as springs } from './catalog/springs.js';
 import { components as inspired } from './catalog/inspired.js';
 import { components as guanmo } from './catalog/guanmo.js';
+import { components as guanmoMore } from './catalog/guanmo-more.js';
 import { components as snap } from './catalog/snap.js';
 import { components as force } from './catalog/force.js';
 import { components as fling } from './catalog/fling.js';
@@ -37,7 +38,7 @@ const GLYPHS = { carousel: '🎠', 'tab-bar': '⇆', disclosure: '▾', stories:
 const svelte = (esm, html) => `<script>\n  ${esm.split('\n/*')[0].trim().replace(/\n/g, '\n  ')}\n</script>\n\n${html}`;
 
 /** The 17.4–17.17 release catalogs, newest first (each is also a tab of the home page Collections). */
-export const RELEASE_COMPONENTS = [...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
+export const RELEASE_COMPONENTS = [...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
 
 export const COMPONENT_ITEMS = [...widgets, ...instruments, ...RELEASE_COMPONENTS].map((c) => {
   const s = componentSnippets(c);

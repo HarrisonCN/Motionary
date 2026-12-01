@@ -576,4 +576,4 @@ exports.templateInfo = templateInfo;
 exports.templateIntegrity = templateIntegrity;
 exports.uninstallTemplate = uninstallTemplate;
 exports.verifyTemplate = verifyTemplate;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/components/studio-templates.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/components/studio-templates.cjs.map

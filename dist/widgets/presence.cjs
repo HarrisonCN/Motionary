@@ -5,4 +5,4 @@ var widgets_presence = require('../chunks/presence-TtKBSV7p.cjs');
 
 
 exports.definePresence = widgets_presence.definePresence;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/presence.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/presence.cjs.map

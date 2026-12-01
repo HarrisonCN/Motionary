@@ -11,4 +11,4 @@ function registerFocusReveal() {
 }
 
 export { effect, registerFocusReveal as register, registerFocusReveal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/effects/focus-reveal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/focus-reveal.js.map

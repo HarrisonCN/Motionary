@@ -182,6 +182,14 @@ import { defineTideProgress, type UsaTideProgressElement } from './tide-progress
 import { definePebbleRating, type UsaPebbleRatingElement } from './pebble-rating';
 import { defineDominoRow, type UsaDominoRowElement } from './domino-row';
 import { defineFlipCoin, type UsaFlipCoinElement } from './flip-coin';
+import { defineElasticString, type UsaElasticStringElement } from './elastic-string';
+import { defineMergeDrops, type UsaMergeDropsElement } from './merge-drops';
+import { defineJellyCube, type UsaJellyCubeElement } from './jelly-cube';
+import { defineScrubWave, type UsaScrubWaveElement } from './scrub-wave';
+import { defineZoomSlider, type UsaZoomSliderElement } from './zoom-slider';
+import { definePaperPlane, type UsaPaperPlaneElement } from './paper-plane';
+import { defineBellToggle, type UsaBellToggleElement } from './bell-toggle';
+import { defineTristateCheck, type UsaTristateCheckElement } from './tristate-check';
 import { defineScatterField, type UsaScatterFieldElement } from './scatter-field';
 import { defineSquishStepper, type UsaSquishStepperElement } from './squish-stepper';
 import { defineAnalogStick, type UsaAnalogStickElement } from './analog-stick';
@@ -544,6 +552,15 @@ export { definePebbleRating, type UsaPebbleRatingElement };
 export { defineDominoRow, type UsaDominoRowElement };
 export { defineFlipCoin, type UsaFlipCoinElement };
 export { coverRadius, splashes, petalPose, leafTurn, tideLevel, wavePath, slosh, cairn, stepRating, dominoLean, dominoRest, dominoDelay, coinRotation, coinSide, parseSide, type CoinSide } from './moments-kit-22';
+export { defineElasticString, type UsaElasticStringElement };
+export { defineMergeDrops, type UsaMergeDropsElement };
+export { defineJellyCube, type UsaJellyCubeElement };
+export { defineScrubWave, type UsaScrubWaveElement };
+export { defineZoomSlider, type UsaZoomSliderElement };
+export { definePaperPlane, type UsaPaperPlaneElement };
+export { defineBellToggle, type UsaBellToggleElement };
+export { defineTristateCheck, type UsaTristateCheckElement };
+export { pluckBend, stringPath, swingPath, stringSwing, stringFreq, mergedRadius, dropPull, dropsMerge, jellyStretch, jellyTransform, jellyLeash, wavePeaks, parsePeaks, clockTime, swell, tickLift, zoomText, planeFlight, bellSwing, bellBadge, groupState, pressParent, markPoints, type PlaneState } from './moments-kit-23';
 export { ASCII_RAMP, ASCII_SCENES, PRINT_TAIL_ROWS, parseRamp, charFor, asciiRows, hash01, sceneLuma, printState, printHead, asciiFrame, pixelLuma, bayerMatrix, bayerAt, ditherPick, DITHER_COLORS, DITHER_SHAPES, parseColorList, parseRgb, gradientAt, GLOW_STATES, GLOW_COLORS, parseGlowState, envelope, glowLook, readProgress, sectionInView, percentText, slideFocus, dotGrow, nearestIndex, fillLabel, type AsciiScene, type GlowState } from './inspired-kit-21';
 export { defineScatterField, type UsaScatterFieldElement };
 export { scatterColumns, repelOffset, shockKick, settleStep, bodyAtRest, scatterTilt, SCATTER_MAX_COLUMNS, type ForceBody } from './force-kit-21';
@@ -834,6 +851,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.23': { 'usa-elastic-string': defineElasticString, 'usa-merge-drops': defineMergeDrops, 'usa-jelly-cube': defineJellyCube, 'usa-scrub-wave': defineScrubWave, 'usa-zoom-slider': defineZoomSlider, 'usa-paper-plane': definePaperPlane, 'usa-bell-toggle': defineBellToggle, 'usa-tristate-check': defineTristateCheck },
   '17.22': { 'usa-ink-switch': defineInkSwitch, 'usa-bloom-toggle': defineBloomToggle, 'usa-rocker-switch': defineRockerSwitch, 'usa-leaf-tabs': defineLeafTabs, 'usa-tide-progress': defineTideProgress, 'usa-pebble-rating': definePebbleRating, 'usa-domino-row': defineDominoRow, 'usa-flip-coin': defineFlipCoin },
   '17.21': { 'usa-scatter-field': defineScatterField, 'usa-ascii-print': defineAsciiPrint, 'usa-dither-gradient': defineDitherGradient, 'usa-flashlight-tabs': defineFlashlightTabs, 'usa-edge-glow': defineEdgeGlow, 'usa-contents-island': defineContentsIsland, 'usa-stretch-dots': defineStretchDots },
   '17.20': { 'usa-fling-ruler': defineFlingRuler, 'usa-fling-dial': defineFlingDial, 'usa-spring-grid': defineSpringGrid, 'usa-chat-head': defineChatHead, 'usa-fling-tabs': defineFlingTabs, 'usa-swing-sign': defineSwingSign },
@@ -1225,6 +1243,22 @@ declare global {
     'mo-domino-row': UsaDominoRowElement;
     'usa-flip-coin': UsaFlipCoinElement;
     'mo-flip-coin': UsaFlipCoinElement;
+    'usa-elastic-string': UsaElasticStringElement;
+    'mo-elastic-string': UsaElasticStringElement;
+    'usa-merge-drops': UsaMergeDropsElement;
+    'mo-merge-drops': UsaMergeDropsElement;
+    'usa-jelly-cube': UsaJellyCubeElement;
+    'mo-jelly-cube': UsaJellyCubeElement;
+    'usa-scrub-wave': UsaScrubWaveElement;
+    'mo-scrub-wave': UsaScrubWaveElement;
+    'usa-zoom-slider': UsaZoomSliderElement;
+    'mo-zoom-slider': UsaZoomSliderElement;
+    'usa-paper-plane': UsaPaperPlaneElement;
+    'mo-paper-plane': UsaPaperPlaneElement;
+    'usa-bell-toggle': UsaBellToggleElement;
+    'mo-bell-toggle': UsaBellToggleElement;
+    'usa-tristate-check': UsaTristateCheckElement;
+    'mo-tristate-check': UsaTristateCheckElement;
     'usa-scatter-field': UsaScatterFieldElement;
     'mo-scatter-field': UsaScatterFieldElement;
     'usa-lens-stack': UsaLensStackElement;
