@@ -91,4 +91,4 @@ function defineBulgeVolume(tag = 'usa-bulge-volume') {
 }
 
 export { defineBulgeVolume };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/bulge-volume.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/bulge-volume.js.map

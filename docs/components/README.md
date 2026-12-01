@@ -1,4 +1,4 @@
-# Motionary components (436)
+# Motionary components (444)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -40,6 +40,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-badge-wall>`](usa-badge-wall.md) — Badge wall
 - [`<mo-bar-chart>`](usa-bar-chart.md) — Animated bar chart
 - [`<mo-bg-generator>`](usa-bg-generator.md) — Background generator
+- [`<mo-bloom-toggle>`](usa-bloom-toggle.md) — Bloom toggle
 - [`<mo-bottom-sheet>`](usa-bottom-sheet.md) — Bottom sheet
 - [`<mo-bounce-button>`](usa-bounce-button.md) — Bounce button
 - [`<mo-breadcrumbs>`](usa-breadcrumbs.md) — Breadcrumbs (animated, collapsing)
@@ -74,6 +75,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-date-picker>`](usa-date-picker.md) — Date picker
 - [`<mo-delivery-tracker>`](usa-delivery-tracker.md) — Delivery tracker
 - [`<mo-dock>`](usa-dock.md) — macOS-style dock
+- [`<mo-domino-row>`](usa-domino-row.md) — Domino row
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
 - [`<mo-download-menu>`](usa-download-menu.md) — Download menu
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
@@ -93,6 +95,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-fling-marquee>`](usa-fling-marquee.md) — Fling marquee
 - [`<mo-fling-ruler>`](usa-fling-ruler.md) — Fling ruler
 - [`<mo-fling-tabs>`](usa-fling-tabs.md) — Fling tabs
+- [`<mo-flip-coin>`](usa-flip-coin.md) — Flip coin
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
@@ -117,12 +120,14 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-hydrate>`](usa-hydrate.md) — SSR hydration animation
 - [`<mo-icon-picker>`](usa-icon-picker.md) — Icon picker
 - [`<mo-infinity-loop>`](usa-infinity-loop.md) — Infinity loop
+- [`<mo-ink-switch>`](usa-ink-switch.md) — Ink switch
 - [`<mo-inline-edit>`](usa-inline-edit.md) — Inline edit
 - [`<mo-install-button>`](usa-install-button.md) — Install button
 - [`<mo-jelly-button>`](usa-jelly-button.md) — Jelly button
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
 - [`<mo-kpi>`](usa-kpi.md) — KPI card
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
+- [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
 - [`<mo-liquid-nav>`](usa-liquid-nav.md) — Liquid nav
 - [`<mo-location-card>`](usa-location-card.md) — Location card
 - [`<mo-lottie>`](usa-lottie.md) — Lottie player
@@ -165,6 +170,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-particle-icon>`](usa-particle-icon.md) — Morphing particle icon
 - [`<mo-password>`](usa-password.md) — Private password field
 - [`<mo-pause-all>`](usa-pause-all.md) — Pause all motion
+- [`<mo-pebble-rating>`](usa-pebble-rating.md) — Pebble rating
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
@@ -188,6 +194,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-retro-button>`](usa-retro-button.md) — Retro buttons
 - [`<mo-ride-status>`](usa-ride-status.md) — Ride status
 - [`<mo-rive>`](usa-rive.md) — Rive player (official runtime) · Requires: @rive-app/canvas
+- [`<mo-rocker-switch>`](usa-rocker-switch.md) — Rocker switch
 - [`<mo-route-sparkline>`](usa-route-sparkline.md) — Route sparkline
 - [`<mo-scatter-field>`](usa-scatter-field.md) — Scatter field
 - [`<mo-scene>`](usa-scene.md) — Cinematic scene
@@ -247,6 +254,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-theme-surface>`](usa-theme-surface.md) — Theme surface
 - [`<mo-theme-switcher>`](usa-theme-switcher.md) — Theme switcher
 - [`<mo-three-dot-bounce>`](usa-three-dot-bounce.md) — Three dot bounce
+- [`<mo-tide-progress>`](usa-tide-progress.md) — Tide progress
 - [`<mo-tile-relay>`](usa-tile-relay.md) — Tile relay
 - [`<mo-time-picker>`](usa-time-picker.md) — Time picker
 - [`<mo-tip>`](usa-tip.md) — Tooltip / popover 2.0

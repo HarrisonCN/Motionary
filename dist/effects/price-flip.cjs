@@ -15,4 +15,4 @@ function registerPriceFlip() {
 exports.effect = effect;
 exports.register = registerPriceFlip;
 exports.registerPriceFlip = registerPriceFlip;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/price-flip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/effects/price-flip.cjs.map

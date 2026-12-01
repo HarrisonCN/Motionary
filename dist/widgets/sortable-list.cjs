@@ -5,4 +5,4 @@ var widgets_sortableList = require('../chunks/sortable-list-BjY8GjwS.cjs');
 
 
 exports.defineSortableList = widgets_sortableList.defineSortableList;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/sortable-list.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/sortable-list.cjs.map

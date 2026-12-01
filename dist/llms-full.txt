@@ -1,4 +1,4 @@
-# Motionary 17.21.0 — full component reference
+# Motionary 17.22.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -916,6 +916,19 @@ Soft colour blobs that slowly morph and drift — a fluid gradient backdrop.
 
 ```html
 <usa-blobs colors="#7c5cff,#22d3ee,#f472b6">…</usa-blobs>
+```
+
+### <mo-bloom-toggle> (legacy <usa-bloom-toggle>) — Bloom toggle
+
+A toggle shaped like a bud whose petals unfold one after another round the centre and take on their colour, then fold back into a green bud.
+
+- Import: `import { defineBloomToggle } from 'motionary/components/widgets'; defineBloomToggle();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `checked`, `petals`, `label`, `hide-label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-bloom-toggle label="Bloom"></mo-bloom-toggle>
 ```
 
 ### <mo-border-beam> (legacy <usa-border-beam>) — Border beam
@@ -1864,6 +1877,19 @@ A gradient in only the colours you list, blended by an ordered (Bayer) dither of
 </usa-dock>
 ```
 
+### <mo-domino-row> (legacy <usa-domino-row>) — Domino row
+
+A button with a row of dominoes: press it and they knock each other down along the row until the last lies flat; press again and they stand back up.
+
+- Import: `import { defineDominoRow } from 'motionary/components/widgets'; defineDominoRow();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `pressed`, `count`, `label`, `done-label`, `disabled`, `feel`, `haptics`
+- Events: `usa:complete`, `usa:change`
+
+```html
+<mo-domino-row label="Run" done-label="Done"></mo-domino-row>
+```
+
 ### <mo-donut-chart> (legacy <usa-donut-chart>) — Donut chart
 
 Slices draw in one after another and the total counts up; the legend is real buttons.
@@ -2357,6 +2383,20 @@ Tabs whose panels you swipe between: the pill under the tab names follows the sw
 
 ```html
 <mo-fling-tabs label="Sections"><div data-tab="Overview"><p>Swipe the panel sideways, or tap a tab.</p></div><div data-tab="Specs"><p>The pill stretches between two tabs while you swipe.</p><p>And the height eases to fit.</p></div><div data-tab="Reviews"><p>Past the last tab the panel resists like rubber.</p></div></mo-fling-tabs>
+```
+
+### <mo-flip-coin> (legacy <usa-flip-coin>) — Flip coin
+
+A coin you toss: it flies up spinning, comes down, squashes a little as it lands and settles on heads or tails at random; the side is announced.
+
+- Import: `import { defineFlipCoin } from 'motionary/components/widgets'; defineFlipCoin();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `heads`, `tails`, `heads-label`, `tails-label`, `label`, `disabled`, `haptics`
+- Events: `usa:flip`
+- Methods: `toss()`
+
+```html
+<mo-flip-coin heads="正" tails="反" heads-label="正面" tails-label="反面" label="抛硬币"></mo-flip-coin>
 ```
 
 ### <mo-fluid-type> (legacy <usa-fluid-type>) — Fluid type
@@ -3068,6 +3108,19 @@ Two colors of particles advect through a pointer-stirred flow field.
 <mo-ink-flow animated></mo-ink-flow>
 ```
 
+### <mo-ink-switch> (legacy <usa-ink-switch>) — Ink switch
+
+A switch that fills with ink: a drop lands where the thumb goes and spreads across the track, flicking droplets out behind it; turned off, the ink drains back into the thumb.
+
+- Import: `import { defineInkSwitch } from 'motionary/components/widgets'; defineInkSwitch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `checked`, `label`, `hide-label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-ink-switch label="Dark ink"></mo-ink-switch>
+```
+
 ### <mo-inline-edit> (legacy <usa-inline-edit>) — Inline edit
 
 Text that turns into a field when pressed; Enter saves with a flash, Escape puts it back.
@@ -3226,6 +3279,19 @@ A keyboard-navigable tree for JSON; branches open with a soft slide and long dat
   <li data-score="760">Grace</li>
 </usa-leaderboard>
 <script>addEventListener('DOMContentLoaded', () => { const board = document.querySelector('usa-leaderboard'); board.setScore('Grace', 1000); });</script>
+```
+
+### <mo-leaf-tabs> (legacy <usa-leaf-tabs>) — Leaf tabs
+
+Tabs whose panels turn like book pages: a later tab folds the current page away to the left before the next swings down, an earlier one turns back.
+
+- Import: `import { defineLeafTabs } from 'motionary/components/widgets'; defineLeafTabs();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `index`, `label`, `duration`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-leaf-tabs label="Chapters"><div data-tab="One"><p>The first page.</p></div><div data-tab="Two"><p>Turned like a leaf.</p></div><div data-tab="Three"><p>And back again.</p></div></mo-leaf-tabs>
 ```
 
 ### <mo-lens-stack> (legacy <usa-lens-stack>) — Lens assembly
@@ -4402,6 +4468,19 @@ Things that ride an SVG path on scroll, in view, on hover or in a loop, turning 
 <usa-pause-all></usa-pause-all>
 ```
 
+### <mo-pebble-rating> (legacy <usa-pebble-rating>) — Pebble rating
+
+A rating built as a cairn: the stones up to the level you pick drop onto the stack one after another and settle; a lower level lifts the top ones off. A slider.
+
+- Import: `import { definePebbleRating } from 'motionary/components/widgets'; definePebbleRating();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `readonly`, `disabled`, `show-value`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-pebble-rating value="3" label="Calm" show-value></mo-pebble-rating>
+```
+
 ### <mo-perf-monitor> (legacy <usa-perf-monitor>) — Perf monitor
 
 9.6: a live performance overlay for motion work — FPS with a sparkline, active Motionary animations, frame-loop callbacks, long tasks and the shared clock — flagging jank.
@@ -5042,6 +5121,19 @@ defineRive(); // registers <usa-rive> — after the prerequisites
 
 ```html
 <usa-rive src="/anim/icon.riv" state-machine="State Machine 1" autoplay label="Icon"></usa-rive>
+```
+
+### <mo-rocker-switch> (legacy <usa-rocker-switch>) — Rocker switch
+
+A rocker like the power switch on a power strip: the paddle tips about its middle, the pressed half sinking in, and a small light comes on.
+
+- Import: `import { defineRockerSwitch } from 'motionary/components/widgets'; defineRockerSwitch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `checked`, `on-label`, `off-label`, `label`, `hide-label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-rocker-switch label="Power"></mo-rocker-switch>
 ```
 
 ### <mo-route-sparkline> (legacy <usa-route-sparkline>) — Route sparkline
@@ -6703,6 +6795,19 @@ Three dots hop in turn, the classic typing indicator.
 
 ```html
 <mo-three-dot-bounce></mo-three-dot-bounce>
+```
+
+### <mo-tide-progress> (legacy <usa-tide-progress>) — Tide progress
+
+A progress flask filled with water: the level rises on a spring, the surface rolls in two waves and a quick jump makes it slosh. A real progressbar; a bar shape too.
+
+- Import: `import { defineTideProgress } from 'motionary/components/widgets'; defineTideProgress();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `max`, `shape`, `label`, `hide-value`
+- Events: `usa:complete`
+
+```html
+<mo-tide-progress value="62" label="Upload"></mo-tide-progress>
 ```
 
 ### <mo-tile-relay> (legacy <usa-tile-relay>) — Tile relay

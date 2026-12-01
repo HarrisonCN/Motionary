@@ -1587,6 +1587,110 @@
  },
  {
   "kind": "widget",
+  "name": "ink-switch",
+  "entry": "motionary/widgets/ink-switch",
+  "src": "src/entries/widgets/ink-switch.ts",
+  "tag": "usa-ink-switch",
+  "define": "defineInkSwitch",
+  "types": [
+   "UsaInkSwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/ink-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "bloom-toggle",
+  "entry": "motionary/widgets/bloom-toggle",
+  "src": "src/entries/widgets/bloom-toggle.ts",
+  "tag": "usa-bloom-toggle",
+  "define": "defineBloomToggle",
+  "types": [
+   "UsaBloomToggleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bloom-toggle"
+ },
+ {
+  "kind": "widget",
+  "name": "rocker-switch",
+  "entry": "motionary/widgets/rocker-switch",
+  "src": "src/entries/widgets/rocker-switch.ts",
+  "tag": "usa-rocker-switch",
+  "define": "defineRockerSwitch",
+  "types": [
+   "UsaRockerSwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/rocker-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "leaf-tabs",
+  "entry": "motionary/widgets/leaf-tabs",
+  "src": "src/entries/widgets/leaf-tabs.ts",
+  "tag": "usa-leaf-tabs",
+  "define": "defineLeafTabs",
+  "types": [
+   "UsaLeafTabsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/leaf-tabs"
+ },
+ {
+  "kind": "widget",
+  "name": "tide-progress",
+  "entry": "motionary/widgets/tide-progress",
+  "src": "src/entries/widgets/tide-progress.ts",
+  "tag": "usa-tide-progress",
+  "define": "defineTideProgress",
+  "types": [
+   "UsaTideProgressElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tide-progress"
+ },
+ {
+  "kind": "widget",
+  "name": "pebble-rating",
+  "entry": "motionary/widgets/pebble-rating",
+  "src": "src/entries/widgets/pebble-rating.ts",
+  "tag": "usa-pebble-rating",
+  "define": "definePebbleRating",
+  "types": [
+   "UsaPebbleRatingElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pebble-rating"
+ },
+ {
+  "kind": "widget",
+  "name": "domino-row",
+  "entry": "motionary/widgets/domino-row",
+  "src": "src/entries/widgets/domino-row.ts",
+  "tag": "usa-domino-row",
+  "define": "defineDominoRow",
+  "types": [
+   "UsaDominoRowElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/domino-row"
+ },
+ {
+  "kind": "widget",
+  "name": "flip-coin",
+  "entry": "motionary/widgets/flip-coin",
+  "src": "src/entries/widgets/flip-coin.ts",
+  "tag": "usa-flip-coin",
+  "define": "defineFlipCoin",
+  "types": [
+   "UsaFlipCoinElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/flip-coin"
+ },
+ {
+  "kind": "widget",
   "name": "scatter-field",
   "entry": "motionary/widgets/scatter-field",
   "src": "src/entries/widgets/scatter-field.ts",

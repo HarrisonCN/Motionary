@@ -1,2 +1,2 @@
 export { d as defineDonutChart } from '../chunks/donut-chart-DqIkkWMF.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/donut-chart.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/donut-chart.js.map

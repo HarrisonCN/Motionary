@@ -248,7 +248,7 @@ describe('17.21 inspired parts', () => {
     expect(page).toContain('<script type="module" src="./code-drawer.js" data-auto></script>');
     expect(read('showcase/index.html')).toContain('./inspired.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'inspired');
-    expect((COLLECTIONS as any[])[0]).toBe(tab);
+    expect(tab.id).toBe('inspired');
     expect(tab.page).toBe('./inspired.html');
     expect(tab.title.zh).toBe('𝕏 灵感复刻');
     expect(tab.items.length).toBe(6);

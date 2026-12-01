@@ -1,6 +1,6 @@
-# Motionary 17.21.0
+# Motionary 17.22.0
 
-> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 436 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
+> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 444 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
 Install: `npm i motionary` · CDN: https://unpkg.com/motionary@17/dist/components.umd.js (+ https://unpkg.com/motionary@17/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
@@ -60,6 +60,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-bezier-lab>` (legacy `<usa-bezier-lab>`; motionary/components/widgets): Drag control handles or edit native ranges; replay CSS timing with x inversion.
 - `<mo-bg-generator>` (legacy `<usa-bg-generator>`; motionary/components/widgets): 9.3: a background generator — pick a palette and a style (mesh gradient, grain, stripes, dots), shuffle the seed and copy the CSS.
 - `<mo-blobs>` (legacy `<usa-blobs>`; motionary/components/background): Soft colour blobs that slowly morph and drift — a fluid gradient backdrop.
+- `<mo-bloom-toggle>` (legacy `<usa-bloom-toggle>`; motionary/components/widgets): A toggle shaped like a bud whose petals unfold one after another round the centre and take on their colour, then fold back into a green bud.
 - `<mo-border-beam>` (legacy `<usa-border-beam>`; motionary/components/widgets): A beam of light that runs around a card's border, with an optional glow.
 - `<mo-bottom-sheet>` (legacy `<usa-bottom-sheet>`; motionary/components/ui): A draggable sheet with snap points, inertia and drag-down-to-dismiss — the iOS / Android pattern for web and Windows web-view apps.
 - `<mo-bounce-button>` (legacy `<usa-bounce-button>`; motionary/components/widgets): An arrow that hops in its direction on press.
@@ -122,6 +123,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-distort>` (legacy `<usa-distort>`; motionary/components/webgl): The image bulges and splits into RGB around the pointer. Without WebGL (or a cross-origin image without CORS) it falls back to a gentle CSS zoom.
 - `<mo-dither-gradient>` (legacy `<usa-dither-gradient>`; motionary/components/widgets): A gradient in only the colours you list, blended by an ordered (Bayer) dither of chunky pixels like 1-bit game art, drifting slowly. A background for cards and 
 - `<mo-dock>` (legacy `<usa-dock>`; motionary/components/widgets): 6.6: items magnify with a smooth cosine falloff as the pointer moves along the dock, neighbours make room, labels pop above the hovered item and a click bounces
+- `<mo-domino-row>` (legacy `<usa-domino-row>`; motionary/components/widgets): A button with a row of dominoes: press it and they knock each other down along the row until the last lies flat; press again and they stand back up.
 - `<mo-donut-chart>` (legacy `<usa-donut-chart>`; motionary/components/widgets): Slices draw in one after another and the total counts up; the legend is real buttons.
 - `<mo-dot-network>` (legacy `<usa-dot-network>`; motionary/components/background): A dot grid that swells and links up with lines around the pointer.
 - `<mo-dot-plot>` (legacy `<usa-dot-plot>`; motionary/components/widgets): A dot per item on a shared scale, or a dumbbell joining two series to show the gap.
@@ -156,6 +158,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-fling-marquee>` (legacy `<usa-fling-marquee>`; motionary/components/widgets): A marquee you can grab and fling: it keeps the flick's momentum, then eases back to its cruise speed with no seam. Slows under the pointer, with a pause button.
 - `<mo-fling-ruler>` (legacy `<usa-fling-ruler>`; motionary/components/widgets): A ruler you fling under a fixed needle to pick a value, as health apps pick a weight: it coasts with the flick's speed, stretches past the ends and snaps to the
 - `<mo-fling-tabs>` (legacy `<usa-fling-tabs>`; motionary/components/widgets): Tabs whose panels you swipe between: the pill under the tab names follows the swipe, stretching between two tabs, and the panel height eases to the next panel's
+- `<mo-flip-coin>` (legacy `<usa-flip-coin>`; motionary/components/widgets): A coin you toss: it flies up spinning, comes down, squashes a little as it lands and settles on heads or tails at random; the side is announced.
 - `<mo-fluid-type>` (legacy `<usa-fluid-type>`; motionary/components/widgets): Supplied text becomes a halftone vessel with a tilting liquid surface.
 - `<mo-form-stepper>` (legacy `<usa-form-stepper>`; motionary/components/widgets): Preserve original fields and FormData while validating steps and managing focus.
 - `<mo-fullpage>` (legacy `<usa-fullpage>`; motionary/components/page): Full-screen sections that snap one at a time, with keyboard paging, dot navigation and a usa:section event.
@@ -202,6 +205,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-infinite-scroll>` (legacy `<usa-infinite-scroll>`; motionary/components/widgets): Asks for the next page near the end, rises new items in and keeps a Load more button.
 - `<mo-infinity-loop>` (legacy `<usa-infinity-loop>`; motionary/components/widgets): A short stroke runs along a figure-eight track.
 - `<mo-ink-flow>` (legacy `<usa-ink-flow>`; motionary/components/widgets): Two colors of particles advect through a pointer-stirred flow field.
+- `<mo-ink-switch>` (legacy `<usa-ink-switch>`; motionary/components/widgets): A switch that fills with ink: a drop lands where the thumb goes and spreads across the track, flicking droplets out behind it; turned off, the ink drains back i
 - `<mo-inline-edit>` (legacy `<usa-inline-edit>`; motionary/components/widgets): Text that turns into a field when pressed; Enter saves with a flash, Escape puts it back.
 - `<mo-install-button>` (legacy `<usa-install-button>`; motionary/components/widgets): 10.1: one-click install snippet with npm / pnpm / yarn / bun / CDN tabs and a copy button that confirms with a check; `cdn` sets the URL of the CDN tab.
 - `<mo-iris-diaphragm>` (legacy `<usa-iris-diaphragm>`; motionary/components/widgets; requires motionary/runtime/spatial-instruments): Pivot nine overlapping blades to vary the opening.
@@ -211,6 +215,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-keyframe-editor>` (legacy `<usa-keyframe-editor>`; motionary/components/widgets): 6.9: a compact timeline for <usa-player> JSON — drag a bar to move a track, drag its edge to resize, scrub the playhead or press play; exports format use-scroll
 - `<mo-kpi>` (legacy `<usa-kpi>`; motionary/components/widgets): 7.2: the value counts up keeping prefix, suffix and decimals ("$12.4k", "98.2%"), the delta chip slides in with an arrow coloured by sign, and an optional trend
 - `<mo-leaderboard>` (legacy `<usa-leaderboard>`; motionary/components/widgets): 7.5: a ranked list — when scores change, rows glide to their new rank, climbers flash green with ▲n and fallers red with ▼n, scores roll and the top three get m
+- `<mo-leaf-tabs>` (legacy `<usa-leaf-tabs>`; motionary/components/widgets): Tabs whose panels turn like book pages: a later tab folds the current page away to the left before the next swings down, an earlier one turns back.
 - `<mo-lens-stack>` (legacy `<usa-lens-stack>`; motionary/components/widgets; requires motionary/runtime/spatial-instruments): Separate seven coaxial lens sections with a horizontal drag.
 - `<mo-letter-swap>` (legacy `<usa-letter-swap>`; motionary/components/widgets): Each letter rolls up and is replaced by itself on hover, one after another; screen readers get the word once.
 - `<mo-lightbox>` (legacy `<usa-lightbox>`; motionary/components/widgets): Thumbnails that grow into a full-screen dialog; arrows, swipe, zoom and pan, and the picture shrinks back on close.
@@ -288,6 +293,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-password>` (legacy `<usa-password>`; motionary/components/widgets): Reveal and hide without losing the selection; no secret values in custom events.
 - `<mo-path-motion>` (legacy `<usa-path-motion>`; motionary/components/widgets): Things that ride an SVG path on scroll, in view, on hover or in a loop, turning with it and drawing the trail.
 - `<mo-pause-all>` (legacy `<usa-pause-all>`; motionary/components/widgets): 9.5: one button that pauses all motion on the page (WCAG 2.2.2) — Motionary’s shared clock, every CSS / Web animation and autoplaying media — and resumes it aga
+- `<mo-pebble-rating>` (legacy `<usa-pebble-rating>`; motionary/components/widgets): A rating built as a cairn: the stones up to the level you pick drop onto the stack one after another and settle; a lower level lifts the top ones off. A slider.
 - `<mo-perf-monitor>` (legacy `<usa-perf-monitor>`; motionary/components/widgets): 9.6: a live performance overlay for motion work — FPS with a sparkline, active Motionary animations, frame-loop callbacks, long tasks and the shared clock — fla
 - `<mo-physics-playground>` (legacy `<usa-physics-playground>`; motionary/components/widgets; requires motionary/runtime/physics + motionary/runtime/format-scene): 10.7: a 2D rigid-body sandbox on Motionary’s own physics engine — circles, boxes and polygons, friction, restitution, constraints, sleeping — loaded from a vers
 - `<mo-pinch-zoom>` (legacy `<usa-pinch-zoom>`; motionary/components/gesture): Pinch with two fingers or Ctrl + wheel / trackpad pinch, pan while zoomed, double-tap to toggle; scale and position spring back inside the bounds.
@@ -329,6 +335,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-ripple>` (legacy `<usa-ripple>`; motionary/components/interaction): Ink ripple from the pointer — or from the centre for Space/Enter — on any button, list item or card.
 - `<mo-ripple-grid>` (legacy `<usa-ripple-grid>`; motionary/components/widgets): A dot grid where a click sends a ring of light outward; can ripple on its own.
 - `<mo-rive>` (legacy `<usa-rive>`; motionary/components/widgets; requires @rive-app/canvas): 10.6: plays Rive (.riv) files — artboards, animations and state machines with inputs — through the official Rive runtime @rive-app/canvas, an optional peer depe
+- `<mo-rocker-switch>` (legacy `<usa-rocker-switch>`; motionary/components/widgets): A rocker like the power switch on a power strip: the paddle tips about its middle, the pressed half sinking in, and a small light comes on.
 - `<mo-route-sparkline>` (legacy `<usa-route-sparkline>`; motionary/components/widgets): A supplied route or metric curve with an action button.
 - `<mo-route-transition>` (legacy `<usa-route-transition>`; motionary/components/widgets): 10.3: View Transitions 2.0 — link clicks swap the container’s content with the target page (fetched) or an inline <template data-route>, animated with the View 
 - `<mo-scatter-field>` (legacy `<usa-scatter-field>`; motionary/components/widgets): A grid of icons that flee the pointer as it passes, like filings fleeing a magnet, and burst outward from a tap; every item springs back home with a soft oversh
@@ -438,6 +445,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-theme-surface>` (legacy `<usa-theme-surface>`; motionary/components/widgets): 8.6: a themeable card that follows the nearest theme — light, dark, neon (pulsing glow edge), glass (frosted backdrop with a sheen) or soft neumorphic relief — 
 - `<mo-theme-switcher>` (legacy `<usa-theme-switcher>`; motionary/components/widgets): 8.6: a segmented switcher for the 8.6 theme system — light, dark, neon, glass and soft (neumorphism); a pill slides under the active option and the page change 
 - `<mo-three-dot-bounce>` (legacy `<usa-three-dot-bounce>`; motionary/components/widgets): Three dots hop in turn, the classic typing indicator.
+- `<mo-tide-progress>` (legacy `<usa-tide-progress>`; motionary/components/widgets): A progress flask filled with water: the level rises on a spring, the surface rolls in two waves and a quick jump makes it slosh. A real progressbar; a bar shape
 - `<mo-tile-relay>` (legacy `<usa-tile-relay>`; motionary/components/widgets): A highlight is handed from tile to tile around a small grid; pure CSS, paused off screen.
 - `<mo-tilt>` (legacy `<usa-tilt>`; motionary/components/interaction): Tilts toward the pointer in 3D with an optional glare; exposes --usa-tilt-x/y for parallax layers inside.
 - `<mo-time-picker>` (legacy `<usa-time-picker>`; motionary/components/widgets): Hour and minute spin buttons with step snapping, typed digits and an optional AM / PM switch.

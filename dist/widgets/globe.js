@@ -1,2 +1,2 @@
 export { d as defineGlobe } from '../chunks/globe-DeVOrHZ2.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/globe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/globe.js.map

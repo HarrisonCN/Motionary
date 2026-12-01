@@ -11,4 +11,4 @@ function registerDataDecode() {
 }
 
 export { effect, registerDataDecode as register, registerDataDecode };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/effects/data-decode.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/effects/data-decode.js.map

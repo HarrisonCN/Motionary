@@ -218,4 +218,4 @@ function defineLightbox(tag = 'usa-lightbox') {
 }
 
 exports.defineLightbox = defineLightbox;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/widgets/lightbox.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/lightbox.cjs.map

@@ -228,4 +228,4 @@ exports.sampleFrames = sampleFrames;
 exports.serializeStudioProject = serializeStudioProject;
 exports.springBezier = springBezier;
 exports.springParams = springParams;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.21.0/dist/chunks/project-B3_LiPss.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/project-B3_LiPss.cjs.map
