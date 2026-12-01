@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
-var toyFace = require('../chunks/toy-face-DPXAfhv4.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 function defineMochiJump(tag = 'usa-mochi-jump') {
     const ctor = base.defineElement(tag, (Base) => class MochiJump extends Base {
@@ -58,15 +59,15 @@ function defineMochiJump(tag = 'usa-mochi-jump') {
                     return;
                 stopLoop();
                 loop = base.onFrame((t) => {
-                    const c = toyKit24.mochiCharge(t - charging, full);
-                    const k = toyKit24.squash(c * 0.8);
+                    const c = toyKit24$1.mochiCharge(t - charging, full);
+                    const k = toyKit24$1.squash(c * 0.8);
                     pose(0, k.sx, k.sy);
                     meter.style.setProperty('--charge', String(c));
                 }, this);
             };
             const launch = (power) => {
                 const p = Math.min(1, Math.max(0, power));
-                const height = toyKit24.jumpHeight(p, max);
+                const height = toyKit24$1.jumpHeight(p, max);
                 charging = 0;
                 stopLoop();
                 meter.style.setProperty('--charge', '0');
@@ -83,7 +84,7 @@ function defineMochiJump(tag = 'usa-mochi-jump') {
                 loop = base.onFrame((t) => {
                     if (!t0)
                         t0 = t;
-                    const s = toyKit24.mochiHop(t - t0, height);
+                    const s = toyKit24$1.mochiHop(t - t0, height);
                     pose(s.y, s.sx, s.sy);
                     if (!touched && s.y === 0 && t - t0 > 30) {
                         touched = true;
@@ -101,7 +102,7 @@ function defineMochiJump(tag = 'usa-mochi-jump') {
             const release = () => {
                 if (!charging)
                     return;
-                launch(toyKit24.mochiCharge(performance.now() - charging, full));
+                launch(toyKit24$1.mochiCharge(performance.now() - charging, full));
             };
             const cancel = () => {
                 if (!charging)
@@ -164,4 +165,4 @@ function defineMochiJump(tag = 'usa-mochi-jump') {
 }
 
 exports.defineMochiJump = defineMochiJump;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/mochi-jump.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/mochi-jump.cjs.map

@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
-var toyFace = require('../chunks/toy-face-DPXAfhv4.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 const LINES = 'Hi there!|Thanks for dropping by.|Make yourself at home.|I was just about to have a snack.';
 function defineTalkBuddy(tag = 'usa-talk-buddy') {
@@ -25,7 +26,7 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
             this._say?.(index);
         }
         mount() {
-            const lines = toyKit24.parseLines(this.str('lines', LINES));
+            const lines = toyKit24$1.parseLines(this.str('lines', LINES));
             if (this._index >= lines.length)
                 this._index = -1;
             const disabled = this.flag('disabled');
@@ -56,7 +57,7 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
                 bubble.textContent = greeting;
             // `s` squashes (negative stretches) the body, `pop` scales the bubble in
             const group = microKit16.hostSprings(this, { s: 0, pop: 1 }, (v) => {
-                const k = toyKit24.squash(v.s);
+                const k = toyKit24$1.squash(v.s);
                 face.el.style.transform = v.s ? `scale(${k.sx}, ${k.sy})` : '';
                 bubble.style.setProperty('--pop', String(Math.round(Math.max(0, v.pop) * 1000) / 1000));
             });
@@ -68,7 +69,7 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
             this._say = (i) => {
                 if (disabled || !lines.length)
                     return;
-                const at = typeof i === 'number' && Number.isInteger(i) && i >= 0 && i < lines.length ? i : toyKit24.nextLine(this._index, lines.length, random, Math.random());
+                const at = typeof i === 'number' && Number.isInteger(i) && i >= 0 && i < lines.length ? i : toyKit24$1.nextLine(this._index, lines.length, random, Math.random());
                 this._index = at;
                 const text = lines[at];
                 root.toggleAttribute('data-said', true);
@@ -78,13 +79,13 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
                     bubble.textContent = text;
                 }
                 else {
-                    const chars = toyKit24.splitChars(text);
+                    const chars = toyKit24$1.splitChars(text);
                     bubble.textContent = '';
                     let t0 = 0;
                     typing = base.onFrame((t) => {
                         if (!t0)
                             t0 = t;
-                        const n = toyKit24.typedCount(t - t0, chars.length);
+                        const n = toyKit24$1.typedCount(t - t0, chars.length);
                         bubble.textContent = chars.slice(0, Math.max(1, n)).join('');
                         if (n >= chars.length)
                             stopTyping();
@@ -115,18 +116,18 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
                 blinking = base.onFrame((t) => {
                     if (!t0)
                         t0 = t;
-                    const v = toyKit24.lidAt(t - t0);
+                    const v = toyKit24$1.lidAt(t - t0);
                     face.lid(v);
                     if (t - t0 >= 160) {
                         face.lid(0);
                         blinking?.();
                         blinking = undefined;
-                        timer = window.setTimeout(blink, toyKit24.blinkGap(Math.random()));
+                        timer = window.setTimeout(blink, toyKit24$1.blinkGap(Math.random()));
                     }
                 }, this);
             };
             if (!this.reduced)
-                timer = window.setTimeout(blink, toyKit24.blinkGap(Math.random()));
+                timer = window.setTimeout(blink, toyKit24$1.blinkGap(Math.random()));
             this.onCleanup(() => {
                 if (timer)
                     clearTimeout(timer);
@@ -143,4 +144,4 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
 }
 
 exports.defineTalkBuddy = defineTalkBuddy;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/talk-buddy.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/talk-buddy.cjs.map

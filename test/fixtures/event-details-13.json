@@ -2507,6 +2507,64 @@
       "usa:reveal": [
         "{text}"
       ]
+    },
+    "usa-dice-roll": {
+      "usa:roll": [
+        "{total, values}"
+      ]
+    },
+    "usa-fortune-cookie": {
+      "usa:crack": [
+        "{index, text}"
+      ],
+      "usa:mend": [
+        "{index}"
+      ]
+    },
+    "usa-hourglass": {
+      "usa:done": [
+        "{duration}"
+      ],
+      "usa:flip": [
+        "{remaining}"
+      ]
+    },
+    "usa-newton-cradle": {
+      "usa:settle": [
+        "{clicks}"
+      ],
+      "usa:swing": [
+        "{amp}"
+      ]
+    },
+    "usa-rubber-stamp": {
+      "usa:stamp": [
+        "{count, x, y}"
+      ]
+    },
+    "usa-sand-rake": {
+      "usa:rake": [
+        "{strokes}"
+      ],
+      "usa:smooth": [
+        "{strokes}"
+      ]
+    },
+    "usa-snow-globe": {
+      "usa:settle": [
+        "{flakes}"
+      ],
+      "usa:shake": [
+        "{power}"
+      ]
+    },
+    "usa-tear-pad": {
+      "usa:restack": [
+        "{count}"
+      ],
+      "usa:tear": [
+        "{index, left}"
+      ]
     }
   }
 }

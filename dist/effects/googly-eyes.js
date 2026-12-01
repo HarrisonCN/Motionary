@@ -11,4 +11,4 @@ function registerGooglyEyes() {
 }
 
 export { effect, registerGooglyEyes as register, registerGooglyEyes };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/googly-eyes.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/googly-eyes.js.map

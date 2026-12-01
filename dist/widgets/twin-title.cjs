@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 function defineTwinTitle(tag = 'usa-twin-title') {
     const ctor = base.defineElement(tag, (Base) => class TwinTitle extends Base {
@@ -38,15 +39,15 @@ function defineTwinTitle(tag = 'usa-twin-title') {
             const row = moments.make('span', 'usa-twin-row');
             row.setAttribute('aria-hidden', 'true');
             const ghost = moments.make('span', 'usa-twin-ghost', text);
-            const chars = toyKit24.splitChars(text);
+            const chars = toyKit24$1.splitChars(text);
             const letters = chars.map((c, i) => {
                 const s = moments.make('span', 'usa-twin-ch', c);
-                s.style.setProperty('--d', `${toyKit24.letterDelay(i, chars.length, stagger, from)}ms`);
+                s.style.setProperty('--d', `${toyKit24$1.letterDelay(i, chars.length, stagger, from)}ms`);
                 return s;
             });
             row.append(ghost, ...letters);
             root.append(row, base.srText(sub ? `${text}, ${sub}` : text));
-            const last = chars.length ? Math.max(...chars.map((_, i) => toyKit24.letterDelay(i, chars.length, stagger, from))) : 0;
+            const last = chars.length ? Math.max(...chars.map((_, i) => toyKit24$1.letterDelay(i, chars.length, stagger, from))) : 0;
             if (sub) {
                 const cap = moments.make('span', 'usa-twin-sub', sub);
                 cap.setAttribute('aria-hidden', 'true');
@@ -55,7 +56,7 @@ function defineTwinTitle(tag = 'usa-twin-title') {
             }
             this.append(root);
             const group = microKit16.hostSprings(this, { p: 0 }, (v) => {
-                ghost.style.setProperty('--shift', toyKit24.twinShift(v.p, offset));
+                ghost.style.setProperty('--shift', toyKit24$1.twinShift(v.p, offset));
                 ghost.style.opacity = String(Math.round(Math.min(1, Math.max(0, v.p * 1.5)) * 100) / 100);
             });
             const timers = new Set();
@@ -111,4 +112,4 @@ function defineTwinTitle(tag = 'usa-twin-title') {
 }
 
 exports.defineTwinTitle = defineTwinTitle;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/twin-title.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/twin-title.cjs.map

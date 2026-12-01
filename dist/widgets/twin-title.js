@@ -2,7 +2,8 @@ import { f as defineElement, C as srText } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { x as css, y as splitChars, e as letterDelay, v as twinShift } from '../chunks/toy-kit-24-uc9yOVoS.js';
+import { y as splitChars, e as letterDelay, v as twinShift } from '../chunks/toy-kit-24-BkEyDllu.js';
+import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
 
 function defineTwinTitle(tag = 'usa-twin-title') {
     const ctor = defineElement(tag, (Base) => class TwinTitle extends Base {
@@ -109,4 +110,4 @@ function defineTwinTitle(tag = 'usa-twin-title') {
 }
 
 export { defineTwinTitle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/twin-title.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/twin-title.js.map

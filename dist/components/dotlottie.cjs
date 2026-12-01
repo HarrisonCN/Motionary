@@ -1,8 +1,8 @@
 'use strict';
 
 var base = require('../chunks/base-Gf7P220y.cjs');
-var runtimeLink = require('../chunks/runtime-link-D7kLw9Av.cjs');
-var widgets_lottiePlayer = require('../chunks/lottie-player-tgBCk6c-.cjs');
+var runtimeLink = require('../chunks/runtime-link-E7WBgRm5.cjs');
+var widgets_lottiePlayer = require('../chunks/lottie-player-DXwYKhjp.cjs');
 
 function defineDotLottie(tag = 'usa-dotlottie') {
     return base.defineElement(tag, () => {
@@ -118,4 +118,4 @@ function defineDotLottie(tag = 'usa-dotlottie') {
 }
 
 exports.defineDotLottie = defineDotLottie;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/components/dotlottie.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/components/dotlottie.cjs.map

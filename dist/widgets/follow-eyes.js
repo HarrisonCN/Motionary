@@ -2,7 +2,8 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { x as css, b as blinkGap, l as lookAt, f as lidAt } from '../chunks/toy-kit-24-uc9yOVoS.js';
+import { b as blinkGap, l as lookAt, f as lidAt } from '../chunks/toy-kit-24-BkEyDllu.js';
+import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
 
 function defineFollowEyes(tag = 'usa-follow-eyes') {
     const ctor = defineElement(tag, (Base) => class FollowEyes extends Base {
@@ -121,4 +122,4 @@ function defineFollowEyes(tag = 'usa-follow-eyes') {
 }
 
 export { defineFollowEyes };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/follow-eyes.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/follow-eyes.js.map

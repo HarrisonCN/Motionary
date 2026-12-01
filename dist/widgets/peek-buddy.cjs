@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
-var toyFace = require('../chunks/toy-face-DPXAfhv4.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 function definePeekBuddy(tag = 'usa-peek-buddy') {
     const ctor = base.defineElement(tag, (Base) => class PeekBuddy extends Base {
@@ -32,7 +33,7 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
                 this._source = [...this.childNodes];
                 this._source.forEach((n) => n.parentNode === this && this.removeChild(n));
             }
-            const edge = toyKit24.peekEdge(this.str('edge', 'top'));
+            const edge = toyKit24$1.peekEdge(this.str('edge', 'top'));
             const at = Math.min(1, Math.max(0, this.num('at', 0.5)));
             const reveal = Math.min(1, Math.max(0, this.num('show', 0.6)));
             const trigger = this.str('trigger', 'hover');
@@ -49,9 +50,9 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
             this.append(root);
             const size = () => slot.offsetWidth || 56;
             const group = microKit16.hostSprings(this, { o: 0 }, (v) => {
-                face.el.style.transform = toyKit24.peekTransform(edge, v.o, size(), reveal);
+                face.el.style.transform = toyKit24$1.peekTransform(edge, v.o, size(), reveal);
             });
-            face.el.style.transform = toyKit24.peekTransform(edge, 0, size(), reveal);
+            face.el.style.transform = toyKit24$1.peekTransform(edge, 0, size(), reveal);
             const set = (out) => {
                 if (out === this._out)
                     return;
@@ -109,17 +110,17 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
                 blinking = base.onFrame((t) => {
                     if (!t0)
                         t0 = t;
-                    face.lid(toyKit24.lidAt(t - t0));
+                    face.lid(toyKit24$1.lidAt(t - t0));
                     if (t - t0 >= 160) {
                         face.lid(0);
                         blinking?.();
                         blinking = undefined;
-                        timer = window.setTimeout(blink, toyKit24.blinkGap(Math.random()));
+                        timer = window.setTimeout(blink, toyKit24$1.blinkGap(Math.random()));
                     }
                 }, this);
             };
             if (!this.reduced)
-                timer = window.setTimeout(blink, toyKit24.blinkGap(Math.random()));
+                timer = window.setTimeout(blink, toyKit24$1.blinkGap(Math.random()));
             this.onCleanup(() => {
                 if (timer)
                     clearTimeout(timer);
@@ -136,4 +137,4 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
 }
 
 exports.definePeekBuddy = definePeekBuddy;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/peek-buddy.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/peek-buddy.cjs.map

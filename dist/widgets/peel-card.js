@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { x as css, k as peelCorner, o as peelDrag, q as peelShapes } from '../chunks/toy-kit-24-uc9yOVoS.js';
+import { k as peelCorner, o as peelDrag, q as peelShapes } from '../chunks/toy-kit-24-BkEyDllu.js';
+import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
 
 const FOLD_DIR = { br: '315deg', bl: '45deg', tr: '225deg', tl: '135deg' };
 function definePeelCard(tag = 'usa-peel-card') {
@@ -177,4 +178,4 @@ function definePeelCard(tag = 'usa-peel-card') {
 }
 
 export { definePeelCard };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/peel-card.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/peel-card.js.map

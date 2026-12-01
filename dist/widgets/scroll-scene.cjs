@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_scrollScene = require('../chunks/scroll-scene-SbIe83qn.cjs');
+var widgets_scrollScene = require('../chunks/scroll-scene-dBQN8hBs.cjs');
 
 
 
 exports.defineScrollScene = widgets_scrollScene.defineScrollScene;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/scroll-scene.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/scroll-scene.cjs.map

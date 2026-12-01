@@ -15,4 +15,4 @@ function registerLineDraw() {
 exports.effect = effect;
 exports.register = registerLineDraw;
 exports.registerLineDraw = registerLineDraw;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/line-draw.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/line-draw.cjs.map

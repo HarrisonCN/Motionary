@@ -198,6 +198,14 @@ import { defineTileToss, type UsaTileTossElement } from './tile-toss';
 import { defineMochiJump, type UsaMochiJumpElement } from './mochi-jump';
 import { defineTwinTitle, type UsaTwinTitleElement } from './twin-title';
 import { defineFollowEyes, type UsaFollowEyesElement } from './follow-eyes';
+import { defineNewtonCradle, type UsaNewtonCradleElement } from './newton-cradle';
+import { defineSnowGlobe, type UsaSnowGlobeElement } from './snow-globe';
+import { defineRubberStamp, type UsaRubberStampElement } from './rubber-stamp';
+import { defineHourglass, type UsaHourglassElement } from './hourglass';
+import { defineDiceRoll, type UsaDiceRollElement } from './dice-roll';
+import { defineFortuneCookie, type UsaFortuneCookieElement } from './fortune-cookie';
+import { defineSandRake, type UsaSandRakeElement } from './sand-rake';
+import { defineTearPad, type UsaTearPadElement } from './tear-pad';
 import { defineScatterField, type UsaScatterFieldElement } from './scatter-field';
 import { defineSquishStepper, type UsaSquishStepperElement } from './squish-stepper';
 import { defineAnalogStick, type UsaAnalogStickElement } from './analog-stick';
@@ -579,6 +587,15 @@ export { defineTwinTitle, type UsaTwinTitleElement };
 export { defineFollowEyes, type UsaFollowEyesElement };
 export { lookAt, lidAt, blinkGap, squash, parseLines, nextLine, typedCount, PEEK_EDGES, peekEdge, peekTransform, bubbleDrift, dropFall, PEEL_CORNERS, peelCorner, peelShapes, peelDrag, tossStart, tossStep, tossRest, mochiCharge, jumpHeight, mochiHop, letterDelay, twinShift, type PeekEdge, type PeelCorner, type TossTile } from './toy-kit-24';
 export { toyFace, type ToyFace } from './toy-face';
+export { defineNewtonCradle, type UsaNewtonCradleElement };
+export { defineSnowGlobe, type UsaSnowGlobeElement };
+export { defineRubberStamp, type UsaRubberStampElement };
+export { defineHourglass, type UsaHourglassElement };
+export { defineDiceRoll, type UsaDiceRollElement };
+export { defineFortuneCookie, type UsaFortuneCookieElement };
+export { defineSandRake, type UsaSandRakeElement };
+export { defineTearPad, type UsaTearPadElement };
+export { cradleSwing, cradleClicks, cradleLift, globeFloor, flakeStart, globeShake, flakeStep, stampPress, stampTilt, stampSpot, sandLevels, hourglassFlip, clockLabel, DIE_FACES, dieValue, dieTarget, dieRoll, crackPhase, tinePoints, rakeAngle, grooveAlpha, padTear, padFall, type Flake } from './desk-kit-25';
 export { ASCII_RAMP, ASCII_SCENES, PRINT_TAIL_ROWS, parseRamp, charFor, asciiRows, hash01, sceneLuma, printState, printHead, asciiFrame, pixelLuma, bayerMatrix, bayerAt, ditherPick, DITHER_COLORS, DITHER_SHAPES, parseColorList, parseRgb, gradientAt, GLOW_STATES, GLOW_COLORS, parseGlowState, envelope, glowLook, readProgress, sectionInView, percentText, slideFocus, dotGrow, nearestIndex, fillLabel, type AsciiScene, type GlowState } from './inspired-kit-21';
 export { defineScatterField, type UsaScatterFieldElement };
 export { scatterColumns, repelOffset, shockKick, settleStep, bodyAtRest, scatterTilt, SCATTER_MAX_COLUMNS, type ForceBody } from './force-kit-21';
@@ -869,6 +886,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.25': { 'usa-newton-cradle': defineNewtonCradle, 'usa-snow-globe': defineSnowGlobe, 'usa-rubber-stamp': defineRubberStamp, 'usa-hourglass': defineHourglass, 'usa-dice-roll': defineDiceRoll, 'usa-fortune-cookie': defineFortuneCookie, 'usa-sand-rake': defineSandRake, 'usa-tear-pad': defineTearPad },
   '17.24': { 'usa-talk-buddy': defineTalkBuddy, 'usa-peek-buddy': definePeekBuddy, 'usa-float-bubbles': defineFloatBubbles, 'usa-peel-card': definePeelCard, 'usa-tile-toss': defineTileToss, 'usa-mochi-jump': defineMochiJump, 'usa-twin-title': defineTwinTitle, 'usa-follow-eyes': defineFollowEyes },
   '17.23': { 'usa-elastic-string': defineElasticString, 'usa-merge-drops': defineMergeDrops, 'usa-jelly-cube': defineJellyCube, 'usa-scrub-wave': defineScrubWave, 'usa-zoom-slider': defineZoomSlider, 'usa-paper-plane': definePaperPlane, 'usa-bell-toggle': defineBellToggle, 'usa-tristate-check': defineTristateCheck },
   '17.22': { 'usa-ink-switch': defineInkSwitch, 'usa-bloom-toggle': defineBloomToggle, 'usa-rocker-switch': defineRockerSwitch, 'usa-leaf-tabs': defineLeafTabs, 'usa-tide-progress': defineTideProgress, 'usa-pebble-rating': definePebbleRating, 'usa-domino-row': defineDominoRow, 'usa-flip-coin': defineFlipCoin },
@@ -1290,6 +1308,22 @@ declare global {
     'mo-twin-title': UsaTwinTitleElement;
     'usa-follow-eyes': UsaFollowEyesElement;
     'mo-follow-eyes': UsaFollowEyesElement;
+    'usa-newton-cradle': UsaNewtonCradleElement;
+    'mo-newton-cradle': UsaNewtonCradleElement;
+    'usa-snow-globe': UsaSnowGlobeElement;
+    'mo-snow-globe': UsaSnowGlobeElement;
+    'usa-rubber-stamp': UsaRubberStampElement;
+    'mo-rubber-stamp': UsaRubberStampElement;
+    'usa-hourglass': UsaHourglassElement;
+    'mo-hourglass': UsaHourglassElement;
+    'usa-dice-roll': UsaDiceRollElement;
+    'mo-dice-roll': UsaDiceRollElement;
+    'usa-fortune-cookie': UsaFortuneCookieElement;
+    'mo-fortune-cookie': UsaFortuneCookieElement;
+    'usa-sand-rake': UsaSandRakeElement;
+    'mo-sand-rake': UsaSandRakeElement;
+    'usa-tear-pad': UsaTearPadElement;
+    'mo-tear-pad': UsaTearPadElement;
     'usa-bell-toggle': UsaBellToggleElement;
     'mo-bell-toggle': UsaBellToggleElement;
     'usa-tristate-check': UsaTristateCheckElement;

@@ -15,4 +15,4 @@ function registerDepthPop() {
 exports.effect = effect;
 exports.register = registerDepthPop;
 exports.registerDepthPop = registerDepthPop;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/depth-pop.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/depth-pop.cjs.map

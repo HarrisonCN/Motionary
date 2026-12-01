@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桌面小玩具 · Motionary</title>
+  <meta name="description" content="Motionary 17.25：八个忙里偷闲时拨弄的桌面小玩具：牛顿摆、雪花水晶球、橡皮图章、沙漏计时器、骰子、幸运饼干、枯山水沙盘和撕页便签本。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d1c1a; background:#efece6}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d5d0c4; flex-wrap:wrap}
+    a {color:#3b4a6b; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:500 clamp(40px,7vw,84px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#57534b}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#fbf9f5; border:1px solid #e2ddd2; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6d685e}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d5d0c4; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #3b4a6b; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#f2eee6; border:1px dashed #d0c9b9; font-size:.82rem; color:#57534b; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8c867a; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#8c867a}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="yuidot.html">yuidot.net 玩具动效（17.24）</a> · <a href="guanmo-more.html">观默 UI Moments · 续</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>桌面小玩具</h1>
+      <p>办公桌上总有几样让手停不下来的小东西。这一版把其中八样做成了网页部件：牛顿摆、雪花水晶球、橡皮图章、沙漏计时器、骰子、幸运饼干、枯山水沙盘和撕页便签本。它们都能当真用：沙漏是计时器，骰子能掷出随机数，便签本能当分步列表，图章能做“已确认”的反馈。</p>
+      <p class="note">全部是 Motionary 的原创实现，没有参考其他库或网站，所以不需要署名。点击、拖动、键盘都能玩，读屏会读出结果；开启“减少动态效果”后直接显示最终状态。</p>
+    </header>
+
+    <h2 id="motion">会动的摆件</h2>
+    <section class="grid" aria-label="会动的摆件">
+      <article>
+        <div class="stage"><mo-newton-cradle id="cradle" count="5" label="摆一下牛顿摆"></mo-newton-cradle><div class="row" style="width:100%"><button type="button" data-cradle-hard>用力摆</button></div></div>
+        <p>牛顿摆：点一下，左边的球摆进来，撞击穿过中间的球，右边的球飞出去再摆回来，来回几次越摆越小。也可以按住最左或最右的球往外拉，松手时拉得越开撞得越重。Enter 或空格也能摆。</p>
+        <output class="log" data-log="cradle"></output>
+        <span class="how"><b>怎么做的</b>两端的球按 A·e<sup>−t/2600ms</sup>·cos(2πt/1100ms) 交替摆动，左球只取负半边、右球只取正半边，中间的球不动，每次相碰算一声“咔”；拖动时按 asin(dx/线长) 换算成角度，最多 50°。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-snow-globe id="globe" flakes="60" label="摇一摇雪花水晶球"><span style="font-size:40px">🏠</span></mo-snow-globe><mo-snow-globe flakes="30" seed="7" label="摇一摇小树水晶球" style="--usa-globe-water:#5b7fb5"><span style="font-size:36px">🌲</span></mo-snow-globe></div>
+        <p>雪花水晶球：点一下或左右拖动来摇，雪花被卷起来，在水里慢慢飘落，最后积在底部。球里的场景就是子元素，放一个 emoji、图片或者小插画都行；雪片位置用 <code>seed</code> 固定下来。</p>
+        <output class="log" data-log="globe"></output>
+        <span class="how"><b>怎么做的</b>每片雪是一个小粒子：摇一下给它一个向上和横向的速度，之后每帧乘以 e<sup>−2.4·Δt</sup> 的水阻，向下只有 70px/s² 的轻微重力、最快 42px/s，碰到球壁轻轻弹回，落到地面就停住。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-hourglass id="hourglass" duration="20" label="翻转沙漏"></mo-hourglass><div class="row" style="width:100%"><button type="button" data-hour-reset>重置</button></div></div>
+        <p>沙漏计时器：点一下翻过来开始计时，沙子从上半边细细流下，下面显示还剩多久。中途再点一次会翻回去，已经落下的沙子回到上面，倒着继续计。时间到了会发出 <code>usa:done</code>，适合番茄钟或“休息一下”。</p>
+        <output class="log" data-log="hourglass"></output>
+        <span class="how"><b>怎么做的</b>上半边当作尖朝下的圆锥，剩下的沙子高度是剩余量的立方根，所以一开始降得慢、最后降得快；计时用定时器，不受动画是否在屏幕里影响，动画只负责画沙面。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-dice-roll id="dice" count="2" total-label="一共 {total} 点" label="掷骰子"></mo-dice-roll></div>
+        <p>掷骰子：点托盘把骰子掷出去，它们跳着翻滚，停在新的点数上，下面读出总点数。<code>count</code> 是 1 到 4 颗，<code>value</code> 定初始点数，<code>seed</code> 让每次掷出的结果可复现。</p>
+        <output class="log" data-log="dice"></output>
+        <span class="how"><b>怎么做的</b>骰子是六个面的 CSS 3D 立方体。每次先抽点数，再算出让那一面朝前、并且多转两圈的目标角度，转速由快到慢，同时向上跳两下、一次比一次低，然后落定。</span>
+      </article>
+    </section>
+
+    <h2 id="paper">纸上的小玩意</h2>
+    <section class="grid" aria-label="纸上的小玩意">
+      <article class="wide">
+        <div class="stage block"><mo-rubber-stamp id="stamp" text="已阅" shape="round" label="在纸上盖章"></mo-rubber-stamp><div class="row" style="margin-top:10px"><button type="button" data-stamp-clear>清空纸面</button></div></div>
+        <p>橡皮图章：在纸上任意一处点一下，图章落下、压扁、抬起，留下一枚每次都略歪一点的印子。用键盘按会盖在中间附近。最多留 <code>max</code> 个印子，超过后最早的会消失；<code>shape="round"</code> 是圆章，默认是方章。</p>
+        <output class="log" data-log="stamp"></output>
+        <span class="how"><b>怎么做的</b>一次按压 460ms：前 40% 加速下落，接着压扁（纵向最多缩到 0.86），碰到纸的一瞬间印子出现，然后抬起淡出；印子的角度在 ±9° 之间随机，位置会收回到纸面内，不会盖出界。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-fortune-cookie id="cookie" fortunes="今天适合早点下班。|好消息在路上。|先喝口水再说。|那封邮件可以明天再回。|你比昨天更厉害了一点。" label="掰开幸运饼干" again-label="再来一块"></mo-fortune-cookie></div>
+        <p>幸运饼干：点一下，饼干晃两下，“咔”地裂成两半，中间滑出一张小纸条。纸条上的话会被读屏读出。点“再来一块”饼干合上，等下一句；<code>random</code> 让它随机挑一句。</p>
+        <output class="log" data-log="cookie"></output>
+        <span class="how"><b>怎么做的</b>前 280ms 左右摇晃，之后两半分开并带一点过冲，560ms 起纸条滑出，1.1 秒结束；两半是同一个形状的左右镜像，纸条在它们后面一层。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-tear-pad id="pad" label="撕一页" again-label="重新开始" empty-label="都撕完了"><div style="padding:18px"><strong>第一步</strong><br>把咖啡端过来</div><div style="padding:18px"><strong>第二步</strong><br>打开今天的待办</div><div style="padding:18px"><strong>第三步</strong><br>先做最小的那件</div></mo-tear-pad></div>
+        <p>撕页便签本：把最上面一页往下或往旁边拉，拉过一定距离它就从装订处撕下来，翻着掉下去，露出下一页；不想拖的话点“撕一页”。撕完后按钮变成“重新开始”。每个子元素就是一页，也可以直接用 <code>items</code> 写文字。</p>
+        <output class="log" data-log="pad"></output>
+        <span class="how"><b>怎么做的</b>拉开的距离超过纸高的 45% 算撕下；掉落的那页按拉的方向偏出去，带着旋转下坠、淡出，720ms 后移走。下面几页对读屏和 Tab 键是隐藏的，只有最上面那页可读。</span>
+      </article>
+    </section>
+
+    <h2 id="calm">静下来</h2>
+    <section class="grid" aria-label="静下来">
+      <article class="wide">
+        <div class="stage block"><mo-sand-rake id="rake" stones="3" fade="20" smooth-label="抹平" label="枯山水沙盘：拖动或用方向键耙沙"></mo-sand-rake></div>
+        <p>枯山水沙盘：在沙面上拖动，耙子会留下一排随手势弯曲的平行沟纹；托盘里摆着几块石头。键盘上用方向键耙（按住 Shift 耙得更长）。这一个设了 <code>fade="20"</code>，沟纹会在 20 秒里慢慢被沙子抹平；不设就一直留着，点“抹平”才清空。</p>
+        <output class="log" data-log="rake"></output>
+        <span class="how"><b>怎么做的</b>沟纹画在 canvas 上：耙齿始终横在移动方向上，每一齿画一道深色线和一道错开一像素的亮线，看起来像压出来的槽；淡去时按每条沟的年龄逐渐降低透明度。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 17.25 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/desk-toys-17-25.md">docs/desk-toys-17-25.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.25');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const cradle = document.getElementById('cradle');
+    document.querySelector('[data-cradle-hard]').addEventListener('click', () => cradle.swing(50));
+    on('#cradle', 'swing', (d) => log('cradle', `摆起来了：${Math.round(Math.abs(d.amp))}°`));
+    on('#cradle', 'settle', (d) => log('cradle', `停了，一共响了 ${d.clicks} 声`));
+    on('#globe', 'shake', (d) => log('globe', `摇了一下（力度 ${Math.round(d.power * 100)}%）`));
+    on('#globe', 'settle', (d) => log('globe', `${d.flakes} 片雪都落定了`));
+    const hourglass = document.getElementById('hourglass');
+    document.querySelector('[data-hour-reset]').addEventListener('click', () => { hourglass.reset(); log('hourglass', '已重置'); });
+    on('#hourglass', 'flip', (d) => log('hourglass', `翻过来了，还剩 ${Math.ceil(d.remaining / 1000)} 秒`));
+    on('#hourglass', 'done', () => log('hourglass', '时间到！'));
+    on('#dice', 'roll', (d) => log('dice', `${d.values.join(' + ')} = ${d.total}`));
+    const stamp = document.getElementById('stamp');
+    document.querySelector('[data-stamp-clear]').addEventListener('click', () => { stamp.clear(); log('stamp', '纸面清空了'); });
+    on('#stamp', 'stamp', (d) => log('stamp', `第 ${d.count} 个章，盖在 (${Math.round(d.x)}, ${Math.round(d.y)})`));
+    on('#cookie', 'crack', (d) => log('cookie', `纸条：${d.text}`));
+    on('#cookie', 'mend', () => log('cookie', '又是一块新饼干'));
+    on('#pad', 'tear', (d) => log('pad', `撕下第 ${d.index + 1} 页，还剩 ${d.left} 页`));
+    on('#pad', 'restack', (d) => log('pad', `重新叠好 ${d.count} 页`));
+    on('#rake', 'rake', (d) => log('rake', `耙了 ${d.strokes} 道`));
+    on('#rake', 'smooth', () => log('rake', '沙面抹平了'));
+  </script>
+</body>
+</html>

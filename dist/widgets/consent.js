@@ -46,4 +46,4 @@ function defineConsent(tag = 'usa-consent') {
 }
 
 export { defineConsent };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/consent.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/consent.js.map

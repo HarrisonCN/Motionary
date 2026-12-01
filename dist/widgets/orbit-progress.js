@@ -48,4 +48,4 @@ function defineOrbitProgress(tag = 'usa-orbit-progress') {
 }
 
 export { defineOrbitProgress };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/orbit-progress.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/orbit-progress.js.map

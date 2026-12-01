@@ -115,4 +115,4 @@ function defineHoldAction(tag = 'usa-hold-action') {
 }
 
 exports.defineHoldAction = defineHoldAction;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/hold-action.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/hold-action.cjs.map

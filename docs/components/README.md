@@ -1,4 +1,4 @@
-# Motionary components (460)
+# Motionary components (468)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -75,6 +75,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-cta-popup>`](usa-cta-popup.md) — Deliberate popup
 - [`<mo-date-picker>`](usa-date-picker.md) — Date picker
 - [`<mo-delivery-tracker>`](usa-delivery-tracker.md) — Delivery tracker
+- [`<mo-dice-roll>`](usa-dice-roll.md) — Dice roll
 - [`<mo-dock>`](usa-dock.md) — macOS-style dock
 - [`<mo-domino-row>`](usa-domino-row.md) — Domino row
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
@@ -101,6 +102,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-float-bubbles>`](usa-float-bubbles.md) — Float bubbles
 - [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
+- [`<mo-fortune-cookie>`](usa-fortune-cookie.md) — Fortune cookie
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
 - [`<mo-gen-art>`](usa-gen-art.md) — Generative artwork
@@ -118,6 +120,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-hero-video>`](usa-hero-video.md) — Hero video
 - [`<mo-hold-action>`](usa-hold-action.md) — Hold action
 - [`<mo-hotspots>`](usa-hotspots.md) — Image hotspots
+- [`<mo-hourglass>`](usa-hourglass.md) — Hourglass timer
 - [`<mo-hover-card>`](usa-hover-card.md) — Hover card
 - [`<mo-hud-panel>`](usa-hud-panel.md) — HUD panel
 - [`<mo-hue-orbit>`](usa-hue-orbit.md) — Hue orbit
@@ -164,6 +167,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-nav-flyout>`](usa-nav-flyout.md) — Nav flyouts (shared background)
 - [`<mo-nav-morph>`](usa-nav-morph.md) — Navbar with morphing indicator
 - [`<mo-navbar>`](usa-navbar.md) — Auto-hide navbar
+- [`<mo-newton-cradle>`](usa-newton-cradle.md) — Newton's cradle
 - [`<mo-notch-slider>`](usa-notch-slider.md) — Notch slider
 - [`<mo-notification-bell>`](usa-notification-bell.md) — Notification bell
 - [`<mo-number-stepper>`](usa-number-stepper.md) — Number stepper
@@ -206,6 +210,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-rive>`](usa-rive.md) — Rive player (official runtime) · Requires: @rive-app/canvas
 - [`<mo-rocker-switch>`](usa-rocker-switch.md) — Rocker switch
 - [`<mo-route-sparkline>`](usa-route-sparkline.md) — Route sparkline
+- [`<mo-rubber-stamp>`](usa-rubber-stamp.md) — Rubber stamp
+- [`<mo-sand-rake>`](usa-sand-rake.md) — Zen sand rake
 - [`<mo-scatter-field>`](usa-scatter-field.md) — Scatter field
 - [`<mo-scene>`](usa-scene.md) — Cinematic scene
 - [`<mo-scrub-number>`](usa-scrub-number.md) — Scrub number
@@ -222,6 +228,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-slide-confirm>`](usa-slide-confirm.md) — Slide to confirm
 - [`<mo-slider>`](usa-slider.md) — Slider
 - [`<mo-snap-carousel>`](usa-snap-carousel.md) — Snap carousel (drag · inertia · snap) · Requires: motionary/runtime/drag-snap
+- [`<mo-snow-globe>`](usa-snow-globe.md) — Snow globe
 - [`<mo-sparkline>`](usa-sparkline.md) — Sparkline
 - [`<mo-spatial-card>`](usa-spatial-card.md) — Spatial card
 - [`<mo-spring-accordion>`](usa-spring-accordion.md) — Spring accordion
@@ -260,6 +267,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-tabs>`](usa-tabs.md) — Tabs
 - [`<mo-tada-button>`](usa-tada-button.md) — Tada button
 - [`<mo-talk-buddy>`](usa-talk-buddy.md) — Talk buddy
+- [`<mo-tear-pad>`](usa-tear-pad.md) — Tear-off pad
 - [`<mo-terminal>`](usa-terminal.md) — Terminal window
 - [`<mo-text-reveal>`](usa-text-reveal.md) — Text reveal
 - [`<mo-textarea>`](usa-textarea.md) — Adaptive textarea

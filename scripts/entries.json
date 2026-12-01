@@ -1587,6 +1587,110 @@
  },
  {
   "kind": "widget",
+  "name": "newton-cradle",
+  "entry": "motionary/widgets/newton-cradle",
+  "src": "src/entries/widgets/newton-cradle.ts",
+  "tag": "usa-newton-cradle",
+  "define": "defineNewtonCradle",
+  "types": [
+   "UsaNewtonCradleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/newton-cradle"
+ },
+ {
+  "kind": "widget",
+  "name": "snow-globe",
+  "entry": "motionary/widgets/snow-globe",
+  "src": "src/entries/widgets/snow-globe.ts",
+  "tag": "usa-snow-globe",
+  "define": "defineSnowGlobe",
+  "types": [
+   "UsaSnowGlobeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/snow-globe"
+ },
+ {
+  "kind": "widget",
+  "name": "rubber-stamp",
+  "entry": "motionary/widgets/rubber-stamp",
+  "src": "src/entries/widgets/rubber-stamp.ts",
+  "tag": "usa-rubber-stamp",
+  "define": "defineRubberStamp",
+  "types": [
+   "UsaRubberStampElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/rubber-stamp"
+ },
+ {
+  "kind": "widget",
+  "name": "hourglass",
+  "entry": "motionary/widgets/hourglass",
+  "src": "src/entries/widgets/hourglass.ts",
+  "tag": "usa-hourglass",
+  "define": "defineHourglass",
+  "types": [
+   "UsaHourglassElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/hourglass"
+ },
+ {
+  "kind": "widget",
+  "name": "dice-roll",
+  "entry": "motionary/widgets/dice-roll",
+  "src": "src/entries/widgets/dice-roll.ts",
+  "tag": "usa-dice-roll",
+  "define": "defineDiceRoll",
+  "types": [
+   "UsaDiceRollElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/dice-roll"
+ },
+ {
+  "kind": "widget",
+  "name": "fortune-cookie",
+  "entry": "motionary/widgets/fortune-cookie",
+  "src": "src/entries/widgets/fortune-cookie.ts",
+  "tag": "usa-fortune-cookie",
+  "define": "defineFortuneCookie",
+  "types": [
+   "UsaFortuneCookieElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fortune-cookie"
+ },
+ {
+  "kind": "widget",
+  "name": "sand-rake",
+  "entry": "motionary/widgets/sand-rake",
+  "src": "src/entries/widgets/sand-rake.ts",
+  "tag": "usa-sand-rake",
+  "define": "defineSandRake",
+  "types": [
+   "UsaSandRakeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/sand-rake"
+ },
+ {
+  "kind": "widget",
+  "name": "tear-pad",
+  "entry": "motionary/widgets/tear-pad",
+  "src": "src/entries/widgets/tear-pad.ts",
+  "tag": "usa-tear-pad",
+  "define": "defineTearPad",
+  "types": [
+   "UsaTearPadElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tear-pad"
+ },
+ {
+  "kind": "widget",
   "name": "talk-buddy",
   "entry": "motionary/widgets/talk-buddy",
   "src": "src/entries/widgets/talk-buddy.ts",

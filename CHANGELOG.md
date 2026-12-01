@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [17.25.0] - 2026-12-01 — Desk toys
+
+- Release: builds on 17.24.0 ([#224](https://github.com/HarrisonCN/Motionary/pull/224)), which is not tagged or published yet; 17.25.0 also ships everything under 17.24.0 and the releases it lists.
+- 17.25 desk toys: eight original widgets after the things people keep on a desk, registered with `defineWidgets('17.25')`, on the new demo page `showcase/desk-toys.html` and its home Collections tab (桌面小玩具 / Desk toys, now the first tab). `mo-newton-cradle` (click to swing, or drag an end ball out and let go: the knock passes through and the swing dies down; `swing(amp?)`), `mo-snow-globe` (its children are the scene; click or drag side to side to shake and the snow whirls up and drifts down; `shake(power?)`), `mo-rubber-stamp` (click the paper and a stamp drops, squashes and leaves a slightly crooked inked mark; `text`, `shape`, `max`, `clear()`), `mo-hourglass` (a timer you flip: the sand runs down and the time left is shown, flip mid-way to run it back; `duration`, `usa:done`), `mo-dice-roll` (one to four CSS 3D dice that hop, tumble and land, the total read out; `seed`, `roll(values?)`), `mo-fortune-cookie` (wobbles, cracks in two and a slip slides out; `fortunes`, `random`), `mo-sand-rake` (a zen sand tray: drag or use the arrow keys to rake grooves round a few stones, `fade` lets them smooth over; `smooth()`) and `mo-tear-pad` (pull the top sheet off and it rips away to show the next; children or `items` are the sheets, `restack()`). Pure helpers in `desk-kit-25` (`cradleSwing`, `cradleLift`, `flakeStep`, `globeShake`, `stampPress`, `stampSpot`, `sandLevels`, `clockLabel`, `dieTarget`, `dieRoll`, `crackPhase`, `tinePoints`, `grooveAlpha`, `padTear`, `padFall` and more). No outside reference, so no credit. Docs: docs/desk-toys-17-25.md.
+
 ## [17.24.0] - 2026-12-01 — Toy motion after yuidot.net
 
 - Release: builds on 17.23.0 ([#223](https://github.com/HarrisonCN/Motionary/pull/223)), which is not tagged or published yet; 17.24.0 also ships everything under 17.23.0 and the releases it lists.

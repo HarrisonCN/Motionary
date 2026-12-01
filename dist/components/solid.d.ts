@@ -2245,6 +2245,15 @@ interface LegacyAttributes {
         'no-esc'?: string | boolean | number;
         open?: string | boolean | number;
     };
+    'usa-dice-roll': {
+        count?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        seed?: string | boolean | number;
+        'total-label'?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-diff-viewer': {
         'added-label'?: string | boolean | number;
         file?: string | boolean | number;
@@ -2563,6 +2572,14 @@ interface LegacyAttributes {
         'next-label'?: string | boolean | number;
         step?: string | boolean | number;
     };
+    'usa-fortune-cookie': {
+        'again-label'?: string | boolean | number;
+        disabled?: string | boolean | number;
+        fortunes?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        random?: string | boolean | number;
+    };
     'usa-fullpage': {
         axis?: string | boolean | number;
         dots?: string | boolean | number;
@@ -2772,6 +2789,14 @@ interface LegacyAttributes {
     'usa-hotspots': {
         label?: string | boolean | number;
         pulse?: string | boolean | number;
+    };
+    'usa-hourglass': {
+        autostart?: string | boolean | number;
+        disabled?: string | boolean | number;
+        duration?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-hover-card': {
         'close-delay'?: string | boolean | number;
@@ -3332,6 +3357,13 @@ interface LegacyAttributes {
         target?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-newton-cradle': {
+        amp?: string | boolean | number;
+        count?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+    };
     'usa-notch-slider': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -3837,6 +3869,25 @@ interface LegacyAttributes {
         links?: string | boolean | number;
         selector?: string | boolean | number;
     };
+    'usa-rubber-stamp': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        shape?: string | boolean | number;
+        text?: string | boolean | number;
+    };
+    'usa-sand-rake': {
+        disabled?: string | boolean | number;
+        fade?: string | boolean | number;
+        gap?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        seed?: string | boolean | number;
+        'smooth-label'?: string | boolean | number;
+        stones?: string | boolean | number;
+        tines?: string | boolean | number;
+    };
     'usa-scatter-field': {
         columns?: string | boolean | number;
         haptics?: string | boolean | number;
@@ -4122,6 +4173,14 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         'no-controls'?: string | boolean | number;
         'no-dots'?: string | boolean | number;
+    };
+    'usa-snow-globe': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        flakes?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        seed?: string | boolean | number;
     };
     'usa-sortable-list': {
         dropped?: string | boolean | number;
@@ -4559,6 +4618,15 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         lines?: string | boolean | number;
         random?: string | boolean | number;
+    };
+    'usa-tear-pad': {
+        'again-label'?: string | boolean | number;
+        disabled?: string | boolean | number;
+        'empty-label'?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        items?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-terminal': {
         loop?: string | boolean | number;
