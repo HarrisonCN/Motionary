@@ -121,4 +121,4 @@ function defineSplitFlap(tag = 'usa-split-flap') {
 }
 
 exports.defineSplitFlap = defineSplitFlap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/split-flap.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/split-flap.cjs.map

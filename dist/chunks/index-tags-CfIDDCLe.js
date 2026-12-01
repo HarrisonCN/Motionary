@@ -23,4 +23,4 @@ const COMPONENT_CATEGORIES = {
 };
 
 export { COMPONENT_CATEGORIES as C };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/index-tags-CfIDDCLe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/index-tags-CfIDDCLe.js.map

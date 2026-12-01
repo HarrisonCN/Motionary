@@ -11,4 +11,4 @@ function registerCheckOrbit() {
 }
 
 export { effect, registerCheckOrbit as register, registerCheckOrbit };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/effects/check-orbit.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/check-orbit.js.map

@@ -62,4 +62,4 @@ function defineRevealFooter(tag = 'usa-reveal-footer') {
 }
 
 export { defineRevealFooter as d, riseProgress as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/reveal-footer-ChzDfo2y.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/reveal-footer-ChzDfo2y.js.map

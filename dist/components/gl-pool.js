@@ -349,4 +349,4 @@ function glSupport(kind = 'webgl2') {
 }
 
 export { glPoolStats, glSupport, installGLPool, uninstallGLPool };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/components/gl-pool.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/components/gl-pool.js.map
