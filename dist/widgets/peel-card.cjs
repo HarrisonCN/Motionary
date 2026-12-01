@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 const FOLD_DIR = { br: '315deg', bl: '45deg', tr: '225deg', tl: '135deg' };
 function definePeelCard(tag = 'usa-peel-card') {
@@ -31,7 +32,7 @@ function definePeelCard(tag = 'usa-peel-card') {
             }
             if (this._peeled === null)
                 this._peeled = this.flag('peeled');
-            const corner = toyKit24.peelCorner(this.str('corner', 'br'));
+            const corner = toyKit24$1.peelCorner(this.str('corner', 'br'));
             const depth = Math.min(1, Math.max(0.1, this.num('depth', 0.55)));
             const root = moments.make('div', 'usa-toy usa-peel');
             root.dataset.corner = corner;
@@ -61,7 +62,7 @@ function definePeelCard(tag = 'usa-peel-card') {
             measure();
             const full = () => Math.min(w, h) * depth;
             const draw = (d) => {
-                const s = toyKit24.peelShapes(corner, w, h, d);
+                const s = toyKit24$1.peelShapes(corner, w, h, d);
                 front.style.clipPath = d > 0.5 ? s.front : '';
                 flap.style.clipPath = s.flap;
                 fold.style.visibility = d > 0.5 ? '' : 'hidden';
@@ -129,7 +130,7 @@ function definePeelCard(tag = 'usa-peel-card') {
                 if (!moved && Math.hypot(dx, dy) < 6)
                     return;
                 moved = true;
-                const pull = toyKit24.peelDrag(corner, dx, dy) - toyKit24.peelDrag(corner, -dx, -dy);
+                const pull = toyKit24$1.peelDrag(corner, dx, dy) - toyKit24$1.peelDrag(corner, -dx, -dy);
                 const d = Math.min(full() * 1.15, Math.max(0, from.d + pull));
                 group.jump({ d });
             });
@@ -179,4 +180,4 @@ function definePeelCard(tag = 'usa-peel-card') {
 }
 
 exports.definePeelCard = definePeelCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/peel-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/peel-card.cjs.map

@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 function defineFollowEyes(tag = 'usa-follow-eyes') {
     const ctor = base.defineElement(tag, (Base) => class FollowEyes extends Base {
@@ -64,7 +65,7 @@ function defineFollowEyes(tag = 'usa-follow-eyes') {
                     const dx = x - (r.left + r.width / 2);
                     const dy = y - (r.top + r.height / 2);
                     near = Math.min(near, Math.hypot(dx, dy) / size);
-                    const p = toyKit24.lookAt(dx, dy, size * 0.26);
+                    const p = toyKit24$1.lookAt(dx, dy, size * 0.26);
                     targets[`x${i}`] = p.x;
                     targets[`y${i}`] = p.y;
                 });
@@ -92,12 +93,12 @@ function defineFollowEyes(tag = 'usa-follow-eyes') {
                 blinking = base.onFrame((t) => {
                     if (!t0)
                         t0 = t;
-                    shut(toyKit24.lidAt(t - t0, 180));
+                    shut(toyKit24$1.lidAt(t - t0, 180));
                     if (t - t0 >= 180) {
                         shut(0);
                         blinking?.();
                         blinking = undefined;
-                        timer = window.setTimeout(() => blink(true), toyKit24.blinkGap(Math.random()));
+                        timer = window.setTimeout(() => blink(true), toyKit24$1.blinkGap(Math.random()));
                     }
                 }, this);
             };
@@ -107,7 +108,7 @@ function defineFollowEyes(tag = 'usa-follow-eyes') {
             if (this.flag('lazy'))
                 this.listen(root, 'pointerleave', () => !this.reduced && group.set(Object.fromEntries(balls.flatMap((_, i) => [[`x${i}`, 0], [`y${i}`, 0]])), { spring: 'gentle' }));
             if (!this.reduced)
-                timer = window.setTimeout(() => blink(true), toyKit24.blinkGap(Math.random()));
+                timer = window.setTimeout(() => blink(true), toyKit24$1.blinkGap(Math.random()));
             this.onCleanup(() => {
                 if (timer)
                     clearTimeout(timer);
@@ -123,4 +124,4 @@ function defineFollowEyes(tag = 'usa-follow-eyes') {
 }
 
 exports.defineFollowEyes = defineFollowEyes;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/follow-eyes.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/follow-eyes.cjs.map

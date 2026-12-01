@@ -2,7 +2,8 @@ import { f as defineElement, C as srText, o as onFrame } from '../chunks/base-Cy
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { x as css, p as parseLines, c as bubbleDrift, d as dropFall } from '../chunks/toy-kit-24-uc9yOVoS.js';
+import { p as parseLines, c as bubbleDrift, d as dropFall } from '../chunks/toy-kit-24-BkEyDllu.js';
+import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
 
 const ITEMS = '🍓|🧁|⭐|🎈|🍙';
 function defineFloatBubbles(tag = 'usa-float-bubbles') {
@@ -159,4 +160,4 @@ function defineFloatBubbles(tag = 'usa-float-bubbles') {
 }
 
 export { defineFloatBubbles };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/float-bubbles.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/float-bubbles.js.map

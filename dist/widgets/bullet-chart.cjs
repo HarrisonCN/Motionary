@@ -75,4 +75,4 @@ function defineBulletChart(tag = 'usa-bullet-chart') {
 }
 
 exports.defineBulletChart = defineBulletChart;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/bullet-chart.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/bullet-chart.cjs.map

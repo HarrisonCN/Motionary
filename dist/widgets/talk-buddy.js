@@ -2,8 +2,9 @@ import { f as defineElement, C as srText, o as onFrame } from '../chunks/base-Cy
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { x as css, p as parseLines, n as nextLine, y as splitChars, w as typedCount, b as blinkGap, f as lidAt, s as squash } from '../chunks/toy-kit-24-uc9yOVoS.js';
-import { t as toyFace } from '../chunks/toy-face-CyyiSTcN.js';
+import { p as parseLines, n as nextLine, y as splitChars, w as typedCount, b as blinkGap, f as lidAt, s as squash } from '../chunks/toy-kit-24-BkEyDllu.js';
+import { t as toyFace } from '../chunks/toy-face-C5stg9jO.js';
+import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
 
 const LINES = 'Hi there!|Thanks for dropping by.|Make yourself at home.|I was just about to have a snack.';
 function defineTalkBuddy(tag = 'usa-talk-buddy') {
@@ -141,4 +142,4 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
 }
 
 export { defineTalkBuddy };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/talk-buddy.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/talk-buddy.js.map

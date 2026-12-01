@@ -171,4 +171,4 @@ function defineMicroButton(tag = 'usa-micro-button') {
 }
 
 export { defineMicroButton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/micro-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/micro-button.js.map

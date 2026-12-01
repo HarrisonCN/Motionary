@@ -187,4 +187,4 @@ exports.scrollForThumb = scrollForThumb;
 exports.slideOutcome = slideOutcome;
 exports.thumbMetrics = thumbMetrics;
 exports.wrapOffset = wrapOffset;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/fling-kit-19-Dn1Z-N7u.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/chunks/fling-kit-19-Dn1Z-N7u.cjs.map

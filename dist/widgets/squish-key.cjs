@@ -49,4 +49,4 @@ function defineSquishKey(tag = 'usa-squish-key') {
 }
 
 exports.defineSquishKey = defineSquishKey;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/squish-key.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/squish-key.cjs.map

@@ -11,4 +11,4 @@ function registerStreamText() {
 }
 
 export { effect, registerStreamText as register, registerStreamText };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/stream-text.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/stream-text.js.map

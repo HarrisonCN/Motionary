@@ -579,4 +579,4 @@ exports.microTransform = microTransform;
 exports.parseMicro = parseMicro;
 exports.readFeel = readFeel;
 exports.readSpeed = readSpeed;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/micro-8pF-Tdmr.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/chunks/micro-8pF-Tdmr.cjs.map

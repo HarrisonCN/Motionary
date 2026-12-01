@@ -11,4 +11,4 @@ function registerIconPop() {
 }
 
 export { effect, registerIconPop as register, registerIconPop };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/icon-pop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/icon-pop.js.map

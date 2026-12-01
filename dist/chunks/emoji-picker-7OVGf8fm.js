@@ -174,4 +174,4 @@ function defineEmojiPicker(tag = 'usa-emoji-picker') {
 }
 
 export { EMOJI as E, defineEmojiPicker as d, filterEmoji as f };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/emoji-picker-7OVGf8fm.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/chunks/emoji-picker-7OVGf8fm.js.map

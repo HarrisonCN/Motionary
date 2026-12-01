@@ -563,4 +563,4 @@ exports.solveLayoutTransform = solveLayoutTransform;
 exports.supportsCrossDocumentViewTransitions = supportsCrossDocumentViewTransitions;
 exports.supportsViewTransitions = supportsViewTransitions;
 exports.viewTransitionName = viewTransitionName;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/components/motion-layout.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/components/motion-layout.cjs.map

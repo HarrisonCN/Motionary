@@ -36,4 +36,4 @@ function defineParticleIcon(tag = 'usa-particle-icon') {
 }
 
 export { defineParticleIcon };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/particle-icon.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/particle-icon.js.map

@@ -1,4 +1,4 @@
-# Motionary 17.24.0 — full component reference
+# Motionary 17.25.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -1815,6 +1815,20 @@ Animated modal, side drawers and bottom sheet on the native <dialog>: top layer,
 <button onclick="dlg.show()">Open</button>
 ```
 
+### <mo-dice-roll> (legacy <usa-dice-roll>) — Dice roll
+
+One to four 3D dice in a tray. Click to throw them: they hop and tumble across the tray, land on new faces and the total is read out. `seed` makes the throws repeatable.
+
+- Import: `import { defineDiceRoll } from 'motionary/components/widgets'; defineDiceRoll();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `count`, `value`, `seed`, `label`, `total-label`, `disabled`, `haptics`
+- Events: `usa:roll`
+- Methods: `roll()`
+
+```html
+<mo-dice-roll count="2" total-label="一共 {total} 点"></mo-dice-roll>
+```
+
 ### <mo-diff-viewer> (legacy <usa-diff-viewer>) — Diff viewer
 
 Two pre blocks compared line by line, unified or side by side, with changed characters marked.
@@ -2483,6 +2497,20 @@ Preserve original fields and FormData while validating steps and managing focus.
 <form><mo-form-stepper label="Your next project"><section data-form-step data-step-title="Project"><label>Project title<input name="title" required placeholder="Give your project a name"></label></section><section data-form-step data-step-title="Review"><label>Notes<textarea name="notes" rows="3"></textarea></label></section></mo-form-stepper></form>
 ```
 
+### <mo-fortune-cookie> (legacy <usa-fortune-cookie>) — Fortune cookie
+
+A fortune cookie that wobbles, cracks in two and lets a paper slip slide out with a short message. Another cookie puts it back together for the next fortune.
+
+- Import: `import { defineFortuneCookie } from 'motionary/components/widgets'; defineFortuneCookie();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `fortunes`, `random`, `label`, `again-label`, `disabled`, `haptics`
+- Events: `usa:crack`, `usa:mend`
+- Methods: `crack()`, `mend()`
+
+```html
+<mo-fortune-cookie fortunes="今天适合早点下班。|好消息在路上。|先喝口水再说。" again-label="再来一块"></mo-fortune-cookie>
+```
+
 ### <mo-fullpage> (legacy <usa-fullpage>) — Full-page sections
 
 Full-screen sections that snap one at a time, with keyboard paging, dot navigation and a usa:section event.
@@ -2978,6 +3006,20 @@ Pulsing points on a picture; each opens a note, closes with Escape or a click ou
 
 ```html
 <mo-hotspots><img src="assets/demo-photo.jpg" alt="Desk"><div data-x="30" data-y="40" data-title="Lamp">Warm light.</div><div data-x="70" data-y="65" data-title="Notebook">Dotted paper.</div></mo-hotspots>
+```
+
+### <mo-hourglass> (legacy <usa-hourglass>) — Hourglass timer
+
+An hourglass you flip to start a timer. The sand drains from the top bulb into the bottom with a thin falling stream, and it says how long is left. Flip it again mid-way and it counts back from the sand that has fallen.
+
+- Import: `import { defineHourglass } from 'motionary/components/widgets'; defineHourglass();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `duration`, `autostart`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:done`, `usa:flip`
+- Methods: `flip()`, `reset()`
+
+```html
+<mo-hourglass duration="30" label="翻转沙漏"></mo-hourglass>
 ```
 
 ### <mo-hover-card> (legacy <usa-hover-card>) — Hover card
@@ -4253,6 +4295,20 @@ Hides while you scroll down, slides back on the first scroll up; shrink makes it
 </usa-navbar>
 ```
 
+### <mo-newton-cradle> (legacy <usa-newton-cradle>) — Newton's cradle
+
+A row of steel balls on strings. Click it and the end ball swings in, the far one flies out and the swing passes back and forth, dying down with each knock. Drag an end ball out and let go to choose how hard.
+
+- Import: `import { defineNewtonCradle } from 'motionary/components/widgets'; defineNewtonCradle();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `count`, `amp`, `label`, `disabled`, `haptics`
+- Events: `usa:swing`, `usa:settle`
+- Methods: `swing()`
+
+```html
+<mo-newton-cradle count="5" label="摆一下"></mo-newton-cradle>
+```
+
 ### <mo-notch-slider> (legacy <usa-notch-slider>) — Notch slider
 
 A native range with detents: crossing a notch pops it, letting go near one snaps to it.
@@ -5306,6 +5362,34 @@ A supplied route or metric curve with an action button.
 </usa-route-transition>
 ```
 
+### <mo-rubber-stamp> (legacy <usa-rubber-stamp>) — Rubber stamp
+
+Click the paper and a rubber stamp drops down, squashes, and lifts away leaving an inked mark that is a little crooked each time. Keyboard presses stamp near the middle; `clear()` wipes the paper.
+
+- Import: `import { defineRubberStamp } from 'motionary/components/widgets'; defineRubberStamp();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `text`, `shape`, `max`, `label`, `disabled`, `haptics`
+- Events: `usa:stamp`
+- Methods: `stamp()`, `clear()`
+
+```html
+<mo-rubber-stamp text="已阅" shape="round"></mo-rubber-stamp>
+```
+
+### <mo-sand-rake> (legacy <usa-sand-rake>) — Zen sand rake
+
+A little zen garden: drag across the sand and a rake leaves parallel grooves that curve with your stroke (set `fade` to let the sand smooth itself over). A few stones sit in the tray. Arrow keys rake too, and Smooth levels the sand again.
+
+- Import: `import { defineSandRake } from 'motionary/components/widgets'; defineSandRake();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `tines`, `gap`, `stones`, `seed`, `fade`, `label`, `smooth-label`, `disabled`, `haptics`
+- Events: `usa:rake`, `usa:smooth`
+- Methods: `smooth()`
+
+```html
+<mo-sand-rake stones="3" fade="20" smooth-label="抹平"></mo-sand-rake>
+```
+
 ### <mo-scatter-field> (legacy <usa-scatter-field>) — Scatter field
 
 A grid of icons that flee the pointer as it passes, like filings fleeing a magnet, and burst outward from a tap; every item springs back home with a soft overshoot. Enter or Space on the field scatters it from the centre.
@@ -5932,6 +6016,20 @@ defineSnapCarousel(); // registers <usa-snap-carousel> — after the prerequisit
   <article>…</article>
   <article>…</article>
 </usa-snap-carousel>
+```
+
+### <mo-snow-globe> (legacy <usa-snow-globe>) — Snow globe
+
+A glass dome with a little scene inside. Shake it (click, or drag it side to side) and the snow whirls up, then drifts down slowly and settles on the ground. Put your own scene inside as children.
+
+- Import: `import { defineSnowGlobe } from 'motionary/components/widgets'; defineSnowGlobe();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `flakes`, `seed`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:settle`, `usa:shake`
+- Methods: `shake()`
+
+```html
+<mo-snow-globe flakes="60" label="摇一摇">🏠</mo-snow-globe>
 ```
 
 ### <mo-sortable-list> (legacy <usa-sortable-list>) — Sortable list
@@ -6803,6 +6901,20 @@ A little buddy you tap: it squashes like a soft toy and wobbles back while a spe
 
 ```html
 <mo-talk-buddy greeting="你好呀" hint="点我" lines="欢迎来玩！|今天也辛苦啦。|随便看看吧。|我正准备吃点心呢。"></mo-talk-buddy>
+```
+
+### <mo-tear-pad> (legacy <usa-tear-pad>) — Tear-off pad
+
+A tear-off pad: pull the top sheet down or sideways and it rips off its binding and drops away, showing the next one. Children are the sheets, or `items` gives the text; Start again restacks the pad.
+
+- Import: `import { defineTearPad } from 'motionary/components/widgets'; defineTearPad();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `items`, `label`, `again-label`, `empty-label`, `disabled`, `feel`, `haptics`
+- Events: `usa:tear`, `usa:restack`
+- Methods: `tear()`, `restack()`
+
+```html
+<mo-tear-pad items="周一|周二|周三|周四|周五" label="撕一页" again-label="重新开始"></mo-tear-pad>
 ```
 
 ### <mo-terminal> (legacy <usa-terminal>) — Terminal window

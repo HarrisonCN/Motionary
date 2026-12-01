@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 const ITEMS = '🍓|🧁|⭐|🎈|🍙';
 function defineFloatBubbles(tag = 'usa-float-bubbles') {
@@ -26,7 +27,7 @@ function defineFloatBubbles(tag = 'usa-float-bubbles') {
             this._api?.reset();
         }
         mount() {
-            const items = toyKit24.parseLines(this.str('items', ITEMS));
+            const items = toyKit24$1.parseLines(this.str('items', ITEMS));
             const reform = Math.max(0, this.num('reform', 2400));
             const popLabel = this.str('pop-label', 'Pop {item}');
             const root = moments.make('div', 'usa-toy usa-bubbles');
@@ -65,7 +66,7 @@ function defineFloatBubbles(tag = 'usa-float-bubbles') {
             };
             layout();
             const place = (b, i, now) => {
-                const d = this.reduced ? { x: 0, y: 0, sx: 1, sy: 1 } : toyKit24.bubbleDrift(now, i);
+                const d = this.reduced ? { x: 0, y: 0, sx: 1, sy: 1 } : toyKit24$1.bubbleDrift(now, i);
                 b.btn.style.transform = `translate(${b.home.x + d.x}px, ${b.home.y + d.y}px)`;
                 if (!b.popAt)
                     b.skin.style.transform = `scale(${d.sx}, ${d.sy})`;
@@ -104,7 +105,7 @@ function defineFloatBubbles(tag = 'usa-float-bubbles') {
                     const skin = Math.max(0, 1 - t / 120);
                     b.skin.style.setProperty('--skin', String(Math.round(skin * 1000) / 1000));
                     b.ring.style.setProperty('--ring', String(Math.round(Math.max(0, 1 - t / 380) * 1000) / 1000));
-                    const f = toyKit24.dropFall(t, b.fall);
+                    const f = toyKit24$1.dropFall(t, b.fall);
                     b.item.style.setProperty('--fall', `${f.y}px`);
                     b.item.style.setProperty('--tilt', `${Math.round(Math.min(1, t / 500) * (i % 2 ? 16 : -14))}deg`);
                 });
@@ -161,4 +162,4 @@ function defineFloatBubbles(tag = 'usa-float-bubbles') {
 }
 
 exports.defineFloatBubbles = defineFloatBubbles;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/float-bubbles.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/float-bubbles.cjs.map

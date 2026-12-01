@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-CeTwzD-p.cjs');
+var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
 
 const ITEMS = '🎨|🎵|📷|✏️|🎬|💡';
 function defineTileToss(tag = 'usa-tile-toss') {
@@ -26,7 +27,7 @@ function defineTileToss(tag = 'usa-tile-toss') {
             this._api?.flick(index);
         }
         mount() {
-            const items = toyKit24.parseLines(this.str('items', ITEMS));
+            const items = toyKit24$1.parseLines(this.str('items', ITEMS));
             const seedAttr = this.getAttribute('seed');
             const seed = seedAttr !== null && Number.isFinite(Number(seedAttr)) ? Number(seedAttr) : 0;
             const root = moments.make('div', 'usa-toy usa-toss');
@@ -51,7 +52,7 @@ function defineTileToss(tag = 'usa-tile-toss') {
                 S = tiles[0]?.offsetWidth || S;
             };
             measure();
-            let state = items.map((_, i) => toyKit24.tossRest(i, items.length, W, H, S));
+            let state = items.map((_, i) => toyKit24$1.tossRest(i, items.length, W, H, S));
             const draw = () => state.forEach((t, i) => {
                 tiles[i].style.transform = `translate(${t.x - S / 2}px, ${t.y - S / 2}px) rotate(${t.a}deg)`;
             });
@@ -64,7 +65,7 @@ function defineTileToss(tag = 'usa-tile-toss') {
                 stop = base.onFrame((t) => {
                     const dt = last ? t - last : 16;
                     last = t;
-                    state = state.map((s) => toyKit24.tossStep(s, dt, W, H, S));
+                    state = state.map((s) => toyKit24$1.tossStep(s, dt, W, H, S));
                     draw();
                     if (state.every((s) => s.rest)) {
                         stop?.();
@@ -80,15 +81,15 @@ function defineTileToss(tag = 'usa-tile-toss') {
             const toss = () => {
                 measure();
                 if (this.reduced) {
-                    state = items.map((_, i) => toyKit24.tossRest(i, items.length, W, H, S));
+                    state = items.map((_, i) => toyKit24$1.tossRest(i, items.length, W, H, S));
                     draw();
                     this.emit('toss', { count: items.length });
                     this.emit('land', { count: items.length });
                     return;
                 }
-                const rnd = seed ? toyKit24.seeded(seed + round * 7919) : Math.random;
+                const rnd = seed ? toyKit24$1.seeded(seed + round * 7919) : Math.random;
                 round++;
-                state = items.map((_, i) => toyKit24.tossStart(i, items.length, W, S, rnd));
+                state = items.map((_, i) => toyKit24$1.tossStart(i, items.length, W, S, rnd));
                 landed = false;
                 draw();
                 run();
@@ -130,7 +131,7 @@ function defineTileToss(tag = 'usa-tile-toss') {
                     if (was.W === W && was.H === H)
                         return;
                     // keep everything inside the new box; settled tiles drop to the new floor
-                    state = state.map((s, i) => (s.rest ? { ...toyKit24.tossRest(i, items.length, W, H, S), a: s.a, x: Math.min(W - S / 2, Math.max(S / 2, s.x)) } : s));
+                    state = state.map((s, i) => (s.rest ? { ...toyKit24$1.tossRest(i, items.length, W, H, S), a: s.a, x: Math.min(W - S / 2, Math.max(S / 2, s.x)) } : s));
                     draw();
                 });
                 ro.observe(root);
@@ -149,4 +150,4 @@ function defineTileToss(tag = 'usa-tile-toss') {
 }
 
 exports.defineTileToss = defineTileToss;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/tile-toss.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/tile-toss.cjs.map
