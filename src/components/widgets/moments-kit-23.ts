@@ -7,7 +7,8 @@
 
 const fin = (n: unknown, d: number): number => (typeof n === 'number' && Number.isFinite(n) ? n : d);
 const clamp = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));
-const r2 = (n: number): number => Math.round(n * 100) / 100;
+/** Rounds to two decimals; never returns -0, so a value at rest reads as plain 0. */
+const r2 = (n: number): number => Math.round(n * 100) / 100 + 0;
 
 /* ---------------------------------------------------------------- elastic string */
 
