@@ -185,7 +185,8 @@ function defineRotaryDial(tag = 'usa-rotary-dial') {
                 if (disabled || e.button !== 0 || !hole || busy !== null)
                     return;
                 drag = { digit: Number(hole.dataset.digit), angle: angleOf(e), moved: 0 };
-                face.setPointerCapture?.(e.pointerId);
+                // no pointer capture yet: a tap's click has to land on the hole itself (Firefox sends a captured
+                // pointer's click to the capturing element), so the wheel only takes the pointer once it really turns
             });
             this.listen(face, 'pointermove', (e) => {
                 if (!drag)
@@ -194,6 +195,8 @@ function defineRotaryDial(tag = 'usa-rotary-dial') {
                 const next = dialTurn(turn, drag.angle, a, drag.digit);
                 drag.moved += Math.abs(next - turn);
                 drag.angle = a;
+                if (drag.moved >= 4 && !face.hasPointerCapture?.(e.pointerId))
+                    face.setPointerCapture?.(e.pointerId);
                 setTurn(next);
             });
             const letGo = () => {
