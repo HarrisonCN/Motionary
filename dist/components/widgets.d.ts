@@ -8206,7 +8206,10 @@ declare const beatMs: (bpm: number) => number;
  * beat (one to the right, the next to the left), slowing at the ends and fastest through the middle.
  */
 declare const pendulumAngle: (t: number, bpm: number, amp?: number) => number;
-/** Where the sliding weight sits on the rod (0 bottom, 1 top) for `bpm` between `min` and `max`: higher is slower. */
+/**
+ * Where the sliding weight sits on the rod (0 bottom, 1 top) for `bpm` between `min` and `max`: higher is slower.
+ * Kept to four places so that `bpmAt(weightAt(b))` gives back `b` on any whole-beat scale up to a few thousand steps.
+ */
 declare function weightAt(bpm: number, min?: number, max?: number): number;
 /** The tempo for a weight at `pos` (0 bottom, 1 top) on the rod: whole beats a minute between `min` and `max`. */
 declare function bpmAt(pos: number, min?: number, max?: number): number;
