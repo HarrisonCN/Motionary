@@ -11,4 +11,4 @@ function registerMagnet() {
 }
 
 export { effect, registerMagnet as register, registerMagnet };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/magnet.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/magnet.js.map

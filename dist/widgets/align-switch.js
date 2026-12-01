@@ -1,2 +1,2 @@
 export { d as defineAlignSwitch } from '../chunks/align-switch-VCLYaSOj.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/align-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/align-switch.js.map

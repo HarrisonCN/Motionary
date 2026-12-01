@@ -28,4 +28,4 @@ function defineTitleSequence(tag = 'usa-title-sequence') {
 }
 
 export { defineTitleSequence };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/title-sequence.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/title-sequence.js.map

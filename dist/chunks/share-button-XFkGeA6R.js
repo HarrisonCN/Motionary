@@ -138,4 +138,4 @@ function defineShareButton(tag = 'usa-share-button') {
 }
 
 export { SHARE_TARGETS as S, defineShareButton as d, shareUrl as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/share-button-XFkGeA6R.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/share-button-XFkGeA6R.js.map

@@ -1,2 +1,2 @@
 export { d as defineGpuParticles } from '../chunks/gpu-particles-BZQIRrFS.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/gpu-particles.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/gpu-particles.js.map

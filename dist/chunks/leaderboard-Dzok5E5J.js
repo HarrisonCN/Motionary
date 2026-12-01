@@ -116,4 +116,4 @@ function defineLeaderboard(tag = 'usa-leaderboard') {
 }
 
 export { defineLeaderboard as d, rankRows as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/leaderboard-Dzok5E5J.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/leaderboard-Dzok5E5J.js.map

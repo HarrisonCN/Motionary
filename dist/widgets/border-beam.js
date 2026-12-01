@@ -39,4 +39,4 @@ function defineBorderBeam(tag = 'usa-border-beam') {
 }
 
 export { defineBorderBeam };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/border-beam.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/border-beam.js.map

@@ -133,4 +133,4 @@ function defineScrollRing(tag = 'usa-scroll-ring') {
 }
 
 export { defineScrollRing };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/scroll-ring.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/scroll-ring.js.map

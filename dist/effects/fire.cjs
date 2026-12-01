@@ -15,4 +15,4 @@ function registerFire() {
 exports.effect = effect;
 exports.register = registerFire;
 exports.registerFire = registerFire;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/fire.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/fire.cjs.map

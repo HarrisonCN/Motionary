@@ -326,4 +326,4 @@ function defineCommandPalette(tag = 'usa-command-palette') {
 }
 
 export { defineCommandPalette as d, fuzzyMatch as f, keyLabels as k, matchesKeys as m };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/command-palette-ChsIi0Xf.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/command-palette-ChsIi0Xf.js.map

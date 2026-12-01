@@ -311,4 +311,4 @@ function registerHoverPack() {
 }
 
 export { HOVER_FX, registerHoverPack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/components/fx-hover.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/components/fx-hover.js.map

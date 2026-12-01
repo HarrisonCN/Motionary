@@ -30,4 +30,4 @@ function defineTitleSequence(tag = 'usa-title-sequence') {
 }
 
 exports.defineTitleSequence = defineTitleSequence;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/title-sequence.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/title-sequence.cjs.map

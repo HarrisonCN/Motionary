@@ -147,4 +147,4 @@ function defineJellyCube(tag = 'usa-jelly-cube') {
 }
 
 export { defineJellyCube };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/jelly-cube.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/jelly-cube.js.map

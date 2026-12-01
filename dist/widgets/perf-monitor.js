@@ -73,4 +73,4 @@ function definePerfMonitor(tag = 'usa-perf-monitor') {
 }
 
 export { definePerfMonitor };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/perf-monitor.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/perf-monitor.js.map

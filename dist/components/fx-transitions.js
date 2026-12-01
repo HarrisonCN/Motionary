@@ -241,4 +241,4 @@ function registerTransitionsPack() {
 }
 
 export { TRANSITIONS2_FX, crossDocumentTransitions, pageTransition, registerTransitionsPack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/components/fx-transitions.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/components/fx-transitions.js.map

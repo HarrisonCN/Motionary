@@ -61,4 +61,4 @@ function defineBento(tag = 'usa-bento') {
 }
 
 exports.defineBento = defineBento;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/bento.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/bento.cjs.map

@@ -26,4 +26,4 @@ function defineSunTimeline(tag = 'usa-sun-timeline') {
 }
 
 exports.defineSunTimeline = defineSunTimeline;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/sun-timeline.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/sun-timeline.cjs.map

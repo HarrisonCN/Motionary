@@ -19,4 +19,4 @@ function choiceId() { return `usa-choice-${++sequence}`; }
 
 exports.choiceId = choiceId;
 exports.choices = choices;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/form-options-DKi8DXDs.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/form-options-DKi8DXDs.cjs.map

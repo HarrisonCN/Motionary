@@ -11,4 +11,4 @@ function registerDotsPop() {
 }
 
 export { effect, registerDotsPop as register, registerDotsPop };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/dots-pop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/dots-pop.js.map

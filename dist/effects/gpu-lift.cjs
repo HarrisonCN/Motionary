@@ -15,4 +15,4 @@ function registerGpuLift() {
 exports.effect = effect;
 exports.register = registerGpuLift;
 exports.registerGpuLift = registerGpuLift;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/gpu-lift.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/gpu-lift.cjs.map

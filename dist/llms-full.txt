@@ -1,4 +1,4 @@
-# Motionary 17.23.0 — full component reference
+# Motionary 17.24.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -2427,6 +2427,20 @@ A coin you toss: it flies up spinning, comes down, squashes a little as it lands
 <mo-flip-coin heads="正" tails="反" heads-label="正面" tails-label="反面" label="抛硬币"></mo-flip-coin>
 ```
 
+### <mo-float-bubbles> (legacy <usa-float-bubbles>) — Float bubbles
+
+Soap bubbles with a little something inside each, bobbing and swaying. Tap one and it pops into a ring, what was inside drops to the floor with a bounce, and a fresh bubble forms around it.
+
+- Import: `import { defineFloatBubbles } from 'motionary/components/widgets'; defineFloatBubbles();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `items`, `reform`, `label`, `pop-label`, `haptics`
+- Events: `usa:pop`
+- Methods: `pop()`, `reset()`
+
+```html
+<mo-float-bubbles items="🍓|🧁|⭐|🎈|🍙" label="泡泡" pop-label="戳破 {item}"></mo-float-bubbles>
+```
+
 ### <mo-fluid-type> (legacy <usa-fluid-type>) — Fluid type
 
 Supplied text becomes a halftone vessel with a tilting liquid surface.
@@ -2439,6 +2453,20 @@ Supplied text becomes a halftone vessel with a tilting liquid surface.
 
 ```html
 <mo-fluid-type animated></mo-fluid-type>
+```
+
+### <mo-follow-eyes> (legacy <usa-follow-eyes>) — Follow eyes
+
+Round eyes that watch the pointer wherever it goes on the page, each pupil turning on its own so they converge on things close by. They blink now and then and open wide when the pointer comes near.
+
+- Import: `import { defineFollowEyes } from 'motionary/components/widgets'; defineFollowEyes();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `count`, `label`, `lazy`, `feel`
+- Events: `usa:blink`
+- Methods: `blink()`, `lookAt()`
+
+```html
+<mo-follow-eyes count="2"></mo-follow-eyes>
 ```
 
 ### <mo-form-stepper> (legacy <usa-form-stepper>) — Validated form steps
@@ -3962,6 +3990,20 @@ A switch whose knob carries its speed: it stretches as it travels, can be dragge
 </usa-milestones>
 ```
 
+### <mo-mochi-jump> (legacy <usa-mochi-jump>) — Mochi jump
+
+A soft round mochi that jumps: press and hold and it squashes down as it charges, let go and it springs up stretched tall, then lands with a squash and a wobble. A quick tap is a small hop.
+
+- Import: `import { defineMochiJump } from 'motionary/components/widgets'; defineMochiJump();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `max`, `charge`, `label`, `disabled`, `haptics`
+- Events: `usa:jump`, `usa:land`
+- Methods: `jump()`
+
+```html
+<mo-mochi-jump label="跳"></mo-mochi-jump>
+```
+
 ### <mo-modal> (legacy <usa-modal>) — Modal dialog
 
 6.3: native <dialog> (top layer, focus trap, Esc) with animated open / close and a blurred backdrop — scale, slide-up, flip, or origin: it grows out of the button that opened it. Focus returns to the opener.
@@ -4548,6 +4590,34 @@ A rating built as a cairn: the stones up to the level you pick drop onto the sta
 
 ```html
 <mo-pebble-rating value="3" label="Calm" show-value></mo-pebble-rating>
+```
+
+### <mo-peek-buddy> (legacy <usa-peek-buddy>) — Peek buddy
+
+A card with a little buddy hiding behind one edge: point at the card and it rises over that edge to have a look, eyes on the pointer, then ducks back down when you leave.
+
+- Import: `import { definePeekBuddy } from 'motionary/components/widgets'; definePeekBuddy();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `edge`, `at`, `trigger`, `show`, `feel`, `haptics`
+- Events: `usa:peek`
+- Methods: `show()`, `hide()`
+
+```html
+<mo-peek-buddy edge="top" at="0.75"><p style="margin:0;padding:18px 20px">把指针移到这张卡片上</p></mo-peek-buddy>
+```
+
+### <mo-peel-card> (legacy <usa-peel-card>) — Peel card
+
+A card like a sticker whose corner lifts when you point at it: drag the corner (or press it) and it peels back along a crease, the folded flap over the face and its back showing through.
+
+- Import: `import { definePeelCard } from 'motionary/components/widgets'; definePeelCard();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `corner`, `depth`, `peeled`, `label`, `feel`, `haptics`
+- Events: `usa:change`
+- Methods: `toggle()`
+
+```html
+<mo-peel-card label="翻开"><div style="padding:22px">正面：拖右下角</div><div style="padding:22px;display:grid;place-items:end">背面的小惊喜</div></mo-peel-card>
 ```
 
 ### <mo-perf-monitor> (legacy <usa-perf-monitor>) — Perf monitor
@@ -6721,6 +6791,20 @@ Words sized by weight that rise in one by one and bob gently; hovering one dims 
 <mo-tag-cloud><a href="#" data-weight="9">Motion</a><a href="#" data-weight="4">Scroll</a><a href="#" data-weight="7">Spring</a><a href="#" data-weight="2">SVG</a><a href="#" data-weight="5">WebGL</a></mo-tag-cloud>
 ```
 
+### <mo-talk-buddy> (legacy <usa-talk-buddy>) — Talk buddy
+
+A little buddy you tap: it squashes like a soft toy and wobbles back while a speech bubble pops up beside it typing out its next line. Its eyes follow the pointer and it blinks now and then.
+
+- Import: `import { defineTalkBuddy } from 'motionary/components/widgets'; defineTalkBuddy();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `lines`, `greeting`, `hint`, `label`, `random`, `disabled`, `feel`, `haptics`
+- Events: `usa:say`
+- Methods: `say()`
+
+```html
+<mo-talk-buddy greeting="你好呀" hint="点我" lines="欢迎来玩！|今天也辛苦啦。|随便看看吧。|我正准备吃点心呢。"></mo-talk-buddy>
+```
+
 ### <mo-terminal> (legacy <usa-terminal>) — Terminal window
 
 8.2: a retro terminal window that types its commands after the prompt with a blinking block cursor and prints the output line by line when it scrolls into view — dark, green-phosphor or amber.
@@ -6903,6 +6987,20 @@ A highlight is handed from tile to tile around a small grid; pure CSS, paused of
 
 ```html
 <mo-tile-relay size="3" label="Loading photos"></mo-tile-relay>
+```
+
+### <mo-tile-toss> (legacy <usa-tile-toss>) — Tile toss
+
+Icon tiles tossed into a box: they fall in one after another, bounce off the walls and the floor, tumble and settle in a heap. Tap a tile to flick it up; Toss again throws the set in afresh.
+
+- Import: `import { defineTileToss } from 'motionary/components/widgets'; defineTileToss();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `items`, `seed`, `trigger`, `label`, `again-label`, `haptics`
+- Events: `usa:land`, `usa:toss`, `usa:flick`
+- Methods: `toss()`, `flick()`
+
+```html
+<mo-tile-toss items="🎨|🎵|📷|✏️|🎬|💡" again-label="再抛一次"></mo-tile-toss>
 ```
 
 ### <mo-tilt> (legacy <usa-tilt>) — 3D tilt card
@@ -7120,6 +7218,20 @@ A select-all box over a list: with some items ticked it shows a bar, and the bar
 
 ```html
 <mo-tristate-check label="全选" items="苹果|梨|李子|桃" checked="1|3"></mo-tristate-check>
+```
+
+### <mo-twin-title> (legacy <usa-twin-title>) — Twin title
+
+A title with an outline twin: the letters hop up into place one by one, then the outline slides out from under them and a spaced-out caption settles in. Pointing at it pulls the twin back.
+
+- Import: `import { defineTwinTitle } from 'motionary/components/widgets'; defineTwinTitle();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `text`, `sub`, `level`, `offset`, `stagger`, `from`, `trigger`, `feel`
+- Events: `usa:reveal`
+- Methods: `replay()`
+
+```html
+<mo-twin-title text="WEB SITE" sub="作品" style="font:800 44px/1.1 system-ui"></mo-twin-title>
 ```
 
 ### <mo-typewriter> (legacy <usa-typewriter>) — Typewriter

@@ -134,4 +134,4 @@ function defineVirtualList(tag = 'usa-virtual-list') {
 }
 
 export { defineVirtualList as d, virtualWindow as v };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/virtual-list-zBmTAui1.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/virtual-list-zBmTAui1.js.map

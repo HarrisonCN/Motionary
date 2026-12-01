@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-OD_0tov2.cjs');
+var registry = require('../chunks/registry-lav7_wTi.cjs');
 
 /**
  * @license
@@ -50180,4 +50180,4 @@ const spatialInstruments = {
 
 exports.createInstrument = createInstrument;
 exports.spatialInstruments = spatialInstruments;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/runtime/spatial-instruments.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/runtime/spatial-instruments.cjs.map

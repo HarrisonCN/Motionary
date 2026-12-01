@@ -11,4 +11,4 @@ function registerNeonIgnite() {
 }
 
 export { effect, registerNeonIgnite as register, registerNeonIgnite };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/neon-ignite.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/neon-ignite.js.map

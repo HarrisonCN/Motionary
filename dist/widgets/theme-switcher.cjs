@@ -109,4 +109,4 @@ function defineThemeSwitcher(tag = 'usa-theme-switcher') {
 }
 
 exports.defineThemeSwitcher = defineThemeSwitcher;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/theme-switcher.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/theme-switcher.cjs.map

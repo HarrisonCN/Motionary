@@ -182,4 +182,4 @@ function defineCommentThread(tag = 'usa-comment-thread') {
 
 exports.defineCommentThread = defineCommentThread;
 exports.replyCount = replyCount;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/comment-thread-MW9GLlqk.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/comment-thread-MW9GLlqk.cjs.map

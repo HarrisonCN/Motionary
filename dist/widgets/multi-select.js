@@ -58,4 +58,4 @@ function defineMultiSelect(tag = 'usa-multi-select') {
 }
 
 export { defineMultiSelect };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/multi-select.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/multi-select.js.map

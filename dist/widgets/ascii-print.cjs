@@ -215,4 +215,4 @@ function defineAsciiPrint(tag = 'usa-ascii-print') {
 }
 
 exports.defineAsciiPrint = defineAsciiPrint;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/ascii-print.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/ascii-print.cjs.map

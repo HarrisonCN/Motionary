@@ -162,4 +162,4 @@ function defineSortableList(tag = 'usa-sortable-list') {
 }
 
 export { dropIndex as a, defineSortableList as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/sortable-list-DN3oR_mx.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/sortable-list-DN3oR_mx.js.map

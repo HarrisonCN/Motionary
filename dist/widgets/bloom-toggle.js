@@ -87,4 +87,4 @@ function defineBloomToggle(tag = 'usa-bloom-toggle') {
 }
 
 export { defineBloomToggle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/bloom-toggle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/bloom-toggle.js.map
