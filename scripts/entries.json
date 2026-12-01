@@ -1587,6 +1587,110 @@
  },
  {
   "kind": "widget",
+  "name": "rotary-dial",
+  "entry": "motionary/widgets/rotary-dial",
+  "src": "src/entries/widgets/rotary-dial.ts",
+  "tag": "usa-rotary-dial",
+  "define": "defineRotaryDial",
+  "types": [
+   "UsaRotaryDialElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/rotary-dial"
+ },
+ {
+  "kind": "widget",
+  "name": "cassette-tape",
+  "entry": "motionary/widgets/cassette-tape",
+  "src": "src/entries/widgets/cassette-tape.ts",
+  "tag": "usa-cassette-tape",
+  "define": "defineCassetteTape",
+  "types": [
+   "UsaCassetteTapeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/cassette-tape"
+ },
+ {
+  "kind": "widget",
+  "name": "polaroid-print",
+  "entry": "motionary/widgets/polaroid-print",
+  "src": "src/entries/widgets/polaroid-print.ts",
+  "tag": "usa-polaroid-print",
+  "define": "definePolaroidPrint",
+  "types": [
+   "UsaPolaroidPrintElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/polaroid-print"
+ },
+ {
+  "kind": "widget",
+  "name": "radio-tuner",
+  "entry": "motionary/widgets/radio-tuner",
+  "src": "src/entries/widgets/radio-tuner.ts",
+  "tag": "usa-radio-tuner",
+  "define": "defineRadioTuner",
+  "types": [
+   "UsaRadioTunerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/radio-tuner"
+ },
+ {
+  "kind": "widget",
+  "name": "nixie-tube",
+  "entry": "motionary/widgets/nixie-tube",
+  "src": "src/entries/widgets/nixie-tube.ts",
+  "tag": "usa-nixie-tube",
+  "define": "defineNixieTube",
+  "types": [
+   "UsaNixieTubeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/nixie-tube"
+ },
+ {
+  "kind": "widget",
+  "name": "metronome",
+  "entry": "motionary/widgets/metronome",
+  "src": "src/entries/widgets/metronome.ts",
+  "tag": "usa-metronome",
+  "define": "defineMetronome",
+  "types": [
+   "UsaMetronomeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/metronome"
+ },
+ {
+  "kind": "widget",
+  "name": "label-maker",
+  "entry": "motionary/widgets/label-maker",
+  "src": "src/entries/widgets/label-maker.ts",
+  "tag": "usa-label-maker",
+  "define": "defineLabelMaker",
+  "types": [
+   "UsaLabelMakerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/label-maker"
+ },
+ {
+  "kind": "widget",
+  "name": "tape-measure",
+  "entry": "motionary/widgets/tape-measure",
+  "src": "src/entries/widgets/tape-measure.ts",
+  "tag": "usa-tape-measure",
+  "define": "defineTapeMeasure",
+  "types": [
+   "UsaTapeMeasureElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tape-measure"
+ },
+ {
+  "kind": "widget",
   "name": "newton-cradle",
   "entry": "motionary/widgets/newton-cradle",
   "src": "src/entries/widgets/newton-cradle.ts",

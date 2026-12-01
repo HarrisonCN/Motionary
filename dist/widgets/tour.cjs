@@ -172,4 +172,4 @@ function defineTour(tag = 'usa-tour') {
 }
 
 exports.defineTour = defineTour;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/tour.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/tour.cjs.map

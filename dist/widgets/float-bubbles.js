@@ -160,4 +160,4 @@ function defineFloatBubbles(tag = 'usa-float-bubbles') {
 }
 
 export { defineFloatBubbles };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/float-bubbles.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/float-bubbles.js.map

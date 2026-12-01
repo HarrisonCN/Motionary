@@ -15,4 +15,4 @@ function registerIconSwap() {
 exports.effect = effect;
 exports.register = registerIconSwap;
 exports.registerIconSwap = registerIconSwap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/icon-swap.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/effects/icon-swap.cjs.map

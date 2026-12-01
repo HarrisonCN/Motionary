@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (377)
+## Widgets (385)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,14 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-rotary-dial>` | `motionary/widgets/rotary-dial` | `defineRotaryDial()` |
+| `<usa-cassette-tape>` | `motionary/widgets/cassette-tape` | `defineCassetteTape()` |
+| `<usa-polaroid-print>` | `motionary/widgets/polaroid-print` | `definePolaroidPrint()` |
+| `<usa-radio-tuner>` | `motionary/widgets/radio-tuner` | `defineRadioTuner()` |
+| `<usa-nixie-tube>` | `motionary/widgets/nixie-tube` | `defineNixieTube()` |
+| `<usa-metronome>` | `motionary/widgets/metronome` | `defineMetronome()` |
+| `<usa-label-maker>` | `motionary/widgets/label-maker` | `defineLabelMaker()` |
+| `<usa-tape-measure>` | `motionary/widgets/tape-measure` | `defineTapeMeasure()` |
 | `<usa-newton-cradle>` | `motionary/widgets/newton-cradle` | `defineNewtonCradle()` |
 | `<usa-snow-globe>` | `motionary/widgets/snow-globe` | `defineSnowGlobe()` |
 | `<usa-rubber-stamp>` | `motionary/widgets/rubber-stamp` | `defineRubberStamp()` |

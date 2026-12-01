@@ -11,4 +11,4 @@ function registerImageSwap() {
 }
 
 export { effect, registerImageSwap as register, registerImageSwap };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/image-swap.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/effects/image-swap.js.map

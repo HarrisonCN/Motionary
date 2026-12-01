@@ -131,4 +131,4 @@ function defineRubberStamp(tag = 'usa-rubber-stamp') {
 }
 
 exports.defineRubberStamp = defineRubberStamp;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/rubber-stamp.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/rubber-stamp.cjs.map

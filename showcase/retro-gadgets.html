@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>老物件 · Motionary</title>
+  <meta name="description" content="Motionary 17.26：八件还能用的老物件：转盘拨号、磁带、拍立得、收音机调台、辉光管数字、节拍器、压印标签机和卷尺。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1f1b17; background:#ece5d8}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d3c9b6; flex-wrap:wrap}
+    a {color:#7a3b1d; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:500 clamp(40px,7vw,84px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#5a5249}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#faf6ee; border:1px solid #e0d6c3; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6f665a}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d3c9b6; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #7a3b1d; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#f1eadc; border:1px dashed #cdbfa5; font-size:.82rem; color:#5a5249; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8b8173; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#8b8173}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="desk-toys.html">桌面小玩具（17.25）</a> · <a href="yuidot.html">yuidot.net 玩具动效</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>老物件</h1>
+      <p>抽屉里总有几件舍不得扔的老东西。这一版把其中八件做成了网页部件：转盘电话、磁带、拍立得、收音机调台、辉光管数字、节拍器、压印标签机和卷尺。它们不只是摆设：转盘是拨号键盘，磁带是播放器，调台和卷尺是滑块，节拍器能真的打拍子，辉光管能当时钟或计数器。</p>
+      <p class="note">全部是 Motionary 的原创实现，没有参考其他库或网站，所以不需要署名。点击、拖动、键盘都能用，读屏会读出数值和结果；开启“减少动态效果”后直接显示最终状态。</p>
+    </header>
+
+    <h2 id="listen">拨与听</h2>
+    <section class="grid" aria-label="拨与听">
+      <article>
+        <div class="stage"><mo-rotary-dial id="dial" max="11" label="转盘拨号" clear-label="清除"></mo-rotary-dial></div>
+        <p>转盘拨号：手指勾住一个孔，顺时针转到右下角的金属指挡再松手，转盘会按自己的速度转回去，中间的小灯每发一个脉冲闪一次（拨 0 要闪 10 次），数字随后加进号码。直接点孔会自动转一圈；键盘上直接按数字键，Backspace 删一位，方向键在孔之间移动。</p>
+        <output class="log" data-log="dial"></output>
+        <span class="how"><b>怎么做的</b>十个孔按 30° 一个排开，1 离指挡 35°、0 离指挡 305°；拖动时把指针相对圆心的角度差累加起来，只能顺时针、最多转到指挡。回转是匀速的 0.32°/ms，每回 30° 算一个脉冲，正好是老电话交换机数号码的方式。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-cassette-tape id="tape" duration="30" text="周末混音 · Side A" play-label="播放" rewind-label="倒带"></mo-cassette-tape></div>
+        <p>磁带：按播放，两个卷盘转起来，磁带从左盘绕到右盘，满的那盘转得慢、空的那盘转得快，两边的大小随进度慢慢交换。再按一下暂停，按 ◀◀ 快速倒回开头。给它 <code>for="音频id"</code> 就能直接控制页面里的 <code>&lt;audio&gt;</code>，进度跟着音频走。</p>
+        <output class="log" data-log="tape"></output>
+        <span class="how"><b>怎么做的</b>磁带的线速度是恒定的，所以卷盘角速度 = 线速度 ÷ 半径；卷盘上磁带的面积和进度成正比，半径就按 √(hub² + (full² − hub²)·进度) 变化。计时用定时器，不在屏幕里也照样走。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-radio-tuner id="radio" stations="88.1 爵士|93.6 新闻|97.4 古典|101.7 流行|105.2 交通" value="91" label="调台"></mo-radio-tuner></div>
+        <p>收音机调台：拖动刻度上的红色指针（或直接点刻度），越靠近电台沙沙声越小、右边的信号格越满，对准时台名亮起；在电台附近松手，指针会自己滑过去对准。它是一个滑块：方向键微调 0.1，Shift 加方向键一次 1，Page Up / Page Down 跳到下一个或上一个台。</p>
+        <output class="log" data-log="radio"></output>
+        <span class="how"><b>怎么做的</b>信号强度 = 1 − 距离 ÷ 0.4 MHz，取离得最近的台；杂音层的透明度就是 1 − 信号强度。松手时如果离某个台不到 0.25 MHz，就用弹簧把指针带过去。</span>
+      </article>
+    </section>
+
+    <h2 id="see">看与记</h2>
+    <section class="grid" aria-label="看与记">
+      <article>
+        <div class="stage"><mo-polaroid-print id="polaroid" caption="海边，傍晚" develop="5" label="拍一张"><span>🌅</span></mo-polaroid-print></div>
+        <p>拍立得：点相机，闪光一下，相纸一顿一顿地被推出来，画面从灰绿色的雾里慢慢显出来：先是暗暗的冷色，颜色和暖调最后才到。按住相纸左右甩，会显影得快一点。照片内容就是子元素，<code>caption</code> 写在相纸下边。</p>
+        <output class="log" data-log="polaroid"></output>
+        <span class="how"><b>怎么做的</b>出纸用 9 段小步进，每段先快后慢，看起来像马达在推；显影分开控制雾层透明度、饱和度、亮度和一点棕褐色，用 CSS filter 叠在照片上，每次方向反转的甩动再加 6% 进度。</span>
+      </article>
+      <article>
+        <div class="stage" style="flex-direction:column"><mo-nixie-tube id="clock" clock label="现在时间"></mo-nixie-tube><mo-nixie-tube id="counter" value="0042" label="计数"></mo-nixie-tube><div class="row"><button type="button" data-count-up>+1</button><button type="button" data-count-rand>随机</button></div></div>
+        <p>辉光管数字：每根管子里 0 到 9 十个数字前后叠着，亮着的那个泛着暖橙色。上面一排是 <code>clock</code> 时钟，每秒跳一次；下面是普通数值，点按钮改 <code>value</code>，变化的管子会先飞快闪过中间的数字，从左到右一根接一根停下。</p>
+        <output class="log" data-log="nixie"></output>
+        <span class="how"><b>怎么做的</b>数字变化时不重建管子，只换亮着的阴极：320ms 里从旧数字往上数，至少绕过 6 个数字再停到新数字，每根比左边那根晚 40ms。整排对读屏是一张图片，名字就是当前数值。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-label-maker id="labeler" text="CLAUDE" max="20" print-label="打印" label="标签文字" placeholder="输入要压印的字"></mo-label-maker></div>
+        <p>压印标签机：在输入框里写字，点“打印”或按回车，红色塑料条从机器里一个字母一个字母地压出来，每个字母“咔”地凸起成白字；打完后剪断，标签带着一点卷曲往下掉。最多 <code>max</code> 个字，打好的标签对读屏是一张写着这段文字的图片。</p>
+        <output class="log" data-log="labeler"></output>
+        <span class="how"><b>怎么做的</b>每个字母 150ms：前一半压下、后一半松开，压的时候机身纵向缩一点；字母出现时有一个先扁后正的小动画。剪断后 520ms 里标签下落 18px、先往上翘再往下歪，同时有一点 skew 当作卷曲。</span>
+      </article>
+    </section>
+
+    <h2 id="measure">量与数</h2>
+    <section class="grid" aria-label="量与数">
+      <article>
+        <div class="stage"><mo-metronome id="metro" bpm="96" beats="4" sound label="速度" start-label="开始" stop-label="停止"></mo-metronome></div>
+        <p>节拍器：点“开始”，摆杆每一拍摆到一端，下面四个小灯数着小节，第一拍是重拍，会发出高一点的咔哒声。把摆杆上的摆锤往上推变慢、往下拉变快，旁边显示每分钟拍数和 Andante、Allegro 这样的速度术语。摆锤是一个滑块，方向键也能调。</p>
+        <output class="log" data-log="metro"></output>
+        <span class="how"><b>怎么做的</b>摆角 = 28°·cos(π·t ÷ 每拍毫秒)，正好每拍到一次端点；节拍本身由定时器按开始时间排下去，不累积误差，摆动只是跟着画。换速度时从刚响过的那一拍重新起算，所以不会乱拍。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-tape-measure id="measure" max="40" unit="cm" lock-label="锁" label="卷尺长度"></mo-tape-measure></div>
+        <p>卷尺：按住黄色钢尺或尺头往右拉，盒子上的读数跟着变；松手它先慢后快地收回去，尺头撞到盒子时整个盒子抖一下。先按“锁”再拉，松手就停在那里。尺头是一个滑块：方向键一次 0.5 cm（Shift 一次 5 cm），键盘拉出来会自动上锁，Esc 放开。</p>
+        <output class="log" data-log="measure"></output>
+        <span class="how"><b>怎么做的</b>回收分两段：先按 t² 加速卷回，越长卷得越久（最多 620ms）；全收回后盒子按衰减的余弦抖动 360ms，幅度随拉出的长度变大。读数按 <code>step</code> 取整。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 17.26 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/retro-gadgets-17-26.md">docs/retro-gadgets-17-26.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.26');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#dial', 'dial', (d) => log('dial', `拨了 ${d.digit}，号码 ${d.value}`));
+    on('#dial', 'erase', (d) => log('dial', `删掉一位，号码 ${d.value || '（空）'}`));
+    on('#dial', 'clear', () => log('dial', '号码清空了'));
+    on('#tape', 'play', (d) => log('tape', `播放，从 ${Math.floor(d.time)} 秒开始`));
+    on('#tape', 'pause', (d) => log('tape', `暂停在 ${Math.floor(d.time)} 秒`));
+    on('#tape', 'rewind', () => log('tape', '倒回开头了'));
+    on('#tape', 'end', () => log('tape', '这一面放完了'));
+    on('#radio', 'tune', (d) => log('radio', `调到了 ${d.station}（${d.value} MHz）`));
+    on('#radio', 'change', (d) => !d.station && log('radio', `${d.value} MHz：只有沙沙声`));
+    on('#polaroid', 'snap', () => log('polaroid', '咔嚓！正在出纸……'));
+    on('#polaroid', 'developed', (d) => log('polaroid', `显影完成：${d.caption}`));
+    const counter = document.getElementById('counter');
+    const pad = (n) => String(n).padStart(4, '0');
+    document.querySelector('[data-count-up]').addEventListener('click', () => { counter.value = pad((Number(counter.value) + 1) % 10000); });
+    document.querySelector('[data-count-rand]').addEventListener('click', () => { counter.value = pad(Math.floor(Math.random() * 10000)); });
+    on('#counter', 'change', (d) => log('nixie', `计数器变成 ${d.value}`));
+    on('#labeler', 'print', (d) => log('labeler', `正在压印：${d.text}`));
+    on('#labeler', 'cut', (d) => log('labeler', `打好了：${d.text}`));
+    on('#metro', 'start', (d) => log('metro', `开始，${d.bpm} BPM`));
+    on('#metro', 'beat', (d) => log('metro', `第 ${d.beat} 拍${d.accent ? '（重拍）' : ''}`));
+    on('#metro', 'change', (d) => log('metro', `速度改成 ${d.bpm} BPM`));
+    on('#metro', 'stop', (d) => log('metro', `停了，一共 ${d.count} 拍`));
+    on('#measure', 'change', (d) => log('measure', `量到 ${d.length} cm`));
+    on('#measure', 'lock', (d) => log('measure', d.locked ? `锁住了，${d.length} cm` : '松开锁扣'));
+    on('#measure', 'retract', (d) => log('measure', `从 ${d.from} cm 收回去了`));
+  </script>
+</body>
+</html>

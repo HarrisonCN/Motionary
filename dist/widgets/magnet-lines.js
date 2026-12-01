@@ -81,4 +81,4 @@ function defineMagnetLines(tag = 'usa-magnet-lines') {
 }
 
 export { defineMagnetLines };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/magnet-lines.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/magnet-lines.js.map

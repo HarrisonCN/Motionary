@@ -209,7 +209,7 @@ describe('17.24 toy motion parts', () => {
     expect(page).not.toMatch(/<(img|video|iframe)[^>]*yuidot/);
     expect(read('showcase/index.html')).toContain('./yuidot.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'yuidot');
-    expect((COLLECTIONS as any[])[1]).toBe(tab);
+    expect((COLLECTIONS as any[])[2]).toBe(tab);
     expect(tab.page).toBe('./yuidot.html');
     expect(tab.items.length).toBe(8);
     for (const f of ['README.md', 'README_zh.md', 'README_ja.md']) expect(read(f), f).toContain('showcase/yuidot.html');

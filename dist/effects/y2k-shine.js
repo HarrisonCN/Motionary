@@ -11,4 +11,4 @@ function registerY2kShine() {
 }
 
 export { effect, registerY2kShine as register, registerY2kShine };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/y2k-shine.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/effects/y2k-shine.js.map

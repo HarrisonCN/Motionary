@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary reveals content as it scrolls into view and gives you <!--fact:public-->468<!--/fact--> animated `<mo-*>` custom elements:
+Motionary reveals content as it scrolls into view and gives you <!--fact:public-->476<!--/fact--> animated `<mo-*>` custom elements:
 buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL and more.
 It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
 There are no runtime dependencies, every entry point is tree-shakeable with its gzip size measured in CI, and every
@@ -48,7 +48,7 @@ Try it online: [StackBlitz examples](./examples/stackblitz/README.md).
 |---|---|---|
 | **Scroll reveal** | 214 presets in 14 families: 33 in the core and 181 more in `motionary/presets/extended` (fades, zooms, 3D flips, clip-path shapes, blur and mask, bounce, glitch, scroll-linked `scrub-*`). Plus `timeline()`, `staggerChildren()` and `parallax()` | [Presets](./docs/presets.md) · [API](./docs/API.md) |
 | **Core components** | <!--fact:core-->91<!--/fact--> elements in `motionary/components`, imported by category: text, buttons, cards, backgrounds, transitions, gestures, SVG, WebGL and more | [Components](#components) |
-| **Widgets** | <!--fact:widgets-->377<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
+| **Widgets** | <!--fact:widgets-->385<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
 | **Effects** | <!--fact:effects-->159<!--/fact--> effects, each with its own entry point `motionary/effects/<name>`, or on any element through `<mo-fx>` | [Animation Store](https://harrisoncn.github.io/Motionary/showcase/) |
 | **Style variants and looks** | Six built-in variants (`minimal`, `neon`, `glass`, `brutalist`, `fluent`, `material`) set through shared design tokens, plus 2040 looks for the kit widgets: 40 palettes × 17 treatments × 3 families | [Style variants](#style-variants) · [Looks](#looks) |
 | **Motion Core and runtime** | `createMotion()` from `motionary/core` (about 2.5 KB gzip), and `motionary/runtime` with <!--fact:runtimeModules-->21<!--/fact--> modules in three tiers: scroll scenes, smooth scrolling, text splitting, SVG, sprites, GIF / APNG / WebP, Lottie, WebGL2, glTF / OBJ, 2D physics | [Runtime](#runtime-and-tiers) |
@@ -271,6 +271,7 @@ Recent releases add widgets in themed sets. Each set has a lab page and an API p
 
 | Collection | What is in it | Lab · Docs |
 |---|---|---|
+| Retro gadgets (17.26) | 8 gadgets from around the house, each a real control: a rotary phone dial that types a number, a cassette whose reels wind as it plays (it can drive an `<audio>`), an instant camera whose print develops, a radio dial that snaps onto stations, glowing nixie digits or a nixie clock, a metronome with a sliding weight, an embossing label maker and a tape measure that snaps back. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/retro-gadgets.html) · [Docs](./docs/retro-gadgets-17-26.md) |
 | Desk toys (17.25) | 8 small things to fiddle with between tasks: a Newton's cradle that knocks back and forth, a snow globe you shake, a rubber stamp that leaves crooked inked marks, an hourglass timer, 3D dice with a read-out total, a fortune cookie that cracks open, a zen sand tray you rake and a tear-off pad. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [Docs](./docs/desk-toys-17-25.md) |
 | Toy motion after yuidot.net (17.24) | 8 toy-like widgets made after the interactions on yui.'s portfolio site yuidot.net, each crediting it: a buddy that talks when you tap it, one that peeks over a card, bubbles that pop, a card whose corner peels back, icon tiles tossed into a box, a mochi that charges and jumps, a title with an outline twin and eyes that follow the pointer. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [Docs](./docs/toy-motion-17-24.md) |
 | More UI Moments by Guanmo (17.23) | 8 more widgets rebuilt from 观默 (@guanmo_ai)'s UI Moments gallery on X, each crediting it: a string you pluck, two drops that merge, a jelly cube that wobbles, a voice-note waveform you scrub, a zoom slider whose ticks rise like a dock, a send button whose paper plane takes off, a bell toggle that rings and a select-all checkbox whose bar bends into a tick. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/guanmo-more.html) · [Docs](./docs/ui-moments-17-23.md) |
@@ -438,7 +439,7 @@ Component count and artifact size have no caps. [`size-budget.json`](./size-budg
 CI reports the measured sizes; going over a reference does not fail CI ([size policy](./docs/size-policy.md)).
 
 <!-- size-table:start -->
-Measured on the 17.25.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
+Measured on the 17.26.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
 
 | What you import | gzip | Historical reference |
 |---|---:|---:|
@@ -470,7 +471,7 @@ where it does not. `baselineReport()` checks a given browser.
 
 ## Versions and upgrading
 
-- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->17.25.0<!--/ver-->; minors move it since 14.1). Each minor also
+- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->17.26.0<!--/ver-->; minors move it since 14.1). Each minor also
   gets its own tag `v<major>-<minor>` (for example `v15-0`), `v15-line` follows the 15.x line and `v14-lts` is 14.9.x.
   `motionary` and `use-scroll-animate` are published together at the same versions.
 - **CDN:** URLs pin a major (`motionary@<!--ver:major-->17<!--/ver-->`). Exact pins (`motionary@12.4.0`) keep working.
