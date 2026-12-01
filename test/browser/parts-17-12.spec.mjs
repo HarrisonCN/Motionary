@@ -103,91 +103,98 @@ test('the home page shows the release pages as live collections', async ({ page 
   await section.scrollIntoViewIfNeeded();
   // only the section's own tabs: the demos inside the panels have tablists too
   const tabs = section.locator('.col-tabs').getByRole('tab');
-  await expect(tabs).toHaveCount(21);
+  await expect(tabs).toHaveCount(22);
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-  // 17.24: the newest tab (toy-like parts made after yuidot.net) comes first, and every card credits the site
+  // 17.25: the newest tab (desk toys, original work with no credit line) comes first
+  await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './desk-toys.html');
+  await expect(section.locator('.col-panel:not([hidden]) mo-newton-cradle button.usa-cradle').first()).toBeAttached({ timeout: 15000 });
+  await expect(section.locator('.col-panel:not([hidden]) .col-src')).toHaveCount(0);
+
+  // 17.24: toy-like parts made after yuidot.net, every card crediting the site
+  await tabs.nth(1).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './yuidot.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-talk-buddy button.usa-talk-btn').first()).toBeAttached({ timeout: 15000 });
   await expect(section.locator('.col-panel:not([hidden]) .col-src a[href="https://yuidot.net/"]').first()).toBeAttached();
   await expect(section.locator('.col-panel:not([hidden]) .col-src').first()).not.toContainText('𝕏');
 
   // 17.23: more of 观默's UI Moments parts, every card crediting the gallery
-  await tabs.nth(1).click();
+  await tabs.nth(2).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './guanmo-more.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-tristate-check [role="checkbox"]').first()).toBeAttached({ timeout: 15000 });
   await expect(section.locator('.col-panel:not([hidden]) .col-src a[href^="https://x.com/guanmo_ai/"]').first()).toBeAttached();
 
   // 17.22: the first set of 观默's UI Moments parts
-  await tabs.nth(2).click();
+  await tabs.nth(3).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './guanmo.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-ink-switch [role="switch"]').first()).toBeAttached({ timeout: 15000 });
   await expect(section.locator('.col-panel:not([hidden]) .col-src a[href^="https://x.com/guanmo_ai/"]').first()).toBeAttached();
 
   // 17.21: parts inspired by posts on X, every card crediting its post
-  await tabs.nth(3).click();
+  await tabs.nth(4).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './inspired.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-flashlight-tabs [role="tablist"]').first()).toBeAttached({ timeout: 15000 });
   await expect(section.locator('.col-panel:not([hidden]) .col-src a[href^="https://x.com/"]').first()).toBeAttached();
 
-  await tabs.nth(4).click();
+  await tabs.nth(5).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './snap.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-fling-ruler [role="slider"]').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(5).click();
+  await tabs.nth(6).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './fling.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-slide-confirm .usa-slide-knob').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(6).click();
+  await tabs.nth(7).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './damped.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-spring-collapse .usa-dcol-head').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(7).click();
+  await tabs.nth(8).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './springs.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-spring-rating [role="slider"]').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(8).click();
+  await tabs.nth(9).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './micro.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-micro-switch [role="switch"]').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(9).click();
+  await tabs.nth(10).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './toolkit.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-bar-race .usa-race-row').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(10).click();
+  await tabs.nth(11).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './icons.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-icon-picker .usa-ipick-btn').first()).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(11).click();
+  await tabs.nth(12).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-open')).toHaveAttribute('href', './studio.html');
   await expect(section.locator('.col-panel:not([hidden]) mo-line-chart .usa-lchart-svg')).toBeAttached({ timeout: 15000 });
 
-  await tabs.nth(12).click();
+  await tabs.nth(13).click();
   const open = section.locator('.col-panel:not([hidden])');
   await expect(open.locator('mo-progress-tabs [role="tablist"]')).toBeAttached({ timeout: 15000 });
   await expect(open.locator('.col-open')).toHaveAttribute('href', './parts.html');
 
-  await tabs.nth(12).focus();
+  await tabs.nth(13).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(tabs.nth(13)).toHaveAttribute('aria-selected', 'true');
+  await expect(tabs.nth(14)).toHaveAttribute('aria-selected', 'true');
   await expect(section.locator('.col-panel:not([hidden]) mo-download-button button')).toBeVisible({ timeout: 15000 });
   // the store's own "/" search keeps its key: demo search bars on this page have no shortcut
   await expect(section.locator('.col-panel:not([hidden]) mo-search-bar')).toHaveAttribute('shortcut', 'none');
 
-  await tabs.nth(14).click();
+  await tabs.nth(15).click();
   await expect(section.locator('.col-panel:not([hidden]) .col-look')).toHaveCount(16, { timeout: 15000 });
 
   await page.locator('#lang-toggle').click();
-  await expect(tabs.first()).toContainText('yuidot.net 玩具动效');
-  await expect(tabs.nth(1)).toContainText('观默 UI Moments · 续');
-  await expect(tabs.nth(2)).toContainText('观默 UI Moments');
-  await expect(tabs.nth(3)).toContainText('𝕏 灵感复刻');
-  await expect(tabs.nth(4)).toContainText('吸附与摆动');
-  await expect(tabs.nth(5)).toContainText('甩动回弹');
-  await expect(tabs.nth(6)).toContainText('阻尼部件');
-  await expect(tabs.nth(7)).toContainText('弹簧部件');
-  await expect(tabs.nth(8)).toContainText('微交互');
-  await expect(tabs.nth(9)).toContainText('17.15 新品');
-  await expect(tabs.nth(10)).toContainText('753 个图标');
+  await expect(tabs.first()).toContainText('桌面小玩具');
+  await expect(tabs.nth(1)).toContainText('yuidot.net 玩具动效');
+  await expect(tabs.nth(2)).toContainText('观默 UI Moments · 续');
+  await expect(tabs.nth(3)).toContainText('观默 UI Moments');
+  await expect(tabs.nth(4)).toContainText('𝕏 灵感复刻');
+  await expect(tabs.nth(5)).toContainText('吸附与摆动');
+  await expect(tabs.nth(6)).toContainText('甩动回弹');
+  await expect(tabs.nth(7)).toContainText('阻尼部件');
+  await expect(tabs.nth(8)).toContainText('弹簧部件');
+  await expect(tabs.nth(9)).toContainText('微交互');
+  await expect(tabs.nth(10)).toContainText('17.15 新品');
+  await expect(tabs.nth(11)).toContainText('753 个图标');
 
   await page.goto('/showcase/index.html#collections-luminous');
   await expect(page.locator('#collections .col-tabs').getByRole('tab', { name: /Luminous|发光控件/ })).toHaveAttribute('aria-selected', 'true');

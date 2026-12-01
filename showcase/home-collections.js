@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -15,6 +15,7 @@ import { components as inspired } from './catalog/inspired.js';
 import { components as guanmo } from './catalog/guanmo.js';
 import { components as guanmoMore } from './catalog/guanmo-more.js';
 import { components as yuidot } from './catalog/yuidot.js';
+import { components as deskToys } from './catalog/desk-toys.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -41,6 +42,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'desk-toys', since: '17.25', page: './desk-toys.html',
+    title: { en: 'Desk toys', zh: '桌面小玩具' },
+    blurb: { en: 'Eight small things to fiddle with between tasks: a Newton\'s cradle, a snow globe, a rubber stamp, an hourglass timer, a pair of dice, a fortune cookie, a zen sand tray and a tear-off pad. Each one works by click, drag or keyboard.', zh: '八个忙里偷闲时拨弄的小玩意：牛顿摆、雪花水晶球、橡皮图章、沙漏计时器、骰子、幸运饼干、枯山水沙盘和撕页便签本；点击、拖动或键盘都能玩。' },
+    items: pick(deskToys, 'newton-cradle snow-globe rubber-stamp hourglass dice-roll fortune-cookie sand-rake tear-pad'),
+    total: deskToys.length,
+  },
   {
     id: 'yuidot', since: '17.24', page: './yuidot.html',
     title: { en: 'Toy motion after yuidot.net', zh: 'yuidot.net 玩具动效' },
@@ -220,7 +228,7 @@ const STR = {
 };
 
 /** Demos that need more room than one grid column. */
-const WIDE = new Set(['float-bubbles', 'tile-toss', 'twin-title', 'elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
+const WIDE = new Set(['rubber-stamp', 'sand-rake', 'float-bubbles', 'tile-toss', 'twin-title', 'elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
 
 const LOOK_PICKS = ['solid-indigo', 'glass-ocean', 'neon-midnight', 'paper-amber', 'brutal-coral', 'terminal-forest', 'gradient-sunset', 'soft-rose', 'clay-cherry', 'neumorph-cobalt', 'retro-teal', 'synth-velvet', 'luxe-sand', 'editorial-olive', 'sketch-plum', 'pill-aurora'];
 

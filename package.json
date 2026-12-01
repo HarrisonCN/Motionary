@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.24.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 460 animated Web Components (91 core, 369 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.25.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 468 animated Web Components (91 core, 377 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,86 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/newton-cradle": {
+      "import": {
+        "types": "./dist/widgets/newton-cradle.d.ts",
+        "default": "./dist/widgets/newton-cradle.js"
+      },
+      "require": {
+        "types": "./dist/widgets/newton-cradle.d.cts",
+        "default": "./dist/widgets/newton-cradle.cjs"
+      }
+    },
+    "./widgets/snow-globe": {
+      "import": {
+        "types": "./dist/widgets/snow-globe.d.ts",
+        "default": "./dist/widgets/snow-globe.js"
+      },
+      "require": {
+        "types": "./dist/widgets/snow-globe.d.cts",
+        "default": "./dist/widgets/snow-globe.cjs"
+      }
+    },
+    "./widgets/rubber-stamp": {
+      "import": {
+        "types": "./dist/widgets/rubber-stamp.d.ts",
+        "default": "./dist/widgets/rubber-stamp.js"
+      },
+      "require": {
+        "types": "./dist/widgets/rubber-stamp.d.cts",
+        "default": "./dist/widgets/rubber-stamp.cjs"
+      }
+    },
+    "./widgets/hourglass": {
+      "import": {
+        "types": "./dist/widgets/hourglass.d.ts",
+        "default": "./dist/widgets/hourglass.js"
+      },
+      "require": {
+        "types": "./dist/widgets/hourglass.d.cts",
+        "default": "./dist/widgets/hourglass.cjs"
+      }
+    },
+    "./widgets/dice-roll": {
+      "import": {
+        "types": "./dist/widgets/dice-roll.d.ts",
+        "default": "./dist/widgets/dice-roll.js"
+      },
+      "require": {
+        "types": "./dist/widgets/dice-roll.d.cts",
+        "default": "./dist/widgets/dice-roll.cjs"
+      }
+    },
+    "./widgets/fortune-cookie": {
+      "import": {
+        "types": "./dist/widgets/fortune-cookie.d.ts",
+        "default": "./dist/widgets/fortune-cookie.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fortune-cookie.d.cts",
+        "default": "./dist/widgets/fortune-cookie.cjs"
+      }
+    },
+    "./widgets/sand-rake": {
+      "import": {
+        "types": "./dist/widgets/sand-rake.d.ts",
+        "default": "./dist/widgets/sand-rake.js"
+      },
+      "require": {
+        "types": "./dist/widgets/sand-rake.d.cts",
+        "default": "./dist/widgets/sand-rake.cjs"
+      }
+    },
+    "./widgets/tear-pad": {
+      "import": {
+        "types": "./dist/widgets/tear-pad.d.ts",
+        "default": "./dist/widgets/tear-pad.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tear-pad.d.cts",
+        "default": "./dist/widgets/tear-pad.cjs"
       }
     },
     "./widgets/talk-buddy": {

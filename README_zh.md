@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->460<!--/fact--> 个开箱即用的 `<mo-*>` 动画自定义元素：按钮、卡片、表单、加载动画、页面区块、物理效果、页面转场、生成式背景、Lottie、WebGL 等等。纯 HTML、React、Vue、Svelte、Solid、Angular，以及 Electron、Tauri、WebView2 这类桌面 Web 视图都能直接使用。运行时零依赖，每个入口都可 tree-shaking 并在 CI 中实测 gzip 体积；所有动画都遵循 `prefers-reduced-motion`。
+Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->468<!--/fact--> 个开箱即用的 `<mo-*>` 动画自定义元素：按钮、卡片、表单、加载动画、页面区块、物理效果、页面转场、生成式背景、Lottie、WebGL 等等。纯 HTML、React、Vue、Svelte、Solid、Angular，以及 Electron、Tauri、WebView2 这类桌面 Web 视图都能直接使用。运行时零依赖，每个入口都可 tree-shaking 并在 CI 中实测 gzip 体积；所有动画都遵循 `prefers-reduced-motion`。
 
 各版本的更新说明：[CHANGELOG.md](./CHANGELOG.md) · 供应链：[docs/supply-chain.md](./docs/supply-chain.md) · 带 SRI 哈希的 CDN 用法：[docs/cdn-sri.md](./docs/cdn-sri.md) · 与 AOS、GSAP、Lenis、Motion 的对比：[docs/compare](./docs/compare/README.md) · 在线试用：[StackBlitz 示例](./examples/stackblitz/README.md)。
 
@@ -38,7 +38,7 @@ Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->
 |---|---|---|
 | **滚动显现** | 14 个系列共 214 个预设：核心 33 个，`motionary/presets/extended` 再提供 181 个（淡入、缩放、3D 翻转、clip-path 形状、模糊与遮罩、弹跳、故障风、随滚动进度变化的 `scrub-*`）。另有 `timeline()`、`staggerChildren()`、`parallax()` | [预设](./docs/presets.md) · [API](./docs/API.md) |
 | **核心组件** | `motionary/components` 中的 <!--fact:core-->91<!--/fact--> 个元素，按分类导入：文字、按钮、卡片、背景、过渡、手势、SVG、WebGL 等 | [组件](#组件) |
-| **小部件** | <!--fact:widgets-->369<!--/fact--> 个元素，每个都有独立入口 `motionary/widgets/<name>`：页面区块、界面部件、表单、数据与媒体、纵深动效、加载动画、触感控件、实时动态卡片、3D 仪器 | [主题合集](#主题合集) |
+| **小部件** | <!--fact:widgets-->377<!--/fact--> 个元素，每个都有独立入口 `motionary/widgets/<name>`：页面区块、界面部件、表单、数据与媒体、纵深动效、加载动画、触感控件、实时动态卡片、3D 仪器 | [主题合集](#主题合集) |
 | **效果** | <!--fact:effects-->159<!--/fact--> 个效果，每个都有独立入口 `motionary/effects/<name>`，也可以通过 `<mo-fx>` 加到任意元素上 | [动画商店](https://harrisoncn.github.io/Motionary/showcase/) |
 | **风格变体与样式预设** | 六种内置风格变体（`minimal`、`neon`、`glass`、`brutalist`、`fluent`、`material`），通过共享的设计令牌切换；另有小部件专用的 2040 种样式预设：40 套配色 × 17 种效果 × 3 类 | [风格变体](#风格变体) · [样式预设](#样式预设) |
 | **Motion Core 与运行时** | `motionary/core` 的 `createMotion()`（约 2.5 KB gzip），以及 `motionary/runtime` 和分为三级的 <!--fact:runtimeModules-->21<!--/fact--> 个模块：滚动场景、平滑滚动、文字拆分、SVG、精灵图、GIF / APNG / WebP、Lottie、WebGL2、glTF / OBJ、2D 物理 | [运行时](#运行时与分级) |
@@ -250,6 +250,7 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 | 合集 | 内容 | 实验页 · 文档 |
 |---|---|---|
+| 桌面小玩具（17.25） | 8 个忙里偷闲时拨弄的小玩意：来回撞击的牛顿摆、摇一摇的雪花水晶球、盖出歪歪印子的橡皮图章、沙漏计时器、会报总点数的立体骰子、能掰开的幸运饼干、可以耙沙的枯山水沙盘和撕页便签本。原创设计，支持键盘和读屏，减少动态效果时直接显示结果 | [演示](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [文档](./docs/desk-toys-17-25.md) |
 | yuidot.net 玩具动效（17.24） | 参考 yui. 的作品集网站 yuidot.net 上的互动做的 8 个玩具感部件，每个都注明出处：点一下会说话的小家伙、从卡片后探头的小家伙、会破的泡泡、能撕开一角的卡片、被抛进盒子的图标、蓄力起跳的麻薯、带描边分身的标题，以及跟着指针转的眼睛。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [文档](./docs/toy-motion-17-24.md) |
 | 观默 UI Moments · 续（17.23） | 再从观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集复刻 8 个部件，每个都注明出处：可以拨的琴弦、会融成一滴的水滴、晃悠悠的果冻方块、能拖动的语音波形、刻度像程序坞一样立起的缩放滑块、纸飞机起飞的发送按钮、会摇的铃铛开关，以及横杠能弯成对勾的全选复选框。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo-more.html) · [文档](./docs/ui-moments-17-23.md) |
 | 观默 UI Moments（17.22） | 8 个复刻自观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集的部件，每个都注明出处：被墨水填满的开关、花瓣会绽开的开关、插线板式翘板开关、像书页一样翻动的标签页、会晃荡的水瓶进度、用石子堆成的评分、骨牌依次倒下又立起的按钮，以及可以抛的硬币。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo.html) · [文档](./docs/ui-moments-17-22.md) |
@@ -408,7 +409,7 @@ el.animate(intent.keyframes, intent.options);
 
 ## 版本与升级
 
-- **npm dist-tags：** `latest` 指向当前大版本的最新版本（<!--ver:version-->17.24.0<!--/ver-->；从 14.1 起次版本也会移动它）。每个次版本另有自己的标签 `v<major>-<minor>`（例如 `v15-0`），`v15-line` 跟随 15.x，`v14-lts` 为 14.9.x。`motionary` 与 `use-scroll-animate` 总是以相同版本一起发布。
+- **npm dist-tags：** `latest` 指向当前大版本的最新版本（<!--ver:version-->17.25.0<!--/ver-->；从 14.1 起次版本也会移动它）。每个次版本另有自己的标签 `v<major>-<minor>`（例如 `v15-0`），`v15-line` 跟随 15.x，`v14-lts` 为 14.9.x。`motionary` 与 `use-scroll-animate` 总是以相同版本一起发布。
 - **CDN：** URL 固定到大版本（`motionary@<!--ver:major-->17<!--/ver-->`）；固定到具体版本（`motionary@12.4.0`）的链接也继续可用。
 - **语义化版本：** 破坏性变更只出现在大版本中，并配有迁移指南和 codemod。弃用的接口会保留到下一个大版本，带 `@deprecated` 类型，运行时不发警告。
 - **稳定与实验性：** 滚动 API、`motionary/core`、预设、`motionary/motion`、`motionary/scene`、`motionary/runtime/*`、`<mo-*>` 组件与小部件、框架适配层和 CLI 属于稳定部分。Motion Studio（`motionary/studio/*`）、AI 助手与 provider、MCP 服务器、Figma 插件和跨平台导出属于实验性功能，可能在次版本中变化（[docs/stability.md](./docs/stability.md)）。

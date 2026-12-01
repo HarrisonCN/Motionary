@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (369)
+## Widgets (377)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,14 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-newton-cradle>` | `motionary/widgets/newton-cradle` | `defineNewtonCradle()` |
+| `<usa-snow-globe>` | `motionary/widgets/snow-globe` | `defineSnowGlobe()` |
+| `<usa-rubber-stamp>` | `motionary/widgets/rubber-stamp` | `defineRubberStamp()` |
+| `<usa-hourglass>` | `motionary/widgets/hourglass` | `defineHourglass()` |
+| `<usa-dice-roll>` | `motionary/widgets/dice-roll` | `defineDiceRoll()` |
+| `<usa-fortune-cookie>` | `motionary/widgets/fortune-cookie` | `defineFortuneCookie()` |
+| `<usa-sand-rake>` | `motionary/widgets/sand-rake` | `defineSandRake()` |
+| `<usa-tear-pad>` | `motionary/widgets/tear-pad` | `defineTearPad()` |
 | `<usa-talk-buddy>` | `motionary/widgets/talk-buddy` | `defineTalkBuddy()` |
 | `<usa-peek-buddy>` | `motionary/widgets/peek-buddy` | `definePeekBuddy()` |
 | `<usa-float-bubbles>` | `motionary/widgets/float-bubbles` | `defineFloatBubbles()` |

@@ -3592,6 +3592,46 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/newton-cradle' (per-entry, fixed)",
+    "import": "import { defineNewtonCradle } from 'pkg/widgets/newton-cradle'; console.log(defineNewtonCradle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/snow-globe' (per-entry, fixed)",
+    "import": "import { defineSnowGlobe } from 'pkg/widgets/snow-globe'; console.log(defineSnowGlobe);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/rubber-stamp' (per-entry, fixed)",
+    "import": "import { defineRubberStamp } from 'pkg/widgets/rubber-stamp'; console.log(defineRubberStamp);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/hourglass' (per-entry, fixed)",
+    "import": "import { defineHourglass } from 'pkg/widgets/hourglass'; console.log(defineHourglass);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/dice-roll' (per-entry, fixed)",
+    "import": "import { defineDiceRoll } from 'pkg/widgets/dice-roll'; console.log(defineDiceRoll);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/fortune-cookie' (per-entry, fixed)",
+    "import": "import { defineFortuneCookie } from 'pkg/widgets/fortune-cookie'; console.log(defineFortuneCookie);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/sand-rake' (per-entry, fixed)",
+    "import": "import { defineSandRake } from 'pkg/widgets/sand-rake'; console.log(defineSandRake);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tear-pad' (per-entry, fixed)",
+    "import": "import { defineTearPad } from 'pkg/widgets/tear-pad'; console.log(defineTearPad);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/effects/iris-reveal' (per-entry, fixed)",
     "import": "import { registerIrisReveal } from 'pkg/effects/iris-reveal'; console.log(registerIrisReveal);",
     "limit": 0

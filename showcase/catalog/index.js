@@ -37,8 +37,9 @@ import * as inspired from './inspired.js';
 import * as guanmo from './guanmo.js';
 import * as guanmoMore from './guanmo-more.js';
 import * as yuidot from './yuidot.js';
+import * as deskToys from './desk-toys.js';
 
-export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot];
+export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys];
 
 /** item id → (stage, lib, T) => void: live-demo wiring contributed by the extensions. */
 export const WIRES = Object.assign({}, ...EXTENSIONS.map((e) => e.wire || {}));
