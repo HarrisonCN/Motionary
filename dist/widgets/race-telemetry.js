@@ -24,4 +24,4 @@ function defineRaceTelemetry(tag = 'usa-race-telemetry') {
 }
 
 export { defineRaceTelemetry };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/race-telemetry.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/race-telemetry.js.map

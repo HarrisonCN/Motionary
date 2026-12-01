@@ -11,4 +11,4 @@ function registerFontBreathe() {
 }
 
 export { effect, registerFontBreathe as register, registerFontBreathe };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/effects/font-breathe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/font-breathe.js.map

@@ -118,4 +118,4 @@ function defineTransferButton(tag = 'usa-transfer-button') {
 }
 
 exports.defineTransferButton = defineTransferButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/transfer-button.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/transfer-button.cjs.map

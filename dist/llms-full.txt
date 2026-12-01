@@ -1,4 +1,4 @@
-# Motionary 17.22.0 — full component reference
+# Motionary 17.23.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -863,6 +863,20 @@ Bars glide past each other frame by frame as the ranking changes; it plays in vi
 
 ```html
 <mo-bar-race labels="Alpha,Beta,Gamma,Delta" frames="2023|2024|2025" values="10,14,8,6; 18,15,16,9; 22,17,26,15"></mo-bar-race>
+```
+
+### <mo-bell-toggle> (legacy <usa-bell-toggle>) — Bell toggle
+
+A notifications switch shaped like a bell: on, it swings like a damped pendulum with the clapper lagging behind; off, a slash is drawn across it. A count badge pops in.
+
+- Import: `import { defineBellToggle } from 'motionary/components/widgets'; defineBellToggle();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `pressed`, `count`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`
+- Methods: `ring()`
+
+```html
+<mo-bell-toggle count="3" label="通知"></mo-bell-toggle>
 ```
 
 ### <mo-bento> (legacy <usa-bento>) — Bento grid
@@ -2147,6 +2161,20 @@ The value bubble trails the thumb on a spring and leans with its speed.
 <mo-elastic-slider label="Font size" value="16" min="8" max="32" unit="px"></mo-elastic-slider>
 ```
 
+### <mo-elastic-string> (legacy <usa-elastic-string>) — Elastic string
+
+A string between two pins: pull it and it bends to the point you hold, resisting more the further you pull; let go and it swings through its line, dying away like a plucked string.
+
+- Import: `import { defineElasticString } from 'motionary/components/widgets'; defineElasticString();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `tension`, `max`, `disabled`, `haptics`
+- Events: `usa:pluck`
+- Methods: `pluck()`
+
+```html
+<mo-elastic-string label="Pluck me"></mo-elastic-string>
+```
+
 ### <mo-emoji-picker> (legacy <usa-emoji-picker>) — Emoji picker
 
 Search, group tabs and a grid walked with arrow keys; a pick pops and can type into a field.
@@ -3196,6 +3224,20 @@ A button that wobbles like jelly when pressed.
 <mo-jelly-button label="Add"></mo-jelly-button>
 ```
 
+### <mo-jelly-cube> (legacy <usa-jelly-cube>) — Jelly cube
+
+A block of jelly in a tray: drag it on a rubber leash and it stretches along the way it moves; let go and it wobbles home. A tap squashes it flat.
+
+- Import: `import { defineJellyCube } from 'motionary/components/widgets'; defineJellyCube();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `room`, `disabled`, `feel`, `haptics`
+- Events: `usa:poke`
+- Methods: `poke()`
+
+```html
+<mo-jelly-cube label="Poke the jelly"></mo-jelly-cube>
+```
+
 ### <mo-json-viewer> (legacy <usa-json-viewer>) — JSON viewer
 
 A keyboard-navigable tree for JSON; branches open with a soft slide and long data stays capped.
@@ -3735,6 +3777,19 @@ Type @ to get a list of matching people that pops in; arrows and Enter insert a 
 ```html
 <usa-menu-toggle for="site-menu" variant="cross" label="Menu"></usa-menu-toggle>
 <nav id="site-menu" hidden>…</nav>
+```
+
+### <mo-merge-drops> (legacy <usa-merge-drops>) — Merge drops
+
+Two drops of liquid: drag the small one close and a bridge of liquid reaches out between them; let go near enough and they merge into one larger drop. Also a toggle button.
+
+- Import: `import { defineMergeDrops } from 'motionary/components/widgets'; defineMergeDrops();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `merged`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-merge-drops label="Merge"></mo-merge-drops>
 ```
 
 ### <mo-message-list> (legacy <usa-message-list>) — Chat thread
@@ -4368,6 +4423,20 @@ Pages turn around the spine in 3D; drag an edge, swipe, use the arrow keys or th
 
 ```html
 <usa-panorama src="pano-equirect.jpg" label="Lake at dawn" autorotate="6"></usa-panorama>
+```
+
+### <mo-paper-plane> (legacy <usa-paper-plane>) — Paper plane send
+
+A send button whose paper plane takes off: it dips back, climbs away up and to the right and the button turns to Sent with a tick; a new plane then glides in.
+
+- Import: `import { definePaperPlane } from 'motionary/components/widgets'; definePaperPlane();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `sending-label`, `sent-label`, `reset`, `manual`, `disabled`, `feel`, `haptics`
+- Events: `usa:sent`, `usa:send`
+- Methods: `send()`, `done()`, `reset()`
+
+```html
+<mo-paper-plane label="发送" sending-label="发送中…" sent-label="已发送"></mo-paper-plane>
 ```
 
 ### <mo-parallax-layers> (legacy <usa-parallax-layers>) — Parallax layers
@@ -5399,6 +5468,20 @@ Editable bounded numbers, horizontal drag, precision mode and keyboard stepping.
 
 ```html
 <mo-scrub-number label="Stiffness" value="180" min="1" max="800" unit="N/m"></mo-scrub-number>
+```
+
+### <mo-scrub-wave> (legacy <usa-scrub-wave>) — Scrub wave
+
+A voice-note player whose waveform is the seek bar: it fills in as it plays, the bars under the pointer swell, and dragging seeks. Plays a linked audio or video.
+
+- Import: `import { defineScrubWave } from 'motionary/components/widgets'; defineScrubWave();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `for`, `duration`, `value`, `bars`, `peaks`, `seed`, `label`, `play-label`, `pause-label`, `disabled`, `feel`, `haptics`
+- Events: `usa:seek`, `usa:ended`, `usa:play`
+- Methods: `play()`, `pause()`
+
+```html
+<mo-scrub-wave duration="42" label="Voice note"></mo-scrub-wave>
 ```
 
 ### <mo-search-bar> (legacy <usa-search-bar>) — Expanding search bar
@@ -7026,6 +7109,19 @@ Three rings ripple out from a dot and fade.
 <mo-triple-pulse></mo-triple-pulse>
 ```
 
+### <mo-tristate-check> (legacy <usa-tristate-check>) — Tri-state checkbox
+
+A select-all box over a list: with some items ticked it shows a bar, and the bar bends into a tick when all are; pressing it ticks every item in a ripple.
+
+- Import: `import { defineTristateCheck } from 'motionary/components/widgets'; defineTristateCheck();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `items`, `checked`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-tristate-check label="全选" items="苹果|梨|李子|桃" checked="1|3"></mo-tristate-check>
+```
+
 ### <mo-typewriter> (legacy <usa-typewriter>) — Typewriter
 
 Types text, or cycles through phrases with delete and pause. Full text stays available to screen readers.
@@ -7290,4 +7386,17 @@ A round lens that follows the pointer over a product photo; arrow keys and +/−
 
 ```html
 <mo-zoom-lens zoom="3"><img src="assets/demo-photo.jpg" alt="Product photo"></mo-zoom-lens>
+```
+
+### <mo-zoom-slider> (legacy <usa-zoom-slider>) — Zoom slider
+
+A zoom control drawn as a row of ticks: the ticks near the handle stand up like icons in a dock, a bubble reads out the value, and the handle springs to the nearest step.
+
+- Import: `import { defineZoomSlider } from 'motionary/components/widgets'; defineZoomSlider();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `min`, `max`, `step`, `value`, `unit`, `ticks`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`, `usa:input`
+
+```html
+<mo-zoom-slider value="100" min="25" max="200" step="5"></mo-zoom-slider>
 ```

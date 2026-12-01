@@ -75,4 +75,4 @@ exports.glyph = glyph;
 exports.luminousTheme = luminousTheme;
 exports.morphGlyph = morphGlyph;
 exports.shared = shared;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/chunks/luminous-BLq8s0Ke.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/luminous-BLq8s0Ke.cjs.map

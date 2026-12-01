@@ -1,2 +1,2 @@
-export { d as defineGlScene } from '../chunks/gl-scene-4AoSt0Wq.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.22.0/dist/widgets/gl-scene.js.map
+export { d as defineGlScene } from '../chunks/gl-scene-Nntd7T9g.js';
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/gl-scene.js.map
