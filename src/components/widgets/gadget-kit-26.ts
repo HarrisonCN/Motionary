@@ -242,11 +242,14 @@ export const beatMs = (bpm: number): number => r2(60000 / clamp(fin(bpm, 100), 1
 export const pendulumAngle = (t: number, bpm: number, amp = 28): number =>
   r2(Math.max(0, fin(amp, 28)) * Math.cos((Math.PI * Math.max(0, fin(t, 0))) / beatMs(bpm)));
 
-/** Where the sliding weight sits on the rod (0 bottom, 1 top) for `bpm` between `min` and `max`: higher is slower. */
+/**
+ * Where the sliding weight sits on the rod (0 bottom, 1 top) for `bpm` between `min` and `max`: higher is slower.
+ * Kept to four places so that `bpmAt(weightAt(b))` gives back `b` on any whole-beat scale up to a few thousand steps.
+ */
 export function weightAt(bpm: number, min = 40, max = 208): number {
   const lo = fin(min, 40);
   const hi = Math.max(lo + 1, fin(max, 208));
-  return r2(1 - (clamp(fin(bpm, lo), lo, hi) - lo) / (hi - lo));
+  return Math.round((1 - (clamp(fin(bpm, lo), lo, hi) - lo) / (hi - lo)) * 1e4) / 1e4 + 0;
 }
 
 /** The tempo for a weight at `pos` (0 bottom, 1 top) on the rod: whole beats a minute between `min` and `max`. */
