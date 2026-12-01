@@ -95,6 +95,8 @@ test('17.12 motion surfaces run without page errors', async ({ page }) => {
 });
 
 test('the home page shows the release pages as live collections', async ({ page }) => {
+  // it walks through every release tab, one more each release; WebKit on CI needs more than the default minute
+  test.setTimeout(120_000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/showcase/index.html');

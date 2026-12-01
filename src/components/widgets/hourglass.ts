@@ -73,10 +73,11 @@ export function defineHourglass(tag = 'usa-hourglass'): CustomElementConstructor
       root.append(glass, time);
       this.append(root);
 
-      // `ran` ms of sand had run at `since` (performance.now()), running when `since` is set
+      // `ran` ms of sand had run at `since` (performance.now()) while `running`
       let ran = this.flag('autostart') ? 0 : dur;
       let since = 0;
-      const elapsed = () => Math.min(dur, ran + (since ? performance.now() - since : 0));
+      let running = false;
+      const elapsed = () => Math.min(dur, Math.max(0, ran + (running ? performance.now() - since : 0)));
       let shown = '';
       const draw = () => {
         const e = elapsed();
@@ -85,7 +86,7 @@ export function defineHourglass(tag = 'usa-hourglass'): CustomElementConstructor
         bottom.sand.style.setProperty('--fill', String(l.bottom));
         const label = clockLabel(dur - e);
         if (label !== shown) time.textContent = shown = label;
-        root.toggleAttribute('data-running', !!since);
+        root.toggleAttribute('data-running', running);
       };
 
       const turn = hostSprings(this, { r: 0 }, (v) => glass.style.setProperty('--r', `${Math.round(v.r * 10) / 10}deg`));
@@ -99,7 +100,7 @@ export function defineHourglass(tag = 'usa-hourglass'): CustomElementConstructor
       const finish = () => {
         timer = 0;
         ran = dur;
-        since = 0;
+        running = false;
         stopLoop();
         draw();
         tick(this, [10, 40, 10]);
@@ -113,7 +114,8 @@ export function defineHourglass(tag = 'usa-hourglass'): CustomElementConstructor
       const run = () => {
         halt();
         if (ran >= dur) return draw();
-        since = performance.now() || 1;
+        since = performance.now();
+        running = true;
         timer = window.setTimeout(finish, dur - ran);
         loop = onFrame(draw, this);
         draw();
@@ -122,7 +124,7 @@ export function defineHourglass(tag = 'usa-hourglass'): CustomElementConstructor
       const flip = () => {
         if (disabled) return;
         ran = hourglassFlip(elapsed(), dur);
-        since = 0;
+        running = false;
         tick(this, 8);
         this.emit('flip', { remaining: Math.round(dur - ran) });
         // the glass turns over; it is upside down already, then springs upright
@@ -138,11 +140,11 @@ export function defineHourglass(tag = 'usa-hourglass'): CustomElementConstructor
         reset: () => {
           halt();
           ran = dur;
-          since = 0;
+          running = false;
           draw();
         },
         remaining: () => Math.round(dur - elapsed()),
-        running: () => !!since,
+        running: () => running,
       };
 
       this.listen(glass, 'click', flip);
