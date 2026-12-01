@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yuidot.net 玩具动效 · Motionary</title>
+  <meta name="description" content="Motionary 17.24：参考 yui. 的作品集网站 yuidot.net 上的互动做的八个玩具感部件，每个演示都注明灵感来源。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1b1b1a; background:#f1f0ec}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d4cc; flex-wrap:wrap}
+    a {color:#2c3a6b; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:500 clamp(40px,7vw,84px)/1.05 Georgia,'Songti SC',serif; letter-spacing:-.04em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#55544e}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#fbfaf7; border:1px solid #e2e0d8; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:120px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#6b6a62}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #d6d4cc; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #2c3a6b; outline-offset:4px}
+    .credit {display:grid; gap:6px; padding:12px 14px; border-radius:14px; background:#f1efe8; border:1px dashed #cfccc1; font-size:.82rem; color:#55544e}
+    .credit b {font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8a887e}
+    .credit .who {display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+    .credit .who strong {color:#1b1b1a}
+    .credit time {font:11px ui-monospace,monospace; color:#8a887e}
+    .credit .how {color:#6b6a62}
+    .site {display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:#ff8fa3; color:#fff; font-size:11px; font-weight:700}
+    table.sources {width:100%; border-collapse:collapse; font-size:.85rem; background:#fbfaf7; border-radius:16px; overflow:hidden}
+    table.sources th, table.sources td {text-align:start; padding:10px 12px; border-bottom:1px solid #e2e0d8; vertical-align:top}
+    table.sources th {font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#8a887e; font-weight:600}
+    .table-wrap {overflow-x:auto}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#8a887e}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="guanmo-more.html">观默 UI Moments · 续（17.23）</a> · <a href="inspired.html">𝕏 灵感复刻</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>yuidot.net 玩具动效</h1>
+      <p>动效设计师 yui. 的作品集网站 <a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a> 处处是玩具一样的小互动：点一下会说话的角色、从卡片后面探头的小家伙、裹着东西的泡泡、翘起一角的贴纸、被抛进来的图标。这一版从里面挑出八种 Motionary 还没有的互动方式，用自己的元素基类和弹簧核心重新做成通用部件：会说话的小家伙、探头小家伙、漂浮泡泡、撕角卡片、抛图标、麻薯跳跳、双影标题和跟随眼睛。每个演示下面都写着灵感来源。</p>
+      <p class="note">这些都是原创实现：只借鉴了网站上的互动方式，没有使用它的代码、角色、插画、视频或文字（网站声明其内容不可转载，本页也没有转载任何内容）；页面里的小家伙是 Motionary 自己画的通用圆团。键盘、读屏都能用；开启“减少动态效果”后直接显示最终状态。网站于 2026-12-01 查阅。</p>
+    </header>
+
+    <h2 id="buddies">会互动的小家伙</h2>
+    <section class="grid" aria-label="会互动的小家伙">
+      <article>
+        <div class="stage"><mo-talk-buddy id="talk" greeting="你好呀" hint="点我" label="和小家伙说话" lines="欢迎来玩！|今天也辛苦啦。|随便看看吧。|我正准备吃点心呢。"></mo-talk-buddy></div>
+        <p>会说话的小家伙：点它一下，它像软玩具一样被压扁、再晃着弹回来，旁边弹出对话气泡，一个字一个字打出下一句；“点我”的提示说过一次话后就淡掉。等着的时候它会眨眼，眼睛跟着指针转。气泡的整句话会被读屏完整读出（打字效果只是视觉上的）。</p>
+        <output class="log" data-log="talk"></output>
+        <aside class="credit" aria-label="灵感来源：会说话的小家伙"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：首页角色旁“tap me”的提示和点一下就换一句的对话气泡。我们的做法：一个通用圆团（不是原站的角色），点击时用果冻弹簧做压扁和回弹（体积守恒，横向 = 1/√纵向），气泡用 pop 弹簧弹出，按每秒 28 个字逐字显示；台词、开场白、提示文字都能改，<code>random</code> 让它随机挑一句。</span></aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-peek-buddy id="peek" edge="top" at="0.78"><p style="margin:0;padding:22px 20px">把指针移到这张卡片上，或者用 Tab 把焦点移进来 <a href="#peek">（卡片里的链接）</a></p></mo-peek-buddy><mo-peek-buddy edge="right" at="0.3" trigger="view" style="margin-top:26px; --usa-toy-color:#7dd3fc"><p style="margin:0;padding:18px 20px">这张卡片滚进视野时，右边会探出一个</p></mo-peek-buddy></div>
+        <p>探头小家伙：卡片的某条边后面藏着一个小家伙，指针移上卡片（或焦点进入卡片）时它弹着探出头来，眼睛盯着指针；离开后缩回去。<code>edge</code> 选哪条边（上下左右都行，探出来时始终头朝外），<code>at</code> 选边上的位置，<code>trigger="view"</code> 改成滚进视野时探头。</p>
+        <output class="log" data-log="peek"></output>
+        <aside class="credit" aria-label="灵感来源：探头小家伙"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站上从卡片边缘后面露出半个身子的小角色。我们的做法：小家伙放在卡片下面一层，只沿垂直于那条边的方向用弹簧平移，露出自身的 60%；四条边各自旋转，让它总是头朝外，指针方向也随之换算到它自己的坐标里。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-mochi-jump id="mochi" label="让麻薯跳"></mo-mochi-jump><mo-mochi-jump label="让抹茶麻薯跳" max="60" style="--usa-mochi-color:#bbe3b5"></mo-mochi-jump></div>
+        <p>麻薯跳跳：按住麻薯，它被慢慢压扁蓄力，上面的小条显示蓄了多少；松手就拉长身子弹上去，下落、触地时再压扁、晃几下，影子随高度缩放。轻点一下是小跳。键盘：按住空格蓄力、松开起跳，回车小跳。</p>
+        <output class="log" data-log="mochi"></output>
+        <aside class="credit" aria-label="灵感来源：麻薯跳跳"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站上软乎乎、一碰就变形的圆团。我们的做法：蓄力 = 1 − (1 − t/900ms)²，起跳高度按蓄力在 14–90px 之间；飞行按真实抛物线（g = 2600px/s²）算，速度越快拉得越长，落地后的晃动是 e<sup>−t/110ms</sup>·cos(2π·4.2·t)。</span></aside>
+      </article>
+      <article>
+        <div class="stage"><mo-follow-eyes id="eyes" count="2" label="一双跟着指针转的眼睛"></mo-follow-eyes><mo-follow-eyes count="3" style="--usa-eye-size:26px; --usa-eye-pupil:#2563eb"></mo-follow-eyes><div class="row" style="width:100%"><button type="button" data-blink>眨个眼</button></div></div>
+        <p>跟随眼睛：指针在整个页面上移动，眼睛都会盯着它，两只瞳孔各转各的，所以凑近时会对成斗鸡眼；时不时自己眨一下，指针凑到跟前会吓得睁大。适合放在表单、吉祥物或空状态旁边。</p>
+        <output class="log" data-log="eyes"></output>
+        <aside class="credit" aria-label="灵感来源：跟随眼睛"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站角色会看向指针的眼睛。我们的做法：每只瞳孔单独算方向，偏移量 = 最大偏移 × d/(d+50)，离得远就看向边缘、离得近就收回来；位置在 snappy 弹簧上，睁大用 pop 弹簧；只给了 <code>label</code> 时才是一张有名字的图，否则对读屏隐藏。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="toys">能玩的卡片和盒子</h2>
+    <section class="grid" aria-label="能玩的卡片和盒子">
+      <article class="wide">
+        <div class="stage block"><mo-float-bubbles id="bubbles" items="🍓|🧁|⭐|🎈|🍙|🍡" label="泡泡" pop-label="戳破 {item}"></mo-float-bubbles><div class="row" style="margin-top:10px"><button type="button" data-reset-bubbles>全部恢复</button></div></div>
+        <p>漂浮泡泡：每个肥皂泡里裹着一样小东西，上下浮动、左右轻摆，泡泡的皮也跟着微微变形。点一下泡泡就破成一圈虚线，里面的东西掉到地上弹两下；2.4 秒后又长出新泡泡把它裹回去（<code>reform</code> 可调，0 为不恢复）。每个泡泡都是按钮，名字就是里面的东西。</p>
+        <output class="log" data-log="bubbles"></output>
+        <aside class="credit" aria-label="灵感来源：漂浮泡泡"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站上裹着小角色漂浮的泡泡。我们的做法：每个泡泡按黄金角错开相位做正弦漂浮，互不同步；戳破时皮在 120ms 内缩没、虚线圈扩散淡出，里面的东西按重力下落并每次弹回 42% 的速度。</span></aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-peel-card id="peel" label="翻开卡片"><div style="padding:24px 22px;min-height:150px"><strong>正面</strong><br>拖动右下角，或者点一下那个角</div><div style="padding:24px 22px;display:grid;place-items:end;min-height:150px">背面藏着的小惊喜 🎁</div></mo-peel-card></div>
+        <p>撕角卡片：像一张贴纸，指针靠近时一角微微翘起；拖着这个角往里拉，卡片沿 45° 折痕撕开，折过来的那片盖在正面上，空出来的地方露出背面。过半松手就停在撕开状态，不到一半就弹平。角是一个开关按钮（<code>aria-pressed</code>），没撕开时背面的内容不能被聚焦。</p>
+        <output class="log" data-log="peel"></output>
+        <aside class="credit" aria-label="灵感来源：撕角卡片"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站上四角翘起、像贴纸一样的卡片。我们的做法：用三个 <code>clip-path</code> 多边形算出剩下的正面、折过来的三角片和露出的背面，折痕深度在弹簧上；拖动量沿对角线投影，折痕走角移动距离的一半，四个角都能用。</span></aside>
+      </article>
+      <article>
+        <div class="stage block"><mo-tile-toss id="toss" items="🎨|🎵|📷|✏️|🎬|💡" label="图标盒子" again-label="再抛一次"></mo-tile-toss></div>
+        <p>抛图标：盒子滚进视野时，一组图标方块一个接一个从上面掉进来，撞墙、触地、翻滚，最后歪歪扭扭堆在底部。点一个方块会把它弹起来再落下；“再抛一次”重新抛一遍。给 <code>seed</code> 一个数字，每次抛出来的样子都一样。</p>
+        <output class="log" data-log="toss"></output>
+        <aside class="credit" aria-label="灵感来源：抛图标"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站上像被抛进来、东倒西歪落定的图标。我们的做法：每个方块是一个带旋转的小刚体，重力 2600px/s²，撞墙损失一半速度，触地反弹 38% 并有摩擦，速度够小就以落地时的倾角（限制在 ±18°）停下。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="type">标题</h2>
+    <section class="grid" aria-label="标题">
+      <article class="wide">
+        <div class="stage block"><mo-twin-title id="twin" text="WEB SITE" sub="作品" level="3" style="font:800 clamp(40px,8vw,72px)/1.1 system-ui; letter-spacing:.02em"></mo-twin-title><mo-twin-title text="MOTION" sub="动效" from="center" style="font:800 clamp(32px,6vw,52px)/1.1 Georgia,serif; margin-top:18px; --usa-twin-outline:#2563eb"></mo-twin-title><div class="row" style="margin-top:10px"><button type="button" data-replay>重播</button></div></div>
+        <p>双影标题：标题滚进视野时，字母一个接一个跳到位，接着一层描边的“分身”从文字下面滑出来，错开几个像素停住，下面再浮现一行宽字距的小字。指针移上去，分身会弹回来贴近文字，离开后再弹开。读屏只读一遍完整的标题；<code>level</code> 让它成为对应级别的标题。</p>
+        <output class="log" data-log="twin"></output>
+        <aside class="credit" aria-label="灵感来源：双影标题"><b>灵感来源</b><span class="who"><span class="site" aria-hidden="true">y</span><strong>yui.</strong><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net</a><time datetime="2026-12-01">2026-12-01</time></span><span class="how">借鉴的互动：网站栏目标题叠着一层错开的描边字。我们的做法：字母按 <code>stagger</code> 错开（可从头、尾或中间开始），描边层用 <code>-webkit-text-stroke</code>，错开距离在 bouncy 弹簧上；小字的字距从宽收到窄。</span></aside>
+      </article>
+    </section>
+
+    <h2 id="sources">灵感来源</h2>
+    <p style="margin-bottom:16px">本页八个部件都借鉴自 yui. 的作品集网站。网站声明其中的视频、图片和文字不可转载，所以这里只有链接，没有截图或摘录。如果你是作者并希望调整这里的署名或描述，欢迎在仓库里提 issue。</p>
+    <div class="table-wrap">
+      <table class="sources">
+        <thead><tr><th scope="col">网站</th><th scope="col">作者</th><th scope="col">查阅日期</th><th scope="col">借鉴了什么</th></tr></thead>
+        <tbody id="sourceRows">
+          <tr><td><a href="https://yuidot.net/" target="_blank" rel="noopener noreferrer">yuidot.net ↗</a></td><td>yui.</td><td>2026-12-01</td><td>首页和栏目里的互动方式：点一下会说话的角色、从卡片后探头、漂浮的泡泡、翘角的贴纸卡片、被抛进来的图标、软乎乎的圆团、叠着描边字的标题、看向指针的眼睛</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Motionary 17.24 · 原创实现，不包含第三方代码、角色、字体或素材；灵感来源归原作者所有。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/toy-motion-17-24.md">docs/toy-motion-17-24.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.24');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#talk', 'say', (d) => log('talk', `第 ${d.index + 1} 句：${d.text}`));
+    on('#peek', 'peek', (d) => log('peek', d.out ? '探出头了' : '缩回去了'));
+    on('#mochi', 'jump', (d) => log('mochi', `起跳：蓄力 ${Math.round(d.power * 100)}%，高 ${Math.round(d.height)}px`));
+    on('#mochi', 'land', () => log('mochi', '落地了'));
+    const eyes = document.getElementById('eyes');
+    document.querySelector('[data-blink]').addEventListener('click', () => eyes.blink());
+    on('#eyes', 'blink', (d) => log('eyes', d.auto ? '自己眨了一下' : '眨眼'));
+    const bubbles = document.getElementById('bubbles');
+    on('#bubbles', 'pop', (d) => log('bubbles', `戳破了 ${d.item}（已破 ${bubbles.popped} 个）`));
+    document.querySelector('[data-reset-bubbles]').addEventListener('click', () => { bubbles.reset(); log('bubbles', '全部恢复'); });
+    on('#peel', 'change', (d) => log('peel', d.peeled ? '撕开了' : '贴回去了'));
+    on('#toss', 'toss', (d) => log('toss', `抛出 ${d.count} 个`));
+    on('#toss', 'land', () => log('toss', '全部落定'));
+    on('#toss', 'flick', (d) => log('toss', `弹起 ${d.item}`));
+    const twin = document.getElementById('twin');
+    document.querySelector('[data-replay]').addEventListener('click', () => twin.replay());
+    on('#twin', 'reveal', (d) => log('twin', `出现：${d.text}`));
+  </script>
+</body>
+</html>

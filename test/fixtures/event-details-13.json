@@ -2458,6 +2458,55 @@
       "usa:input": [
         "{value}"
       ]
+    },
+    "usa-float-bubbles": {
+      "usa:pop": [
+        "{index, item}"
+      ]
+    },
+    "usa-follow-eyes": {
+      "usa:blink": [
+        "{auto}"
+      ]
+    },
+    "usa-mochi-jump": {
+      "usa:jump": [
+        "{height, power}"
+      ],
+      "usa:land": [
+        "{height}"
+      ]
+    },
+    "usa-peek-buddy": {
+      "usa:peek": [
+        "{out}"
+      ]
+    },
+    "usa-peel-card": {
+      "usa:change": [
+        "{peeled}"
+      ]
+    },
+    "usa-talk-buddy": {
+      "usa:say": [
+        "{index, text}"
+      ]
+    },
+    "usa-tile-toss": {
+      "usa:flick": [
+        "{index, item}"
+      ],
+      "usa:land": [
+        "{count}"
+      ],
+      "usa:toss": [
+        "{count}"
+      ]
+    },
+    "usa-twin-title": {
+      "usa:reveal": [
+        "{text}"
+      ]
     }
   }
 }
