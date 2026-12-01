@@ -2,7 +2,7 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { I as css, B as tapeMarks, A as tapeLength, C as tapeRetract } from '../chunks/gadget-kit-26-Dq0rTDfu.js';
+import { I as css, B as tapeMarks, A as tapeLength, C as tapeRetract } from '../chunks/gadget-kit-26-CuWM9lN_.js';
 
 function defineTapeMeasure(tag = 'usa-tape-measure') {
     const ctor = defineElement(tag, (Base) => class TapeMeasure extends Base {
@@ -137,7 +137,8 @@ function defineTapeMeasure(tag = 'usa-tape-measure') {
                     this.emit('lock', { locked: false, length: len });
                     return retract();
                 }
-                locked = !!on && len > 0;
+                // locked with the blade in, it stays out wherever the next pull leaves it
+                locked = !!on;
                 aria();
                 tick(this, 6);
                 this.emit('lock', { locked, length: len });

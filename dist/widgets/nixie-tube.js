@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { I as css, t as nixieCells, u as nixieRoll, f as clockDigits } from '../chunks/gadget-kit-26-Dq0rTDfu.js';
+import { I as css, t as nixieCells, u as nixieRoll, f as clockDigits } from '../chunks/gadget-kit-26-CuWM9lN_.js';
 
 function defineNixieTube(tag = 'usa-nixie-tube') {
     const ctor = defineElement(tag, (Base) => class NixieTube extends Base {

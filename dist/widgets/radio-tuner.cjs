@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var gadgetKit26 = require('../chunks/gadget-kit-26-DSNOlUaE.cjs');
+var gadgetKit26 = require('../chunks/gadget-kit-26-BW2Y4R95.cjs');
 
 function defineRadioTuner(tag = 'usa-radio-tuner') {
     const ctor = base.defineElement(tag, (Base) => class RadioTuner extends Base {

@@ -292,11 +292,13 @@ function tapeLength(px, scale = 6, max = 60, step = 0.5) {
 function tapeRetract(t, from) {
     const F = Math.max(0, fin(from, 0));
     const ms = Math.max(0, fin(t, 0));
+    if (F === 0)
+        return { len: 0, kick: 0, done: true };
     const wind = Math.min(620, 160 + F * 6);
     if (ms < wind)
         return { len: r2(F * (1 - easeIn(ms / wind))), kick: 0, done: false };
     const k = ms - wind;
-    if (k >= 360 || F === 0)
+    if (k >= 360)
         return { len: 0, kick: 0, done: true };
     return { len: 0, kick: r2(-Math.min(9, 2 + F * 0.12) * Math.exp(-k / 90) * Math.cos(k / 28)), done: false };
 }
@@ -347,4 +349,4 @@ exports.tempoName = tempoName;
 exports.tunerSignal = tunerSignal;
 exports.tunerSnap = tunerSnap;
 exports.weightAt = weightAt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/chunks/gadget-kit-26-DSNOlUaE.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/chunks/gadget-kit-26-BW2Y4R95.cjs.map

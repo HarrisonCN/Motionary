@@ -2,7 +2,7 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { I as css, D as DIAL_DIGITS, i as dialHole, b as DIAL_STOP, n as dialTurn, h as dialGroups, m as dialTravel, l as dialReturn, k as dialPulses } from '../chunks/gadget-kit-26-Dq0rTDfu.js';
+import { I as css, D as DIAL_DIGITS, i as dialHole, b as DIAL_STOP, n as dialTurn, h as dialGroups, m as dialTravel, l as dialReturn, k as dialPulses } from '../chunks/gadget-kit-26-CuWM9lN_.js';
 
 function defineRotaryDial(tag = 'usa-rotary-dial') {
     const ctor = defineElement(tag, (Base) => class RotaryDial extends Base {

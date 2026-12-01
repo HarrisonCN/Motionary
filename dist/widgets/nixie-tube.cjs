@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
-var gadgetKit26 = require('../chunks/gadget-kit-26-DSNOlUaE.cjs');
+var gadgetKit26 = require('../chunks/gadget-kit-26-BW2Y4R95.cjs');
 
 function defineNixieTube(tag = 'usa-nixie-tube') {
     const ctor = base.defineElement(tag, (Base) => class NixieTube extends Base {

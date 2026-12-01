@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var gadgetKit26 = require('../chunks/gadget-kit-26-DSNOlUaE.cjs');
+var gadgetKit26 = require('../chunks/gadget-kit-26-BW2Y4R95.cjs');
 
 function defineTapeMeasure(tag = 'usa-tape-measure') {
     const ctor = base.defineElement(tag, (Base) => class TapeMeasure extends Base {
@@ -139,7 +139,8 @@ function defineTapeMeasure(tag = 'usa-tape-measure') {
                     this.emit('lock', { locked: false, length: len });
                     return retract();
                 }
-                locked = !!on && len > 0;
+                // locked with the blade in, it stays out wherever the next pull leaves it
+                locked = !!on;
                 aria();
                 microKit16.tick(this, 6);
                 this.emit('lock', { locked, length: len });
