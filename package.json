@@ -3180,6 +3180,86 @@
         "default": "./dist/widgets/title-sequence.cjs"
       }
     },
+    "./widgets/talk-buddy": {
+      "import": {
+        "types": "./dist/widgets/talk-buddy.d.ts",
+        "default": "./dist/widgets/talk-buddy.js"
+      },
+      "require": {
+        "types": "./dist/widgets/talk-buddy.d.cts",
+        "default": "./dist/widgets/talk-buddy.cjs"
+      }
+    },
+    "./widgets/peek-buddy": {
+      "import": {
+        "types": "./dist/widgets/peek-buddy.d.ts",
+        "default": "./dist/widgets/peek-buddy.js"
+      },
+      "require": {
+        "types": "./dist/widgets/peek-buddy.d.cts",
+        "default": "./dist/widgets/peek-buddy.cjs"
+      }
+    },
+    "./widgets/float-bubbles": {
+      "import": {
+        "types": "./dist/widgets/float-bubbles.d.ts",
+        "default": "./dist/widgets/float-bubbles.js"
+      },
+      "require": {
+        "types": "./dist/widgets/float-bubbles.d.cts",
+        "default": "./dist/widgets/float-bubbles.cjs"
+      }
+    },
+    "./widgets/peel-card": {
+      "import": {
+        "types": "./dist/widgets/peel-card.d.ts",
+        "default": "./dist/widgets/peel-card.js"
+      },
+      "require": {
+        "types": "./dist/widgets/peel-card.d.cts",
+        "default": "./dist/widgets/peel-card.cjs"
+      }
+    },
+    "./widgets/tile-toss": {
+      "import": {
+        "types": "./dist/widgets/tile-toss.d.ts",
+        "default": "./dist/widgets/tile-toss.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tile-toss.d.cts",
+        "default": "./dist/widgets/tile-toss.cjs"
+      }
+    },
+    "./widgets/mochi-jump": {
+      "import": {
+        "types": "./dist/widgets/mochi-jump.d.ts",
+        "default": "./dist/widgets/mochi-jump.js"
+      },
+      "require": {
+        "types": "./dist/widgets/mochi-jump.d.cts",
+        "default": "./dist/widgets/mochi-jump.cjs"
+      }
+    },
+    "./widgets/twin-title": {
+      "import": {
+        "types": "./dist/widgets/twin-title.d.ts",
+        "default": "./dist/widgets/twin-title.js"
+      },
+      "require": {
+        "types": "./dist/widgets/twin-title.d.cts",
+        "default": "./dist/widgets/twin-title.cjs"
+      }
+    },
+    "./widgets/follow-eyes": {
+      "import": {
+        "types": "./dist/widgets/follow-eyes.d.ts",
+        "default": "./dist/widgets/follow-eyes.js"
+      },
+      "require": {
+        "types": "./dist/widgets/follow-eyes.d.cts",
+        "default": "./dist/widgets/follow-eyes.cjs"
+      }
+    },
     "./widgets/elastic-string": {
       "import": {
         "types": "./dist/widgets/elastic-string.d.ts",
