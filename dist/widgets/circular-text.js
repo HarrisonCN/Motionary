@@ -1,2 +1,2 @@
 export { d as defineCircularText } from '../chunks/circular-text-Bh6HP3uO.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/circular-text.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/circular-text.js.map

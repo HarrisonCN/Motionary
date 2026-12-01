@@ -11,4 +11,4 @@ function registerAchievementUnlock() {
 }
 
 export { effect, registerAchievementUnlock as register, registerAchievementUnlock };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/achievement-unlock.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/achievement-unlock.js.map

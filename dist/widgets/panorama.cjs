@@ -130,4 +130,4 @@ function definePanorama(tag = 'usa-panorama') {
 }
 
 exports.definePanorama = definePanorama;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/panorama.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/panorama.cjs.map

@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, b as bounded, i as instrumentPanel } from '../chunks/instrument-panel-DUCxx24m.js';
+import { c as css, b as bounded, i as instrumentPanel } from '../chunks/instrument-panel-EG9knFPq.js';
 
 function defineIrisDiaphragm(tag = 'usa-iris-diaphragm') {
     const ctor = defineElement(tag, Base => class IrisDiaphragm extends Base {
@@ -18,4 +18,4 @@ function defineIrisDiaphragm(tag = 'usa-iris-diaphragm') {
 }
 
 export { defineIrisDiaphragm };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/iris-diaphragm.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/iris-diaphragm.js.map

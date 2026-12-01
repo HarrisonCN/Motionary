@@ -18,4 +18,4 @@ function defineQuarterRing(tag = 'usa-quarter-ring') {
 }
 
 export { defineQuarterRing };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/quarter-ring.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/quarter-ring.js.map

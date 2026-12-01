@@ -90,4 +90,4 @@ function defineCopyButton(tag = 'usa-copy-button') {
 }
 
 export { defineCopyButton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/copy-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/copy-button.js.map

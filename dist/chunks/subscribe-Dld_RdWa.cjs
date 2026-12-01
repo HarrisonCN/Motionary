@@ -101,4 +101,4 @@ function defineSubscribe(tag = 'usa-subscribe') {
 
 exports.defineSubscribe = defineSubscribe;
 exports.isEmail = isEmail;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/subscribe-Dld_RdWa.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/subscribe-Dld_RdWa.cjs.map

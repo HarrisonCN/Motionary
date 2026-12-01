@@ -1,2 +1,2 @@
 export { d as defineCommandPalette } from '../chunks/command-palette-ChsIi0Xf.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/command-palette.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/command-palette.js.map

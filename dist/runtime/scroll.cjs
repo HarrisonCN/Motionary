@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-OD_0tov2.cjs');
-var ticker = require('../chunks/ticker-Bpm6m-zj.cjs');
+var registry = require('../chunks/registry-lav7_wTi.cjs');
+var ticker = require('../chunks/ticker-D_hGVD6E.cjs');
 
 /**
  * `motionary/runtime/scroll` (10.2) — scroll-linked scenes, an original
@@ -304,4 +304,4 @@ exports.refreshScenes = refreshScenes;
 exports.resolveRule = resolveRule;
 exports.scroll = scroll;
 exports.scrollScene = scrollScene;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/runtime/scroll.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/runtime/scroll.cjs.map

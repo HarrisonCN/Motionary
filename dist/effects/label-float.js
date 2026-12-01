@@ -11,4 +11,4 @@ function registerLabelFloat() {
 }
 
 export { effect, registerLabelFloat as register, registerLabelFloat };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/label-float.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/label-float.js.map

@@ -2531,6 +2531,13 @@ interface LegacyAttributes {
         'tails-label'?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-float-bubbles': {
+        haptics?: string | boolean | number;
+        items?: string | boolean | number;
+        label?: string | boolean | number;
+        'pop-label'?: string | boolean | number;
+        reform?: string | boolean | number;
+    };
     'usa-fluid-type': {
         accent?: string | boolean | number;
         animated?: string | boolean | number;
@@ -2540,6 +2547,12 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         paused?: string | boolean | number;
         text?: string | boolean | number;
+    };
+    'usa-follow-eyes': {
+        count?: string | boolean | number;
+        feel?: string | boolean | number;
+        label?: string | boolean | number;
+        lazy?: string | boolean | number;
     };
     'usa-form-stepper': {
         'back-label'?: string | boolean | number;
@@ -3235,6 +3248,13 @@ interface LegacyAttributes {
     'usa-milestones': {
         layout?: string | boolean | number;
     };
+    'usa-mochi-jump': {
+        charge?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+    };
     'usa-modal': {
         effect?: string | boolean | number;
         label?: string | boolean | number;
@@ -3489,6 +3509,22 @@ interface LegacyAttributes {
         readonly?: string | boolean | number;
         'show-value'?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-peek-buddy': {
+        at?: string | boolean | number;
+        edge?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        show?: string | boolean | number;
+        trigger?: string | boolean | number;
+    };
+    'usa-peel-card': {
+        corner?: string | boolean | number;
+        depth?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        peeled?: string | boolean | number;
     };
     'usa-perf-monitor': {
         corner?: string | boolean | number;
@@ -4514,6 +4550,16 @@ interface LegacyAttributes {
         'min-size'?: string | boolean | number;
         still?: string | boolean | number;
     };
+    'usa-talk-buddy': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        greeting?: string | boolean | number;
+        haptics?: string | boolean | number;
+        hint?: string | boolean | number;
+        label?: string | boolean | number;
+        lines?: string | boolean | number;
+        random?: string | boolean | number;
+    };
     'usa-terminal': {
         loop?: string | boolean | number;
         prompt?: string | boolean | number;
@@ -4593,6 +4639,14 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         paused?: string | boolean | number;
         size?: string | boolean | number;
+    };
+    'usa-tile-toss': {
+        'again-label'?: string | boolean | number;
+        haptics?: string | boolean | number;
+        items?: string | boolean | number;
+        label?: string | boolean | number;
+        seed?: string | boolean | number;
+        trigger?: string | boolean | number;
     };
     'usa-tilt': {
         disabled?: string | boolean | number;
@@ -4699,6 +4753,16 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         items?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-twin-title': {
+        feel?: string | boolean | number;
+        from?: string | boolean | number;
+        level?: string | boolean | number;
+        offset?: string | boolean | number;
+        stagger?: string | boolean | number;
+        sub?: string | boolean | number;
+        text?: string | boolean | number;
+        trigger?: string | boolean | number;
     };
     'usa-typewriter': {
         delay?: string | boolean | number;
@@ -5208,9 +5272,15 @@ interface LegacyEvents {
     'usa-flip-coin': {
         'usa:flip': CustomEvent<any>;
     };
+    'usa-float-bubbles': {
+        'usa:pop': CustomEvent<any>;
+    };
     'usa-fluid-type': {
         'usa:action': CustomEvent<any>;
         'usa:change': CustomEvent<any>;
+    };
+    'usa-follow-eyes': {
+        'usa:blink': CustomEvent<any>;
     };
     'usa-form-stepper': {
         'usa:complete': CustomEvent<any>;
@@ -5505,6 +5575,10 @@ interface LegacyEvents {
     'usa-milestones': {
         'usa:reach': CustomEvent<any>;
     };
+    'usa-mochi-jump': {
+        'usa:jump': CustomEvent<any>;
+        'usa:land': CustomEvent<any>;
+    };
     'usa-modal': {
         'usa:close': CustomEvent<any>;
         'usa:open': CustomEvent<any>;
@@ -5625,6 +5699,12 @@ interface LegacyEvents {
         'usa:pause-all': CustomEvent<any>;
     };
     'usa-pebble-rating': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-peek-buddy': {
+        'usa:peek': CustomEvent<any>;
+    };
+    'usa-peel-card': {
         'usa:change': CustomEvent<any>;
     };
     'usa-perf-monitor': {
@@ -6071,6 +6151,9 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
     };
     'usa-tag-cloud': {};
+    'usa-talk-buddy': {
+        'usa:say': CustomEvent<any>;
+    };
     'usa-terminal': {
         'usa:done': CustomEvent<any>;
     };
@@ -6103,6 +6186,11 @@ interface LegacyEvents {
         'usa:complete': CustomEvent<any>;
     };
     'usa-tile-relay': {};
+    'usa-tile-toss': {
+        'usa:flick': CustomEvent<any>;
+        'usa:land': CustomEvent<any>;
+        'usa:toss': CustomEvent<any>;
+    };
     'usa-tilt': {};
     'usa-time-picker': {
         'usa:change': CustomEvent<any>;
@@ -6150,6 +6238,9 @@ interface LegacyEvents {
     'usa-triple-pulse': {};
     'usa-tristate-check': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-twin-title': {
+        'usa:reveal': CustomEvent<any>;
     };
     'usa-typewriter': {
         'usa:complete': CustomEvent<any>;

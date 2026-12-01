@@ -1,2 +1,2 @@
 export { d as defineSkeletonReveal } from '../chunks/skeleton-reveal-CQZCsg7Q.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/skeleton-reveal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/skeleton-reveal.js.map

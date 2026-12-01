@@ -165,4 +165,4 @@ function defineElasticString(tag = 'usa-elastic-string') {
 }
 
 exports.defineElasticString = defineElasticString;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/elastic-string.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/elastic-string.cjs.map

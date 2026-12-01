@@ -130,4 +130,4 @@ function defineBarRace(tag = 'usa-bar-race') {
 }
 
 export { defineBarRace };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/bar-race.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/bar-race.js.map

@@ -77,4 +77,4 @@ function defineHeroVideo(tag = 'usa-hero-video') {
 }
 
 export { defineHeroVideo };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/hero-video.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/hero-video.js.map

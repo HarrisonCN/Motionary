@@ -126,4 +126,4 @@ function defineMorphCard(tag = 'usa-morph-card') {
 }
 
 export { defineMorphCard as d, invertRect as i };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/morph-card-D96s_BKs.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/morph-card-D96s_BKs.js.map

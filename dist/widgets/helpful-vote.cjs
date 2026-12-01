@@ -90,4 +90,4 @@ function defineHelpfulVote(tag = 'usa-helpful-vote') {
 }
 
 exports.defineHelpfulVote = defineHelpfulVote;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/helpful-vote.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/helpful-vote.cjs.map

@@ -88,4 +88,4 @@ function registerRetroPack() {
 }
 
 export { RETRO_FX, pixelSteps, registerRetroPack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/components/fx-retro.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/components/fx-retro.js.map

@@ -218,4 +218,4 @@ function defineContextMenu(tag = 'usa-context-menu') {
 }
 
 export { defineContextMenu as d, placeMenu as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/context-menu-Bee24UET.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/context-menu-Bee24UET.js.map

@@ -74,4 +74,4 @@ function definePresence(tag = 'usa-presence') {
 }
 
 export { PRESENCE_STATES as P, definePresence as d, initials as i };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/presence-I1SncG-A.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/presence-I1SncG-A.js.map

@@ -85,4 +85,4 @@ function defineDotPlot(tag = 'usa-dot-plot') {
 }
 
 exports.defineDotPlot = defineDotPlot;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/dot-plot.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/dot-plot.cjs.map

@@ -1587,6 +1587,110 @@
  },
  {
   "kind": "widget",
+  "name": "talk-buddy",
+  "entry": "motionary/widgets/talk-buddy",
+  "src": "src/entries/widgets/talk-buddy.ts",
+  "tag": "usa-talk-buddy",
+  "define": "defineTalkBuddy",
+  "types": [
+   "UsaTalkBuddyElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/talk-buddy"
+ },
+ {
+  "kind": "widget",
+  "name": "peek-buddy",
+  "entry": "motionary/widgets/peek-buddy",
+  "src": "src/entries/widgets/peek-buddy.ts",
+  "tag": "usa-peek-buddy",
+  "define": "definePeekBuddy",
+  "types": [
+   "UsaPeekBuddyElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/peek-buddy"
+ },
+ {
+  "kind": "widget",
+  "name": "float-bubbles",
+  "entry": "motionary/widgets/float-bubbles",
+  "src": "src/entries/widgets/float-bubbles.ts",
+  "tag": "usa-float-bubbles",
+  "define": "defineFloatBubbles",
+  "types": [
+   "UsaFloatBubblesElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/float-bubbles"
+ },
+ {
+  "kind": "widget",
+  "name": "peel-card",
+  "entry": "motionary/widgets/peel-card",
+  "src": "src/entries/widgets/peel-card.ts",
+  "tag": "usa-peel-card",
+  "define": "definePeelCard",
+  "types": [
+   "UsaPeelCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/peel-card"
+ },
+ {
+  "kind": "widget",
+  "name": "tile-toss",
+  "entry": "motionary/widgets/tile-toss",
+  "src": "src/entries/widgets/tile-toss.ts",
+  "tag": "usa-tile-toss",
+  "define": "defineTileToss",
+  "types": [
+   "UsaTileTossElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tile-toss"
+ },
+ {
+  "kind": "widget",
+  "name": "mochi-jump",
+  "entry": "motionary/widgets/mochi-jump",
+  "src": "src/entries/widgets/mochi-jump.ts",
+  "tag": "usa-mochi-jump",
+  "define": "defineMochiJump",
+  "types": [
+   "UsaMochiJumpElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/mochi-jump"
+ },
+ {
+  "kind": "widget",
+  "name": "twin-title",
+  "entry": "motionary/widgets/twin-title",
+  "src": "src/entries/widgets/twin-title.ts",
+  "tag": "usa-twin-title",
+  "define": "defineTwinTitle",
+  "types": [
+   "UsaTwinTitleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/twin-title"
+ },
+ {
+  "kind": "widget",
+  "name": "follow-eyes",
+  "entry": "motionary/widgets/follow-eyes",
+  "src": "src/entries/widgets/follow-eyes.ts",
+  "tag": "usa-follow-eyes",
+  "define": "defineFollowEyes",
+  "types": [
+   "UsaFollowEyesElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/follow-eyes"
+ },
+ {
+  "kind": "widget",
   "name": "elastic-string",
   "entry": "motionary/widgets/elastic-string",
   "src": "src/entries/widgets/elastic-string.ts",

@@ -5,4 +5,4 @@ var widgets_otp = require('../chunks/otp-BC4o6tAr.cjs');
 
 
 exports.defineOtp = widgets_otp.defineOtp;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/otp.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/otp.cjs.map

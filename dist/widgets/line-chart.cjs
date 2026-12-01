@@ -5,4 +5,4 @@ var widgets_lineChart = require('../chunks/line-chart-DKDJtiKR.cjs');
 
 
 exports.defineLineChart = widgets_lineChart.defineLineChart;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/line-chart.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/line-chart.cjs.map

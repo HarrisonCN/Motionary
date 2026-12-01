@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -14,6 +14,7 @@ import { components as springs } from './catalog/springs.js';
 import { components as inspired } from './catalog/inspired.js';
 import { components as guanmo } from './catalog/guanmo.js';
 import { components as guanmoMore } from './catalog/guanmo-more.js';
+import { components as yuidot } from './catalog/yuidot.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -40,6 +41,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'yuidot', since: '17.24', page: './yuidot.html',
+    title: { en: 'Toy motion after yuidot.net', zh: 'yuidot.net 玩具动效' },
+    blurb: { en: 'Eight toy-like parts made after the interactions on yui.\'s portfolio site yuidot.net: a buddy that talks when tapped, one that peeks over a card, bubbles that pop, a card whose corner peels, tiles tossed into a box, a mochi that jumps, a title with an outline twin and eyes that follow the pointer. Every card credits the site.', zh: '参考 yui. 的作品集网站 yuidot.net 上的互动做的八个玩具感部件：点一下会说话的小家伙、从卡片后探头的小家伙、会破的泡泡、能撕开一角的卡片、被抛进盒子的图标、会蓄力跳的麻薯、带描边分身的标题和跟着指针转的眼睛；每张卡片都注明了出处。' },
+    items: pick(yuidot, 'talk-buddy peek-buddy float-bubbles peel-card tile-toss mochi-jump twin-title follow-eyes'),
+    total: yuidot.length,
+  },
   {
     id: 'guanmo-more', since: '17.23', page: './guanmo-more.html',
     title: { en: 'More UI Moments by Guanmo', zh: '观默 UI Moments · 续' },
@@ -212,7 +220,7 @@ const STR = {
 };
 
 /** Demos that need more room than one grid column. */
-const WIDE = new Set(['elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
+const WIDE = new Set(['float-bubbles', 'tile-toss', 'twin-title', 'elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
 
 const LOOK_PICKS = ['solid-indigo', 'glass-ocean', 'neon-midnight', 'paper-amber', 'brutal-coral', 'terminal-forest', 'gradient-sunset', 'soft-rose', 'clay-cherry', 'neumorph-cobalt', 'retro-teal', 'synth-velvet', 'luxe-sand', 'editorial-olive', 'sketch-plum', 'pill-aurora'];
 
@@ -367,15 +375,17 @@ export function mountCollections(section) {
       // 17.21: parts recreated from posts on X credit the post on their card
       if (item.inspiration?.length) {
         const src = el('p', 'col-src', `${t('inspired')} `);
-        item.inspiration.filter((p, i, all) => all.findIndex((q) => q.handle === p.handle) === i).forEach((p, i) => {
-          const a = el('a', '', `@${p.handle}`);
+        // 17.24: a site is credited by its name; posts on X by their author's handle, then 𝕏
+        const key = (p) => p.site || p.handle;
+        item.inspiration.filter((p, i, all) => all.findIndex((q) => key(q) === key(p)) === i).forEach((p, i) => {
+          const a = el('a', '', p.site || `@${p.handle}`);
           a.href = p.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.title = p.note[L] || p.note.en;
           src.append(...(i ? [document.createTextNode(' · '), a] : [a]));
         });
-        src.append(document.createTextNode(' · 𝕏'));
+        if (item.inspiration.some((p) => !p.site)) src.append(document.createTextNode(' · 𝕏'));
         meta.append(src);
       }
       const drawer = createDrawer({ id: item.id });

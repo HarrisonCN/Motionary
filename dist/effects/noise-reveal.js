@@ -11,4 +11,4 @@ function registerNoiseReveal() {
 }
 
 export { effect, registerNoiseReveal as register, registerNoiseReveal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/noise-reveal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/noise-reveal.js.map

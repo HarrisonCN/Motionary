@@ -1,2 +1,2 @@
 export { d as defineChecklist } from '../chunks/checklist-C8MTqbQc.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/checklist.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/checklist.js.map

@@ -3552,6 +3552,46 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/talk-buddy' (per-entry, fixed)",
+    "import": "import { defineTalkBuddy } from 'pkg/widgets/talk-buddy'; console.log(defineTalkBuddy);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/peek-buddy' (per-entry, fixed)",
+    "import": "import { definePeekBuddy } from 'pkg/widgets/peek-buddy'; console.log(definePeekBuddy);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/float-bubbles' (per-entry, fixed)",
+    "import": "import { defineFloatBubbles } from 'pkg/widgets/float-bubbles'; console.log(defineFloatBubbles);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/peel-card' (per-entry, fixed)",
+    "import": "import { definePeelCard } from 'pkg/widgets/peel-card'; console.log(definePeelCard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tile-toss' (per-entry, fixed)",
+    "import": "import { defineTileToss } from 'pkg/widgets/tile-toss'; console.log(defineTileToss);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/mochi-jump' (per-entry, fixed)",
+    "import": "import { defineMochiJump } from 'pkg/widgets/mochi-jump'; console.log(defineMochiJump);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/twin-title' (per-entry, fixed)",
+    "import": "import { defineTwinTitle } from 'pkg/widgets/twin-title'; console.log(defineTwinTitle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/follow-eyes' (per-entry, fixed)",
+    "import": "import { defineFollowEyes } from 'pkg/widgets/follow-eyes'; console.log(defineFollowEyes);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/effects/iris-reveal' (per-entry, fixed)",
     "import": "import { registerIrisReveal } from 'pkg/effects/iris-reveal'; console.log(registerIrisReveal);",
     "limit": 0

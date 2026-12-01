@@ -11,4 +11,4 @@ function registerCameraDolly() {
 }
 
 export { effect, registerCameraDolly as register, registerCameraDolly };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/effects/camera-dolly.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/effects/camera-dolly.js.map

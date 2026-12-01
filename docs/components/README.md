@@ -1,4 +1,4 @@
-# Motionary components (452)
+# Motionary components (460)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -98,6 +98,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-fling-ruler>`](usa-fling-ruler.md) — Fling ruler
 - [`<mo-fling-tabs>`](usa-fling-tabs.md) — Fling tabs
 - [`<mo-flip-coin>`](usa-flip-coin.md) — Flip coin
+- [`<mo-float-bubbles>`](usa-float-bubbles.md) — Float bubbles
+- [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
@@ -150,6 +152,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-micro-slider>`](usa-micro-slider.md) — Micro slider
 - [`<mo-micro-stepper>`](usa-micro-stepper.md) — Micro stepper
 - [`<mo-micro-switch>`](usa-micro-switch.md) — Micro switch
+- [`<mo-mochi-jump>`](usa-mochi-jump.md) — Mochi jump
 - [`<mo-motion>`](usa-motion.md) — Motion DSL
 - [`<mo-motion-inspector>`](usa-motion-inspector.md) — Motion inspector
 - [`<mo-motion-prefs>`](usa-motion-prefs.md) — Motion preference panel
@@ -176,6 +179,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-password>`](usa-password.md) — Private password field
 - [`<mo-pause-all>`](usa-pause-all.md) — Pause all motion
 - [`<mo-pebble-rating>`](usa-pebble-rating.md) — Pebble rating
+- [`<mo-peek-buddy>`](usa-peek-buddy.md) — Peek buddy
+- [`<mo-peel-card>`](usa-peel-card.md) — Peel card
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
@@ -254,6 +259,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-tab-bar>`](usa-tab-bar.md) — Tabs with animated indicator
 - [`<mo-tabs>`](usa-tabs.md) — Tabs
 - [`<mo-tada-button>`](usa-tada-button.md) — Tada button
+- [`<mo-talk-buddy>`](usa-talk-buddy.md) — Talk buddy
 - [`<mo-terminal>`](usa-terminal.md) — Terminal window
 - [`<mo-text-reveal>`](usa-text-reveal.md) — Text reveal
 - [`<mo-textarea>`](usa-textarea.md) — Adaptive textarea
@@ -262,6 +268,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-three-dot-bounce>`](usa-three-dot-bounce.md) — Three dot bounce
 - [`<mo-tide-progress>`](usa-tide-progress.md) — Tide progress
 - [`<mo-tile-relay>`](usa-tile-relay.md) — Tile relay
+- [`<mo-tile-toss>`](usa-tile-toss.md) — Tile toss
 - [`<mo-time-picker>`](usa-time-picker.md) — Time picker
 - [`<mo-tip>`](usa-tip.md) — Tooltip / popover 2.0
 - [`<mo-title-sequence>`](usa-title-sequence.md) — Title sequence
@@ -355,6 +362,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-text-pressure>`](usa-text-pressure.md) — Text pressure
 - [`<mo-text-rotate>`](usa-text-rotate.md) — Rotating words
 - [`<mo-text-splitter>`](usa-text-splitter.md) — Text splitter · Requires: motionary/runtime/text
+- [`<mo-twin-title>`](usa-twin-title.md) — Twin title
 - [`<mo-typewriter>`](usa-typewriter.md) — Typewriter
 - [`<mo-wave-text>`](usa-wave-text.md) — Wave text
 

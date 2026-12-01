@@ -98,4 +98,4 @@ function defineBarChart(tag = 'usa-bar-chart') {
 }
 
 export { defineBarChart };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/bar-chart.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/bar-chart.js.map

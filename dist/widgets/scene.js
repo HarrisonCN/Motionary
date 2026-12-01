@@ -79,4 +79,4 @@ function defineScene(tag = 'usa-scene') {
 }
 
 export { defineScene };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/scene.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/scene.js.map

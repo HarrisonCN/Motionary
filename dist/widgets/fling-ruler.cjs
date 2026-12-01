@@ -204,4 +204,4 @@ function defineFlingRuler(tag = 'usa-fling-ruler') {
 }
 
 exports.defineFlingRuler = defineFlingRuler;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/widgets/fling-ruler.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/widgets/fling-ruler.cjs.map

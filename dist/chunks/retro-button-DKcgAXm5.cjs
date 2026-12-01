@@ -61,4 +61,4 @@ function defineRetroButton(tag = 'usa-retro-button') {
 
 exports.RETRO_VARIANTS = RETRO_VARIANTS;
 exports.defineRetroButton = defineRetroButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/retro-button-DKcgAXm5.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/retro-button-DKcgAXm5.cjs.map

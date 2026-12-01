@@ -964,4 +964,4 @@ exports.splitOrder = splitOrder;
 exports.splitText = splitText;
 exports.splitTimeline = splitTimeline;
 exports.splitWords = words;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/components/text.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/components/text.cjs.map

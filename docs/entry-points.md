@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (361)
+## Widgets (369)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,14 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-talk-buddy>` | `motionary/widgets/talk-buddy` | `defineTalkBuddy()` |
+| `<usa-peek-buddy>` | `motionary/widgets/peek-buddy` | `definePeekBuddy()` |
+| `<usa-float-bubbles>` | `motionary/widgets/float-bubbles` | `defineFloatBubbles()` |
+| `<usa-peel-card>` | `motionary/widgets/peel-card` | `definePeelCard()` |
+| `<usa-tile-toss>` | `motionary/widgets/tile-toss` | `defineTileToss()` |
+| `<usa-mochi-jump>` | `motionary/widgets/mochi-jump` | `defineMochiJump()` |
+| `<usa-twin-title>` | `motionary/widgets/twin-title` | `defineTwinTitle()` |
+| `<usa-follow-eyes>` | `motionary/widgets/follow-eyes` | `defineFollowEyes()` |
 | `<usa-elastic-string>` | `motionary/widgets/elastic-string` | `defineElasticString()` |
 | `<usa-merge-drops>` | `motionary/widgets/merge-drops` | `defineMergeDrops()` |
 | `<usa-jelly-cube>` | `motionary/widgets/jelly-cube` | `defineJellyCube()` |

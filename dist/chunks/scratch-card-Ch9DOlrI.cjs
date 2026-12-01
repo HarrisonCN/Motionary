@@ -172,4 +172,4 @@ function defineScratchCard(tag = 'usa-scratch-card') {
 
 exports.clearedShare = clearedShare;
 exports.defineScratchCard = defineScratchCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.23.0/dist/chunks/scratch-card-Ch9DOlrI.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.24.0/dist/chunks/scratch-card-Ch9DOlrI.cjs.map
