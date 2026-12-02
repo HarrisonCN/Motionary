@@ -1,2 +1,2 @@
 export { d as defineBgGenerator } from '../chunks/bg-generator-Lv9fWrL5.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/bg-generator.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/bg-generator.js.map

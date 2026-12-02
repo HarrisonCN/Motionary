@@ -121,4 +121,4 @@ function defineZoomLens(tag = 'usa-zoom-lens') {
 }
 
 export { defineZoomLens as d, lensOffset as l };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/chunks/zoom-lens-C7HszuJx.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/zoom-lens-C7HszuJx.js.map

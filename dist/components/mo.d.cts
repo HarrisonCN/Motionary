@@ -23,6 +23,18 @@ interface LegacyAttributes {
         item?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-ai-stream': {
+        'copied-label'?: string | boolean | number;
+        'copy-label'?: string | boolean | number;
+        'done-label'?: string | boolean | number;
+        'error-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        'retry-label'?: string | boolean | number;
+        speed?: string | boolean | number;
+        'stop-label'?: string | boolean | number;
+        'stopped-label'?: string | boolean | number;
+        'thinking-label'?: string | boolean | number;
+    };
     'usa-align-switch': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -357,6 +369,23 @@ interface LegacyAttributes {
         shape?: string | boolean | number;
         trigger?: string | boolean | number;
     };
+    'usa-clip-trimmer': {
+        duration?: string | boolean | number;
+        end?: string | boolean | number;
+        'end-label'?: string | boolean | number;
+        for?: string | boolean | number;
+        label?: string | boolean | number;
+        loop?: string | boolean | number;
+        min?: string | boolean | number;
+        'pause-label'?: string | boolean | number;
+        peaks?: string | boolean | number;
+        'play-label'?: string | boolean | number;
+        'playhead-label'?: string | boolean | number;
+        start?: string | boolean | number;
+        'start-label'?: string | boolean | number;
+        'zoom-in-label'?: string | boolean | number;
+        'zoom-out-label'?: string | boolean | number;
+    };
     'usa-clock-control': {
         label?: string | boolean | number;
         speeds?: string | boolean | number;
@@ -474,6 +503,12 @@ interface LegacyAttributes {
     'usa-context-menu': {
         label?: string | boolean | number;
         'long-press'?: string | boolean | number;
+    };
+    'usa-contextual-toolbar': {
+        actions?: string | boolean | number;
+        'copied-label'?: string | boolean | number;
+        'failed-label'?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-contour-relief': {
         label?: string | boolean | number;
@@ -885,6 +920,15 @@ interface LegacyAttributes {
         'pop-label'?: string | boolean | number;
         reform?: string | boolean | number;
     };
+    'usa-fluid-orb': {
+        label?: string | boolean | number;
+        level?: string | boolean | number;
+        pressed?: string | boolean | number;
+        size?: string | boolean | number;
+        state?: string | boolean | number;
+        states?: string | boolean | number;
+        toggle?: string | boolean | number;
+    };
     'usa-fluid-type': {
         accent?: string | boolean | number;
         animated?: string | boolean | number;
@@ -960,6 +1004,19 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         palette?: string | boolean | number;
         seed?: string | boolean | number;
+    };
+    'usa-generation-queue': {
+        'cancel-label'?: string | boolean | number;
+        'empty-label'?: string | boolean | number;
+        jobs?: string | boolean | number;
+        label?: string | boolean | number;
+        'move-label'?: string | boolean | number;
+        'moved-label'?: string | boolean | number;
+        'progress-label'?: string | boolean | number;
+        'remove-label'?: string | boolean | number;
+        'removed-label'?: string | boolean | number;
+        'retry-label'?: string | boolean | number;
+        states?: string | boolean | number;
     };
     'usa-gesture-fx': {
         angle?: string | boolean | number;
@@ -1258,6 +1315,13 @@ interface LegacyAttributes {
         managers?: string | boolean | number;
         package?: string | boolean | number;
     };
+    'usa-iridescent-surface': {
+        label?: string | boolean | number;
+        still?: string | boolean | number;
+        strength?: string | boolean | number;
+        thickness?: string | boolean | number;
+        tilt?: string | boolean | number;
+    };
     'usa-iris-diaphragm': {
         label?: string | boolean | number;
         value?: string | boolean | number;
@@ -1354,6 +1418,15 @@ interface LegacyAttributes {
         strength?: string | boolean | number;
         tint?: string | boolean | number;
     };
+    'usa-liquid-lens': {
+        aberration?: string | boolean | number;
+        follow?: string | boolean | number;
+        label?: string | boolean | number;
+        size?: string | boolean | number;
+        x?: string | boolean | number;
+        y?: string | boolean | number;
+        zoom?: string | boolean | number;
+    };
     'usa-liquid-metal': {
         accent?: string | boolean | number;
         animated?: string | boolean | number;
@@ -1437,6 +1510,13 @@ interface LegacyAttributes {
         radius?: string | boolean | number;
         release?: string | boolean | number;
         strength?: string | boolean | number;
+    };
+    'usa-magnetic-cluster': {
+        disabled?: string | boolean | number;
+        items?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-magnetic-field': {
         accent?: string | boolean | number;
@@ -1731,6 +1811,24 @@ interface LegacyAttributes {
         roll?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-node-canvas': {
+        'cancelled-label'?: string | boolean | number;
+        'connected-label'?: string | boolean | number;
+        'connecting-label'?: string | boolean | number;
+        'duplicate-label'?: string | boolean | number;
+        'fit-label'?: string | boolean | number;
+        graph?: string | boolean | number;
+        grid?: string | boolean | number;
+        'input-label'?: string | boolean | number;
+        'invalid-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        'loop-label'?: string | boolean | number;
+        'output-label'?: string | boolean | number;
+        'pick-label'?: string | boolean | number;
+        'removed-label'?: string | boolean | number;
+        'self-label'?: string | boolean | number;
+        'wire-label'?: string | boolean | number;
+    };
     'usa-notch-slider': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -1936,6 +2034,13 @@ interface LegacyAttributes {
         spawn?: string | boolean | number;
         src?: string | boolean | number;
     };
+    'usa-pinch-stage': {
+        disabled?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        rotate?: string | boolean | number;
+    };
     'usa-pinch-zoom': {
         'double-tap'?: string | boolean | number;
         max?: string | boolean | number;
@@ -2020,6 +2125,16 @@ interface LegacyAttributes {
         index?: string | boolean | number;
         nozoom?: string | boolean | number;
         zoom?: string | boolean | number;
+    };
+    'usa-product-stage': {
+        'hint-label'?: string | boolean | number;
+        label?: string | boolean | number;
+        material?: string | boolean | number;
+        'material-label'?: string | boolean | number;
+        materials?: string | boolean | number;
+        model?: string | boolean | number;
+        spin?: string | boolean | number;
+        'viewer-label'?: string | boolean | number;
     };
     'usa-progress': {
         indeterminate?: string | boolean | number;
@@ -2575,6 +2690,14 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         label?: string | boolean | number;
         seed?: string | boolean | number;
+    };
+    'usa-softbody-panel': {
+        damping?: string | boolean | number;
+        grip?: string | boolean | number;
+        label?: string | boolean | number;
+        radius?: string | boolean | number;
+        stiffness?: string | boolean | number;
+        stretch?: string | boolean | number;
     };
     'usa-sortable-list': {
         dropped?: string | boolean | number;
@@ -3226,6 +3349,19 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         items?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-turntable': {
+        'arm-label'?: string | boolean | number;
+        artist?: string | boolean | number;
+        cover?: string | boolean | number;
+        duration?: string | boolean | number;
+        label?: string | boolean | number;
+        rpm?: string | boolean | number;
+        'speed-label'?: string | boolean | number;
+        src?: string | boolean | number;
+        'start-label'?: string | boolean | number;
+        'stop-label'?: string | boolean | number;
+        track?: string | boolean | number;
     };
     'usa-twin-title': {
         feel?: string | boolean | number;

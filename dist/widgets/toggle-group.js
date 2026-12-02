@@ -98,4 +98,4 @@ function defineToggleGroup(tag = 'usa-toggle-group') {
 }
 
 export { defineToggleGroup };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/toggle-group.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/toggle-group.js.map

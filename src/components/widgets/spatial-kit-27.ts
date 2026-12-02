@@ -431,7 +431,7 @@ export function thinFilm(nm: number, cos = 1, n = 1.33): [number, number, number
   return [650, 532, 460].map((lambda) => {
     // half-wave shift at the top surface: reflection peaks when the path is an odd number of half-waves
     const phase = (2 * Math.PI * path) / lambda + Math.PI;
-    return Math.round(clamp(0.5 - 0.5 * Math.cos(phase), 0, 1) * 255);
+    return Math.round(clamp(0.5 + 0.5 * Math.cos(phase), 0, 1) * 255);
   }) as [number, number, number];
 }
 

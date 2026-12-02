@@ -69,7 +69,7 @@ Every word these widgets show or speak can be replaced with an attribute, as in 
 - `createStage(canvas, model)` returns `{ resize(w, h, ratio?), setMaterial(material), render(yaw, pitch, zoom), restore(), dispose() }`: a lathe or cylinder model with `MeshPhysicalMaterial` (metalness, roughness, clearcoat, anisotropy, iridescence, sheen, transmission) under a `RoomEnvironment` prefiltered with `PMREMGenerator`, and a soft contact shadow.
 - `createOrb(canvas)` returns the same shape with `render({ time, amp, speed, swirl, hue })`: an icosphere displaced in a vertex shader by three-sine noise, shaded with a Fresnel rim and a thin-film tint.
 
-Both widgets render only while on screen, render on demand (only when something changed), lower the pixel ratio to 1 while a slow device drags, and listen for `webglcontextlost` / `webglcontextrestored`: on a loss they show the CSS / SVG version, and on restore they rebuild the scene through `restore()`. The module still bundles Three.js 0.187; its size budget is raised from 136501 to 163840 bytes gzipped for the new geometry, materials and environment. The number of runtime modules stays 21.
+Both widgets render only while on screen (the stage only when something changed), lower the pixel ratio to 1 while a slow device drags, and listen for `webglcontextlost` / `webglcontextrestored`: on a loss they show the CSS / SVG version, and on restore they rebuild the scene through `restore()`. The module still bundles Three.js 0.187; its size budget is raised from 136501 to 163840 bytes gzipped for the new geometry, materials and environment. The number of runtime modules stays 21.
 
 ```js
 import { use } from 'motionary/runtime';

@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.26.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 476 animated Web Components (91 core, 385 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.27.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 489 animated Web Components (91 core, 398 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",

@@ -173,4 +173,4 @@ function defineDiffViewer(tag = 'usa-diff-viewer') {
 }
 
 export { defineDiffViewer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/diff-viewer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/diff-viewer.js.map

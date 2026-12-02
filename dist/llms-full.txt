@@ -1,4 +1,4 @@
-# Motionary 17.26.0 — full component reference
+# Motionary 17.27.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -627,6 +627,20 @@ Drifting columns; pauses on hover, focus, hidden tabs and reduced motion.
   <img src="shoe.jpg" alt="Sneaker">
   <usa-add-to-cart cart="#cart" item='{"name":"Sneaker","price":89}'></usa-add-to-cart>
 </div>
+```
+
+### <mo-ai-stream> (legacy <usa-ai-stream>) — AI stream
+
+The answer panel of an AI assistant. Push chunks as they arrive and it reveals them as a steady flow of words, catching up when it falls behind. Thinking, streaming, done, stopped and error states, Stop, Copy and Retry; screen readers hear whole sentences.
+
+- Import: `import { defineAiStream } from 'motionary/components/widgets'; defineAiStream();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `speed`, `thinking-label`, `stop-label`, `copy-label`, `copied-label`, `retry-label`, `stopped-label`, `done-label`, `error-label`
+- Events: `usa:state`, `usa:done`, `usa:stop`, `usa:retry`, `usa:copy`
+- Methods: `start()`, `push()`, `finish()`, `fail()`, `stop()`, `reset()`
+
+```html
+<mo-ai-stream thinking-label="思考中" stop-label="停止" copy-label="复制" copied-label="已复制" retry-label="重试" stopped-label="已停止" done-label="回答完毕" error-label="回答没能完成。" label="助手回答">流式输出会把文字匀速显示出来，**落后时**自动追上。</mo-ai-stream>
 ```
 
 ### <mo-align-switch> (legacy <usa-align-switch>) — Align switch
@@ -1338,6 +1352,20 @@ Wrap anything: ripple, burst (circle, star, heart, emoji), confetti, squish, pre
 </usa-click>
 ```
 
+### <mo-clip-trimmer> (legacy <usa-clip-trimmer>) — Clip trimmer
+
+A clip trimmer from a video or voice-memo editor: a waveform with a selected range, a handle at each end, a playhead and play. Drag the handles or the range, zoom for fine cuts. The handles and the playhead are sliders that speak their times.
+
+- Import: `import { defineClipTrimmer } from 'motionary/components/widgets'; defineClipTrimmer();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `duration`, `start`, `end`, `min`, `peaks`, `for`, `loop`, `label`, `start-label`, `end-label`, `playhead-label`, `play-label`, `pause-label`, `zoom-in-label`, `zoom-out-label`
+- Events: `usa:trim`, `usa:input`, `usa:seek`, `usa:play`, `usa:pause`
+- Methods: `play()`, `pause()`, `setRange()`
+
+```html
+<mo-clip-trimmer start-label="起点" end-label="终点" playhead-label="播放头" play-label="播放选区" pause-label="暂停" zoom-in-label="放大" zoom-out-label="缩小" duration="42" start="6" end="21" label="片段"></mo-clip-trimmer>
+```
+
 ### <mo-clock-control> (legacy <usa-clock-control>) — Motion clock control
 
 8.0: a pause / speed bar for the unified motion clock — pause, slow down or speed up every Motionary animation and frame loop on the page at once (motionClock in motionary/engine).
@@ -1584,6 +1612,20 @@ Right-click, long press or the Menu key opens an ARIA menu that grows from the p
 
 ```html
 <mo-context-menu><div>Right-click here</div><menu><button type="button">Copy</button><button type="button">Rename</button><hr><button type="button">Delete</button></menu></mo-context-menu>
+```
+
+### <mo-contextual-toolbar> (legacy <usa-contextual-toolbar>) — Contextual toolbar
+
+A small toolbar that appears over selected text, with actions like Copy, Quote and Ask. It follows the selection, flips below when there is no room above, and keeps the selection when pressed. Alt + F10 moves into it, Escape closes it.
+
+- Import: `import { defineContextualToolbar } from 'motionary/components/widgets'; defineContextualToolbar();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `actions`, `label`, `copied-label`, `failed-label`
+- Events: `usa:open`, `usa:close`, `usa:action`
+- Methods: `close()`
+
+```html
+<mo-contextual-toolbar copied-label="已复制" failed-label="复制失败" actions="copy:复制,quote:引用,ask:问 AI" label="文字操作"><p>选中这段文字中的任意几个字，工具栏就会出现在选区上方。</p></mo-contextual-toolbar>
 ```
 
 ### <mo-contour-relief> (legacy <usa-contour-relief>) — Contour relief
@@ -2469,6 +2511,19 @@ Soap bubbles with a little something inside each, bobbing and swaying. Tap one a
 <mo-float-bubbles items="🍓|🧁|⭐|🎈|🍙" label="泡泡" pop-label="戳破 {item}"></mo-float-bubbles>
 ```
 
+### <mo-fluid-orb> (legacy <usa-fluid-orb>) — Fluid orb
+
+A liquid orb for a voice or AI assistant: calm when idle, rising with the voice while listening, swirling while thinking, pulsing while speaking. Feed it a live level and it follows like a meter. It is a real button, and the state is also written as text.
+
+- Import: `import { defineFluidOrb } from 'motionary/components/widgets'; defineFluidOrb();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `state`, `level`, `toggle`, `pressed`, `label`, `size`, `states`
+- Events: `usa:press`, `usa:runtime-missing`
+
+```html
+<mo-fluid-orb state="idle" toggle states="待命,正在聆听,正在思考,正在回答,出了点问题" label="语音助手"></mo-fluid-orb>
+```
+
 ### <mo-fluid-type> (legacy <usa-fluid-type>) — Fluid type
 
 Supplied text becomes a halftone vessel with a tilting liquid surface.
@@ -2627,6 +2682,20 @@ Task bars grow from their start dates with progress fills, dependency links and 
 
 ```html
 <usa-gen-art art="flow" seed="7" palette="ocean" style="height:240px"></usa-gen-art>
+```
+
+### <mo-generation-queue> (legacy <usa-generation-queue>) — Generation queue
+
+A queue of generation jobs with live progress. Each job shows its state (queued, running, done, failed, cancelled) in words and colour; drag a row by its handle, or use the arrow keys, to reorder. Cancel, retry and remove from each row.
+
+- Import: `import { defineGenerationQueue } from 'motionary/components/widgets'; defineGenerationQueue();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `jobs`, `label`, `states`, `cancel-label`, `retry-label`, `remove-label`, `empty-label`, `progress-label`, `move-label`, `moved-label`, `removed-label`
+- Events: `usa:change`, `usa:reorder`, `usa:cancel`, `usa:retry`, `usa:remove`
+- Methods: `addJob()`, `updateJob()`, `removeJob()`
+
+```html
+<mo-generation-queue states="排队中,生成中,已完成,失败,已取消" cancel-label="取消" retry-label="重试" remove-label="移除" empty-label="队列是空的" progress-label="总进度" move-label="移动 {title}，第 {n} 位，共 {total} 个" moved-label="{title} 移到第 {n} 位，共 {total} 个" removed-label="已移除 {title}" label="生成队列" jobs='[{"id":"a","title":"海报 · 夜景","state":"running","progress":0.42},{"id":"b","title":"产品图 · 白底","state":"queued"},{"id":"c","title":"头像 · 水彩","state":"done"},{"id":"d","title":"视频封面","state":"failed","detail":"超时"}]'></mo-generation-queue>
 ```
 
 ### <mo-gesture-fx> (legacy <usa-gesture-fx>) — Gesture triggers
@@ -3261,6 +3330,20 @@ Text that turns into a field when pressed; Enter saves with a flash, Escape puts
 <usa-install-button package="motionary" managers="npm pnpm yarn bun cdn" cdn="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></usa-install-button>
 ```
 
+### <mo-iridescent-surface> (legacy <usa-iridescent-surface>) — Iridescent surface
+
+A pearlescent sheet coloured by thin-film optics, like a soap bubble: the film thickness and the viewing angle decide the colours. Tilt it with the pointer, a finger or the arrow keys and the hues slide, with a specular glint and a Fresnel rim.
+
+- Import: `import { defineIridescentSurface } from 'motionary/components/widgets'; defineIridescentSurface();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `thickness`, `strength`, `tilt`, `still`, `label`
+- Events: `usa:tilt`
+- Methods: `tiltTo()`
+
+```html
+<mo-iridescent-surface thickness="460" label="珠光卡片"><h3>Pearl</h3><p>薄膜厚度 460 nm</p></mo-iridescent-surface>
+```
+
 ### <mo-iris-diaphragm> (legacy <usa-iris-diaphragm>) — Iris diaphragm
 
 Pivot nine overlapping blades to vary the opening.
@@ -3546,6 +3629,20 @@ A glass pane that blurs and bends what is behind it, catches a highlight under t
 <mo-liquid-glass pressable><strong>Liquid glass</strong></mo-liquid-glass>
 ```
 
+### <mo-liquid-lens> (legacy <usa-liquid-lens>) — Liquid lens
+
+A drop of liquid glass that magnifies what it sits over: the middle enlarges, the rim bends the picture back and the colours split slightly at the edge. Drag it and it trails on a spring, stretching like a moving droplet. The content below stays usable.
+
+- Import: `import { defineLiquidLens } from 'motionary/components/widgets'; defineLiquidLens();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `zoom`, `size`, `follow`, `aberration`, `label`, `x`, `y`
+- Events: `usa:move`
+- Methods: `moveTo()`
+
+```html
+<mo-liquid-lens zoom="2" label="放大镜"><p style="font-size:14px;line-height:1.7;margin:0">液态玻璃会放大它下面的任何内容。把这滴玻璃拖到文字上看看：中间被放大，边缘把画面弯回来，颜色在边上轻轻分开。</p></mo-liquid-lens>
+```
+
 ### <mo-liquid-metal> (legacy <usa-liquid-metal>) — Liquid metal
 
 Stippled metaballs pull toward the pointer and merge into a bead.
@@ -3723,6 +3820,20 @@ Content leans toward the pointer when it comes near and springs back. Fine point
 
 ```html
 <usa-magnetic strength="0.4"><button>Hover near me</button></usa-magnetic>
+```
+
+### <mo-magnetic-cluster> (legacy <usa-magnetic-cluster>) — Magnetic cluster
+
+A multi-select made of magnetic chips. Picked chips are pulled into the core and huddle, the rest drift to the rim; chips push each other apart and bounce off the walls. Tap to pick, or grab one and fling it. Arrow keys move between chips.
+
+- Import: `import { defineMagneticCluster } from 'motionary/components/widgets'; defineMagneticCluster();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `items`, `value`, `max`, `label`, `disabled`
+- Events: `usa:limit`, `usa:change`
+- Methods: `select()`, `clear()`, `scatter()`
+
+```html
+<mo-magnetic-cluster items="设计,动效,前端,三维,声音,AI,无障碍" value="动效,AI" label="兴趣"></mo-magnetic-cluster>
 ```
 
 ### <mo-magnetic-field> (legacy <usa-magnetic-field>) — Magnetic field
@@ -4364,6 +4475,20 @@ A row of nixie tubes, every digit stacked behind the others in the glass and one
 <mo-nixie-tube clock label="现在时间"></mo-nixie-tube>
 ```
 
+### <mo-node-canvas> (legacy <usa-node-canvas>) — Node canvas
+
+A node editor for pipelines: drag nodes by their title, drag from an output to an input to wire them. Loops and self-links are refused with a shake and a spoken reason. Pan, pinch and Ctrl + scroll; fully keyboard operable.
+
+- Import: `import { defineNodeCanvas } from 'motionary/components/widgets'; defineNodeCanvas();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `graph`, `grid`, `label`, `fit-label`, `input-label`, `output-label`, `wire-label`, `invalid-label`, `self-label`, `duplicate-label`, `loop-label`, `connected-label`, `removed-label`, `cancelled-label`, `connecting-label`, `pick-label`
+- Events: `usa:change`, `usa:reject`, `usa:connect`, `usa:disconnect`, `usa:move`
+- Methods: `connect()`, `disconnect()`, `fit()`
+
+```html
+<mo-node-canvas fit-label="适应画布" loop-label="这样连会形成环" self-label="节点不能连到自己" label="生成流程" graph='{"nodes":[{"id":"prompt","title":"提示词","x":16,"y":24,"outputs":["文本"]},{"id":"model","title":"生成模型","x":196,"y":16,"inputs":["文本","风格"],"outputs":["图像"]},{"id":"style","title":"风格参考","x":16,"y":132,"outputs":["风格"]},{"id":"upscale","title":"放大","x":376,"y":60,"inputs":["图像"],"outputs":["图像"]}],"edges":[{"from":"prompt","out":"文本","to":"model","in":"文本"},{"from":"model","out":"图像","to":"upscale","in":"图像"}]}'></mo-node-canvas>
+```
+
 ### <mo-notch-slider> (legacy <usa-notch-slider>) — Notch slider
 
 A native range with detents: crossing a notch pops it, letting go near one snaps to it.
@@ -4780,6 +4905,20 @@ definePhysicsPlayground(); // registers <usa-physics-playground> — after the p
 <usa-physics-playground preset="pyramid" spawn label="Knock the pyramid over"></usa-physics-playground>
 ```
 
+### <mo-pinch-stage> (legacy <usa-pinch-stage>) — Pinch stage
+
+A pan-and-zoom stage for a picture, map or diagram. Drag to pan with a gliding flick and rubber-band edges, pinch to zoom about your fingers, double-tap to zoom on a spot, Ctrl + scroll to zoom at the cursor. Keys: + − arrows 0.
+
+- Import: `import { definePinchStage } from 'motionary/components/widgets'; definePinchStage();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `min`, `max`, `rotate`, `label`, `disabled`
+- Events: `usa:transform`, `usa:change`
+- Methods: `zoomTo()`, `rotateBy()`, `reset()`
+
+```html
+<mo-pinch-stage max="5" label="平面图"><svg viewBox="0 0 400 260" width="400" height="260"><rect x="20" y="20" width="360" height="220" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 120h160v120M180 20v60M260 120h120M260 120v120" stroke="currentColor" stroke-width="3" fill="none"/></svg></mo-pinch-stage>
+```
+
 ### <mo-pinch-zoom> (legacy <usa-pinch-zoom>) — Pinch zoom
 
 Pinch with two fingers or Ctrl + wheel / trackpad pinch, pan while zoomed, double-tap to toggle; scale and position spring back inside the bounds.
@@ -5004,6 +5143,20 @@ Monthly / yearly switch with a sliding thumb; prices roll to the new figure and 
   <img src="side.jpg" alt="Side">
   <img src="back.jpg" alt="Back">
 </usa-product-gallery>
+```
+
+### <mo-product-stage> (legacy <usa-product-stage>) — Product stage
+
+A product viewer with real materials: drag to turn the object (a fling keeps it spinning), pinch to zoom, and swap between brushed metal, anodized, ceramic, silicone, pearl and glass with every property blended. WebGL with the spatial-instruments runtime, CSS otherwise.
+
+- Import: `import { defineProductStage } from 'motionary/components/widgets'; defineProductStage();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `model`, `material`, `materials`, `spin`, `label`, `material-label`, `viewer-label`, `hint-label`
+- Events: `usa:rotate`, `usa:zoom`, `usa:material`, `usa:runtime-missing`
+- Methods: `turnTo()`, `zoomTo()`, `reset()`
+
+```html
+<mo-product-stage model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage>
 ```
 
 ### <mo-progress> (legacy <usa-progress>) — Progress bar
@@ -6127,6 +6280,20 @@ A glass dome with a little scene inside. Shake it (click, or drag it side to sid
 
 ```html
 <mo-snow-globe flakes="60" label="摇一摇">🏠</mo-snow-globe>
+```
+
+### <mo-softbody-panel> (legacy <usa-softbody-panel>) — Soft-body panel
+
+A panel with a jelly body: its outline is a ring of point masses on springs. Pull near the edge and it stretches after your finger, harder the further it goes; let go and it wobbles back. The content stays ordinary and clickable.
+
+- Import: `import { defineSoftbodyPanel } from 'motionary/components/widgets'; defineSoftbodyPanel();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `stretch`, `grip`, `radius`, `stiffness`, `damping`, `label`
+- Events: `usa:rest`, `usa:stretch`, `usa:release`
+- Methods: `poke()`, `wobble()`
+
+```html
+<mo-softbody-panel label="果冻卡片"><h3>拉一拉边缘</h3><p>松手后它会弹回来。</p></mo-softbody-panel>
 ```
 
 ### <mo-sortable-list> (legacy <usa-sortable-list>) — Sortable list
@@ -7441,6 +7608,20 @@ A select-all box over a list: with some items ticked it shows a bar, and the bar
 
 ```html
 <mo-tristate-check label="全选" items="苹果|梨|李子|桃" checked="1|3"></mo-tristate-check>
+```
+
+### <mo-turntable> (legacy <usa-turntable>) — Turntable
+
+A record player that behaves like one: Start spins the platter up and swings the arm on; Stop lifts it and the platter coasts down. Set the arm down anywhere to jump, and scratch the record with a finger. With `src` the pitch follows the platter.
+
+- Import: `import { defineTurntable } from 'motionary/components/widgets'; defineTurntable();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `src`, `track`, `artist`, `cover`, `rpm`, `duration`, `label`, `start-label`, `stop-label`, `speed-label`, `arm-label`
+- Events: `usa:end`, `usa:play`, `usa:pause`, `usa:seek`, `usa:scratch`
+- Methods: `start()`, `stop()`, `seek()`
+
+```html
+<mo-turntable track="夜航" artist="未署名" duration="200" label="唱机" start-label="开始" stop-label="停止" speed-label="转速" arm-label="唱臂：在这一面中的位置"></mo-turntable>
 ```
 
 ### <mo-twin-title> (legacy <usa-twin-title>) — Twin title

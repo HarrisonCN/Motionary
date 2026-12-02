@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
-import { r as runtimeModule } from '../chunks/runtime-link-CGqESzjA.js';
-import { c as css, d as defineLottiePlayer } from '../chunks/lottie-player-CwRHn6iU.js';
+import { r as runtimeModule } from '../chunks/runtime-link-DyRkpeIa.js';
+import { c as css, d as defineLottiePlayer } from '../chunks/lottie-player-BpXP25kl.js';
 
 function defineDotLottie(tag = 'usa-dotlottie') {
     return defineElement(tag, () => {
@@ -116,4 +116,4 @@ function defineDotLottie(tag = 'usa-dotlottie') {
 }
 
 export { defineDotLottie };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/components/dotlottie.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/components/dotlottie.js.map

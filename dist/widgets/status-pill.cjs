@@ -26,4 +26,4 @@ function defineStatusPill(tag = 'usa-status-pill') {
 }
 
 exports.defineStatusPill = defineStatusPill;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/status-pill.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/status-pill.cjs.map

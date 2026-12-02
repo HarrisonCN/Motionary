@@ -1,4 +1,4 @@
-# Motionary components (476)
+# Motionary components (489)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -33,6 +33,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 
 - [`<mo-activity-wall>`](usa-activity-wall.md) — Live activity wall
 - [`<mo-add-to-cart>`](usa-add-to-cart.md) — Add to cart (fly-to-cart)
+- [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
 - [`<mo-align-switch>`](usa-align-switch.md) — Align switch
 - [`<mo-announcement-bar>`](usa-announcement-bar.md) — Announcement bar
 - [`<mo-avatar-stack>`](usa-avatar-stack.md) — Avatar stack
@@ -58,6 +59,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-chat-head>`](usa-chat-head.md) — Chat head
 - [`<mo-checklist>`](usa-checklist.md) — Onboarding checklist
 - [`<mo-chip-input>`](usa-chip-input.md) — Chip input
+- [`<mo-clip-trimmer>`](usa-clip-trimmer.md) — Clip trimmer
 - [`<mo-clock-control>`](usa-clock-control.md) — Motion clock control
 - [`<mo-code-export>`](usa-code-export.md) — Code export
 - [`<mo-code-shake>`](usa-code-shake.md) — Code shake
@@ -71,6 +73,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-consent>`](usa-consent.md) — Preference consent
 - [`<mo-contents-island>`](usa-contents-island.md) — Contents island
 - [`<mo-context-menu>`](usa-context-menu.md) — Context menu
+- [`<mo-contextual-toolbar>`](usa-contextual-toolbar.md) — Contextual toolbar
 - [`<mo-copy-button>`](usa-copy-button.md) — Copy button
 - [`<mo-countdown>`](usa-countdown.md) — Flip countdown
 - [`<mo-cta-popup>`](usa-cta-popup.md) — Deliberate popup
@@ -101,12 +104,14 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-fling-tabs>`](usa-fling-tabs.md) — Fling tabs
 - [`<mo-flip-coin>`](usa-flip-coin.md) — Flip coin
 - [`<mo-float-bubbles>`](usa-float-bubbles.md) — Float bubbles
+- [`<mo-fluid-orb>`](usa-fluid-orb.md) — Fluid orb
 - [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fortune-cookie>`](usa-fortune-cookie.md) — Fortune cookie
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
 - [`<mo-gen-art>`](usa-gen-art.md) — Generative artwork
+- [`<mo-generation-queue>`](usa-generation-queue.md) — Generation queue
 - [`<mo-gesture-sticker>`](usa-gesture-sticker.md) — Multi-touch sticker
 - [`<mo-gl-model>`](usa-gl-model.md) — Compressed 3D model (Draco / KTX2) · Requires: motionary/runtime/gl + motionary/runtime/format-gltf + motionary/runtime/gltf-decoders + draco3d + basis_transcoder.js
 - [`<mo-gl-scene>`](usa-gl-scene.md) — 3D scene (glTF / OBJ) · Requires: motionary/runtime/gl + motionary/runtime/format-gltf + motionary/runtime/format-obj + motionary/runtime/gltf-anim
@@ -131,6 +136,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-ink-switch>`](usa-ink-switch.md) — Ink switch
 - [`<mo-inline-edit>`](usa-inline-edit.md) — Inline edit
 - [`<mo-install-button>`](usa-install-button.md) — Install button
+- [`<mo-iridescent-surface>`](usa-iridescent-surface.md) — Iridescent surface
 - [`<mo-jelly-button>`](usa-jelly-button.md) — Jelly button
 - [`<mo-jelly-cube>`](usa-jelly-cube.md) — Jelly cube
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
@@ -138,12 +144,14 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-label-maker>`](usa-label-maker.md) — Label maker
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
+- [`<mo-liquid-lens>`](usa-liquid-lens.md) — Liquid lens
 - [`<mo-liquid-nav>`](usa-liquid-nav.md) — Liquid nav
 - [`<mo-location-card>`](usa-location-card.md) — Location card
 - [`<mo-lottie>`](usa-lottie.md) — Lottie player
 - [`<mo-lottie-icon>`](usa-lottie-icon.md) — Animated icon set
 - [`<mo-lottie-player>`](usa-lottie-player.md) — Lottie player (JSON + dotLottie) · Requires: motionary/runtime/vector
 - [`<mo-luminous-switch>`](usa-luminous-switch.md) — Luminous day/night switch
+- [`<mo-magnetic-cluster>`](usa-magnetic-cluster.md) — Magnetic cluster
 - [`<mo-mega-menu>`](usa-mega-menu.md) — Mega menu (morphing panels)
 - [`<mo-mention-input>`](usa-mention-input.md) — Mention input
 - [`<mo-menu>`](usa-menu.md) — Dropdown menu
@@ -172,6 +180,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-navbar>`](usa-navbar.md) — Auto-hide navbar
 - [`<mo-newton-cradle>`](usa-newton-cradle.md) — Newton's cradle
 - [`<mo-nixie-tube>`](usa-nixie-tube.md) — Nixie tubes
+- [`<mo-node-canvas>`](usa-node-canvas.md) — Node canvas
 - [`<mo-notch-slider>`](usa-notch-slider.md) — Notch slider
 - [`<mo-notification-bell>`](usa-notification-bell.md) — Notification bell
 - [`<mo-number-stepper>`](usa-number-stepper.md) — Number stepper
@@ -191,6 +200,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-peel-card>`](usa-peel-card.md) — Peel card
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
+- [`<mo-pinch-stage>`](usa-pinch-stage.md) — Pinch stage
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
 - [`<mo-plugin-store>`](usa-plugin-store.md) — Plugin marketplace
@@ -200,6 +210,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-pricing>`](usa-pricing.md) — Pricing table
 - [`<mo-prize-wheel>`](usa-prize-wheel.md) — Prize wheel
 - [`<mo-product-gallery>`](usa-product-gallery.md) — Product gallery
+- [`<mo-product-stage>`](usa-product-stage.md) — Product stage
 - [`<mo-progress-tabs>`](usa-progress-tabs.md) — Autoplay feature tabs
 - [`<mo-prop-panel>`](usa-prop-panel.md) — Property panel
 - [`<mo-pull-refresh>`](usa-pull-refresh.md) — Pull to refresh
@@ -236,6 +247,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-slider>`](usa-slider.md) — Slider
 - [`<mo-snap-carousel>`](usa-snap-carousel.md) — Snap carousel (drag · inertia · snap) · Requires: motionary/runtime/drag-snap
 - [`<mo-snow-globe>`](usa-snow-globe.md) — Snow globe
+- [`<mo-softbody-panel>`](usa-softbody-panel.md) — Soft-body panel
 - [`<mo-sparkline>`](usa-sparkline.md) — Sparkline
 - [`<mo-spatial-card>`](usa-spatial-card.md) — Spatial card
 - [`<mo-spring-accordion>`](usa-spring-accordion.md) — Spring accordion
@@ -294,6 +306,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-transit-progress>`](usa-transit-progress.md) — Transit progress
 - [`<mo-triple-pulse>`](usa-triple-pulse.md) — Triple pulse
 - [`<mo-tristate-check>`](usa-tristate-check.md) — Tri-state checkbox
+- [`<mo-turntable>`](usa-turntable.md) — Turntable
 - [`<mo-upload-progress>`](usa-upload-progress.md) — Upload progress
 - [`<mo-validation-summary>`](usa-validation-summary.md) — Validation summary
 - [`<mo-video-card>`](usa-video-card.md) — Video card

@@ -76,4 +76,4 @@ function defineTextarea(tag = 'usa-textarea') {
 }
 
 exports.defineTextarea = defineTextarea;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/textarea.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/textarea.cjs.map
