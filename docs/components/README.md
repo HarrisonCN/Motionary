@@ -104,7 +104,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-fling-tabs>`](usa-fling-tabs.md) — Fling tabs
 - [`<mo-flip-coin>`](usa-flip-coin.md) — Flip coin
 - [`<mo-float-bubbles>`](usa-float-bubbles.md) — Float bubbles
-- [`<mo-fluid-orb>`](usa-fluid-orb.md) — Fluid orb
+- [`<mo-fluid-orb>`](usa-fluid-orb.md) — Fluid orb · Requires: motionary/runtime/spatial-instruments
 - [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fortune-cookie>`](usa-fortune-cookie.md) — Fortune cookie
@@ -210,7 +210,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-pricing>`](usa-pricing.md) — Pricing table
 - [`<mo-prize-wheel>`](usa-prize-wheel.md) — Prize wheel
 - [`<mo-product-gallery>`](usa-product-gallery.md) — Product gallery
-- [`<mo-product-stage>`](usa-product-stage.md) — Product stage
+- [`<mo-product-stage>`](usa-product-stage.md) — Product stage · Requires: motionary/runtime/spatial-instruments
 - [`<mo-progress-tabs>`](usa-progress-tabs.md) — Autoplay feature tabs
 - [`<mo-prop-panel>`](usa-prop-panel.md) — Property panel
 - [`<mo-pull-refresh>`](usa-pull-refresh.md) — Pull to refresh

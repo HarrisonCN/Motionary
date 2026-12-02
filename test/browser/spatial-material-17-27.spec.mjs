@@ -65,8 +65,10 @@ test('17.27 spatial & material parts work by keyboard and pointer', async ({ pag
 
   // product stage: WebGL where the engine has it, the CSS object otherwise; materials are a radio group
   const product = page.locator('#product');
+  // the renderer is picked when the stage first comes on screen
+  await product.scrollIntoViewIfNeeded();
   await expect(product).toHaveAttribute('data-renderer', /^(webgl|css)$/, { timeout: 15000 });
-  await expect(page.locator('p [data-renderer]')).not.toHaveText('—');
+  await expect(page.locator('[data-renderer-label]')).not.toHaveText('—');
   const glass = product.getByRole('radio', { name: '透明玻璃', exact: true });
   await glass.click();
   await expect(logOf('product')).toHaveText('材质换成 透明玻璃');
@@ -175,6 +177,7 @@ test('17.27 parts come back whole after they are moved in the page', async ({ pa
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/showcase/spatial-material.html');
+  await page.locator('#product').scrollIntoViewIfNeeded();
   await expect(page.locator('#product')).toHaveAttribute('data-renderer', /^(webgl|css)$/, { timeout: 15000 });
   const counts = await page.evaluate(() => {
     const ids = ['cluster', 'stage', 'soft', 'lens', 'pearl', 'product', 'orb', 'answer', 'queue', 'nodes', 'clip', 'toolbar', 'deck'];

@@ -1804,6 +1804,66 @@ defineContourRelief(); // registers <usa-contour-relief> — after the prerequis
 <mo-contour-relief value="35"></mo-contour-relief>
 ```
 
+### `<usa-product-stage>` — Requires: motionary/runtime/spatial-instruments
+
+- **Install:** `npm i motionary`
+- **Import order & registration:** Register the core first, then the module: use(spatialInstruments) also registers the core. CDN: load runtime.iife.js, then runtime/spatial-instruments.iife.js (it registers itself).
+
+```js
+import { use } from 'motionary/runtime';
+import { spatialInstruments } from 'motionary/runtime/spatial-instruments';
+import { defineProductStage } from 'motionary/components/widgets';
+
+use(spatialInstruments);
+defineProductStage(); // registers <usa-product-stage> — after the prerequisites
+```
+
+- **CDN:**
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<!-- then the component bundles -->
+<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+```
+
+- **Minimal example:**
+
+```html
+<mo-product-stage model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage>
+```
+
+### `<usa-fluid-orb>` — Requires: motionary/runtime/spatial-instruments
+
+- **Install:** `npm i motionary`
+- **Import order & registration:** Register the core first, then the module: use(spatialInstruments) also registers the core. CDN: load runtime.iife.js, then runtime/spatial-instruments.iife.js (it registers itself).
+
+```js
+import { use } from 'motionary/runtime';
+import { spatialInstruments } from 'motionary/runtime/spatial-instruments';
+import { defineFluidOrb } from 'motionary/components/widgets';
+
+use(spatialInstruments);
+defineFluidOrb(); // registers <usa-fluid-orb> — after the prerequisites
+```
+
+- **CDN:**
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<!-- then the component bundles -->
+<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+```
+
+- **Minimal example:**
+
+```html
+<mo-fluid-orb state="idle" toggle states="待命,正在聆听,正在思考,正在回答,出了点问题" label="语音助手"></mo-fluid-orb>
+```
+
 <!-- prereqs:end -->
 
 ### v10.2 Scroll scenes (`motionary/runtime/scroll`) + SVG loader + `data-motion` in core: `<usa-scroll-scene>`, `<usa-motion-inspector>` (`components/widgets`)

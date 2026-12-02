@@ -48,7 +48,7 @@ export const COLLECTIONS = [
     id: 'spatial-material', since: '17.27', page: './spatial-material.html',
     title: { en: 'Spatial & material', zh: '空间与材质' },
     blurb: { en: 'Thirteen widgets about touch and material: chips that pull like magnets, a jelly panel, a liquid-glass lens, a thin-film pearl sheet and a product viewer with real materials, plus product UI for AI and media tools: a voice orb, a streaming answer, a generation queue, a node editor, a clip trimmer, a selection toolbar and a record player.', zh: '十三个关于手感和材质的组件：像磁铁一样相吸的标签、果冻面板、液态玻璃放大镜、薄膜珠光表面、带真实材质的产品展示台，以及给 AI 和媒体工具用的界面：语音球、流式回答、生成队列、节点编辑器、片段裁剪、划词工具栏和黑胶唱机。' },
-    items: pick(spatialMaterial, 'ai-stream fluid-orb product-stage liquid-lens magnetic-cluster generation-queue clip-trimmer turntable'),
+    items: pick(spatialMaterial, 'ai-stream liquid-lens iridescent-surface magnetic-cluster node-canvas generation-queue clip-trimmer turntable'),
     total: spatialMaterial.length,
   },
   {

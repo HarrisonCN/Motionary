@@ -9,7 +9,8 @@ import { C } from './make.js';
  * fall back to CSS / SVG on their own, so neither lists it as a requirement. Original work with no outside source, so
  * no `inspiration` credit.
  */
-const x = () => ({ entry: 'widgets', since: '17.27' });
+// the WebGL pair needs the spatial-instruments runtime for its renderer (each still draws a CSS / SVG fallback without it)
+const x = (requires) => (requires ? { entry: 'widgets', since: '17.27', requires } : { entry: 'widgets', since: '17.27' });
 
 const GRAPH = JSON.stringify({
   nodes: [
@@ -40,9 +41,9 @@ export const components = [
   C("usa-iridescent-surface", "ui", "Iridescent surface", "珠光薄膜", "A pearlescent sheet coloured by thin-film optics, like a soap bubble: the film thickness and the viewing angle decide the colours. Tilt it with the pointer, a finger or the arrow keys and the hues slide, with a specular glint and a Fresnel rim.", "按薄膜干涉原理着色的珠光表面，和肥皂泡同一个公式：膜的厚度和观察角度决定反射出的颜色。用指针、手指或方向键让它倾斜，颜色随之流动，还有高光和菲涅尔边缘光。", ['ui', 'card', 'material', 'color', 'tilt', '17.27'],
     '<mo-iridescent-surface thickness="460" label="珠光卡片"><h3>Pearl</h3><p>薄膜厚度 460 nm</p></mo-iridescent-surface>', undefined, x()),
   C("usa-product-stage", "ui", "Product stage", "产品材质台", "A product viewer with real materials: drag to turn the object (a fling keeps it spinning), pinch to zoom, and swap between brushed metal, anodized, ceramic, silicone, pearl and glass with every property blended. WebGL with the spatial-instruments runtime, CSS otherwise.", "带真实材质的产品展示台：拖动旋转（甩一下会继续转），捏合缩放；在拉丝金属、阳极氧化、陶瓷、硅胶、珍珠和玻璃之间切换，所有材质属性平滑过渡。注册 spatial-instruments 运行时后用 WebGL 渲染，否则用 CSS 版本。", ['ui', '3d', 'material', 'product', 'drag', '17.27'],
-    '<mo-product-stage model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage>', undefined, x()),
+    '<mo-product-stage model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage>', undefined, x(['spatial-instruments'])),
   C("usa-fluid-orb", "ui", "Fluid orb", "流体语音球", "A liquid orb for a voice or AI assistant: calm when idle, rising with the voice while listening, swirling while thinking, pulsing while speaking. Feed it a live level and it follows like a meter. It is a real button, and the state is also written as text.", "给语音或 AI 助手用的流体球：空闲时平静，聆听时随声音起伏，思考时旋转，说话时脉动；输入实时音量它会像电平表一样跟着动。它是一个真正的按钮，状态也会用文字写出来。", ['ui', 'button', 'ai', 'voice', '3d', '17.27'],
-    '<mo-fluid-orb state="idle" toggle states="待命,正在聆听,正在思考,正在回答,出了点问题" label="语音助手"></mo-fluid-orb>', undefined, x()),
+    '<mo-fluid-orb state="idle" toggle states="待命,正在聆听,正在思考,正在回答,出了点问题" label="语音助手"></mo-fluid-orb>', undefined, x(['spatial-instruments'])),
   C("usa-ai-stream", "ui", "AI stream", "AI 流式回答", "The answer panel of an AI assistant. Push chunks as they arrive and it reveals them as a steady flow of words, catching up when it falls behind. Thinking, streaming, done, stopped and error states, Stop, Copy and Retry; screen readers hear whole sentences.", "AI 助手的回答面板：网络分块到达时用 push() 喂给它，它会把文字匀速一词一词地显示出来，落后时自动追上。有思考、输出、完成、已停止和出错几种状态，带停止、复制和重试；读屏软件按整句播报。", ['ui', 'ai', 'text', 'stream', 'live', '17.27'],
     '<mo-ai-stream thinking-label="思考中" stop-label="停止" copy-label="复制" copied-label="已复制" retry-label="重试" stopped-label="已停止" done-label="回答完毕" error-label="回答没能完成。" label="助手回答">流式输出会把文字匀速显示出来，**落后时**自动追上。</mo-ai-stream>', undefined, x()),
   C("usa-generation-queue", "ui", "Generation queue", "生成队列", "A queue of generation jobs with live progress. Each job shows its state (queued, running, done, failed, cancelled) in words and colour; drag a row by its handle, or use the arrow keys, to reorder. Cancel, retry and remove from each row.", "生成任务队列，带实时进度：每个任务的状态（排队、进行中、完成、失败、已取消）同时用文字和颜色表示；拖动行首把手或用方向键调整顺序，每行都能取消、重试和移除。", ['ui', 'list', 'ai', 'progress', 'drag', '17.27'],

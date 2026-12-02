@@ -56,3 +56,5 @@ defineLensStack();
 - `<usa-lens-stack>` — Lens assembly
 - `<usa-iris-diaphragm>` — Iris diaphragm
 - `<usa-contour-relief>` — Contour relief
+- `<usa-product-stage>` — Product stage
+- `<usa-fluid-orb>` — Fluid orb

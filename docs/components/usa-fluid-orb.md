@@ -15,6 +15,30 @@ A liquid orb for a voice or AI assistant: calm when idle, rising with the voice 
 - **Methods:** —
 - **Source:** [src/components/widgets/fluid-orb.ts](../../src/components/widgets/fluid-orb.ts)
 
+## Prerequisites — Requires: motionary/runtime/spatial-instruments
+
+1. **Install:** `npm i motionary`
+2. **Import order & registration:** Register the core first, then the module: use(spatialInstruments) also registers the core. CDN: load runtime.iife.js, then runtime/spatial-instruments.iife.js (it registers itself).
+
+```js
+import { use } from 'motionary/runtime';
+import { spatialInstruments } from 'motionary/runtime/spatial-instruments';
+import { defineFluidOrb } from 'motionary/components/widgets';
+
+use(spatialInstruments);
+defineFluidOrb(); // registers <usa-fluid-orb> — after the prerequisites
+```
+
+3. **CDN:**
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<!-- then the component bundles -->
+<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+```
+
 ## Minimal example
 
 ```html
@@ -24,6 +48,10 @@ A liquid orb for a voice or AI assistant: calm when idle, rising with the voice 
 ## ES module
 
 ```js
+import { use } from 'motionary/runtime';
+import { spatialInstruments } from 'motionary/runtime/spatial-instruments';
+
+use(spatialInstruments);
 import { defineMoAliases } from 'motionary/components/mo';
 import { defineFluidOrb } from 'motionary/components/widgets';
 

@@ -237,9 +237,9 @@ describe('17.27 spatial & material widgets', () => {
     for (const c of cat as any[]) {
       expect(c.since).toBe('17.27');
       expect(c.entry).toBe('widgets');
-      // original work: no outside credit, and the WebGL pair degrades on its own so nothing is required
+      // original work: no outside credit; only the WebGL pair declares the runtime its renderer comes from
       expect(c.inspiration).toBeUndefined();
-      expect(c.requires).toBeUndefined();
+      expect(c.requires).toEqual(['product-stage', 'fluid-orb'].includes(c.id) ? ['spatial-instruments'] : undefined);
       expect(store.has(c.id), c.id).toBe(true);
       expect(page).toContain(`<mo-${c.id}`);
       expect(doc).toContain(`mo-${c.id}`);
