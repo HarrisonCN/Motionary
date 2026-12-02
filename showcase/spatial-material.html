@@ -97,7 +97,7 @@
       </article>
       <article class="wide">
         <div class="stage block"><mo-product-stage id="product" model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage></div>
-        <div class="row" role="group" aria-label="换模型"><button type="button" data-model="vessel" aria-pressed="true">花瓶</button><button type="button" data-model="puck">圆盒</button><button type="button" data-model="knob">旋钮</button></div>
+        <div class="row" role="group" aria-label="换模型"><button type="button" data-set-model="vessel" aria-pressed="true">花瓶</button><button type="button" data-set-model="puck">圆盒</button><button type="button" data-set-model="knob">旋钮</button></div>
         <p>产品材质台：拖动转动物体，甩一下会继续转再慢慢停下；两指捏合或 Ctrl + 滚动缩放，双击复原。下面的色块切换材质：拉丝金属、阳极氧化、陶瓷、硅胶、珍珠、玻璃，颜色、金属度、粗糙度、清漆、拉丝方向、薄膜和透射都会平滑过渡。键盘：← → ↑ ↓ 转动，+ − 缩放，0 复原。当前渲染方式：<span class="chip" data-renderer-label>—</span></p>
         <output class="log" data-log="product"></output>
         <span class="how"><b>怎么做的</b>WebGL 版用 Three.js 的物理材质（MeshPhysicalMaterial）加房间环境光，换材质时用一根弹簧在两组参数之间插值；慢设备拖动时把像素比降到 1，不在屏幕上就不画；GPU 上下文丢失后自动重建。没有运行时或 WebGL 时，同一个物体和材质用 CSS 渐变画出来。</span>
@@ -191,10 +191,10 @@
     on('#product', 'material', (d) => log('product', `材质换成 ${d.name}`));
     on('#product', 'rotate', (d) => log('product', `停在 ${Math.round(d.yaw)}°，俯仰 ${Math.round(d.pitch)}°`));
     on('#product', 'zoom', (d) => log('product', `缩放 ${d.zoom.toFixed(2)} 倍`));
-    document.querySelectorAll('[data-model]').forEach((b) => b.addEventListener('click', () => {
-      product.setAttribute('model', b.dataset.model);
+    document.querySelectorAll('[data-set-model]').forEach((b) => b.addEventListener('click', () => {
+      product.setAttribute('model', b.dataset.setModel);
       product.setAttribute('label', b.textContent);
-      document.querySelectorAll('[data-model]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('[data-set-model]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }));
 
     // the orb: a pretend microphone level while it listens or speaks
