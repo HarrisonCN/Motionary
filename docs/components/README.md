@@ -1,4 +1,4 @@
-# Motionary components (468)
+# Motionary components (476)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -51,6 +51,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-carousel>`](usa-carousel.md) — Carousel / slider
 - [`<mo-cart-badge>`](usa-cart-badge.md) — Cart badge
 - [`<mo-cart-drawer>`](usa-cart-drawer.md) — Cart drawer
+- [`<mo-cassette-tape>`](usa-cassette-tape.md) — Cassette tape
 - [`<mo-center-bars>`](usa-center-bars.md) — Center bars
 - [`<mo-chapter-nav>`](usa-chapter-nav.md) — Chapter nav
 - [`<mo-chat-composer>`](usa-chat-composer.md) — AI chat composer
@@ -134,6 +135,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-jelly-cube>`](usa-jelly-cube.md) — Jelly cube
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
 - [`<mo-kpi>`](usa-kpi.md) — KPI card
+- [`<mo-label-maker>`](usa-label-maker.md) — Label maker
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
 - [`<mo-liquid-nav>`](usa-liquid-nav.md) — Liquid nav
@@ -148,6 +150,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-merge-drops>`](usa-merge-drops.md) — Merge drops
 - [`<mo-message-list>`](usa-message-list.md) — Chat thread
 - [`<mo-meter-countdown>`](usa-meter-countdown.md) — Meter countdown
+- [`<mo-metronome>`](usa-metronome.md) — Metronome
 - [`<mo-micro-button>`](usa-micro-button.md) — Micro button
 - [`<mo-micro-checkbox>`](usa-micro-checkbox.md) — Micro checkbox
 - [`<mo-micro-input>`](usa-micro-input.md) — Micro input
@@ -168,6 +171,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-nav-morph>`](usa-nav-morph.md) — Navbar with morphing indicator
 - [`<mo-navbar>`](usa-navbar.md) — Auto-hide navbar
 - [`<mo-newton-cradle>`](usa-newton-cradle.md) — Newton's cradle
+- [`<mo-nixie-tube>`](usa-nixie-tube.md) — Nixie tubes
 - [`<mo-notch-slider>`](usa-notch-slider.md) — Notch slider
 - [`<mo-notification-bell>`](usa-notification-bell.md) — Notification bell
 - [`<mo-number-stepper>`](usa-number-stepper.md) — Number stepper
@@ -190,6 +194,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
 - [`<mo-plugin-store>`](usa-plugin-store.md) — Plugin marketplace
+- [`<mo-polaroid-print>`](usa-polaroid-print.md) — Instant camera
 - [`<mo-popover>`](usa-popover.md) — Popover
 - [`<mo-presence>`](usa-presence.md) — Presence avatar
 - [`<mo-pricing>`](usa-pricing.md) — Pricing table
@@ -201,6 +206,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-quarter-ring>`](usa-quarter-ring.md) — Quarter ring
 - [`<mo-race-telemetry>`](usa-race-telemetry.md) — Race telemetry
 - [`<mo-radar>`](usa-radar.md) — Radar scope
+- [`<mo-radio-tuner>`](usa-radio-tuner.md) — Radio tuner
 - [`<mo-range-slider>`](usa-range-slider.md) — Interval slider
 - [`<mo-reactions>`](usa-reactions.md) — Emoji reactions
 - [`<mo-read-more>`](usa-read-more.md) — Read more
@@ -209,6 +215,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-ride-status>`](usa-ride-status.md) — Ride status
 - [`<mo-rive>`](usa-rive.md) — Rive player (official runtime) · Requires: @rive-app/canvas
 - [`<mo-rocker-switch>`](usa-rocker-switch.md) — Rocker switch
+- [`<mo-rotary-dial>`](usa-rotary-dial.md) — Rotary dial
 - [`<mo-route-sparkline>`](usa-route-sparkline.md) — Route sparkline
 - [`<mo-rubber-stamp>`](usa-rubber-stamp.md) — Rubber stamp
 - [`<mo-sand-rake>`](usa-sand-rake.md) — Zen sand rake
@@ -267,6 +274,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-tabs>`](usa-tabs.md) — Tabs
 - [`<mo-tada-button>`](usa-tada-button.md) — Tada button
 - [`<mo-talk-buddy>`](usa-talk-buddy.md) — Talk buddy
+- [`<mo-tape-measure>`](usa-tape-measure.md) — Tape measure
 - [`<mo-tear-pad>`](usa-tear-pad.md) — Tear-off pad
 - [`<mo-terminal>`](usa-terminal.md) — Terminal window
 - [`<mo-text-reveal>`](usa-text-reveal.md) — Text reveal

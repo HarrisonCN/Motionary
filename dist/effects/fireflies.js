@@ -11,4 +11,4 @@ function registerFireflies() {
 }
 
 export { effect, registerFireflies as register, registerFireflies };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/fireflies.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/effects/fireflies.js.map

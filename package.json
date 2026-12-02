@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.25.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 468 animated Web Components (91 core, 377 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.26.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 476 animated Web Components (91 core, 385 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,86 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/rotary-dial": {
+      "import": {
+        "types": "./dist/widgets/rotary-dial.d.ts",
+        "default": "./dist/widgets/rotary-dial.js"
+      },
+      "require": {
+        "types": "./dist/widgets/rotary-dial.d.cts",
+        "default": "./dist/widgets/rotary-dial.cjs"
+      }
+    },
+    "./widgets/cassette-tape": {
+      "import": {
+        "types": "./dist/widgets/cassette-tape.d.ts",
+        "default": "./dist/widgets/cassette-tape.js"
+      },
+      "require": {
+        "types": "./dist/widgets/cassette-tape.d.cts",
+        "default": "./dist/widgets/cassette-tape.cjs"
+      }
+    },
+    "./widgets/polaroid-print": {
+      "import": {
+        "types": "./dist/widgets/polaroid-print.d.ts",
+        "default": "./dist/widgets/polaroid-print.js"
+      },
+      "require": {
+        "types": "./dist/widgets/polaroid-print.d.cts",
+        "default": "./dist/widgets/polaroid-print.cjs"
+      }
+    },
+    "./widgets/radio-tuner": {
+      "import": {
+        "types": "./dist/widgets/radio-tuner.d.ts",
+        "default": "./dist/widgets/radio-tuner.js"
+      },
+      "require": {
+        "types": "./dist/widgets/radio-tuner.d.cts",
+        "default": "./dist/widgets/radio-tuner.cjs"
+      }
+    },
+    "./widgets/nixie-tube": {
+      "import": {
+        "types": "./dist/widgets/nixie-tube.d.ts",
+        "default": "./dist/widgets/nixie-tube.js"
+      },
+      "require": {
+        "types": "./dist/widgets/nixie-tube.d.cts",
+        "default": "./dist/widgets/nixie-tube.cjs"
+      }
+    },
+    "./widgets/metronome": {
+      "import": {
+        "types": "./dist/widgets/metronome.d.ts",
+        "default": "./dist/widgets/metronome.js"
+      },
+      "require": {
+        "types": "./dist/widgets/metronome.d.cts",
+        "default": "./dist/widgets/metronome.cjs"
+      }
+    },
+    "./widgets/label-maker": {
+      "import": {
+        "types": "./dist/widgets/label-maker.d.ts",
+        "default": "./dist/widgets/label-maker.js"
+      },
+      "require": {
+        "types": "./dist/widgets/label-maker.d.cts",
+        "default": "./dist/widgets/label-maker.cjs"
+      }
+    },
+    "./widgets/tape-measure": {
+      "import": {
+        "types": "./dist/widgets/tape-measure.d.ts",
+        "default": "./dist/widgets/tape-measure.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tape-measure.d.cts",
+        "default": "./dist/widgets/tape-measure.cjs"
       }
     },
     "./widgets/newton-cradle": {

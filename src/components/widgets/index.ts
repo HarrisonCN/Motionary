@@ -206,6 +206,14 @@ import { defineDiceRoll, type UsaDiceRollElement } from './dice-roll';
 import { defineFortuneCookie, type UsaFortuneCookieElement } from './fortune-cookie';
 import { defineSandRake, type UsaSandRakeElement } from './sand-rake';
 import { defineTearPad, type UsaTearPadElement } from './tear-pad';
+import { defineRotaryDial, type UsaRotaryDialElement } from './rotary-dial';
+import { defineCassetteTape, type UsaCassetteTapeElement } from './cassette-tape';
+import { definePolaroidPrint, type UsaPolaroidPrintElement } from './polaroid-print';
+import { defineRadioTuner, type UsaRadioTunerElement } from './radio-tuner';
+import { defineNixieTube, type UsaNixieTubeElement } from './nixie-tube';
+import { defineMetronome, type UsaMetronomeElement } from './metronome';
+import { defineLabelMaker, type UsaLabelMakerElement } from './label-maker';
+import { defineTapeMeasure, type UsaTapeMeasureElement } from './tape-measure';
 import { defineScatterField, type UsaScatterFieldElement } from './scatter-field';
 import { defineSquishStepper, type UsaSquishStepperElement } from './squish-stepper';
 import { defineAnalogStick, type UsaAnalogStickElement } from './analog-stick';
@@ -587,6 +595,15 @@ export { defineTwinTitle, type UsaTwinTitleElement };
 export { defineFollowEyes, type UsaFollowEyesElement };
 export { lookAt, lidAt, blinkGap, squash, parseLines, nextLine, typedCount, PEEK_EDGES, peekEdge, peekTransform, bubbleDrift, dropFall, PEEL_CORNERS, peelCorner, peelShapes, peelDrag, tossStart, tossStep, tossRest, mochiCharge, jumpHeight, mochiHop, letterDelay, twinShift, type PeekEdge, type PeelCorner, type TossTile } from './toy-kit-24';
 export { toyFace, type ToyFace } from './toy-face';
+export { defineRotaryDial, type UsaRotaryDialElement };
+export { defineCassetteTape, type UsaCassetteTapeElement };
+export { definePolaroidPrint, type UsaPolaroidPrintElement };
+export { defineRadioTuner, type UsaRadioTunerElement };
+export { defineNixieTube, type UsaNixieTubeElement };
+export { defineMetronome, type UsaMetronomeElement };
+export { defineLabelMaker, type UsaLabelMakerElement };
+export { defineTapeMeasure, type UsaTapeMeasureElement };
+export { DIAL_DIGITS, DIAL_STOP, DIAL_GAP, dialHole, dialTravel, dialPick, dialTurn, dialReturn, dialPulses, dialGroups, reelRadius, reelSpin, tapeClock, ejectAt, developLook, parseStations, tunerSignal, tunerSnap, nextStation, nixieCells, nixieRoll, clockDigits, beatMs, pendulumAngle, weightAt, bpmAt, tempoName, beatIn, labelText, labelFeed, labelCut, tapeLength, tapeRetract, tapeMarks, type Station } from './gadget-kit-26';
 export { defineNewtonCradle, type UsaNewtonCradleElement };
 export { defineSnowGlobe, type UsaSnowGlobeElement };
 export { defineRubberStamp, type UsaRubberStampElement };
@@ -886,6 +903,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.26': { 'usa-rotary-dial': defineRotaryDial, 'usa-cassette-tape': defineCassetteTape, 'usa-polaroid-print': definePolaroidPrint, 'usa-radio-tuner': defineRadioTuner, 'usa-nixie-tube': defineNixieTube, 'usa-metronome': defineMetronome, 'usa-label-maker': defineLabelMaker, 'usa-tape-measure': defineTapeMeasure },
   '17.25': { 'usa-newton-cradle': defineNewtonCradle, 'usa-snow-globe': defineSnowGlobe, 'usa-rubber-stamp': defineRubberStamp, 'usa-hourglass': defineHourglass, 'usa-dice-roll': defineDiceRoll, 'usa-fortune-cookie': defineFortuneCookie, 'usa-sand-rake': defineSandRake, 'usa-tear-pad': defineTearPad },
   '17.24': { 'usa-talk-buddy': defineTalkBuddy, 'usa-peek-buddy': definePeekBuddy, 'usa-float-bubbles': defineFloatBubbles, 'usa-peel-card': definePeelCard, 'usa-tile-toss': defineTileToss, 'usa-mochi-jump': defineMochiJump, 'usa-twin-title': defineTwinTitle, 'usa-follow-eyes': defineFollowEyes },
   '17.23': { 'usa-elastic-string': defineElasticString, 'usa-merge-drops': defineMergeDrops, 'usa-jelly-cube': defineJellyCube, 'usa-scrub-wave': defineScrubWave, 'usa-zoom-slider': defineZoomSlider, 'usa-paper-plane': definePaperPlane, 'usa-bell-toggle': defineBellToggle, 'usa-tristate-check': defineTristateCheck },
@@ -1308,6 +1326,22 @@ declare global {
     'mo-twin-title': UsaTwinTitleElement;
     'usa-follow-eyes': UsaFollowEyesElement;
     'mo-follow-eyes': UsaFollowEyesElement;
+    'usa-rotary-dial': UsaRotaryDialElement;
+    'mo-rotary-dial': UsaRotaryDialElement;
+    'usa-cassette-tape': UsaCassetteTapeElement;
+    'mo-cassette-tape': UsaCassetteTapeElement;
+    'usa-polaroid-print': UsaPolaroidPrintElement;
+    'mo-polaroid-print': UsaPolaroidPrintElement;
+    'usa-radio-tuner': UsaRadioTunerElement;
+    'mo-radio-tuner': UsaRadioTunerElement;
+    'usa-nixie-tube': UsaNixieTubeElement;
+    'mo-nixie-tube': UsaNixieTubeElement;
+    'usa-metronome': UsaMetronomeElement;
+    'mo-metronome': UsaMetronomeElement;
+    'usa-label-maker': UsaLabelMakerElement;
+    'mo-label-maker': UsaLabelMakerElement;
+    'usa-tape-measure': UsaTapeMeasureElement;
+    'mo-tape-measure': UsaTapeMeasureElement;
     'usa-newton-cradle': UsaNewtonCradleElement;
     'mo-newton-cradle': UsaNewtonCradleElement;
     'usa-snow-globe': UsaSnowGlobeElement;

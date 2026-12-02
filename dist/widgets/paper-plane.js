@@ -179,4 +179,4 @@ function definePaperPlane(tag = 'usa-paper-plane') {
 }
 
 export { definePaperPlane };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/paper-plane.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/paper-plane.js.map

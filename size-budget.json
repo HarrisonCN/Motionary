@@ -3632,6 +3632,46 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/rotary-dial' (per-entry, fixed)",
+    "import": "import { defineRotaryDial } from 'pkg/widgets/rotary-dial'; console.log(defineRotaryDial);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/cassette-tape' (per-entry, fixed)",
+    "import": "import { defineCassetteTape } from 'pkg/widgets/cassette-tape'; console.log(defineCassetteTape);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/polaroid-print' (per-entry, fixed)",
+    "import": "import { definePolaroidPrint } from 'pkg/widgets/polaroid-print'; console.log(definePolaroidPrint);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/radio-tuner' (per-entry, fixed)",
+    "import": "import { defineRadioTuner } from 'pkg/widgets/radio-tuner'; console.log(defineRadioTuner);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/nixie-tube' (per-entry, fixed)",
+    "import": "import { defineNixieTube } from 'pkg/widgets/nixie-tube'; console.log(defineNixieTube);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/metronome' (per-entry, fixed)",
+    "import": "import { defineMetronome } from 'pkg/widgets/metronome'; console.log(defineMetronome);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/label-maker' (per-entry, fixed)",
+    "import": "import { defineLabelMaker } from 'pkg/widgets/label-maker'; console.log(defineLabelMaker);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tape-measure' (per-entry, fixed)",
+    "import": "import { defineTapeMeasure } from 'pkg/widgets/tape-measure'; console.log(defineTapeMeasure);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/effects/iris-reveal' (per-entry, fixed)",
     "import": "import { registerIrisReveal } from 'pkg/effects/iris-reveal'; console.log(registerIrisReveal);",
     "limit": 0

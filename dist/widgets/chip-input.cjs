@@ -5,4 +5,4 @@ var widgets_chipInput = require('../chunks/chip-input-Dbi65z2W.cjs');
 
 
 exports.defineChipInput = widgets_chipInput.defineChipInput;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/chip-input.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/chip-input.cjs.map

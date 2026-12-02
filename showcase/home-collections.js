@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab, 17.26 the retro gadgets tab).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -16,6 +16,7 @@ import { components as guanmo } from './catalog/guanmo.js';
 import { components as guanmoMore } from './catalog/guanmo-more.js';
 import { components as yuidot } from './catalog/yuidot.js';
 import { components as deskToys } from './catalog/desk-toys.js';
+import { components as retroGadgets } from './catalog/retro-gadgets.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -42,6 +43,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'retro-gadgets', since: '17.26', page: './retro-gadgets.html',
+    title: { en: 'Retro gadgets', zh: '老物件' },
+    blurb: { en: 'Eight old household gadgets that still work: a rotary dial, a cassette, an instant camera, a radio tuning dial, nixie tubes, a metronome, an embossing label maker and a tape measure. Each one is a real control too: a number pad, a player, a slider, a timer.', zh: '八件还能用的老物件：转盘电话、磁带、拍立得、收音机调台、辉光管、节拍器、压印标签机和卷尺。每一件也是真能用的控件：拨号盘、播放器、滑块、计时器。' },
+    items: pick(retroGadgets, 'rotary-dial cassette-tape polaroid-print radio-tuner nixie-tube metronome label-maker tape-measure'),
+    total: retroGadgets.length,
+  },
   {
     id: 'desk-toys', since: '17.25', page: './desk-toys.html',
     title: { en: 'Desk toys', zh: '桌面小玩具' },
@@ -228,7 +236,7 @@ const STR = {
 };
 
 /** Demos that need more room than one grid column. */
-const WIDE = new Set(['rubber-stamp', 'sand-rake', 'float-bubbles', 'tile-toss', 'twin-title', 'elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
+const WIDE = new Set(['radio-tuner', 'label-maker', 'tape-measure', 'rubber-stamp', 'sand-rake', 'float-bubbles', 'tile-toss', 'twin-title', 'elastic-string', 'scrub-wave', 'zoom-slider', 'leaf-tabs', 'contents-island', 'stretch-dots', 'fling-tabs', 'chat-head', 'spring-pip', 'fling-marquee', 'spring-chain', 'spring-sheet', 'spring-pager', 'spring-list', 'spring-accordion', 'bar-race', 'comparison-table', 'calendar-strip', 'icon-picker', 'line-chart', 'gantt', 'diff-viewer', 'comment-thread', 'progress-tabs', 'heatmap', 'connect-beam', 'pricing', 'bento', 'data-table', 'expand-cards', 'orbit-gallery', 'split-pane', 'form-stepper', 'sun-timeline', 'workout-player']);
 
 const LOOK_PICKS = ['solid-indigo', 'glass-ocean', 'neon-midnight', 'paper-amber', 'brutal-coral', 'terminal-forest', 'gradient-sunset', 'soft-rose', 'clay-cherry', 'neumorph-cobalt', 'retro-teal', 'synth-velvet', 'luxe-sand', 'editorial-olive', 'sketch-plum', 'pill-aurora'];
 

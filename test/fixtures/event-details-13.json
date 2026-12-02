@@ -2565,6 +2565,91 @@
       "usa:tear": [
         "{index, left}"
       ]
+    },
+    "usa-cassette-tape": {
+      "usa:end": [
+        "{time}"
+      ],
+      "usa:pause": [
+        "{time}"
+      ],
+      "usa:play": [
+        "{time}"
+      ],
+      "usa:rewind": [
+        "{}"
+      ]
+    },
+    "usa-label-maker": {
+      "usa:cut": [
+        "{text}"
+      ],
+      "usa:print": [
+        "{text}"
+      ]
+    },
+    "usa-metronome": {
+      "usa:beat": [
+        "{accent, beat, count}"
+      ],
+      "usa:change": [
+        "{bpm}"
+      ],
+      "usa:start": [
+        "{bpm}"
+      ],
+      "usa:stop": [
+        "{count}"
+      ]
+    },
+    "usa-nixie-tube": {
+      "usa:change": [
+        "{value}"
+      ]
+    },
+    "usa-polaroid-print": {
+      "usa:developed": [
+        "{caption}"
+      ],
+      "usa:snap": [
+        "{}"
+      ]
+    },
+    "usa-radio-tuner": {
+      "usa:change": [
+        "{station, value}"
+      ],
+      "usa:input": [
+        "{value}"
+      ],
+      "usa:tune": [
+        "{station, value}"
+      ]
+    },
+    "usa-rotary-dial": {
+      "usa:clear": [
+        "{value}"
+      ],
+      "usa:dial": [
+        "{digit, value}"
+      ],
+      "usa:erase": [
+        "{value}"
+      ]
+    },
+    "usa-tape-measure": {
+      "usa:change": [
+        "{length}"
+      ],
+      "usa:input": [
+        "{length}"
+      ],
+      "usa:lock": [
+        "{length, locked}"
+      ],
+      "usa:retract": [
+        "{from}"
+      ]
     }
   }
 }

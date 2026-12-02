@@ -181,4 +181,4 @@ function definePaperPlane(tag = 'usa-paper-plane') {
 }
 
 exports.definePaperPlane = definePaperPlane;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/paper-plane.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/paper-plane.cjs.map

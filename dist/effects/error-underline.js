@@ -11,4 +11,4 @@ function registerErrorUnderline() {
 }
 
 export { effect, registerErrorUnderline as register, registerErrorUnderline };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/effects/error-underline.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/effects/error-underline.js.map

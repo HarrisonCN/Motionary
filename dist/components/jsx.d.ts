@@ -301,6 +301,17 @@ interface LegacyAttributes {
         items?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-cassette-tape': {
+        disabled?: string | boolean | number;
+        duration?: string | boolean | number;
+        for?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'play-label'?: string | boolean | number;
+        'rewind-label'?: string | boolean | number;
+        side?: string | boolean | number;
+        text?: string | boolean | number;
+    };
     'usa-center-bars': {
         duration?: string | boolean | number;
         label?: string | boolean | number;
@@ -1306,6 +1317,15 @@ interface LegacyAttributes {
         locale?: string | boolean | number;
         trend?: string | boolean | number;
     };
+    'usa-label-maker': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        placeholder?: string | boolean | number;
+        'print-label'?: string | boolean | number;
+        text?: string | boolean | number;
+    };
     'usa-leaderboard': {
         label?: string | boolean | number;
         limit?: string | boolean | number;
@@ -1520,6 +1540,18 @@ interface LegacyAttributes {
         title?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-metronome': {
+        beats?: string | boolean | number;
+        bpm?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        sound?: string | boolean | number;
+        'start-label'?: string | boolean | number;
+        'stop-label'?: string | boolean | number;
+    };
     'usa-micro': {
         axis?: string | boolean | number;
         bounds?: string | boolean | number;
@@ -1713,6 +1745,14 @@ interface LegacyAttributes {
         disabled?: string | boolean | number;
         haptics?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-nixie-tube': {
+        clock?: string | boolean | number;
+        'hide-seconds'?: string | boolean | number;
+        hour12?: string | boolean | number;
+        label?: string | boolean | number;
+        roll?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-notch-slider': {
         disabled?: string | boolean | number;
@@ -1960,6 +2000,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         query?: string | boolean | number;
     };
+    'usa-polaroid-print': {
+        caption?: string | boolean | number;
+        develop?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+    };
     'usa-popover': {
         placement?: string | boolean | number;
     };
@@ -2070,6 +2117,18 @@ interface LegacyAttributes {
         radius?: string | boolean | number;
         spread?: string | boolean | number;
         start?: string | boolean | number;
+    };
+    'usa-radio-tuner': {
+        disabled?: string | boolean | number;
+        feel?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        min?: string | boolean | number;
+        stations?: string | boolean | number;
+        step?: string | boolean | number;
+        unit?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-range-slider': {
         disabled?: string | boolean | number;
@@ -2198,6 +2257,14 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         'off-label'?: string | boolean | number;
         'on-label'?: string | boolean | number;
+    };
+    'usa-rotary-dial': {
+        'clear-label'?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-route-sparkline': {
         animated?: string | boolean | number;
@@ -2969,6 +3036,17 @@ interface LegacyAttributes {
         lines?: string | boolean | number;
         random?: string | boolean | number;
     };
+    'usa-tape-measure': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'lock-label'?: string | boolean | number;
+        max?: string | boolean | number;
+        scale?: string | boolean | number;
+        step?: string | boolean | number;
+        unit?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-tear-pad': {
         'again-label'?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -3417,6 +3495,12 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:close': CustomEvent<any>;
         'usa:open': CustomEvent<any>;
+    };
+    'usa-cassette-tape': {
+        'usa:end': CustomEvent<any>;
+        'usa:pause': CustomEvent<any>;
+        'usa:play': CustomEvent<any>;
+        'usa:rewind': CustomEvent<any>;
     };
     'usa-center-bars': {};
     'usa-chapter-nav': {
@@ -3875,6 +3959,10 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
     };
     'usa-kpi': {};
+    'usa-label-maker': {
+        'usa:cut': CustomEvent<any>;
+        'usa:print': CustomEvent<any>;
+    };
     'usa-leaderboard': {
         'usa:rank': CustomEvent<any>;
     };
@@ -3971,6 +4059,12 @@ interface LegacyEvents {
         'usa:complete': CustomEvent<any>;
         'usa:tick': CustomEvent<any>;
     };
+    'usa-metronome': {
+        'usa:beat': CustomEvent<any>;
+        'usa:change': CustomEvent<any>;
+        'usa:start': CustomEvent<any>;
+        'usa:stop': CustomEvent<any>;
+    };
     'usa-micro': {
         'usa:drag-end': CustomEvent<any>;
         'usa:press': CustomEvent<any>;
@@ -4064,6 +4158,9 @@ interface LegacyEvents {
     'usa-newton-cradle': {
         'usa:settle': CustomEvent<any>;
         'usa:swing': CustomEvent<any>;
+    };
+    'usa-nixie-tube': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-notch-slider': {
         'usa:change': CustomEvent<any>;
@@ -4171,6 +4268,10 @@ interface LegacyEvents {
         'usa:install': CustomEvent<any>;
         'usa:install-error': CustomEvent<any>;
     };
+    'usa-polaroid-print': {
+        'usa:developed': CustomEvent<any>;
+        'usa:snap': CustomEvent<any>;
+    };
     'usa-popover': {};
     'usa-post-fx': {};
     'usa-presence': {};
@@ -4217,6 +4318,11 @@ interface LegacyEvents {
     'usa-radial-menu': {
         'usa:select': CustomEvent<any>;
         'usa:toggle': CustomEvent<any>;
+    };
+    'usa-radio-tuner': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+        'usa:tune': CustomEvent<any>;
     };
     'usa-range-slider': {
         'usa:change': CustomEvent<any>;
@@ -4269,6 +4375,11 @@ interface LegacyEvents {
     };
     'usa-rocker-switch': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-rotary-dial': {
+        'usa:clear': CustomEvent<any>;
+        'usa:dial': CustomEvent<any>;
+        'usa:erase': CustomEvent<any>;
     };
     'usa-route-sparkline': {
         'usa:action': CustomEvent<any>;
@@ -4597,6 +4708,12 @@ interface LegacyEvents {
     'usa-tag-cloud': {};
     'usa-talk-buddy': {
         'usa:say': CustomEvent<any>;
+    };
+    'usa-tape-measure': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+        'usa:lock': CustomEvent<any>;
+        'usa:retract': CustomEvent<any>;
     };
     'usa-tear-pad': {
         'usa:restack': CustomEvent<any>;

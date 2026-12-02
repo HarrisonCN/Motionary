@@ -1,4 +1,4 @@
-# Motionary 17.25.0 — full component reference
+# Motionary 17.26.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -1180,6 +1180,20 @@ Adding pops the count badge and shakes the bag; the count is read out politely.
 ```html
 <usa-cart-drawer currency="$"></usa-cart-drawer>
 <script>addEventListener('DOMContentLoaded', () => { const cart = document.querySelector('usa-cart-drawer'); cart.add({ id: 'tee', name: 'T-shirt', price: 24 }); });</script>
+```
+
+### <mo-cassette-tape> (legacy <usa-cassette-tape>) — Cassette tape
+
+A cassette whose reels trade tape as it plays: the full reel turns slowly, the bare one fast, and they swap sizes over the run. Play, pause and rewind; with `for` it drives an audio element and follows its time.
+
+- Import: `import { defineCassetteTape } from 'motionary/components/widgets'; defineCassetteTape();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `duration`, `for`, `text`, `side`, `label`, `play-label`, `rewind-label`, `disabled`, `haptics`
+- Events: `usa:end`, `usa:play`, `usa:pause`, `usa:rewind`
+- Methods: `play()`, `pause()`, `rewind()`
+
+```html
+<mo-cassette-tape duration="90" text="周末混音" play-label="播放" rewind-label="倒带"></mo-cassette-tape>
 ```
 
 ### <mo-center-bars> (legacy <usa-center-bars>) — Center bars
@@ -3374,6 +3388,20 @@ A keyboard-navigable tree for JSON; branches open with a soft slide and long dat
 <usa-kpi label="Revenue" value="$48.2k" delta="+12.5%" trend="4,6,5,9,8,12" caption="vs last month"></usa-kpi>
 ```
 
+### <mo-label-maker> (legacy <usa-label-maker>) — Label maker
+
+An embossing label maker: type a word and press Print, and the plastic strip feeds out a letter at a time, each squeezed up in raised white with a little chunk; then it is snipped and drops away with a slight curl.
+
+- Import: `import { defineLabelMaker } from 'motionary/components/widgets'; defineLabelMaker();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `text`, `max`, `label`, `print-label`, `placeholder`, `disabled`, `haptics`
+- Events: `usa:cut`, `usa:print`
+- Methods: `print()`
+
+```html
+<mo-label-maker text="CLAUDE" print-label="打印" label="标签文字"></mo-label-maker>
+```
+
 ### <mo-leaderboard> (legacy <usa-leaderboard>) — Leaderboard
 
 7.5: a ranked list — when scores change, rows glide to their new rank, climbers flash green with ▲n and fallers red with ▼n, scores roll and the top three get medals.
@@ -3907,6 +3935,20 @@ A determinate ring and optional visible-only remaining-time clock.
 <mo-meter-countdown value="81" max="120"></mo-meter-countdown>
 ```
 
+### <mo-metronome> (legacy <usa-metronome>) — Metronome
+
+A wind-up metronome: the pendulum swings to an end on every beat, a row of lights counts the bar with the first beat accented, and with `sound` it clicks. Slide the weight up the rod to slow it down; the tempo and its Italian name are shown.
+
+- Import: `import { defineMetronome } from 'motionary/components/widgets'; defineMetronome();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `bpm`, `beats`, `min`, `max`, `sound`, `label`, `start-label`, `stop-label`, `disabled`, `haptics`
+- Events: `usa:beat`, `usa:start`, `usa:stop`, `usa:change`
+- Methods: `start()`, `stop()`, `toggle()`
+
+```html
+<mo-metronome bpm="96" beats="4" sound start-label="开始" stop-label="停止" label="速度"></mo-metronome>
+```
+
 ### <mo-micro> (legacy <usa-micro>) — Micro
 
 Wraps anything with spring micro-interactions: press, hover, lift, magnetic, tilt, glow, squish, drag and focus, in any mix, plus feedback impulses.
@@ -4307,6 +4349,19 @@ A row of steel balls on strings. Click it and the end ball swings in, the far on
 
 ```html
 <mo-newton-cradle count="5" label="摆一下"></mo-newton-cradle>
+```
+
+### <mo-nixie-tube> (legacy <usa-nixie-tube>) — Nixie tubes
+
+A row of nixie tubes, every digit stacked behind the others in the glass and one lit in warm neon. When the number changes, each tube that changes flicks through the digits in between before it settles. `clock` shows the time.
+
+- Import: `import { defineNixieTube } from 'motionary/components/widgets'; defineNixieTube();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `clock`, `hide-seconds`, `hour12`, `label`, `roll`
+- Events: `usa:change`
+
+```html
+<mo-nixie-tube clock label="现在时间"></mo-nixie-tube>
 ```
 
 ### <mo-notch-slider> (legacy <usa-notch-slider>) — Notch slider
@@ -4837,6 +4892,20 @@ definePluginCard(); // registers <usa-plugin-card> — after the prerequisites
 </script>
 ```
 
+### <mo-polaroid-print> (legacy <usa-polaroid-print>) — Instant camera
+
+Press the camera: it flashes and pushes a print out in small motor steps, and the picture slowly comes up through a grey-green fog, colour last. Wave the print to hurry it. Children are the picture; `caption` is written on the margin.
+
+- Import: `import { definePolaroidPrint } from 'motionary/components/widgets'; definePolaroidPrint();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `develop`, `caption`, `label`, `disabled`, `haptics`
+- Events: `usa:developed`, `usa:snap`
+- Methods: `snap()`, `reset()`
+
+```html
+<mo-polaroid-print caption="海边，傍晚" develop="5" label="拍一张"></mo-polaroid-print>
+```
+
 ### <mo-popover> (legacy <usa-popover>) — Popover
 
 Click-to-open panel that springs from its trigger; Esc / outside click closes, focus returns.
@@ -5094,6 +5163,20 @@ A round button fans its own child buttons out on a circle; arrow keys go round, 
 <mo-radial-menu label="Share" spread="180" start="-180" radius="76"><button aria-label="Copy link">🔗</button><button aria-label="Email">✉️</button><button aria-label="Message">💬</button><button aria-label="Save">⭐</button></mo-radial-menu>
 ```
 
+### <mo-radio-tuner> (legacy <usa-radio-tuner>) — Radio tuner
+
+An old radio's tuning dial: drag the needle along the glass and the hiss thins out near a station, the signal bars fill and its name lights up; let go close by and it eases onto it. A slider: arrows tune, Page Up / Down seek.
+
+- Import: `import { defineRadioTuner } from 'motionary/components/widgets'; defineRadioTuner();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `stations`, `min`, `max`, `step`, `value`, `unit`, `label`, `disabled`, `feel`, `haptics`
+- Events: `usa:change`, `usa:tune`, `usa:input`
+- Methods: `seek()`
+
+```html
+<mo-radio-tuner stations="88.1 爵士|93.6 新闻|97.4 古典|101.7 流行|105.2 交通" value="93.6" label="调台"></mo-radio-tuner>
+```
+
 ### <mo-range-slider> (legacy <usa-range-slider>) — Interval slider
 
 Two native ranges enforce a non-crossing interval and a minimum gap.
@@ -5329,6 +5412,20 @@ A rocker like the power switch on a power strip: the paddle tips about its middl
 
 ```html
 <mo-rocker-switch label="Power"></mo-rocker-switch>
+```
+
+### <mo-rotary-dial> (legacy <usa-rotary-dial>) — Rotary dial
+
+A rotary telephone dial. Put a finger in a hole and wind the wheel to the finger stop; let go and it runs back at its own pace, a lamp blinking once per pulse, and the digit joins the number. Tap a hole to dial it, or type digits.
+
+- Import: `import { defineRotaryDial } from 'motionary/components/widgets'; defineRotaryDial();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `clear-label`, `disabled`, `haptics`
+- Events: `usa:dial`, `usa:clear`, `usa:erase`
+- Methods: `dial()`, `clear()`
+
+```html
+<mo-rotary-dial max="11" label="拨号" clear-label="清除"></mo-rotary-dial>
 ```
 
 ### <mo-route-sparkline> (legacy <usa-route-sparkline>) — Route sparkline
@@ -6901,6 +6998,20 @@ A little buddy you tap: it squashes like a soft toy and wobbles back while a spe
 
 ```html
 <mo-talk-buddy greeting="你好呀" hint="点我" lines="欢迎来玩！|今天也辛苦啦。|随便看看吧。|我正准备吃点心呢。"></mo-talk-buddy>
+```
+
+### <mo-tape-measure> (legacy <usa-tape-measure>) — Tape measure
+
+A pocket tape measure: pull the hook and the blade slides out, the reading in the case following it; let go and it winds back in and the case jolts as the hook hits it, unless you put the lock on. The hook is a slider.
+
+- Import: `import { defineTapeMeasure } from 'motionary/components/widgets'; defineTapeMeasure();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `max`, `step`, `scale`, `unit`, `value`, `label`, `lock-label`, `disabled`, `haptics`
+- Events: `usa:retract`, `usa:change`, `usa:lock`, `usa:input`
+- Methods: `lock()`, `retract()`
+
+```html
+<mo-tape-measure max="40" unit="cm" lock-label="锁" label="卷尺长度"></mo-tape-measure>
 ```
 
 ### <mo-tear-pad> (legacy <usa-tear-pad>) — Tear-off pad

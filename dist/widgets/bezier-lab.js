@@ -21,4 +21,4 @@ function defineBezierLab(tag = 'usa-bezier-lab') {
 }
 
 export { defineBezierLab };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/bezier-lab.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/bezier-lab.js.map

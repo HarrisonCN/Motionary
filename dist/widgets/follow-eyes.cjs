@@ -124,4 +124,4 @@ function defineFollowEyes(tag = 'usa-follow-eyes') {
 }
 
 exports.defineFollowEyes = defineFollowEyes;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/follow-eyes.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/follow-eyes.cjs.map

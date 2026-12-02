@@ -139,4 +139,4 @@ function defineMicroCheckbox(tag = 'usa-micro-checkbox') {
 }
 
 export { defineMicroCheckbox };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.25.0/dist/widgets/micro-checkbox.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/micro-checkbox.js.map

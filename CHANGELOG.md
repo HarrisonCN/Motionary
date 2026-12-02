@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [17.26.0] - 2026-12-01 — Retro gadgets
+
+- Release: builds on 17.25.0 ([#225](https://github.com/HarrisonCN/Motionary/pull/225)), which is not tagged or published yet; 17.26.0 also ships everything under 17.25.0 and the releases it lists.
+- 17.26 retro gadgets: eight original widgets after the gadgets people used to keep around the house, registered with `defineWidgets('17.26')`, on the new demo page `showcase/retro-gadgets.html` and its home Collections tab (老物件 / Retro gadgets, now the first tab). `mo-rotary-dial` (turn a hole to the finger stop and let go, the wheel runs back and the digit is added; number keys dial too; `dial()`, `clear()`), `mo-cassette-tape` (the tape winds between two reels with a time counter; play / pause / rewind, and `for` drives an `<audio>` or `<video>`), `mo-polaroid-print` (press to shoot, the print slides out and develops from fog into colour, wave it to hurry; its children are the picture; `snap()`, `usa:developed`), `mo-radio-tuner` (a dial slider with a needle, a signal lamp and station names, snaps onto a station and seeks with PageUp / PageDown; `stations`), `mo-nixie-tube` (glowing nixie digits that roll to a new `value`, or a ticking `clock`), `mo-metronome` (a swinging arm with accented beats, slide the weight to change the tempo and its Italian name, optional `sound`; `usa:beat`), `mo-label-maker` (type, press Print and an embossed strip feeds out letter by letter and is cut; `print(text?)`) and `mo-tape-measure` (pull the hook to measure, let go and it snaps back unless locked; `lock()`, `retract()`). Pure helpers in `gadget-kit-26` (`dialPick`, `dialTurn`, `dialReturn`, `dialGroups`, `reelRadius`, `tapeClock`, `ejectAt`, `developLook`, `parseStations`, `tunerSignal`, `tunerSnap`, `nixieRoll`, `clockDigits`, `pendulumAngle`, `tempoName`, `beatIn`, `labelFeed`, `labelCut`, `tapeLength`, `tapeRetract` and more). No outside reference, so no credit. Docs: docs/retro-gadgets-17-26.md.
+
 ## [17.25.0] - 2026-12-01 — Desk toys
 
 - Release: builds on 17.24.0 ([#224](https://github.com/HarrisonCN/Motionary/pull/224)), which is not tagged or published yet; 17.25.0 also ships everything under 17.24.0 and the releases it lists.
