@@ -1,0 +1,361 @@
+import { defineElement, type UsaElement } from '../base';
+import { defineMoName } from './mo-name';
+import { make } from './moments';
+import { tick } from './micro-kit-16';
+import { JOB_STATES, dropIndex, moveItem, queueSummary, type JobState } from './spatial-kit-27';
+import css from './spatial-kit-27.css?raw';
+
+export interface QueueJob {
+  id: string;
+  title: string;
+  state: JobState;
+  /** 0–1, for a running job. */
+  progress?: number;
+  /** A short line under the title (size, model, time left). */
+  detail?: string;
+}
+
+const STATE_TEXT: Record<JobState, string> = { queued: 'Queued', running: 'Running', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
+const cleanId = (v: unknown, i: number) => String(v ?? '').replace(/[^\w.:-]/g, '').slice(0, 64) || `job-${i + 1}`;
+
+/** Jobs from untrusted input: anything malformed is dropped or defaulted, never thrown. */
+function cleanJobs(input: unknown): QueueJob[] {
+  let raw: unknown = input;
+  if (typeof raw === 'string') {
+    try {
+      raw = JSON.parse(raw || '[]');
+    } catch {
+      return [];
+    }
+  }
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: QueueJob[] = [];
+  raw.slice(0, 200).forEach((j, i) => {
+    if (!j || typeof j !== 'object') return;
+    const o = j as Record<string, unknown>;
+    let id = cleanId(o.id, i);
+    while (seen.has(id)) id += '-1';
+    seen.add(id);
+    const state = (JOB_STATES as readonly string[]).includes(String(o.state)) ? (o.state as JobState) : 'queued';
+    const p = Number(o.progress);
+    out.push({
+      id,
+      title: String(o.title ?? id).slice(0, 200),
+      state,
+      progress: Number.isFinite(p) ? Math.max(0, Math.min(1, p)) : 0,
+      detail: o.detail == null ? '' : String(o.detail).slice(0, 200),
+    });
+  });
+  return out;
+}
+
+/**
+ * A queue of generation jobs (images, renders, exports) that people can manage while it runs. Each row shows the job,
+ * its state in words and a progress bar; queued and running jobs can be cancelled, failed or cancelled ones retried,
+ * finished ones removed. Drag a row by its handle to change the order (the others make room as it passes), or focus
+ * the handle and use ↑ ↓ (Home / End for the ends). Rows glide to their new places when the order changes or a job is
+ * added or removed. The header sums up the queue. Changes are announced politely; titles are only ever text.
+ *
+ * Attributes: `jobs` (JSON: [{ id, title, state, progress, detail }]; state is queued, running, done, failed or
+ * cancelled), `label` (Generation queue), `haptics`.
+ * Events: `usa:cancel`, `usa:retry`, `usa:remove` ({ id }), `usa:reorder` ({ order, id, from, to }),
+ * `usa:change` ({ jobs }).
+ * Properties: `jobs` (read and write). Methods: `addJob(job)`, `updateJob(id, patch)`, `removeJob(id)`.
+ */
+export interface UsaGenerationQueueElement extends UsaElement {
+  jobs: QueueJob[];
+  addJob(job: Partial<QueueJob>): void;
+  updateJob(id: string, patch: Partial<QueueJob>): void;
+  removeJob(id: string): void;
+}
+
+export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomElementConstructor | undefined {
+  const ctor = defineElement(tag, (Base) => class GenerationQueue extends Base {
+    static get observedAttributes(): string[] {
+      return ['jobs', 'label'];
+    }
+    private _api: { get: () => QueueJob[]; set: (j: QueueJob[]) => void } | null = null;
+    private _quiet = false;
+    get jobs(): QueueJob[] {
+      return this._api?.get() ?? cleanJobs(this.str('jobs'));
+    }
+    set jobs(v: QueueJob[]) {
+      const next = cleanJobs(v);
+      if (this._api) this._api.set(next);
+      else this.setAttribute('jobs', JSON.stringify(next));
+    }
+    addJob(job: Partial<QueueJob>): void {
+      const cur = this.jobs;
+      this.jobs = [...cur, { ...job, id: job.id ?? `job-${Date.now().toString(36)}` } as QueueJob];
+    }
+    updateJob(id: string, patch: Partial<QueueJob>): void {
+      this.jobs = this.jobs.map((j) => (j.id === id ? { ...j, ...patch, id } : j));
+    }
+    removeJob(id: string): void {
+      this.jobs = this.jobs.filter((j) => j.id !== id);
+    }
+    changed(name: string): void {
+      if (name === 'jobs' && this._quiet) return;
+      if (name === 'jobs' && this._api) return void this._api.set(cleanJobs(this.str('jobs')));
+      super.changed(name);
+    }
+    mount(): void {
+      const root = make('section', 'usa-sp usa-queue');
+      root.setAttribute('aria-label', this.str('label', 'Generation queue'));
+      const head = make('div', 'usa-queue-head');
+      const summary = make('p', 'usa-queue-summary');
+      const total = make('span', 'usa-queue-total');
+      total.setAttribute('role', 'progressbar');
+      total.setAttribute('aria-label', 'Overall progress');
+      total.setAttribute('aria-valuemin', '0');
+      total.setAttribute('aria-valuemax', '100');
+      const totalFill = make('span', 'usa-queue-fill');
+      total.append(totalFill);
+      head.append(summary, total);
+      const list = make('ol', 'usa-queue-list');
+      const empty = make('p', 'usa-queue-empty', 'Nothing in the queue');
+      const live = make('p', 'usa-sp-sr');
+      live.setAttribute('aria-live', 'polite');
+      root.append(head, list, empty, live);
+      this.append(root);
+
+      let jobs = cleanJobs(this.str('jobs'));
+      const rows = new Map<string, { li: HTMLLIElement; title: HTMLElement; detail: HTMLElement; badge: HTMLElement; bar: HTMLElement; fill: HTMLElement; handle: HTMLButtonElement; act: HTMLButtonElement; extra: HTMLButtonElement }>();
+      const say = (t: string) => {
+        live.textContent = '';
+        live.textContent = t;
+      };
+      const write = () => {
+        this._quiet = true;
+        try {
+          this.setAttribute('jobs', JSON.stringify(jobs));
+        } finally {
+          this._quiet = false;
+        }
+        this.emit('change', { jobs: jobs.map((j) => ({ ...j })) });
+      };
+
+      const makeRow = (j: QueueJob) => {
+        const li = make('li', 'usa-queue-row') as HTMLLIElement;
+        li.dataset.id = j.id;
+        const handle = make('button', 'usa-queue-handle') as HTMLButtonElement;
+        handle.type = 'button';
+        handle.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown');
+        const thumb = make('span', 'usa-queue-thumb');
+        thumb.setAttribute('aria-hidden', 'true');
+        const text = make('div', 'usa-queue-text');
+        const title = make('span', 'usa-queue-title');
+        const detail = make('span', 'usa-queue-detail');
+        text.append(title, detail);
+        const badge = make('span', 'usa-queue-badge');
+        const bar = make('span', 'usa-queue-bar');
+        bar.setAttribute('role', 'progressbar');
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', '100');
+        const fill = make('span', 'usa-queue-fill');
+        bar.append(fill);
+        const act = make('button', 'usa-queue-act') as HTMLButtonElement;
+        const extra = make('button', 'usa-queue-act usa-queue-x') as HTMLButtonElement;
+        act.type = extra.type = 'button';
+        li.append(handle, thumb, text, badge, bar, act, extra);
+        const r = { li, title, detail, badge, bar, fill, handle, act, extra };
+        rows.set(j.id, r);
+        return r;
+      };
+      const fillRow = (j: QueueJob, i: number) => {
+        const r = rows.get(j.id) ?? makeRow(j);
+        r.li.dataset.state = j.state;
+        r.title.textContent = j.title;
+        r.detail.textContent = j.detail ?? '';
+        r.detail.hidden = !j.detail;
+        r.badge.textContent = STATE_TEXT[j.state];
+        const pct = j.state === 'done' ? 100 : j.state === 'running' ? Math.round((j.progress ?? 0) * 100) : 0;
+        r.fill.style.transform = `scaleX(${pct / 100})`;
+        r.bar.setAttribute('aria-valuenow', String(pct));
+        r.bar.setAttribute('aria-label', `${j.title} progress`);
+        r.bar.hidden = j.state !== 'running';
+        r.handle.setAttribute('aria-label', `Move ${j.title}, position ${i + 1} of ${jobs.length}`);
+        const live = j.state === 'queued' || j.state === 'running';
+        r.act.textContent = live ? 'Cancel' : j.state === 'done' ? 'Remove' : 'Retry';
+        r.act.dataset.action = live ? 'cancel' : j.state === 'done' ? 'remove' : 'retry';
+        r.act.setAttribute('aria-label', `${r.act.textContent} ${j.title}`);
+        r.extra.hidden = !(j.state === 'failed' || j.state === 'cancelled');
+        r.extra.textContent = '×';
+        r.extra.dataset.action = 'remove';
+        r.extra.setAttribute('aria-label', `Remove ${j.title}`);
+        return r;
+      };
+
+      // FLIP: rows that moved glide from where they were
+      const tops = () => new Map([...rows].map(([id, r]) => [id, r.li.getBoundingClientRect().top]));
+      const glide = (before: Map<string, number>) => {
+        if (this.reduced) return;
+        for (const [id, r] of rows) {
+          const was = before.get(id);
+          const now = r.li.getBoundingClientRect().top;
+          if (was === undefined) {
+            r.li.animate?.([{ opacity: 0, transform: 'translateY(-6px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          } else if (Math.abs(was - now) > 0.5) {
+            r.li.animate?.([{ transform: `translateY(${was - now}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          }
+        }
+      };
+      const paint = (animate = true) => {
+        const before = animate ? tops() : new Map<string, number>();
+        const keep = new Set(jobs.map((j) => j.id));
+        for (const [id, r] of rows)
+          if (!keep.has(id)) {
+            r.li.remove();
+            rows.delete(id);
+          }
+        jobs.forEach((j, i) => {
+          const r = fillRow(j, i);
+          if (list.children[i] !== r.li) list.insertBefore(r.li, list.children[i] ?? null);
+        });
+        const s = queueSummary(jobs);
+        const parts = (['running', 'queued', 'failed', 'done'] as JobState[]).filter((k) => s[k]).map((k) => `${s[k]} ${STATE_TEXT[k].toLowerCase()}`);
+        summary.textContent = parts.join(' · ') || 'Empty';
+        totalFill.style.transform = `scaleX(${s.progress})`;
+        total.setAttribute('aria-valuenow', String(Math.round(s.progress * 100)));
+        total.hidden = !jobs.length;
+        empty.hidden = !!jobs.length;
+        if (animate) glide(before);
+      };
+      const set = (next: QueueJob[]) => {
+        const prev = new Map(jobs.map((j) => [j.id, j.state]));
+        jobs = next;
+        for (const j of jobs) {
+          const was = prev.get(j.id);
+          if (was && was !== j.state && (j.state === 'done' || j.state === 'failed')) say(`${j.title}: ${STATE_TEXT[j.state]}`);
+        }
+        paint();
+        write();
+      };
+      this._api = { get: () => jobs.map((j) => ({ ...j })), set };
+
+      const index = (id: string) => jobs.findIndex((j) => j.id === id);
+      const reorder = (id: string, to: number, focus: boolean) => {
+        const from = index(id);
+        if (from < 0) return;
+        const t = Math.max(0, Math.min(jobs.length - 1, to));
+        if (t === from) return;
+        jobs = moveItem(jobs, from, t);
+        paint();
+        write();
+        const j = jobs[t];
+        say(`Moved ${j.title} to position ${t + 1} of ${jobs.length}`);
+        tick(this, 6);
+        this.emit('reorder', { order: jobs.map((x) => x.id), id, from, to: t });
+        if (focus) rows.get(id)?.handle.focus();
+      };
+
+      this.listen(list, 'click', (e: Event) => {
+        const b = (e.target as Element).closest?.('button[data-action]') as HTMLElement | null;
+        const li = b?.closest('li') as HTMLElement | null;
+        if (!b || !li?.dataset.id || li.hasAttribute('data-just-dragged')) return;
+        const id = li.dataset.id;
+        const j = jobs[index(id)];
+        if (!j) return;
+        const action = b.dataset.action;
+        // the events can be cancelled to keep the queue as it is
+        if (!this.emit(action as string, { id })) return;
+        if (action === 'cancel') set(jobs.map((x) => (x.id === id ? { ...x, state: 'cancelled' as JobState } : x)));
+        else if (action === 'retry') set(jobs.map((x) => (x.id === id ? { ...x, state: 'queued' as JobState, progress: 0 } : x)));
+        else if (action === 'remove') {
+          const i = index(id);
+          set(jobs.filter((x) => x.id !== id));
+          // keep focus in the list
+          const next = jobs[Math.min(i, jobs.length - 1)];
+          (next ? rows.get(next.id)?.handle : null)?.focus();
+          say(`${j.title} removed`);
+        }
+      });
+      this.listen(list, 'keydown', (e: KeyboardEvent) => {
+        const h = (e.target as Element).closest?.('.usa-queue-handle');
+        const id = (h?.closest('li') as HTMLElement | null)?.dataset.id;
+        if (!h || !id) return;
+        const i = index(id);
+        const to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: jobs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        reorder(id, to, true);
+      });
+
+      // pointer drag on the handle; capture only after the row really moves
+      let drag: { id: string; pointer: number; y0: number; from: number; h: number; on: boolean } | null = null;
+      this.listen(list, 'pointerdown', (e: PointerEvent) => {
+        const h = (e.target as Element).closest?.('.usa-queue-handle') as HTMLElement | null;
+        const li = h?.closest('li') as HTMLElement | null;
+        if (!h || !li?.dataset.id || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        drag = { id: li.dataset.id, pointer: e.pointerId, y0: e.clientY, from: index(li.dataset.id), h: li.getBoundingClientRect().height || 56, on: false };
+      });
+      this.listen(list, 'pointermove', (e: PointerEvent) => {
+        if (!drag || e.pointerId !== drag.pointer) return;
+        const dy = e.clientY - drag.y0;
+        const r = rows.get(drag.id);
+        if (!r) return;
+        if (!drag.on) {
+          if (Math.abs(dy) < 4) return;
+          drag.on = true;
+          root.toggleAttribute('data-dragging', true);
+          r.li.toggleAttribute('data-lifted', true);
+          try {
+            r.handle.setPointerCapture(e.pointerId);
+          } catch {
+            /* gone */
+          }
+        }
+        e.preventDefault();
+        r.li.style.transform = `translateY(${dy}px)`;
+        const to = dropIndex(drag.from, dy, drag.h, jobs.length);
+        // the others make room
+        jobs.forEach((j, i) => {
+          if (j.id === drag!.id) return;
+          const shift = drag!.from < to && i > drag!.from && i <= to ? -drag!.h : drag!.from > to && i >= to && i < drag!.from ? drag!.h : 0;
+          const row = rows.get(j.id);
+          if (row) row.li.style.transform = shift ? `translateY(${shift}px)` : '';
+        });
+      });
+      const end = (e: PointerEvent) => {
+        if (!drag || e.pointerId !== drag.pointer) return;
+        const d = drag;
+        drag = null;
+        if (!d.on) return;
+        root.removeAttribute('data-dragging');
+        const r = rows.get(d.id);
+        if (r) {
+          r.li.removeAttribute('data-lifted');
+          r.li.toggleAttribute('data-just-dragged', true);
+          setTimeout(() => r.li.removeAttribute('data-just-dragged'), 0);
+          if (r.handle.hasPointerCapture?.(e.pointerId)) r.handle.releasePointerCapture(e.pointerId);
+        }
+        const to = e.type === 'pointerup' ? dropIndex(d.from, e.clientY - d.y0, d.h, jobs.length) : d.from;
+        const before = tops();
+        for (const row of rows.values()) row.li.style.transform = '';
+        if (to !== d.from) {
+          jobs = moveItem(jobs, d.from, to);
+          paint(false);
+          write();
+          const j = jobs[to];
+          say(`Moved ${j.title} to position ${to + 1} of ${jobs.length}`);
+          tick(this, 6);
+          this.emit('reorder', { order: jobs.map((x) => x.id), id: d.id, from: d.from, to });
+        }
+        glide(before);
+      };
+      this.listen(list, 'pointerup', end);
+      this.listen(list, 'pointercancel', end);
+      this.listen(list, 'lostpointercapture', end);
+
+      paint(false);
+      this.onCleanup(() => {
+        root.remove();
+        rows.clear();
+        this._api = null;
+      });
+    }
+  }, { id: 'spatial-kit-27', text: css });
+  defineMoName(tag, ctor);
+  return ctor;
+}
