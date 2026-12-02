@@ -35,7 +35,8 @@ function readActions(src: string): Action[] {
  * Keyboard: with text selected, Alt + F10 (or Shift + F10) moves into the toolbar; ← → move between its buttons,
  * Escape closes it and returns to the text. Pressing a button never loses the selection.
  *
- * Attributes: `actions` (`id:Label` pairs, comma-separated; copy:Copy,quote:Quote,ask:Ask), `label` (Text actions).
+ * Attributes: `actions` (`id:Label` pairs, comma-separated; copy:Copy,quote:Quote,ask:Ask), `label` (Text actions),
+ * `copied-label` (Copied), `failed-label` (Copy failed).
  * Events: `usa:open` ({ text }), `usa:close`, `usa:action` ({ action, text }; cancel it to skip the built-in copy).
  */
 export interface UsaContextualToolbarElement extends UsaElement {
@@ -46,7 +47,7 @@ export interface UsaContextualToolbarElement extends UsaElement {
 export function defineContextualToolbar(tag = 'usa-contextual-toolbar'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class ContextualToolbar extends Base {
     static get observedAttributes(): string[] {
-      return ['actions', 'label'];
+      return ['actions', 'label', 'copied-label', 'failed-label'];
     }
     private _api: { text: () => string; close: () => void } | null = null;
     get selectedText(): string {
@@ -178,8 +179,9 @@ export function defineContextualToolbar(tag = 'usa-contextual-toolbar'): CustomE
           } catch {
             ok = false;
           }
-          say(ok ? 'Copied' : 'Copy failed');
-          b.textContent = ok ? 'Copied' : 'Copy failed';
+          const word = ok ? this.str('copied-label', 'Copied') : this.str('failed-label', 'Copy failed');
+          say(word);
+          b.textContent = word;
           setTimeout(() => (b.textContent = actions.find((a) => a.id === 'copy')?.label ?? 'Copy'), 1200);
         }
       });

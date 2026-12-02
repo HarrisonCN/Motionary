@@ -2,7 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
-import { edgeKey, makesCycle, parseGraph, snapGrid, wire, zoomAbout, type GraphEdge, type GraphNode, type View } from './spatial-kit-27';
+import { edgeKey, fillText, makesCycle, parseGraph, snapGrid, wire, zoomAbout, type GraphEdge, type GraphNode, type View } from './spatial-kit-27';
 import css from './spatial-kit-27.css?raw';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -22,6 +22,13 @@ type Graph = { nodes: GraphNode[]; edges: GraphEdge[] };
  *
  * Attributes: `graph` (JSON: { nodes: [{ id, title, x, y, inputs, outputs }], edges: [{ from, out, to, in }] }),
  * `grid` (px, 0 for none; 16), `label` (Node editor), `haptics`.
+ * Words, for another language (`{name}` slots are filled in): `fit-label` (Fit), `input-label` (Input {port} of
+ * {node}), `output-label` (Output {port} of {node}), `wire-label` (Connection from {from} {out} to {to} {in}. Press
+ * Delete to remove.), `invalid-label` (Those ports cannot be connected), `self-label` (A node cannot connect to
+ * itself), `duplicate-label` (Already connected), `loop-label` (That connection would make a loop), `connected-label`
+ * (Connected {from} {out} to {to} {in}), `removed-label` (Removed the connection from {from} to {to}),
+ * `cancelled-label` (Connection cancelled), `connecting-label` (Connecting from {node} {port}. Choose an input, or press
+ * Escape.), `pick-label` (Choose an output first, then this input).
  * Events: `usa:connect` ({ edge, replaced }), `usa:disconnect` ({ edge }), `usa:move` ({ id, x, y }),
  * `usa:reject` ({ reason, from, to }), `usa:change` ({ graph }).
  * Properties: `graph` (read and write). Methods: `connect(edge)`, `disconnect(edge)`, `fit()`.
@@ -36,7 +43,7 @@ export interface UsaNodeCanvasElement extends UsaElement {
 export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class NodeCanvas extends Base {
     static get observedAttributes(): string[] {
-      return ['graph', 'grid', 'label'];
+      return ['graph', 'grid', 'label', 'fit-label', 'input-label', 'output-label', 'wire-label', 'invalid-label', 'self-label', 'duplicate-label', 'loop-label', 'connected-label', 'removed-label', 'cancelled-label', 'connecting-label', 'pick-label'];
     }
     private _api: { get: () => Graph; set: (g: Graph) => void; connect: (e: GraphEdge) => boolean; disconnect: (e: GraphEdge) => void; fit: () => void } | null = null;
     private _quiet = false;
@@ -64,6 +71,21 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
     }
     mount(): void {
       const grid = Math.max(0, Math.min(80, this.num('grid', 16)));
+      const words = {
+        fit: this.str('fit-label', 'Fit'),
+        input: this.str('input-label', 'Input {port} of {node}'),
+        output: this.str('output-label', 'Output {port} of {node}'),
+        wire: this.str('wire-label', 'Connection from {from} {out} to {to} {in}. Press Delete to remove.'),
+        invalid: this.str('invalid-label', 'Those ports cannot be connected'),
+        self_: this.str('self-label', 'A node cannot connect to itself'),
+        duplicate: this.str('duplicate-label', 'Already connected'),
+        loop: this.str('loop-label', 'That connection would make a loop'),
+        connected: this.str('connected-label', 'Connected {from} {out} to {to} {in}'),
+        removed: this.str('removed-label', 'Removed the connection from {from} to {to}'),
+        cancelled: this.str('cancelled-label', 'Connection cancelled'),
+        connecting: this.str('connecting-label', 'Connecting from {node} {port}. Choose an input, or press Escape.'),
+        pick: this.str('pick-label', 'Choose an output first, then this input'),
+      };
       const root = make('div', 'usa-sp usa-nodes');
       const viewport = make('div', 'usa-nodes-view');
       viewport.tabIndex = 0;
@@ -79,9 +101,8 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
       world.append(svg);
       viewport.append(world);
       const tools = make('div', 'usa-nodes-tools');
-      const fitBtn = make('button', 'usa-nodes-btn', 'Fit') as HTMLButtonElement;
+      const fitBtn = make('button', 'usa-nodes-btn', words.fit) as HTMLButtonElement;
       fitBtn.type = 'button';
-      fitBtn.setAttribute('aria-label', 'Fit the graph in view');
       const zoomText = make('span', 'usa-nodes-zoom', '100%');
       tools.append(fitBtn, zoomText);
       const live = make('p', 'usa-sp-sr');
@@ -123,7 +144,7 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
         b.dataset.node = n.id;
         b.dataset.port = p;
         b.dataset.side = side;
-        b.setAttribute('aria-label', `${side === 'in' ? 'Input' : 'Output'} ${p} of ${n.title}`);
+        b.setAttribute('aria-label', fillText(side === 'in' ? words.input : words.output, { port: p, node: n.title }));
         const dot = make('span', 'usa-port-dot');
         dot.setAttribute('aria-hidden', 'true');
         b.append(dot, make('span', 'usa-port-name', p));
@@ -191,7 +212,7 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
           p.setAttribute('class', 'usa-wire');
           p.setAttribute('tabindex', '0');
           p.setAttribute('role', 'button');
-          p.setAttribute('aria-label', `Connection from ${titleOf(e.from)} ${e.out} to ${titleOf(e.to)} ${e.in}. Press Delete to remove.`);
+          p.setAttribute('aria-label', fillText(words.wire, { from: titleOf(e.from), out: e.out, to: titleOf(e.to), in: e.in }));
           p.dataset.key = k;
           svg.insertBefore(p, ghost);
           wireEls.set(k, p);
@@ -212,21 +233,21 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
       const tryConnect = (e: GraphEdge, announce = true): boolean => {
         const from = graph.nodes.find((n) => n.id === e.from);
         const to = graph.nodes.find((n) => n.id === e.to);
-        const reject = (reason: string, words: string) => {
+        const reject = (reason: string, text: string) => {
           this.emit('reject', { reason, from: e.from, to: e.to });
-          if (announce) say(words);
+          if (announce) say(text);
           const el = nodeEls.get(e.to);
           if (el && !this.reduced) el.animate?.([{ transform: el.style.transform + ' translateX(0)' }, { transform: el.style.transform + ' translateX(-5px)' }, { transform: el.style.transform + ' translateX(5px)' }, { transform: el.style.transform + ' translateX(0)' }], { duration: 260 });
           tick(this, [8, 40, 8]);
           return false;
         };
-        if (!from || !to || !from.outputs.includes(e.out) || !to.inputs.includes(e.in)) return reject('invalid', 'Those ports cannot be connected');
-        if (e.from === e.to) return reject('self', 'A node cannot connect to itself');
-        if (graph.edges.some((x) => edgeKey(x) === edgeKey(e))) return reject('duplicate', 'Already connected');
+        if (!from || !to || !from.outputs.includes(e.out) || !to.inputs.includes(e.in)) return reject('invalid', words.invalid);
+        if (e.from === e.to) return reject('self', words.self_);
+        if (graph.edges.some((x) => edgeKey(x) === edgeKey(e))) return reject('duplicate', words.duplicate);
         // an input takes one wire: the old one goes
         const replaced = graph.edges.find((x) => x.to === e.to && x.in === e.in) ?? null;
         const rest = graph.edges.filter((x) => x !== replaced);
-        if (makesCycle(rest, e.from, e.to)) return reject('cycle', 'That connection would make a loop');
+        if (makesCycle(rest, e.from, e.to)) return reject('cycle', words.loop);
         graph = { nodes: graph.nodes, edges: [...rest, { from: e.from, out: e.out, to: e.to, in: e.in }] };
         buildWires();
         const p = wireEls.get(edgeKey(e));
@@ -235,7 +256,7 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
           if (len) p.animate?.([{ strokeDasharray: `${len}`, strokeDashoffset: `${len}` }, { strokeDasharray: `${len}`, strokeDashoffset: '0' }], { duration: 360, easing: 'ease-out' });
         }
         tick(this, 8);
-        if (announce) say(`Connected ${from.title} ${e.out} to ${to.title} ${e.in}`);
+        if (announce) say(fillText(words.connected, { from: from.title, out: e.out, to: to.title, in: e.in }));
         this.emit('connect', { edge: { ...e }, replaced });
         write();
         return true;
@@ -245,7 +266,7 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
         if (!graph.edges.some((x) => edgeKey(x) === k)) return;
         graph = { nodes: graph.nodes, edges: graph.edges.filter((x) => edgeKey(x) !== k) };
         buildWires();
-        say(`Removed the connection from ${titleOf(e.from)} to ${titleOf(e.to)}`);
+        say(fillText(words.removed, { from: titleOf(e.from), to: titleOf(e.to) }));
         this.emit('disconnect', { edge: { ...e } });
         write();
       };
@@ -441,7 +462,7 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
         if (e.key === 'Escape' && pending) {
           e.preventDefault();
           clearPending();
-          say('Connection cancelled');
+          say(words.cancelled);
           return;
         }
         const head = t.closest?.('.usa-node-title');
@@ -499,12 +520,12 @@ export function defineNodeCanvas(tag = 'usa-node-canvas'): CustomElementConstruc
           pending = { node, port: name };
           port.toggleAttribute('data-pending', true);
           root.toggleAttribute('data-connecting', true);
-          say(`Connecting from ${titleOf(node)} ${name}. Choose an input, or press Escape.`);
+          say(fillText(words.connecting, { node: titleOf(node), port: name }));
         } else if (pending) {
           const p = pending;
           clearPending();
           tryConnect({ from: p.node, out: p.port, to: node, in: name });
-        } else say('Choose an output first, then this input');
+        } else say(words.pick);
       });
       this.listen(svg, 'dblclick', (e: MouseEvent) => {
         const k = (e.target as SVGPathElement).dataset?.key;

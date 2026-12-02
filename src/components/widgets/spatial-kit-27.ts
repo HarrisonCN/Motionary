@@ -634,7 +634,9 @@ export interface GraphEdge {
   in: string;
 }
 
-const safeId = (v: unknown): string => String(v ?? '').trim().replace(/[^\w-]/g, '').slice(0, 64);
+// letters and digits of any script (a port may be called 文本), `_` and `-`: never a quote, bracket or backslash, so an
+// id is always safe inside a quoted attribute selector
+const safeId = (v: unknown): string => String(v ?? '').trim().replace(/[^\p{L}\p{N}_-]/gu, '').slice(0, 64);
 const safeText = (v: unknown, max = 80): string => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
 /**
@@ -845,3 +847,13 @@ export function safeMediaUrl(src: string | null | undefined): string {
   if (p === 'data' && /^data:(image\/(png|jpe?g|gif|webp|avif|svg\+xml)|audio\/[\w.+-]+)[;,]/i.test(s)) return s;
   return '';
 }
+
+/* ------------------------------------------------------------------ words */
+
+/**
+ * Fills `{name}` slots in a phrase from `vars` (unknown slots stay as written), so a widget's spoken and shown phrases
+ * can be translated whole through a `*-label` attribute: `fillText('Moved {title} to {n}', { title: 'A', n: 2 })`.
+ * The result is plain text for `textContent` or an ARIA attribute, never HTML.
+ */
+export const fillText = (phrase: string, vars: Record<string, string | number>): string =>
+  String(phrase ?? '').replace(/\{(\w+)\}/g, (m, k: string) => (Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m));

@@ -2,7 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
-import { JOB_STATES, dropIndex, moveItem, queueSummary, type JobState } from './spatial-kit-27';
+import { JOB_STATES, dropIndex, fillText, moveItem, queueSummary, type JobState } from './spatial-kit-27';
 import css from './spatial-kit-27.css?raw';
 
 export interface QueueJob {
@@ -16,6 +16,7 @@ export interface QueueJob {
 }
 
 const STATE_TEXT: Record<JobState, string> = { queued: 'Queued', running: 'Running', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
+const STATE_KEYS: JobState[] = ['queued', 'running', 'done', 'failed', 'cancelled'];
 const cleanId = (v: unknown, i: number) => String(v ?? '').replace(/[^\w.:-]/g, '').slice(0, 64) || `job-${i + 1}`;
 
 /** Jobs from untrusted input: anything malformed is dropped or defaulted, never thrown. */
@@ -58,7 +59,10 @@ function cleanJobs(input: unknown): QueueJob[] {
  * added or removed. The header sums up the queue. Changes are announced politely; titles are only ever text.
  *
  * Attributes: `jobs` (JSON: [{ id, title, state, progress, detail }]; state is queued, running, done, failed or
- * cancelled), `label` (Generation queue), `haptics`.
+ * cancelled), `label` (Generation queue), `haptics`. Words, for another language: `states` (the five state names,
+ * comma-separated; Queued,Running,Done,Failed,Cancelled), `cancel-label`, `retry-label`, `remove-label`, `empty-label`
+ * (Nothing in the queue), `progress-label` (Overall progress), and the spoken phrases `move-label` (Move {title},
+ * position {n} of {total}), `moved-label` (Moved {title} to position {n} of {total}), `removed-label` ({title} removed).
  * Events: `usa:cancel`, `usa:retry`, `usa:remove` ({ id }), `usa:reorder` ({ order, id, from, to }),
  * `usa:change` ({ jobs }).
  * Properties: `jobs` (read and write). Methods: `addJob(job)`, `updateJob(id, patch)`, `removeJob(id)`.
@@ -73,7 +77,7 @@ export interface UsaGenerationQueueElement extends UsaElement {
 export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class GenerationQueue extends Base {
     static get observedAttributes(): string[] {
-      return ['jobs', 'label'];
+      return ['jobs', 'label', 'states', 'cancel-label', 'retry-label', 'remove-label', 'empty-label', 'progress-label', 'move-label', 'moved-label', 'removed-label'];
     }
     private _api: { get: () => QueueJob[]; set: (j: QueueJob[]) => void } | null = null;
     private _quiet = false;
@@ -101,20 +105,32 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
       super.changed(name);
     }
     mount(): void {
+      const names = this.str('states', '').split(',').map((w) => w.trim());
+      const stateText = Object.fromEntries(STATE_KEYS.map((k, i) => [k, names[i] || STATE_TEXT[k]])) as Record<JobState, string>;
+      const w = {
+        cancel: this.str('cancel-label', 'Cancel'),
+        retry: this.str('retry-label', 'Retry'),
+        remove: this.str('remove-label', 'Remove'),
+        empty: this.str('empty-label', 'Nothing in the queue'),
+        progress: this.str('progress-label', 'Overall progress'),
+        move: this.str('move-label', 'Move {title}, position {n} of {total}'),
+        moved: this.str('moved-label', 'Moved {title} to position {n} of {total}'),
+        removed: this.str('removed-label', '{title} removed'),
+      };
       const root = make('section', 'usa-sp usa-queue');
       root.setAttribute('aria-label', this.str('label', 'Generation queue'));
       const head = make('div', 'usa-queue-head');
       const summary = make('p', 'usa-queue-summary');
       const total = make('span', 'usa-queue-total');
       total.setAttribute('role', 'progressbar');
-      total.setAttribute('aria-label', 'Overall progress');
+      total.setAttribute('aria-label', w.progress);
       total.setAttribute('aria-valuemin', '0');
       total.setAttribute('aria-valuemax', '100');
       const totalFill = make('span', 'usa-queue-fill');
       total.append(totalFill);
       head.append(summary, total);
       const list = make('ol', 'usa-queue-list');
-      const empty = make('p', 'usa-queue-empty', 'Nothing in the queue');
+      const empty = make('p', 'usa-queue-empty', w.empty);
       const live = make('p', 'usa-sp-sr');
       live.setAttribute('aria-live', 'polite');
       root.append(head, list, empty, live);
@@ -169,21 +185,21 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
         r.title.textContent = j.title;
         r.detail.textContent = j.detail ?? '';
         r.detail.hidden = !j.detail;
-        r.badge.textContent = STATE_TEXT[j.state];
+        r.badge.textContent = stateText[j.state];
         const pct = j.state === 'done' ? 100 : j.state === 'running' ? Math.round((j.progress ?? 0) * 100) : 0;
         r.fill.style.transform = `scaleX(${pct / 100})`;
         r.bar.setAttribute('aria-valuenow', String(pct));
-        r.bar.setAttribute('aria-label', `${j.title} progress`);
+        r.bar.setAttribute('aria-label', `${j.title} · ${w.progress}`);
         r.bar.hidden = j.state !== 'running';
-        r.handle.setAttribute('aria-label', `Move ${j.title}, position ${i + 1} of ${jobs.length}`);
+        r.handle.setAttribute('aria-label', fillText(w.move, { title: j.title, n: i + 1, total: jobs.length }));
         const live = j.state === 'queued' || j.state === 'running';
-        r.act.textContent = live ? 'Cancel' : j.state === 'done' ? 'Remove' : 'Retry';
+        r.act.textContent = live ? w.cancel : j.state === 'done' ? w.remove : w.retry;
         r.act.dataset.action = live ? 'cancel' : j.state === 'done' ? 'remove' : 'retry';
         r.act.setAttribute('aria-label', `${r.act.textContent} ${j.title}`);
         r.extra.hidden = !(j.state === 'failed' || j.state === 'cancelled');
         r.extra.textContent = '×';
         r.extra.dataset.action = 'remove';
-        r.extra.setAttribute('aria-label', `Remove ${j.title}`);
+        r.extra.setAttribute('aria-label', `${w.remove} ${j.title}`);
         return r;
       };
 
@@ -214,8 +230,8 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
           if (list.children[i] !== r.li) list.insertBefore(r.li, list.children[i] ?? null);
         });
         const s = queueSummary(jobs);
-        const parts = (['running', 'queued', 'failed', 'done'] as JobState[]).filter((k) => s[k]).map((k) => `${s[k]} ${STATE_TEXT[k].toLowerCase()}`);
-        summary.textContent = parts.join(' · ') || 'Empty';
+        const parts = (['running', 'queued', 'failed', 'done'] as JobState[]).filter((k) => s[k]).map((k) => `${s[k]} ${stateText[k].toLowerCase()}`);
+        summary.textContent = parts.join(' · ') || w.empty;
         totalFill.style.transform = `scaleX(${s.progress})`;
         total.setAttribute('aria-valuenow', String(Math.round(s.progress * 100)));
         total.hidden = !jobs.length;
@@ -227,7 +243,7 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
         jobs = next;
         for (const j of jobs) {
           const was = prev.get(j.id);
-          if (was && was !== j.state && (j.state === 'done' || j.state === 'failed')) say(`${j.title}: ${STATE_TEXT[j.state]}`);
+          if (was && was !== j.state && (j.state === 'done' || j.state === 'failed')) say(`${j.title}: ${stateText[j.state]}`);
         }
         paint();
         write();
@@ -244,7 +260,7 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
         paint();
         write();
         const j = jobs[t];
-        say(`Moved ${j.title} to position ${t + 1} of ${jobs.length}`);
+        say(fillText(w.moved, { title: j.title, n: t + 1, total: jobs.length }));
         tick(this, 6);
         this.emit('reorder', { order: jobs.map((x) => x.id), id, from, to: t });
         if (focus) rows.get(id)?.handle.focus();
@@ -269,7 +285,7 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
           // keep focus in the list
           const next = jobs[Math.min(i, jobs.length - 1)];
           (next ? rows.get(next.id)?.handle : null)?.focus();
-          say(`${j.title} removed`);
+          say(fillText(w.removed, { title: j.title }));
         }
       });
       this.listen(list, 'keydown', (e: KeyboardEvent) => {
@@ -339,7 +355,7 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
           paint(false);
           write();
           const j = jobs[to];
-          say(`Moved ${j.title} to position ${to + 1} of ${jobs.length}`);
+          say(fillText(w.moved, { title: j.title, n: to + 1, total: jobs.length }));
           tick(this, 6);
           this.emit('reorder', { order: jobs.map((x) => x.id), id: d.id, from: d.from, to });
         }
@@ -348,6 +364,8 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
       this.listen(list, 'pointerup', end);
       this.listen(list, 'pointercancel', end);
       this.listen(list, 'lostpointercapture', end);
+      // the window losing focus mid-drag puts the row back where it was
+      this.listen(window, 'blur', () => drag && end({ pointerId: drag.pointer, type: 'blur', clientY: 0 } as PointerEvent));
 
       paint(false);
       this.onCleanup(() => {

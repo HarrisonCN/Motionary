@@ -17,8 +17,10 @@ import css from './spatial-kit-27.css?raw';
  * `duration` seconds. The tone arm is a slider (← → 5 s, Shift 30 s, Home / End) and every control is a real button.
  * Under reduced motion the platter does not visibly spin and the arm moves at once.
  *
- * Attributes: `src` (audio URL: http(s), blob:, relative or data:audio), `title`, `artist`, `cover` (image URL for the
- * record's label), `rpm` (33 or 45; 33), `duration` (seconds without `src`; 180), `label` (Record player), `haptics`.
+ * Attributes: `src` (audio URL: http(s), blob:, relative or data:audio), `track` (the track's name; not `title`, which
+ * would give the whole player a browser tooltip), `artist`, `cover` (image URL for the record's label), `rpm` (33 or 45;
+ * 33), `duration` (seconds without `src`; 180), `label` (Record player), `haptics`. Words, for another language:
+ * `start-label` (Start), `stop-label` (Stop), `speed-label` (Speed), `arm-label` (Tone arm: position in the side).
  * Colours: `--usa-deck-body`, `--usa-deck-label`.
  * Events: `usa:play`, `usa:pause`, `usa:seek` ({ time }), `usa:scratch` ({ rate }), `usa:end`.
  * Properties: `playing`, `currentTime` (read). Methods: `start()`, `stop()`, `seek(seconds)`.
@@ -34,7 +36,7 @@ export interface UsaTurntableElement extends UsaElement {
 export function defineTurntable(tag = 'usa-turntable'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class Turntable extends Base {
     static get observedAttributes(): string[] {
-      return ['src', 'title', 'artist', 'cover', 'rpm', 'duration', 'label'];
+      return ['src', 'track', 'artist', 'cover', 'rpm', 'duration', 'label', 'start-label', 'stop-label', 'speed-label', 'arm-label'];
     }
     private _api: { on: () => boolean; time: () => number; start: () => void; stop: () => void; seek: (t: number) => void } | null = null;
     get playing(): boolean {
@@ -55,8 +57,10 @@ export function defineTurntable(tag = 'usa-turntable'): CustomElementConstructor
     mount(): void {
       const src = safeMediaUrl(this.str('src'));
       const cover = safeMediaUrl(this.str('cover'));
-      const title = this.str('title', 'Untitled');
+      const title = this.str('track', 'Untitled');
       const artist = this.str('artist');
+      const startWord = this.str('start-label', 'Start');
+      const stopWord = this.str('stop-label', 'Stop');
       let rpm = this.num('rpm', 33) >= 40 ? 45 : 33.333;
 
       const root = make('div', 'usa-sp usa-deck');
@@ -79,7 +83,7 @@ export function defineTurntable(tag = 'usa-turntable'): CustomElementConstructor
       const arm = make('div', 'usa-deck-arm');
       arm.tabIndex = 0;
       arm.setAttribute('role', 'slider');
-      arm.setAttribute('aria-label', 'Tone arm: position in the side');
+      arm.setAttribute('aria-label', this.str('arm-label', 'Tone arm: position in the side'));
       arm.append(make('span', 'usa-deck-arm-rod'), make('span', 'usa-deck-arm-head'));
       const pivot = make('span', 'usa-deck-pivot');
       pivot.setAttribute('aria-hidden', 'true');
@@ -89,7 +93,7 @@ export function defineTurntable(tag = 'usa-turntable'): CustomElementConstructor
       power.type = 'button';
       const speeds = make('div', 'usa-deck-speeds');
       speeds.setAttribute('role', 'radiogroup');
-      speeds.setAttribute('aria-label', 'Speed');
+      speeds.setAttribute('aria-label', this.str('speed-label', 'Speed'));
       const speedBtns = [33, 45].map((s) => {
         const b = make('button', 'usa-deck-btn usa-deck-speed', String(s)) as HTMLButtonElement;
         b.type = 'button';
@@ -137,7 +141,7 @@ export function defineTurntable(tag = 'usa-turntable'): CustomElementConstructor
         arm.setAttribute('aria-valuetext', needle || motor ? `${clipTime(time, false)} of ${clipTime(duration, false)}` : `Resting, ${clipTime(time, false)} of ${clipTime(duration, false)}`);
         clock.textContent = `${clipTime(time, false)} / ${clipTime(duration, false)}`;
         root.style.setProperty('--progress', p.toFixed(4));
-        power.textContent = motor ? 'Stop' : 'Start';
+        power.textContent = motor ? stopWord : startWord;
         power.setAttribute('aria-pressed', String(motor));
         root.toggleAttribute('data-on', motor);
         speedBtns.forEach((b) => {

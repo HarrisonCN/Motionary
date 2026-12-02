@@ -19,7 +19,9 @@ const SVG = 'http://www.w3.org/2000/svg';
  *
  * Attributes: `duration` (seconds; read from the media when linked; 30), `start`, `end` (seconds), `min` (shortest
  * range; 0.5), `peaks` (waveform heights 0–1, comma-separated; a generated wave otherwise), `for` (id of a media
- * element), `loop`, `label` (Clip), `haptics`.
+ * element), `loop`, `label` (Clip), `haptics`. Words, for another language: `start-label` (Start), `end-label` (End),
+ * `playhead-label` (Playhead), `play-label` (Play the selection), `pause-label` (Pause), `zoom-in-label` (Zoom in),
+ * `zoom-out-label` (Zoom out).
  * Events: `usa:input` ({ start, end }) while trimming, `usa:trim` ({ start, end }) when a trim is let go,
  * `usa:seek` ({ time }), `usa:play`, `usa:pause`.
  * Properties: `start`, `end` (read and write), `duration`, `currentTime` (read). Methods: `play()`, `pause()`,
@@ -47,7 +49,7 @@ interface Api {
 export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class ClipTrimmer extends Base {
     static get observedAttributes(): string[] {
-      return ['duration', 'start', 'end', 'min', 'peaks', 'for', 'loop', 'label'];
+      return ['duration', 'start', 'end', 'min', 'peaks', 'for', 'loop', 'label', 'start-label', 'end-label', 'playhead-label', 'play-label', 'pause-label', 'zoom-in-label', 'zoom-out-label'];
     }
     private _api: Api | null = null;
     private _quiet = false;
@@ -89,6 +91,15 @@ export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstr
       const min = Math.max(0.05, this.num('min', 0.5));
       const loop = this.flag('loop');
       const label = this.str('label', 'Clip');
+      const words = {
+        start: this.str('start-label', 'Start'),
+        end: this.str('end-label', 'End'),
+        playhead: this.str('playhead-label', 'Playhead'),
+        play: this.str('play-label', 'Play the selection'),
+        pause: this.str('pause-label', 'Pause'),
+        zoomIn: this.str('zoom-in-label', 'Zoom in'),
+        zoomOut: this.str('zoom-out-label', 'Zoom out'),
+      };
       const linked = this.str('for') ? document.getElementById(this.str('for')) : null;
       const media = linked && 'play' in linked && 'currentTime' in linked ? (linked as HTMLMediaElement) : null;
 
@@ -105,8 +116,8 @@ export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstr
       const zoomOut = make('button', 'usa-trim-zoom', '−') as HTMLButtonElement;
       const zoomIn = make('button', 'usa-trim-zoom', '+') as HTMLButtonElement;
       zoomOut.type = zoomIn.type = 'button';
-      zoomOut.setAttribute('aria-label', 'Zoom out');
-      zoomIn.setAttribute('aria-label', 'Zoom in');
+      zoomOut.setAttribute('aria-label', words.zoomOut);
+      zoomIn.setAttribute('aria-label', words.zoomIn);
       bar.append(playBtn, read, zoomOut, zoomIn);
       const track = make('div', 'usa-trim-track');
       const svg = document.createElementNS(SVG, 'svg');
@@ -132,7 +143,7 @@ export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstr
       hStart.dataset.edge = 'start';
       hEnd.dataset.edge = 'end';
       const head = make('div', 'usa-trim-head');
-      for (const [el, name] of [[hStart, 'Start'], [hEnd, 'End'], [head, 'Playhead']] as const) {
+      for (const [el, name] of [[hStart, words.start], [hEnd, words.end], [head, words.playhead]] as const) {
         el.tabIndex = 0;
         el.setAttribute('role', 'slider');
         el.setAttribute('aria-label', name);
@@ -186,16 +197,16 @@ export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstr
         hEnd.hidden = b < -2 || b > 102;
         head.hidden = pct(time) < 0 || pct(time) > 100;
         read.textContent = `${clipTime(range.start)} – ${clipTime(range.end)} · ${clipTime(range.end - range.start)}`;
-        const aria = (el: HTMLElement, v: number, lo: number, hi: number, words: string) => {
+        const aria = (el: HTMLElement, v: number, lo: number, hi: number, text: string) => {
           el.setAttribute('aria-valuemin', lo.toFixed(1));
           el.setAttribute('aria-valuemax', hi.toFixed(1));
           el.setAttribute('aria-valuenow', v.toFixed(1));
-          el.setAttribute('aria-valuetext', words);
+          el.setAttribute('aria-valuetext', text);
         };
         aria(hStart, range.start, 0, range.end - min, `${clipTime(range.start)}`);
         aria(hEnd, range.end, range.start + min, duration, `${clipTime(range.end)}`);
         aria(head, time, 0, duration, clipTime(time));
-        playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play the selection');
+        playBtn.setAttribute('aria-label', playing ? words.pause : words.play);
         root.toggleAttribute('data-playing', playing);
       };
       const commit = (emit: boolean) => {

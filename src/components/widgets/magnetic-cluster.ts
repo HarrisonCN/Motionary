@@ -258,6 +258,8 @@ export function defineMagneticCluster(tag = 'usa-magnetic-cluster'): CustomEleme
         this.listen(chip, 'lostpointercapture', (e: PointerEvent) => release(e, true));
       });
       this.listen(field, 'pointerup', (e: PointerEvent) => release(e, false));
+      // the window losing focus mid-drag (alt-tab, a dialog) drops the chip where it is
+      this.listen(window, 'blur', () => grab && release({ pointerId: grab.id } as PointerEvent, true));
 
       // roving focus between chips
       this.listen(field, 'keydown', (e: KeyboardEvent) => {

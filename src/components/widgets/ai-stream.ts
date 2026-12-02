@@ -18,7 +18,10 @@ const TAGS: Record<Inline['kind'], string> = { text: 'span', code: 'code', stron
  * motion words appear without easing.
  *
  * Text already inside the element is shown as a finished answer.
- * Attributes: `speed` (words per second at a steady pace, 5–200; 40), `label` (Assistant response).
+ * Attributes: `speed` (words per second at a steady pace, 5–200; 40), `label` (Assistant response), and the words it
+ * shows or speaks: `thinking-label` (Thinking), `stop-label` (Stop), `copy-label` (Copy), `copied-label` (Copied),
+ * `retry-label` (Retry), `stopped-label` (Stopped), `done-label` (Response complete), `error-label` (The response could
+ * not be completed.).
  * Events: `usa:state` ({ state }), `usa:done` ({ text }), `usa:stop` ({ text }), `usa:copy` ({ text }), `usa:retry`.
  * Properties: `state`, `text` (read). Methods: `start()`, `push(chunk)`, `finish()`, `fail(message?)`, `stop()`,
  * `reset()`.
@@ -49,7 +52,7 @@ interface Api {
 export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class AiStream extends Base {
     static get observedAttributes(): string[] {
-      return ['label', 'speed'];
+      return ['label', 'speed', 'thinking-label', 'stop-label', 'copy-label', 'copied-label', 'retry-label', 'stopped-label', 'done-label', 'error-label'];
     }
     private _api: Api | null = null;
     changed(name: string): void {
@@ -87,13 +90,23 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
       const initial = (this.textContent ?? '').trim();
       kept.append(...this.childNodes);
 
+      const t = {
+        thinking: this.str('thinking-label', 'Thinking'),
+        stop: this.str('stop-label', 'Stop'),
+        copy: this.str('copy-label', 'Copy'),
+        copied: this.str('copied-label', 'Copied'),
+        retry: this.str('retry-label', 'Retry'),
+        stopped: this.str('stopped-label', 'Stopped'),
+        done: this.str('done-label', 'Response complete'),
+        error: this.str('error-label', 'The response could not be completed.'),
+      };
       const root = make('section', 'usa-sp usa-ai');
       root.setAttribute('aria-label', this.str('label', 'Assistant response'));
       const thinking = make('div', 'usa-ai-thinking');
       const dots = make('span', 'usa-ai-dots');
       dots.setAttribute('aria-hidden', 'true');
       dots.append(make('i'), make('i'), make('i'));
-      const thinkText = make('span', 'usa-ai-think-text', 'Thinking');
+      const thinkText = make('span', 'usa-ai-think-text', t.thinking);
       const clock = make('span', 'usa-ai-clock');
       thinking.append(dots, thinkText, clock);
       const body = make('div', 'usa-ai-body');
@@ -102,12 +115,11 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
       const error = make('p', 'usa-ai-error');
       error.setAttribute('role', 'alert');
       const bar = make('div', 'usa-ai-bar');
-      const stopBtn = make('button', 'usa-ai-btn usa-ai-stop', 'Stop') as HTMLButtonElement;
-      const copyBtn = make('button', 'usa-ai-btn usa-ai-copy', 'Copy') as HTMLButtonElement;
-      const retryBtn = make('button', 'usa-ai-btn usa-ai-retry', 'Retry') as HTMLButtonElement;
+      const stopBtn = make('button', 'usa-ai-btn usa-ai-stop', t.stop) as HTMLButtonElement;
+      const copyBtn = make('button', 'usa-ai-btn usa-ai-copy', t.copy) as HTMLButtonElement;
+      const retryBtn = make('button', 'usa-ai-btn usa-ai-retry', t.retry) as HTMLButtonElement;
       for (const b of [stopBtn, copyBtn, retryBtn]) b.type = 'button';
-      stopBtn.setAttribute('aria-label', 'Stop generating');
-      bar.append(stopBtn, copyBtn, retryBtn);
+            bar.append(stopBtn, copyBtn, retryBtn);
       const live = make('p', 'usa-sp-sr');
       live.setAttribute('aria-live', 'polite');
       root.append(thinking, body, error, bar, live);
@@ -195,7 +207,7 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
         render();
         announce(true);
         setState('done');
-        say('Response complete');
+        say(t.done);
         this.emit('done', { text: received });
       };
 
@@ -249,7 +261,7 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
           thinkStart = performance.now();
           clock.textContent = '0s';
           setState('thinking');
-          say('Thinking');
+          say(t.thinking);
           go();
         },
         append: (chunk) => {
@@ -281,7 +293,7 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
           halt();
           shown = received.length;
           render();
-          error.textContent = String(message ?? '').trim() || 'The response could not be completed.';
+          error.textContent = String(message ?? '').trim() || t.error;
           setState('error');
         },
         stop: () => {
@@ -292,7 +304,7 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
           render();
           announce(true);
           setState('stopped');
-          say('Stopped');
+          say(t.stopped);
           this.emit('stop', { text: received });
         },
         pace: (n) => {
@@ -323,10 +335,10 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
         } catch {
           ok = false;
         }
-        copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
+        copyBtn.textContent = ok ? t.copied : `${t.copy} ✕`;
         say(copyBtn.textContent);
         clearTimeout(copiedTimer);
-        copiedTimer = window.setTimeout(() => (copyBtn.textContent = 'Copy'), 1600);
+        copiedTimer = window.setTimeout(() => (copyBtn.textContent = t.copy), 1600);
         if (ok) this.emit('copy', { text });
       });
 

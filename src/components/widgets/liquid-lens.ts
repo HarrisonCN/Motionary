@@ -241,6 +241,7 @@ export function defineLiquidLens(tag = 'usa-liquid-lens'): CustomElementConstruc
       this.listen(drop, 'pointerup', drop2);
       this.listen(drop, 'pointercancel', drop2);
       this.listen(drop, 'lostpointercapture', drop2);
+      this.listen(window, 'blur', () => drag && drop2({ pointerId: drag.id } as PointerEvent));
       if (follow)
         this.listen(root, 'pointermove', (e: PointerEvent) => {
           if (drag || e.pointerType !== 'mouse') return;

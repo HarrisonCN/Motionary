@@ -150,6 +150,11 @@ export function defineSoftbodyPanel(tag = 'usa-softbody-panel'): CustomElementCo
         const r = root.getBoundingClientRect();
         return { x: e.clientX - r.left, y: e.clientY - r.top };
       };
+      // a link, button or field inside the panel (not one round it)
+      const control = (t: EventTarget | null) => {
+        const hit = t instanceof Element ? t.closest('a,button,input,select,textarea,label,[tabindex]') : null;
+        return !!hit && root.contains(hit);
+      };
       this.listen(root, 'pointerdown', (e: PointerEvent) => {
         if (pull || (e.pointerType === 'mouse' && e.button !== 0)) return;
         layout();
@@ -157,9 +162,11 @@ export function defineSoftbodyPanel(tag = 'usa-softbody-panel'): CustomElementCo
         const edge = Math.min(p.x, p.y, W - p.x, H - p.y);
         if (edge > grip) {
           // a press in the middle squashes it a little; the content still gets the press
-          if (!(e.target as Element).closest('a,button,input,select,textarea,label,[tabindex]')) poke(0.6);
+          if (!control(e.target)) poke(0.6);
           return;
         }
+        // a link or button in the edge band keeps its press
+        if (control(e.target)) return;
         const g = grabWeights(rest, p.x, p.y, 0.16);
         pull = { id: e.pointerId, index: g.index, weights: g.weights, x0: p.x, y0: p.y, to: rest.map((q, i) => ({ x: pos[i * 2] ?? q.x, y: pos[i * 2 + 1] ?? q.y })), dist: 0 };
         try {
@@ -199,6 +206,7 @@ export function defineSoftbodyPanel(tag = 'usa-softbody-panel'): CustomElementCo
       this.listen(root, 'pointerup', release);
       this.listen(root, 'pointercancel', release);
       this.listen(root, 'lostpointercapture', release);
+      this.listen(window, 'blur', () => pull && release({ pointerId: pull.id } as PointerEvent));
 
       layout();
       this.inView((on) => {

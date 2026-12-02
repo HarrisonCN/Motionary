@@ -13,6 +13,7 @@ import { components as guanmo } from './catalog/guanmo.js';
 import { components as guanmoMore } from './catalog/guanmo-more.js';
 import { components as deskToys } from './catalog/desk-toys.js';
 import { components as retroGadgets } from './catalog/retro-gadgets.js';
+import { components as spatialMaterial } from './catalog/spatial-material.js';
 import { components as yuidot } from './catalog/yuidot.js';
 import { components as snap } from './catalog/snap.js';
 import { components as force } from './catalog/force.js';
@@ -40,8 +41,8 @@ const GLYPHS = { carousel: '🎠', 'tab-bar': '⇆', disclosure: '▾', stories:
 
 const svelte = (esm, html) => `<script>\n  ${esm.split('\n/*')[0].trim().replace(/\n/g, '\n  ')}\n</script>\n\n${html}`;
 
-/** The 17.4–17.17 release catalogs, newest first (each is also a tab of the home page Collections). */
-export const RELEASE_COMPONENTS = [...retroGadgets, ...deskToys, ...yuidot, ...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
+/** The 17.4–17.27 release catalogs, newest first (each is also a tab of the home page Collections). */
+export const RELEASE_COMPONENTS = [...spatialMaterial, ...retroGadgets, ...deskToys, ...yuidot, ...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
 
 export const COMPONENT_ITEMS = [...widgets, ...instruments, ...RELEASE_COMPONENTS].map((c) => {
   const s = componentSnippets(c);

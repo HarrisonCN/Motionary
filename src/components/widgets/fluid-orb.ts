@@ -25,7 +25,8 @@ let seq = 0;
  * the orb holds still and only its colour and the text change.
  *
  * Attributes: `state` (idle, listening, thinking, speaking, error), `level` (0–1), `toggle`, `pressed`, `label`
- * (Assistant), `size` (px, 80–360; 160), `haptics`.
+ * (Assistant), `size` (px, 80–360; 160), `states` (the words for the five states, comma-separated, for another
+ * language; Ready,Listening,Thinking,Speaking,Something went wrong), `haptics`.
  * Events: `usa:press` ({ pressed, state }).
  * Properties: `state`, `level`, `pressed` (read and write, no re-render).
  */
@@ -38,7 +39,7 @@ export interface UsaFluidOrbElement extends UsaElement {
 export function defineFluidOrb(tag = 'usa-fluid-orb'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class FluidOrb extends Base {
     static get observedAttributes(): string[] {
-      return ['state', 'level', 'toggle', 'pressed', 'label', 'size'];
+      return ['state', 'level', 'toggle', 'pressed', 'label', 'size', 'states'];
     }
     private _api: { state: (s: string) => void; level: (l: number) => void; press: (p: boolean) => void } | null = null;
     private _level = 0;
@@ -77,6 +78,8 @@ export function defineFluidOrb(tag = 'usa-fluid-orb'): CustomElementConstructor 
       const size = Math.min(360, Math.max(80, this.num('size', 160)));
       const toggle = this.flag('toggle');
       const label = this.str('label', 'Assistant');
+      const names = this.str('states', '').split(',').map((w) => w.trim());
+      const words = Object.fromEntries(ORB_STATES.map((k, i) => [k, names[i] || WORDS[k]])) as Record<OrbState, string>;
       this._level = Math.max(0, Math.min(1, this.num('level', 0)));
 
       const root = make('div', 'usa-sp usa-orb');
@@ -127,8 +130,8 @@ export function defineFluidOrb(tag = 'usa-fluid-orb'): CustomElementConstructor 
       let visible = false;
 
       const name = () => {
-        btn.setAttribute('aria-label', `${label}: ${WORDS[state]}`);
-        status.textContent = WORDS[state];
+        btn.setAttribute('aria-label', `${label}: ${words[state]}`);
+        status.textContent = words[state];
         root.dataset.state = state;
       };
       const press = (p: boolean) => {
@@ -195,12 +198,17 @@ export function defineFluidOrb(tag = 'usa-fluid-orb'): CustomElementConstructor 
           if (!api?.createOrb) throw new Error('[motionary] the spatial-instruments runtime module is older than 17.27; update motionary/runtime');
           view = api.createOrb(canvas);
           root.dataset.renderer = 'webgl';
+          this.dataset.renderer = 'webgl';
         } catch {
           view = null;
           root.dataset.renderer = 'svg';
+          this.dataset.renderer = 'svg';
         }
       };
-      if (!hasModule('spatial-instruments')) root.dataset.renderer = 'svg';
+      if (!hasModule('spatial-instruments')) {
+        root.dataset.renderer = 'svg';
+        this.dataset.renderer = 'svg';
+      }
       const resize = () => {
         const r = btn.getBoundingClientRect();
         view?.resize(r.width || size, r.height || size);
@@ -210,12 +218,14 @@ export function defineFluidOrb(tag = 'usa-fluid-orb'): CustomElementConstructor 
         e.preventDefault();
         lost = true;
         root.dataset.renderer = 'svg';
+        this.dataset.renderer = 'svg';
         draw();
       });
       this.listen(canvas, 'webglcontextrestored', () => {
         if (!view) return;
         lost = false;
         root.dataset.renderer = 'webgl';
+        this.dataset.renderer = 'webgl';
         resize();
         draw();
       });

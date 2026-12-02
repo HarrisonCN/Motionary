@@ -6,7 +6,7 @@ import { createSpring } from '../physics/spring';
 import { flingVelocity } from '../effects/cursor';
 import { hasModule, runtimeModule } from './runtime-link';
 import type { SpatialInstrumentsApi, StageModel, StageView } from '../../runtime/spatial-instruments';
-import { MATERIALS, materialOf, mixMaterial, type Material } from './spatial-kit-27';
+import { MATERIALS, fillText, materialOf, mixMaterial, type Material } from './spatial-kit-27';
 import css from './spatial-kit-27.css?raw';
 
 const MODELS: readonly StageModel[] = ['vessel', 'puck', 'knob'];
@@ -25,8 +25,10 @@ const deg = (r: number) => Math.round(((((r * 180) / Math.PI) % 360) + 360) % 36
  *
  * Keys on the viewer: ← → turn, ↑ ↓ tilt, + − zoom, 0 reset. The swatches are a radio group (arrow keys).
  * Attributes: `model` (vessel, puck, knob), `material` (brushed, anodized, ceramic, silicone, pearl, glass),
- * `materials` (which swatches to offer, comma-separated; all), `spin` (turn slowly while idle), `label` (Product),
- * `haptics`.
+ * `materials` (which swatches to offer, comma-separated ids or `id:Name` pairs to rename them; all), `spin` (turn
+ * slowly while idle), `label` (Product), `haptics`. Words, for another language: `material-label` (Material),
+ * `viewer-label` (3D viewer), `hint-label` ({material}. Turned {deg} degrees, zoom {zoom} times. Arrow keys turn and
+ * tilt, plus and minus zoom, 0 resets.).
  * Events: `usa:material` ({ material, name }), `usa:rotate` ({ yaw, pitch } in degrees, at rest), `usa:zoom` ({ zoom }).
  * Properties: `material` (read and write), `yaw` (read, degrees). Methods: `turnTo(deg)`, `zoomTo(z)`, `reset()`.
  */
@@ -41,7 +43,7 @@ export interface UsaProductStageElement extends UsaElement {
 export function defineProductStage(tag = 'usa-product-stage'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class ProductStage extends Base {
     static get observedAttributes(): string[] {
-      return ['model', 'material', 'materials', 'spin', 'label'];
+      return ['model', 'material', 'materials', 'spin', 'label', 'material-label', 'viewer-label', 'hint-label'];
     }
     private _api: {
       material: () => string;
@@ -81,20 +83,30 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
     }
     mount(): void {
       const model = (MODELS as readonly string[]).includes(this.str('model')) ? (this.str('model') as StageModel) : 'vessel';
+      // `id` or `id:Name` pairs: the name replaces the built-in one (for another language); text only
+      const names = new Map<string, string>();
       const offered = this.str('materials')
         .split(',')
-        .map((s) => s.trim().toLowerCase())
+        .map((s) => {
+          const [id, ...rest] = s.split(':');
+          const key = id.trim().toLowerCase();
+          const nm = rest.join(':').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40);
+          if (nm) names.set(key, nm);
+          return key;
+        })
         .filter((id) => MATERIALS.some((m) => m.id === id));
-      const mats = offered.length ? MATERIALS.filter((m) => offered.includes(m.id)) : [...MATERIALS];
+      const named = (m: Material): Material => (names.has(m.id) ? { ...m, name: names.get(m.id) as string } : m);
+      const mats = (offered.length ? MATERIALS.filter((m) => offered.includes(m.id)) : [...MATERIALS]).map(named);
       const label = this.str('label', 'Product');
       const spin = this.flag('spin');
+      const hintWords = this.str('hint-label', '{material}. Turned {deg} degrees, zoom {zoom} times. Arrow keys turn and tilt, plus and minus zoom, 0 resets.');
 
       const root = make('div', 'usa-sp usa-stage');
       root.dataset.model = model;
       const view = make('div', 'usa-stage-view');
       view.tabIndex = 0;
       view.setAttribute('role', 'group');
-      view.setAttribute('aria-roledescription', '3D viewer');
+      view.setAttribute('aria-roledescription', this.str('viewer-label', '3D viewer'));
       view.setAttribute('aria-label', label);
       const canvas = make('canvas', 'usa-stage-canvas') as HTMLCanvasElement;
       canvas.setAttribute('aria-hidden', 'true');
@@ -109,7 +121,7 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
       name.setAttribute('aria-live', 'polite');
       const swatches = make('div', 'usa-stage-swatches');
       swatches.setAttribute('role', 'radiogroup');
-      swatches.setAttribute('aria-label', 'Material');
+      swatches.setAttribute('aria-label', this.str('material-label', 'Material'));
       const buttons = mats.map((m) => {
         const b = make('button', 'usa-stage-swatch') as HTMLButtonElement;
         b.type = 'button';
@@ -125,8 +137,8 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
       this.append(root);
 
       // ----- state
-      let current: Material = materialOf(this.str('material'));
-      if (!mats.includes(current)) current = mats[0];
+      const want = materialOf(this.str('material')).id;
+      let current: Material = mats.find((m) => m.id === want) ?? mats[0];
       let shown: Material = current;
       let from: Material = current;
       let yaw = 0.5;
@@ -178,7 +190,7 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
         root.dataset.material = current.id;
       };
       const describe = () => {
-        hint.textContent = `${current.name}. Turned ${deg(yaw)} degrees, zoom ${zoom.toFixed(1)} times. Arrow keys turn and tilt, plus and minus zoom, 0 resets.`;
+        hint.textContent = fillText(hintWords, { material: current.name, deg: deg(yaw), zoom: zoom.toFixed(1) });
       };
 
       // ----- springs
@@ -270,16 +282,22 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
           if (!api?.createStage) throw new Error('[motionary] the spatial-instruments runtime module is older than 17.27; update motionary/runtime');
           stage = api.createStage(canvas, model);
           root.dataset.renderer = 'webgl';
+          this.dataset.renderer = 'webgl';
         } catch {
           stage = null;
           root.dataset.renderer = 'css';
+          this.dataset.renderer = 'css';
         }
       };
-      if (!hasModule('spatial-instruments')) root.dataset.renderer = 'css';
+      if (!hasModule('spatial-instruments')) {
+        root.dataset.renderer = 'css';
+        this.dataset.renderer = 'css';
+      }
       this.listen(canvas, 'webglcontextlost', (e: Event) => {
         e.preventDefault();
         lost = true;
         root.dataset.renderer = 'css';
+        this.dataset.renderer = 'css';
         invalidate();
       });
       this.listen(canvas, 'webglcontextrestored', () => {
@@ -287,6 +305,7 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
         lost = false;
         stage.restore();
         root.dataset.renderer = 'webgl';
+        this.dataset.renderer = 'webgl';
         size();
       });
 

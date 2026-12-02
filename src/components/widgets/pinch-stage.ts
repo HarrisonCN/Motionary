@@ -243,6 +243,8 @@ export function definePinchStage(tag = 'usa-pinch-stage'): CustomElementConstruc
       this.listen(root, 'pointerup', (e: PointerEvent) => end(e, false));
       this.listen(root, 'pointercancel', (e: PointerEvent) => end(e, true));
       this.listen(root, 'lostpointercapture', (e: PointerEvent) => end(e, pointers.size > 1));
+      // the window losing focus mid-gesture ends it where it is, as a cancel
+      this.listen(window, 'blur', () => [...pointers.keys()].forEach((pointerId) => end({ pointerId } as PointerEvent, true)));
       this.listen(root, 'click', (e: MouseEvent) => {
         // the click that ends a pan does not reach the content
         if (root.hasAttribute('data-just-moved')) {
