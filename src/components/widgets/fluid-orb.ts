@@ -192,7 +192,7 @@ export function defineFluidOrb(tag = 'usa-fluid-orb'): CustomElementConstructor 
         if (view || root.dataset.renderer === 'svg' || !hasModule('spatial-instruments')) return;
         const api = runtimeModule<SpatialInstrumentsApi>(this, 'spatial-instruments');
         try {
-          if (!api?.createOrb) throw new Error('old runtime');
+          if (!api?.createOrb) throw new Error('[motionary] the spatial-instruments runtime module is older than 17.27; update motionary/runtime');
           view = api.createOrb(canvas);
           root.dataset.renderer = 'webgl';
         } catch {

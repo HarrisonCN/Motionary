@@ -43,14 +43,20 @@ interface Api {
   fail: (m?: string) => void;
   stop: () => void;
   reset: () => void;
+  pace: (n: number) => void;
 }
 
 export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class AiStream extends Base {
     static get observedAttributes(): string[] {
-      return ['label'];
+      return ['label', 'speed'];
     }
     private _api: Api | null = null;
+    changed(name: string): void {
+      // the pace can change mid-answer without losing it
+      if (name === 'speed' && this._api) return void this._api.pace(this.num('speed', 40));
+      super.changed(name);
+    }
     get state(): AiStreamState {
       return this._api?.state() ?? 'idle';
     }
@@ -114,7 +120,7 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
       let finishing = false;
       let thinkStart = 0;
       let spoken = 0;
-      const speed = Math.min(200, Math.max(5, this.num('speed', 40)));
+      let speed = Math.min(200, Math.max(5, this.num('speed', 40)));
 
       // ----- incremental rendering: only new text is added, so words already in place never restart their easing
       let rendered: Inline[] = [];
@@ -288,6 +294,9 @@ export function defineAiStream(tag = 'usa-ai-stream'): CustomElementConstructor 
           setState('stopped');
           say('Stopped');
           this.emit('stop', { text: received });
+        },
+        pace: (n) => {
+          speed = Math.min(200, Math.max(5, Number.isFinite(n) ? n : 40));
         },
         reset: () => {
           halt();

@@ -259,7 +259,8 @@ export function defineGenerationQueue(tag = 'usa-generation-queue'): CustomEleme
         if (!j) return;
         const action = b.dataset.action;
         // the events can be cancelled to keep the queue as it is
-        if (!this.emit(action as string, { id })) return;
+        const go = action === 'cancel' ? this.emit('cancel', { id }) : action === 'retry' ? this.emit('retry', { id }) : this.emit('remove', { id });
+        if (!go) return;
         if (action === 'cancel') set(jobs.map((x) => (x.id === id ? { ...x, state: 'cancelled' as JobState } : x)));
         else if (action === 'retry') set(jobs.map((x) => (x.id === id ? { ...x, state: 'queued' as JobState, progress: 0 } : x)));
         else if (action === 'remove') {

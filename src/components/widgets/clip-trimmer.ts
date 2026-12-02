@@ -206,7 +206,7 @@ export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstr
         } finally {
           this._quiet = false;
         }
-        if (emit) this.emit('trim', { ...range });
+        if (emit) this.emit('trim', { start: range.start, end: range.end });
       };
       const setRange = (s: number, e: number, moving: 'start' | 'end' | 'both', emitInput: boolean) => {
         const next = trimRange(s, e, duration, min, moving);
@@ -214,7 +214,7 @@ export function defineClipTrimmer(tag = 'usa-clip-trimmer'): CustomElementConstr
         range = next;
         if (time < range.start || time > range.end) time = moving === 'end' ? range.end : range.start;
         paint();
-        if (emitInput) this.emit('input', { ...range });
+        if (emitInput) this.emit('input', { start: range.start, end: range.end });
       };
       // keep a dragged edge in view when zoomed in
       const follow = (t: number) => {

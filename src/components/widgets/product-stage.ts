@@ -267,7 +267,7 @@ export function defineProductStage(tag = 'usa-product-stage'): CustomElementCons
         if (stage || root.dataset.renderer === 'css' || !hasModule('spatial-instruments')) return;
         const api = runtimeModule<SpatialInstrumentsApi>(this, 'spatial-instruments');
         try {
-          if (!api?.createStage) throw new Error('old runtime');
+          if (!api?.createStage) throw new Error('[motionary] the spatial-instruments runtime module is older than 17.27; update motionary/runtime');
           stage = api.createStage(canvas, model);
           root.dataset.renderer = 'webgl';
         } catch {

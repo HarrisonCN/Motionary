@@ -64,7 +64,15 @@ function lensMap(px: number, zoom: number): string {
 export function defineLiquidLens(tag = 'usa-liquid-lens'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class LiquidLens extends Base {
     static get observedAttributes(): string[] {
-      return ['zoom', 'size', 'follow', 'aberration', 'label'];
+      return ['zoom', 'size', 'follow', 'aberration', 'label', 'x', 'y'];
+    }
+    changed(name: string): void {
+      // x / y move the drop; they do not rebuild it
+      if ((name === 'x' || name === 'y') && this._api) {
+        const at = this._api.at();
+        return void this._api.move(this.num('x', at.x), this.num('y', at.y));
+      }
+      super.changed(name);
     }
     private _api: { at: () => { x: number; y: number }; move: (x: number, y: number) => void } | null = null;
     get x(): number {
