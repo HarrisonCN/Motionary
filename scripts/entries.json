@@ -1587,6 +1587,175 @@
  },
  {
   "kind": "widget",
+  "name": "magnetic-cluster",
+  "entry": "motionary/widgets/magnetic-cluster",
+  "src": "src/entries/widgets/magnetic-cluster.ts",
+  "tag": "usa-magnetic-cluster",
+  "define": "defineMagneticCluster",
+  "types": [
+   "UsaMagneticClusterElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/magnetic-cluster"
+ },
+ {
+  "kind": "widget",
+  "name": "pinch-stage",
+  "entry": "motionary/widgets/pinch-stage",
+  "src": "src/entries/widgets/pinch-stage.ts",
+  "tag": "usa-pinch-stage",
+  "define": "definePinchStage",
+  "types": [
+   "UsaPinchStageElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pinch-stage"
+ },
+ {
+  "kind": "widget",
+  "name": "softbody-panel",
+  "entry": "motionary/widgets/softbody-panel",
+  "src": "src/entries/widgets/softbody-panel.ts",
+  "tag": "usa-softbody-panel",
+  "define": "defineSoftbodyPanel",
+  "types": [
+   "UsaSoftbodyPanelElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/softbody-panel"
+ },
+ {
+  "kind": "widget",
+  "name": "liquid-lens",
+  "entry": "motionary/widgets/liquid-lens",
+  "src": "src/entries/widgets/liquid-lens.ts",
+  "tag": "usa-liquid-lens",
+  "define": "defineLiquidLens",
+  "types": [
+   "UsaLiquidLensElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/liquid-lens"
+ },
+ {
+  "kind": "widget",
+  "name": "iridescent-surface",
+  "entry": "motionary/widgets/iridescent-surface",
+  "src": "src/entries/widgets/iridescent-surface.ts",
+  "tag": "usa-iridescent-surface",
+  "define": "defineIridescentSurface",
+  "types": [
+   "UsaIridescentSurfaceElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/iridescent-surface"
+ },
+ {
+  "kind": "widget",
+  "name": "product-stage",
+  "entry": "motionary/widgets/product-stage",
+  "src": "src/entries/widgets/product-stage.ts",
+  "tag": "usa-product-stage",
+  "define": "defineProductStage",
+  "types": [
+   "UsaProductStageElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/product-stage"
+ },
+ {
+  "kind": "widget",
+  "name": "fluid-orb",
+  "entry": "motionary/widgets/fluid-orb",
+  "src": "src/entries/widgets/fluid-orb.ts",
+  "tag": "usa-fluid-orb",
+  "define": "defineFluidOrb",
+  "types": [
+   "UsaFluidOrbElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fluid-orb"
+ },
+ {
+  "kind": "widget",
+  "name": "ai-stream",
+  "entry": "motionary/widgets/ai-stream",
+  "src": "src/entries/widgets/ai-stream.ts",
+  "tag": "usa-ai-stream",
+  "define": "defineAiStream",
+  "types": [
+   "UsaAiStreamElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/ai-stream"
+ },
+ {
+  "kind": "widget",
+  "name": "generation-queue",
+  "entry": "motionary/widgets/generation-queue",
+  "src": "src/entries/widgets/generation-queue.ts",
+  "tag": "usa-generation-queue",
+  "define": "defineGenerationQueue",
+  "types": [
+   "UsaGenerationQueueElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/generation-queue"
+ },
+ {
+  "kind": "widget",
+  "name": "node-canvas",
+  "entry": "motionary/widgets/node-canvas",
+  "src": "src/entries/widgets/node-canvas.ts",
+  "tag": "usa-node-canvas",
+  "define": "defineNodeCanvas",
+  "types": [
+   "UsaNodeCanvasElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/node-canvas"
+ },
+ {
+  "kind": "widget",
+  "name": "clip-trimmer",
+  "entry": "motionary/widgets/clip-trimmer",
+  "src": "src/entries/widgets/clip-trimmer.ts",
+  "tag": "usa-clip-trimmer",
+  "define": "defineClipTrimmer",
+  "types": [
+   "UsaClipTrimmerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/clip-trimmer"
+ },
+ {
+  "kind": "widget",
+  "name": "contextual-toolbar",
+  "entry": "motionary/widgets/contextual-toolbar",
+  "src": "src/entries/widgets/contextual-toolbar.ts",
+  "tag": "usa-contextual-toolbar",
+  "define": "defineContextualToolbar",
+  "types": [
+   "UsaContextualToolbarElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/contextual-toolbar"
+ },
+ {
+  "kind": "widget",
+  "name": "turntable",
+  "entry": "motionary/widgets/turntable",
+  "src": "src/entries/widgets/turntable.ts",
+  "tag": "usa-turntable",
+  "define": "defineTurntable",
+  "types": [
+   "UsaTurntableElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/turntable"
+ },
+ {
+  "kind": "widget",
   "name": "rotary-dial",
   "entry": "motionary/widgets/rotary-dial",
   "src": "src/entries/widgets/rotary-dial.ts",

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空间与材质 · Motionary</title>
+  <meta name="description" content="Motionary 17.27：十三个关于手感和材质的组件：磁吸多选、捏合缩放、果冻面板、液态玻璃、珠光薄膜、产品材质台，以及语音球、AI 流式回答、生成队列、节点画布、片段裁剪、划词工具栏和黑胶唱机。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1b1d22; background:#e9ebef}
+    body {margin:0}
+    main,nav.top {width:min(1160px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #cfd3da; flex-wrap:wrap}
+    a {color:#3446a8; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.02 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d525c}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:24px; background:#f8f9fb; border:1px solid #dde1e7; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#646a76}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #cfd3da; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .row button[aria-pressed="true"] {background:#1b1d22; color:#fff; border-color:#1b1d22}
+    button:focus-visible,a:focus-visible {outline:2px solid #3446a8; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#eef0f4; border:1px dashed #c4cad3; font-size:.82rem; color:#4d525c; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b818c; margin-bottom:4px}
+    .chip {display:inline-block; padding:2px 8px; border-radius:999px; background:#e2e6ee; font-size:.75rem}
+    footer {width:min(1160px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b818c}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+    @media (prefers-color-scheme: dark) {
+      :root {color:#e8eaee; background:#111317}
+      nav.top {border-color:#2a2e36}
+      a {color:#9fb0ff}
+      p {color:#aab0bb}
+      article {background:#181b21; border-color:#272b33}
+      .how {background:#1d2027; border-color:#343944; color:#aab0bb}
+      .row button {background:#1d2027; color:#e8eaee; border-color:#343944}
+      .row button[aria-pressed="true"] {background:#e8eaee; color:#111317}
+      .chip {background:#272b33}
+      output.log {color:#8d93a0}
+    }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="retro-gadgets.html">老物件（17.26）</a> · <a href="instruments.html">三维仪器</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>空间与材质</h1>
+      <p>这一版讲的是“摸起来是什么感觉、看起来是什么做的”。前两组是手感和材质：会互相推开的磁吸标签、能捏合缩放的舞台、一拉就晃的果冻面板、一滴液态玻璃、按薄膜干涉着色的珠光表面，还有一个能换真实材质的产品展示台。第三组是做 AI 和媒体工具时真会用到的界面：语音球、流式回答、生成队列、节点画布、片段裁剪、划词工具栏和一台黑胶唱机。</p>
+      <p class="note">全部是 Motionary 的原创实现，没有参考其他库或网站，所以不需要署名。每一个都能用指针、触摸和键盘操作，读屏会读出状态和结果；开启“减少动态效果”后不再有惯性、晃动和漂移。产品材质台和语音球在注册了 <code>spatial-instruments</code> 运行时后用 WebGL 渲染，没有它或没有 WebGL 时自动换成 CSS / SVG 版本，不会报错。</p>
+    </header>
+
+    <h2 id="touch">手感与物理</h2>
+    <section class="grid" aria-label="手感与物理">
+      <article>
+        <div class="stage block"><mo-magnetic-cluster id="cluster" items="设计,动效,前端,三维,声音,AI,无障碍,字体" value="动效,AI" max="4" label="兴趣"></mo-magnetic-cluster></div>
+        <p>磁吸多选：点一个标签把它选上，它会被吸到中间和其他选中的挤在一起；再点一下放回边上。也可以按住一个标签甩出去，它会撞开别的标签再被吸回来。最多选 4 个，第五个会被弹回并读出原因。方向键在标签间移动，回车或空格选择。</p>
+        <output class="log" data-log="cluster"></output>
+        <span class="how"><b>怎么做的</b>每个标签是一个圆形刚体：选中的受一个指向中心的弹簧力，没选的受一个指向外圈的力；两两之间按重叠距离互相推开，撞墙按 0.45 的恢复系数弹回。积分步长跟着真实帧间隔走，不假设 60fps，所有标签都停下就不再计算。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-pinch-stage id="stage" max="5" rotate label="平面图"><svg viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="一套两居室的平面图"><rect x="20" y="20" width="360" height="220" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 120h160v120M180 20v60M260 120h120M260 120v120" stroke="currentColor" stroke-width="3" fill="none"/><text x="60" y="75" font-size="14" fill="currentColor">卧室</text><text x="270" y="75" font-size="14" fill="currentColor">客厅</text><text x="60" y="185" font-size="14" fill="currentColor">书房</text><text x="300" y="185" font-size="14" fill="currentColor">厨房</text></svg></mo-pinch-stage></div>
+        <p>捏合缩放：拖动平移，甩一下会继续滑，拖出边界有回弹；两指捏合围绕手指缩放和旋转；双击放大一处、再双击还原；按住 Ctrl 滚动在光标处缩放。键盘：+ − 缩放，方向键平移，[ ] 旋转，0 复原。</p>
+        <output class="log" data-log="stage"></output>
+        <span class="how"><b>怎么做的</b>缩放时保持手指下的那一点不动：新的偏移 = 手指位置 − (手指位置 − 旧偏移) × 缩放比。松手后的速度取最近 90ms 的轨迹算出，再按指数衰减投影出落点；越界的部分用橡皮筋公式压缩。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-softbody-panel id="soft" label="果冻卡片"><h3 style="margin:0 0 6px">拉一拉边缘</h3><p style="margin:0">松手后它会晃几下弹回来。中间的文字照常能选中。</p></mo-softbody-panel></div>
+        <p>果冻面板：在离边缘 26px 以内按住往外拉，边缘跟着手指被拉长，越往外越费劲，里面的内容也跟着倾斜；松手后整个轮廓晃几下恢复。按在中间只会轻轻压扁一点。</p>
+        <output class="log" data-log="soft"></output>
+        <span class="how"><b>怎么做的</b>轮廓是一圈 44 个质点，每个质点用弹簧连着自己的静止位置和左右邻居；被抓住的点跟着指针，周围的点按沿轮廓的距离分摊拉力，超出拉伸上限的部分用橡皮筋公式压缩。轮廓每帧用平滑曲线重新画一遍。</span>
+      </article>
+    </section>
+
+    <h2 id="material">材质</h2>
+    <section class="grid" aria-label="材质">
+      <article class="wide">
+        <div class="stage block"><mo-liquid-lens id="lens" zoom="2" size="160" label="放大镜"><div style="padding:18px 22px;border-radius:18px;background:linear-gradient(120deg,#ffe8d6,#dbe7ff 60%,#e2ffe9)"><p style="font-size:15px;line-height:1.8;margin:0;color:#25282e">液态玻璃会放大它下面的任何内容。把这滴玻璃拖到文字或色块上看看：中间被放大，边缘把画面弯回来，颜色在最边上轻轻分开，像真的玻璃一样。拖得快时它会被拉成水滴形。<b>下面的文字照常可以选中和点击。</b></p></div></mo-liquid-lens></div>
+        <p>液态玻璃：拖动那滴玻璃，或者点它之后用方向键移动。它跟着指针走，但有一点弹簧的滞后，移动越快被拉得越长。镜片里的画面是复制出来的，对读屏隐藏，所以下面的内容不会被读两遍。</p>
+        <output class="log" data-log="lens"></output>
+        <span class="how"><b>怎么做的</b>镜片用 SVG 位移滤镜：位移图由凸透镜公式算出，中心按 zoom 放大、到边缘逐渐回到 1；红绿蓝三个通道用略有不同的位移强度各算一遍再合起来，做出色散。浏览器不支持 SVG 滤镜时退回普通的放大。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-iridescent-surface id="pearl" thickness="460" label="珠光卡片"><h3 style="margin:0 0 6px">Pearl</h3><p style="margin:0">薄膜厚度 <span data-thick>460</span> nm</p></mo-iridescent-surface></div>
+        <div class="row"><button type="button" data-thick-set="320">320 nm</button><button type="button" data-thick-set="460">460 nm</button><button type="button" data-thick-set="780">780 nm</button></div>
+        <p>珠光薄膜：把指针移到卡片上（手机上用手指拖），或者点它之后用方向键，卡片倾斜，颜色在上面流动，边缘更亮。换一个厚度，整个色系都变了，就像不同厚度的肥皂泡。</p>
+        <output class="log" data-log="pearl"></output>
+        <span class="how"><b>怎么做的</b>颜色不是写死的彩虹：对 R、G、B 三个波长分别算薄膜两次反射的光程差 2·n·d·cosθ，相位差决定那一色是加强还是抵消；θ 由倾斜角决定。边缘的亮度用 Schlick 菲涅尔近似 F0 + (1 − F0)(1 − cosθ)⁵。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-product-stage id="product" model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage></div>
+        <div class="row" role="group" aria-label="换模型"><button type="button" data-set-model="vessel" aria-pressed="true">花瓶</button><button type="button" data-set-model="puck">圆盒</button><button type="button" data-set-model="knob">旋钮</button></div>
+        <p>产品材质台：拖动转动物体，甩一下会继续转再慢慢停下；两指捏合或 Ctrl + 滚动缩放，双击复原。下面的色块切换材质：拉丝金属、阳极氧化、陶瓷、硅胶、珍珠、玻璃，颜色、金属度、粗糙度、清漆、拉丝方向、薄膜和透射都会平滑过渡。键盘：← → ↑ ↓ 转动，+ − 缩放，0 复原。当前渲染方式：<span class="chip" data-renderer-label>—</span></p>
+        <output class="log" data-log="product"></output>
+        <span class="how"><b>怎么做的</b>WebGL 版用 Three.js 的物理材质（MeshPhysicalMaterial）加房间环境光，换材质时用一根弹簧在两组参数之间插值；慢设备拖动时把像素比降到 1，不在屏幕上就不画；GPU 上下文丢失后自动重建。没有运行时或 WebGL 时，同一个物体和材质用 CSS 渐变画出来。</span>
+      </article>
+    </section>
+
+    <h2 id="tools">AI 与创作工具</h2>
+    <section class="grid" aria-label="AI 与创作工具">
+      <article>
+        <div class="stage" style="flex-direction:column"><mo-fluid-orb id="orb" state="idle" toggle states="待命,正在聆听,正在思考,正在回答,出了点问题" size="180" label="语音助手"></mo-fluid-orb>
+          <div class="row" role="group" aria-label="切换状态"><button type="button" data-orb="idle">空闲</button><button type="button" data-orb="listening">聆听</button><button type="button" data-orb="thinking">思考</button><button type="button" data-orb="speaking">说话</button><button type="button" data-orb="error">出错</button></div></div>
+        <p>流体语音球：点球开始或停止；下面的按钮切换五种状态，每种状态的起伏都不一样，切换时会平滑过渡。聆听和说话时这里用一段模拟的音量喂给它的 <code>level</code>，它像电平表一样上升快、下降慢。状态也会写成文字。</p>
+        <output class="log" data-log="orb"></output>
+        <span class="how"><b>怎么做的</b>表面起伏是三组不同频率的正弦叠成的平滑噪声，每种状态有自己的幅度、速度、旋转和色调；切换时这些参数按帧间隔逐渐靠近新值，不会突变。音量跟随用两个时间常数：上升约 60ms、下降约 280ms。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-ai-stream id="answer" thinking-label="思考中" stop-label="停止" copy-label="复制" copied-label="已复制" retry-label="重试" stopped-label="已停止" done-label="回答完毕" error-label="回答没能完成。" speed="36" label="助手回答"></mo-ai-stream></div>
+        <div class="row"><button type="button" data-ask>提问</button><button type="button" data-ask-slow>网络很慢时</button><button type="button" data-ask-fail>出错时</button></div>
+        <p>AI 流式回答：点“提问”，先显示思考中和计时，然后文字一词一词地出现，带光标和“停止”按钮；结束后可以复制或重试。“网络很慢时”会让分块断断续续地到达，看它怎么保持匀速、再一口气追上。读屏只在一句话说完时播报，不会每个词都念。</p>
+        <output class="log" data-log="answer"></output>
+        <span class="how"><b>怎么做的</b>收到的文字先进缓冲区，显示按 <code>speed</code> 每秒词数匀速推进；积压越多推进越快，所以不会落后太久。<code>代码</code>、**粗体**、*斜体* 只用 textContent 生成节点，文本里的任何标签都不会被当成 HTML。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-generation-queue id="queue" states="排队中,生成中,已完成,失败,已取消" cancel-label="取消" retry-label="重试" remove-label="移除" empty-label="队列是空的" progress-label="总进度" move-label="移动 {title}，第 {n} 位，共 {total} 个" moved-label="{title} 移到第 {n} 位，共 {total} 个" removed-label="已移除 {title}" label="生成队列"></mo-generation-queue></div>
+        <div class="row"><button type="button" data-job-add>加一个任务</button></div>
+        <p>生成队列：任务会自己往前跑，状态同时用文字和颜色表示。按住行首的把手拖动可以排序，键盘上聚焦把手后用 ↑ ↓、Home、End。每一行都能取消、重试或移除。</p>
+        <output class="log" data-log="queue"></output>
+        <span class="how"><b>怎么做的</b>排序时先记下每一行的位置，改完 DOM 再算出差值，用 transform 从旧位置滑到新位置（FLIP）。<code>jobs</code> 来自 JSON，格式不对的任务会被丢掉或补上默认值，不会抛错。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-node-canvas id="nodes" fit-label="适应画布" input-label="{node} 的输入 {port}" output-label="{node} 的输出 {port}" wire-label="从 {from} 的 {out} 连到 {to} 的 {in}。按 Delete 删除。" invalid-label="这两个端口不能相连" self-label="节点不能连到自己" duplicate-label="已经连过了" loop-label="这样连会形成环" connected-label="已把 {from} 的 {out} 连到 {to} 的 {in}" removed-label="已删除从 {from} 到 {to} 的连线" cancelled-label="已取消连线" connecting-label="从 {node} 的 {port} 开始连线，请选择一个输入口，或按 Esc 取消。" pick-label="请先选一个输出口，再选这个输入口" label="生成流程" graph='{"nodes":[{"id":"prompt","title":"提示词","x":16,"y":24,"outputs":["文本"]},{"id":"style","title":"风格参考","x":16,"y":150,"outputs":["风格"]},{"id":"model","title":"生成模型","x":220,"y":40,"inputs":["文本","风格"],"outputs":["图像"]},{"id":"upscale","title":"放大","x":430,"y":24,"inputs":["图像"],"outputs":["图像"]},{"id":"save","title":"保存","x":430,"y":150,"inputs":["图像"]}],"edges":[{"from":"prompt","out":"文本","to":"model","in":"文本"},{"from":"model","out":"图像","to":"upscale","in":"图像"}]}'></mo-node-canvas></div>
+        <p>节点画布：拖节点标题移动它，松手吸附到网格；从右边的输出口拖到左边的输入口连线。试试把“放大”的输出连回“生成模型”：会形成环，所以被拒绝并读出原因。键盘：Tab 到输出口按回车，再到输入口按回车完成连线，Esc 取消；聚焦一根连线按 Delete 删除。</p>
+        <output class="log" data-log="nodes"></output>
+        <span class="how"><b>怎么做的</b>每次连线前从目标节点沿已有连线做一次深度优先搜索，能走回起点就说明会成环。连线是三次贝塞尔曲线，控制点水平伸出，长度随两端距离变化。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-clip-trimmer id="clip" start-label="起点" end-label="终点" playhead-label="播放头" play-label="播放选区" pause-label="暂停" zoom-in-label="放大" zoom-out-label="缩小" duration="42" start="6" end="21" label="片段"></mo-clip-trimmer></div>
+        <p>片段裁剪：拖两端的把手裁剪，拖中间的选区整段平移，点波形移动播放头，空格播放和暂停。用放大按钮或 Ctrl + 滚动做精细调整。把手和播放头都是滑块，← → 一次 0.1 秒，Shift 一次 1 秒。</p>
+        <output class="log" data-log="clip"></output>
+        <span class="how"><b>怎么做的</b>选区永远不短于 <code>min</code>；放大后视图跟着拖出边缘的把手自动滚动。连接了 <code>for</code> 指向的视频或音频时只播放选中的那一段，循环时在终点跳回起点。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-contextual-toolbar id="toolbar" copied-label="已复制" failed-label="复制失败" actions="copy:复制,quote:引用,ask:问 AI" label="文字操作"><p style="margin:0;line-height:1.8">用鼠标或手指选中这段话里的几个字，工具栏就会出现在选区上方；靠近顶部放不下时会翻到下面。点按钮时选区不会消失，复制是内置的，引用和提问会发出事件给页面处理。</p></mo-contextual-toolbar></div>
+        <p>划词工具栏：选中文字后出现，Alt + F10（或 Shift + F10）从键盘进入，方向键在按钮间移动，Esc 关闭并回到文字。</p>
+        <output class="log" data-log="toolbar"></output>
+        <span class="how"><b>怎么做的</b>监听 selectionchange，在下一帧读选区的矩形；长选区锚定在第一行，像系统自带的气泡一样。位置会夹在容器内，箭头始终指着选区。</span>
+      </article>
+      <article class="wide">
+        <div class="stage"><mo-turntable id="deck" track="夜航" artist="未署名" duration="200" label="唱机" start-label="开始" stop-label="停止" speed-label="转速" arm-label="唱臂：在这一面中的位置"></mo-turntable></div>
+        <p>黑胶唱机：点“开始”，唱盘要转一会儿才到速度，唱臂摆上唱片；“停止”抬起唱臂，唱盘靠惯性慢慢停下。把唱臂拖到唱片任意位置就跳到那里。手指按在唱片上可以让它变慢、停住，前后搓碟。33 / 45 切换转速。这里没有接音频文件，是一台静音唱机；设置 <code>src</code> 后音高会跟着唱盘转速变化。</p>
+        <output class="log" data-log="deck"></output>
+        <span class="how"><b>怎么做的</b>电机是一个一阶系统：转速每帧按 e^(−dt/τ) 向目标靠近，起转比滑停快（起转约 0.7 秒、滑停约 1.6 秒基本到位），按真实帧间隔计算，不假设 60fps。搓碟时转速直接由手指的角速度决定，松手后电机再把它拉回来。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 17.27 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/spatial-material-17-27.md">docs/spatial-material-17-27.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { use } from '../dist/runtime.js';
+    import { spatialInstruments } from '../dist/runtime/spatial-instruments.js';
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    // the WebGL renderers of the product stage and the orb come from this module; without it both draw in CSS / SVG
+    use(spatialInstruments);
+    defineMoAliases();
+    defineWidgets('17.27');
+
+    const $ = (sel) => document.querySelector(sel);
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    on('#cluster', 'change', (d) => log('cluster', `${d.selected ? '选上了' : '放回了'}「${d.item}」，现在：${d.value.join('、') || '（无）'}`));
+    on('#cluster', 'limit', (d) => log('cluster', `最多选 ${d.max} 个，「${d.item}」被弹回去了`));
+    on('#stage', 'change', (d) => log('stage', `停在 ${d.scale.toFixed(2)} 倍，旋转 ${Math.round(d.rotate)}°`));
+    on('#soft', 'release', (d) => log('soft', `松手时拉出了 ${Math.round(d.distance)} px`));
+    on('#soft', 'rest', () => log('soft', '晃完了，恢复原形'));
+    on('#lens', 'move', (d) => log('lens', `玻璃停在 (${d.x}, ${d.y})`));
+    on('#pearl', 'tilt', (d) => log('pearl', `倾斜 x ${d.x.toFixed(2)}，y ${d.y.toFixed(2)}`));
+    document.querySelectorAll('[data-thick-set]').forEach((b) => b.addEventListener('click', () => {
+      $('#pearl').setAttribute('thickness', b.dataset.thickSet);
+      const t = $('#pearl [data-thick]');
+      if (t) t.textContent = b.dataset.thickSet;
+      log('pearl', `薄膜厚度改成 ${b.dataset.thickSet} nm`);
+    }));
+
+    const product = $('#product');
+    const showRenderer = () => { const r = product.getAttribute('data-renderer'); $('[data-renderer-label]').textContent = r === 'webgl' ? 'WebGL（Three.js）' : r === 'css' ? 'CSS 后备' : '—'; };
+    new MutationObserver(showRenderer).observe(product, { attributes: true, attributeFilter: ['data-renderer'] });
+    showRenderer();
+    on('#product', 'material', (d) => log('product', `材质换成 ${d.name}`));
+    on('#product', 'rotate', (d) => log('product', `停在 ${Math.round(d.yaw)}°，俯仰 ${Math.round(d.pitch)}°`));
+    on('#product', 'zoom', (d) => log('product', `缩放 ${d.zoom.toFixed(2)} 倍`));
+    document.querySelectorAll('[data-set-model]').forEach((b) => b.addEventListener('click', () => {
+      product.setAttribute('model', b.dataset.setModel);
+      product.setAttribute('label', b.textContent);
+      document.querySelectorAll('[data-set-model]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+
+    // the orb: a pretend microphone level while it listens or speaks
+    const orb = $('#orb');
+    let level = 0;
+    let meter = 0;
+    const NAMES = { idle: '空闲', listening: '聆听', thinking: '思考', speaking: '说话', error: '出错' };
+    const feed = () => {
+      const live = orb.state === 'listening' || orb.state === 'speaking';
+      level = live ? Math.max(0, Math.min(1, 0.35 + 0.35 * Math.sin(performance.now() / 260) + (Math.random() - 0.5) * 0.4)) : 0;
+      orb.level = level;
+    };
+    const setOrb = (state) => {
+      orb.state = state;
+      clearInterval(meter);
+      if (state === 'listening' || state === 'speaking') meter = setInterval(feed, 90);
+      else orb.level = 0;
+      log('orb', `状态：${NAMES[state]}`);
+    };
+    document.querySelectorAll('[data-orb]').forEach((b) => b.addEventListener('click', () => setOrb(b.dataset.orb)));
+    on('#orb', 'press', (d) => setOrb(d.pressed ? 'listening' : 'idle'));
+
+    // the answer: a pretend network that delivers chunks at an uneven pace
+    const answer = $('#answer');
+    const REPLY = '液态玻璃效果的关键是**位移贴图**：用一张灰度图告诉滤镜每个像素往哪里偏。中心放大、边缘把画面弯回来，就像一颗凸透镜。\n再给红、绿、蓝三个通道各加一点不同的偏移，就有了真实玻璃边缘那种细细的色散。实现上可以用 `feDisplacementMap`，不支持时退回 *普通的缩放*。';
+    let run = 0;
+    const ask = async (mode) => {
+      const id = ++run;
+      answer.reset();
+      answer.start();
+      await wait(mode === 'slow' ? 1400 : 700);
+      const parts = REPLY.match(/.{1,14}/gs) || [];
+      for (let i = 0; i < parts.length; i++) {
+        if (id !== run || answer.state === 'stopped') return;
+        if (mode === 'fail' && i === 6) { answer.fail('连接中断了，请重试。'); return; }
+        answer.push(parts[i]);
+        await wait(mode === 'slow' ? (i % 5 === 4 ? 1600 : 40) : 60 + Math.random() * 90);
+      }
+      if (id === run) answer.finish();
+    };
+    $('[data-ask]').addEventListener('click', () => ask('normal'));
+    $('[data-ask-slow]').addEventListener('click', () => ask('slow'));
+    $('[data-ask-fail]').addEventListener('click', () => ask('fail'));
+    on('#answer', 'state', (d) => log('answer', `状态：${d.state}`));
+    on('#answer', 'done', (d) => log('answer', `完成，共 ${d.text.length} 字`));
+    on('#answer', 'stop', (d) => { run++; log('answer', `停在第 ${d.text.length} 字`); });
+    on('#answer', 'copy', () => log('answer', '已复制到剪贴板'));
+    on('#answer', 'retry', () => ask('normal'));
+
+    // the queue: jobs that run on their own
+    const queue = $('#queue');
+    let next = 1;
+    const TITLES = ['海报 · 夜景', '产品图 · 白底', '头像 · 水彩', '视频封面', '图标 · 线性', '插画 · 夏日'];
+    queue.jobs = [
+      { id: 'j1', title: TITLES[0], state: 'running', progress: 0.3 },
+      { id: 'j2', title: TITLES[1], state: 'queued' },
+      { id: 'j3', title: TITLES[2], state: 'done' },
+      { id: 'j4', title: TITLES[3], state: 'failed', detail: '超时' },
+    ];
+    next = 5;
+    setInterval(() => {
+      const jobs = queue.jobs;
+      const running = jobs.find((j) => j.state === 'running');
+      if (running) {
+        const p = Math.min(1, (running.progress || 0) + 0.06 + Math.random() * 0.05);
+        queue.updateJob(running.id, p >= 1 ? { state: 'done', progress: 1 } : { progress: p });
+      } else {
+        const waiting = jobs.find((j) => j.state === 'queued');
+        if (waiting) queue.updateJob(waiting.id, { state: 'running', progress: 0 });
+      }
+    }, 600);
+    $('[data-job-add]').addEventListener('click', () => {
+      const n = next++;
+      queue.addJob({ id: `j${n}`, title: TITLES[n % TITLES.length], state: 'queued' });
+      log('queue', `加入了任务 ${n}`);
+    });
+    on('#queue', 'cancel', (d) => { queue.updateJob(d.id, { state: 'cancelled' }); log('queue', `取消了 ${d.id}`); });
+    on('#queue', 'retry', (d) => { queue.updateJob(d.id, { state: 'queued', progress: 0, detail: '' }); log('queue', `${d.id} 重新排队`); });
+    on('#queue', 'remove', (d) => log('queue', `移除了 ${d.id}`));
+    on('#queue', 'reorder', (d) => log('queue', `${d.id} 从第 ${d.from + 1} 位移到第 ${d.to + 1} 位`));
+
+    on('#nodes', 'connect', (d) => log('nodes', `连上了 ${d.edge.from} → ${d.edge.to}${d.replaced ? '（替换了原来那根）' : ''}`));
+    on('#nodes', 'disconnect', (d) => log('nodes', `断开了 ${d.edge.from} → ${d.edge.to}`));
+    on('#nodes', 'reject', (d) => log('nodes', `没连上：${d.reason}`));
+    on('#nodes', 'move', (d) => log('nodes', `${d.id} 移到 (${d.x}, ${d.y})`));
+
+    on('#clip', 'trim', (d) => log('clip', `选中 ${d.start.toFixed(1)}–${d.end.toFixed(1)} 秒`));
+    on('#clip', 'seek', (d) => log('clip', `播放头到 ${d.time.toFixed(1)} 秒`));
+    on('#clip', 'play', () => log('clip', '播放选中的片段'));
+    on('#clip', 'pause', () => log('clip', '暂停'));
+
+    on('#toolbar', 'action', (d) => log('toolbar', `${d.action === 'copy' ? '复制了' : d.action === 'quote' ? '引用' : '拿去问 AI'}：「${d.text.slice(0, 24)}」`));
+
+    on('#deck', 'play', () => log('deck', '唱针落下，开始播放'));
+    on('#deck', 'pause', () => log('deck', '唱臂抬起，唱盘慢慢停下'));
+    on('#deck', 'seek', (d) => log('deck', `跳到 ${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}`));
+    on('#deck', 'scratch', (d) => log('deck', `搓碟，速度 ${d.rate.toFixed(2)} 倍`));
+    on('#deck', 'end', () => log('deck', '这一面放完了'));
+  </script>
+</body>
+</html>

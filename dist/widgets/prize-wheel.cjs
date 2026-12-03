@@ -5,4 +5,4 @@ var widgets_prizeWheel = require('../chunks/prize-wheel-BwWWaSxv.cjs');
 
 
 exports.definePrizeWheel = widgets_prizeWheel.definePrizeWheel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/prize-wheel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/prize-wheel.cjs.map

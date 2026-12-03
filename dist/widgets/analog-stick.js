@@ -1,2 +1,2 @@
 export { d as defineAnalogStick } from '../chunks/analog-stick-tU7LC_8n.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/analog-stick.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/analog-stick.js.map

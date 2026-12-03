@@ -1,2 +1,2 @@
 export { d as defineHeatmap } from '../chunks/heatmap-BoiYhVZR.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/heatmap.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/heatmap.js.map

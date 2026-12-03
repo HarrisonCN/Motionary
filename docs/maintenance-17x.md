@@ -1,6 +1,6 @@
 # Motionary 17.x 维护计划
 
-更新时间：2026-12-01。npm `latest` 为 17.17.0；main 上的 17.18.0（[#215](https://github.com/HarrisonCN/Motionary/pull/215)）、17.20.0（[#218](https://github.com/HarrisonCN/Motionary/pull/218)）与 17.21.0（[#220](https://github.com/HarrisonCN/Motionary/pull/220)、[#221](https://github.com/HarrisonCN/Motionary/pull/221)）发布提交都未打 tag、未发布，17.22（[#222](https://github.com/HarrisonCN/Motionary/pull/222)）、17.23（[#223](https://github.com/HarrisonCN/Motionary/pull/223)）、17.24（[#224](https://github.com/HarrisonCN/Motionary/pull/224)）与 17.25（[#225](https://github.com/HarrisonCN/Motionary/pull/225)）也一样；这几批和 17.26（建在 #225 之上，尚未合并）一起随 17.26.0 发布（版本同步见 17.26 的 PR）。发布状态以 Release 为准。
+更新时间：2026-12-02。npm `latest` 为 17.17.0；main 上的 17.18.0（[#215](https://github.com/HarrisonCN/Motionary/pull/215)）、17.20.0（[#218](https://github.com/HarrisonCN/Motionary/pull/218)）与 17.21.0（[#220](https://github.com/HarrisonCN/Motionary/pull/220)、[#221](https://github.com/HarrisonCN/Motionary/pull/221)）发布提交都未打 tag、未发布，17.22（[#222](https://github.com/HarrisonCN/Motionary/pull/222)）、17.23（[#223](https://github.com/HarrisonCN/Motionary/pull/223)）、17.24（[#224](https://github.com/HarrisonCN/Motionary/pull/224)）、17.25（[#225](https://github.com/HarrisonCN/Motionary/pull/225)）与 17.26（[#226](https://github.com/HarrisonCN/Motionary/pull/226)）也一样；这几批和 17.27（建在 #226 之上，尚未合并）一起随 17.27.0 发布（版本同步见 17.27 的 PR）。发布状态以 Release 为准。
 本计划基于当前源码、测试、CI 和 [稳定性约定](stability.md)，替代旧计划中尚未执行的版本预测。
 版本号是目标范围；未合并、未发布的工作不标记为已发布。
 

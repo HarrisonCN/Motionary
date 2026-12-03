@@ -24,4 +24,4 @@ function defineWorkoutPlayer(tag = 'usa-workout-player') {
 }
 
 export { defineWorkoutPlayer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/workout-player.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/workout-player.js.map

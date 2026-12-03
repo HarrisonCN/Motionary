@@ -1,2 +1,2 @@
 export { d as defineDownloadButton } from '../chunks/download-button-D7hNdjuK.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/download-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/download-button.js.map

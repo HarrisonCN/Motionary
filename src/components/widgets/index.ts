@@ -214,6 +214,19 @@ import { defineNixieTube, type UsaNixieTubeElement } from './nixie-tube';
 import { defineMetronome, type UsaMetronomeElement } from './metronome';
 import { defineLabelMaker, type UsaLabelMakerElement } from './label-maker';
 import { defineTapeMeasure, type UsaTapeMeasureElement } from './tape-measure';
+import { defineMagneticCluster, type UsaMagneticClusterElement } from './magnetic-cluster';
+import { definePinchStage, type UsaPinchStageElement } from './pinch-stage';
+import { defineSoftbodyPanel, type UsaSoftbodyPanelElement } from './softbody-panel';
+import { defineLiquidLens, type UsaLiquidLensElement } from './liquid-lens';
+import { defineIridescentSurface, type UsaIridescentSurfaceElement } from './iridescent-surface';
+import { defineProductStage, type UsaProductStageElement } from './product-stage';
+import { defineFluidOrb, type UsaFluidOrbElement } from './fluid-orb';
+import { defineAiStream, type UsaAiStreamElement } from './ai-stream';
+import { defineGenerationQueue, type UsaGenerationQueueElement } from './generation-queue';
+import { defineNodeCanvas, type UsaNodeCanvasElement } from './node-canvas';
+import { defineClipTrimmer, type UsaClipTrimmerElement } from './clip-trimmer';
+import { defineContextualToolbar, type UsaContextualToolbarElement } from './contextual-toolbar';
+import { defineTurntable, type UsaTurntableElement } from './turntable';
 import { defineScatterField, type UsaScatterFieldElement } from './scatter-field';
 import { defineSquishStepper, type UsaSquishStepperElement } from './squish-stepper';
 import { defineAnalogStick, type UsaAnalogStickElement } from './analog-stick';
@@ -595,6 +608,22 @@ export { defineTwinTitle, type UsaTwinTitleElement };
 export { defineFollowEyes, type UsaFollowEyesElement };
 export { lookAt, lidAt, blinkGap, squash, parseLines, nextLine, typedCount, PEEK_EDGES, peekEdge, peekTransform, bubbleDrift, dropFall, PEEL_CORNERS, peelCorner, peelShapes, peelDrag, tossStart, tossStep, tossRest, mochiCharge, jumpHeight, mochiHop, letterDelay, twinShift, type PeekEdge, type PeelCorner, type TossTile } from './toy-kit-24';
 export { toyFace, type ToyFace } from './toy-face';
+export { defineMagneticCluster, type UsaMagneticClusterElement };
+export { definePinchStage, type UsaPinchStageElement };
+export { defineSoftbodyPanel, type UsaSoftbodyPanelElement };
+export { defineLiquidLens, type UsaLiquidLensElement };
+export { defineIridescentSurface, type UsaIridescentSurfaceElement };
+export { defineProductStage, type UsaProductStageElement };
+export { defineFluidOrb, type UsaFluidOrbElement };
+export { defineAiStream, type UsaAiStreamElement };
+export { defineGenerationQueue, type UsaGenerationQueueElement };
+export { defineNodeCanvas, type UsaNodeCanvasElement };
+export { defineClipTrimmer, type UsaClipTrimmerElement };
+export { defineContextualToolbar, type UsaContextualToolbarElement };
+export { defineTurntable, type UsaTurntableElement };
+export { type Pt as SpatialPoint, type View as SpatialView, pinchDelta, viewToContent, zoomAbout, viewOverflow, coast, isTap, type Body as ClusterBody, clusterStep, clusterAtRest, clusterSeed, outlinePoints, smoothPath, ringStep, grabWeights, type Material as SurfaceMaterial, MATERIALS, materialOf, hexRgb, mixRgb, mixMaterial, fresnel, thinFilm, filmStops, type OrbState, ORB_STATES, orbMotion, orbNoise, levelFollow, lensSample, dropStretch, type Inline as StreamInline, inlineParts, streamWords, settledText, type JobState, JOB_STATES, moveItem as queueMove, dropIndex as queueDropIndex, queueSummary, type GraphNode, type GraphEdge, parseGraph, edgeKey, makesCycle, wire, snapGrid, clipTime, trimRange, clipPeaks, clipWindow, toolbarSpot, ARM_REST, ARM_START, ARM_END, armAngle, armProgress, platterSpeed, platterStep, scratchRate, safeMediaUrl, fillText } from './spatial-kit-27';
+export { type QueueJob } from './generation-queue';
+export { type AiStreamState } from './ai-stream';
 export { defineRotaryDial, type UsaRotaryDialElement };
 export { defineCassetteTape, type UsaCassetteTapeElement };
 export { definePolaroidPrint, type UsaPolaroidPrintElement };
@@ -903,6 +932,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.27': { 'usa-magnetic-cluster': defineMagneticCluster, 'usa-pinch-stage': definePinchStage, 'usa-softbody-panel': defineSoftbodyPanel, 'usa-liquid-lens': defineLiquidLens, 'usa-iridescent-surface': defineIridescentSurface, 'usa-product-stage': defineProductStage, 'usa-fluid-orb': defineFluidOrb, 'usa-ai-stream': defineAiStream, 'usa-generation-queue': defineGenerationQueue, 'usa-node-canvas': defineNodeCanvas, 'usa-clip-trimmer': defineClipTrimmer, 'usa-contextual-toolbar': defineContextualToolbar, 'usa-turntable': defineTurntable },
   '17.26': { 'usa-rotary-dial': defineRotaryDial, 'usa-cassette-tape': defineCassetteTape, 'usa-polaroid-print': definePolaroidPrint, 'usa-radio-tuner': defineRadioTuner, 'usa-nixie-tube': defineNixieTube, 'usa-metronome': defineMetronome, 'usa-label-maker': defineLabelMaker, 'usa-tape-measure': defineTapeMeasure },
   '17.25': { 'usa-newton-cradle': defineNewtonCradle, 'usa-snow-globe': defineSnowGlobe, 'usa-rubber-stamp': defineRubberStamp, 'usa-hourglass': defineHourglass, 'usa-dice-roll': defineDiceRoll, 'usa-fortune-cookie': defineFortuneCookie, 'usa-sand-rake': defineSandRake, 'usa-tear-pad': defineTearPad },
   '17.24': { 'usa-talk-buddy': defineTalkBuddy, 'usa-peek-buddy': definePeekBuddy, 'usa-float-bubbles': defineFloatBubbles, 'usa-peel-card': definePeelCard, 'usa-tile-toss': defineTileToss, 'usa-mochi-jump': defineMochiJump, 'usa-twin-title': defineTwinTitle, 'usa-follow-eyes': defineFollowEyes },
@@ -1326,6 +1356,32 @@ declare global {
     'mo-twin-title': UsaTwinTitleElement;
     'usa-follow-eyes': UsaFollowEyesElement;
     'mo-follow-eyes': UsaFollowEyesElement;
+    'usa-magnetic-cluster': UsaMagneticClusterElement;
+    'mo-magnetic-cluster': UsaMagneticClusterElement;
+    'usa-pinch-stage': UsaPinchStageElement;
+    'mo-pinch-stage': UsaPinchStageElement;
+    'usa-softbody-panel': UsaSoftbodyPanelElement;
+    'mo-softbody-panel': UsaSoftbodyPanelElement;
+    'usa-liquid-lens': UsaLiquidLensElement;
+    'mo-liquid-lens': UsaLiquidLensElement;
+    'usa-iridescent-surface': UsaIridescentSurfaceElement;
+    'mo-iridescent-surface': UsaIridescentSurfaceElement;
+    'usa-product-stage': UsaProductStageElement;
+    'mo-product-stage': UsaProductStageElement;
+    'usa-fluid-orb': UsaFluidOrbElement;
+    'mo-fluid-orb': UsaFluidOrbElement;
+    'usa-ai-stream': UsaAiStreamElement;
+    'mo-ai-stream': UsaAiStreamElement;
+    'usa-generation-queue': UsaGenerationQueueElement;
+    'mo-generation-queue': UsaGenerationQueueElement;
+    'usa-node-canvas': UsaNodeCanvasElement;
+    'mo-node-canvas': UsaNodeCanvasElement;
+    'usa-clip-trimmer': UsaClipTrimmerElement;
+    'mo-clip-trimmer': UsaClipTrimmerElement;
+    'usa-contextual-toolbar': UsaContextualToolbarElement;
+    'mo-contextual-toolbar': UsaContextualToolbarElement;
+    'usa-turntable': UsaTurntableElement;
+    'mo-turntable': UsaTurntableElement;
     'usa-rotary-dial': UsaRotaryDialElement;
     'mo-rotary-dial': UsaRotaryDialElement;
     'usa-cassette-tape': UsaCassetteTapeElement;

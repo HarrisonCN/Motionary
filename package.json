@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.26.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 476 animated Web Components (91 core, 385 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.27.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 489 animated Web Components (91 core, 398 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3178,6 +3178,136 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/magnetic-cluster": {
+      "import": {
+        "types": "./dist/widgets/magnetic-cluster.d.ts",
+        "default": "./dist/widgets/magnetic-cluster.js"
+      },
+      "require": {
+        "types": "./dist/widgets/magnetic-cluster.d.cts",
+        "default": "./dist/widgets/magnetic-cluster.cjs"
+      }
+    },
+    "./widgets/pinch-stage": {
+      "import": {
+        "types": "./dist/widgets/pinch-stage.d.ts",
+        "default": "./dist/widgets/pinch-stage.js"
+      },
+      "require": {
+        "types": "./dist/widgets/pinch-stage.d.cts",
+        "default": "./dist/widgets/pinch-stage.cjs"
+      }
+    },
+    "./widgets/softbody-panel": {
+      "import": {
+        "types": "./dist/widgets/softbody-panel.d.ts",
+        "default": "./dist/widgets/softbody-panel.js"
+      },
+      "require": {
+        "types": "./dist/widgets/softbody-panel.d.cts",
+        "default": "./dist/widgets/softbody-panel.cjs"
+      }
+    },
+    "./widgets/liquid-lens": {
+      "import": {
+        "types": "./dist/widgets/liquid-lens.d.ts",
+        "default": "./dist/widgets/liquid-lens.js"
+      },
+      "require": {
+        "types": "./dist/widgets/liquid-lens.d.cts",
+        "default": "./dist/widgets/liquid-lens.cjs"
+      }
+    },
+    "./widgets/iridescent-surface": {
+      "import": {
+        "types": "./dist/widgets/iridescent-surface.d.ts",
+        "default": "./dist/widgets/iridescent-surface.js"
+      },
+      "require": {
+        "types": "./dist/widgets/iridescent-surface.d.cts",
+        "default": "./dist/widgets/iridescent-surface.cjs"
+      }
+    },
+    "./widgets/product-stage": {
+      "import": {
+        "types": "./dist/widgets/product-stage.d.ts",
+        "default": "./dist/widgets/product-stage.js"
+      },
+      "require": {
+        "types": "./dist/widgets/product-stage.d.cts",
+        "default": "./dist/widgets/product-stage.cjs"
+      }
+    },
+    "./widgets/fluid-orb": {
+      "import": {
+        "types": "./dist/widgets/fluid-orb.d.ts",
+        "default": "./dist/widgets/fluid-orb.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fluid-orb.d.cts",
+        "default": "./dist/widgets/fluid-orb.cjs"
+      }
+    },
+    "./widgets/ai-stream": {
+      "import": {
+        "types": "./dist/widgets/ai-stream.d.ts",
+        "default": "./dist/widgets/ai-stream.js"
+      },
+      "require": {
+        "types": "./dist/widgets/ai-stream.d.cts",
+        "default": "./dist/widgets/ai-stream.cjs"
+      }
+    },
+    "./widgets/generation-queue": {
+      "import": {
+        "types": "./dist/widgets/generation-queue.d.ts",
+        "default": "./dist/widgets/generation-queue.js"
+      },
+      "require": {
+        "types": "./dist/widgets/generation-queue.d.cts",
+        "default": "./dist/widgets/generation-queue.cjs"
+      }
+    },
+    "./widgets/node-canvas": {
+      "import": {
+        "types": "./dist/widgets/node-canvas.d.ts",
+        "default": "./dist/widgets/node-canvas.js"
+      },
+      "require": {
+        "types": "./dist/widgets/node-canvas.d.cts",
+        "default": "./dist/widgets/node-canvas.cjs"
+      }
+    },
+    "./widgets/clip-trimmer": {
+      "import": {
+        "types": "./dist/widgets/clip-trimmer.d.ts",
+        "default": "./dist/widgets/clip-trimmer.js"
+      },
+      "require": {
+        "types": "./dist/widgets/clip-trimmer.d.cts",
+        "default": "./dist/widgets/clip-trimmer.cjs"
+      }
+    },
+    "./widgets/contextual-toolbar": {
+      "import": {
+        "types": "./dist/widgets/contextual-toolbar.d.ts",
+        "default": "./dist/widgets/contextual-toolbar.js"
+      },
+      "require": {
+        "types": "./dist/widgets/contextual-toolbar.d.cts",
+        "default": "./dist/widgets/contextual-toolbar.cjs"
+      }
+    },
+    "./widgets/turntable": {
+      "import": {
+        "types": "./dist/widgets/turntable.d.ts",
+        "default": "./dist/widgets/turntable.js"
+      },
+      "require": {
+        "types": "./dist/widgets/turntable.d.cts",
+        "default": "./dist/widgets/turntable.cjs"
       }
     },
     "./widgets/rotary-dial": {

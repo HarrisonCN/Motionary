@@ -3,7 +3,7 @@
   "version": 1,
   "note": "13.0.1: the detail shape of every usa:* event the audited components dispatch, as extracted by scripts/contract-audit.mjs (eventDetails). (none) = dispatched without a detail (event.detail is null); {a, b} = an object with exactly these keys; object: <expr> = a non-literal object. Changing a shape is a contract change: update this spec deliberately (and the CHANGELOG).",
   "dynamicNames": {
-    "usa:<act.dataset.act!>": "<usa-music-player> prev / next buttons → usa:prev, usa:next"
+    "usa:<act.dataset.act!>": "<usa-music-player> prev / next buttons \u2192 usa:prev, usa:next"
   },
   "nonLiteral": {
     "usa:beat": "<usa-audio>: the { energy, time } object onBeat() passes (src/components/effects/audio.ts)"
@@ -2649,6 +2649,155 @@
       ],
       "usa:retract": [
         "{from}"
+      ]
+    },
+    "usa-ai-stream": {
+      "usa:copy": [
+        "{text}"
+      ],
+      "usa:done": [
+        "{text}"
+      ],
+      "usa:retry": [
+        "{}"
+      ],
+      "usa:state": [
+        "{state}"
+      ],
+      "usa:stop": [
+        "{text}"
+      ]
+    },
+    "usa-clip-trimmer": {
+      "usa:input": [
+        "{end, start}"
+      ],
+      "usa:pause": [
+        "{}"
+      ],
+      "usa:play": [
+        "{}"
+      ],
+      "usa:seek": [
+        "{time}"
+      ],
+      "usa:trim": [
+        "{end, start}"
+      ]
+    },
+    "usa-contextual-toolbar": {
+      "usa:action": [
+        "{action, text}"
+      ],
+      "usa:close": [
+        "{}"
+      ],
+      "usa:open": [
+        "{text}"
+      ]
+    },
+    "usa-fluid-orb": {
+      "usa:press": [
+        "{pressed, state}"
+      ]
+    },
+    "usa-generation-queue": {
+      "usa:cancel": [
+        "{id}"
+      ],
+      "usa:change": [
+        "{jobs}"
+      ],
+      "usa:remove": [
+        "{id}"
+      ],
+      "usa:reorder": [
+        "{from, id, order, to}"
+      ],
+      "usa:retry": [
+        "{id}"
+      ]
+    },
+    "usa-iridescent-surface": {
+      "usa:tilt": [
+        "{x, y}"
+      ]
+    },
+    "usa-liquid-lens": {
+      "usa:move": [
+        "{x, y}"
+      ]
+    },
+    "usa-magnetic-cluster": {
+      "usa:change": [
+        "{item, selected, value}"
+      ],
+      "usa:limit": [
+        "{item, max}"
+      ]
+    },
+    "usa-node-canvas": {
+      "usa:change": [
+        "{graph}"
+      ],
+      "usa:connect": [
+        "{edge, replaced}"
+      ],
+      "usa:disconnect": [
+        "{edge}"
+      ],
+      "usa:move": [
+        "{id, x, y}"
+      ],
+      "usa:reject": [
+        "{from, reason, to}"
+      ]
+    },
+    "usa-pinch-stage": {
+      "usa:change": [
+        "object: rounded()"
+      ],
+      "usa:transform": [
+        "{...rounded()}"
+      ]
+    },
+    "usa-product-stage": {
+      "usa:material": [
+        "{material, name}"
+      ],
+      "usa:rotate": [
+        "{pitch, yaw}"
+      ],
+      "usa:zoom": [
+        "{zoom}"
+      ]
+    },
+    "usa-softbody-panel": {
+      "usa:release": [
+        "{distance}"
+      ],
+      "usa:rest": [
+        "(none)"
+      ],
+      "usa:stretch": [
+        "{distance}"
+      ]
+    },
+    "usa-turntable": {
+      "usa:end": [
+        "{}"
+      ],
+      "usa:pause": [
+        "{}"
+      ],
+      "usa:play": [
+        "{}"
+      ],
+      "usa:scratch": [
+        "{rate}"
+      ],
+      "usa:seek": [
+        "{time}"
       ]
     }
   }

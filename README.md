@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary reveals content as it scrolls into view and gives you <!--fact:public-->476<!--/fact--> animated `<mo-*>` custom elements:
+Motionary reveals content as it scrolls into view and gives you <!--fact:public-->489<!--/fact--> animated `<mo-*>` custom elements:
 buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL and more.
 It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
 There are no runtime dependencies, every entry point is tree-shakeable with its gzip size measured in CI, and every
@@ -48,7 +48,7 @@ Try it online: [StackBlitz examples](./examples/stackblitz/README.md).
 |---|---|---|
 | **Scroll reveal** | 214 presets in 14 families: 33 in the core and 181 more in `motionary/presets/extended` (fades, zooms, 3D flips, clip-path shapes, blur and mask, bounce, glitch, scroll-linked `scrub-*`). Plus `timeline()`, `staggerChildren()` and `parallax()` | [Presets](./docs/presets.md) · [API](./docs/API.md) |
 | **Core components** | <!--fact:core-->91<!--/fact--> elements in `motionary/components`, imported by category: text, buttons, cards, backgrounds, transitions, gestures, SVG, WebGL and more | [Components](#components) |
-| **Widgets** | <!--fact:widgets-->385<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
+| **Widgets** | <!--fact:widgets-->398<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
 | **Effects** | <!--fact:effects-->159<!--/fact--> effects, each with its own entry point `motionary/effects/<name>`, or on any element through `<mo-fx>` | [Animation Store](https://harrisoncn.github.io/Motionary/showcase/) |
 | **Style variants and looks** | Six built-in variants (`minimal`, `neon`, `glass`, `brutalist`, `fluent`, `material`) set through shared design tokens, plus 2040 looks for the kit widgets: 40 palettes × 17 treatments × 3 families | [Style variants](#style-variants) · [Looks](#looks) |
 | **Motion Core and runtime** | `createMotion()` from `motionary/core` (about 2.5 KB gzip), and `motionary/runtime` with <!--fact:runtimeModules-->21<!--/fact--> modules in three tiers: scroll scenes, smooth scrolling, text splitting, SVG, sprites, GIF / APNG / WebP, Lottie, WebGL2, glTF / OBJ, 2D physics | [Runtime](#runtime-and-tiers) |
@@ -271,6 +271,7 @@ Recent releases add widgets in themed sets. Each set has a lab page and an API p
 
 | Collection | What is in it | Lab · Docs |
 |---|---|---|
+| Spatial & material (17.27) | 13 widgets about touch and material: chips that pull together like magnets, a pinch-and-pan stage, a jelly panel that stretches and wobbles back, a draggable drop of liquid glass, a thin-film pearl surface and a product viewer with real materials (WebGL through the `spatial-instruments` runtime, CSS without it), plus product UI for AI and media tools: a voice orb, a streaming answer panel, a generation queue, a node editor, a clip trimmer, a selection toolbar and a record player you can scratch. Original designs, every word replaceable for another language, keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/spatial-material.html) · [Docs](./docs/spatial-material-17-27.md) |
 | Retro gadgets (17.26) | 8 gadgets from around the house, each a real control: a rotary phone dial that types a number, a cassette whose reels wind as it plays (it can drive an `<audio>`), an instant camera whose print develops, a radio dial that snaps onto stations, glowing nixie digits or a nixie clock, a metronome with a sliding weight, an embossing label maker and a tape measure that snaps back. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/retro-gadgets.html) · [Docs](./docs/retro-gadgets-17-26.md) |
 | Desk toys (17.25) | 8 small things to fiddle with between tasks: a Newton's cradle that knocks back and forth, a snow globe you shake, a rubber stamp that leaves crooked inked marks, an hourglass timer, 3D dice with a read-out total, a fortune cookie that cracks open, a zen sand tray you rake and a tear-off pad. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [Docs](./docs/desk-toys-17-25.md) |
 | Toy motion after yuidot.net (17.24) | 8 toy-like widgets made after the interactions on yui.'s portfolio site yuidot.net, each crediting it: a buddy that talks when you tap it, one that peeks over a card, bubbles that pop, a card whose corner peels back, icon tiles tossed into a box, a mochi that charges and jumps, a title with an outline twin and eyes that follow the pointer. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [Docs](./docs/toy-motion-17-24.md) |
@@ -439,7 +440,7 @@ Component count and artifact size have no caps. [`size-budget.json`](./size-budg
 CI reports the measured sizes; going over a reference does not fail CI ([size policy](./docs/size-policy.md)).
 
 <!-- size-table:start -->
-Measured on the 17.26.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
+Measured on the 17.27.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
 
 | What you import | gzip | Historical reference |
 |---|---:|---:|
@@ -451,9 +452,9 @@ Measured on the 17.26.0 build (minified + gzip), generated by `scripts/size.mjs 
 | `motionary/presets/extended` (181 presets) | 4.69 KB | 5.25 KB |
 | `motionary/runtime` (runtime core) | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite` (every element, CSS on demand) | 79.95 KB | 79.00 KB |
-| `motionary/components` (every element + CSS) | 96.84 KB | 93.75 KB |
-| `dist/components.umd.js` (CDN, everything) | 120.54 KB | 115.75 KB |
+| `motionary/components/lite` (every element, CSS on demand) | 80.03 KB | 79.00 KB |
+| `motionary/components` (every element + CSS) | 96.91 KB | 93.75 KB |
+| `dist/components.umd.js` (CDN, everything) | 120.61 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - No scroll listeners by default (IntersectionObserver instead), and animations stay on the compositor (`transform`,
@@ -471,7 +472,7 @@ where it does not. `baselineReport()` checks a given browser.
 
 ## Versions and upgrading
 
-- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->17.26.0<!--/ver-->; minors move it since 14.1). Each minor also
+- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->17.27.0<!--/ver-->; minors move it since 14.1). Each minor also
   gets its own tag `v<major>-<minor>` (for example `v15-0`), `v15-line` follows the 15.x line and `v14-lts` is 14.9.x.
   `motionary` and `use-scroll-animate` are published together at the same versions.
 - **CDN:** URLs pin a major (`motionary@<!--ver:major-->17<!--/ver-->`). Exact pins (`motionary@12.4.0`) keep working.
@@ -1003,6 +1004,66 @@ defineContourRelief(); // registers <usa-contour-relief> — after the prerequis
 
 ```html
 <mo-contour-relief value="35"></mo-contour-relief>
+```
+
+#### `<usa-product-stage>` — Requires: motionary/runtime/spatial-instruments
+
+- **Install:** `npm i motionary`
+- **Import order & registration:** Register the core first, then the module: use(spatialInstruments) also registers the core. CDN: load runtime.iife.js, then runtime/spatial-instruments.iife.js (it registers itself).
+
+```js
+import { use } from 'motionary/runtime';
+import { spatialInstruments } from 'motionary/runtime/spatial-instruments';
+import { defineProductStage } from 'motionary/components/widgets';
+
+use(spatialInstruments);
+defineProductStage(); // registers <usa-product-stage> — after the prerequisites
+```
+
+- **CDN:**
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<!-- then the component bundles -->
+<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+```
+
+- **Minimal example:**
+
+```html
+<mo-product-stage model="vessel" material="ceramic" materials="brushed:拉丝铝,anodized:阳极氧化蓝,ceramic:釉面陶瓷,silicone:软硅胶,pearl:珍珠,glass:透明玻璃" material-label="材质" viewer-label="3D 预览" hint-label="{material}，转到 {deg} 度，缩放 {zoom} 倍。方向键转动和俯仰，加减号缩放，0 复原。" label="花瓶"></mo-product-stage>
+```
+
+#### `<usa-fluid-orb>` — Requires: motionary/runtime/spatial-instruments
+
+- **Install:** `npm i motionary`
+- **Import order & registration:** Register the core first, then the module: use(spatialInstruments) also registers the core. CDN: load runtime.iife.js, then runtime/spatial-instruments.iife.js (it registers itself).
+
+```js
+import { use } from 'motionary/runtime';
+import { spatialInstruments } from 'motionary/runtime/spatial-instruments';
+import { defineFluidOrb } from 'motionary/components/widgets';
+
+use(spatialInstruments);
+defineFluidOrb(); // registers <usa-fluid-orb> — after the prerequisites
+```
+
+- **CDN:**
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<!-- then the component bundles -->
+<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+```
+
+- **Minimal example:**
+
+```html
+<mo-fluid-orb state="idle" toggle states="待命,正在聆听,正在思考,正在回答,出了点问题" label="语音助手"></mo-fluid-orb>
 ```
 
 <!-- runtime:end -->

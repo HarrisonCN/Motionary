@@ -116,4 +116,4 @@ function defineReadMore(tag = 'usa-read-more') {
 }
 
 export { defineReadMore };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/read-more.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/read-more.js.map

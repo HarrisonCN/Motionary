@@ -3672,6 +3672,71 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/magnetic-cluster' (per-entry, fixed)",
+    "import": "import { defineMagneticCluster } from 'pkg/widgets/magnetic-cluster'; console.log(defineMagneticCluster);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/pinch-stage' (per-entry, fixed)",
+    "import": "import { definePinchStage } from 'pkg/widgets/pinch-stage'; console.log(definePinchStage);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/softbody-panel' (per-entry, fixed)",
+    "import": "import { defineSoftbodyPanel } from 'pkg/widgets/softbody-panel'; console.log(defineSoftbodyPanel);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/liquid-lens' (per-entry, fixed)",
+    "import": "import { defineLiquidLens } from 'pkg/widgets/liquid-lens'; console.log(defineLiquidLens);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/iridescent-surface' (per-entry, fixed)",
+    "import": "import { defineIridescentSurface } from 'pkg/widgets/iridescent-surface'; console.log(defineIridescentSurface);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/product-stage' (per-entry, fixed)",
+    "import": "import { defineProductStage } from 'pkg/widgets/product-stage'; console.log(defineProductStage);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/fluid-orb' (per-entry, fixed)",
+    "import": "import { defineFluidOrb } from 'pkg/widgets/fluid-orb'; console.log(defineFluidOrb);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/ai-stream' (per-entry, fixed)",
+    "import": "import { defineAiStream } from 'pkg/widgets/ai-stream'; console.log(defineAiStream);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/generation-queue' (per-entry, fixed)",
+    "import": "import { defineGenerationQueue } from 'pkg/widgets/generation-queue'; console.log(defineGenerationQueue);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/node-canvas' (per-entry, fixed)",
+    "import": "import { defineNodeCanvas } from 'pkg/widgets/node-canvas'; console.log(defineNodeCanvas);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/clip-trimmer' (per-entry, fixed)",
+    "import": "import { defineClipTrimmer } from 'pkg/widgets/clip-trimmer'; console.log(defineClipTrimmer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/contextual-toolbar' (per-entry, fixed)",
+    "import": "import { defineContextualToolbar } from 'pkg/widgets/contextual-toolbar'; console.log(defineContextualToolbar);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/turntable' (per-entry, fixed)",
+    "import": "import { defineTurntable } from 'pkg/widgets/turntable'; console.log(defineTurntable);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/effects/iris-reveal' (per-entry, fixed)",
     "import": "import { registerIrisReveal } from 'pkg/effects/iris-reveal'; console.log(registerIrisReveal);",
     "limit": 0

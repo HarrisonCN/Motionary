@@ -50,4 +50,4 @@ function defineTextReveal(tag = 'usa-text-reveal') {
 }
 
 export { defineTextReveal as d, revealPieces as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/chunks/text-reveal-BkR0P6Bi.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/text-reveal-BkR0P6Bi.js.map

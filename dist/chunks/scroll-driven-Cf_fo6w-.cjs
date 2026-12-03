@@ -47,4 +47,4 @@ exports.pickEngine = pickEngine;
 exports.scrollProgress = scrollProgress;
 exports.timelineName = timelineName;
 exports.viewProgress = viewProgress;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/chunks/scroll-driven-Cf_fo6w-.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/scroll-driven-Cf_fo6w-.cjs.map

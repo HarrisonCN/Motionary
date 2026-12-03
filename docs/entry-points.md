@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (385)
+## Widgets (398)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,19 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-magnetic-cluster>` | `motionary/widgets/magnetic-cluster` | `defineMagneticCluster()` |
+| `<usa-pinch-stage>` | `motionary/widgets/pinch-stage` | `definePinchStage()` |
+| `<usa-softbody-panel>` | `motionary/widgets/softbody-panel` | `defineSoftbodyPanel()` |
+| `<usa-liquid-lens>` | `motionary/widgets/liquid-lens` | `defineLiquidLens()` |
+| `<usa-iridescent-surface>` | `motionary/widgets/iridescent-surface` | `defineIridescentSurface()` |
+| `<usa-product-stage>` | `motionary/widgets/product-stage` | `defineProductStage()` |
+| `<usa-fluid-orb>` | `motionary/widgets/fluid-orb` | `defineFluidOrb()` |
+| `<usa-ai-stream>` | `motionary/widgets/ai-stream` | `defineAiStream()` |
+| `<usa-generation-queue>` | `motionary/widgets/generation-queue` | `defineGenerationQueue()` |
+| `<usa-node-canvas>` | `motionary/widgets/node-canvas` | `defineNodeCanvas()` |
+| `<usa-clip-trimmer>` | `motionary/widgets/clip-trimmer` | `defineClipTrimmer()` |
+| `<usa-contextual-toolbar>` | `motionary/widgets/contextual-toolbar` | `defineContextualToolbar()` |
+| `<usa-turntable>` | `motionary/widgets/turntable` | `defineTurntable()` |
 | `<usa-rotary-dial>` | `motionary/widgets/rotary-dial` | `defineRotaryDial()` |
 | `<usa-cassette-tape>` | `motionary/widgets/cassette-tape` | `defineCassetteTape()` |
 | `<usa-polaroid-print>` | `motionary/widgets/polaroid-print` | `definePolaroidPrint()` |

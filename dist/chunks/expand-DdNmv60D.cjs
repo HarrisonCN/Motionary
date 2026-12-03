@@ -223,4 +223,4 @@ exports.isExpanded = isExpanded;
 exports.springAllDetails = springAllDetails;
 exports.springDetails = springDetails;
 exports.springExpand = springExpand;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/chunks/expand-DdNmv60D.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/expand-DdNmv60D.cjs.map

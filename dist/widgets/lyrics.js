@@ -1,2 +1,2 @@
 export { d as defineLyrics } from '../chunks/lyrics-Bjqd41Cn.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/widgets/lyrics.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/lyrics.js.map

@@ -11,4 +11,4 @@ function registerShutterCatch() {
 }
 
 export { effect, registerShutterCatch as register, registerShutterCatch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.26.0/dist/effects/shutter-catch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/effects/shutter-catch.js.map
