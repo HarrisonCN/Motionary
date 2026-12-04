@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 /** `id:Label` pairs, comma-separated; ids are cleaned, labels are only ever text. */
 function readActions(src) {
@@ -85,7 +86,7 @@ function defineContextualToolbar(tag = 'usa-contextual-toolbar') {
                 const all = r.getBoundingClientRect();
                 // anchor to the first line of a long selection, like a native callout
                 const sel = { x: (rects.length > 1 ? first.left : all.left) - box.left, y: all.top - box.top, w: rects.length > 1 ? first.width : all.width, h: all.height };
-                const spot = spatialKit27.toolbarSpot(sel, bar.offsetWidth || 180, bar.offsetHeight || 40, box.width || 320, Math.max(box.height, sel.y + sel.h + 60), 10, 4);
+                const spot = spatialKit27$1.toolbarSpot(sel, bar.offsetWidth || 180, bar.offsetHeight || 40, box.width || 320, Math.max(box.height, sel.y + sel.h + 60), 10, 4);
                 // above the element's top is fine when there is room on the page
                 const y = spot.below ? spot.y : sel.y - 10 - (bar.offsetHeight || 40);
                 bar.style.transform = `translate(${spot.x}px, ${y}px)`;
@@ -227,4 +228,4 @@ function defineContextualToolbar(tag = 'usa-contextual-toolbar') {
 }
 
 exports.defineContextualToolbar = defineContextualToolbar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/contextual-toolbar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/contextual-toolbar.cjs.map

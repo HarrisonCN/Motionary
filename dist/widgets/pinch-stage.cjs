@@ -6,7 +6,8 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 function definePinchStage(tag = 'usa-pinch-stage') {
     const ctor = base.defineElement(tag, (Base) => class PinchStage extends Base {
@@ -96,7 +97,7 @@ function definePinchStage(tag = 'usa-pinch-stage') {
             /** the in-bounds view nearest `v` */
             const bounded = (v) => {
                 const s = size();
-                const o = spatialKit27.viewOverflow(v, s.w, s.h, s.cw, s.ch);
+                const o = spatialKit27$1.viewOverflow(v, s.w, s.h, s.cw, s.ch);
                 return { ...v, x: v.x + o.dx, y: v.y + o.dy };
             };
             const jumpAll = (v) => {
@@ -125,7 +126,7 @@ function definePinchStage(tag = 'usa-pinch-stage') {
                 if (disabled)
                     return;
                 const base = { x: springs.x.target, y: springs.y.target, scale: springs.scale.target, rotate: springs.rotate.target };
-                to(spatialKit27.zoomAbout(base, f, x, y, min, max, turnable ? turn : 0));
+                to(spatialKit27$1.zoomAbout(base, f, x, y, min, max, turnable ? turn : 0));
                 microKit16.tick(this, 5);
             };
             this._api = { view: () => ({ ...view }), to: (v, e) => to(v), zoomAt };
@@ -156,7 +157,7 @@ function definePinchStage(tag = 'usa-pinch-stage') {
                 pointers.set(e.pointerId, local(e));
                 const [a, b] = [...pointers.values()];
                 if (!start.moved) {
-                    if (pointers.size < 2 && spatialKit27.isTap(a.x - start.a.x, a.y - start.a.y, 0))
+                    if (pointers.size < 2 && spatialKit27$1.isTap(a.x - start.a.x, a.y - start.a.y, 0))
                         return;
                     start.moved = true;
                 }
@@ -174,8 +175,8 @@ function definePinchStage(tag = 'usa-pinch-stage') {
                 root.toggleAttribute('data-dragging', true);
                 let next;
                 if (b && start.b) {
-                    const p = spatialKit27.pinchDelta(start.a, start.b, a, b);
-                    next = spatialKit27.zoomAbout(start.view, p.scale, p.cx, p.cy, min * 0.7, max * 1.3, turnable ? p.rotate : 0);
+                    const p = spatialKit27$1.pinchDelta(start.a, start.b, a, b);
+                    next = spatialKit27$1.zoomAbout(start.view, p.scale, p.cx, p.cy, min * 0.7, max * 1.3, turnable ? p.rotate : 0);
                     next.x += p.dx;
                     next.y += p.dy;
                 }
@@ -187,7 +188,7 @@ function definePinchStage(tag = 'usa-pinch-stage') {
                 }
                 // past the edges it gives like rubber
                 const s = size();
-                const o = spatialKit27.viewOverflow(next, s.w, s.h, s.cw, s.ch);
+                const o = spatialKit27$1.viewOverflow(next, s.w, s.h, s.cw, s.ch);
                 next.x += o.dx - spring.rubberBand(o.dx, s.w || 1);
                 next.y += o.dy - spring.rubberBand(o.dy, s.h || 1);
                 jumpAll(next);
@@ -307,4 +308,4 @@ function definePinchStage(tag = 'usa-pinch-stage') {
 }
 
 exports.definePinchStage = definePinchStage;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/pinch-stage.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/pinch-stage.cjs.map

@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 function defineClipTrimmer(tag = 'usa-clip-trimmer') {
@@ -122,13 +123,13 @@ function defineClipTrimmer(tag = 'usa-clip-trimmer') {
             this.append(root);
             // ----- state
             let duration = Math.max(min, media?.duration && Number.isFinite(media.duration) ? media.duration : this.num('duration', 30));
-            let range = spatialKit27.trimRange(this.num('start', 0), this.num('end', duration), duration, min);
+            let range = spatialKit27$1.trimRange(this.num('start', 0), this.num('end', duration), duration, min);
             let time = range.start;
             let zoom = 1;
             let offset = 0;
             let playing = false;
-            let peaks = spatialKit27.clipPeaks(this.str('peaks'), 160);
-            const win = () => spatialKit27.clipWindow(duration, zoom, offset);
+            let peaks = spatialKit27$1.clipPeaks(this.str('peaks'), 160);
+            const win = () => spatialKit27$1.clipWindow(duration, zoom, offset);
             const pct = (t) => {
                 const w = win();
                 return ((t - w.from) / Math.max(1e-6, w.to - w.from)) * 100;
@@ -163,16 +164,16 @@ function defineClipTrimmer(tag = 'usa-clip-trimmer') {
                 hStart.hidden = a < -2 || a > 102;
                 hEnd.hidden = b < -2 || b > 102;
                 head.hidden = pct(time) < 0 || pct(time) > 100;
-                read.textContent = `${spatialKit27.clipTime(range.start)} – ${spatialKit27.clipTime(range.end)} · ${spatialKit27.clipTime(range.end - range.start)}`;
+                read.textContent = `${spatialKit27$1.clipTime(range.start)} – ${spatialKit27$1.clipTime(range.end)} · ${spatialKit27$1.clipTime(range.end - range.start)}`;
                 const aria = (el, v, lo, hi, text) => {
                     el.setAttribute('aria-valuemin', lo.toFixed(1));
                     el.setAttribute('aria-valuemax', hi.toFixed(1));
                     el.setAttribute('aria-valuenow', v.toFixed(1));
                     el.setAttribute('aria-valuetext', text);
                 };
-                aria(hStart, range.start, 0, range.end - min, `${spatialKit27.clipTime(range.start)}`);
-                aria(hEnd, range.end, range.start + min, duration, `${spatialKit27.clipTime(range.end)}`);
-                aria(head, time, 0, duration, spatialKit27.clipTime(time));
+                aria(hStart, range.start, 0, range.end - min, `${spatialKit27$1.clipTime(range.start)}`);
+                aria(hEnd, range.end, range.start + min, duration, `${spatialKit27$1.clipTime(range.end)}`);
+                aria(head, time, 0, duration, spatialKit27$1.clipTime(time));
                 playBtn.setAttribute('aria-label', playing ? words.pause : words.play);
                 root.toggleAttribute('data-playing', playing);
             };
@@ -189,7 +190,7 @@ function defineClipTrimmer(tag = 'usa-clip-trimmer') {
                     this.emit('trim', { start: range.start, end: range.end });
             };
             const setRange = (s, e, moving, emitInput) => {
-                const next = spatialKit27.trimRange(s, e, duration, min, moving);
+                const next = spatialKit27$1.trimRange(s, e, duration, min, moving);
                 if (next.start === range.start && next.end === range.end)
                     return;
                 range = next;
@@ -288,7 +289,7 @@ function defineClipTrimmer(tag = 'usa-clip-trimmer') {
                     if (Number.isFinite(media.duration) && media.duration > 0) {
                         const was = duration;
                         duration = Math.max(min, media.duration);
-                        range = spatialKit27.trimRange(range.start, range.end >= was - 0.001 ? duration : range.end, duration, min);
+                        range = spatialKit27$1.trimRange(range.start, range.end >= was - 0.001 ? duration : range.end, duration, min);
                         drawWave();
                         paint();
                     }
@@ -490,4 +491,4 @@ function defineClipTrimmer(tag = 'usa-clip-trimmer') {
 }
 
 exports.defineClipTrimmer = defineClipTrimmer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/clip-trimmer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/clip-trimmer.cjs.map

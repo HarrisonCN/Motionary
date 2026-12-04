@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const STATE_TEXT = { queued: 'Queued', running: 'Running', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
 const STATE_KEYS = ['queued', 'running', 'done', 'failed', 'cancelled'];
@@ -32,7 +33,7 @@ function cleanJobs(input) {
         while (seen.has(id))
             id += '-1';
         seen.add(id);
-        const state = spatialKit27.JOB_STATES.includes(String(o.state)) ? o.state : 'queued';
+        const state = spatialKit27$1.JOB_STATES.includes(String(o.state)) ? o.state : 'queued';
         const p = Number(o.progress);
         out.push({
             id,
@@ -167,7 +168,7 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
                 r.bar.setAttribute('aria-valuenow', String(pct));
                 r.bar.setAttribute('aria-label', `${j.title} · ${w.progress}`);
                 r.bar.hidden = j.state !== 'running';
-                r.handle.setAttribute('aria-label', spatialKit27.fillText(w.move, { title: j.title, n: i + 1, total: jobs.length }));
+                r.handle.setAttribute('aria-label', spatialKit27$1.fillText(w.move, { title: j.title, n: i + 1, total: jobs.length }));
                 const live = j.state === 'queued' || j.state === 'running';
                 r.act.textContent = live ? w.cancel : j.state === 'done' ? w.remove : w.retry;
                 r.act.dataset.action = live ? 'cancel' : j.state === 'done' ? 'remove' : 'retry';
@@ -207,7 +208,7 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
                     if (list.children[i] !== r.li)
                         list.insertBefore(r.li, list.children[i] ?? null);
                 });
-                const s = spatialKit27.queueSummary(jobs);
+                const s = spatialKit27$1.queueSummary(jobs);
                 const parts = ['running', 'queued', 'failed', 'done'].filter((k) => s[k]).map((k) => `${s[k]} ${stateText[k].toLowerCase()}`);
                 summary.textContent = parts.join(' · ') || w.empty;
                 totalFill.style.transform = `scaleX(${s.progress})`;
@@ -237,11 +238,11 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
                 const t = Math.max(0, Math.min(jobs.length - 1, to));
                 if (t === from)
                     return;
-                jobs = spatialKit27.moveItem(jobs, from, t);
+                jobs = spatialKit27$1.moveItem(jobs, from, t);
                 paint();
                 write();
                 const j = jobs[t];
-                say(spatialKit27.fillText(w.moved, { title: j.title, n: t + 1, total: jobs.length }));
+                say(spatialKit27$1.fillText(w.moved, { title: j.title, n: t + 1, total: jobs.length }));
                 microKit16.tick(this, 6);
                 this.emit('reorder', { order: jobs.map((x) => x.id), id, from, to: t });
                 rows.get(id)?.handle.focus();
@@ -270,7 +271,7 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
                     // keep focus in the list
                     const next = jobs[Math.min(i, jobs.length - 1)];
                     (next ? rows.get(next.id)?.handle : null)?.focus();
-                    say(spatialKit27.fillText(w.removed, { title: j.title }));
+                    say(spatialKit27$1.fillText(w.removed, { title: j.title }));
                 }
             });
             this.listen(list, 'keydown', (e) => {
@@ -316,7 +317,7 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
                 }
                 e.preventDefault();
                 r.li.style.transform = `translateY(${dy}px)`;
-                const to = spatialKit27.dropIndex(drag.from, dy, drag.h, jobs.length);
+                const to = spatialKit27$1.dropIndex(drag.from, dy, drag.h, jobs.length);
                 // the others make room
                 jobs.forEach((j, i) => {
                     if (j.id === drag.id)
@@ -343,16 +344,16 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
                     if (r.handle.hasPointerCapture?.(e.pointerId))
                         r.handle.releasePointerCapture(e.pointerId);
                 }
-                const to = e.type === 'pointerup' ? spatialKit27.dropIndex(d.from, e.clientY - d.y0, d.h, jobs.length) : d.from;
+                const to = e.type === 'pointerup' ? spatialKit27$1.dropIndex(d.from, e.clientY - d.y0, d.h, jobs.length) : d.from;
                 const before = tops();
                 for (const row of rows.values())
                     row.li.style.transform = '';
                 if (to !== d.from) {
-                    jobs = spatialKit27.moveItem(jobs, d.from, to);
+                    jobs = spatialKit27$1.moveItem(jobs, d.from, to);
                     paint(false);
                     write();
                     const j = jobs[to];
-                    say(spatialKit27.fillText(w.moved, { title: j.title, n: to + 1, total: jobs.length }));
+                    say(spatialKit27$1.fillText(w.moved, { title: j.title, n: to + 1, total: jobs.length }));
                     microKit16.tick(this, 6);
                     this.emit('reorder', { order: jobs.map((x) => x.id), id: d.id, from: d.from, to });
                 }
@@ -376,4 +377,4 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
 }
 
 exports.defineGenerationQueue = defineGenerationQueue;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/generation-queue.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/generation-queue.cjs.map

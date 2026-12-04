@@ -3,7 +3,8 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const TAGS = { text: 'span', code: 'code', strong: 'strong', em: 'em', break: 'br' };
 function defineAiStream(tag = 'usa-ai-stream') {
@@ -111,7 +112,7 @@ function defineAiStream(tag = 'usa-ai-stream') {
                 return el;
             };
             const render = (all = false) => {
-                const parts = spatialKit27.inlineParts(received.slice(0, shown));
+                const parts = spatialKit27$1.inlineParts(received.slice(0, shown));
                 let i = 0;
                 while (i < parts.length && i < rendered.length && parts[i].kind === rendered[i].kind && parts[i].text === rendered[i].text)
                     i++;
@@ -163,7 +164,7 @@ function defineAiStream(tag = 'usa-ai-stream') {
                 live.textContent = text;
             };
             const announce = (all) => {
-                const upto = all ? received.slice(0, shown) : spatialKit27.settledText(received.slice(0, shown));
+                const upto = all ? received.slice(0, shown) : spatialKit27$1.settledText(received.slice(0, shown));
                 if (upto.length > spoken) {
                     const piece = upto.slice(spoken).trim();
                     spoken = upto.length;
@@ -190,7 +191,7 @@ function defineAiStream(tag = 'usa-ai-stream') {
                 if (state !== 'streaming')
                     return halt();
                 const rest = received.slice(shown);
-                const words = spatialKit27.streamWords(rest);
+                const words = spatialKit27$1.streamWords(rest);
                 // a word with no space after it may still be growing: hold it unless the stream has paused or finished
                 const settled = finishing || performance.now() - lastChunkAt > 300;
                 const ready = words.length - (settled || /\s$/.test(rest) ? 0 : 1);
@@ -347,4 +348,4 @@ function defineAiStream(tag = 'usa-ai-stream') {
 }
 
 exports.defineAiStream = defineAiStream;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/ai-stream.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/ai-stream.cjs.map

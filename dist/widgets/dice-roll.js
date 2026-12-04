@@ -128,4 +128,4 @@ function defineDiceRoll(tag = 'usa-dice-roll') {
 }
 
 export { defineDiceRoll };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/dice-roll.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/dice-roll.js.map

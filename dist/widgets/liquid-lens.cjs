@@ -5,7 +5,8 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 let seq = 0;
@@ -26,7 +27,7 @@ function lensMap(px, zoom) {
                 const r = Math.hypot(x, y);
                 const k = (i + j * n) * 4;
                 // the copy is already magnified `zoom` times; the map only bends the rim back towards 1:1
-                const s = r > 0 && r <= 1 ? (spatialKit27.lensSample(r, zoom) * zoom) / r : 1;
+                const s = r > 0 && r <= 1 ? (spatialKit27$1.lensSample(r, zoom) * zoom) / r : 1;
                 const dx = r <= 1 ? x * (s - 1) : 0;
                 const dy = r <= 1 ? y * (s - 1) : 0;
                 img.data[k] = Math.round(128 + Math.max(-1, Math.min(1, dx)) * 127);
@@ -159,7 +160,7 @@ function defineLiquidLens(tag = 'usa-liquid-lens') {
             let vx = 0;
             let vy = 0;
             const paint = () => {
-                const s = this.reduced ? { angle: 0, sx: 1, sy: 1 } : spatialKit27.dropStretch(vx, vy);
+                const s = this.reduced ? { angle: 0, sx: 1, sy: 1 } : spatialKit27$1.dropStretch(vx, vy);
                 drop.style.transform = `translate(${(x - size / 2).toFixed(2)}px, ${(y - size / 2).toFixed(2)}px) rotate(${s.angle}deg) scale(${s.sx}, ${s.sy}) rotate(${-s.angle}deg)`;
                 // the copy sits so the point under the middle of the drop is magnified in its middle
                 copy.style.transform = `translate(${(size / 2 - x * zoom).toFixed(2)}px, ${(size / 2 - y * zoom).toFixed(2)}px) scale(${zoom})`;
@@ -269,4 +270,4 @@ function defineLiquidLens(tag = 'usa-liquid-lens') {
 }
 
 exports.defineLiquidLens = defineLiquidLens;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/liquid-lens.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/liquid-lens.cjs.map

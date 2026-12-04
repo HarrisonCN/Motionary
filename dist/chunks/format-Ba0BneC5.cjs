@@ -438,4 +438,4 @@ exports.timelineDocDuration = timelineDocDuration;
 exports.timelineDocFromAnimation = timelineDocFromAnimation;
 exports.timelineDocToAnimation = timelineDocToAnimation;
 exports.validateTimelineDoc = validateTimelineDoc;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/format-Ba0BneC5.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/chunks/format-Ba0BneC5.cjs.map

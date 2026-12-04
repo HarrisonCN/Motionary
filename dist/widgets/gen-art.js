@@ -186,4 +186,4 @@ function defineGenArt(tag = 'usa-gen-art') {
 }
 
 export { defineGenArt };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/gen-art.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/gen-art.js.map

@@ -58,4 +58,4 @@ function followPanel(p) {
 }
 
 export { followPanel as f, viewportHeight as v, watchViewport as w };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/viewport-CcxjOhV6.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/chunks/viewport-CcxjOhV6.js.map

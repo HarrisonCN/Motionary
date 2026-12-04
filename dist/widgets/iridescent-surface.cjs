@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 function defineIridescentSurface(tag = 'usa-iridescent-surface') {
     const ctor = base.defineElement(tag, (Base) => class IridescentSurface extends Base {
@@ -53,14 +54,14 @@ function defineIridescentSurface(tag = 'usa-iridescent-surface') {
             const paint = () => {
                 const dx = x + (still || this.reduced ? 0 : Math.sin(drift) * 0.18);
                 const dy = y + (still || this.reduced ? 0 : Math.cos(drift * 0.7) * 0.14);
-                const stops = spatialKit27.filmStops(nm, dx, dy, strength, baseHex, 7);
+                const stops = spatialKit27$1.filmStops(nm, dx, dy, strength, baseHex, 7);
                 const angle = 115 + dx * 40 - dy * 25;
                 film.style.backgroundImage = `linear-gradient(${angle.toFixed(1)}deg, ${stops.join(', ')})`;
                 // the glint sits where the light would reflect; the rim brightens as the sheet turns away
                 const cos = Math.cos((Math.hypot(dx, dy) * maxTilt * Math.PI) / 180);
                 root.style.setProperty('--gx', `${(50 + dx * 38).toFixed(1)}%`);
                 root.style.setProperty('--gy', `${(40 + dy * 38).toFixed(1)}%`);
-                root.style.setProperty('--rim', String(Math.min(1, spatialKit27.fresnel(cos, 0.04) * 6 + 0.25 * Math.hypot(dx, dy)).toFixed(3)));
+                root.style.setProperty('--rim', String(Math.min(1, spatialKit27$1.fresnel(cos, 0.04) * 6 + 0.25 * Math.hypot(dx, dy)).toFixed(3)));
                 root.style.setProperty('--rx', `${(-y * maxTilt).toFixed(2)}deg`);
                 root.style.setProperty('--ry', `${(x * maxTilt).toFixed(2)}deg`);
             };
@@ -173,4 +174,4 @@ function defineIridescentSurface(tag = 'usa-iridescent-surface') {
 }
 
 exports.defineIridescentSurface = defineIridescentSurface;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/iridescent-surface.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/iridescent-surface.cjs.map

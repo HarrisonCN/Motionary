@@ -89,4 +89,4 @@ function defineImageTrail(tag = 'usa-image-trail') {
 }
 
 exports.defineImageTrail = defineImageTrail;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/image-trail.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/image-trail.cjs.map

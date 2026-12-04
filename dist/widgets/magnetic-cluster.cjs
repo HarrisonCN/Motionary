@@ -5,7 +5,8 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const list = (s) => [...new Set(s.split(',').map((x) => x.trim()).filter(Boolean))].slice(0, 60);
 function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
@@ -95,7 +96,7 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
                     b.r = Math.max(h / 2, w * 0.42);
                 });
             };
-            const seed = spatialKit27.clusterSeed(items.length, W, H);
+            const seed = spatialKit27$1.clusterSeed(items.length, W, H);
             let bodies = items.map((t, i) => ({ x: seed[i].x, y: seed[i].y, vx: 0, vy: 0, r: 20, on: picked.has(t) }));
             const paint = () => {
                 bodies.forEach((b, i) => {
@@ -113,8 +114,8 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
             const settle = () => {
                 // work the cluster out at once (reduced motion, first paint, off-screen changes)
                 for (let i = 0; i < 400; i++) {
-                    bodies = spatialKit27.clusterStep(bodies, 1 / 60, W, H);
-                    if (i > 30 && spatialKit27.clusterAtRest(bodies, 1))
+                    bodies = spatialKit27$1.clusterStep(bodies, 1 / 60, W, H);
+                    if (i > 30 && spatialKit27$1.clusterAtRest(bodies, 1))
                         break;
                 }
                 bodies.forEach((b) => ((b.vx = 0), (b.vy = 0)));
@@ -130,9 +131,9 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
                     return;
                 }
                 stopLoop = base.onFrame((_t, dt) => {
-                    bodies = spatialKit27.clusterStep(bodies, Math.min(dt, 34) / 1000, W, H);
+                    bodies = spatialKit27$1.clusterStep(bodies, Math.min(dt, 34) / 1000, W, H);
                     paint();
-                    if (spatialKit27.clusterAtRest(bodies)) {
+                    if (spatialKit27$1.clusterAtRest(bodies)) {
                         stopLoop?.();
                         stopLoop = undefined;
                     }
@@ -209,7 +210,7 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
                 if (!grab || e.pointerId !== grab.id)
                     return;
                 if (!grab.moved) {
-                    if (spatialKit27.isTap(e.clientX - grab.x0, e.clientY - grab.y0, 0))
+                    if (spatialKit27$1.isTap(e.clientX - grab.x0, e.clientY - grab.y0, 0))
                         return;
                     grab.moved = true;
                     // capture only once it is a drag, so a plain tap still clicks the chip (Firefox sends a captured click to the capturer)
@@ -314,4 +315,4 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
 }
 
 exports.defineMagneticCluster = defineMagneticCluster;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/magnetic-cluster.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/magnetic-cluster.cjs.map
