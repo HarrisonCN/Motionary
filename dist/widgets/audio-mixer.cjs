@@ -8,7 +8,7 @@ var spatialKit27 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
 var shapeKit28 = require('../chunks/shape-kit-28-DjZq6DGI.cjs');
 
 const DEFAULT = '[{"name":"Kick","db":-2,"pan":0},{"name":"Bass","db":-4,"pan":-0.1},{"name":"Vocal","db":0,"pan":0},{"name":"Keys","db":-8,"pan":0.35}]';
-const sources = new WeakMap();
+const sources = /*#__PURE__*/ new WeakMap();
 function defineAudioMixer(tag = 'usa-audio-mixer') {
     const ctor = base.defineElement(tag, (Base) => class AudioMixer extends Base {
         constructor() {
