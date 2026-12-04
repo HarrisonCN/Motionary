@@ -40,6 +40,7 @@ import { MATTER_FX } from '../fx2/matter';
 import { DRAW_FX } from '../fx2/draw';
 import { FIELD_FX } from '../fx2/field';
 import { AURA_FX } from '../fx2/aura';
+import { ACTIONS_FX } from '../fx2/actions';
 
 export interface EffectPlugin {
   name: string;
@@ -124,5 +125,8 @@ export const field = /*#__PURE__*/ P('field', FIELD_FX);
 /** Aura shaders (17.29: sixteen WebGL2 fragment-shader backgrounds, each with a labelled CSS fallback). */
 export const aura = /*#__PURE__*/ P('aura', AURA_FX);
 
+/** Action feedback (17.30: forty press effects that each say what the press did, plus hold, swipe and pull behaviours). */
+export const actions = /*#__PURE__*/ P('actions', ACTIONS_FX);
+
 /** Every built-in plugin. */
-export const ALL_PLUGINS: EffectPlugin[] = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field, aura];
+export const ALL_PLUGINS: EffectPlugin[] = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field, aura, actions];

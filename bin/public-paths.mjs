@@ -12,6 +12,8 @@ export const LAYER_ALIASES = {
   // 17.29: Aura shaders and the narrative scroll presets
   'fx/aura': 'components/fx-aura',
   'scroll-presets/narrative': 'components/scroll-narrative',
+  // 17.30: Action feedback effects
+  'fx/actions': 'components/fx-actions',
   'tooling/ai': 'components/ai',
   'tooling/design': 'components/design',
   'tooling/manifest.json': 'manifest.json',

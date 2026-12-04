@@ -421,7 +421,7 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-gl-model>` | `motionary/widgets/gl-model` | `defineGlModel()` |
 | `<usa-dotlottie>` | `motionary/widgets/dotlottie` | `defineDotLottie()` |
 
-## Effects (181)
+## Effects (221)
 
 | Effect | Import | Register | Pack |
 |---|---|---|---|
@@ -606,3 +606,43 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `nebula` | `motionary/effects/nebula` | `registerNebula()` | aura |
 | `prism-bands` | `motionary/effects/prism-bands` | `registerPrismBands()` | aura |
 | `terrain-flight` | `motionary/effects/terrain-flight` | `registerTerrainFlight()` | aura |
+| `copy-stack` | `motionary/effects/copy-stack` | `registerCopyStack()` | actions |
+| `paste-drop` | `motionary/effects/paste-drop` | `registerPasteDrop()` | actions |
+| `cut-snip` | `motionary/effects/cut-snip` | `registerCutSnip()` | actions |
+| `send-off` | `motionary/effects/send-off` | `registerSendOff()` | actions |
+| `archive-box` | `motionary/effects/archive-box` | `registerArchiveBox()` | actions |
+| `trash-drop` | `motionary/effects/trash-drop` | `registerTrashDrop()` | actions |
+| `undo-rewind` | `motionary/effects/undo-rewind` | `registerUndoRewind()` | actions |
+| `refresh-spin` | `motionary/effects/refresh-spin` | `registerRefreshSpin()` | actions |
+| `download-dip` | `motionary/effects/download-dip` | `registerDownloadDip()` | actions |
+| `bookmark-fold` | `motionary/effects/bookmark-fold` | `registerBookmarkFold()` | actions |
+| `star-fill` | `motionary/effects/star-fill` | `registerStarFill()` | actions |
+| `toggle-knob` | `motionary/effects/toggle-knob` | `registerToggleKnob()` | actions |
+| `lock-shut` | `motionary/effects/lock-shut` | `registerLockShut()` | actions |
+| `mute-wave` | `motionary/effects/mute-wave` | `registerMuteWave()` | actions |
+| `expand-corners` | `motionary/effects/expand-corners` | `registerExpandCorners()` | actions |
+| `sort-shuffle` | `motionary/effects/sort-shuffle` | `registerSortShuffle()` | actions |
+| `filter-funnel` | `motionary/effects/filter-funnel` | `registerFilterFunnel()` | actions |
+| `add-item` | `motionary/effects/add-item` | `registerAddItem()` | actions |
+| `remove-strike` | `motionary/effects/remove-strike` | `registerRemoveStrike()` | actions |
+| `share-fan` | `motionary/effects/share-fan` | `registerShareFan()` | actions |
+| `bell-ring` | `motionary/effects/bell-ring` | `registerBellRing()` | actions |
+| `search-sweep` | `motionary/effects/search-sweep` | `registerSearchSweep()` | actions |
+| `timer-wedge` | `motionary/effects/timer-wedge` | `registerTimerWedge()` | actions |
+| `buzz` | `motionary/effects/buzz` | `registerBuzz()` | actions |
+| `blink` | `motionary/effects/blink` | `registerBlink()` | actions |
+| `ticket-tear` | `motionary/effects/ticket-tear` | `registerTicketTear()` | actions |
+| `stamp-press` | `motionary/effects/stamp-press` | `registerStampPress()` | actions |
+| `edge-tilt` | `motionary/effects/edge-tilt` | `registerEdgeTilt()` | actions |
+| `recoil` | `motionary/effects/recoil` | `registerRecoil()` | actions |
+| `coin-toss` | `motionary/effects/coin-toss` | `registerCoinToss()` | actions |
+| `nod` | `motionary/effects/nod` | `registerNod()` | actions |
+| `drawer-pull` | `motionary/effects/drawer-pull` | `registerDrawerPull()` | actions |
+| `pick-up` | `motionary/effects/pick-up` | `registerPickUp()` | actions |
+| `grid-snap` | `motionary/effects/grid-snap` | `registerGridSnap()` | actions |
+| `link-chain` | `motionary/effects/link-chain` | `registerLinkChain()` | actions |
+| `wave-hand` | `motionary/effects/wave-hand` | `registerWaveHand()` | actions |
+| `zip-close` | `motionary/effects/zip-close` | `registerZipClose()` | actions |
+| `hold-fill` | `motionary/effects/hold-fill` | `registerHoldFill()` | actions |
+| `swipe-dismiss` | `motionary/effects/swipe-dismiss` | `registerSwipeDismiss()` | actions |
+| `pull-stretch` | `motionary/effects/pull-stretch` | `registerPullStretch()` | actions |

@@ -1,6 +1,6 @@
 {
   "name": "motionary",
-  "version": "17.29.0",
+  "version": "17.30.0",
   "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 495 animated Web Components (91 core, 404 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -768,6 +768,26 @@
       "require": {
         "types": "./dist/components/scroll-bindings.d.cts",
         "default": "./dist/components/scroll-bindings.cjs"
+      }
+    },
+    "./fx/aura": {
+      "import": {
+        "types": "./dist/components/fx-aura.d.ts",
+        "default": "./dist/components/fx-aura.js"
+      },
+      "require": {
+        "types": "./dist/components/fx-aura.d.cts",
+        "default": "./dist/components/fx-aura.cjs"
+      }
+    },
+    "./scroll-presets/narrative": {
+      "import": {
+        "types": "./dist/components/scroll-narrative.d.ts",
+        "default": "./dist/components/scroll-narrative.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-narrative.d.cts",
+        "default": "./dist/components/scroll-narrative.cjs"
       }
     },
     "./components/reveal": {
@@ -1658,6 +1678,16 @@
       "require": {
         "types": "./dist/components/fx-aura.d.cts",
         "default": "./dist/components/fx-aura.cjs"
+      }
+    },
+    "./components/fx-actions": {
+      "import": {
+        "types": "./dist/components/fx-actions.d.ts",
+        "default": "./dist/components/fx-actions.js"
+      },
+      "require": {
+        "types": "./dist/components/fx-actions.d.cts",
+        "default": "./dist/components/fx-actions.cjs"
       }
     },
     "./components/native": {
@@ -7890,6 +7920,406 @@
         "default": "./dist/effects/terrain-flight.cjs"
       }
     },
+    "./effects/copy-stack": {
+      "import": {
+        "types": "./dist/effects/copy-stack.d.ts",
+        "default": "./dist/effects/copy-stack.js"
+      },
+      "require": {
+        "types": "./dist/effects/copy-stack.d.cts",
+        "default": "./dist/effects/copy-stack.cjs"
+      }
+    },
+    "./effects/paste-drop": {
+      "import": {
+        "types": "./dist/effects/paste-drop.d.ts",
+        "default": "./dist/effects/paste-drop.js"
+      },
+      "require": {
+        "types": "./dist/effects/paste-drop.d.cts",
+        "default": "./dist/effects/paste-drop.cjs"
+      }
+    },
+    "./effects/cut-snip": {
+      "import": {
+        "types": "./dist/effects/cut-snip.d.ts",
+        "default": "./dist/effects/cut-snip.js"
+      },
+      "require": {
+        "types": "./dist/effects/cut-snip.d.cts",
+        "default": "./dist/effects/cut-snip.cjs"
+      }
+    },
+    "./effects/send-off": {
+      "import": {
+        "types": "./dist/effects/send-off.d.ts",
+        "default": "./dist/effects/send-off.js"
+      },
+      "require": {
+        "types": "./dist/effects/send-off.d.cts",
+        "default": "./dist/effects/send-off.cjs"
+      }
+    },
+    "./effects/archive-box": {
+      "import": {
+        "types": "./dist/effects/archive-box.d.ts",
+        "default": "./dist/effects/archive-box.js"
+      },
+      "require": {
+        "types": "./dist/effects/archive-box.d.cts",
+        "default": "./dist/effects/archive-box.cjs"
+      }
+    },
+    "./effects/trash-drop": {
+      "import": {
+        "types": "./dist/effects/trash-drop.d.ts",
+        "default": "./dist/effects/trash-drop.js"
+      },
+      "require": {
+        "types": "./dist/effects/trash-drop.d.cts",
+        "default": "./dist/effects/trash-drop.cjs"
+      }
+    },
+    "./effects/undo-rewind": {
+      "import": {
+        "types": "./dist/effects/undo-rewind.d.ts",
+        "default": "./dist/effects/undo-rewind.js"
+      },
+      "require": {
+        "types": "./dist/effects/undo-rewind.d.cts",
+        "default": "./dist/effects/undo-rewind.cjs"
+      }
+    },
+    "./effects/refresh-spin": {
+      "import": {
+        "types": "./dist/effects/refresh-spin.d.ts",
+        "default": "./dist/effects/refresh-spin.js"
+      },
+      "require": {
+        "types": "./dist/effects/refresh-spin.d.cts",
+        "default": "./dist/effects/refresh-spin.cjs"
+      }
+    },
+    "./effects/download-dip": {
+      "import": {
+        "types": "./dist/effects/download-dip.d.ts",
+        "default": "./dist/effects/download-dip.js"
+      },
+      "require": {
+        "types": "./dist/effects/download-dip.d.cts",
+        "default": "./dist/effects/download-dip.cjs"
+      }
+    },
+    "./effects/bookmark-fold": {
+      "import": {
+        "types": "./dist/effects/bookmark-fold.d.ts",
+        "default": "./dist/effects/bookmark-fold.js"
+      },
+      "require": {
+        "types": "./dist/effects/bookmark-fold.d.cts",
+        "default": "./dist/effects/bookmark-fold.cjs"
+      }
+    },
+    "./effects/star-fill": {
+      "import": {
+        "types": "./dist/effects/star-fill.d.ts",
+        "default": "./dist/effects/star-fill.js"
+      },
+      "require": {
+        "types": "./dist/effects/star-fill.d.cts",
+        "default": "./dist/effects/star-fill.cjs"
+      }
+    },
+    "./effects/toggle-knob": {
+      "import": {
+        "types": "./dist/effects/toggle-knob.d.ts",
+        "default": "./dist/effects/toggle-knob.js"
+      },
+      "require": {
+        "types": "./dist/effects/toggle-knob.d.cts",
+        "default": "./dist/effects/toggle-knob.cjs"
+      }
+    },
+    "./effects/lock-shut": {
+      "import": {
+        "types": "./dist/effects/lock-shut.d.ts",
+        "default": "./dist/effects/lock-shut.js"
+      },
+      "require": {
+        "types": "./dist/effects/lock-shut.d.cts",
+        "default": "./dist/effects/lock-shut.cjs"
+      }
+    },
+    "./effects/mute-wave": {
+      "import": {
+        "types": "./dist/effects/mute-wave.d.ts",
+        "default": "./dist/effects/mute-wave.js"
+      },
+      "require": {
+        "types": "./dist/effects/mute-wave.d.cts",
+        "default": "./dist/effects/mute-wave.cjs"
+      }
+    },
+    "./effects/expand-corners": {
+      "import": {
+        "types": "./dist/effects/expand-corners.d.ts",
+        "default": "./dist/effects/expand-corners.js"
+      },
+      "require": {
+        "types": "./dist/effects/expand-corners.d.cts",
+        "default": "./dist/effects/expand-corners.cjs"
+      }
+    },
+    "./effects/sort-shuffle": {
+      "import": {
+        "types": "./dist/effects/sort-shuffle.d.ts",
+        "default": "./dist/effects/sort-shuffle.js"
+      },
+      "require": {
+        "types": "./dist/effects/sort-shuffle.d.cts",
+        "default": "./dist/effects/sort-shuffle.cjs"
+      }
+    },
+    "./effects/filter-funnel": {
+      "import": {
+        "types": "./dist/effects/filter-funnel.d.ts",
+        "default": "./dist/effects/filter-funnel.js"
+      },
+      "require": {
+        "types": "./dist/effects/filter-funnel.d.cts",
+        "default": "./dist/effects/filter-funnel.cjs"
+      }
+    },
+    "./effects/add-item": {
+      "import": {
+        "types": "./dist/effects/add-item.d.ts",
+        "default": "./dist/effects/add-item.js"
+      },
+      "require": {
+        "types": "./dist/effects/add-item.d.cts",
+        "default": "./dist/effects/add-item.cjs"
+      }
+    },
+    "./effects/remove-strike": {
+      "import": {
+        "types": "./dist/effects/remove-strike.d.ts",
+        "default": "./dist/effects/remove-strike.js"
+      },
+      "require": {
+        "types": "./dist/effects/remove-strike.d.cts",
+        "default": "./dist/effects/remove-strike.cjs"
+      }
+    },
+    "./effects/share-fan": {
+      "import": {
+        "types": "./dist/effects/share-fan.d.ts",
+        "default": "./dist/effects/share-fan.js"
+      },
+      "require": {
+        "types": "./dist/effects/share-fan.d.cts",
+        "default": "./dist/effects/share-fan.cjs"
+      }
+    },
+    "./effects/bell-ring": {
+      "import": {
+        "types": "./dist/effects/bell-ring.d.ts",
+        "default": "./dist/effects/bell-ring.js"
+      },
+      "require": {
+        "types": "./dist/effects/bell-ring.d.cts",
+        "default": "./dist/effects/bell-ring.cjs"
+      }
+    },
+    "./effects/search-sweep": {
+      "import": {
+        "types": "./dist/effects/search-sweep.d.ts",
+        "default": "./dist/effects/search-sweep.js"
+      },
+      "require": {
+        "types": "./dist/effects/search-sweep.d.cts",
+        "default": "./dist/effects/search-sweep.cjs"
+      }
+    },
+    "./effects/timer-wedge": {
+      "import": {
+        "types": "./dist/effects/timer-wedge.d.ts",
+        "default": "./dist/effects/timer-wedge.js"
+      },
+      "require": {
+        "types": "./dist/effects/timer-wedge.d.cts",
+        "default": "./dist/effects/timer-wedge.cjs"
+      }
+    },
+    "./effects/buzz": {
+      "import": {
+        "types": "./dist/effects/buzz.d.ts",
+        "default": "./dist/effects/buzz.js"
+      },
+      "require": {
+        "types": "./dist/effects/buzz.d.cts",
+        "default": "./dist/effects/buzz.cjs"
+      }
+    },
+    "./effects/blink": {
+      "import": {
+        "types": "./dist/effects/blink.d.ts",
+        "default": "./dist/effects/blink.js"
+      },
+      "require": {
+        "types": "./dist/effects/blink.d.cts",
+        "default": "./dist/effects/blink.cjs"
+      }
+    },
+    "./effects/ticket-tear": {
+      "import": {
+        "types": "./dist/effects/ticket-tear.d.ts",
+        "default": "./dist/effects/ticket-tear.js"
+      },
+      "require": {
+        "types": "./dist/effects/ticket-tear.d.cts",
+        "default": "./dist/effects/ticket-tear.cjs"
+      }
+    },
+    "./effects/stamp-press": {
+      "import": {
+        "types": "./dist/effects/stamp-press.d.ts",
+        "default": "./dist/effects/stamp-press.js"
+      },
+      "require": {
+        "types": "./dist/effects/stamp-press.d.cts",
+        "default": "./dist/effects/stamp-press.cjs"
+      }
+    },
+    "./effects/edge-tilt": {
+      "import": {
+        "types": "./dist/effects/edge-tilt.d.ts",
+        "default": "./dist/effects/edge-tilt.js"
+      },
+      "require": {
+        "types": "./dist/effects/edge-tilt.d.cts",
+        "default": "./dist/effects/edge-tilt.cjs"
+      }
+    },
+    "./effects/recoil": {
+      "import": {
+        "types": "./dist/effects/recoil.d.ts",
+        "default": "./dist/effects/recoil.js"
+      },
+      "require": {
+        "types": "./dist/effects/recoil.d.cts",
+        "default": "./dist/effects/recoil.cjs"
+      }
+    },
+    "./effects/coin-toss": {
+      "import": {
+        "types": "./dist/effects/coin-toss.d.ts",
+        "default": "./dist/effects/coin-toss.js"
+      },
+      "require": {
+        "types": "./dist/effects/coin-toss.d.cts",
+        "default": "./dist/effects/coin-toss.cjs"
+      }
+    },
+    "./effects/nod": {
+      "import": {
+        "types": "./dist/effects/nod.d.ts",
+        "default": "./dist/effects/nod.js"
+      },
+      "require": {
+        "types": "./dist/effects/nod.d.cts",
+        "default": "./dist/effects/nod.cjs"
+      }
+    },
+    "./effects/drawer-pull": {
+      "import": {
+        "types": "./dist/effects/drawer-pull.d.ts",
+        "default": "./dist/effects/drawer-pull.js"
+      },
+      "require": {
+        "types": "./dist/effects/drawer-pull.d.cts",
+        "default": "./dist/effects/drawer-pull.cjs"
+      }
+    },
+    "./effects/pick-up": {
+      "import": {
+        "types": "./dist/effects/pick-up.d.ts",
+        "default": "./dist/effects/pick-up.js"
+      },
+      "require": {
+        "types": "./dist/effects/pick-up.d.cts",
+        "default": "./dist/effects/pick-up.cjs"
+      }
+    },
+    "./effects/grid-snap": {
+      "import": {
+        "types": "./dist/effects/grid-snap.d.ts",
+        "default": "./dist/effects/grid-snap.js"
+      },
+      "require": {
+        "types": "./dist/effects/grid-snap.d.cts",
+        "default": "./dist/effects/grid-snap.cjs"
+      }
+    },
+    "./effects/link-chain": {
+      "import": {
+        "types": "./dist/effects/link-chain.d.ts",
+        "default": "./dist/effects/link-chain.js"
+      },
+      "require": {
+        "types": "./dist/effects/link-chain.d.cts",
+        "default": "./dist/effects/link-chain.cjs"
+      }
+    },
+    "./effects/wave-hand": {
+      "import": {
+        "types": "./dist/effects/wave-hand.d.ts",
+        "default": "./dist/effects/wave-hand.js"
+      },
+      "require": {
+        "types": "./dist/effects/wave-hand.d.cts",
+        "default": "./dist/effects/wave-hand.cjs"
+      }
+    },
+    "./effects/zip-close": {
+      "import": {
+        "types": "./dist/effects/zip-close.d.ts",
+        "default": "./dist/effects/zip-close.js"
+      },
+      "require": {
+        "types": "./dist/effects/zip-close.d.cts",
+        "default": "./dist/effects/zip-close.cjs"
+      }
+    },
+    "./effects/hold-fill": {
+      "import": {
+        "types": "./dist/effects/hold-fill.d.ts",
+        "default": "./dist/effects/hold-fill.js"
+      },
+      "require": {
+        "types": "./dist/effects/hold-fill.d.cts",
+        "default": "./dist/effects/hold-fill.cjs"
+      }
+    },
+    "./effects/swipe-dismiss": {
+      "import": {
+        "types": "./dist/effects/swipe-dismiss.d.ts",
+        "default": "./dist/effects/swipe-dismiss.js"
+      },
+      "require": {
+        "types": "./dist/effects/swipe-dismiss.d.cts",
+        "default": "./dist/effects/swipe-dismiss.cjs"
+      }
+    },
+    "./effects/pull-stretch": {
+      "import": {
+        "types": "./dist/effects/pull-stretch.d.ts",
+        "default": "./dist/effects/pull-stretch.js"
+      },
+      "require": {
+        "types": "./dist/effects/pull-stretch.d.cts",
+        "default": "./dist/effects/pull-stretch.cjs"
+      }
+    },
     "./components.css": "./dist/components.css",
     "./components/reveal.css": "./dist/components/reveal.css",
     "./components/text.css": "./dist/components/text.css",
@@ -7910,24 +8340,14 @@
     "./components/layout.css": "./dist/components/layout.css",
     "./components/packs.css": "./dist/components/packs.css",
     "./components/fx.css": "./dist/components/fx.css",
-    "./fx/aura": {
+    "./fx/actions": {
       "import": {
-        "types": "./dist/components/fx-aura.d.ts",
-        "default": "./dist/components/fx-aura.js"
+        "types": "./dist/components/fx-actions.d.ts",
+        "default": "./dist/components/fx-actions.js"
       },
       "require": {
-        "types": "./dist/components/fx-aura.d.cts",
-        "default": "./dist/components/fx-aura.cjs"
-      }
-    },
-    "./scroll-presets/narrative": {
-      "import": {
-        "types": "./dist/components/scroll-narrative.d.ts",
-        "default": "./dist/components/scroll-narrative.js"
-      },
-      "require": {
-        "types": "./dist/components/scroll-narrative.d.cts",
-        "default": "./dist/components/scroll-narrative.cjs"
+        "types": "./dist/components/fx-actions.d.cts",
+        "default": "./dist/components/fx-actions.cjs"
       }
     },
     "./package.json": "./package.json"
