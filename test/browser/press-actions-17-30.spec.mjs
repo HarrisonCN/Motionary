@@ -18,7 +18,7 @@ test('17.30 press actions play from pointer and keyboard and clean up after them
     as.map((a) => a.dataset.fx).filter((n) => !['hold-fill', 'swipe-dismiss', 'pull-stretch'].includes(n)));
   expect(oneShots).toHaveLength(37);
   for (const name of oneShots) {
-    const t = page.locator(`article[data-fx="${name}"] [data-target]`);
+    const t = page.locator(`article[data-fx="${name}"] .stage > [data-target]`);
     await t.scrollIntoViewIfNeeded();
     const before = await t.evaluate((el) => el.outerHTML.replace(/ style=""/g, ''));
     await t.click();
@@ -35,7 +35,7 @@ test('17.30 press actions play from pointer and keyboard and clean up after them
   }
 
   // hold to confirm: a short press does nothing, a long one confirms; Space works too
-  const hold = page.locator('article[data-fx="hold-fill"] [data-target]');
+  const hold = page.locator('article[data-fx="hold-fill"] .stage > [data-target]');
   await hold.scrollIntoViewIfNeeded();
   const out = page.locator('article[data-fx="hold-fill"] .ev');
   const hb = await hold.boundingBox();
@@ -53,7 +53,7 @@ test('17.30 press actions play from pointer and keyboard and clean up after them
   await page.keyboard.up(' ');
 
   // swipe to dismiss: a long sideways drag and the Delete key
-  const note = page.locator('article[data-fx="swipe-dismiss"] [data-target]');
+  const note = page.locator('article[data-fx="swipe-dismiss"] .stage > [data-target]');
   await note.scrollIntoViewIfNeeded();
   const sout = page.locator('article[data-fx="swipe-dismiss"] .ev');
   const nb = await note.boundingBox();
@@ -68,7 +68,7 @@ test('17.30 press actions play from pointer and keyboard and clean up after them
   await expect(note).toBeVisible();
 
   // pull and let go: it moves while dragged and comes back to rest
-  const blob = page.locator('article[data-fx="pull-stretch"] [data-target]');
+  const blob = page.locator('article[data-fx="pull-stretch"] .stage > [data-target]');
   await blob.scrollIntoViewIfNeeded();
   const bb = await blob.boundingBox();
   await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
@@ -92,14 +92,14 @@ test('17.30 press actions under reduced motion only dim, and still confirm a hol
   await page.goto('/showcase/press-actions.html');
   await expect(page.locator('#ac-count')).toHaveText('40 个效果 · 全部为 css', { timeout: 15000 });
   for (const name of ['copy-stack', 'send-off', 'ticket-tear', 'sort-shuffle']) {
-    const t = page.locator(`article[data-fx="${name}"] [data-target]`);
+    const t = page.locator(`article[data-fx="${name}"] .stage > [data-target]`);
     await t.scrollIntoViewIfNeeded();
     await t.click();
     const props = await t.evaluate((el) => el.getAnimations({ subtree: true }).flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))));
     expect(props.filter((p) => !['offset', 'easing', 'composite', 'computedOffset', 'opacity'].includes(p)), name).toEqual([]);
     await expect(t.locator('[data-usa-fx-layer]'), name).toHaveCount(0);
   }
-  const hold = page.locator('article[data-fx="hold-fill"] [data-target]');
+  const hold = page.locator('article[data-fx="hold-fill"] .stage > [data-target]');
   await hold.scrollIntoViewIfNeeded();
   await hold.focus();
   await page.keyboard.down('Enter');
