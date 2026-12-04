@@ -36,6 +36,7 @@ var components_fxMatter = require('./fx-matter.cjs');
 var components_fxDraw = require('./fx-draw.cjs');
 var components_fxField = require('./fx-field.cjs');
 var components_fxAura = require('./fx-aura.cjs');
+var components_fxActions = require('./fx-actions.cjs');
 
 const P = (name, effects) => ({ name, effects });
 /** The `gpu` pack. */
@@ -110,10 +111,13 @@ const draw = /*#__PURE__*/ P('draw', components_fxDraw.DRAW_FX);
 const field = /*#__PURE__*/ P('field', components_fxField.FIELD_FX);
 /** Aura shaders (17.29: sixteen WebGL2 fragment-shader backgrounds, each with a labelled CSS fallback). */
 const aura = /*#__PURE__*/ P('aura', components_fxAura.AURA_FX);
+/** Action feedback (17.30: forty press effects that each say what the press did, plus hold, swipe and pull behaviours). */
+const actions = /*#__PURE__*/ P('actions', components_fxActions.ACTIONS_FX);
 /** Every built-in plugin. */
-const ALL_PLUGINS = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field, aura];
+const ALL_PLUGINS = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field, aura, actions];
 
 exports.ALL_PLUGINS = ALL_PLUGINS;
+exports.actions = actions;
 exports.ai = ai;
 exports.aura = aura;
 exports.chart = chart;
@@ -150,4 +154,4 @@ exports.text = text;
 exports.transitions = transitions;
 exports.video = video;
 exports.weather = weather;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/plugins.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/components/plugins.cjs.map

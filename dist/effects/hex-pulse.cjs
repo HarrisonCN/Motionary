@@ -15,4 +15,4 @@ function registerHexPulse() {
 exports.effect = effect;
 exports.register = registerHexPulse;
 exports.registerHexPulse = registerHexPulse;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/hex-pulse.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/hex-pulse.cjs.map

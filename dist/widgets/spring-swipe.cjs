@@ -196,4 +196,4 @@ function defineSpringSwipe(tag = 'usa-spring-swipe') {
 }
 
 exports.defineSpringSwipe = defineSpringSwipe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/spring-swipe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/spring-swipe.cjs.map

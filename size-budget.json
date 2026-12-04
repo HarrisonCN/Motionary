@@ -3930,5 +3930,215 @@
     "name": "import 'motionary/effects/terrain-flight' (per-entry, fixed)",
     "import": "import { registerTerrainFlight } from 'pkg/effects/terrain-flight'; console.log(registerTerrainFlight);",
     "limit": 0
+  },
+  {
+    "name": "dist/components/fx-actions.js (17.30; report only)",
+    "file": "dist/components/fx-actions.js",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/fx/actions' (17.30; report only)",
+    "import": "export * from 'pkg/fx/actions';",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/copy-stack' (per-entry, fixed)",
+    "import": "import { registerCopyStack } from 'pkg/effects/copy-stack'; console.log(registerCopyStack);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/paste-drop' (per-entry, fixed)",
+    "import": "import { registerPasteDrop } from 'pkg/effects/paste-drop'; console.log(registerPasteDrop);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/cut-snip' (per-entry, fixed)",
+    "import": "import { registerCutSnip } from 'pkg/effects/cut-snip'; console.log(registerCutSnip);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/send-off' (per-entry, fixed)",
+    "import": "import { registerSendOff } from 'pkg/effects/send-off'; console.log(registerSendOff);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/archive-box' (per-entry, fixed)",
+    "import": "import { registerArchiveBox } from 'pkg/effects/archive-box'; console.log(registerArchiveBox);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/trash-drop' (per-entry, fixed)",
+    "import": "import { registerTrashDrop } from 'pkg/effects/trash-drop'; console.log(registerTrashDrop);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/undo-rewind' (per-entry, fixed)",
+    "import": "import { registerUndoRewind } from 'pkg/effects/undo-rewind'; console.log(registerUndoRewind);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/refresh-spin' (per-entry, fixed)",
+    "import": "import { registerRefreshSpin } from 'pkg/effects/refresh-spin'; console.log(registerRefreshSpin);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/download-dip' (per-entry, fixed)",
+    "import": "import { registerDownloadDip } from 'pkg/effects/download-dip'; console.log(registerDownloadDip);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/bookmark-fold' (per-entry, fixed)",
+    "import": "import { registerBookmarkFold } from 'pkg/effects/bookmark-fold'; console.log(registerBookmarkFold);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/star-fill' (per-entry, fixed)",
+    "import": "import { registerStarFill } from 'pkg/effects/star-fill'; console.log(registerStarFill);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/toggle-knob' (per-entry, fixed)",
+    "import": "import { registerToggleKnob } from 'pkg/effects/toggle-knob'; console.log(registerToggleKnob);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/lock-shut' (per-entry, fixed)",
+    "import": "import { registerLockShut } from 'pkg/effects/lock-shut'; console.log(registerLockShut);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/mute-wave' (per-entry, fixed)",
+    "import": "import { registerMuteWave } from 'pkg/effects/mute-wave'; console.log(registerMuteWave);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/expand-corners' (per-entry, fixed)",
+    "import": "import { registerExpandCorners } from 'pkg/effects/expand-corners'; console.log(registerExpandCorners);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/sort-shuffle' (per-entry, fixed)",
+    "import": "import { registerSortShuffle } from 'pkg/effects/sort-shuffle'; console.log(registerSortShuffle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/filter-funnel' (per-entry, fixed)",
+    "import": "import { registerFilterFunnel } from 'pkg/effects/filter-funnel'; console.log(registerFilterFunnel);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/add-item' (per-entry, fixed)",
+    "import": "import { registerAddItem } from 'pkg/effects/add-item'; console.log(registerAddItem);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/remove-strike' (per-entry, fixed)",
+    "import": "import { registerRemoveStrike } from 'pkg/effects/remove-strike'; console.log(registerRemoveStrike);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/share-fan' (per-entry, fixed)",
+    "import": "import { registerShareFan } from 'pkg/effects/share-fan'; console.log(registerShareFan);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/bell-ring' (per-entry, fixed)",
+    "import": "import { registerBellRing } from 'pkg/effects/bell-ring'; console.log(registerBellRing);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/search-sweep' (per-entry, fixed)",
+    "import": "import { registerSearchSweep } from 'pkg/effects/search-sweep'; console.log(registerSearchSweep);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/timer-wedge' (per-entry, fixed)",
+    "import": "import { registerTimerWedge } from 'pkg/effects/timer-wedge'; console.log(registerTimerWedge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/buzz' (per-entry, fixed)",
+    "import": "import { registerBuzz } from 'pkg/effects/buzz'; console.log(registerBuzz);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/blink' (per-entry, fixed)",
+    "import": "import { registerBlink } from 'pkg/effects/blink'; console.log(registerBlink);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/ticket-tear' (per-entry, fixed)",
+    "import": "import { registerTicketTear } from 'pkg/effects/ticket-tear'; console.log(registerTicketTear);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/stamp-press' (per-entry, fixed)",
+    "import": "import { registerStampPress } from 'pkg/effects/stamp-press'; console.log(registerStampPress);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/edge-tilt' (per-entry, fixed)",
+    "import": "import { registerEdgeTilt } from 'pkg/effects/edge-tilt'; console.log(registerEdgeTilt);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/recoil' (per-entry, fixed)",
+    "import": "import { registerRecoil } from 'pkg/effects/recoil'; console.log(registerRecoil);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/coin-toss' (per-entry, fixed)",
+    "import": "import { registerCoinToss } from 'pkg/effects/coin-toss'; console.log(registerCoinToss);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/nod' (per-entry, fixed)",
+    "import": "import { registerNod } from 'pkg/effects/nod'; console.log(registerNod);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/drawer-pull' (per-entry, fixed)",
+    "import": "import { registerDrawerPull } from 'pkg/effects/drawer-pull'; console.log(registerDrawerPull);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/pick-up' (per-entry, fixed)",
+    "import": "import { registerPickUp } from 'pkg/effects/pick-up'; console.log(registerPickUp);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/grid-snap' (per-entry, fixed)",
+    "import": "import { registerGridSnap } from 'pkg/effects/grid-snap'; console.log(registerGridSnap);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/link-chain' (per-entry, fixed)",
+    "import": "import { registerLinkChain } from 'pkg/effects/link-chain'; console.log(registerLinkChain);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/wave-hand' (per-entry, fixed)",
+    "import": "import { registerWaveHand } from 'pkg/effects/wave-hand'; console.log(registerWaveHand);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/zip-close' (per-entry, fixed)",
+    "import": "import { registerZipClose } from 'pkg/effects/zip-close'; console.log(registerZipClose);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/hold-fill' (per-entry, fixed)",
+    "import": "import { registerHoldFill } from 'pkg/effects/hold-fill'; console.log(registerHoldFill);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/swipe-dismiss' (per-entry, fixed)",
+    "import": "import { registerSwipeDismiss } from 'pkg/effects/swipe-dismiss'; console.log(registerSwipeDismiss);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/pull-stretch' (per-entry, fixed)",
+    "import": "import { registerPullStretch } from 'pkg/effects/pull-stretch'; console.log(registerPullStretch);",
+    "limit": 0
   }
 ]

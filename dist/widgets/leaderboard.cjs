@@ -5,4 +5,4 @@ var widgets_leaderboard = require('../chunks/leaderboard-DVFDG4Vr.cjs');
 
 
 exports.defineLeaderboard = widgets_leaderboard.defineLeaderboard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/leaderboard.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/leaderboard.cjs.map

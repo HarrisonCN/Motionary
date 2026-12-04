@@ -5,4 +5,4 @@ var widgets_hueOrbit = require('../chunks/hue-orbit-BZXTvmDF.cjs');
 
 
 exports.defineHueOrbit = widgets_hueOrbit.defineHueOrbit;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/hue-orbit.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/hue-orbit.cjs.map

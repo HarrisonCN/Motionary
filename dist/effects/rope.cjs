@@ -15,4 +15,4 @@ function registerRope() {
 exports.effect = effect;
 exports.register = registerRope;
 exports.registerRope = registerRope;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/rope.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/rope.cjs.map

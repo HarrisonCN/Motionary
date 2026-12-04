@@ -248,4 +248,4 @@ function defineSpringPeek(tag = 'usa-spring-peek') {
 }
 
 export { defineSpringPeek };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/spring-peek.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/spring-peek.js.map

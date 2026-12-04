@@ -91,4 +91,4 @@ function definePluginStore(tag = 'usa-plugin-store') {
 }
 
 export { definePluginStore };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/plugin-store.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/plugin-store.js.map

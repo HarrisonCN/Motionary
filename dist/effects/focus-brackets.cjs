@@ -15,4 +15,4 @@ function registerFocusBrackets() {
 exports.effect = effect;
 exports.register = registerFocusBrackets;
 exports.registerFocusBrackets = registerFocusBrackets;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/focus-brackets.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/focus-brackets.cjs.map

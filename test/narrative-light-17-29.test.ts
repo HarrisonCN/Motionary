@@ -413,7 +413,8 @@ describe('17.29 wiring: demo page, docs, package entries', () => {
 
   it('publishes both packs as package entries and lists the release everywhere', () => {
     const pkg = JSON.parse(read('package.json'));
-    expect(pkg.version).toBe('17.29.0');
+    // this release or a later one
+    expect(pkg.version.split('.').map(Number).reduce((a: number, n: number) => a * 1000 + n, 0)).toBeGreaterThanOrEqual(17029000);
     for (const p of ['./fx/aura', './scroll-presets/narrative']) expect(pkg.exports[p], p).toBeTruthy();
     expect(read('CHANGELOG.md')).toContain('## [17.29.0]');
     for (const f of ['README.md', 'README_zh.md', 'README_ja.md']) expect(read(f), f).toContain('showcase/narrative-light.html');

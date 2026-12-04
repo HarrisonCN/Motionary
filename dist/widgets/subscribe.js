@@ -1,2 +1,2 @@
 export { d as defineSubscribe } from '../chunks/subscribe-CnZoUhuw.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/subscribe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/subscribe.js.map

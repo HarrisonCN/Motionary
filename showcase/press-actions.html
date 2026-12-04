@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>按下就有回应 · Motionary</title>
+  <meta name="description" content="Motionary 17.30：40 个动作反馈特效。每个都用一个看得懂的比喻说明按下之后发生了什么（复制、发送、归档、上锁、静音……），另有按住确认、滑动移除、拖拽回弹三种直接操作。点按、键盘、触摸都能用，不依赖悬停。">
+  <style>
+    * {box-sizing:border-box}
+    [hidden] {display:none !important}
+    :root {font-family:system-ui,-apple-system,"PingFang SC",sans-serif; color:#1d1d1f; background:#f5f5f7; --line:#d9d9de; --card:#fff; --muted:#6e6e73; --accent:#0066cc; --soft:#ececf0; --chip:#f2f2f5}
+    body {margin:0}
+    main,nav.top,footer {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.85rem}
+    a {color:var(--accent); text-underline-offset:.25em}
+    .intro {padding:clamp(48px,9vw,104px) 0 28px}
+    h1,h2,h3,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,80px)/1.03 inherit; letter-spacing:-.04em}
+    h2 {font-size:clamp(24px,3vw,32px); font-weight:600; letter-spacing:-.02em; margin:64px 0 6px}
+    h2 + p {margin-bottom:22px}
+    h3 {font:600 .95rem ui-monospace,SFMono-Regular,monospace}
+    p {max-width:44em; line-height:1.65; color:var(--muted)}
+    .intro p {margin-top:20px; font-size:1.05rem}
+    .toc {display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+    .toc a {padding:6px 14px; border-radius:999px; background:var(--card); text-decoration:none; font-size:.86rem}
+    .panel {position:sticky; top:12px; z-index:20; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:12px 16px; margin:28px 0 8px; border-radius:16px; background:rgba(245,245,247,.92); border:1px solid var(--line); -webkit-backdrop-filter:saturate(1.2) blur(12px); backdrop-filter:saturate(1.2) blur(12px)}
+    .panel output {font:12px ui-monospace,monospace; color:var(--muted)}
+    label {display:inline-flex; gap:8px; align-items:center; font-size:.84rem; color:var(--muted)}
+    select,input[type=color] {font:inherit; font-size:.84rem; border:1px solid var(--line); border-radius:999px; background:var(--card); color:inherit; padding:4px 10px}
+    input[type=color] {padding:2px; width:40px; height:28px}
+    .grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:14px}
+    article {display:grid; align-content:start; gap:12px; padding:20px; border-radius:22px; background:var(--card); min-width:0}
+    article header {display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+    article p {font-size:.86rem; line-height:1.55}
+    .stage {display:grid; place-items:center; min-height:150px; border-radius:16px; background:var(--soft); padding:20px; overflow:visible}
+    .tech {display:inline-block; padding:2px 9px; border-radius:999px; font:600 11px ui-monospace,monospace; background:#e4f0ff; color:#0050a0}
+    .t {display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:14px; border:0; background:var(--card); color:#1d1d1f; font:600 .95rem inherit; box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06); cursor:pointer; touch-action:manipulation}
+    .t svg {width:22px; height:22px; flex:none}
+    .t.wide {width:100%; justify-content:center}
+    .chips {display:flex; flex-wrap:wrap; gap:6px; padding:12px; justify-content:center}
+    .chips > span {padding:6px 11px; border-radius:999px; background:var(--chip); font-size:.82rem; font-weight:500}
+    .sw {position:relative; width:64px; height:36px; padding:0; border-radius:999px; background:#d1d1d6; box-shadow:none}
+    .sw[aria-checked="true"] {background:#34c759}
+    .sw > span {position:absolute; top:3px; left:3px; width:30px; height:30px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25)}
+    .sw[aria-checked="true"] > span {left:31px}
+    .drawer {display:grid; gap:0; width:100%; padding:0; overflow:visible; text-align:left}
+    .drawer > div:first-child {padding:14px 16px; border-radius:14px 14px 0 0; background:var(--card); position:relative; z-index:1}
+    .drawer > div[data-drawer] {padding:10px 16px; border-radius:0 0 14px 14px; background:var(--chip); font-weight:500; font-size:.85rem}
+    .note {display:flex; gap:12px; align-items:center; width:100%; padding:14px 16px; border-radius:16px; background:var(--card); box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06); text-align:left; cursor:grab}
+    .note b {display:block; font-size:.9rem}
+    .note small {color:var(--muted)}
+    .blob {display:grid; place-items:center; width:120px; height:120px; border-radius:32px; background:linear-gradient(140deg,#5e5ce6,#bf5af2); color:#fff; font-weight:600; cursor:grab; box-shadow:0 10px 30px rgba(94,92,230,.35)}
+    .ev {font:12px ui-monospace,monospace; color:var(--muted); min-height:1.4em}
+    button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+    pre {margin:0; padding:16px; border-radius:14px; background:#1d1d1f; color:#f5f5f7; font:12.5px/1.6 ui-monospace,monospace; overflow:auto; max-width:100%}
+    footer {margin:72px auto 40px; font-size:.8rem; color:var(--muted)}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+    @media (prefers-color-scheme: dark) {
+      :root {color:#f5f5f7; background:#000; --line:#2c2c30; --card:#1c1c1e; --muted:#a1a1a6; --accent:#2997ff; --soft:#111113; --chip:#2c2c2e}
+      .tech {background:#0f2a48; color:#9cc9ff}
+      .t {color:#f5f5f7; box-shadow:0 1px 2px rgba(0,0,0,.5)}
+      .sw {background:#3a3a3c}
+      .panel {background:rgba(22,22,23,.92)}
+    }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="narrative-light.html">叙事与光（17.29）</a> · <a href="components.html">组件目录 ↗</a> · <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/press-actions-17-30.md">文档 ↗</a></span></nav>
+  <main>
+    <section class="intro">
+      <h1>按下就有回应</h1>
+      <p>40 个动作反馈特效，每个都用一个一眼能看懂的比喻说明这次按下做了什么：复制时有一份副本飘走，归档时它沉进一道缝里，上锁时它“咔哒”落下。另有三种直接操作：按住确认、滑动移除、拖拽回弹。鼠标、触控笔、手指、回车和空格都能触发，不需要悬停；从键盘触发时，起点在元素或图标的中心。</p>
+      <p>全部用 CSS 实现（Web Animations 驱动 transform、opacity 和 clip-path，外加几层 <code>aria-hidden</code> 的装饰层，结束后会移除），没有 canvas，也没有着色器。系统开启“减少动态效果”时，一次性特效只把元素轻轻调暗一下；按住确认仍然显示进度，滑动和拖拽跟手但不再飞出或回弹。</p>
+      <nav class="toc" aria-label="本页目录" id="toc"></nav>
+    </section>
+
+    <div class="panel" role="group" aria-label="所有演示的设置">
+      <label>时长 <select id="ac-speed"><option value="0.6">快</option><option value="1" selected>标准</option><option value="1.6">慢</option></select></label>
+      <label>强调色 <input id="ac-color" type="color" value="#0a84ff"></label>
+      <output id="ac-count" aria-live="polite"></output>
+    </div>
+
+    <div id="groups"></div>
+
+    <h2 id="code">用法</h2>
+    <p>一次性特效绑定在点击上；三种直接操作用 <code>trigger: 'load'</code> 绑定一次，它们自己处理按下、拖动和按键，返回的函数会移除所有监听并还原样式。</p>
+    <pre><code>import { bindEffect } from 'motionary/fx';
+import { registerActionsPack } from 'motionary/fx/actions';
+registerActionsPack();
+
+bindEffect(copyButton, 'copy-stack');                 // 点击、回车、空格都会播放
+bindEffect(bellButton, 'bell-ring', { badge: true });
+const off = bindEffect(confirm, 'hold-fill', { trigger: 'load', duration: 1200 });
+confirm.addEventListener('usa-hold-complete', () =&gt; deleteAccount());
+
+// 只要一个效果：每个都有自己的入口
+import { registerSendOff } from 'motionary/effects/send-off';</code></pre>
+  </main>
+  <footer>Press actions / Motionary 17.30 · <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/press-actions-17-30.md">API 与使用说明 ↗</a></footer>
+
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { bindEffect } from '../dist/components/fx.js';
+    import { registerActionsPack, ACTIONS_FX, ACTIONS_GROUPS, ACTIONS_TECH } from '../dist/components/fx-actions.js';
+    registerActionsPack();
+
+    const $ = (sel) => document.querySelector(sel);
+    const GROUP_ZH = { clipboard: '剪贴板', 'send & store': '发送与存放', 'mark & toggle': '标记与开关', lists: '列表', status: '状态与提醒', physical: '实体手感', 'direct manipulation': '直接操作' };
+    const GROUP_ID = { clipboard: 'clipboard', 'send & store': 'send', 'mark & toggle': 'mark', lists: 'lists', status: 'status', physical: 'physical', 'direct manipulation': 'direct' };
+    const ZH = {
+      'copy-stack': ['复制', '一份副本从元素上抬起、斜着飘走，原件留在原地。'],
+      'paste-drop': ['粘贴', '一份副本从上方落下并融进元素，元素被压得轻轻一沉。'],
+      'cut-snip': ['剪切', '一条虚线从一角划到对角，被剪下的那一角翘起、露出一道浅缝，再落回去。'],
+      'send-off': ['发送', '图标像纸飞机一样向右上方飞走，再从下方滑回原位。'],
+      'archive-box': ['归档', '元素沉进底边的一道缝里，再升回来。'],
+      'trash-drop': ['删除', '元素一歪、缩小、像掉进垃圾桶一样落下，然后在原位淡入。'],
+      'undo-rewind': ['撤销', '元素沿一段圆弧往回摆，后面拖着两份渐隐的残影；direction: "forward" 往另一边摆，用于重做。'],
+      'refresh-spin': ['刷新', '图标转一整圈，略微转过头再回正。'],
+      'download-dip': ['下载', '图标往下一沉，底边同时有一条进度条填满再淡出。'],
+      'bookmark-fold': ['收藏书签', '一条丝带从顶边垂下，弹一下，挂一会儿再淡出。'],
+      'star-fill': ['加星标', '一颗实心星星旋转着落在图标上，带五道短光芒。'],
+      'toggle-knob': ['开关', '页面自己的点击处理改完状态后，开关的圆钮从原来的位置拉伸着滑到新位置。'],
+      'lock-shut': ['上锁', '图标落下并紧紧一抖，像锁扣扣上；open: true 改为向上抬开。'],
+      'mute-wave': ['静音', '三道声波从图标里出来，接着一道斜线划过图标。'],
+      'expand-corners': ['展开', '四个角标向外推，元素微微变大；collapse: true 改为向内收。'],
+      blink: ['显示与隐藏', '图标像眼皮一样合上再睁开，适合密码的显示切换。'],
+      'sort-shuffle': ['排序', '子元素交换成倒序再换回来，像在重新排序。'],
+      'filter-funnel': ['筛选', '子元素被吸向下方中间一点、缩小，再一个个散回原位。'],
+      'add-item': ['添加', '元素下方长出一份淡淡的副本，标出新条目的位置，然后淡出。'],
+      'remove-strike': ['移除', '一条线从中间划过元素，元素往旁边一闪又回来。'],
+      'share-fan': ['分享', '三条线从按下的位置向上展开，端点各有一个圆点，再收回。'],
+      'bell-ring': ['通知', '图标像铃铛一样从顶部摆动几下，角上弹出一个提示圆点。'],
+      'search-sweep': ['搜索', '一个放大镜圆圈沿着轻微的波浪横扫过元素。'],
+      'timer-wedge': ['计时', '一块扇形带着指针绕图标转一圈，然后清空。'],
+      buzz: ['来电振动', '两阵细碎的抖动，像手机在桌上振动。'],
+      'zip-close': ['压缩 / 关闭', '一个拉链头横穿元素中间，身后合上一排齿。'],
+      'link-chain': ['复制链接', '两节链环在按下的位置滑到一起、扣上，然后淡出。'],
+      'ticket-tear': ['核销', '靠右出现一道齿孔，票根沿着它撕下翻转，再摆回来。'],
+      'stamp-press': ['盖章', '元素像印章一样抬起、重重落下，边缘扩散出一圈冲击波。'],
+      'edge-tilt': ['按压倾斜', '按下的那一点像被压进屏幕，元素在 3D 里倾斜后弹回。'],
+      recoil: ['后退', '元素朝远离按下点的方向一颤，再晃回原位。'],
+      'coin-toss': ['抛硬币', '元素跳起来翻一整圈，落地时轻轻一压。'],
+      nod: ['点头', '向前点一下头再回来，是摇头“不”的反面：“好”。'],
+      'drawer-pull': ['抽屉', '元素的一部分（data-drawer 或最后一个子元素）像抽屉一样向下拉出再关上。'],
+      'pick-up': ['拿起', '元素被从页面上拿起来，带着一点移动，影子留在地面，然后放下。'],
+      'grid-snap': ['吸附网格', '出现一张淡网格，元素在上面一格一格跳过去再跳回来。'],
+      'wave-hand': ['打招呼', '图标从下沿挥动几下：“你好”。'],
+      'hold-fill': ['按住确认', '按住（鼠标、手指、回车或空格）时从左往右填满，提前松开会退回去，填满时派发 usa-hold-complete。'],
+      'swipe-dismiss': ['滑动移除', '左右拖动它会跟手并变淡，超过阈值就飞走并派发 usa-dismiss；竖着拖仍然是滚动页面。聚焦时按 Delete 或退格也能移除。'],
+      'pull-stretch': ['拖拽回弹', '拖住它会带着橡皮筋般的阻力被拉长，松手后带一点晃动弹回；方向键可以轻推。触摸时只能横向拖，页面照常滚动。'],
+    };
+    const ICON = {
+      copy: '<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',
+      paste: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2"/>',
+      cut: '<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 3M16 16 5 3"/>',
+      send: '<path d="M3 11 21 3l-7 18-3-8z"/>',
+      archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
+      trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+      undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+      refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+      download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+      bookmark: '<path d="M6 3h12v18l-6-5-6 5z"/>',
+      star: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      speaker: '<path d="M4 9h4l5-4v14l-5-4H4z"/>',
+      expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+      eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      minus: '<path d="M5 12h14"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+      bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+      search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+      timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+      phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+      zip: '<path d="M12 3v18M9 6h3M12 9h3M9 12h3M12 15h3"/>',
+      link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+      ticket: '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10"/>',
+      stamp: '<path d="M8 13h8l-1-5a3 3 0 1 0-6 0zM5 13h14v4H5zM5 20h14"/>',
+      hand: '<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-12.5 4.3L3 15a1.5 1.5 0 0 1 2.3-1.9L8 15"/>',
+      dot: '<circle cx="12" cy="12" r="4"/>',
+      check: '<path d="m5 12 5 5 9-10"/>',
+    };
+    const USE = { 'copy-stack': 'copy', 'paste-drop': 'paste', 'cut-snip': 'cut', 'send-off': 'send', 'archive-box': 'archive', 'trash-drop': 'trash', 'undo-rewind': 'undo', 'refresh-spin': 'refresh', 'download-dip': 'download', 'bookmark-fold': 'bookmark', 'star-fill': 'star', 'lock-shut': 'lock', 'mute-wave': 'speaker', 'expand-corners': 'expand', blink: 'eye', 'add-item': 'plus', 'remove-strike': 'minus', 'share-fan': 'share', 'bell-ring': 'bell', 'search-sweep': 'search', 'timer-wedge': 'timer', buzz: 'phone', 'zip-close': 'zip', 'link-chain': 'link', 'ticket-tear': 'ticket', 'stamp-press': 'stamp', 'wave-hand': 'hand', 'edge-tilt': 'dot', recoil: 'dot', 'coin-toss': 'dot', nod: 'check', 'pick-up': 'dot', 'grid-snap': 'dot' };
+    const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.dot}</svg>`;
+
+    // each demo's target: a button with an icon and the action's name, or a purpose-built piece of UI
+    const target = (name) => {
+      const label = ZH[name][0];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 't';
+      if (name === 'toggle-knob') {
+        b.className = 't sw';
+        b.setAttribute('role', 'switch');
+        b.setAttribute('aria-checked', 'false');
+        b.setAttribute('aria-label', '示例开关');
+        b.innerHTML = '<span data-knob></span>';
+        b.addEventListener('click', () => b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')));
+        return b;
+      }
+      if (name === 'sort-shuffle' || name === 'filter-funnel') {
+        b.className = 't chips';
+        b.setAttribute('aria-label', label);
+        b.innerHTML = ['设计', '工程', '运营', '研究', '市场'].map((w) => `<span>${w}</span>`).join('');
+        return b;
+      }
+      if (name === 'drawer-pull') {
+        b.className = 't drawer';
+        b.innerHTML = '<div>收件箱 · 12 封</div><div data-drawer>3 封未读</div>';
+        return b;
+      }
+      if (name === 'hold-fill') {
+        b.className = 't wide';
+        b.innerHTML = `${svg('trash')}<span>按住删除</span>`;
+        return b;
+      }
+      if (name === 'swipe-dismiss') {
+        const d = document.createElement('div');
+        d.className = 'note';
+        d.tabIndex = 0;
+        d.setAttribute('role', 'group');
+        d.setAttribute('aria-label', '一条通知，可以左右滑动或按 Delete 移除');
+        d.innerHTML = `${svg('bell')}<span><b>会议提前到 3 点</b><small>左右滑动移除</small></span>`;
+        return d;
+      }
+      if (name === 'pull-stretch') {
+        const d = document.createElement('div');
+        d.className = 'blob';
+        d.tabIndex = 0;
+        d.setAttribute('role', 'img');
+        d.setAttribute('aria-label', '可以拖拽的方块，方向键可以轻推');
+        d.textContent = '拉我';
+        return d;
+      }
+      b.innerHTML = `${svg(USE[name])}<span>${label}</span>`;
+      return b;
+    };
+
+    const PERSISTENT = new Set(['hold-fill', 'swipe-dismiss', 'pull-stretch']);
+    const cards = [];
+    for (const [group, names] of Object.entries(ACTIONS_GROUPS)) {
+      const id = GROUP_ID[group];
+      const h = document.createElement('h2');
+      h.id = id;
+      h.textContent = GROUP_ZH[group] ?? group;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of names) {
+        const a = document.createElement('article');
+        a.dataset.fx = name;
+        a.innerHTML = `<header><h3>${name}</h3><span class="tech">${ACTIONS_TECH[name]}</span></header><div class="stage"></div><p></p><output class="ev" aria-live="polite"></output>`;
+        a.querySelector('p').textContent = `${ZH[name]?.[0] ?? ''}：${ZH[name]?.[1] ?? ''}`;
+        const t = target(name);
+        t.dataset.target = '';
+        a.querySelector('.stage').append(t);
+        grid.append(a);
+        cards.push(a);
+      }
+      $('#groups').append(h, grid);
+      const link = document.createElement('a');
+      link.href = `#${id}`;
+      link.textContent = GROUP_ZH[group] ?? group;
+      $('#toc').append(link);
+    }
+    const codeLink = document.createElement('a');
+    codeLink.href = '#code';
+    codeLink.textContent = '用法';
+    $('#toc').append(codeLink);
+
+    // bind everything; the panel rebinds with a new speed or colour
+    const DUR = Object.fromEntries(ACTIONS_FX.map((d) => [d.name, Number(d.defaults?.duration) || 0]));
+    let offs = [];
+    const counts = { hold: 0, dismiss: 0 };
+    const bindAll = () => {
+      offs.forEach((f) => f());
+      const k = +$('#ac-speed').value;
+      const color = $('#ac-color').value;
+      offs = cards.map((a) => {
+        const name = a.dataset.fx;
+        const t = a.querySelector('[data-target]');
+        const opts = { color, ...(DUR[name] ? { duration: Math.round(DUR[name] * k) } : {}) };
+        return bindEffect(t, name, PERSISTENT.has(name) ? { ...opts, trigger: 'load' } : opts);
+      });
+      $('#ac-count').textContent = `${cards.length} 个效果 · 全部为 ${[...new Set(cards.map((a) => ACTIONS_TECH[a.dataset.fx]))].join(' / ')}`;
+    };
+    $('#ac-speed').addEventListener('change', bindAll);
+    $('#ac-color').addEventListener('change', bindAll);
+    bindAll();
+
+    const ev = (name) => document.querySelector(`article[data-fx="${name}"] .ev`);
+    document.addEventListener('usa-hold-complete', () => (ev('hold-fill').textContent = `已确认 ×${++counts.hold}`));
+    document.addEventListener('usa-dismiss', (e) => (ev('swipe-dismiss').textContent = `已移除（向${e.detail.direction === 'left' ? '左' : '右'}）×${++counts.dismiss}，演示里会自动放回`));
+
+    for (const d of ACTIONS_FX) if (!cards.some((a) => a.dataset.fx === d.name)) console.warn(`no demo for ${d.name}`);
+  </script>
+</body>
+</html>

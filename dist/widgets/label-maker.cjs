@@ -160,4 +160,4 @@ function defineLabelMaker(tag = 'usa-label-maker') {
 }
 
 exports.defineLabelMaker = defineLabelMaker;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/label-maker.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/label-maker.cjs.map

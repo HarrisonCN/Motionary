@@ -130,4 +130,4 @@ function defineMoAliases() {
 }
 
 export { aliasCss, aliasTag, defineMoAliases };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/mo.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/components/mo.js.map

@@ -124,4 +124,4 @@ exports.frameCost = frameCost;
 exports.guardPublish = guardPublish;
 exports.measureExport = measureExport;
 exports.propClass = propClass;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/studio-budget.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/components/studio-budget.cjs.map

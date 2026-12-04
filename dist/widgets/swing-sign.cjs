@@ -252,4 +252,4 @@ function defineSwingSign(tag = 'usa-swing-sign') {
 }
 
 exports.defineSwingSign = defineSwingSign;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/swing-sign.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/swing-sign.cjs.map

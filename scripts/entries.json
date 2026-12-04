@@ -6873,5 +6873,365 @@
   "pack": "aura",
   "register": "registerTerrainFlight",
   "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "copy-stack",
+  "entry": "motionary/effects/copy-stack",
+  "src": "src/entries/effects/copy-stack.ts",
+  "pack": "actions",
+  "register": "registerCopyStack",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "paste-drop",
+  "entry": "motionary/effects/paste-drop",
+  "src": "src/entries/effects/paste-drop.ts",
+  "pack": "actions",
+  "register": "registerPasteDrop",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "cut-snip",
+  "entry": "motionary/effects/cut-snip",
+  "src": "src/entries/effects/cut-snip.ts",
+  "pack": "actions",
+  "register": "registerCutSnip",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "send-off",
+  "entry": "motionary/effects/send-off",
+  "src": "src/entries/effects/send-off.ts",
+  "pack": "actions",
+  "register": "registerSendOff",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "archive-box",
+  "entry": "motionary/effects/archive-box",
+  "src": "src/entries/effects/archive-box.ts",
+  "pack": "actions",
+  "register": "registerArchiveBox",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "trash-drop",
+  "entry": "motionary/effects/trash-drop",
+  "src": "src/entries/effects/trash-drop.ts",
+  "pack": "actions",
+  "register": "registerTrashDrop",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "undo-rewind",
+  "entry": "motionary/effects/undo-rewind",
+  "src": "src/entries/effects/undo-rewind.ts",
+  "pack": "actions",
+  "register": "registerUndoRewind",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "refresh-spin",
+  "entry": "motionary/effects/refresh-spin",
+  "src": "src/entries/effects/refresh-spin.ts",
+  "pack": "actions",
+  "register": "registerRefreshSpin",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "download-dip",
+  "entry": "motionary/effects/download-dip",
+  "src": "src/entries/effects/download-dip.ts",
+  "pack": "actions",
+  "register": "registerDownloadDip",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "bookmark-fold",
+  "entry": "motionary/effects/bookmark-fold",
+  "src": "src/entries/effects/bookmark-fold.ts",
+  "pack": "actions",
+  "register": "registerBookmarkFold",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "star-fill",
+  "entry": "motionary/effects/star-fill",
+  "src": "src/entries/effects/star-fill.ts",
+  "pack": "actions",
+  "register": "registerStarFill",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "toggle-knob",
+  "entry": "motionary/effects/toggle-knob",
+  "src": "src/entries/effects/toggle-knob.ts",
+  "pack": "actions",
+  "register": "registerToggleKnob",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "lock-shut",
+  "entry": "motionary/effects/lock-shut",
+  "src": "src/entries/effects/lock-shut.ts",
+  "pack": "actions",
+  "register": "registerLockShut",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "mute-wave",
+  "entry": "motionary/effects/mute-wave",
+  "src": "src/entries/effects/mute-wave.ts",
+  "pack": "actions",
+  "register": "registerMuteWave",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "expand-corners",
+  "entry": "motionary/effects/expand-corners",
+  "src": "src/entries/effects/expand-corners.ts",
+  "pack": "actions",
+  "register": "registerExpandCorners",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "sort-shuffle",
+  "entry": "motionary/effects/sort-shuffle",
+  "src": "src/entries/effects/sort-shuffle.ts",
+  "pack": "actions",
+  "register": "registerSortShuffle",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "filter-funnel",
+  "entry": "motionary/effects/filter-funnel",
+  "src": "src/entries/effects/filter-funnel.ts",
+  "pack": "actions",
+  "register": "registerFilterFunnel",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "add-item",
+  "entry": "motionary/effects/add-item",
+  "src": "src/entries/effects/add-item.ts",
+  "pack": "actions",
+  "register": "registerAddItem",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "remove-strike",
+  "entry": "motionary/effects/remove-strike",
+  "src": "src/entries/effects/remove-strike.ts",
+  "pack": "actions",
+  "register": "registerRemoveStrike",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "share-fan",
+  "entry": "motionary/effects/share-fan",
+  "src": "src/entries/effects/share-fan.ts",
+  "pack": "actions",
+  "register": "registerShareFan",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "bell-ring",
+  "entry": "motionary/effects/bell-ring",
+  "src": "src/entries/effects/bell-ring.ts",
+  "pack": "actions",
+  "register": "registerBellRing",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "search-sweep",
+  "entry": "motionary/effects/search-sweep",
+  "src": "src/entries/effects/search-sweep.ts",
+  "pack": "actions",
+  "register": "registerSearchSweep",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "timer-wedge",
+  "entry": "motionary/effects/timer-wedge",
+  "src": "src/entries/effects/timer-wedge.ts",
+  "pack": "actions",
+  "register": "registerTimerWedge",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "buzz",
+  "entry": "motionary/effects/buzz",
+  "src": "src/entries/effects/buzz.ts",
+  "pack": "actions",
+  "register": "registerBuzz",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "blink",
+  "entry": "motionary/effects/blink",
+  "src": "src/entries/effects/blink.ts",
+  "pack": "actions",
+  "register": "registerBlink",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "ticket-tear",
+  "entry": "motionary/effects/ticket-tear",
+  "src": "src/entries/effects/ticket-tear.ts",
+  "pack": "actions",
+  "register": "registerTicketTear",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "stamp-press",
+  "entry": "motionary/effects/stamp-press",
+  "src": "src/entries/effects/stamp-press.ts",
+  "pack": "actions",
+  "register": "registerStampPress",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "edge-tilt",
+  "entry": "motionary/effects/edge-tilt",
+  "src": "src/entries/effects/edge-tilt.ts",
+  "pack": "actions",
+  "register": "registerEdgeTilt",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "recoil",
+  "entry": "motionary/effects/recoil",
+  "src": "src/entries/effects/recoil.ts",
+  "pack": "actions",
+  "register": "registerRecoil",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "coin-toss",
+  "entry": "motionary/effects/coin-toss",
+  "src": "src/entries/effects/coin-toss.ts",
+  "pack": "actions",
+  "register": "registerCoinToss",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "nod",
+  "entry": "motionary/effects/nod",
+  "src": "src/entries/effects/nod.ts",
+  "pack": "actions",
+  "register": "registerNod",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "drawer-pull",
+  "entry": "motionary/effects/drawer-pull",
+  "src": "src/entries/effects/drawer-pull.ts",
+  "pack": "actions",
+  "register": "registerDrawerPull",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "pick-up",
+  "entry": "motionary/effects/pick-up",
+  "src": "src/entries/effects/pick-up.ts",
+  "pack": "actions",
+  "register": "registerPickUp",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "grid-snap",
+  "entry": "motionary/effects/grid-snap",
+  "src": "src/entries/effects/grid-snap.ts",
+  "pack": "actions",
+  "register": "registerGridSnap",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "link-chain",
+  "entry": "motionary/effects/link-chain",
+  "src": "src/entries/effects/link-chain.ts",
+  "pack": "actions",
+  "register": "registerLinkChain",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "wave-hand",
+  "entry": "motionary/effects/wave-hand",
+  "src": "src/entries/effects/wave-hand.ts",
+  "pack": "actions",
+  "register": "registerWaveHand",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "zip-close",
+  "entry": "motionary/effects/zip-close",
+  "src": "src/entries/effects/zip-close.ts",
+  "pack": "actions",
+  "register": "registerZipClose",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "hold-fill",
+  "entry": "motionary/effects/hold-fill",
+  "src": "src/entries/effects/hold-fill.ts",
+  "pack": "actions",
+  "register": "registerHoldFill",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "swipe-dismiss",
+  "entry": "motionary/effects/swipe-dismiss",
+  "src": "src/entries/effects/swipe-dismiss.ts",
+  "pack": "actions",
+  "register": "registerSwipeDismiss",
+  "module": "components/fx2/actions"
+ },
+ {
+  "kind": "effect",
+  "name": "pull-stretch",
+  "entry": "motionary/effects/pull-stretch",
+  "src": "src/entries/effects/pull-stretch.ts",
+  "pack": "actions",
+  "register": "registerPullStretch",
+  "module": "components/fx2/actions"
  }
 ]

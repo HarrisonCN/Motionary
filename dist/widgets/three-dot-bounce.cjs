@@ -20,4 +20,4 @@ function defineThreeDotBounce(tag = 'usa-three-dot-bounce') {
 }
 
 exports.defineThreeDotBounce = defineThreeDotBounce;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/three-dot-bounce.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/three-dot-bounce.cjs.map
