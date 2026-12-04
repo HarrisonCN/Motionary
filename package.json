@@ -1,6 +1,6 @@
 {
   "name": "motionary",
-  "version": "17.28.0",
+  "version": "17.29.0",
   "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 495 animated Web Components (91 core, 404 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -758,6 +758,16 @@
       "require": {
         "types": "./dist/components/scroll-presets.d.cts",
         "default": "./dist/components/scroll-presets.cjs"
+      }
+    },
+    "./scroll-presets/bindings": {
+      "import": {
+        "types": "./dist/components/scroll-bindings.d.ts",
+        "default": "./dist/components/scroll-bindings.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-bindings.d.cts",
+        "default": "./dist/components/scroll-bindings.cjs"
       }
     },
     "./components/reveal": {
@@ -1640,6 +1650,16 @@
         "default": "./dist/components/fx-field.cjs"
       }
     },
+    "./components/fx-aura": {
+      "import": {
+        "types": "./dist/components/fx-aura.d.ts",
+        "default": "./dist/components/fx-aura.js"
+      },
+      "require": {
+        "types": "./dist/components/fx-aura.d.cts",
+        "default": "./dist/components/fx-aura.cjs"
+      }
+    },
     "./components/native": {
       "import": {
         "types": "./dist/components/native.d.ts",
@@ -1718,6 +1738,16 @@
       "require": {
         "types": "./dist/components/scroll-bindings.d.cts",
         "default": "./dist/components/scroll-bindings.cjs"
+      }
+    },
+    "./components/scroll-narrative": {
+      "import": {
+        "types": "./dist/components/scroll-narrative.d.ts",
+        "default": "./dist/components/scroll-narrative.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-narrative.d.cts",
+        "default": "./dist/components/scroll-narrative.cjs"
       }
     },
     "./components/gl-pool": {
@@ -7700,6 +7730,166 @@
         "default": "./dist/effects/surface-dent.cjs"
       }
     },
+    "./effects/plasma": {
+      "import": {
+        "types": "./dist/effects/plasma.d.ts",
+        "default": "./dist/effects/plasma.js"
+      },
+      "require": {
+        "types": "./dist/effects/plasma.d.cts",
+        "default": "./dist/effects/plasma.cjs"
+      }
+    },
+    "./effects/glitter-glint": {
+      "import": {
+        "types": "./dist/effects/glitter-glint.d.ts",
+        "default": "./dist/effects/glitter-glint.js"
+      },
+      "require": {
+        "types": "./dist/effects/glitter-glint.d.cts",
+        "default": "./dist/effects/glitter-glint.cjs"
+      }
+    },
+    "./effects/stone-veins": {
+      "import": {
+        "types": "./dist/effects/stone-veins.d.ts",
+        "default": "./dist/effects/stone-veins.js"
+      },
+      "require": {
+        "types": "./dist/effects/stone-veins.d.cts",
+        "default": "./dist/effects/stone-veins.cjs"
+      }
+    },
+    "./effects/ripple-pool": {
+      "import": {
+        "types": "./dist/effects/ripple-pool.d.ts",
+        "default": "./dist/effects/ripple-pool.js"
+      },
+      "require": {
+        "types": "./dist/effects/ripple-pool.d.cts",
+        "default": "./dist/effects/ripple-pool.cjs"
+      }
+    },
+    "./effects/kinetic-dots": {
+      "import": {
+        "types": "./dist/effects/kinetic-dots.d.ts",
+        "default": "./dist/effects/kinetic-dots.js"
+      },
+      "require": {
+        "types": "./dist/effects/kinetic-dots.d.cts",
+        "default": "./dist/effects/kinetic-dots.cjs"
+      }
+    },
+    "./effects/sdf-morph": {
+      "import": {
+        "types": "./dist/effects/sdf-morph.d.ts",
+        "default": "./dist/effects/sdf-morph.js"
+      },
+      "require": {
+        "types": "./dist/effects/sdf-morph.d.cts",
+        "default": "./dist/effects/sdf-morph.cjs"
+      }
+    },
+    "./effects/light-leaks": {
+      "import": {
+        "types": "./dist/effects/light-leaks.d.ts",
+        "default": "./dist/effects/light-leaks.js"
+      },
+      "require": {
+        "types": "./dist/effects/light-leaks.d.cts",
+        "default": "./dist/effects/light-leaks.cjs"
+      }
+    },
+    "./effects/ocean-swell": {
+      "import": {
+        "types": "./dist/effects/ocean-swell.d.ts",
+        "default": "./dist/effects/ocean-swell.js"
+      },
+      "require": {
+        "types": "./dist/effects/ocean-swell.d.cts",
+        "default": "./dist/effects/ocean-swell.cjs"
+      }
+    },
+    "./effects/grid-tunnel": {
+      "import": {
+        "types": "./dist/effects/grid-tunnel.d.ts",
+        "default": "./dist/effects/grid-tunnel.js"
+      },
+      "require": {
+        "types": "./dist/effects/grid-tunnel.d.cts",
+        "default": "./dist/effects/grid-tunnel.cjs"
+      }
+    },
+    "./effects/silk-folds": {
+      "import": {
+        "types": "./dist/effects/silk-folds.d.ts",
+        "default": "./dist/effects/silk-folds.js"
+      },
+      "require": {
+        "types": "./dist/effects/silk-folds.d.cts",
+        "default": "./dist/effects/silk-folds.cjs"
+      }
+    },
+    "./effects/woven-sheen": {
+      "import": {
+        "types": "./dist/effects/woven-sheen.d.ts",
+        "default": "./dist/effects/woven-sheen.js"
+      },
+      "require": {
+        "types": "./dist/effects/woven-sheen.d.cts",
+        "default": "./dist/effects/woven-sheen.cjs"
+      }
+    },
+    "./effects/hex-pulse": {
+      "import": {
+        "types": "./dist/effects/hex-pulse.d.ts",
+        "default": "./dist/effects/hex-pulse.js"
+      },
+      "require": {
+        "types": "./dist/effects/hex-pulse.d.cts",
+        "default": "./dist/effects/hex-pulse.cjs"
+      }
+    },
+    "./effects/cloud-sky": {
+      "import": {
+        "types": "./dist/effects/cloud-sky.d.ts",
+        "default": "./dist/effects/cloud-sky.js"
+      },
+      "require": {
+        "types": "./dist/effects/cloud-sky.d.cts",
+        "default": "./dist/effects/cloud-sky.cjs"
+      }
+    },
+    "./effects/nebula": {
+      "import": {
+        "types": "./dist/effects/nebula.d.ts",
+        "default": "./dist/effects/nebula.js"
+      },
+      "require": {
+        "types": "./dist/effects/nebula.d.cts",
+        "default": "./dist/effects/nebula.cjs"
+      }
+    },
+    "./effects/prism-bands": {
+      "import": {
+        "types": "./dist/effects/prism-bands.d.ts",
+        "default": "./dist/effects/prism-bands.js"
+      },
+      "require": {
+        "types": "./dist/effects/prism-bands.d.cts",
+        "default": "./dist/effects/prism-bands.cjs"
+      }
+    },
+    "./effects/terrain-flight": {
+      "import": {
+        "types": "./dist/effects/terrain-flight.d.ts",
+        "default": "./dist/effects/terrain-flight.js"
+      },
+      "require": {
+        "types": "./dist/effects/terrain-flight.d.cts",
+        "default": "./dist/effects/terrain-flight.cjs"
+      }
+    },
     "./components.css": "./dist/components.css",
     "./components/reveal.css": "./dist/components/reveal.css",
     "./components/text.css": "./dist/components/text.css",
@@ -7720,14 +7910,24 @@
     "./components/layout.css": "./dist/components/layout.css",
     "./components/packs.css": "./dist/components/packs.css",
     "./components/fx.css": "./dist/components/fx.css",
-    "./scroll-presets/bindings": {
+    "./fx/aura": {
       "import": {
-        "types": "./dist/components/scroll-bindings.d.ts",
-        "default": "./dist/components/scroll-bindings.js"
+        "types": "./dist/components/fx-aura.d.ts",
+        "default": "./dist/components/fx-aura.js"
       },
       "require": {
-        "types": "./dist/components/scroll-bindings.d.cts",
-        "default": "./dist/components/scroll-bindings.cjs"
+        "types": "./dist/components/fx-aura.d.cts",
+        "default": "./dist/components/fx-aura.cjs"
+      }
+    },
+    "./scroll-presets/narrative": {
+      "import": {
+        "types": "./dist/components/scroll-narrative.d.ts",
+        "default": "./dist/components/scroll-narrative.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-narrative.d.cts",
+        "default": "./dist/components/scroll-narrative.cjs"
       }
     },
     "./package.json": "./package.json"
