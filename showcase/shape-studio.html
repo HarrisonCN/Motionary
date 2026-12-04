@@ -87,7 +87,7 @@
     <p>形状、颜色、声音和画面的编辑工具。下面每个都是可操作的真实组件。</p>
     <section class="grid" aria-label="组件">
       <article>
-        <div class="stage"><mo-squircle id="sq" radius="auto" press-radius="40" hover-radius="30" label="外层" style="width:240px;height:160px;padding:16px;background:linear-gradient(140deg,#e8ecff,#fde8ef)"><mo-squircle nested label="内层" style="display:block;height:100%;background:#fff"></mo-squircle></mo-squircle></div>
+        <div class="stage"><mo-squircle id="sq" radius="auto" press-radius="40" hover-radius="30" label="外层" style="width:240px;height:160px;--usa-sq-padding:16px;--usa-sq-fill:#e3e8ff"><mo-squircle nested label="内层" style="--usa-sq-fill:#fff"></mo-squircle></mo-squircle></div>
         <div class="row" role="group" aria-label="平滑度"><button type="button" data-smooth="0">普通圆角</button><button type="button" data-smooth="0.6" aria-pressed="true">平滑 0.6</button><button type="button" data-smooth="1">最平滑</button></div>
         <h3>连续曲率圆角 <code>mo-squircle</code></h3>
         <p>按住外层，圆角沿弹簧变大，松手回去；中途松手会从当前位置反向。内层用 <code>nested</code>，半径等于外层半径减去间距，所以两层之间的边距处处相等。</p>
@@ -211,7 +211,8 @@ applyScrollPresets();</pre></article>
 
     const $ = (sel) => document.querySelector(sel);
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
-    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    // only the element's own events: a nested part's events bubble up through it
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => e.target === el && fn(e.detail, el)));
     const press = (group, b) => group.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
 
     // pictures: small SVG landscapes drawn by the catalog, so nothing loads from elsewhere

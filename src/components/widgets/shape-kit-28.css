@@ -32,7 +32,7 @@
 .usa-sq-shape {position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0; filter:var(--usa-sq-shadow, drop-shadow(0 1px 1px color-mix(in srgb, var(--mk-ink) 8%, transparent)) drop-shadow(0 10px 24px color-mix(in srgb, var(--mk-ink) 10%, transparent)))}
 .usa-sq-fill {fill:var(--usa-sq-fill, var(--mk-paper))}
 .usa-sq-edge {fill:none; stroke:var(--usa-sq-edge, var(--mk-line)); vector-effect:non-scaling-stroke}
-.usa-sq-content {position:relative; z-index:1; padding:var(--usa-sq-padding, 0); min-height:100%}
+.usa-sq-content {position:relative; z-index:1; box-sizing:border-box; padding:var(--usa-sq-padding, 0); height:100%}
 .usa-sq-content > :is(img, video, canvas) {display:block; width:100%; height:auto}
 
 /* gradient-editor */

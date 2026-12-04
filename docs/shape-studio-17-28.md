@@ -4,7 +4,7 @@
 
 ## Components
 
-Registered with `defineWidgets('17.28')`, or one at a time from `motionary/widgets/<name>`. Each element registers its `mo-*` name itself and the `usa-*` name stays available. They read the look from the shared `--mo-kit-*` tokens; the mixer desk and the contact sheet's film have their own (`--mo-mix-desk`, `--mo-mix-ink`, `--mo-sheet-film`, `--mo-sheet-edge`, `--mo-sheet-pencil`).
+Registered with `defineWidgets('17.28')`, or one at a time from `motionary/widgets/<name>`. Each element registers its `mo-*` name itself and the `usa-*` name stays available. They read the look from the shared `--mo-kit-*` tokens (a squircle's own fill and inner space are `--usa-sq-fill` and `--usa-sq-padding`: set those rather than `background` or `padding`, which would paint or pad the square box); the mixer desk and the contact sheet's film have their own (`--mo-mix-desk`, `--mo-mix-ink`, `--mo-sheet-film`, `--mo-sheet-edge`, `--mo-sheet-pencil`).
 
 | Element | What it does | Key attributes | Events |
 |---|---|---|---|

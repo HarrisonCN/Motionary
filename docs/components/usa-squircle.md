@@ -18,7 +18,7 @@ A surface with continuous-curvature corners: the corners blend into the edges in
 ## Minimal example
 
 ```html
-<mo-squircle radius="auto" press-radius="34" label="卡片" style="width:220px;height:140px;padding:18px"><mo-squircle nested style="height:100%;background:var(--mo-kit-accent-soft,#e7ecff)"></mo-squircle></mo-squircle>
+<mo-squircle radius="auto" press-radius="34" label="卡片" style="width:220px;height:140px;--usa-sq-padding:18px"><mo-squircle nested style="--usa-sq-fill:var(--mo-kit-accent-soft,#e7ecff)"></mo-squircle></mo-squircle>
 ```
 
 ## ES module
@@ -31,6 +31,6 @@ defineMoAliases(); // <mo-*> names (the usa-* names keep working)
 defineSquircle(); // registers <mo-squircle>
 
 /* then use it in your HTML:
-<mo-squircle radius="auto" press-radius="34" label="卡片" style="width:220px;height:140px;padding:18px"><mo-squircle nested style="height:100%;background:var(--mo-kit-accent-soft,#e7ecff)"></mo-squircle></mo-squircle>
+<mo-squircle radius="auto" press-radius="34" label="卡片" style="width:220px;height:140px;--usa-sq-padding:18px"><mo-squircle nested style="--usa-sq-fill:var(--mo-kit-accent-soft,#e7ecff)"></mo-squircle></mo-squircle>
 */
 ```
