@@ -119,8 +119,10 @@ declare const hover: EffectPlugin;
 declare const matter: EffectPlugin;
 /** SVG feedback strokes for deliberate forms (17.7). */
 declare const draw: EffectPlugin;
+/** Field effects (17.28: marbling, caustics shader, moire, chromatic split, directional hover, surface dent). */
+declare const field: EffectPlugin;
 /** Every built-in plugin. */
 declare const ALL_PLUGINS: EffectPlugin[];
 
-export { ALL_PLUGINS, ai, chart, cinema, cyber, depth, draw, festival, focus, form, game, genart, geo, gesture3, gpu, hover, light, lottie, matter, morph, music, organic, paper, perf3, physics, retro, safe, shop, social, spatial, surface, text, transitions, video, weather };
+export { ALL_PLUGINS, ai, chart, cinema, cyber, depth, draw, festival, field, focus, form, game, genart, geo, gesture3, gpu, hover, light, lottie, matter, morph, music, organic, paper, perf3, physics, retro, safe, shop, social, spatial, surface, text, transitions, video, weather };
 export type { EffectPlugin };

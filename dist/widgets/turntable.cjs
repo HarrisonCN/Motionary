@@ -5,7 +5,8 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 function defineTurntable(tag = 'usa-turntable') {
     const ctor = base.defineElement(tag, (Base) => class Turntable extends Base {
@@ -32,8 +33,8 @@ function defineTurntable(tag = 'usa-turntable') {
             this._api?.seek(Number(seconds));
         }
         mount() {
-            const src = spatialKit27.safeMediaUrl(this.str('src'));
-            const cover = spatialKit27.safeMediaUrl(this.str('cover'));
+            const src = spatialKit27$1.safeMediaUrl(this.str('src'));
+            const cover = spatialKit27$1.safeMediaUrl(this.str('cover'));
             const title = this.str('track', 'Untitled');
             const artist = this.str('artist');
             const startWord = this.str('start-label', 'Start');
@@ -106,15 +107,15 @@ function defineTurntable(tag = 'usa-turntable') {
             let scratching = null;
             let armDrag = null;
             let ended = false;
-            const nominal = () => spatialKit27.platterSpeed(rpm);
+            const nominal = () => spatialKit27$1.platterSpeed(rpm);
             const paint = () => {
                 record.style.transform = `rotate(${(this.reduced ? 0 : angle % 360).toFixed(2)}deg)`;
                 const p = Math.min(1, time / duration);
                 arm.setAttribute('aria-valuemin', '0');
                 arm.setAttribute('aria-valuemax', String(Math.round(duration)));
                 arm.setAttribute('aria-valuenow', String(Math.round(time)));
-                arm.setAttribute('aria-valuetext', needle || motor ? `${spatialKit27.clipTime(time, false)} of ${spatialKit27.clipTime(duration, false)}` : `Resting, ${spatialKit27.clipTime(time, false)} of ${spatialKit27.clipTime(duration, false)}`);
-                clock.textContent = `${spatialKit27.clipTime(time, false)} / ${spatialKit27.clipTime(duration, false)}`;
+                arm.setAttribute('aria-valuetext', needle || motor ? `${spatialKit27$1.clipTime(time, false)} of ${spatialKit27$1.clipTime(duration, false)}` : `Resting, ${spatialKit27$1.clipTime(time, false)} of ${spatialKit27$1.clipTime(duration, false)}`);
+                clock.textContent = `${spatialKit27$1.clipTime(time, false)} / ${spatialKit27$1.clipTime(duration, false)}`;
                 root.style.setProperty('--progress', p.toFixed(4));
                 power.textContent = motor ? stopWord : startWord;
                 power.setAttribute('aria-pressed', String(motor));
@@ -126,12 +127,12 @@ function defineTurntable(tag = 'usa-turntable') {
                 });
             };
             const armSpring = spring.createSpring({
-                value: spatialKit27.ARM_REST,
+                value: spatialKit27$1.ARM_REST,
                 spring: { stiffness: 90, damping: 16 },
                 onUpdate: (v) => (arm.style.transform = `rotate(${v.toFixed(2)}deg)`),
                 onRest: () => {
                     // the needle lands once the arm is over the record
-                    if (motor && armSpring.target >= spatialKit27.ARM_START - 0.5 && armDrag === null) {
+                    if (motor && armSpring.target >= spatialKit27$1.ARM_START - 0.5 && armDrag === null) {
                         needle = true;
                         ensureLoop();
                     }
@@ -141,7 +142,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 if (this.reduced) {
                     armSpring.jump(deg);
                     arm.style.transform = `rotate(${deg.toFixed(2)}deg)`;
-                    if (motor && deg >= spatialKit27.ARM_START - 0.5)
+                    if (motor && deg >= spatialKit27$1.ARM_START - 0.5)
                         needle = true;
                 }
                 else
@@ -170,7 +171,7 @@ function defineTurntable(tag = 'usa-turntable') {
             const step = (_t, dtMs) => {
                 const dt = Math.min(0.1, dtMs / 1000);
                 if (!scratching?.on) {
-                    speed = this.reduced ? (motor ? nominal() : 0) : spatialKit27.platterStep(speed, motor ? nominal() : 0, dt);
+                    speed = this.reduced ? (motor ? nominal() : 0) : spatialKit27$1.platterStep(speed, motor ? nominal() : 0, dt);
                     angle += speed * dt;
                 }
                 else {
@@ -195,9 +196,9 @@ function defineTurntable(tag = 'usa-turntable') {
                             /* not ready */
                         }
                     }
-                    if (armSpring.target >= spatialKit27.ARM_START - 0.5 && !armSpring.animating && armDrag === null) {
-                        arm.style.transform = `rotate(${spatialKit27.armAngle(time / duration).toFixed(2)}deg)`;
-                        armSpring.jump(spatialKit27.armAngle(time / duration));
+                    if (armSpring.target >= spatialKit27$1.ARM_START - 0.5 && !armSpring.animating && armDrag === null) {
+                        arm.style.transform = `rotate(${spatialKit27$1.armAngle(time / duration).toFixed(2)}deg)`;
+                        armSpring.jump(spatialKit27$1.armAngle(time / duration));
                     }
                     if (time >= duration - 0.05 && !ended) {
                         ended = true;
@@ -226,7 +227,7 @@ function defineTurntable(tag = 'usa-turntable') {
                     time = 0;
                 ended = false;
                 microKit16.tick(this, 10);
-                moveArm(spatialKit27.armAngle(time / duration));
+                moveArm(spatialKit27$1.armAngle(time / duration));
                 ensureLoop();
                 paint();
                 this.emit('play', {});
@@ -237,7 +238,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 motor = false;
                 needle = false;
                 audio?.pause();
-                moveArm(spatialKit27.ARM_REST);
+                moveArm(spatialKit27$1.ARM_REST);
                 ensureLoop();
                 paint();
                 this.emit('pause', {});
@@ -254,7 +255,7 @@ function defineTurntable(tag = 'usa-turntable') {
                     }
                 }
                 if (motor)
-                    moveArm(spatialKit27.armAngle(time / duration));
+                    moveArm(spatialKit27$1.armAngle(time / duration));
                 paint();
                 this.emit('seek', { time: +time.toFixed(2) });
             };
@@ -299,7 +300,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 const cy = r.top + r.height / 2;
                 // the arm hangs straight down at rest and swings towards the spindle (clockwise in screen terms)
                 const a = (Math.atan2(e.clientX - cx, e.clientY - cy) * 180) / Math.PI;
-                return Math.max(spatialKit27.ARM_REST, Math.min(spatialKit27.ARM_END + 4, -a));
+                return Math.max(spatialKit27$1.ARM_REST, Math.min(spatialKit27$1.ARM_END + 4, -a));
             };
             this.listen(arm, 'pointerdown', (e) => {
                 if (e.pointerType === 'mouse' && e.button !== 0)
@@ -322,7 +323,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 const d = armDeg(e);
                 armSpring.jump(d);
                 arm.style.transform = `rotate(${d.toFixed(2)}deg)`;
-                const p = spatialKit27.armProgress(d);
+                const p = spatialKit27$1.armProgress(d);
                 if (p >= 0) {
                     time = p * duration;
                     paint();
@@ -335,10 +336,10 @@ function defineTurntable(tag = 'usa-turntable') {
                 delete root.dataset.drag;
                 if (arm.hasPointerCapture?.(e.pointerId))
                     arm.releasePointerCapture(e.pointerId);
-                const p = spatialKit27.armProgress(armSpring.value);
+                const p = spatialKit27$1.armProgress(armSpring.value);
                 if (p < 0) {
                     // set back on its rest: the deck stops
-                    moveArm(spatialKit27.ARM_REST);
+                    moveArm(spatialKit27$1.ARM_REST);
                     if (motor)
                         stop();
                     return;
@@ -347,7 +348,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 if (!motor)
                     start();
                 else
-                    moveArm(spatialKit27.armAngle(p));
+                    moveArm(spatialKit27$1.armAngle(p));
             };
             this.listen(arm, 'pointerup', armUp);
             this.listen(arm, 'pointercancel', armUp);
@@ -404,7 +405,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 const now = performance.now();
                 const dt = Math.max(1, now - scratching.lastT) / 1000;
                 angle += d;
-                scratching.rate = spatialKit27.scratchRate(d / dt, rpm);
+                scratching.rate = spatialKit27$1.scratchRate(d / dt, rpm);
                 scratching.last = a;
                 scratching.lastT = now;
                 this.emit('scratch', { rate: scratching.rate });
@@ -447,7 +448,7 @@ function defineTurntable(tag = 'usa-turntable') {
                 else if (!on)
                     halt();
             });
-            arm.style.transform = `rotate(${spatialKit27.ARM_REST}deg)`;
+            arm.style.transform = `rotate(${spatialKit27$1.ARM_REST}deg)`;
             paint();
             this.onCleanup(() => {
                 halt();
@@ -467,4 +468,4 @@ function defineTurntable(tag = 'usa-turntable') {
 }
 
 exports.defineTurntable = defineTurntable;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/turntable.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/turntable.cjs.map

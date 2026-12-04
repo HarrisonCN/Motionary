@@ -5,4 +5,4 @@ var widgets_checklist = require('../chunks/checklist-DiQjZlzn.cjs');
 
 
 exports.defineChecklist = widgets_checklist.defineChecklist;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/checklist.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/checklist.cjs.map

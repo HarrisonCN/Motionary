@@ -3750,5 +3750,90 @@
     "name": "import 'motionary/effects/detent-tick' (per-entry, fixed)",
     "import": "import { registerDetentTick } from 'pkg/effects/detent-tick'; console.log(registerDetentTick);",
     "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/squircle' (per-entry, fixed)",
+    "import": "import { defineSquircle } from 'pkg/widgets/squircle'; console.log(defineSquircle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/gradient-editor' (per-entry, fixed)",
+    "import": "import { defineGradientEditor } from 'pkg/widgets/gradient-editor'; console.log(defineGradientEditor);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tone-curve' (per-entry, fixed)",
+    "import": "import { defineToneCurve } from 'pkg/widgets/tone-curve'; console.log(defineToneCurve);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/audio-mixer' (per-entry, fixed)",
+    "import": "import { defineAudioMixer } from 'pkg/widgets/audio-mixer'; console.log(defineAudioMixer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/contact-sheet' (per-entry, fixed)",
+    "import": "import { defineContactSheet } from 'pkg/widgets/contact-sheet'; console.log(defineContactSheet);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/storyboard' (per-entry, fixed)",
+    "import": "import { defineStoryboard } from 'pkg/widgets/storyboard'; console.log(defineStoryboard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/marbling' (per-entry, fixed)",
+    "import": "import { registerMarbling } from 'pkg/effects/marbling'; console.log(registerMarbling);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/moire-field' (per-entry, fixed)",
+    "import": "import { registerMoireField } from 'pkg/effects/moire-field'; console.log(registerMoireField);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/caustics' (per-entry, fixed)",
+    "import": "import { registerCaustics } from 'pkg/effects/caustics'; console.log(registerCaustics);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/chromatic-split' (per-entry, fixed)",
+    "import": "import { registerChromaticSplit } from 'pkg/effects/chromatic-split'; console.log(registerChromaticSplit);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/directional-hover' (per-entry, fixed)",
+    "import": "import { registerDirectionalHover } from 'pkg/effects/directional-hover'; console.log(registerDirectionalHover);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/surface-dent' (per-entry, fixed)",
+    "import": "import { registerSurfaceDent } from 'pkg/effects/surface-dent'; console.log(registerSurfaceDent);",
+    "limit": 0
+  },
+  {
+    "name": "dist/components/fx-field.js (17.28; report only)",
+    "file": "dist/components/fx-field.js",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/fx/field' (17.28; report only)",
+    "import": "export * from 'pkg/fx/field';",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/scroll-presets' (17.28; report only)",
+    "import": "export * from 'pkg/scroll-presets';",
+    "limit": 0
+  },
+  {
+    "name": "import { scrollPreset } (17.28; report only)",
+    "import": "import { scrollPreset } from 'pkg/scroll-presets'; console.log(scrollPreset);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/scroll-presets/bindings' (17.28; report only)",
+    "import": "export * from 'pkg/scroll-presets/bindings';",
+    "limit": 0
   }
 ]

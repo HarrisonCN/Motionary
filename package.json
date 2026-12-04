@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.27.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 489 animated Web Components (91 core, 398 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.28.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 495 animated Web Components (91 core, 404 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -738,6 +738,26 @@
       "require": {
         "types": "./dist/components/fx-draw.d.cts",
         "default": "./dist/components/fx-draw.cjs"
+      }
+    },
+    "./fx/field": {
+      "import": {
+        "types": "./dist/components/fx-field.d.ts",
+        "default": "./dist/components/fx-field.js"
+      },
+      "require": {
+        "types": "./dist/components/fx-field.d.cts",
+        "default": "./dist/components/fx-field.cjs"
+      }
+    },
+    "./scroll-presets": {
+      "import": {
+        "types": "./dist/components/scroll-presets.d.ts",
+        "default": "./dist/components/scroll-presets.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-presets.d.cts",
+        "default": "./dist/components/scroll-presets.cjs"
       }
     },
     "./components/reveal": {
@@ -1610,6 +1630,16 @@
         "default": "./dist/components/fx-draw.cjs"
       }
     },
+    "./components/fx-field": {
+      "import": {
+        "types": "./dist/components/fx-field.d.ts",
+        "default": "./dist/components/fx-field.js"
+      },
+      "require": {
+        "types": "./dist/components/fx-field.d.cts",
+        "default": "./dist/components/fx-field.cjs"
+      }
+    },
     "./components/native": {
       "import": {
         "types": "./dist/components/native.d.ts",
@@ -1668,6 +1698,26 @@
       "require": {
         "types": "./dist/components/offscreen.d.cts",
         "default": "./dist/components/offscreen.cjs"
+      }
+    },
+    "./components/scroll-presets": {
+      "import": {
+        "types": "./dist/components/scroll-presets.d.ts",
+        "default": "./dist/components/scroll-presets.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-presets.d.cts",
+        "default": "./dist/components/scroll-presets.cjs"
+      }
+    },
+    "./components/scroll-bindings": {
+      "import": {
+        "types": "./dist/components/scroll-bindings.d.ts",
+        "default": "./dist/components/scroll-bindings.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-bindings.d.cts",
+        "default": "./dist/components/scroll-bindings.cjs"
       }
     },
     "./components/gl-pool": {
@@ -3178,6 +3228,66 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/squircle": {
+      "import": {
+        "types": "./dist/widgets/squircle.d.ts",
+        "default": "./dist/widgets/squircle.js"
+      },
+      "require": {
+        "types": "./dist/widgets/squircle.d.cts",
+        "default": "./dist/widgets/squircle.cjs"
+      }
+    },
+    "./widgets/gradient-editor": {
+      "import": {
+        "types": "./dist/widgets/gradient-editor.d.ts",
+        "default": "./dist/widgets/gradient-editor.js"
+      },
+      "require": {
+        "types": "./dist/widgets/gradient-editor.d.cts",
+        "default": "./dist/widgets/gradient-editor.cjs"
+      }
+    },
+    "./widgets/tone-curve": {
+      "import": {
+        "types": "./dist/widgets/tone-curve.d.ts",
+        "default": "./dist/widgets/tone-curve.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tone-curve.d.cts",
+        "default": "./dist/widgets/tone-curve.cjs"
+      }
+    },
+    "./widgets/audio-mixer": {
+      "import": {
+        "types": "./dist/widgets/audio-mixer.d.ts",
+        "default": "./dist/widgets/audio-mixer.js"
+      },
+      "require": {
+        "types": "./dist/widgets/audio-mixer.d.cts",
+        "default": "./dist/widgets/audio-mixer.cjs"
+      }
+    },
+    "./widgets/contact-sheet": {
+      "import": {
+        "types": "./dist/widgets/contact-sheet.d.ts",
+        "default": "./dist/widgets/contact-sheet.js"
+      },
+      "require": {
+        "types": "./dist/widgets/contact-sheet.d.cts",
+        "default": "./dist/widgets/contact-sheet.cjs"
+      }
+    },
+    "./widgets/storyboard": {
+      "import": {
+        "types": "./dist/widgets/storyboard.d.ts",
+        "default": "./dist/widgets/storyboard.js"
+      },
+      "require": {
+        "types": "./dist/widgets/storyboard.d.cts",
+        "default": "./dist/widgets/storyboard.cjs"
       }
     },
     "./widgets/magnetic-cluster": {
@@ -7530,6 +7640,66 @@
         "default": "./dist/effects/submit-trail.cjs"
       }
     },
+    "./effects/marbling": {
+      "import": {
+        "types": "./dist/effects/marbling.d.ts",
+        "default": "./dist/effects/marbling.js"
+      },
+      "require": {
+        "types": "./dist/effects/marbling.d.cts",
+        "default": "./dist/effects/marbling.cjs"
+      }
+    },
+    "./effects/moire-field": {
+      "import": {
+        "types": "./dist/effects/moire-field.d.ts",
+        "default": "./dist/effects/moire-field.js"
+      },
+      "require": {
+        "types": "./dist/effects/moire-field.d.cts",
+        "default": "./dist/effects/moire-field.cjs"
+      }
+    },
+    "./effects/caustics": {
+      "import": {
+        "types": "./dist/effects/caustics.d.ts",
+        "default": "./dist/effects/caustics.js"
+      },
+      "require": {
+        "types": "./dist/effects/caustics.d.cts",
+        "default": "./dist/effects/caustics.cjs"
+      }
+    },
+    "./effects/chromatic-split": {
+      "import": {
+        "types": "./dist/effects/chromatic-split.d.ts",
+        "default": "./dist/effects/chromatic-split.js"
+      },
+      "require": {
+        "types": "./dist/effects/chromatic-split.d.cts",
+        "default": "./dist/effects/chromatic-split.cjs"
+      }
+    },
+    "./effects/directional-hover": {
+      "import": {
+        "types": "./dist/effects/directional-hover.d.ts",
+        "default": "./dist/effects/directional-hover.js"
+      },
+      "require": {
+        "types": "./dist/effects/directional-hover.d.cts",
+        "default": "./dist/effects/directional-hover.cjs"
+      }
+    },
+    "./effects/surface-dent": {
+      "import": {
+        "types": "./dist/effects/surface-dent.d.ts",
+        "default": "./dist/effects/surface-dent.js"
+      },
+      "require": {
+        "types": "./dist/effects/surface-dent.d.cts",
+        "default": "./dist/effects/surface-dent.cjs"
+      }
+    },
     "./components.css": "./dist/components.css",
     "./components/reveal.css": "./dist/components/reveal.css",
     "./components/text.css": "./dist/components/text.css",
@@ -7550,6 +7720,16 @@
     "./components/layout.css": "./dist/components/layout.css",
     "./components/packs.css": "./dist/components/packs.css",
     "./components/fx.css": "./dist/components/fx.css",
+    "./scroll-presets/bindings": {
+      "import": {
+        "types": "./dist/components/scroll-bindings.d.ts",
+        "default": "./dist/components/scroll-bindings.js"
+      },
+      "require": {
+        "types": "./dist/components/scroll-bindings.d.cts",
+        "default": "./dist/components/scroll-bindings.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [

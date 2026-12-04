@@ -139,4 +139,4 @@ function coinSide(rotation) {
 }
 
 export { coinRotation as a, coinSide as b, cairn as c, coverRadius as d, dominoDelay as e, dominoLean as f, dominoRest as g, petalPose as h, splashes as i, stepRating as j, leafTurn as l, parseSide as p, slosh as s, tideLevel as t, wavePath as w };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/moments-kit-22-BVC1weQw.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/chunks/moments-kit-22-BVC1weQw.js.map

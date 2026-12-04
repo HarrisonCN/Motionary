@@ -100,4 +100,4 @@ function defineWorkerCanvas(tag = 'usa-worker-canvas') {
 }
 
 export { WORKER_SCENES as W, WORKER_SCENE_FNS as a, defineWorkerCanvas as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/worker-canvas-BMj-D0za.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/chunks/worker-canvas-BMj-D0za.js.map

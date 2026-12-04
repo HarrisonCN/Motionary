@@ -11,4 +11,4 @@ function registerNeuPress() {
 }
 
 export { effect, registerNeuPress as register, registerNeuPress };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/effects/neu-press.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/neu-press.js.map

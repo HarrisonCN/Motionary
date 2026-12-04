@@ -58,4 +58,4 @@ function createVueComposables(Vue) {
 }
 
 exports.createVueComposables = createVueComposables;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/vue.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/vue.cjs.map

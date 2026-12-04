@@ -1,0 +1,317 @@
+import { defineElement, type UsaElement } from '../base';
+import { defineMoName } from './mo-name';
+import { make } from './moments';
+import { createSpring } from '../physics/spring';
+import { fillText, safeMediaUrl } from './spatial-kit-27';
+import { edgeNumber, loupeSpot, gridMove, pencilLoop, type Frame, type FrameMark } from './shape-kit-28';
+import css from './shape-kit-28.css?raw';
+
+/**
+ * A photographer's contact sheet: the pictures laid out as strips of film, with sprocket holes and frame numbers along
+ * the edge. Click a frame to pick it, and a grease-pencil loop is drawn round it; Shift-click (or X) crosses it out.
+ * A loupe follows the pointer on a spring and magnifies the frame under it; on a touch screen, press and hold to bring
+ * it up, then slide. Double-click (or Enter) opens a frame.
+ *
+ * Keyboard: the sheet is a list box. Arrow keys move between frames (Up / Down by a whole strip), Home / End, Space
+ * picks, X rejects, L shows the loupe on the focused frame, Enter opens it.
+ *
+ * Pictures come from `frames` (JSON: `[{ "src": "a.jpg", "alt": "Pier at dusk" }]`) or from the `<img>` elements inside.
+ * Attributes: `frames`, `per-strip` (frames per strip; 6), `start` (first frame number; 1), `loupe-size` (px; 160),
+ * `zoom` (2.5), `label`; words: `frame-label` (`Frame {n}`), `picked-label` (`picked`), `rejected-label` (`rejected`).
+ * Events: `usa:change` ({ picks, rejects }: frame indexes) and `usa:open` ({ index, src, alt }).
+ * Properties: `picks`, `rejects` (read). Methods: `mark(index, mark)` (`pick`, `reject` or null), `clear()`.
+ */
+export interface UsaContactSheetElement extends UsaElement {
+  readonly picks: number[];
+  readonly rejects: number[];
+  mark(index: number, mark: FrameMark | null): void;
+  clear(): void;
+}
+
+const LONG_PRESS = 360;
+
+export function defineContactSheet(tag = 'usa-contact-sheet'): CustomElementConstructor | undefined {
+  const ctor = defineElement(tag, (Base) => class ContactSheet extends Base {
+    static get observedAttributes(): string[] {
+      return ['frames', 'per-strip', 'start', 'loupe-size', 'zoom', 'label', 'frame-label', 'picked-label', 'rejected-label'];
+    }
+    private _api: { marks: Map<number, FrameMark>; mark: (i: number, m: FrameMark | null) => void; clear: () => void } | null = null;
+    get picks(): number[] {
+      return this._api ? [...this._api.marks].filter(([, m]) => m === 'pick').map(([i]) => i).sort((a, b) => a - b) : [];
+    }
+    get rejects(): number[] {
+      return this._api ? [...this._api.marks].filter(([, m]) => m === 'reject').map(([i]) => i).sort((a, b) => a - b) : [];
+    }
+    mark(index: number, mark: FrameMark | null): void {
+      this._api?.mark(Number(index), mark === 'pick' || mark === 'reject' ? mark : null);
+    }
+    clear(): void {
+      this._api?.clear();
+    }
+    mount(): void {
+      const cols = Math.max(1, Math.min(12, Math.round(this.num('per-strip', 6))));
+      const start = Math.max(0, Math.round(this.num('start', 1)));
+      const loupeSize = Math.max(60, Math.min(400, this.num('loupe-size', 160)));
+      const zoom = Math.max(1.2, Math.min(6, this.num('zoom', 2.5)));
+      const T = { frame: this.str('frame-label', 'Frame {n}'), picked: this.str('picked-label', 'picked'), rejected: this.str('rejected-label', 'rejected') };
+
+      // pictures: from the JSON, else from the <img> elements inside (kept aside and put back on cleanup)
+      let frames: Frame[] = [];
+      try {
+        const list = JSON.parse(this.str('frames', 'null'));
+        if (Array.isArray(list)) frames = list.slice(0, 500).map((f: any) => ({ src: safeMediaUrl(String(f?.src ?? '')), alt: String(f?.alt ?? '').slice(0, 200) })).filter((f) => f.src);
+      } catch {
+        /* not JSON */
+      }
+      const kept = [...this.childNodes];
+      if (!frames.length)
+        frames = kept
+          .filter((n): n is HTMLImageElement => n instanceof HTMLImageElement)
+          .map((img) => ({ src: safeMediaUrl(img.currentSrc || img.getAttribute('src') || ''), alt: img.alt }))
+          .filter((f) => f.src);
+      const shelf = make('div');
+      shelf.hidden = true;
+      shelf.append(...kept);
+
+      const root = make('div', 'usa-sk usa-sheet');
+      root.style.setProperty('--cols', String(cols));
+      const list = make('div', 'usa-sheet-list');
+      list.setAttribute('role', 'listbox');
+      list.setAttribute('aria-multiselectable', 'true');
+      list.setAttribute('aria-label', this.str('label', 'Contact sheet'));
+      list.tabIndex = 0;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const cells = frames.map((f, i) => {
+        const cell = make('div', 'usa-sheet-frame');
+        cell.id = `${list.id || 'usa-sheet'}-${Math.random().toString(36).slice(2, 8)}-${i}`;
+        cell.setAttribute('role', 'option');
+        cell.dataset.i = String(i);
+        if (i % cols === 0) cell.setAttribute('data-strip-start', '');
+        const img = make('img', 'usa-sheet-img');
+        img.src = f.src;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        const mark = document.createElementNS(svgNS, 'svg');
+        mark.setAttribute('class', 'usa-sheet-mark');
+        mark.setAttribute('viewBox', '0 0 100 66');
+        mark.setAttribute('preserveAspectRatio', 'none');
+        mark.setAttribute('aria-hidden', 'true');
+        const loop = document.createElementNS(svgNS, 'path');
+        loop.setAttribute('class', 'usa-sheet-loop');
+        loop.setAttribute('d', pencilLoop(100, 66, i * 7919 + 13));
+        loop.setAttribute('pathLength', '1');
+        const cross = document.createElementNS(svgNS, 'path');
+        cross.setAttribute('class', 'usa-sheet-cross');
+        cross.setAttribute('d', 'M14 10L86 56M86 10L14 56');
+        cross.setAttribute('pathLength', '1');
+        mark.append(loop, cross);
+        const edge = make('span', 'usa-sheet-edge usa-sk-mono', edgeNumber(i, start));
+        edge.setAttribute('aria-hidden', 'true');
+        cell.append(img, mark, edge);
+        list.append(cell);
+        return cell;
+      });
+      const loupe = make('div', 'usa-sheet-loupe');
+      loupe.setAttribute('aria-hidden', 'true');
+      loupe.style.setProperty('--size', `${loupeSize}px`);
+      const live = make('span', 'usa-sk-sr');
+      live.setAttribute('aria-live', 'polite');
+      root.append(list, loupe, live);
+      this.append(shelf, root);
+
+      const marks = new Map<number, FrameMark>();
+      let active = 0;
+      const nameOf = (i: number) => {
+        const m = marks.get(i);
+        const base = frames[i].alt ? `${fillText(T.frame, { n: edgeNumber(i, start) })}, ${frames[i].alt}` : fillText(T.frame, { n: edgeNumber(i, start) });
+        return m ? `${base}, ${m === 'pick' ? T.picked : T.rejected}` : base;
+      };
+      const paint = (i: number) => {
+        const c = cells[i];
+        if (!c) return;
+        const m = marks.get(i);
+        c.setAttribute('aria-selected', String(m === 'pick'));
+        c.setAttribute('aria-label', nameOf(i));
+        c.toggleAttribute('data-pick', m === 'pick');
+        c.toggleAttribute('data-reject', m === 'reject');
+      };
+      cells.forEach((_, i) => paint(i));
+      const focusCell = (i: number) => {
+        if (!cells.length) return;
+        active = Math.max(0, Math.min(cells.length - 1, i));
+        cells.forEach((c, j) => c.toggleAttribute('data-active', j === active));
+        list.setAttribute('aria-activedescendant', cells[active].id);
+        cells[active].scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      };
+      const detail = () => ({ picks: this.picks, rejects: this.rejects });
+      const setMark = (i: number, m: FrameMark | null, toggle = false) => {
+        if (i < 0 || i >= cells.length) return;
+        const cur = marks.get(i);
+        const next = toggle && cur === m ? null : m;
+        if (next) marks.set(i, next);
+        else marks.delete(i);
+        paint(i);
+        live.textContent = nameOf(i);
+        this.emit('change', detail());
+      };
+      const open = (i: number) => frames[i] && this.emit('open', { index: i, src: frames[i].src, alt: frames[i].alt });
+
+      // the loupe glides after the pointer on two springs; its picture is the frame under it, magnified
+      let lx = 0;
+      let ly = 0;
+      let shownOn = -1;
+      const place = () => {
+        loupe.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
+      };
+      const sx = createSpring({ value: 0, spring: { stiffness: 420, damping: 32 }, onUpdate: (v) => ((lx = v), place()) });
+      const sy = createSpring({ value: 0, spring: { stiffness: 420, damping: 32 }, onUpdate: (v) => ((ly = v), place()) });
+      const loupeAt = (clientX: number, clientY: number, jump = false) => {
+        const r = root.getBoundingClientRect();
+        const el = document.elementFromPoint(clientX, clientY)?.closest?.('.usa-sheet-frame') as HTMLDivElement | null;
+        const i = el && cells.includes(el) ? Number(el.dataset.i) : -1;
+        if (i < 0) return hideLoupe();
+        const fr = el!.getBoundingClientRect();
+        if (i !== shownOn) {
+          shownOn = i;
+          loupe.style.backgroundImage = `url("${frames[i].src.replace(/"/g, '%22')}")`;
+        }
+        // where the pointer is inside the frame decides what the loupe shows
+        const fx = (clientX - fr.left) / fr.width;
+        const fy = (clientY - fr.top) / fr.height;
+        loupe.style.backgroundSize = `${fr.width * zoom}px ${fr.height * zoom}px`;
+        loupe.style.backgroundPosition = `${(-fx * fr.width * zoom + loupeSize / 2).toFixed(1)}px ${(-fy * fr.height * zoom + loupeSize / 2).toFixed(1)}px`;
+        const spot = loupeSpot(clientX - r.left, clientY - r.top, r.width, r.height, loupeSize);
+        if (jump || this.reduced || !root.hasAttribute('data-loupe')) {
+          sx.jump(spot.left);
+          sy.jump(spot.top);
+        } else {
+          sx.set(spot.left);
+          sy.set(spot.top);
+        }
+        root.setAttribute('data-loupe', '');
+      };
+      const hideLoupe = () => {
+        root.removeAttribute('data-loupe');
+        shownOn = -1;
+      };
+
+      let press: { id: number; timer: number; x: number; y: number; long: boolean } | null = null;
+      this.listen(list, 'pointermove', (e: PointerEvent) => {
+        if (e.pointerType === 'mouse') loupeAt(e.clientX, e.clientY);
+        else if (press && e.pointerId === press.id) {
+          if (press.long) {
+            e.preventDefault();
+            loupeAt(e.clientX, e.clientY);
+          } else if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) {
+            clearTimeout(press.timer);
+            press = null;
+          }
+        }
+      });
+      this.listen(list, 'pointerleave', (e: PointerEvent) => e.pointerType === 'mouse' && hideLoupe());
+      this.listen(list, 'pointerdown', (e: PointerEvent) => {
+        if (e.pointerType === 'mouse' || e.button) return;
+        const p = { id: e.pointerId, x: e.clientX, y: e.clientY, long: false, timer: 0 };
+        p.timer = window.setTimeout(() => {
+          p.long = true;
+          list.style.touchAction = 'none';
+          loupeAt(p.x, p.y, true);
+        }, LONG_PRESS);
+        press = p;
+      });
+      const release = (e: PointerEvent) => {
+        if (!press || e.pointerId !== press.id) return;
+        clearTimeout(press.timer);
+        if (press.long) {
+          hideLoupe();
+          list.style.touchAction = '';
+          // a long press that brought up the loupe is not also a click
+          const swallow = (ev: Event) => (ev.stopPropagation(), ev.preventDefault());
+          list.addEventListener('click', swallow, { capture: true, once: true });
+          setTimeout(() => list.removeEventListener('click', swallow, { capture: true }), 400);
+        }
+        press = null;
+      };
+      this.listen(list, 'pointerup', release);
+      this.listen(list, 'pointercancel', release);
+      this.listen(list, 'contextmenu', (e: Event) => press?.long && e.preventDefault());
+
+      this.listen(list, 'click', (e: MouseEvent) => {
+        const c = (e.target as HTMLElement).closest('.usa-sheet-frame') as HTMLElement | null;
+        if (!c) return;
+        const i = Number(c.dataset.i);
+        focusCell(i);
+        list.focus({ preventScroll: true });
+        setMark(i, e.shiftKey || e.altKey ? 'reject' : 'pick', true);
+      });
+      this.listen(list, 'dblclick', (e: MouseEvent) => {
+        const c = (e.target as HTMLElement).closest('.usa-sheet-frame') as HTMLElement | null;
+        if (!c) return;
+        // the two clicks before it picked and un-picked the frame, so a double-click leaves its mark as it was
+        const i = Number(c.dataset.i);
+        open(i);
+      });
+      this.listen(list, 'focus', () => focusCell(active));
+      this.listen(list, 'blur', () => {
+        cells.forEach((c) => c.removeAttribute('data-active'));
+        if (root.hasAttribute('data-key-loupe')) root.removeAttribute('data-key-loupe'), hideLoupe();
+      });
+      this.listen(list, 'keydown', (e: KeyboardEvent) => {
+        if (!cells.length) return;
+        const to = gridMove(active, e.key, cells.length, cols);
+        if (to >= 0) {
+          e.preventDefault();
+          focusCell(to);
+          if (root.hasAttribute('data-key-loupe')) {
+            const r = cells[active].getBoundingClientRect();
+            loupeAt(r.left + r.width / 2, r.top + r.height / 2);
+          }
+          return;
+        }
+        const k = e.key.toLowerCase();
+        if (e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          setMark(active, 'pick', true);
+        } else if (k === 'x') {
+          e.preventDefault();
+          setMark(active, 'reject', true);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          open(active);
+        } else if (k === 'l') {
+          e.preventDefault();
+          if (root.toggleAttribute('data-key-loupe')) {
+            const r = cells[active].getBoundingClientRect();
+            loupeAt(r.left + r.width / 2, r.top + r.height / 2, true);
+          } else hideLoupe();
+        } else if (e.key === 'Escape') hideLoupe(), root.removeAttribute('data-key-loupe');
+      });
+
+      this._api = {
+        marks,
+        mark: (i, m) => {
+          if (!Number.isInteger(i)) return;
+          setMark(i, m);
+        },
+        clear: () => {
+          marks.clear();
+          cells.forEach((_, i) => paint(i));
+          this.emit('change', detail());
+        },
+      };
+      this.onCleanup(() => {
+        sx.stop();
+        sy.stop();
+        clearTimeout(press?.timer);
+        root.remove();
+        this.append(...shelf.childNodes);
+        shelf.remove();
+        this._api = null;
+      });
+    }
+  }, { id: 'shape-kit-28', text: css });
+  defineMoName(tag, ctor);
+  return ctor;
+}

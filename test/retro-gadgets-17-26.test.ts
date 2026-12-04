@@ -184,7 +184,7 @@ describe('17.26 retro gadgets', () => {
     expect(page.match(/<output class="log"/g)?.length).toBe(8);
     expect(read('showcase/index.html')).toContain('./retro-gadgets.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'retro-gadgets');
-    expect((COLLECTIONS as any[])[1]).toBe(tab);
+    expect((COLLECTIONS as any[])[2]).toBe(tab);
     expect(tab.page).toBe('./retro-gadgets.html');
     expect(tab.items.length).toBe(8);
     expect(tab.items.every(Boolean)).toBe(true);

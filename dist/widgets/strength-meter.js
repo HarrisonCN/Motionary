@@ -1,2 +1,2 @@
 export { d as defineStrengthMeter } from '../chunks/strength-meter-2nkIAGfe.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/strength-meter.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/strength-meter.js.map

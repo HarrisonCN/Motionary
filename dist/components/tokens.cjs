@@ -402,4 +402,4 @@ exports.resolveDurationToken = resolveDurationToken;
 exports.resolveEasingToken = resolveEasingToken;
 exports.resolveTokenAliases = resolveTokenAliases;
 exports.validateDesignTokens = validateDesignTokens;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/components/tokens.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/tokens.cjs.map

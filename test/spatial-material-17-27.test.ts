@@ -249,7 +249,7 @@ describe('17.27 spatial & material widgets', () => {
     expect(page.match(/<output class="log"/g)?.length).toBe(13);
     expect(read('showcase/index.html')).toContain('./spatial-material.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'spatial-material');
-    expect((COLLECTIONS as any[])[0]).toBe(tab);
+    expect((COLLECTIONS as any[])[1]).toBe(tab);
     expect(tab.page).toBe('./spatial-material.html');
     expect(tab.since).toBe('17.27');
     expect(tab.items.length).toBe(8);

@@ -116,4 +116,4 @@ function defineInkSwitch(tag = 'usa-ink-switch') {
 }
 
 exports.defineInkSwitch = defineInkSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/ink-switch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/ink-switch.cjs.map

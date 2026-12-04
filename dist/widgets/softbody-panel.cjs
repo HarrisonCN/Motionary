@@ -5,7 +5,8 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
@@ -61,7 +62,7 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
                 // the body is drawn in a box with room round it for the stretch
                 svg.setAttribute('viewBox', `${-reach} ${-reach} ${W + reach * 2} ${H + reach * 2}`);
                 svg.style.setProperty('--pad', `${reach}px`);
-                rest = spatialKit27.outlinePoints(W, H, radius, N);
+                rest = spatialKit27$1.outlinePoints(W, H, radius, N);
                 pos = rest.flatMap((p) => [p.x, p.y]);
                 vel = new Array(N * 2).fill(0);
                 draw();
@@ -75,7 +76,7 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
                     sx += pos[i * 2] - rest[i].x;
                     sy += pos[i * 2 + 1] - rest[i].y;
                 }
-                path.setAttribute('d', spatialKit27.smoothPath(pts));
+                path.setAttribute('d', spatialKit27$1.smoothPath(pts));
                 // the content leans after the body, a third as far
                 const n = rest.length || 1;
                 content.style.transform = `translate(${((sx / n) * 0.35).toFixed(2)}px, ${((sy / n) * 0.35).toFixed(2)}px)`;
@@ -91,7 +92,7 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
                 stopLoop = base.onFrame((_t, dt) => {
                     const pinned = pull ? rest.map((_, i) => i).filter((i) => pull.weights[i] > 0.02) : [];
                     const at = pull ? pinned.map((i) => pull.to[i]) : [];
-                    const fastest = spatialKit27.ringStep(pos, vel, rest, Math.min(dt, 34) / 1000, k, k * 0.45, damp, pinned, at);
+                    const fastest = spatialKit27$1.ringStep(pos, vel, rest, Math.min(dt, 34) / 1000, k, k * 0.45, damp, pinned, at);
                     draw();
                     if (!pull && fastest < 2) {
                         pos = rest.flatMap((p) => [p.x, p.y]);
@@ -154,7 +155,7 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
                 // a link or button in the edge band keeps its press
                 if (control(e.target))
                     return;
-                const g = spatialKit27.grabWeights(rest, p.x, p.y, 0.16);
+                const g = spatialKit27$1.grabWeights(rest, p.x, p.y, 0.16);
                 pull = { id: e.pointerId, index: g.index, weights: g.weights, x0: p.x, y0: p.y, to: rest.map((q, i) => ({ x: pos[i * 2] ?? q.x, y: pos[i * 2 + 1] ?? q.y })), dist: 0 };
                 try {
                     root.setPointerCapture(e.pointerId);
@@ -230,4 +231,4 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
 }
 
 exports.defineSoftbodyPanel = defineSoftbodyPanel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/softbody-panel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/softbody-panel.cjs.map

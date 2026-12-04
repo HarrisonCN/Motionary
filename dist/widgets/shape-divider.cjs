@@ -5,4 +5,4 @@ var widgets_shapeDivider = require('../chunks/shape-divider-DCyAeCfM.cjs');
 
 
 exports.defineShapeDivider = widgets_shapeDivider.defineShapeDivider;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/shape-divider.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/shape-divider.cjs.map

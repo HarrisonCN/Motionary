@@ -214,4 +214,4 @@ function defineMicroSlider(tag = 'usa-micro-slider') {
 }
 
 exports.defineMicroSlider = defineMicroSlider;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/micro-slider.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/micro-slider.cjs.map

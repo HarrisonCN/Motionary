@@ -1,2 +1,2 @@
 export { d as defineMorphCard } from '../chunks/morph-card-D96s_BKs.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/morph-card.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/morph-card.js.map

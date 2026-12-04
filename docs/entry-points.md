@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (398)
+## Widgets (404)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,12 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-squircle>` | `motionary/widgets/squircle` | `defineSquircle()` |
+| `<usa-gradient-editor>` | `motionary/widgets/gradient-editor` | `defineGradientEditor()` |
+| `<usa-tone-curve>` | `motionary/widgets/tone-curve` | `defineToneCurve()` |
+| `<usa-audio-mixer>` | `motionary/widgets/audio-mixer` | `defineAudioMixer()` |
+| `<usa-contact-sheet>` | `motionary/widgets/contact-sheet` | `defineContactSheet()` |
+| `<usa-storyboard>` | `motionary/widgets/storyboard` | `defineStoryboard()` |
 | `<usa-magnetic-cluster>` | `motionary/widgets/magnetic-cluster` | `defineMagneticCluster()` |
 | `<usa-pinch-stage>` | `motionary/widgets/pinch-stage` | `definePinchStage()` |
 | `<usa-softbody-panel>` | `motionary/widgets/softbody-panel` | `defineSoftbodyPanel()` |
@@ -415,7 +421,7 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-gl-model>` | `motionary/widgets/gl-model` | `defineGlModel()` |
 | `<usa-dotlottie>` | `motionary/widgets/dotlottie` | `defineDotLottie()` |
 
-## Effects (159)
+## Effects (165)
 
 | Effect | Import | Register | Pack |
 |---|---|---|---|
@@ -578,3 +584,9 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `error-underline` | `motionary/effects/error-underline` | `registerErrorUnderline()` | draw |
 | `focus-brackets` | `motionary/effects/focus-brackets` | `registerFocusBrackets()` | draw |
 | `submit-trail` | `motionary/effects/submit-trail` | `registerSubmitTrail()` | draw |
+| `marbling` | `motionary/effects/marbling` | `registerMarbling()` | field |
+| `moire-field` | `motionary/effects/moire-field` | `registerMoireField()` | field |
+| `caustics` | `motionary/effects/caustics` | `registerCaustics()` | field |
+| `chromatic-split` | `motionary/effects/chromatic-split` | `registerChromaticSplit()` | field |
+| `directional-hover` | `motionary/effects/directional-hover` | `registerDirectionalHover()` | field |
+| `surface-dent` | `motionary/effects/surface-dent` | `registerSurfaceDent()` | field |
