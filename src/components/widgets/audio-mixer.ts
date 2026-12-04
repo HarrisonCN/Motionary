@@ -36,7 +36,7 @@ export interface UsaAudioMixerElement extends UsaElement {
 }
 
 const DEFAULT = '[{"name":"Kick","db":-2,"pan":0},{"name":"Bass","db":-4,"pan":-0.1},{"name":"Vocal","db":0,"pan":0},{"name":"Keys","db":-8,"pan":0.35}]';
-const sources = new WeakMap<HTMLMediaElement, { ctx: AudioContext; gain: GainNode; analyser: AnalyserNode }>();
+const sources = /*#__PURE__*/ new WeakMap<HTMLMediaElement, { ctx: AudioContext; gain: GainNode; analyser: AnalyserNode }>();
 
 export function defineAudioMixer(tag = 'usa-audio-mixer'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class AudioMixer extends Base {

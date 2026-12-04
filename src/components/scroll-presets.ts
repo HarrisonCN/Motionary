@@ -27,7 +27,7 @@
  * (auto | native | js), `reduced` (fade | static | full), `media` ({ '(max-width: 600px)': { intensity: 0.5 } }),
  * `onProgress(p)`.
  */
-import { prefersReducedMotion } from './base';
+import { caf, prefersReducedMotion, raf } from './base';
 import { createSpring } from './physics/spring';
 
 export type RangeName = 'cover' | 'contain' | 'entry' | 'exit';
@@ -315,7 +315,7 @@ const DEFS: ScrollPresetDefinition[] = [
   },
 ];
 
-export const SCROLL_PRESETS: Record<string, ScrollPresetDefinition> = Object.fromEntries(DEFS.map((d) => [d.name, d]));
+export const SCROLL_PRESETS: Record<string, ScrollPresetDefinition> = /*#__PURE__*/ Object.fromEntries(DEFS.map((d) => [d.name, d]));
 export type ScrollPresetName = 'rise-stagger' | 'tilt-in' | 'blur-focus' | 'mask-wipe' | 'fade-through' | 'ripple-grid' | 'fan-out' | 'drift-rows' | 'counter-scale' | 'spin-in' | 'outline-draw' | 'sticky-stack';
 
 /** Add or replace a preset. */
@@ -446,7 +446,7 @@ export function scrollPreset(el: Element | null | undefined, preset: ScrollPrese
       apply();
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+      if (!frame) frame = raf(measure);
     };
     // passive, capture: inner scrolling boxes count too, and nothing here can block or slow the scroll
     window.addEventListener('scroll', schedule, { passive: true, capture: true });
@@ -454,7 +454,8 @@ export function scrollPreset(el: Element | null | undefined, preset: ScrollPrese
     measure();
     refreshFn = schedule;
     teardown = () => {
-      cancelAnimationFrame(frame);
+      caf(frame);
+      frame = 0;
       window.removeEventListener('scroll', schedule, { capture: true });
       window.removeEventListener('resize', schedule);
       springs.forEach((s) => s.stop());

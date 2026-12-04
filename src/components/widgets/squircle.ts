@@ -189,8 +189,8 @@ export function defineSquircle(tag = 'usa-squircle'): CustomElementConstructor |
       // a nested squircle follows its outer one when that one changes shape
       const parent = outer();
       if (parent) this.listen(parent, 'usa:shape', (e: Event) => e.target === parent && ((w = 0), measure()));
-      measure();
 
+      // the API goes up before the first measure, so a nested squircle that hears this one's first usa:shape can read its radius
       this._api = {
         r: () => +(base[0] * k).toFixed(3),
         path: () => d,
@@ -204,6 +204,7 @@ export function defineSquircle(tag = 'usa-squircle'): CustomElementConstructor |
           spring.set(target(String(r)));
         },
       };
+      measure();
       this.onCleanup(() => {
         spring.stop();
         press.stop();

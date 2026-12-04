@@ -54,6 +54,16 @@ afterEach(() => {
   delete (globalThis as any).ViewTimeline;
 });
 
+/** Frames on demand: requestAnimationFrame queues, flush() runs what is queued (and what those queue, a few rounds). */
+function manualFrames() {
+  const q: FrameRequestCallback[] = [];
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => (q.push(cb), q.length));
+  vi.stubGlobal('cancelAnimationFrame', () => {});
+  return () => {
+    for (let round = 0; round < 4 && q.length; round++) q.splice(0).forEach((cb) => cb(performance.now()));
+  };
+}
+
 describe('17.28 shape & studio helpers', () => {
   it('shape: adaptive and nested radii, corner lists and continuous-corner paths', () => {
     expect([adaptiveRadius(100, 50), adaptiveRadius(1000, 1000), adaptiveRadius(10, 10), adaptiveRadius(NaN, 5)]).toEqual([8, 44, 4, 0]);
@@ -597,7 +607,7 @@ describe('17.28 scroll presets', () => {
   });
 
   it('runs on the js engine without view timelines: paused animations whose time follows the scroll, in both directions', () => {
-    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => (cb(0), 1));
+    const flush = manualFrames();
     const el = section(3);
     const box = at(el, vh(), 200);
     const seen: number[] = [];
@@ -611,16 +621,19 @@ describe('17.28 scroll presets', () => {
     expect(h.progress).toBe(0);
     box.mockReturnValue(rect(0, vh() - 0.5 * (vh() + 200), 300, 200));
     window.dispatchEvent(new Event('scroll'));
+    flush();
     expect(h.progress).toBeCloseTo(0.5, 6);
     expect(anims[0].currentTime).toBeCloseTo(500, 3);
     // scrolling back runs it backwards
     box.mockReturnValue(rect(0, vh(), 300, 200));
     window.dispatchEvent(new Event('resize'));
+    flush();
     expect(h.progress).toBe(0);
     expect(seen.length).toBe(3);
     h.destroy();
     expect(anims.every((a) => a.cancelled)).toBe(true);
     window.dispatchEvent(new Event('scroll'));
+    flush();
     expect(seen.length).toBe(3);
   });
 
@@ -634,7 +647,7 @@ describe('17.28 scroll presets', () => {
   });
 
   it('once keeps the furthest point, map functions and spring pick the js engine', () => {
-    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => (cb(0), 1));
+    const flush = manualFrames();
     (globalThis as any).ViewTimeline = class {};
     const el = section(1);
     const box = at(el, vh() - 0.5 * (vh() + 200));
@@ -643,12 +656,14 @@ describe('17.28 scroll presets', () => {
     expect(h.progress).toBeCloseTo(0.5, 6);
     box.mockReturnValue(rect(0, vh(), 300, 200));
     window.dispatchEvent(new Event('scroll'));
+    flush();
     expect(h.progress).toBeCloseTo(0.5, 6);
     h.destroy();
     const m = scrollPreset(el, 'blur-focus', { range: ['cover 0%', 'cover 100%'], map: (p) => p * p });
     expect(m.engine).toBe('js');
     box.mockReturnValue(rect(0, vh() - 0.5 * (vh() + 200), 300, 200));
     m.refresh();
+    flush();
     expect(anims.at(-1)!.currentTime).toBeCloseTo(250, 3);
     m.destroy();
     vi.unstubAllGlobals();
