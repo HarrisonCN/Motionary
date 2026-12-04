@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var spatialKit27 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var shapeKit28 = require('../chunks/shape-kit-28-DjZq6DGI.cjs');
+var shapeKit28 = require('../chunks/shape-kit-28-DflzS6TI.cjs');
 
 const KIND_WORDS = 'linear:Linear,radial:Radial,conic:Conic';
 function defineGradientEditor(tag = 'usa-gradient-editor') {

@@ -2,7 +2,7 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { P as safeMediaUrl, n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
-import { Z as css, F as parseShots, Y as totalDuration, V as timecode, P as shotStart, N as shotAt, O as shotMove } from '../chunks/shape-kit-28-CQFB1A1D.js';
+import { Z as css, F as parseShots, Y as totalDuration, V as timecode, P as shotStart, N as shotAt, O as shotMove } from '../chunks/shape-kit-28-DSp0RAFN.js';
 
 function defineStoryboard(tag = 'usa-storyboard') {
     const ctor = defineElement(tag, (Base) => class Storyboard extends Base {

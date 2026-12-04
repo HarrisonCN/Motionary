@@ -4776,7 +4776,8 @@ declare function defineTurntable(tag?: string): CustomElementConstructor | undef
  * (limits for `auto`; 4 / 44), `nested` (derive the radius from the nearest squircle around it), `border` (hairline
  * width in px, 0 for none; 1), `hover-radius`, `press-radius` (radius while hovered or focused, and while pressed),
  * `press` (shrink slightly while pressed), `label` (an accessible name; the element is then a focusable group).
- * Colours: `--usa-sq-fill`, `--usa-sq-edge`, `--usa-sq-shadow` (a CSS `drop-shadow()` list, or `none`).
+ * Colours: `--usa-sq-fill`, `--usa-sq-edge`, `--usa-sq-shadow` (a CSS `drop-shadow()` list, or `none`); inner
+ * space: `--usa-sq-padding` (a nested squircle fills what is left, so the band between the two stays even).
  * Events: `usa:shape` ({ radius, smoothing, width, height }) when the size or the radius settles.
  * Properties: `radius` (read: the radius in use), `path` (read: the outline as an SVG path). Methods: `morph(radius?, smoothing?)`.
  */

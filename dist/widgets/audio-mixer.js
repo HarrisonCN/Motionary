@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
 import { n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
-import { Z as css, B as parseChannels, L as precisionGain, k as dbToGain, i as dbText, A as panText, c as audible, j as dbToFader, n as faderToDb, t as meterStep, I as peakStep } from '../chunks/shape-kit-28-CQFB1A1D.js';
+import { Z as css, B as parseChannels, L as precisionGain, k as dbToGain, i as dbText, A as panText, c as audible, j as dbToFader, n as faderToDb, t as meterStep, I as peakStep } from '../chunks/shape-kit-28-DSp0RAFN.js';
 
 const DEFAULT = '[{"name":"Kick","db":-2,"pan":0},{"name":"Bass","db":-4,"pan":-0.1},{"name":"Vocal","db":0,"pan":0},{"name":"Keys","db":-8,"pan":0.35}]';
 const sources = /*#__PURE__*/ new WeakMap();

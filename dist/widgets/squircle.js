@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
-import { Z as css, C as parseCorners, R as squirclePath, x as nestedRadius, b as adaptiveRadius } from '../chunks/shape-kit-28-CQFB1A1D.js';
+import { Z as css, C as parseCorners, R as squirclePath, x as nestedRadius, b as adaptiveRadius } from '../chunks/shape-kit-28-DSp0RAFN.js';
 
 /** The squircle elements on the page share this attribute name to find each other for `nested`. */
 const MARK = 'data-usa-squircle';
