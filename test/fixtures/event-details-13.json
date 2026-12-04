@@ -3,7 +3,7 @@
   "version": 1,
   "note": "13.0.1: the detail shape of every usa:* event the audited components dispatch, as extracted by scripts/contract-audit.mjs (eventDetails). (none) = dispatched without a detail (event.detail is null); {a, b} = an object with exactly these keys; object: <expr> = a non-literal object. Changing a shape is a contract change: update this spec deliberately (and the CHANGELOG).",
   "dynamicNames": {
-    "usa:<act.dataset.act!>": "<usa-music-player> prev / next buttons \u2192 usa:prev, usa:next"
+    "usa:<act.dataset.act!>": "<usa-music-player> prev / next buttons → usa:prev, usa:next"
   },
   "nonLiteral": {
     "usa:beat": "<usa-audio>: the { energy, time } object onBeat() passes (src/components/effects/audio.ts)"
@@ -2798,6 +2798,57 @@
       ],
       "usa:seek": [
         "{time}"
+      ]
+    },
+    "usa-audio-mixer": {
+      "usa:change": [
+        "object: detail()"
+      ],
+      "usa:input": [
+        "object: detail()"
+      ]
+    },
+    "usa-contact-sheet": {
+      "usa:change": [
+        "object: detail()"
+      ],
+      "usa:open": [
+        "{alt, index, src}"
+      ]
+    },
+    "usa-gradient-editor": {
+      "usa:change": [
+        "object: detail()"
+      ],
+      "usa:input": [
+        "object: detail()"
+      ]
+    },
+    "usa-squircle": {
+      "usa:shape": [
+        "{height, radius, smoothing, width}"
+      ]
+    },
+    "usa-storyboard": {
+      "usa:end": [
+        "{duration}"
+      ],
+      "usa:pause": [
+        "{time}"
+      ],
+      "usa:play": [
+        "{time}"
+      ],
+      "usa:shot": [
+        "{index, start, title}"
+      ]
+    },
+    "usa-tone-curve": {
+      "usa:change": [
+        "object: detail()"
+      ],
+      "usa:input": [
+        "object: detail()"
       ]
     }
   }

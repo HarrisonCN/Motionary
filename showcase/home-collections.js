@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab, 17.26 the retro gadgets tab, 17.27 the spatial and material tab).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab, 17.26 the retro gadgets tab, 17.27 the spatial and material tab, 17.28 the shape and studio tab).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -18,6 +18,7 @@ import { components as yuidot } from './catalog/yuidot.js';
 import { components as deskToys } from './catalog/desk-toys.js';
 import { components as retroGadgets } from './catalog/retro-gadgets.js';
 import { components as spatialMaterial } from './catalog/spatial-material.js';
+import { components as shapeStudio } from './catalog/shape-studio.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -44,6 +45,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'shape-studio', since: '17.28', page: './shape-studio.html',
+    title: { en: 'Shape & studio', zh: '形状与创作' },
+    blurb: { en: 'Six widgets for shape and creative tools: continuous-curvature corners, a gradient editor that mixes in OKLab, a tone curve applied as a real SVG filter, a mixing desk with hardware-feel faders, a photographer\'s contact sheet and a storyboard that plays as an animatic. The page also shows the new field effects and scroll presets.', zh: '六个关于形状和创作工具的组件：连续曲率圆角、在 OKLab 中混色的渐变编辑器、以真实 SVG 滤镜生效的曲线调色、手感像硬件推子的调音台、摄影师的胶片小样，以及能播放的分镜。页面里还有新的场效果和滚动预设。' },
+    items: pick(shapeStudio, 'squircle gradient-editor tone-curve audio-mixer contact-sheet storyboard'),
+    total: shapeStudio.length,
+  },
   {
     id: 'spatial-material', since: '17.27', page: './spatial-material.html',
     title: { en: 'Spatial & material', zh: '空间与材质' },

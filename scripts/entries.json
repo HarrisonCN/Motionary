@@ -1587,6 +1587,84 @@
  },
  {
   "kind": "widget",
+  "name": "squircle",
+  "entry": "motionary/widgets/squircle",
+  "src": "src/entries/widgets/squircle.ts",
+  "tag": "usa-squircle",
+  "define": "defineSquircle",
+  "types": [
+   "UsaSquircleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/squircle"
+ },
+ {
+  "kind": "widget",
+  "name": "gradient-editor",
+  "entry": "motionary/widgets/gradient-editor",
+  "src": "src/entries/widgets/gradient-editor.ts",
+  "tag": "usa-gradient-editor",
+  "define": "defineGradientEditor",
+  "types": [
+   "UsaGradientEditorElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/gradient-editor"
+ },
+ {
+  "kind": "widget",
+  "name": "tone-curve",
+  "entry": "motionary/widgets/tone-curve",
+  "src": "src/entries/widgets/tone-curve.ts",
+  "tag": "usa-tone-curve",
+  "define": "defineToneCurve",
+  "types": [
+   "UsaToneCurveElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tone-curve"
+ },
+ {
+  "kind": "widget",
+  "name": "audio-mixer",
+  "entry": "motionary/widgets/audio-mixer",
+  "src": "src/entries/widgets/audio-mixer.ts",
+  "tag": "usa-audio-mixer",
+  "define": "defineAudioMixer",
+  "types": [
+   "UsaAudioMixerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/audio-mixer"
+ },
+ {
+  "kind": "widget",
+  "name": "contact-sheet",
+  "entry": "motionary/widgets/contact-sheet",
+  "src": "src/entries/widgets/contact-sheet.ts",
+  "tag": "usa-contact-sheet",
+  "define": "defineContactSheet",
+  "types": [
+   "UsaContactSheetElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/contact-sheet"
+ },
+ {
+  "kind": "widget",
+  "name": "storyboard",
+  "entry": "motionary/widgets/storyboard",
+  "src": "src/entries/widgets/storyboard.ts",
+  "tag": "usa-storyboard",
+  "define": "defineStoryboard",
+  "types": [
+   "UsaStoryboardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/storyboard"
+ },
+ {
+  "kind": "widget",
   "name": "magnetic-cluster",
   "entry": "motionary/widgets/magnetic-cluster",
   "src": "src/entries/widgets/magnetic-cluster.ts",
@@ -6597,5 +6675,59 @@
   "pack": "draw",
   "register": "registerSubmitTrail",
   "module": "components/fx2/draw"
+ },
+ {
+  "kind": "effect",
+  "name": "marbling",
+  "entry": "motionary/effects/marbling",
+  "src": "src/entries/effects/marbling.ts",
+  "pack": "field",
+  "register": "registerMarbling",
+  "module": "components/fx2/field"
+ },
+ {
+  "kind": "effect",
+  "name": "moire-field",
+  "entry": "motionary/effects/moire-field",
+  "src": "src/entries/effects/moire-field.ts",
+  "pack": "field",
+  "register": "registerMoireField",
+  "module": "components/fx2/field"
+ },
+ {
+  "kind": "effect",
+  "name": "caustics",
+  "entry": "motionary/effects/caustics",
+  "src": "src/entries/effects/caustics.ts",
+  "pack": "field",
+  "register": "registerCaustics",
+  "module": "components/fx2/field"
+ },
+ {
+  "kind": "effect",
+  "name": "chromatic-split",
+  "entry": "motionary/effects/chromatic-split",
+  "src": "src/entries/effects/chromatic-split.ts",
+  "pack": "field",
+  "register": "registerChromaticSplit",
+  "module": "components/fx2/field"
+ },
+ {
+  "kind": "effect",
+  "name": "directional-hover",
+  "entry": "motionary/effects/directional-hover",
+  "src": "src/entries/effects/directional-hover.ts",
+  "pack": "field",
+  "register": "registerDirectionalHover",
+  "module": "components/fx2/field"
+ },
+ {
+  "kind": "effect",
+  "name": "surface-dent",
+  "entry": "motionary/effects/surface-dent",
+  "src": "src/entries/effects/surface-dent.ts",
+  "pack": "field",
+  "register": "registerSurfaceDent",
+  "module": "components/fx2/field"
  }
 ]

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>形状与创作 · Motionary</title>
+  <meta name="description" content="Motionary 17.28：连续曲率圆角、渐变编辑器、曲线调色、调音台、胶片小样和分镜六个组件，六个场效果（其中焦散是真正的 WebGL2 着色器），十二个滚动预设，以及 React、Vue、Svelte、Solid、Lit 的绑定。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,-apple-system,"PingFang SC",sans-serif; color:#1d1d1f; background:#f5f5f7; --line:#d9d9de; --card:#fff; --muted:#6e6e73; --accent:#0066cc; --soft:#ececf0}
+    body {margin:0}
+    main,nav.top,footer {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.85rem}
+    a {color:var(--accent); text-underline-offset:.25em}
+    .intro {padding:clamp(48px,9vw,104px) 0 28px}
+    h1,h2,h3,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,80px)/1.03 inherit; letter-spacing:-.04em}
+    h2 {font-size:clamp(24px,3vw,32px); font-weight:600; letter-spacing:-.02em; margin:72px 0 6px}
+    h2 + p {margin-bottom:22px}
+    h3 {font-size:1rem; font-weight:600}
+    p {max-width:44em; line-height:1.65; color:var(--muted)}
+    .intro p {margin-top:20px; font-size:1.05rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px}
+    article {display:grid; align-content:start; gap:14px; padding:24px; border-radius:22px; background:var(--card); min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:150px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.86rem}
+    .wide {grid-column:1/-1}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:var(--muted)}
+    .row {display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+    .row button,.row select {padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; font:inherit; font-size:.84rem; cursor:pointer}
+    .row button[aria-pressed="true"] {background:#1d1d1f; color:#fff; border-color:#1d1d1f}
+    .row label {display:inline-flex; gap:8px; align-items:center; font-size:.84rem; color:var(--muted)}
+    .row input[type=range] {width:120px}
+    button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+    .tech {display:inline-block; padding:2px 9px; border-radius:999px; font:600 11px ui-monospace,monospace; letter-spacing:.02em}
+    .tech[data-tech=shader] {background:#e4f0ff; color:#0050a0}
+    .tech[data-tech=canvas] {background:#eaf6ec; color:#1e6b34}
+    .tech[data-tech=css] {background:var(--soft); color:#555}
+    .fx {position:relative; display:grid; place-items:center; min-height:190px; border-radius:16px; background:#e9e9ee; color:#1d1d1f; font-size:.9rem; overflow:hidden; touch-action:none; user-select:none}
+    .fx[tabindex] {cursor:pointer}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:var(--soft); font-size:.8rem; color:var(--muted); line-height:1.6}
+    .how b {display:block; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px}
+    /* scroll presets */
+    .scroll-demo {padding:28px; border-radius:22px; background:var(--card); margin-bottom:16px}
+    .scroll-demo header {display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-bottom:18px}
+    .scroll-demo header code {font-size:.78rem; color:var(--muted)}
+    .cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px}
+    .cards > div {min-height:96px; border-radius:16px; background:linear-gradient(140deg,#e8ecff,#f6e9ff); display:grid; place-items:center; font-weight:600; color:#3a3a4a}
+    .tiles {display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+    .tiles > div {aspect-ratio:1; border-radius:12px; background:#dfe7f5}
+    .rows > p {font:700 clamp(28px,6vw,64px)/1.1 inherit; letter-spacing:-.04em; color:#1d1d1f; white-space:nowrap; margin:0; max-width:none}
+    .frame {border-radius:18px; overflow:hidden; aspect-ratio:16/8}
+    .frame > img,.photo {display:block; width:100%; height:100%; object-fit:cover}
+    .stack > div {min-height:220px; border-radius:20px; display:grid; place-items:center; font:600 1.3rem inherit; color:#fff; margin-bottom:24px}
+    .rows {overflow:hidden}
+    .panel {position:sticky; top:12px; z-index:2; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:12px 16px; margin-bottom:18px; border-radius:16px; background:rgba(245,245,247,.92); border:1px solid var(--line); backdrop-filter:saturate(1.2)}
+    .panel output {font:12px ui-monospace,monospace; color:var(--muted)}
+    pre {margin:0; padding:16px; border-radius:14px; background:#1d1d1f; color:#f5f5f7; font:12.5px/1.6 ui-monospace,monospace; overflow:auto; max-width:100%}
+    table {width:100%; border-collapse:collapse; font-size:.86rem}
+    th,td {text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top}
+    th {font-weight:600}
+    footer {margin:72px auto 40px; font-size:.8rem; color:var(--muted)}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)} .tiles {grid-template-columns:repeat(4,1fr)}}
+    @media (prefers-color-scheme: dark) {
+      :root {color:#f5f5f7; background:#000; --line:#2c2c30; --card:#161617; --muted:#a1a1a6; --accent:#2997ff; --soft:#232326}
+      .fx {background:#232326; color:#f5f5f7}
+      .row button[aria-pressed="true"] {background:#f5f5f7; color:#000; border-color:#f5f5f7}
+      .tech[data-tech=shader] {background:#0f2a48; color:#9cc9ff}
+      .tech[data-tech=canvas] {background:#14301d; color:#9fdcae}
+      .cards > div {background:linear-gradient(140deg,#24283c,#30243a); color:#e6e6ef}
+      .tiles > div {background:#26303f}
+      .rows > p {color:#f5f5f7}
+      .panel {background:rgba(22,22,23,.92)}
+    }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="spatial-material.html">空间与材质（17.27）</a> · <a href="components.html">组件目录 ↗</a> · <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/shape-studio-17-28.md">文档 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>形状与创作</h1>
+      <p>17.28 同时往四个方向扩展：六个关于形状和创作工具的组件，一组六个场效果，十二个跟随滚动的预设，以及这些预设在 React、Vue、Svelte、Solid、Lit 里的写法。全部是 Motionary 的原创实现。每个控件都能用指针、触摸、触控笔和键盘操作，不依赖悬停；开启“减少动态效果”后弹簧直接到位、分镜改为硬切、滚动预设改为淡入。</p>
+    </header>
+
+    <h2 id="components">组件</h2>
+    <p>形状、颜色、声音和画面的编辑工具。下面每个都是可操作的真实组件。</p>
+    <section class="grid" aria-label="组件">
+      <article>
+        <div class="stage"><mo-squircle id="sq" radius="auto" press-radius="40" hover-radius="30" label="外层" style="width:240px;height:160px;padding:16px;background:linear-gradient(140deg,#e8ecff,#fde8ef)"><mo-squircle nested label="内层" style="display:block;height:100%;background:#fff"></mo-squircle></mo-squircle></div>
+        <div class="row" role="group" aria-label="平滑度"><button type="button" data-smooth="0">普通圆角</button><button type="button" data-smooth="0.6" aria-pressed="true">平滑 0.6</button><button type="button" data-smooth="1">最平滑</button></div>
+        <h3>连续曲率圆角 <code>mo-squircle</code></h3>
+        <p>按住外层，圆角沿弹簧变大，松手回去；中途松手会从当前位置反向。内层用 <code>nested</code>，半径等于外层半径减去间距，所以两层之间的边距处处相等。</p>
+        <output class="log" data-log="sq"></output>
+      </article>
+      <article>
+        <div class="stage block"><mo-gradient-editor id="grad" stops="#ff5f6d 0, #ffc371 55, #2ec4b6 100" angle="120" kinds="linear:线性,radial:径向,conic:锥形" add-label="添加" remove-label="删除" copy-label="复制 CSS" copied-label="已复制" label="渐变"></mo-gradient-editor></div>
+        <h3>渐变编辑器 <code>mo-gradient-editor</code></h3>
+        <p>拖动色标；点轨道添加，新色标取那一点的颜色（在 OKLab 中混合）；把色标往下拉，先有橡皮筋的阻力，拉过 44px 就撕下来。</p>
+        <output class="log" data-log="grad"></output>
+      </article>
+      <article>
+        <div class="stage block"><mo-tone-curve id="curve" points="0,0 0.25,0.18 0.75,0.86 1,1" presets="linear:线性,contrast:对比,fade:褪色,invert:反相" channels="rgb:全部,r:红,g:绿,b:蓝" label="曲线"><img data-scene="0" alt="港口清晨" width="320" height="200"></mo-tone-curve></div>
+        <h3>曲线调色 <code>mo-tone-curve</code></h3>
+        <p>拖点改曲线，点图表加点，把点拖远删掉。曲线是单调样条，不会过冲；生效的是真正的 SVG <code>feComponentTransfer</code> 查找表。</p>
+        <output class="log" data-log="curve"></output>
+      </article>
+      <article>
+        <div class="stage block"><mo-audio-mixer id="mixer" demo channels='[{"name":"人声"},{"name":"吉他"},{"name":"贝斯"},{"name":"鼓"}]' master-label="总输出" demo-label="演示信号" label="调音台"></mo-audio-mixer></div>
+        <div class="row"><button type="button" data-scene-recall="verse">调用“主歌”</button><button type="button" data-scene-recall="chorus">调用“副歌”</button></div>
+        <h3>调音台 <code>mo-audio-mixer</code></h3>
+        <p>慢慢拖推子时它比指针走得少，可以调到 0.1 dB；双击回到 0 dB。调用场景时所有推子像电动推子一样一起移动。这里的电平是标明了的演示信号。</p>
+        <output class="log" data-log="mixer"></output>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-contact-sheet id="sheet" per-strip="6" frame-label="第 {n} 张" picked-label="已选" rejected-label="已划掉" label="小样"></mo-contact-sheet></div>
+        <h3>胶片小样 <code>mo-contact-sheet</code></h3>
+        <p>点击选中（蜡笔圈出），Shift 点击或按 X 划掉，双击或回车打开。放大镜沿弹簧跟随指针；触屏上长按调出，键盘上按 L。</p>
+        <output class="log" data-log="sheet"></output>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-storyboard id="board" fps="24" play-label="播放" pause-label="暂停" timeline-label="时间线" label="分镜"></mo-storyboard></div>
+        <h3>分镜动态预览 <code>mo-storyboard</code></h3>
+        <p>空格播放和暂停；时间线上左右键走一秒（Shift 走一帧），PageUp / PageDown 跳镜头。离开屏幕或切走标签页会自动暂停。</p>
+        <output class="log" data-log="board"></output>
+      </article>
+    </section>
+
+    <h2 id="effects">场效果</h2>
+    <p>每个都标明了怎么画的：<span class="tech" data-tech="shader">shader</span> 是真正的 WebGL2 片元着色器，<span class="tech" data-tech="canvas">canvas</span> 是 Canvas 2D，<span class="tech" data-tech="css">css</span> 是 CSS 近似实现。</p>
+    <div class="panel" role="group" aria-label="效果设置">
+      <label>画质 <select id="quality"><option value="auto">自动</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option><option value="ultra">超高</option></select></label>
+      <span class="row" role="group" aria-label="按实现方式筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="shader">shader</button><button type="button" data-filter="canvas">canvas</button><button type="button" data-filter="css">css</button></span>
+      <output id="quality-out"></output>
+    </div>
+    <section class="grid" aria-label="场效果" id="fx-grid">
+      <article data-fx="marbling"><div class="fx" tabindex="0" aria-label="大理石纹：点击滴墨，拖动梳理">点一下滴墨，拖动梳开</div><h3>marbling <span class="tech"></span></h3><p>纸上墨流的真实数学：新墨滴把旧的推开，拖动像梳子梳过水面。回车滴墨，方向键梳理。</p></article>
+      <article data-fx="caustics"><div class="fx" tabindex="0" aria-label="焦散光">移动指针，光跟着走</div><h3>caustics <span class="tech"></span></h3><p>水面的焦散光带，由片元着色器逐像素计算。没有 WebGL2 或上下文丢失时退回 CSS 渐变，并标上 <code>data-usa-fx-fallback="css"</code>。<span data-fallback></span></p></article>
+      <article data-fx="moire-field"><div class="fx" tabindex="0" aria-label="摩尔纹">移动指针，看干涉纹变化</div><h3>moire-field <span class="tech"></span></h3><p>两组同心圆，第二组跟着指针，交叠出摩尔纹；不动时慢慢绕圈。</p></article>
+      <article data-fx="chromatic-split"><div class="fx" tabindex="0" aria-label="色彩分离" style="font:700 2rem inherit">快速划过</div><h3>chromatic-split <span class="tech"></span></h3><p>颜色通道随指针速度或聚焦短暂分开，再沿弹簧合上。</p></article>
+      <article data-fx="directional-hover"><div class="fx" tabindex="0" aria-label="方向填充">从任意一边移入</div><h3>directional-hover <span class="tech"></span></h3><p>从指针进入的那条边填充；键盘聚焦从下往上填；触屏上按下时填充。</p></article>
+      <article data-fx="surface-dent"><div class="fx" tabindex="0" aria-label="表面凹陷，回车按下">按住某处</div><h3>surface-dent <span class="tech"></span></h3><p>按在哪里就在哪里凹下去，松开后临界阻尼回弹；回车或空格按中间。</p></article>
+    </section>
+
+    <h2 id="scroll">滚动预设</h2>
+    <p>往下滚、再往回滚：动画跟着滚动位置双向走。页面滚动从不被拦截或平滑处理。支持原生 <code>ViewTimeline</code> 的浏览器在合成线程上运行，其他浏览器由被动滚动监听驱动。</p>
+    <div class="panel" role="group" aria-label="滚动预设参数">
+      <label>强度 <input type="range" id="sp-intensity" min="0" max="2" step="0.1" value="1"></label>
+      <label>错开 <input type="range" id="sp-stagger" min="0" max="0.3" step="0.02" value="0.1"></label>
+      <label>映射 <select id="sp-map"><option value="linear">linear</option><option value="ease-out" selected>ease-out</option><option value="ease-in-out">ease-in-out</option><option value="steps(6)">steps(6)</option></select></label>
+      <label><input type="checkbox" id="sp-spring"> 弹簧跟随</label>
+      <label>引擎 <select id="sp-engine"><option value="auto">自动</option><option value="js">JS</option></select></label>
+      <output id="sp-engine-out"></output>
+    </div>
+    <div id="scroll-demos">
+      <section class="scroll-demo" data-preset="rise-stagger"><header><h3>rise-stagger</h3><code>子元素依次上浮淡入</code></header><div class="cards" data-target><div>形状</div><div>颜色</div><div>声音</div><div>画面</div></div></section>
+      <section class="scroll-demo" data-preset="tilt-in"><header><h3>tilt-in</h3><code>大图从后仰中立起来</code></header><div class="frame" data-target><img class="photo" data-scene="1" alt="码头午后"></div></section>
+      <section class="scroll-demo" data-preset="blur-focus"><header><h3>blur-focus</h3><code>从模糊到清晰</code></header><div class="frame" data-target><img class="photo" data-scene="2" alt="傍晚山丘"></div></section>
+      <section class="scroll-demo" data-preset="mask-wipe" data-direction="up"><header><h3>mask-wipe</h3><code>直线遮罩自下而上揭开</code></header><div class="frame" data-target><img class="photo" data-scene="3" alt="浅水湾"></div></section>
+      <section class="scroll-demo" data-preset="ripple-grid"><header><h3>ripple-grid</h3><code>网格从中心一圈圈长出来</code></header><div class="tiles" data-target></div></section>
+      <section class="scroll-demo" data-preset="fan-out"><header><h3>fan-out</h3><code>从叠在一起发牌到各自位置</code></header><div class="cards" data-target><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div></div></section>
+      <section class="scroll-demo" data-preset="drift-rows"><header><h3>drift-rows</h3><code>两行文字反向平移</code></header><div class="rows" data-target><p>Shape · Colour · Sound · Picture ·</p><p>形状 · 颜色 · 声音 · 画面 · 形状 ·</p></div></section>
+      <section class="scroll-demo" data-preset="counter-scale"><header><h3>counter-scale</h3><code>外框缩放、里面的图反向缩放</code></header><div class="frame" data-target><img class="photo" data-scene="4" alt="夜色"></div></section>
+      <section class="scroll-demo" data-preset="spin-in"><header><h3>spin-in</h3><code>依次带一点角度摆入</code></header><div class="cards" data-target><div>01</div><div>02</div><div>03</div><div>04</div></div></section>
+      <section class="scroll-demo" data-preset="outline-draw"><header><h3>outline-draw</h3><code>SVG 线条随滚动画出来</code></header><div data-target><svg viewBox="0 0 400 120" width="100%" height="120" role="img" aria-label="一座山和太阳的线稿" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 110 L120 30 L190 80 L250 45 L390 110"/><circle cx="320" cy="34" r="18"/><path d="M10 110 H390"/></svg></div></section>
+      <section class="scroll-demo" data-preset="fade-through"><header><h3>fade-through</h3><code>离开时后退变暗</code></header><div class="frame" data-target><img class="photo" data-scene="5" alt="粉色黄昏"></div></section>
+      <section class="scroll-demo" data-preset="sticky-stack"><header><h3>sticky-stack</h3><code>卡片依次吸顶，下一张盖上来时上一张后退</code></header><div class="stack" data-target><div style="background:#5e60ce">一</div><div style="background:#4ea8de">二</div><div style="background:#48bfe3">三</div><div style="background:#56cfe1">四</div></div></section>
+    </div>
+
+    <h2 id="frameworks">框架绑定</h2>
+    <p><code>motionary/scroll-presets/bindings</code> 不引入任何框架，服务端渲染时什么都不做，挂载后才启动。</p>
+    <section class="grid" aria-label="框架绑定">
+      <article><h3>React</h3><pre>const useScrollPreset = createScrollPresetHook(React);
+function Features() {
+  const ref = React.useRef(null);
+  useScrollPreset(ref, 'rise-stagger', { stagger: 0.12 });
+  return &lt;section ref={ref}&gt;…&lt;/section&gt;;
+}</pre></article>
+      <article><h3>Vue</h3><pre>app.directive('scroll-preset', vScrollPreset);
+
+&lt;section v-scroll-preset="{ preset: 'tilt-in',
+  range: ['entry 0%', 'contain 30%'] }"&gt;</pre></article>
+      <article><h3>Svelte</h3><pre>&lt;section use:scrollPresetAction={{
+  preset: 'ripple-grid', stagger: 0.08 }}&gt;</pre></article>
+      <article><h3>Solid</h3><pre>const scrollPreset = scrollPresetDirective;
+&lt;section use:scrollPreset={{ preset: 'mask-wipe',
+  direction: 'up' }} /&gt;</pre></article>
+      <article><h3>Lit</h3><pre>class Hero extends LitElement {
+  scroll = new ScrollPresetController(this,
+    () =&gt; this.renderRoot.querySelector('figure'),
+    'counter-scale');
+}</pre></article>
+      <article><h3>HTML 属性</h3><pre>&lt;section data-mo-scroll="tilt-in"
+  data-mo-scroll-range="entry 0%, contain 30%"&gt;
+applyScrollPresets();</pre></article>
+    </section>
+  </main>
+  <footer>Shape &amp; studio / Motionary 17.28 · <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/shape-studio-17-28.md">API 与使用说明 ↗</a></footer>
+
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    import { bindEffect } from '../dist/components/fx.js';
+    import { registerFieldPack, FIELD_TECH, fxQualityLevel } from '../dist/components/fx-field.js';
+    import { scrollPreset } from '../dist/components/scroll-presets.js';
+    import { SCENES } from './catalog/shape-studio.js';
+    defineMoAliases();
+    defineWidgets('17.28');
+    registerFieldPack();
+
+    const $ = (sel) => document.querySelector(sel);
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const press = (group, b) => group.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+
+    // pictures: small SVG landscapes drawn by the catalog, so nothing loads from elsewhere
+    document.querySelectorAll('img[data-scene]').forEach((img) => (img.src = SCENES[+img.dataset.scene]));
+    const ALT = ['港口清晨', '码头午后', '傍晚山丘', '浅水湾', '夜色', '粉色黄昏'];
+    $('#sheet').setAttribute('frames', JSON.stringify([...SCENES, ...SCENES].map((src, i) => ({ src, alt: ALT[i % 6] }))));
+    $('#board').setAttribute('shots', JSON.stringify([
+      { title: '港口，清晨', duration: 3, src: SCENES[0], size: 'WS', move: 'in', note: '海鸥' },
+      { title: '码头', duration: 2.5, src: SCENES[1], size: 'MS', move: 'left' },
+      { title: '傍晚', duration: 3, src: SCENES[2], size: 'WS', move: 'out' },
+      { title: '回家', duration: 2, src: SCENES[4], size: 'CU', move: 'right' },
+    ]));
+
+    // components
+    const smooth = [...document.querySelectorAll('[data-smooth]')];
+    smooth.forEach((b) => b.addEventListener('click', () => { $('#sq').setAttribute('smoothing', b.dataset.smooth); press(smooth, b); }));
+    on('#sq', 'shape', (d) => log('sq', `半径 ${d.radius}px，平滑 ${d.smoothing}，${d.width}×${d.height}`));
+    on('#grad', 'change', (d) => log('grad', d.css));
+    on('#curve', 'change', (d) => log('curve', `${d.channel} 通道，${String(d.points[d.channel] || '').split(' ').filter(Boolean).length} 个点`));
+    on('#mixer', 'change', (d) => log('mixer', d.channels.map((c) => `${c.name} ${c.db <= -60 ? '−∞' : (c.db ?? 0).toFixed(1)}`).join(' · ')));
+    const SCENE_SET = { verse: [-6, -10, -8, -12], chorus: [0, -3, -4, -2] };
+    document.querySelectorAll('[data-scene-recall]').forEach((b) => b.addEventListener('click', () => { $('#mixer').recall(SCENE_SET[b.dataset.sceneRecall]); log('mixer', `调用场景：${b.textContent}`); }));
+    on('#sheet', 'change', (d) => log('sheet', `选中 ${d.picks.map((i) => i + 1).join('、') || '无'}；划掉 ${d.rejects.map((i) => i + 1).join('、') || '无'}`));
+    on('#sheet', 'open', (d) => log('sheet', `打开第 ${d.index + 1} 张：${d.alt}`));
+    on('#board', 'shot', (d) => log('board', `第 ${d.index + 1} 个镜头：${d.title}`));
+    on('#board', 'end', () => log('board', '放完了'));
+
+    // field effects: each runs while it is on screen; the quality select restarts them
+    const tiles = [...document.querySelectorAll('[data-fx]')];
+    let stops = [];
+    const startFx = () => {
+      stops.forEach((s) => s());
+      const quality = $('#quality').value;
+      stops = tiles.map((a) => bindEffect(a.querySelector('.fx'), a.dataset.fx, { trigger: 'loop', quality }));
+      $('#quality-out').textContent = `当前画质：${fxQualityLevel(quality)}`;
+      setTimeout(() => { const c = $('[data-fx="caustics"] .fx'); $('[data-fx="caustics"] [data-fallback]').textContent = c.getAttribute('data-usa-fx-fallback') === 'css' ? '（这台设备上正在用 CSS 后备）' : '（这台设备上正在用 WebGL2 着色器）'; }, 300);
+    };
+    tiles.forEach((a) => { const t = a.querySelector('.tech'); t.dataset.tech = FIELD_TECH[a.dataset.fx]; t.textContent = FIELD_TECH[a.dataset.fx]; });
+    $('#quality').addEventListener('change', startFx);
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    filters.forEach((b) => b.addEventListener('click', () => { press(filters, b); tiles.forEach((a) => (a.hidden = b.dataset.filter !== 'all' && FIELD_TECH[a.dataset.fx] !== b.dataset.filter)); }));
+    startFx();
+
+    // scroll presets: the panel restarts every demo with the new options
+    const tileBox = $('[data-preset="ripple-grid"] [data-target]');
+    tileBox.append(...Array.from({ length: 20 }, () => document.createElement('div')));
+    const demos = [...document.querySelectorAll('[data-preset]')];
+    let handles = [];
+    const startScroll = () => {
+      handles.forEach((h) => h.destroy());
+      const base = {
+        intensity: +$('#sp-intensity').value,
+        stagger: +$('#sp-stagger').value,
+        map: $('#sp-map').value,
+        spring: $('#sp-spring').checked,
+        engine: $('#sp-engine').value,
+        media: { '(max-width: 600px)': { intensity: Math.min(1, +$('#sp-intensity').value) * 0.6 } },
+      };
+      handles = demos.map((d) => scrollPreset(d.querySelector('[data-target]'), d.dataset.preset, { ...base, direction: d.dataset.direction }));
+      const kinds = [...new Set(handles.map((h) => h.engine))];
+      $('#sp-engine-out').textContent = `引擎：${kinds.join(' / ')}`;
+    };
+    ['#sp-intensity', '#sp-stagger', '#sp-map', '#sp-spring', '#sp-engine'].forEach((s) => $(s).addEventListener('change', startScroll));
+    startScroll();
+  </script>
+</body>
+</html>

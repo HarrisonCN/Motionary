@@ -1,4 +1,4 @@
-# Motionary components (489)
+# Motionary components (495)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -36,6 +36,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
 - [`<mo-align-switch>`](usa-align-switch.md) — Align switch
 - [`<mo-announcement-bar>`](usa-announcement-bar.md) — Announcement bar
+- [`<mo-audio-mixer>`](usa-audio-mixer.md) — Audio mixer
 - [`<mo-avatar-stack>`](usa-avatar-stack.md) — Avatar stack
 - [`<mo-badge>`](usa-badge.md) — Badge
 - [`<mo-badge-wall>`](usa-badge-wall.md) — Badge wall
@@ -71,6 +72,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-command-palette>`](usa-command-palette.md) — Command palette (⌘K)
 - [`<mo-comment-thread>`](usa-comment-thread.md) — Comment thread
 - [`<mo-consent>`](usa-consent.md) — Preference consent
+- [`<mo-contact-sheet>`](usa-contact-sheet.md) — Contact sheet
 - [`<mo-contents-island>`](usa-contents-island.md) — Contents island
 - [`<mo-context-menu>`](usa-context-menu.md) — Context menu
 - [`<mo-contextual-toolbar>`](usa-contextual-toolbar.md) — Contextual toolbar
@@ -118,6 +120,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-globe>`](usa-globe.md) — Spinning globe
 - [`<mo-glucose-sparkline>`](usa-glucose-sparkline.md) — Glucose sparkline
 - [`<mo-gpu-particles>`](usa-gpu-particles.md) — GPU particle canvas
+- [`<mo-gradient-editor>`](usa-gradient-editor.md) — Gradient editor
 - [`<mo-groove-toggle>`](usa-groove-toggle.md) — Groove toggle
 - [`<mo-gyro-card>`](usa-gyro-card.md) — Gyro 3D card
 - [`<mo-halo-segmented>`](usa-halo-segmented.md) — Halo segmented control
@@ -270,11 +273,13 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-spring-swipe>`](usa-spring-swipe.md) — Spring swipe
 - [`<mo-spring-tags>`](usa-spring-tags.md) — Spring tags
 - [`<mo-spring-toasts>`](usa-spring-toasts.md) — Spring toasts
+- [`<mo-squircle>`](usa-squircle.md) — Squircle
 - [`<mo-status-pill>`](usa-status-pill.md) — Status pill
 - [`<mo-step-track>`](usa-step-track.md) — Step track
 - [`<mo-stepper>`](usa-stepper.md) — Stepper / wizard
 - [`<mo-sticky-wall>`](usa-sticky-wall.md) — Sticky-note wall
 - [`<mo-stories>`](usa-stories.md) — Stories viewer
+- [`<mo-storyboard>`](usa-storyboard.md) — Storyboard
 - [`<mo-strength-meter>`](usa-strength-meter.md) — Strength meter
 - [`<mo-stretch-dots>`](usa-stretch-dots.md) — Stretch dots
 - [`<mo-subscribe>`](usa-subscribe.md) — Newsletter sign-up
@@ -302,6 +307,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-title-sequence>`](usa-title-sequence.md) — Title sequence
 - [`<mo-toggle-group>`](usa-toggle-group.md) — Toggle group
 - [`<mo-token-editor>`](usa-token-editor.md) — Motion token editor (W3C DTCG)
+- [`<mo-tone-curve>`](usa-tone-curve.md) — Tone curve
 - [`<mo-tour>`](usa-tour.md) — Product tour
 - [`<mo-transit-progress>`](usa-transit-progress.md) — Transit progress
 - [`<mo-triple-pulse>`](usa-triple-pulse.md) — Triple pulse

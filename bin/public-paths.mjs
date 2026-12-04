@@ -5,6 +5,10 @@
 export const LAYER_ALIASES = {
   // 17.6: original Matter studies; both paths remain public.
   'fx/matter': 'components/fx-matter',
+  // 17.28: Field effects (marbling, moiré, caustics shader, …) and scroll-linked presets
+  'fx/field': 'components/fx-field',
+  'scroll-presets': 'components/scroll-presets',
+  'scroll-presets/bindings': 'components/scroll-bindings',
   'tooling/ai': 'components/ai',
   'tooling/design': 'components/design',
   'tooling/manifest.json': 'manifest.json',

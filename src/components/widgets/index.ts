@@ -227,6 +227,12 @@ import { defineNodeCanvas, type UsaNodeCanvasElement } from './node-canvas';
 import { defineClipTrimmer, type UsaClipTrimmerElement } from './clip-trimmer';
 import { defineContextualToolbar, type UsaContextualToolbarElement } from './contextual-toolbar';
 import { defineTurntable, type UsaTurntableElement } from './turntable';
+import { defineSquircle, type UsaSquircleElement } from './squircle';
+import { defineGradientEditor, type UsaGradientEditorElement } from './gradient-editor';
+import { defineToneCurve, type UsaToneCurveElement } from './tone-curve';
+import { defineAudioMixer, type UsaAudioMixerElement } from './audio-mixer';
+import { defineContactSheet, type UsaContactSheetElement } from './contact-sheet';
+import { defineStoryboard, type UsaStoryboardElement } from './storyboard';
 import { defineScatterField, type UsaScatterFieldElement } from './scatter-field';
 import { defineSquishStepper, type UsaSquishStepperElement } from './squish-stepper';
 import { defineAnalogStick, type UsaAnalogStickElement } from './analog-stick';
@@ -621,6 +627,13 @@ export { defineNodeCanvas, type UsaNodeCanvasElement };
 export { defineClipTrimmer, type UsaClipTrimmerElement };
 export { defineContextualToolbar, type UsaContextualToolbarElement };
 export { defineTurntable, type UsaTurntableElement };
+export { defineSquircle, type UsaSquircleElement };
+export { defineGradientEditor, type UsaGradientEditorElement };
+export { defineToneCurve, type UsaToneCurveElement };
+export { defineAudioMixer, type UsaAudioMixerElement };
+export { defineContactSheet, type UsaContactSheetElement };
+export { defineStoryboard, type UsaStoryboardElement };
+export { type Corners, type CornerParams, cornerParams, squirclePath, adaptiveRadius, nestedRadius, parseCorners, type Rgb as ShapeRgb, parseHex, toHex, toOklab, fromOklab, mixColor, luminance as colorLuminance, type Stop as GradientStop, type GradientKind, GRADIENT_KINDS, parseStops, sortStops, stopsText, gradientCss, colorAt, TEAR_DISTANCE, rubberBand, type CurvePoint, parsePoints, normalizePoints, pointsText, monotoneCurve, curveTable, composeTables, curvePath, mixTables, TONE_PRESETS, faderToDb, dbToFader, dbToGain, gainToDb, dbText, meterStep, peakStep, panGains, panText, type MixChannel, audible, parseChannels, precisionGain, type FrameMark, type Frame as SheetFrame, edgeNumber, loupeSpot, gridMove, pencilLoop, type ShotMove, SHOT_MOVES, type Shot, parseShots, totalDuration, shotAt, shotStart, timecode, shotMove } from './shape-kit-28';
 export { type Pt as SpatialPoint, type View as SpatialView, pinchDelta, viewToContent, zoomAbout, viewOverflow, coast, isTap, type Body as ClusterBody, clusterStep, clusterAtRest, clusterSeed, outlinePoints, smoothPath, ringStep, grabWeights, type Material as SurfaceMaterial, MATERIALS, materialOf, hexRgb, mixRgb, mixMaterial, fresnel, thinFilm, filmStops, type OrbState, ORB_STATES, orbMotion, orbNoise, levelFollow, lensSample, dropStretch, type Inline as StreamInline, inlineParts, streamWords, settledText, type JobState, JOB_STATES, moveItem as queueMove, dropIndex as queueDropIndex, queueSummary, type GraphNode, type GraphEdge, parseGraph, edgeKey, makesCycle, wire, snapGrid, clipTime, trimRange, clipPeaks, clipWindow, toolbarSpot, ARM_REST, ARM_START, ARM_END, armAngle, armProgress, platterSpeed, platterStep, scratchRate, safeMediaUrl, fillText } from './spatial-kit-27';
 export { type QueueJob } from './generation-queue';
 export { type AiStreamState } from './ai-stream';
@@ -932,6 +945,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.28': { 'usa-squircle': defineSquircle, 'usa-gradient-editor': defineGradientEditor, 'usa-tone-curve': defineToneCurve, 'usa-audio-mixer': defineAudioMixer, 'usa-contact-sheet': defineContactSheet, 'usa-storyboard': defineStoryboard },
   '17.27': { 'usa-magnetic-cluster': defineMagneticCluster, 'usa-pinch-stage': definePinchStage, 'usa-softbody-panel': defineSoftbodyPanel, 'usa-liquid-lens': defineLiquidLens, 'usa-iridescent-surface': defineIridescentSurface, 'usa-product-stage': defineProductStage, 'usa-fluid-orb': defineFluidOrb, 'usa-ai-stream': defineAiStream, 'usa-generation-queue': defineGenerationQueue, 'usa-node-canvas': defineNodeCanvas, 'usa-clip-trimmer': defineClipTrimmer, 'usa-contextual-toolbar': defineContextualToolbar, 'usa-turntable': defineTurntable },
   '17.26': { 'usa-rotary-dial': defineRotaryDial, 'usa-cassette-tape': defineCassetteTape, 'usa-polaroid-print': definePolaroidPrint, 'usa-radio-tuner': defineRadioTuner, 'usa-nixie-tube': defineNixieTube, 'usa-metronome': defineMetronome, 'usa-label-maker': defineLabelMaker, 'usa-tape-measure': defineTapeMeasure },
   '17.25': { 'usa-newton-cradle': defineNewtonCradle, 'usa-snow-globe': defineSnowGlobe, 'usa-rubber-stamp': defineRubberStamp, 'usa-hourglass': defineHourglass, 'usa-dice-roll': defineDiceRoll, 'usa-fortune-cookie': defineFortuneCookie, 'usa-sand-rake': defineSandRake, 'usa-tear-pad': defineTearPad },
@@ -1382,6 +1396,18 @@ declare global {
     'mo-contextual-toolbar': UsaContextualToolbarElement;
     'usa-turntable': UsaTurntableElement;
     'mo-turntable': UsaTurntableElement;
+    'usa-squircle': UsaSquircleElement;
+    'mo-squircle': UsaSquircleElement;
+    'usa-gradient-editor': UsaGradientEditorElement;
+    'mo-gradient-editor': UsaGradientEditorElement;
+    'usa-tone-curve': UsaToneCurveElement;
+    'mo-tone-curve': UsaToneCurveElement;
+    'usa-audio-mixer': UsaAudioMixerElement;
+    'mo-audio-mixer': UsaAudioMixerElement;
+    'usa-contact-sheet': UsaContactSheetElement;
+    'mo-contact-sheet': UsaContactSheetElement;
+    'usa-storyboard': UsaStoryboardElement;
+    'mo-storyboard': UsaStoryboardElement;
     'usa-rotary-dial': UsaRotaryDialElement;
     'mo-rotary-dial': UsaRotaryDialElement;
     'usa-cassette-tape': UsaCassetteTapeElement;
