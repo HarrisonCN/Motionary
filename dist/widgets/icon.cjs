@@ -5,4 +5,4 @@ var widgets_icon = require('../chunks/icon-C5cxnpzA.cjs');
 
 
 exports.defineIcon = widgets_icon.defineIcon;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/icon.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/icon.cjs.map

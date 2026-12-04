@@ -115,4 +115,4 @@ function matterTextClass(Base, kind) {
 }
 
 exports.matterTextClass = matterTextClass;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/chunks/matter-text-C8qUbsen.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/chunks/matter-text-C8qUbsen.cjs.map

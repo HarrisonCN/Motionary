@@ -37,6 +37,7 @@ var components_fxMatter = require('./fx-matter.cjs');
 var components_fxDraw = require('./fx-draw.cjs');
 var components_fxField = require('./fx-field.cjs');
 var components_fxAura = require('./fx-aura.cjs');
+var components_fxActions = require('./fx-actions.cjs');
 var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** The 6.x effect packs by name. */
@@ -77,6 +78,7 @@ const EFFECT_PACKS = {
     draw: components_fxDraw.DRAW_FX,
     field: components_fxField.FIELD_FX,
     aura: components_fxAura.AURA_FX,
+    actions: components_fxActions.ACTIONS_FX,
 };
 /** Register every built-in effect pack — each one is a plugin (9.9; idempotent). */
 function registerAllPlugins() {
@@ -116,6 +118,7 @@ function registerAllPlugins() {
     components_fxDraw.registerDrawPack();
     components_fxField.registerFieldPack();
     components_fxAura.registerAuraPack();
+    components_fxActions.registerActionsPack();
 }
 const PACK_SOURCES = EFFECT_PACKS;
 /** Make a plugin object (9.9). */
@@ -284,9 +287,13 @@ exports.registerFieldPack = components_fxField.registerFieldPack;
 exports.AURA_FX = components_fxAura.AURA_FX;
 exports.AURA_TECH = components_fxAura.AURA_TECH;
 exports.registerAuraPack = components_fxAura.registerAuraPack;
+exports.ACTIONS_FX = components_fxActions.ACTIONS_FX;
+exports.ACTIONS_GROUPS = components_fxActions.ACTIONS_GROUPS;
+exports.ACTIONS_TECH = components_fxActions.ACTIONS_TECH;
+exports.registerActionsPack = components_fxActions.registerActionsPack;
 exports.EFFECT_PACKS = EFFECT_PACKS;
 exports.definePlugin = definePlugin;
 exports.effectPlugins = effectPlugins;
 exports.registerAllPlugins = registerAllPlugins;
 exports.usePlugins = usePlugins;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/fx2.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/components/fx2.cjs.map

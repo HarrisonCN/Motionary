@@ -80,4 +80,4 @@ function defineElasticSlider(tag = 'usa-elastic-slider') {
 }
 
 exports.defineElasticSlider = defineElasticSlider;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/elastic-slider.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/elastic-slider.cjs.map

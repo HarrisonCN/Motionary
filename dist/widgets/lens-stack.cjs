@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var instrumentPanel = require('../chunks/instrument-panel-BMmkMOOZ.cjs');
+var instrumentPanel = require('../chunks/instrument-panel-Byig5SEd.cjs');
 
 function defineLensStack(tag = 'usa-lens-stack') {
     const ctor = base.defineElement(tag, Base => class LensStack extends Base {
@@ -20,4 +20,4 @@ function defineLensStack(tag = 'usa-lens-stack') {
 }
 
 exports.defineLensStack = defineLensStack;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/lens-stack.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/lens-stack.cjs.map

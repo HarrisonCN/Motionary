@@ -96,4 +96,4 @@ function defineHoverCard(tag = 'usa-hover-card') {
 }
 
 export { defineHoverCard };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/hover-card.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/hover-card.js.map

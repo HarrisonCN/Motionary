@@ -139,4 +139,4 @@ function flattenSceneV3(doc) {
 exports.flatSceneV3ToV2 = flatSceneV3ToV2;
 exports.flattenSceneV3 = flattenSceneV3;
 exports.sceneV2ToFlatV3 = sceneV2ToFlatV3;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/chunks/v3-read-C0ipqkN3.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/chunks/v3-read-C0ipqkN3.cjs.map

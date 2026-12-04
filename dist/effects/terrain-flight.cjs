@@ -15,4 +15,4 @@ function registerTerrainFlight() {
 exports.effect = effect;
 exports.register = registerTerrainFlight;
 exports.registerTerrainFlight = registerTerrainFlight;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/terrain-flight.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/terrain-flight.cjs.map

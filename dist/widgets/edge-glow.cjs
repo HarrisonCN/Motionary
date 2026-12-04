@@ -150,4 +150,4 @@ function defineEdgeGlow(tag = 'usa-edge-glow') {
 }
 
 exports.defineEdgeGlow = defineEdgeGlow;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/edge-glow.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/edge-glow.cjs.map

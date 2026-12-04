@@ -18,4 +18,4 @@ function defineTriplePulse(tag = 'usa-triple-pulse') {
 }
 
 export { defineTriplePulse };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/triple-pulse.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/triple-pulse.js.map

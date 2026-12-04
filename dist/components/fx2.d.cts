@@ -1005,6 +1005,33 @@ declare const AURA_FX: EffectDefinition[];
 declare const AURA_TECH: Record<string, 'shader'>;
 declare function registerAuraPack(): void;
 
+/**
+ * 17.30 — Actions pack (`motionary/fx/actions` = `motionary/components/fx-actions`): forty pieces of press feedback,
+ * each one a recognisable metaphor for what the press did (copied, sent, archived, locked, muted …), plus three
+ * persistent direct-manipulation behaviours (hold to confirm, swipe to dismiss, pull and spring back).
+ *
+ * Input: every one-shot effect is a `click` effect, so a mouse, a pen, a finger, Enter and Space all play it; nothing
+ * needs hover. Effects that start at a point use the press point, or the centre of the element (or of its icon) when the
+ * click came from the keyboard. The three persistent behaviours take pointer, touch and keyboard input and leave
+ * vertical page scrolling to the browser (`touch-action: pan-y` while they are bound).
+ *
+ * What it is made with: every effect here is CSS — Web Animations on transform, opacity and clip-path, plus a few
+ * `aria-hidden` layers (`data-usa-fx-layer`) that are removed when the effect ends. No canvas, no shader.
+ * `ACTIONS_TECH` says so per effect.
+ *
+ * Reduced motion: one-shot effects replace their movement with a short dim of the element (no travel, no scaling);
+ * `hold-fill` still shows its progress (it is information, not decoration) and `swipe-dismiss` / `pull-stretch`
+ * follow the finger but come back without flying or bouncing.
+ */
+
+declare const ACTIONS_FX: EffectDefinition[];
+/** Groups for docs and the demo page. */
+declare const ACTIONS_GROUPS: Record<string, string[]>;
+/** What each action effect is made with: all of them are `css` (Web Animations and styled layers, no canvas or shader). */
+declare const ACTIONS_TECH: Record<string, 'css'>;
+/** Register the forty action effects (idempotent). */
+declare function registerActionsPack(): void;
+
 interface GenFrame {
     ctx: CanvasRenderingContext2D;
     /** CSS-pixel size of the canvas. */
@@ -1092,5 +1119,5 @@ declare function effectPlugins(): MotionPlugin[];
 /** Register plugins (each once); returns the names of their effects (9.9). */
 declare function usePlugins(...plugins: MotionPlugin[]): string[];
 
-export { AI_FX, AURA_FX, AURA_TECH, CAMERA_MOVES, CHART_FX, CINEMA_FX, CYBER_FX, DEFAULT_MOTION_PREFS, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, EFFECT_PACK_FORMAT, FESTIVAL_FX, FIELD_FX, FIELD_TECH, FOCUS_FX, FORM_FX, QUALITY as FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GLSL_HEAD, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MOTION_PREFS_KEY, MUSIC_FX, ORGANIC_FX, PALETTES, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, SURFACE_THEMES, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, VerletWorld, WEATHER_FX, WGSL_HEAD, applyMotionPreferences, applySurfaceTheme, arcPath, blobRadius, cameraFrame, crossDocumentTransitions, decodeFrame, definePlugin, effectPlugins, fanAngles, fieldFallback, flashCount, fpsMeter, frameSequence, qualityLevel as fxQualityLevel, glslToWgsl, isFlashSafe, loadEffectPack, loadMotionPreferences, lottieToKeyframes, lottieToSvg, meshGradient, musicSample, offscreenRender, orientationToTilt, packManifest, pageTransition, paperRandom, parseFigure, pinchAngle, pinchScale, pixelSteps, pointsToPath, register3dPack, registerAiPack, registerAllPlugins, registerAuraPack, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, riveInputs, roughLine, routeLength, runInWorker, samplePath, scrollProgress, scrubVideo, seededRandom, shaderBackground, shakeFrames, skyAt, sparkVectors, splitChars, splitWords, supportsWebGL2, supportsWebGPU, syntheticSample, throwPath, trackPointer, usePlugins, validateManifest, vestibularSafe, webgpuBackground, wgslModule, xrSupport, yawToOffset };
+export { ACTIONS_FX, ACTIONS_GROUPS, ACTIONS_TECH, AI_FX, AURA_FX, AURA_TECH, CAMERA_MOVES, CHART_FX, CINEMA_FX, CYBER_FX, DEFAULT_MOTION_PREFS, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, EFFECT_PACK_FORMAT, FESTIVAL_FX, FIELD_FX, FIELD_TECH, FOCUS_FX, FORM_FX, QUALITY as FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GLSL_HEAD, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MOTION_PREFS_KEY, MUSIC_FX, ORGANIC_FX, PALETTES, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, SURFACE_THEMES, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, VerletWorld, WEATHER_FX, WGSL_HEAD, applyMotionPreferences, applySurfaceTheme, arcPath, blobRadius, cameraFrame, crossDocumentTransitions, decodeFrame, definePlugin, effectPlugins, fanAngles, fieldFallback, flashCount, fpsMeter, frameSequence, qualityLevel as fxQualityLevel, glslToWgsl, isFlashSafe, loadEffectPack, loadMotionPreferences, lottieToKeyframes, lottieToSvg, meshGradient, musicSample, offscreenRender, orientationToTilt, packManifest, pageTransition, paperRandom, parseFigure, pinchAngle, pinchScale, pixelSteps, pointsToPath, register3dPack, registerActionsPack, registerAiPack, registerAllPlugins, registerAuraPack, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, riveInputs, roughLine, routeLength, runInWorker, samplePath, scrollProgress, scrubVideo, seededRandom, shaderBackground, shakeFrames, skyAt, sparkVectors, splitChars, splitWords, supportsWebGL2, supportsWebGPU, syntheticSample, throwPath, trackPointer, usePlugins, validateManifest, vestibularSafe, webgpuBackground, wgslModule, xrSupport, yawToOffset };
 export type { EffectPackManifest, Quality as FxQuality, MotionPlugin, ShaderSpec };

@@ -15,4 +15,4 @@ function registerPointerShadow() {
 exports.effect = effect;
 exports.register = registerPointerShadow;
 exports.registerPointerShadow = registerPointerShadow;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/pointer-shadow.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/pointer-shadow.cjs.map

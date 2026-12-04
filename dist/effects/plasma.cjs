@@ -15,4 +15,4 @@ function registerPlasma() {
 exports.effect = effect;
 exports.register = registerPlasma;
 exports.registerPlasma = registerPlasma;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/plasma.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/plasma.cjs.map
