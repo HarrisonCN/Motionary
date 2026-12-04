@@ -14,7 +14,7 @@ test('17.28 shape & studio parts, field effects and scroll presets work on the d
   };
 
   // squircle: a new smoothing redraws the outline and reports it
-  await expect(page.locator('#sq .usa-sq-fill')).toHaveAttribute('d', /^M/, { timeout: 15000 });
+  await expect(page.locator('#sq .usa-sq-fill').first()).toHaveAttribute('d', /^M/, { timeout: 15000 });
   await page.getByRole('button', { name: '最平滑', exact: true }).click();
   await expect(logOf('sq')).toHaveText(/^半径 [\d.]+px，平滑 1，\d+×\d+$/, { timeout: 5000 });
 
@@ -51,9 +51,9 @@ test('17.28 shape & studio parts, field effects and scroll presets work on the d
   await expect(page.locator('[data-fx="caustics"] .tech')).toHaveText('shader');
   await expect(page.locator('[data-fx="moire-field"] .tech')).toHaveText('css');
   await expect(page.locator('[data-fx="caustics"] [data-fallback]')).toHaveText(/（这台设备上正在用 (CSS 后备|WebGL2 着色器)）/, { timeout: 5000 });
-  await page.getByRole('button', { name: 'shader', exact: true }).click();
+  await page.locator('[data-filter="shader"]').click();
   await expect(page.locator('article[data-fx]:visible')).toHaveCount(1);
-  await page.getByRole('button', { name: '全部', exact: true }).click();
+  await page.locator('[data-filter="all"]').click();
   await expect(page.locator('article[data-fx]:visible')).toHaveCount(6);
 
   // scroll presets: native view timelines where the engine has them, the js engine elsewhere or when asked
