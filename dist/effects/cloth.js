@@ -11,4 +11,4 @@ function registerCloth() {
 }
 
 export { effect, registerCloth as register, registerCloth };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/cloth.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/cloth.js.map

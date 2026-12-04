@@ -5,7 +5,7 @@ var components_scrollPresets = require('./scroll-presets.cjs');
 /**
  * motionary/scroll-presets/bindings (17.28) — the scroll presets in each framework's own idiom: a React hook, a Vue
  * directive and composable, a Svelte action, a Solid directive, a Lit reactive controller and an Angular-friendly
- * attach function. None of them imports a framework (React and Vue are passed in, the others need nothing), so this
+* attach function, plus (17.29) an Alpine.js plugin and a Stimulus controller. None of them imports a framework (React and Vue are passed in, the others need nothing), so this
  * entry adds no dependency, is safe to import during server rendering (nothing runs until an element is mounted in
  * the browser), and keeps only what you use after tree-shaking.
  *
@@ -201,14 +201,81 @@ class ScrollPresetController {
             this.a?.update(this.preset, this.options);
     }
 }
+/**
+ * Alpine.js plugin (no `alpinejs` import): `Alpine.plugin(scrollPresetAlpine)` adds `x-scroll-preset`. The expression
+ * is the preset name or a binding object and is reactive: change it and the preset restarts (only when it really
+ * changed); the preset goes away with the element. `x-scroll-preset.once` keeps what has been revealed.
+ *
+ * ```html
+ * <section x-data="{ p: 'zigzag-in' }" x-scroll-preset="{ preset: p, stagger: .1 }">…</section>
+ * ```
+ */
+function scrollPresetAlpine(Alpine) {
+    Alpine.directive('scroll-preset', (el, { expression, modifiers }, { evaluateLater, effect, cleanup }) => {
+        const a = attachScrollPreset(el, null);
+        const read = expression ? evaluateLater(expression) : (cb) => cb(null);
+        const once = modifiers.includes('once');
+        effect(() => read((v) => {
+            const b = toBinding(v);
+            a.update(b && once ? { ...b, once: true } : b);
+        }));
+        cleanup(() => a.destroy());
+    });
+}
+/**
+ * Stimulus controller (no `@hotwired/stimulus` import): pass Stimulus's `Controller` class and register the result.
+ * Values: `preset` (name) and `options` (JSON object). Connecting starts the preset, a value change restarts it,
+ * disconnecting (Turbo page swaps included) removes it.
+ *
+ * ```js
+ * import { Application, Controller } from '@hotwired/stimulus';
+ * application.register('scroll-preset', createScrollPresetStimulus(Controller));
+ * // <section data-controller="scroll-preset" data-scroll-preset-preset-value="row-sweep"
+ * //          data-scroll-preset-options-value='{"stagger":0.12}'>…</section>
+ * ```
+ */
+function createScrollPresetStimulus(Controller) {
+    var _a;
+    return _a = class ScrollPresetStimulus extends Controller {
+            constructor() {
+                super(...arguments);
+                /** The attached preset while connected (public only so the generated class type can be declared). */
+                this.attached = null;
+            }
+            connect() {
+                this.attached = attachScrollPreset(this.element, this.presetValue || null, this.optionsValue);
+            }
+            disconnect() {
+                this.attached?.destroy();
+                this.attached = null;
+            }
+            presetValueChanged() {
+                this.attached?.update(this.presetValue || null, this.optionsValue);
+            }
+            optionsValueChanged() {
+                this.attached?.update(this.presetValue || null, this.optionsValue);
+            }
+            /** The live handle (`engine`, `progress`, `refresh()`), for actions such as `refresh` after a layout change. */
+            get handle() {
+                return this.attached?.handle ?? null;
+            }
+            refresh() {
+                this.attached?.refresh();
+            }
+        },
+        _a.values = { preset: String, options: Object },
+        _a;
+}
 
 exports.ScrollPresetController = ScrollPresetController;
 exports.attachScrollPreset = attachScrollPreset;
 exports.bindingKey = bindingKey;
 exports.createScrollPresetHook = createScrollPresetHook;
+exports.createScrollPresetStimulus = createScrollPresetStimulus;
 exports.scrollPresetAction = scrollPresetAction;
+exports.scrollPresetAlpine = scrollPresetAlpine;
 exports.scrollPresetDirective = scrollPresetDirective;
 exports.toBinding = toBinding;
 exports.useScrollPresetVue = useScrollPresetVue;
 exports.vScrollPreset = vScrollPreset;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/scroll-bindings.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/scroll-bindings.cjs.map

@@ -20,4 +20,4 @@ function defineCenterBars(tag = 'usa-center-bars') {
 }
 
 exports.defineCenterBars = defineCenterBars;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/center-bars.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/center-bars.cjs.map

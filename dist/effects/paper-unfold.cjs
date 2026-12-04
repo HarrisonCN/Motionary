@@ -15,4 +15,4 @@ function registerPaperUnfold() {
 exports.effect = effect;
 exports.register = registerPaperUnfold;
 exports.registerPaperUnfold = registerPaperUnfold;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/paper-unfold.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/paper-unfold.cjs.map

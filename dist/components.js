@@ -1,7 +1,7 @@
 import { defineRevealComponents } from './components/reveal.js';
 export { REVEAL_EFFECTS, defineReveal, defineScrollProgress, defineScrolly, defineStagger, readScrollProgress, revealKeyframes } from './components/reveal.js';
 import { defineTextComponents } from './components/text.js';
-export { JOINING_SCRIPT, defineCounter, defineGlitch, defineGradientText, defineHandwriting, defineScramble, defineScrollHighlight, defineShimmerText, defineSplitText, defineTextRotate, defineTypewriter, defineWaveText, easeOutExpo, graphemes, scrambleFrame, splitOrder, splitText, splitTimeline, splitWords } from './components/text.js';
+export { defineCounter, defineGlitch, defineGradientText, defineHandwriting, defineScramble, defineScrollHighlight, defineShimmerText, defineSplitText, defineTextRotate, defineTypewriter, defineWaveText, easeOutExpo, scrambleFrame } from './components/text.js';
 import { defineInteractionComponents } from './components/interaction.js';
 export { defineMagnetic, definePress, defineRipple, defineSpotlight, defineTilt } from './components/interaction.js';
 import { defineFeedbackComponents } from './components/feedback.js';
@@ -48,6 +48,7 @@ export { BRIDGE_PROTOCOL_VERSION, applyNativeSettings, connectNativeShell, detec
 export { C as COMPONENT_CATEGORIES } from './chunks/index-tags-CfIDDCLe.js';
 export { B as BUILTIN_EFFECTS } from './chunks/builtins-DS_t58ho.js';
 export { EFFECT_KINDS, EFFECT_TRIGGERS, bindEffect, getEffect, hasEffect, listEffects, playEffect, registerEffect, registerEffects } from './chunks/registry-Cpusfm3q.js';
+export { J as JOINING_SCRIPT, g as graphemes, s as splitOrder, a as splitText, b as splitTimeline, w as splitWords } from './chunks/split-BuAVrwT-.js';
 export { M as MICRO_BEHAVIORS, a as MICRO_FEEDBACK, b as applyMicro, f as feedback, m as micro, c as microOf, d as microTransform, p as parseMicro, r as readFeel, e as readSpeed } from './chunks/micro-Cyx7zFOA.js';
 export { M as MICRO_FEELS, a as MICRO_SPRINGS, c as createSpringGroup, m as microEasing, b as microSpring, s as settleTime, d as springFeel, e as springFromFeel, f as springSolution } from './chunks/spring-solver-wgpAIqjf.js';
 export { S as SPRING_PRESETS, c as createSpring, l as linearEasing, p as projectInertia, r as resolveSpring, a as rubberBand, s as snapTo, b as spring, d as springEasing, e as springSamples, f as stepSpring, g as supportsLinearEasing } from './chunks/spring-COip3Tcg.js';
@@ -111,4 +112,4 @@ function defineComponents(categories) {
 }
 
 export { adoptVariants, defineBackgroundComponents, defineCardComponents, defineClickComponents, defineComponents, defineDepthComponents, defineFeedbackComponents, defineFxComponents, defineGestureComponents, defineInteractionComponents, defineLayoutComponents, definePacksComponents, definePageComponents, definePhysicsComponents, defineRevealComponents, defineSvgComponents, defineTextComponents, defineTimelineComponents, defineTransitionComponents, defineUiComponents, defineWebglComponents };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components.js.map

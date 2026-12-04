@@ -306,4 +306,4 @@ function definePinchStage(tag = 'usa-pinch-stage') {
 }
 
 export { definePinchStage };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/pinch-stage.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/pinch-stage.js.map

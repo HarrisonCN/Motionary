@@ -9,6 +9,9 @@ export const LAYER_ALIASES = {
   'fx/field': 'components/fx-field',
   'scroll-presets': 'components/scroll-presets',
   'scroll-presets/bindings': 'components/scroll-bindings',
+  // 17.29: Aura shaders and the narrative scroll presets
+  'fx/aura': 'components/fx-aura',
+  'scroll-presets/narrative': 'components/scroll-narrative',
   'tooling/ai': 'components/ai',
   'tooling/design': 'components/design',
   'tooling/manifest.json': 'manifest.json',

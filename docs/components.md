@@ -17,7 +17,7 @@ Live gallery: <https://harrisoncn.github.io/Motionary/showcase/components.html>
 | **All public components** | **495** | Every `<usa-*>` element in the manifest (`motionary/tooling/manifest.json`, `/components.json`). Each has a contract (`npm run check:contract`), a docs page and a gzip budget. |
 | **Core components** | **91** | Elements registered by `motionary/components` (`defineComponents()`, CDN `components.umd.js`), imported by category (`motionary/components/<category>`). |
 | Widgets | 404 | Elements with their own entry point `motionary/widgets/<name>`. 401 of them are also in the no-build `widgets.umd.js`; 3 (`<usa-dotlottie>`, `<usa-gl-model>`, `<usa-snap-carousel>`) load only from their own ES module entry. |
-| Effects | 165 | Effects with their own entry point `motionary/effects/<name>` (not elements, not in the counts above). |
+| Effects | 181 | Effects with their own entry point `motionary/effects/<name>` (not elements, not in the counts above). |
 | Runtime modules | 21 + core | `motionary/runtime/<module>`; plus 3 official runtimes as optional peer dependencies. |
 
 Core + widgets = all public components (91 + 404 = 495). "Core" is about how an element is registered, not about its quality or stability: every public component is held to the same contract.

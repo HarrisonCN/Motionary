@@ -41,6 +41,7 @@ import { HOVER_FX, registerHoverPack } from './hover';
 import { MATTER_FX, registerMatterPack } from './matter';
 import { DRAW_FX, registerDrawPack } from './draw';
 import { FIELD_FX, FIELD_TECH, registerFieldPack, QUALITY, QUALITY_LEVELS, qualityLevel, type Quality } from './field';
+import { AURA_FX, AURA_TECH, registerAuraPack } from './aura';
 import { registerEffects } from '../fx/registry';
 
 export { GPU_FX, registerGpuPack, TEXT3_FX, registerTextPack, splitChars };
@@ -109,6 +110,7 @@ export { PERF3_FX, registerPerf3Pack, runInWorker, offscreenRender, fpsMeter };
 export { HOVER_FX, registerHoverPack };
 export { MATTER_FX, registerMatterPack };
 export { DRAW_FX, registerDrawPack };
+export { AURA_FX, AURA_TECH, registerAuraPack };
 export { FIELD_FX, FIELD_TECH, registerFieldPack, QUALITY as FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, qualityLevel as fxQualityLevel, type Quality as FxQuality };
 
 /** The 6.x effect packs by name. */
@@ -148,6 +150,7 @@ export const EFFECT_PACKS: Record<string, EffectDefinition[]> = {
   matter: MATTER_FX,
   draw: DRAW_FX,
   field: FIELD_FX,
+  aura: AURA_FX,
 };
 
 /** Register every built-in effect pack — each one is a plugin (9.9; idempotent). */
@@ -184,7 +187,7 @@ export function registerAllPlugins(): void {
   registerSafePack();
   registerPerf3Pack();
   registerHoverPack();
-  registerMatterPack(); registerDrawPack(); registerFieldPack();
+  registerMatterPack(); registerDrawPack(); registerFieldPack(); registerAuraPack();
 }
 
 const PACK_SOURCES = EFFECT_PACKS;

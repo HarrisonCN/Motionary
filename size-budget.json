@@ -3835,5 +3835,100 @@
     "name": "import 'motionary/scroll-presets/bindings' (17.28; report only)",
     "import": "export * from 'pkg/scroll-presets/bindings';",
     "limit": 0
+  },
+  {
+    "name": "dist/components/fx-aura.js (17.29; report only)",
+    "file": "dist/components/fx-aura.js",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/fx/aura' (17.29; report only)",
+    "import": "export * from 'pkg/fx/aura';",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/scroll-presets/narrative' (17.29; report only)",
+    "import": "export * from 'pkg/scroll-presets/narrative';",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/plasma' (per-entry, fixed)",
+    "import": "import { registerPlasma } from 'pkg/effects/plasma'; console.log(registerPlasma);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/glitter-glint' (per-entry, fixed)",
+    "import": "import { registerGlitterGlint } from 'pkg/effects/glitter-glint'; console.log(registerGlitterGlint);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/stone-veins' (per-entry, fixed)",
+    "import": "import { registerStoneVeins } from 'pkg/effects/stone-veins'; console.log(registerStoneVeins);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/ripple-pool' (per-entry, fixed)",
+    "import": "import { registerRipplePool } from 'pkg/effects/ripple-pool'; console.log(registerRipplePool);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/kinetic-dots' (per-entry, fixed)",
+    "import": "import { registerKineticDots } from 'pkg/effects/kinetic-dots'; console.log(registerKineticDots);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/sdf-morph' (per-entry, fixed)",
+    "import": "import { registerSdfMorph } from 'pkg/effects/sdf-morph'; console.log(registerSdfMorph);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/light-leaks' (per-entry, fixed)",
+    "import": "import { registerLightLeaks } from 'pkg/effects/light-leaks'; console.log(registerLightLeaks);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/ocean-swell' (per-entry, fixed)",
+    "import": "import { registerOceanSwell } from 'pkg/effects/ocean-swell'; console.log(registerOceanSwell);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/grid-tunnel' (per-entry, fixed)",
+    "import": "import { registerGridTunnel } from 'pkg/effects/grid-tunnel'; console.log(registerGridTunnel);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/silk-folds' (per-entry, fixed)",
+    "import": "import { registerSilkFolds } from 'pkg/effects/silk-folds'; console.log(registerSilkFolds);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/woven-sheen' (per-entry, fixed)",
+    "import": "import { registerWovenSheen } from 'pkg/effects/woven-sheen'; console.log(registerWovenSheen);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/hex-pulse' (per-entry, fixed)",
+    "import": "import { registerHexPulse } from 'pkg/effects/hex-pulse'; console.log(registerHexPulse);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/cloud-sky' (per-entry, fixed)",
+    "import": "import { registerCloudSky } from 'pkg/effects/cloud-sky'; console.log(registerCloudSky);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/nebula' (per-entry, fixed)",
+    "import": "import { registerNebula } from 'pkg/effects/nebula'; console.log(registerNebula);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/prism-bands' (per-entry, fixed)",
+    "import": "import { registerPrismBands } from 'pkg/effects/prism-bands'; console.log(registerPrismBands);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/effects/terrain-flight' (per-entry, fixed)",
+    "import": "import { registerTerrainFlight } from 'pkg/effects/terrain-flight'; console.log(registerTerrainFlight);",
+    "limit": 0
   }
 ]

@@ -427,7 +427,7 @@ describe('home page collections', () => {
   it('puts the release pages on the home page as tabs and keeps every page as a deep link', async () => {
     expect(html).toContain('id="collections"');
     expect(html).toContain('<script type="module" src="./home-collections.js"></script>');
-    for (const page of ['shape-studio', 'spatial-material', 'retro-gadgets', 'desk-toys', 'yuidot', 'guanmo-more', 'guanmo', 'inspired', 'force', 'snap', 'fling', 'damped', 'springs', 'micro', 'toolkit', 'icons', 'studio', 'parts', 'blocks', 'looks', 'kit', 'moments', 'instruments', 'forms', 'matter', 'activity', 'luminous', 'styles'])
+    for (const page of ['narrative-light', 'shape-studio', 'spatial-material', 'retro-gadgets', 'desk-toys', 'yuidot', 'guanmo-more', 'guanmo', 'inspired', 'force', 'snap', 'fling', 'damped', 'springs', 'micro', 'toolkit', 'icons', 'studio', 'parts', 'blocks', 'looks', 'kit', 'moments', 'instruments', 'forms', 'matter', 'activity', 'luminous', 'styles'])
       expect(html, page).toContain(`href="./${page}.html"`);
     expect(html).not.toContain('position:fixed');
     const { COLLECTIONS } = await import('../showcase/home-collections.js');

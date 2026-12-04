@@ -56,4 +56,4 @@ function defineShortcut(tag = 'usa-shortcut') {
 }
 
 export { defineShortcut };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/shortcut.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/shortcut.js.map

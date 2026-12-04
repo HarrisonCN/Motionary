@@ -6729,5 +6729,149 @@
   "pack": "field",
   "register": "registerSurfaceDent",
   "module": "components/fx2/field"
+ },
+ {
+  "kind": "effect",
+  "name": "plasma",
+  "entry": "motionary/effects/plasma",
+  "src": "src/entries/effects/plasma.ts",
+  "pack": "aura",
+  "register": "registerPlasma",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "glitter-glint",
+  "entry": "motionary/effects/glitter-glint",
+  "src": "src/entries/effects/glitter-glint.ts",
+  "pack": "aura",
+  "register": "registerGlitterGlint",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "stone-veins",
+  "entry": "motionary/effects/stone-veins",
+  "src": "src/entries/effects/stone-veins.ts",
+  "pack": "aura",
+  "register": "registerStoneVeins",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "ripple-pool",
+  "entry": "motionary/effects/ripple-pool",
+  "src": "src/entries/effects/ripple-pool.ts",
+  "pack": "aura",
+  "register": "registerRipplePool",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "kinetic-dots",
+  "entry": "motionary/effects/kinetic-dots",
+  "src": "src/entries/effects/kinetic-dots.ts",
+  "pack": "aura",
+  "register": "registerKineticDots",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "sdf-morph",
+  "entry": "motionary/effects/sdf-morph",
+  "src": "src/entries/effects/sdf-morph.ts",
+  "pack": "aura",
+  "register": "registerSdfMorph",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "light-leaks",
+  "entry": "motionary/effects/light-leaks",
+  "src": "src/entries/effects/light-leaks.ts",
+  "pack": "aura",
+  "register": "registerLightLeaks",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "ocean-swell",
+  "entry": "motionary/effects/ocean-swell",
+  "src": "src/entries/effects/ocean-swell.ts",
+  "pack": "aura",
+  "register": "registerOceanSwell",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "grid-tunnel",
+  "entry": "motionary/effects/grid-tunnel",
+  "src": "src/entries/effects/grid-tunnel.ts",
+  "pack": "aura",
+  "register": "registerGridTunnel",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "silk-folds",
+  "entry": "motionary/effects/silk-folds",
+  "src": "src/entries/effects/silk-folds.ts",
+  "pack": "aura",
+  "register": "registerSilkFolds",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "woven-sheen",
+  "entry": "motionary/effects/woven-sheen",
+  "src": "src/entries/effects/woven-sheen.ts",
+  "pack": "aura",
+  "register": "registerWovenSheen",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "hex-pulse",
+  "entry": "motionary/effects/hex-pulse",
+  "src": "src/entries/effects/hex-pulse.ts",
+  "pack": "aura",
+  "register": "registerHexPulse",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "cloud-sky",
+  "entry": "motionary/effects/cloud-sky",
+  "src": "src/entries/effects/cloud-sky.ts",
+  "pack": "aura",
+  "register": "registerCloudSky",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "nebula",
+  "entry": "motionary/effects/nebula",
+  "src": "src/entries/effects/nebula.ts",
+  "pack": "aura",
+  "register": "registerNebula",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "prism-bands",
+  "entry": "motionary/effects/prism-bands",
+  "src": "src/entries/effects/prism-bands.ts",
+  "pack": "aura",
+  "register": "registerPrismBands",
+  "module": "components/fx2/aura"
+ },
+ {
+  "kind": "effect",
+  "name": "terrain-flight",
+  "entry": "motionary/effects/terrain-flight",
+  "src": "src/entries/effects/terrain-flight.ts",
+  "pack": "aura",
+  "register": "registerTerrainFlight",
+  "module": "components/fx2/aura"
  }
 ]

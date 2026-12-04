@@ -11,4 +11,4 @@ function registerWatercolor() {
 }
 
 export { effect, registerWatercolor as register, registerWatercolor };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/watercolor.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/watercolor.js.map

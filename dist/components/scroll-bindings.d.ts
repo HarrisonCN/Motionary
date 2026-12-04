@@ -51,7 +51,7 @@ type ScrollPresetName = 'rise-stagger' | 'tilt-in' | 'blur-focus' | 'mask-wipe' 
 /**
  * motionary/scroll-presets/bindings (17.28) — the scroll presets in each framework's own idiom: a React hook, a Vue
  * directive and composable, a Svelte action, a Solid directive, a Lit reactive controller and an Angular-friendly
- * attach function. None of them imports a framework (React and Vue are passed in, the others need nothing), so this
+* attach function, plus (17.29) an Alpine.js plugin and a Stimulus controller. None of them imports a framework (React and Vue are passed in, the others need nothing), so this
  * entry adds no dependency, is safe to import during server rendering (nothing runs until an element is mounted in
  * the browser), and keeps only what you use after tree-shaking.
  *
@@ -190,6 +190,63 @@ declare class ScrollPresetController {
     hostDisconnected(): void;
     private sync;
 }
+interface AlpineLike {
+    directive(name: string, fn: (el: Element, d: {
+        expression: string;
+        modifiers: string[];
+    }, u: {
+        evaluateLater: (exp: string) => (cb: (v: unknown) => void) => void;
+        effect: (fn: () => void) => void;
+        cleanup: (fn: () => void) => void;
+    }) => void): unknown;
+}
+/**
+ * Alpine.js plugin (no `alpinejs` import): `Alpine.plugin(scrollPresetAlpine)` adds `x-scroll-preset`. The expression
+ * is the preset name or a binding object and is reactive: change it and the preset restarts (only when it really
+ * changed); the preset goes away with the element. `x-scroll-preset.once` keeps what has been revealed.
+ *
+ * ```html
+ * <section x-data="{ p: 'zigzag-in' }" x-scroll-preset="{ preset: p, stagger: .1 }">…</section>
+ * ```
+ */
+declare function scrollPresetAlpine(Alpine: AlpineLike): void;
+interface StimulusControllerClass {
+    new (...args: any[]): {
+        readonly element: Element;
+    };
+}
+/**
+ * Stimulus controller (no `@hotwired/stimulus` import): pass Stimulus's `Controller` class and register the result.
+ * Values: `preset` (name) and `options` (JSON object). Connecting starts the preset, a value change restarts it,
+ * disconnecting (Turbo page swaps included) removes it.
+ *
+ * ```js
+ * import { Application, Controller } from '@hotwired/stimulus';
+ * application.register('scroll-preset', createScrollPresetStimulus(Controller));
+ * // <section data-controller="scroll-preset" data-scroll-preset-preset-value="row-sweep"
+ * //          data-scroll-preset-options-value='{"stagger":0.12}'>…</section>
+ * ```
+ */
+declare function createScrollPresetStimulus<C extends StimulusControllerClass>(Controller: C): {
+    new (...args: any[]): {
+        presetValue: string;
+        optionsValue: ScrollPresetOptions;
+        /** The attached preset while connected (public only so the generated class type can be declared). */
+        attached: ReturnType<typeof attachScrollPreset> | null;
+        connect(): void;
+        disconnect(): void;
+        presetValueChanged(): void;
+        optionsValueChanged(): void;
+        /** The live handle (`engine`, `progress`, `refresh()`), for actions such as `refresh` after a layout change. */
+        get handle(): ScrollPresetHandle | null;
+        refresh(): void;
+        readonly element: Element;
+    };
+    values: {
+        preset: StringConstructor;
+        options: ObjectConstructor;
+    };
+} & C;
 
-export { ScrollPresetController, attachScrollPreset, bindingKey, createScrollPresetHook, scrollPresetAction, scrollPresetDirective, toBinding, useScrollPresetVue, vScrollPreset };
+export { ScrollPresetController, attachScrollPreset, bindingKey, createScrollPresetHook, createScrollPresetStimulus, scrollPresetAction, scrollPresetAlpine, scrollPresetDirective, toBinding, useScrollPresetVue, vScrollPreset };
 export type { ScrollPresetBinding, ScrollPresetHandle, ScrollPresetName, ScrollPresetOptions };

@@ -11,4 +11,4 @@ function registerFocusBrackets() {
 }
 
 export { effect, registerFocusBrackets as register, registerFocusBrackets };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/focus-brackets.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/focus-brackets.js.map

@@ -421,7 +421,7 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-gl-model>` | `motionary/widgets/gl-model` | `defineGlModel()` |
 | `<usa-dotlottie>` | `motionary/widgets/dotlottie` | `defineDotLottie()` |
 
-## Effects (165)
+## Effects (181)
 
 | Effect | Import | Register | Pack |
 |---|---|---|---|
@@ -590,3 +590,19 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `chromatic-split` | `motionary/effects/chromatic-split` | `registerChromaticSplit()` | field |
 | `directional-hover` | `motionary/effects/directional-hover` | `registerDirectionalHover()` | field |
 | `surface-dent` | `motionary/effects/surface-dent` | `registerSurfaceDent()` | field |
+| `plasma` | `motionary/effects/plasma` | `registerPlasma()` | aura |
+| `glitter-glint` | `motionary/effects/glitter-glint` | `registerGlitterGlint()` | aura |
+| `stone-veins` | `motionary/effects/stone-veins` | `registerStoneVeins()` | aura |
+| `ripple-pool` | `motionary/effects/ripple-pool` | `registerRipplePool()` | aura |
+| `kinetic-dots` | `motionary/effects/kinetic-dots` | `registerKineticDots()` | aura |
+| `sdf-morph` | `motionary/effects/sdf-morph` | `registerSdfMorph()` | aura |
+| `light-leaks` | `motionary/effects/light-leaks` | `registerLightLeaks()` | aura |
+| `ocean-swell` | `motionary/effects/ocean-swell` | `registerOceanSwell()` | aura |
+| `grid-tunnel` | `motionary/effects/grid-tunnel` | `registerGridTunnel()` | aura |
+| `silk-folds` | `motionary/effects/silk-folds` | `registerSilkFolds()` | aura |
+| `woven-sheen` | `motionary/effects/woven-sheen` | `registerWovenSheen()` | aura |
+| `hex-pulse` | `motionary/effects/hex-pulse` | `registerHexPulse()` | aura |
+| `cloud-sky` | `motionary/effects/cloud-sky` | `registerCloudSky()` | aura |
+| `nebula` | `motionary/effects/nebula` | `registerNebula()` | aura |
+| `prism-bands` | `motionary/effects/prism-bands` | `registerPrismBands()` | aura |
+| `terrain-flight` | `motionary/effects/terrain-flight` | `registerTerrainFlight()` | aura |

@@ -229,4 +229,4 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
 }
 
 export { defineSoftbodyPanel };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/softbody-panel.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/softbody-panel.js.map

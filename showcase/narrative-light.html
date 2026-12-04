@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>叙事与光 · Motionary</title>
+  <meta name="description" content="Motionary 17.29：41 个叙事滚动预设（文字、网格、版式、SVG 图表、3D、图片），16 个真正的 WebGL2 着色器背景（每个都有标明的 CSS 后备），以及 Alpine 与 Stimulus 的绑定。">
+  <style>
+    * {box-sizing:border-box}
+    [hidden] {display:none !important}
+    :root {font-family:system-ui,-apple-system,"PingFang SC",sans-serif; color:#1d1d1f; background:#f5f5f7; --line:#d9d9de; --card:#fff; --muted:#6e6e73; --accent:#0066cc; --soft:#ececf0}
+    body {margin:0}
+    main,nav.top,footer {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.85rem}
+    a {color:var(--accent); text-underline-offset:.25em}
+    .intro {padding:clamp(48px,9vw,104px) 0 28px}
+    h1,h2,h3,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,80px)/1.03 inherit; letter-spacing:-.04em}
+    h2 {font-size:clamp(24px,3vw,32px); font-weight:600; letter-spacing:-.02em; margin:72px 0 6px}
+    h2 + p {margin-bottom:22px}
+    h3 {font-size:1rem; font-weight:600}
+    p {max-width:44em; line-height:1.65; color:var(--muted)}
+    .intro p {margin-top:20px; font-size:1.05rem}
+    .toc {display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+    .toc a {padding:6px 14px; border-radius:999px; background:var(--card); text-decoration:none; font-size:.86rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px}
+    article {display:grid; align-content:start; gap:14px; padding:24px; border-radius:22px; background:var(--card); min-width:0}
+    .row {display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+    .row button,.row select {padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; font:inherit; font-size:.84rem; cursor:pointer}
+    .row button[aria-pressed="true"] {background:#1d1d1f; color:#fff; border-color:#1d1d1f}
+    label {display:inline-flex; gap:8px; align-items:center; font-size:.84rem; color:var(--muted)}
+    input[type=range] {width:120px}
+    button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+    .tech {display:inline-block; padding:2px 9px; border-radius:999px; font:600 11px ui-monospace,monospace; letter-spacing:.02em; background:#e4f0ff; color:#0050a0}
+    .panel {position:sticky; top:12px; z-index:5; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:12px 16px; margin-bottom:18px; border-radius:16px; background:rgba(245,245,247,.92); border:1px solid var(--line); backdrop-filter:saturate(1.2)}
+    .panel output {font:12px ui-monospace,monospace; color:var(--muted)}
+    /* aura stage */
+    .aura {display:grid; gap:16px; padding:24px; border-radius:26px; background:var(--card)}
+    .aura .fx {position:relative; display:grid; place-items:center; min-height:clamp(260px,42vw,420px); border-radius:20px; background:#101014; color:#fff; overflow:hidden; touch-action:none; user-select:none; font:600 clamp(22px,3.4vw,34px)/1.2 inherit; letter-spacing:-.02em; text-align:center; padding:24px; cursor:crosshair}
+    .aura .fx small {display:block; margin-top:8px; font:400 .82rem/1.5 inherit; letter-spacing:0; opacity:.8}
+    .aura .meta {display:flex; flex-wrap:wrap; gap:8px 14px; align-items:baseline}
+    .aura .meta output {font:12px ui-monospace,monospace; color:var(--muted)}
+    .aura .picks {display:flex; flex-wrap:wrap; gap:6px}
+    .aura .picks button {padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:inherit; font:inherit; font-size:.8rem; cursor:pointer}
+    .aura .picks button[aria-pressed="true"] {background:#1d1d1f; color:#fff; border-color:#1d1d1f}
+    /* scroll demos */
+    .group-title {margin:48px 0 14px; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+    .scroll-demo {padding:28px; border-radius:22px; background:var(--card); margin-bottom:16px; overflow:hidden}
+    .scroll-demo header {display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-bottom:18px}
+    .scroll-demo header code {font-size:.78rem; color:var(--muted)}
+    .prose {font-size:clamp(20px,2.6vw,30px); line-height:1.45; color:#1d1d1f; max-width:30em; letter-spacing:-.01em}
+    .display {font:700 clamp(40px,8vw,96px)/1 inherit; letter-spacing:-.04em; color:#1d1d1f; margin:0; max-width:none}
+    .outline {color:#1d1d1f; -webkit-text-stroke:1.5px currentColor}
+    mark {background:none; color:inherit}
+    .cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px}
+    .cards > div {min-height:96px; border-radius:16px; background:linear-gradient(140deg,#e8ecff,#f6e9ff); display:grid; place-items:center; font-weight:600; color:#3a3a4a}
+    .tiles {display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+    .tiles > div {aspect-ratio:1; border-radius:12px; background:#dfe7f5}
+    .timeline {display:grid; gap:10px; list-style:none; margin:0; padding:0}
+    .timeline li {padding:14px 18px; border-radius:14px; background:var(--soft); width:min(100%,420px)}
+    .timeline li:nth-child(even) {justify-self:end}
+    .frame {border-radius:18px; overflow:hidden; aspect-ratio:16/8}
+    .frame > img,.photo {display:block; width:100%; height:100%; object-fit:cover}
+    .pan {height:240vh; margin:-28px; }
+    .pan > .stick {position:sticky; top:0; height:100vh; display:flex; align-items:center; overflow:hidden; padding:0 28px}
+    .pan .track {display:flex; gap:16px; width:max-content}
+    .pan .track > div {width:min(70vw,420px); aspect-ratio:4/3; border-radius:20px; overflow:hidden}
+    .cols {display:grid; grid-template-columns:repeat(3,1fr); gap:12px; height:360px; overflow:hidden}
+    .cols > div {display:grid; gap:12px}
+    .cols img {width:100%; height:180px; object-fit:cover; border-radius:14px; display:block}
+    .stats {display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px}
+    .stats p {font:700 clamp(32px,5vw,56px)/1 inherit; letter-spacing:-.03em; color:#1d1d1f; margin:0}
+    .stats p small {display:block; margin-top:8px; font:400 .85rem/1.4 inherit; color:var(--muted); letter-spacing:0}
+    [data-mo-scroll-added="count-up"]::before {content:attr(data-prefix) counter(mo-count) attr(data-suffix)}
+    .reading p {margin-top:14px}
+    .solid {display:grid; place-items:center; min-height:220px; border-radius:20px; color:#fff; font:600 1.4rem inherit}
+    .cover {position:relative}
+    .cover > :first-child {position:absolute; inset:0; z-index:1; display:grid; place-items:center; background:#1d1d1f; color:#fff; font:600 1.6rem inherit}
+    svg.chart {display:block; width:100%; height:auto; color:#1d1d1f}
+    .layers {width:min(100%,360px); margin:24px auto}
+    .layers > div {height:220px; border-radius:20px; border:1px solid rgba(0,0,0,.08)}
+    .faces {width:min(100%,520px); margin:auto}
+    .faces > div {min-height:220px; border-radius:20px; display:grid; place-items:center; color:#fff; font:600 1.4rem inherit}
+    .ring-wrap {padding:40px 0 20px; display:grid; place-items:center}
+    .ring {width:200px}
+    .ring > div {width:200px; height:140px; border-radius:18px; display:grid; place-items:center; color:#fff; font-weight:600}
+    .flip-wrap {width:min(100%,380px); margin:auto}
+    .flip > div {min-height:220px; border-radius:20px; display:grid; place-items:center; padding:24px; text-align:center; font:600 1.2rem/1.4 inherit}
+    pre {margin:0; padding:16px; border-radius:14px; background:#1d1d1f; color:#f5f5f7; font:12.5px/1.6 ui-monospace,monospace; overflow:auto; max-width:100%}
+    footer {margin:72px auto 40px; font-size:.8rem; color:var(--muted)}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)} .tiles {grid-template-columns:repeat(4,1fr)} .cols {height:300px}}
+    @media (prefers-color-scheme: dark) {
+      :root {color:#f5f5f7; background:#000; --line:#2c2c30; --card:#161617; --muted:#a1a1a6; --accent:#2997ff; --soft:#232326}
+      .row button[aria-pressed="true"],.aura .picks button[aria-pressed="true"] {background:#f5f5f7; color:#000; border-color:#f5f5f7}
+      .tech {background:#0f2a48; color:#9cc9ff}
+      .cards > div {background:linear-gradient(140deg,#24283c,#30243a); color:#e6e6ef}
+      .tiles > div {background:#26303f}
+      .prose,.display,.outline,.stats p,svg.chart {color:#f5f5f7}
+      .panel {background:rgba(22,22,23,.92)}
+      .cover > :first-child {background:#f5f5f7; color:#000}
+    }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="shape-studio.html">形状与创作（17.28）</a> · <a href="components.html">组件目录 ↗</a> · <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/narrative-light-17-29.md">文档 ↗</a></span></nav>
+  <main>
+    <section class="intro">
+      <h1>叙事与光</h1>
+      <p>17.29 带来 41 个讲故事用的滚动预设和 16 个着色器背景。滚动预设只跟着滚动位置走，往回滚就倒放，从不拦截页面滚动；开启“减少动态效果”时只剩淡入或保持静止。背景全部是真正的 WebGL2 片元着色器，没有 WebGL2 时退回一层标明身份的 CSS 渐变。</p>
+      <nav class="toc" aria-label="本页目录"><a href="#aura">着色器背景</a><a href="#text">文字</a><a href="#grid">网格</a><a href="#layout">版式</a><a href="#svg">SVG 与图表</a><a href="#d3">3D</a><a href="#image">图片</a><a href="#frameworks">Alpine 与 Stimulus</a></nav>
+    </section>
+
+    <h2 id="aura">着色器背景</h2>
+    <p>一次只运行一个 WebGL 上下文：换一个背景会先关掉上一个。指针、触摸和键盘都能控制光：移动指针，或用 Tab 聚焦到画面上，光会移过来；回车或空格在 ripple-pool 和 hex-pulse 上落一圈波纹。离开屏幕或切走标签页时停止绘制。</p>
+    <section class="aura" aria-label="着色器背景">
+      <div class="picks" role="group" aria-label="选择背景" id="aura-picks"></div>
+      <div class="fx" id="aura-stage" tabindex="0" role="img" aria-label="着色器背景预览"><span><span id="aura-title">plasma</span><small>移动指针或按回车</small></span></div>
+      <div class="meta"><h3 id="aura-name">plasma</h3><span class="tech">shader</span><output id="aura-backend"></output></div>
+      <p id="aura-desc"></p>
+      <div class="row" role="group" aria-label="背景参数">
+        <label>画质 <select id="aura-quality"><option value="auto">自动</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option><option value="ultra">超高</option></select></label>
+        <label>速度 <input type="range" id="aura-speed" min="0" max="2" step="0.1" value="1"></label>
+        <label>尺度 <input type="range" id="aura-scale" min="0.5" max="2" step="0.1" value="1"></label>
+        <label>配色 <select id="aura-colors"><option value="">默认</option><option value="#0b132b #3a86ff #8ecae6">海</option><option value="#2b0f0e #ff7b00 #ffd166">琥珀</option><option value="#0f1f14 #2d6a4f #b7e4c7">林</option></select></label>
+      </div>
+    </section>
+
+    <h2 id="presets">叙事滚动预设</h2>
+    <p>上下来回滚动看效果。面板里的参数会重新应用到下面所有演示。每个预设也可以只写 HTML 属性：<code>data-mo-scroll="word-light"</code>。</p>
+    <div class="panel" role="group" aria-label="滚动预设参数">
+      <label>强度 <input type="range" id="sp-intensity" min="0" max="2" step="0.1" value="1"></label>
+      <label>引擎 <select id="sp-engine"><option value="auto">自动</option><option value="js">JS</option></select></label>
+      <label>减少动态效果时 <select id="sp-reduced"><option value="fade">只淡入</option><option value="static">保持静止</option></select></label>
+      <output id="sp-engine-out"></output>
+    </div>
+
+    <div id="scroll-demos">
+      <p class="group-title" id="text">文字</p>
+      <section class="scroll-demo" data-preset="word-light"><header><h3>word-light</h3><code>按阅读顺序一个词一个词亮起来</code></header><p class="prose" data-target>Good motion is quiet. It tells you where something came from, where it went, and then it gets out of the way so you can read.</p></section>
+      <section class="scroll-demo" data-preset="letter-cascade"><header><h3>letter-cascade</h3><code>字母依次落到基线上</code></header><p class="display" data-target>Motionary</p></section>
+      <section class="scroll-demo" data-preset="line-unmask"><header><h3>line-unmask</h3><code>每一行从自己的遮罩里升起</code></header><p class="prose" data-target>Every line rises out of its own mask, one after another, the way the opening titles of a film are set.</p></section>
+      <section class="scroll-demo" data-preset="word-focus"><header><h3>word-focus</h3><code>像对焦一样逐词变清晰</code></header><p class="prose" data-target>Pull focus across the sentence, slowly, word by word.</p></section>
+      <section class="scroll-demo" data-preset="marker-sweep"><header><h3>marker-sweep</h3><code>重点词下面画出荧光笔</code></header><p class="prose" data-target>A good preset should be <mark>configurable</mark>, run in <em>both directions</em>, and have a <strong>quiet version</strong> for reduced motion.</p></section>
+      <section class="scroll-demo" data-preset="tracking-settle"><header><h3>tracking-settle</h3><code>字距从宽到紧</code></header><p class="display" data-target>Narrative</p></section>
+      <section class="scroll-demo" data-preset="weight-ramp"><header><h3>weight-ramp</h3><code>可变字体从细到粗</code></header><p class="display" data-target>Light to bold</p></section>
+      <section class="scroll-demo" data-preset="outline-fill"><header><h3>outline-fill</h3><code>描边字从左到右灌满颜色</code></header><p class="display outline" data-target>Fill me in</p></section>
+
+      <p class="group-title" id="grid">网格</p>
+      <section class="scroll-demo" data-preset="zigzag-in"><header><h3>zigzag-in</h3><code>左右交替进场，像时间线</code></header><ol class="timeline" data-target><li>2019 · 第一个弹簧</li><li>2021 · 组件库</li><li>2023 · 场效果</li><li>2025 · 滚动预设</li><li>2026 · 叙事与光</li></ol></section>
+      <section class="scroll-demo" data-preset="column-wave"><header><h3>column-wave</h3><code>一列一列升起</code></header><div class="tiles" data-target data-fill="20"></div></section>
+      <section class="scroll-demo" data-preset="row-sweep"><header><h3>row-sweep</h3><code>一行一行从侧面滑入</code></header><div class="tiles" data-target data-fill="20"></div></section>
+      <section class="scroll-demo" data-preset="diagonal-wave"><header><h3>diagonal-wave</h3><code>从左上到右下的斜波</code></header><div class="tiles" data-target data-fill="20"></div></section>
+      <section class="scroll-demo" data-preset="orbit-gather"><header><h3>orbit-gather</h3><code>从一圈外面聚拢</code></header><div class="cards" data-target><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div></section>
+      <section class="scroll-demo" data-preset="center-burst"><header><h3>center-burst</h3><code>从中心炸开到各自位置</code></header><div class="cards" data-target><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div></section>
+      <section class="scroll-demo" data-preset="scatter-gather"><header><h3>scatter-gather</h3><code>从散落处收拢（每次散落位置都一样）</code></header><div class="cards" data-target><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div></div></section>
+      <section class="scroll-demo" data-preset="domino-fall"><header><h3>domino-fall</h3><code>沿底边一块接一块立起来</code></header><div class="cards" data-target><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div></section>
+
+      <p class="group-title" id="layout">版式</p>
+      <section class="scroll-demo" data-preset="horizontal-pan" style="padding-block:0"><header style="padding-top:28px"><h3>horizontal-pan</h3><code>竖着滚，横着走：一排图片正好走完溢出的距离</code></header><div class="pan" data-target><div class="stick"><div class="track" data-mo-track><div><img class="photo" data-scene="0" alt="港口清晨"></div><div><img class="photo" data-scene="1" alt="码头午后"></div><div><img class="photo" data-scene="2" alt="傍晚山丘"></div><div><img class="photo" data-scene="3" alt="浅水湾"></div><div><img class="photo" data-scene="4" alt="夜色"></div><div><img class="photo" data-scene="5" alt="粉色黄昏"></div></div></div></div></section>
+      <section class="scroll-demo" data-preset="rounded-expand"><header><h3>rounded-expand</h3><code>圆角卡片展开成整幅</code></header><div class="frame" data-target><img class="photo" data-scene="1" alt="码头午后"></div></section>
+      <section class="scroll-demo" data-preset="split-columns"><header><h3>split-columns</h3><code>几列反向错开移动</code></header><div class="cols" data-target><div><img data-scene="0" alt=""><img data-scene="3" alt=""></div><div><img data-scene="1" alt=""><img data-scene="4" alt=""></div><div><img data-scene="2" alt=""><img data-scene="5" alt=""></div></div></section>
+      <section class="scroll-demo" data-preset="progress-rule" data-options='{"color":"#0066cc"}'><header><h3>progress-rule</h3><code>读到哪里，顶部的线就走到哪里</code></header><div class="reading" data-target><p>这是一篇示例文章。顶部那根细线会随着你读完这一段慢慢走满。它是吸顶的，不会挡住正文，也不拦截滚动。</p><p>开启“减少动态效果”时，它仍然显示阅读进度，因为这是信息而不是装饰：进度条只是缩放，没有位移。</p><p>颜色和吸顶位置可以用 <code>color</code>、<code>top</code> 选项设置，选项只能设置这两个属性，不能注入其他样式。</p><p>继续往下滚，线就满了。</p></div></section>
+      <section class="scroll-demo" data-preset="count-up"><header><h3>count-up</h3><code>数字从零数上去，往回滚再数下来</code></header><div class="stats" data-target><p><span data-mo-count="1000" data-mo-count-suffix="+">1000+</span><small>本轮目标条目</small></p><p><span data-mo-count="41">41</span><small>叙事滚动预设</small></p><p><span data-mo-count="16">16</span><small>着色器背景</small></p></div></section>
+      <section class="scroll-demo" data-preset="fly-through"><header><h3>fly-through</h3><code>离开时放大穿过，像飞进下一节</code></header><div class="solid" data-target style="background:#5e60ce">穿过去</div></section>
+      <section class="scroll-demo" data-preset="curtain-lift"><header><h3>curtain-lift</h3><code>第一个子元素像幕布一样升起</code></header><div class="frame cover" data-target><div>开幕</div><img class="photo" data-scene="2" alt="傍晚山丘"></div></section>
+      <section class="scroll-demo" data-preset="crossfade-sequence"><header><h3>crossfade-sequence</h3><code>叠在一起的几张图按滚动交接</code></header><div class="frame" data-target><img class="photo" data-scene="0" alt="港口清晨"><img class="photo" data-scene="2" alt="傍晚山丘"><img class="photo" data-scene="4" alt="夜色"></div></section>
+
+      <p class="group-title" id="svg">SVG 与图表</p>
+      <section class="scroll-demo" data-preset="draw-then-fill"><header><h3>draw-then-fill</h3><code>先描线，线画完再填色</code></header><div data-target><svg class="chart" viewBox="0 0 400 140" role="img" aria-label="三座山和太阳" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M10 130 L110 40 L170 90 L240 30 L390 130 Z" fill="#9db4ff"/><path d="M60 130 L150 80 L230 130 Z" fill="#6c8cff"/><circle cx="320" cy="40" r="20" fill="#ffd166"/></svg></div></section>
+      <section class="scroll-demo" data-preset="path-follow"><header><h3>path-follow</h3><code>一个点沿路线走</code></header><div data-target><svg class="chart" viewBox="0 0 400 140" role="img" aria-label="一条蜿蜒的路线" fill="none"><path d="M10 110 C 80 10, 140 10, 200 70 S 320 130, 390 30" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/><circle data-follow r="9" fill="#ff5f6d"/></svg></div></section>
+      <section class="scroll-demo" data-preset="dash-flow"><header><h3>dash-flow</h3><code>虚线沿线流动，滚得越快流得越快</code></header><div data-target><svg class="chart" viewBox="0 0 400 120" role="img" aria-label="三个节点之间的连接" fill="none" stroke="currentColor" stroke-width="2"><path d="M40 60 C 120 0, 180 0, 200 60"/><path d="M200 60 C 220 120, 300 120, 360 60"/><circle cx="40" cy="60" r="12" fill="#e8ecff"/><circle cx="200" cy="60" r="12" fill="#e8ecff"/><circle cx="360" cy="60" r="12" fill="#e8ecff"/></svg></div></section>
+      <section class="scroll-demo" data-preset="bars-grow"><header><h3>bars-grow</h3><code>柱子从基线从左到右长出来</code></header><div data-target><svg class="chart" viewBox="0 0 400 160" role="img" aria-label="六个月的柱状图"><g fill="#6c8cff"><rect x="20" y="90" width="44" height="60" rx="6"/><rect x="84" y="60" width="44" height="90" rx="6"/><rect x="148" y="75" width="44" height="75" rx="6"/><rect x="212" y="35" width="44" height="115" rx="6"/><rect x="276" y="50" width="44" height="100" rx="6"/><rect x="340" y="15" width="44" height="135" rx="6"/></g></svg></div></section>
+      <section class="scroll-demo" data-preset="donut-sweep"><header><h3>donut-sweep</h3><code>环形图各段依次转到自己的份额</code></header><div data-target><svg class="chart" viewBox="0 0 400 180" role="img" aria-label="三段的环形图：五成、三成、两成" fill="none" stroke-width="22"><circle cx="200" cy="90" r="64" pathLength="100" stroke="#6c8cff" stroke-dasharray="50 100" transform="rotate(-90 200 90)"/><circle cx="200" cy="90" r="64" pathLength="100" stroke="#ff9f6d" stroke-dasharray="30 100" transform="rotate(90 200 90)"/><circle cx="200" cy="90" r="64" pathLength="100" stroke="#2ec4b6" stroke-dasharray="20 100" transform="rotate(198 200 90)"/></svg></div></section>
+      <section class="scroll-demo" data-preset="points-pop"><header><h3>points-pop</h3><code>散点从左到右弹出来</code></header><div data-target><svg class="chart" viewBox="0 0 400 140" role="img" aria-label="十个点的散点图" fill="#ff5f6d"><circle cx="20" cy="110" r="6"/><circle cx="60" cy="90" r="6"/><circle cx="100" cy="100" r="6"/><circle cx="140" cy="70" r="6"/><circle cx="180" cy="80" r="6"/><circle cx="220" cy="50" r="6"/><circle cx="260" cy="60" r="6"/><circle cx="300" cy="35" r="6"/><circle cx="340" cy="40" r="6"/><circle cx="380" cy="20" r="6"/></svg></div></section>
+      <section class="scroll-demo" data-preset="rotate-assemble"><header><h3>rotate-assemble</h3><code>标志的各个部分绕自己转进位置</code></header><div data-target><svg class="chart" viewBox="0 0 400 160" role="img" aria-label="由四个方块组成的标志"><rect x="140" y="20" width="56" height="56" rx="14" fill="#6c8cff"/><rect x="204" y="20" width="56" height="56" rx="28" fill="#ff9f6d"/><rect x="140" y="84" width="56" height="56" rx="28" fill="#2ec4b6"/><rect x="204" y="84" width="56" height="56" rx="14" fill="#ffd166"/></svg></div></section>
+
+      <p class="group-title" id="d3">3D</p>
+      <section class="scroll-demo" data-preset="layer-explode"><header><h3>layer-explode</h3><code>叠在一起的图层在纵深上拆开再合上</code></header><div class="layers" data-target><div style="background:rgba(108,140,255,.85)"></div><div style="background:rgba(255,159,109,.7)"></div><div style="background:rgba(46,196,182,.6)"></div></div></section>
+      <section class="scroll-demo" data-preset="cube-roll"><header><h3>cube-roll</h3><code>两个面像立方体一样翻转</code></header><div class="faces" data-target><div style="background:#5e60ce">第一面</div><div style="background:#48bfe3">第二面</div></div></section>
+      <section class="scroll-demo" data-preset="page-turn"><header><h3>page-turn</h3><code>一页一页翻过去</code></header><div class="faces" data-target><div style="background:#5e60ce">第 1 页</div><div style="background:#4ea8de">第 2 页</div><div style="background:#48bfe3">第 3 页</div><div style="background:#56cfe1">第 4 页</div></div></section>
+      <section class="scroll-demo" data-preset="pass-tilt"><header><h3>pass-tilt</h3><code>路过时慢慢绕竖轴转一点</code></header><div class="frame" data-target><img class="photo" data-scene="3" alt="浅水湾"></div></section>
+      <section class="scroll-demo" data-preset="carousel-ring"><header><h3>carousel-ring</h3><code>卡片围成一圈，跟着滚动转</code></header><div class="ring-wrap" data-target><div class="ring"><div style="background:#5e60ce">1</div><div style="background:#6c8cff">2</div><div style="background:#4ea8de">3</div><div style="background:#2ec4b6">4</div><div style="background:#ff9f6d">5</div><div style="background:#ff5f6d">6</div></div></div></section>
+      <section class="scroll-demo" data-preset="two-face-flip"><header><h3>two-face-flip</h3><code>正面翻到背面</code></header><div class="flip-wrap"><div class="flip" data-target><div style="background:#e8ecff;color:#1d1d1f">正面：问题</div><div style="background:#1d1d1f;color:#fff">背面：答案</div></div></div></section>
+
+      <p class="group-title" id="image">图片</p>
+      <section class="scroll-demo" data-preset="inner-parallax"><header><h3>inner-parallax</h3><code>图片在框里慢一点移动</code></header><div class="frame" data-target><img class="photo" data-scene="4" alt="夜色"></div></section>
+      <section class="scroll-demo" data-preset="frame-zoom"><header><h3>frame-zoom</h3><code>窄窗打开，里面的图从近处退开</code></header><div class="frame" data-target><img class="photo" data-scene="5" alt="粉色黄昏"></div></section>
+      <section class="scroll-demo" data-preset="before-after"><header><h3>before-after</h3><code>第二张图随滚动擦过第一张</code></header><div class="frame" data-target><img class="photo" data-scene="1" alt="码头午后，调色前" style="filter:grayscale(1)"><img class="photo" data-scene="1" alt="码头午后，调色后"></div></section>
+      <section class="scroll-demo" data-preset="mosaic-assemble"><header><h3>mosaic-assemble</h3><code>切成小块从四处飞回来拼好</code></header><div class="frame" data-target><img class="photo" data-scene="0" alt="港口清晨"></div></section>
+    </div>
+
+    <h2 id="frameworks">Alpine 与 Stimulus</h2>
+    <p>17.28 已经有 React、Vue、Svelte、Solid 和 Lit。17.29 加上 Alpine 指令和 Stimulus 控制器，同样不引入框架本身，服务端渲染时什么都不做。</p>
+    <section class="grid" aria-label="框架绑定">
+      <article><h3>Alpine</h3><pre>import { scrollPresetAlpine } from 'motionary/scroll-presets/bindings';
+import { registerNarrativePresets } from 'motionary/scroll-presets/narrative';
+registerNarrativePresets();
+Alpine.plugin(scrollPresetAlpine);
+
+&lt;p x-scroll-preset="'word-light'"&gt;…&lt;/p&gt;
+&lt;div x-scroll-preset.once="{ preset: 'bars-grow' }"&gt;</pre></article>
+      <article><h3>Stimulus</h3><pre>import { createScrollPresetStimulus } from 'motionary/scroll-presets/bindings';
+application.register('scroll-preset',
+  createScrollPresetStimulus(Controller));
+
+&lt;section data-controller="scroll-preset"
+  data-scroll-preset-preset-value="count-up"&gt;</pre></article>
+      <article><h3>着色器背景</h3><pre>import { bindEffect } from 'motionary/fx';
+import { registerAuraPack } from 'motionary/fx/aura';
+registerAuraPack();
+bindEffect(hero, 'ocean-swell', {
+  trigger: 'loop', quality: 'auto' });</pre></article>
+    </section>
+  </main>
+  <footer>Narrative &amp; light / Motionary 17.29 · <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/narrative-light-17-29.md">API 与使用说明 ↗</a></footer>
+
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { bindEffect } from '../dist/components/fx.js';
+    import { registerAuraPack, AURA_FX, AURA_TECH } from '../dist/components/fx-aura.js';
+    import { scrollPreset } from '../dist/components/scroll-presets.js';
+    import { registerNarrativePresets, NARRATIVE_GROUPS } from '../dist/components/scroll-narrative.js';
+    import { SCENES } from './catalog/shape-studio.js';
+    registerAuraPack();
+    registerNarrativePresets();
+
+    const $ = (sel) => document.querySelector(sel);
+    const press = (group, b) => group.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('img[data-scene]').forEach((img) => (img.src = SCENES[+img.dataset.scene]));
+    document.querySelectorAll('[data-fill]').forEach((box) => box.append(...Array.from({ length: +box.dataset.fill }, () => document.createElement('div'))));
+
+    // shader backgrounds: one live WebGL context at a time
+    const ZH = {
+      plasma: '老式演示场景里的等离子：几组正弦场互相干涉，其中一圈以指针为中心。',
+      'glitter-glint': '满屏倾斜的小亮片，朝向光源（指针，或缓慢漂移的光）的那些会闪一下。',
+      'stone-veins': '抛光石材：扭曲的噪声被切成细纹，指针下方有柔和的高光。',
+      'ripple-pool': '从上方打光的水面。点一下（或按回车、空格）在当前位置落下一圈波纹。',
+      'kinetic-dots': '一格格点阵被行波带着起伏，指针周围的点会被推开。',
+      'sdf-morph': '一个形状在圆、超椭圆和柔和星形之间变形，用有向距离场画出并带辉光。',
+      'light-leaks': '胶片漏光：暖色光从画面边缘漂进来，带细颗粒。',
+      'ocean-swell': '远眺海面：几组方向不同的波叠加，带太阳反光，太阳跟着指针。分辨率降低渲染。',
+      'grid-tunnel': '在网格线组成的隧道里前进，隧道朝指针弯过去。',
+      'silk-folds': '丝绸的褶皱，光源跟着指针。',
+      'woven-sheen': '经纬交织的线，光泽随光的方向转动。',
+      'hex-pulse': '蜂窝格从指针处一圈圈脉动；点一下或按回车送出一圈亮环。',
+      'cloud-sky': '飘动的云，被太阳那一侧照亮，太阳跟着指针。',
+      nebula: '缓慢旋转的彩色星云，带闪烁的星星。',
+      'prism-bands': '一束光像穿过棱镜一样分成光谱，角度跟着指针。',
+      'terrain-flight': '贴着光线步进画出的丘陵低飞进雾里，视角朝指针倾斜。以较低分辨率渲染。',
+    };
+    const stage = $('#aura-stage');
+    const picks = AURA_FX.map((d) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = d.name;
+      b.dataset.aura = d.name;
+      b.setAttribute('aria-pressed', 'false');
+      return b;
+    });
+    $('#aura-picks').append(...picks);
+    let current = AURA_FX[0].name;
+    let stop = () => undefined;
+    let check = 0;
+    const startAura = () => {
+      stop();
+      const colors = $('#aura-colors').value;
+      stop = bindEffect(stage, current, { trigger: 'loop', quality: $('#aura-quality').value, speed: +$('#aura-speed').value, scale: +$('#aura-scale').value, ...(colors ? { colors } : {}) });
+      $('#aura-name').textContent = current;
+      $('#aura-title').textContent = current;
+      $('.aura .tech').textContent = AURA_TECH[current];
+      $('#aura-desc').textContent = ZH[current] ?? '';
+      stage.setAttribute('aria-label', `着色器背景：${current}。${ZH[current] ?? ''}`);
+      press(picks, picks.find((b) => b.dataset.aura === current));
+      clearTimeout(check);
+      check = setTimeout(() => {
+        const be = stage.dataset.usaBackend;
+        $('#aura-backend').textContent = be === 'webgl2' ? '正在用 WebGL2 着色器绘制' : be === 'css' ? '这台设备上正在用 CSS 后备（data-usa-fx-fallback="css"）' : '已暂停';
+      }, 400);
+    };
+    picks.forEach((b) => b.addEventListener('click', () => { current = b.dataset.aura; startAura(); }));
+    ['#aura-quality', '#aura-speed', '#aura-scale', '#aura-colors'].forEach((s) => $(s).addEventListener('change', startAura));
+    startAura();
+
+    // narrative scroll presets: the panel restarts every demo
+    const demos = [...document.querySelectorAll('section.scroll-demo[data-preset]')];
+    let handles = [];
+    const startScroll = () => {
+      handles.forEach((h) => h.destroy());
+      const base = { intensity: +$('#sp-intensity').value, engine: $('#sp-engine').value, reduced: $('#sp-reduced').value };
+      handles = demos.map((d) => scrollPreset(d.querySelector('[data-target]'), d.dataset.preset, { ...base, ...JSON.parse(d.dataset.options || '{}') }));
+      const kinds = [...new Set(handles.map((h) => h.engine))];
+      $('#sp-engine-out').textContent = `${demos.length} 个演示 · 引擎：${kinds.join(' / ')}`;
+    };
+    ['#sp-intensity', '#sp-engine', '#sp-reduced'].forEach((s) => $(s).addEventListener('change', startScroll));
+    startScroll();
+    // the page lists every preset of the pack, so a new one without a demo shows up here
+    const shown = new Set(demos.map((d) => d.dataset.preset));
+    const missing = Object.values(NARRATIVE_GROUPS).flat().filter((n) => !shown.has(n));
+    if (missing.length) console.warn('no demo for', missing);
+  </script>
+</body>
+</html>

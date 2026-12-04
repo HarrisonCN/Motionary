@@ -36,4 +36,4 @@ function defineWifiSignal(tag = 'usa-wifi-signal') {
 }
 
 export { defineWifiSignal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/wifi-signal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/wifi-signal.js.map
