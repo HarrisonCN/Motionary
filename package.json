@@ -7867,7 +7867,7 @@
     "esbuild": "^0.28.2",
     "jsdom": "^26.1.0",
     "publint": "^0.3.25",
-    "rollup": "^4.68.8",
+    "rollup": "^4.68.9",
     "rollup-plugin-dts": "^6.5.1",
     "solid-js": "^1.9.20",
     "three": "0.187.0",
