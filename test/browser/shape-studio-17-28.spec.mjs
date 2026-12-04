@@ -57,7 +57,7 @@ test('17.28 shape & studio parts, field effects and scroll presets work on the d
   await expect(page.locator('article[data-fx]:visible')).toHaveCount(6);
 
   // scroll presets: native view timelines where the engine has them, the js engine elsewhere or when asked
-  await expect(page.locator('#sp-engine-out')).toHaveText(/^引擎：(native|js)( \/ (native|js|static))*$/);
+  await expect(page.locator('#sp-engine-out')).toHaveText(/^引擎：(native|js)( \/ (native|js))*$/);
   await page.locator('#sp-engine').selectOption('js');
   await expect(page.locator('#sp-engine-out')).toHaveText(/^引擎：js/);
   await page.locator('[data-preset="sticky-stack"]').scrollIntoViewIfNeeded();

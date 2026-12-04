@@ -258,9 +258,9 @@ applyScrollPresets();</pre></article>
     startFx();
 
     // scroll presets: the panel restarts every demo with the new options
-    const tileBox = $('[data-preset="ripple-grid"] [data-target]');
+    const tileBox = $('section.scroll-demo[data-preset="ripple-grid"] [data-target]');
     tileBox.append(...Array.from({ length: 20 }, () => document.createElement('div')));
-    const demos = [...document.querySelectorAll('[data-preset]')];
+    const demos = [...document.querySelectorAll('section.scroll-demo[data-preset]')];
     let handles = [];
     const startScroll = () => {
       handles.forEach((h) => h.destroy());
