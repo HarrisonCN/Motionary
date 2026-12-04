@@ -771,3 +771,6 @@ export const FIELD_TECH: Record<string, 'shader' | 'canvas' | 'css'> = {
 export function registerFieldPack(): void {
   registerEffects(FIELD_FX);
 }
+
+/** The same quality table and resolver under the names the docs and demos use. */
+export { QUALITY as FX_QUALITY, qualityLevel as fxQualityLevel };
