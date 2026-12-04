@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (404)
+## Widgets (416)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,18 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-piano-keys>` | `motionary/widgets/piano-keys` | `definePianoKeys()` |
+| `<usa-abacus>` | `motionary/widgets/abacus` | `defineAbacus()` |
+| `<usa-combination-lock>` | `motionary/widgets/combination-lock` | `defineCombinationLock()` |
+| `<usa-balance-scale>` | `motionary/widgets/balance-scale` | `defineBalanceScale()` |
+| `<usa-gear-train>` | `motionary/widgets/gear-train` | `defineGearTrain()` |
+| `<usa-dip-switch>` | `motionary/widgets/dip-switch` | `defineDipSwitch()` |
+| `<usa-sliding-puzzle>` | `motionary/widgets/sliding-puzzle` | `defineSlidingPuzzle()` |
+| `<usa-protractor>` | `motionary/widgets/protractor` | `defineProtractor()` |
+| `<usa-zipper>` | `motionary/widgets/zipper` | `defineZipper()` |
+| `<usa-bookshelf>` | `motionary/widgets/bookshelf` | `defineBookshelf()` |
+| `<usa-chess-clock>` | `motionary/widgets/chess-clock` | `defineChessClock()` |
+| `<usa-spirit-level>` | `motionary/widgets/spirit-level` | `defineSpiritLevel()` |
 | `<usa-squircle>` | `motionary/widgets/squircle` | `defineSquircle()` |
 | `<usa-gradient-editor>` | `motionary/widgets/gradient-editor` | `defineGradientEditor()` |
 | `<usa-tone-curve>` | `motionary/widgets/tone-curve` | `defineToneCurve()` |

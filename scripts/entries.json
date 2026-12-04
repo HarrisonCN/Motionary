@@ -1587,6 +1587,162 @@
  },
  {
   "kind": "widget",
+  "name": "piano-keys",
+  "entry": "motionary/widgets/piano-keys",
+  "src": "src/entries/widgets/piano-keys.ts",
+  "tag": "usa-piano-keys",
+  "define": "definePianoKeys",
+  "types": [
+   "UsaPianoKeysElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/piano-keys"
+ },
+ {
+  "kind": "widget",
+  "name": "abacus",
+  "entry": "motionary/widgets/abacus",
+  "src": "src/entries/widgets/abacus.ts",
+  "tag": "usa-abacus",
+  "define": "defineAbacus",
+  "types": [
+   "UsaAbacusElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/abacus"
+ },
+ {
+  "kind": "widget",
+  "name": "combination-lock",
+  "entry": "motionary/widgets/combination-lock",
+  "src": "src/entries/widgets/combination-lock.ts",
+  "tag": "usa-combination-lock",
+  "define": "defineCombinationLock",
+  "types": [
+   "UsaCombinationLockElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/combination-lock"
+ },
+ {
+  "kind": "widget",
+  "name": "balance-scale",
+  "entry": "motionary/widgets/balance-scale",
+  "src": "src/entries/widgets/balance-scale.ts",
+  "tag": "usa-balance-scale",
+  "define": "defineBalanceScale",
+  "types": [
+   "UsaBalanceScaleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/balance-scale"
+ },
+ {
+  "kind": "widget",
+  "name": "gear-train",
+  "entry": "motionary/widgets/gear-train",
+  "src": "src/entries/widgets/gear-train.ts",
+  "tag": "usa-gear-train",
+  "define": "defineGearTrain",
+  "types": [
+   "UsaGearTrainElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/gear-train"
+ },
+ {
+  "kind": "widget",
+  "name": "dip-switch",
+  "entry": "motionary/widgets/dip-switch",
+  "src": "src/entries/widgets/dip-switch.ts",
+  "tag": "usa-dip-switch",
+  "define": "defineDipSwitch",
+  "types": [
+   "UsaDipSwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/dip-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "sliding-puzzle",
+  "entry": "motionary/widgets/sliding-puzzle",
+  "src": "src/entries/widgets/sliding-puzzle.ts",
+  "tag": "usa-sliding-puzzle",
+  "define": "defineSlidingPuzzle",
+  "types": [
+   "UsaSlidingPuzzleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/sliding-puzzle"
+ },
+ {
+  "kind": "widget",
+  "name": "protractor",
+  "entry": "motionary/widgets/protractor",
+  "src": "src/entries/widgets/protractor.ts",
+  "tag": "usa-protractor",
+  "define": "defineProtractor",
+  "types": [
+   "UsaProtractorElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/protractor"
+ },
+ {
+  "kind": "widget",
+  "name": "zipper",
+  "entry": "motionary/widgets/zipper",
+  "src": "src/entries/widgets/zipper.ts",
+  "tag": "usa-zipper",
+  "define": "defineZipper",
+  "types": [
+   "UsaZipperElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/zipper"
+ },
+ {
+  "kind": "widget",
+  "name": "bookshelf",
+  "entry": "motionary/widgets/bookshelf",
+  "src": "src/entries/widgets/bookshelf.ts",
+  "tag": "usa-bookshelf",
+  "define": "defineBookshelf",
+  "types": [
+   "UsaBookshelfElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bookshelf"
+ },
+ {
+  "kind": "widget",
+  "name": "chess-clock",
+  "entry": "motionary/widgets/chess-clock",
+  "src": "src/entries/widgets/chess-clock.ts",
+  "tag": "usa-chess-clock",
+  "define": "defineChessClock",
+  "types": [
+   "UsaChessClockElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/chess-clock"
+ },
+ {
+  "kind": "widget",
+  "name": "spirit-level",
+  "entry": "motionary/widgets/spirit-level",
+  "src": "src/entries/widgets/spirit-level.ts",
+  "tag": "usa-spirit-level",
+  "define": "defineSpiritLevel",
+  "types": [
+   "UsaSpiritLevelElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/spirit-level"
+ },
+ {
+  "kind": "widget",
   "name": "squircle",
   "entry": "motionary/widgets/squircle",
   "src": "src/entries/widgets/squircle.ts",

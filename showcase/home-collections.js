@@ -19,6 +19,7 @@ import { components as deskToys } from './catalog/desk-toys.js';
 import { components as retroGadgets } from './catalog/retro-gadgets.js';
 import { components as spatialMaterial } from './catalog/spatial-material.js';
 import { components as shapeStudio } from './catalog/shape-studio.js';
+import { components as workbench } from './catalog/workbench.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -45,6 +46,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'workbench', since: '17.31', page: './workbench.html',
+    title: { en: 'Workbench', zh: '工作台' },
+    blurb: { en: 'Twelve tools and instruments from a workbench, each a real control: a piano keyboard, an abacus, a number-wheel lock, a pan balance, gears that mesh, a DIP switch bank, a sliding puzzle, a protractor, a zip, a bookshelf, a chess clock and a spirit level. Original work.', zh: '工作台上的十二件工具和仪器，每一件都是能用的控件：琴键、算盘、密码锁、天平、咬合的齿轮、拨码开关、数字华容道、量角器、拉链、书架、棋钟和水平仪。全部原创实现。' },
+    items: pick(workbench, 'piano-keys abacus combination-lock balance-scale gear-train dip-switch sliding-puzzle protractor'),
+    total: workbench.length,
+  },
   {
     id: 'shape-studio', since: '17.28', page: './shape-studio.html',
     title: { en: 'Shape & studio', zh: '形状与创作' },

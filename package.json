@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.30.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 495 animated Web Components (91 core, 404 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.31.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 507 animated Web Components (91 core, 416 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -788,6 +788,16 @@
       "require": {
         "types": "./dist/components/scroll-narrative.d.cts",
         "default": "./dist/components/scroll-narrative.cjs"
+      }
+    },
+    "./fx/actions": {
+      "import": {
+        "types": "./dist/components/fx-actions.d.ts",
+        "default": "./dist/components/fx-actions.js"
+      },
+      "require": {
+        "types": "./dist/components/fx-actions.d.cts",
+        "default": "./dist/components/fx-actions.cjs"
       }
     },
     "./components/reveal": {
@@ -3288,6 +3298,126 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/piano-keys": {
+      "import": {
+        "types": "./dist/widgets/piano-keys.d.ts",
+        "default": "./dist/widgets/piano-keys.js"
+      },
+      "require": {
+        "types": "./dist/widgets/piano-keys.d.cts",
+        "default": "./dist/widgets/piano-keys.cjs"
+      }
+    },
+    "./widgets/abacus": {
+      "import": {
+        "types": "./dist/widgets/abacus.d.ts",
+        "default": "./dist/widgets/abacus.js"
+      },
+      "require": {
+        "types": "./dist/widgets/abacus.d.cts",
+        "default": "./dist/widgets/abacus.cjs"
+      }
+    },
+    "./widgets/combination-lock": {
+      "import": {
+        "types": "./dist/widgets/combination-lock.d.ts",
+        "default": "./dist/widgets/combination-lock.js"
+      },
+      "require": {
+        "types": "./dist/widgets/combination-lock.d.cts",
+        "default": "./dist/widgets/combination-lock.cjs"
+      }
+    },
+    "./widgets/balance-scale": {
+      "import": {
+        "types": "./dist/widgets/balance-scale.d.ts",
+        "default": "./dist/widgets/balance-scale.js"
+      },
+      "require": {
+        "types": "./dist/widgets/balance-scale.d.cts",
+        "default": "./dist/widgets/balance-scale.cjs"
+      }
+    },
+    "./widgets/gear-train": {
+      "import": {
+        "types": "./dist/widgets/gear-train.d.ts",
+        "default": "./dist/widgets/gear-train.js"
+      },
+      "require": {
+        "types": "./dist/widgets/gear-train.d.cts",
+        "default": "./dist/widgets/gear-train.cjs"
+      }
+    },
+    "./widgets/dip-switch": {
+      "import": {
+        "types": "./dist/widgets/dip-switch.d.ts",
+        "default": "./dist/widgets/dip-switch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/dip-switch.d.cts",
+        "default": "./dist/widgets/dip-switch.cjs"
+      }
+    },
+    "./widgets/sliding-puzzle": {
+      "import": {
+        "types": "./dist/widgets/sliding-puzzle.d.ts",
+        "default": "./dist/widgets/sliding-puzzle.js"
+      },
+      "require": {
+        "types": "./dist/widgets/sliding-puzzle.d.cts",
+        "default": "./dist/widgets/sliding-puzzle.cjs"
+      }
+    },
+    "./widgets/protractor": {
+      "import": {
+        "types": "./dist/widgets/protractor.d.ts",
+        "default": "./dist/widgets/protractor.js"
+      },
+      "require": {
+        "types": "./dist/widgets/protractor.d.cts",
+        "default": "./dist/widgets/protractor.cjs"
+      }
+    },
+    "./widgets/zipper": {
+      "import": {
+        "types": "./dist/widgets/zipper.d.ts",
+        "default": "./dist/widgets/zipper.js"
+      },
+      "require": {
+        "types": "./dist/widgets/zipper.d.cts",
+        "default": "./dist/widgets/zipper.cjs"
+      }
+    },
+    "./widgets/bookshelf": {
+      "import": {
+        "types": "./dist/widgets/bookshelf.d.ts",
+        "default": "./dist/widgets/bookshelf.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bookshelf.d.cts",
+        "default": "./dist/widgets/bookshelf.cjs"
+      }
+    },
+    "./widgets/chess-clock": {
+      "import": {
+        "types": "./dist/widgets/chess-clock.d.ts",
+        "default": "./dist/widgets/chess-clock.js"
+      },
+      "require": {
+        "types": "./dist/widgets/chess-clock.d.cts",
+        "default": "./dist/widgets/chess-clock.cjs"
+      }
+    },
+    "./widgets/spirit-level": {
+      "import": {
+        "types": "./dist/widgets/spirit-level.d.ts",
+        "default": "./dist/widgets/spirit-level.js"
+      },
+      "require": {
+        "types": "./dist/widgets/spirit-level.d.cts",
+        "default": "./dist/widgets/spirit-level.cjs"
       }
     },
     "./widgets/squircle": {
@@ -8340,16 +8470,6 @@
     "./components/layout.css": "./dist/components/layout.css",
     "./components/packs.css": "./dist/components/packs.css",
     "./components/fx.css": "./dist/components/fx.css",
-    "./fx/actions": {
-      "import": {
-        "types": "./dist/components/fx-actions.d.ts",
-        "default": "./dist/components/fx-actions.js"
-      },
-      "require": {
-        "types": "./dist/components/fx-actions.d.cts",
-        "default": "./dist/components/fx-actions.cjs"
-      }
-    },
     "./package.json": "./package.json"
   },
   "files": [

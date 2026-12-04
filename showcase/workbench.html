@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作台 · Motionary</title>
+  <meta name="description" content="Motionary 17.31：工作台上的十二件工具和仪器：琴键、算盘、密码锁、天平、齿轮组、拨码开关、数字华容道、量角器、拉链、书架、棋钟和水平仪。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#e7eaee}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #cdd3da; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f9fb; border:1px solid #d9dee4; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #cdd3da; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#eef1f5; border:1px dashed #c3cbd5; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    mo-zipper p {margin:0; color:#1d2126}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="retro-gadgets.html">老物件（17.26）</a> · <a href="shape-studio.html">形状与创作（17.28）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>工作台</h1>
+      <p>这一版把工作台上的十二件工具和仪器做成了网页部件：琴键、算盘、密码锁、天平、齿轮组、拨码开关、数字华容道、量角器、拉链、书架、棋钟和水平仪。每一件都是真能用的控件：琴键能弹，算盘和拨码开关是数字输入，密码锁会在密码对上时打开，量角器和水平仪是滑块，棋钟真的计时。</p>
+      <p class="note">全部是 Motionary 的原创实现，没有参考其他库或网站，所以不需要署名。点击、拖动、键盘都能用，读屏会读出数值和结果；开启“减少动态效果”后直接显示最终状态。</p>
+    </header>
+
+    <h2 id="play">弹与算</h2>
+    <section class="grid" aria-label="弹与算">
+      <article class="wide">
+        <div class="stage"><mo-piano-keys id="piano" from="C4" keys="18" sound label="钢琴"></mo-piano-keys></div>
+        <p>琴键：按下琴键会沉下去并发出柔和的三角波琴声，按住不放声音会慢慢变弱；手指按住后在琴键上滑动就是滑音。电脑键盘上 A W S E D F T G Y H U J K O L P 这一排就是琴键，可以同时按住几个键弹和弦；方向键在琴键之间移动焦点。</p>
+        <output class="log" data-log="piano"></output>
+        <span class="how"><b>怎么做的</b>按 MIDI 音号排键：一个八度 12 个半音，2、4、7、9、11 号是黑键，横跨在两个白键之间；频率是 440 × 2^((音号 − 69) / 12)。每个手指（pointer）各自记住按着的键，滑到别的键上就把声音交给新键。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-abacus id="abacus" rods="5" value="2026" label="算盘" clear-label="清盘"></mo-abacus></div>
+        <p>算盘：每一档上面一颗珠子当五，下面四颗各当一，靠着横梁的才算数。点哪颗珠子，就把它和挡在路上的珠子一起拨过去；每一档也是滑块，方向键加减，直接按数字键设定这一档。</p>
+        <output class="log" data-log="abacus"></output>
+        <span class="how"><b>怎么做的</b>一档的数字拆成“有没有五”和“几个一”。点第 k 颗下珠：如果它已经靠梁，就连同下面的一起退回，剩 k 颗；否则连同上面的一起推上去，变成 k + 1 颗。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-dip-switch id="dip" bits="8" value="42" label="设备地址"></mo-dip-switch></div>
+        <p>拨码开关：点一个拨杆或按空格切换；按住在一排上划过去，会把经过的都拨到同一边。下面同时显示二进制、十六进制和十进制，1 号是最低位。</p>
+        <output class="log" data-log="dip"></output>
+        <span class="how"><b>怎么做的</b>第 i 个开关代表 2^i；值就是所有打开的开关之和。二进制每四位空一格，十六进制按位数补零。</span>
+      </article>
+    </section>
+
+    <h2 id="tools">量与称</h2>
+    <section class="grid" aria-label="量与称">
+      <article class="wide">
+        <div class="stage block"><mo-balance-scale id="balance" weights="1|2|2|5|10" mystery="7" unit="g" label="天平"></mo-balance-scale></div>
+        <p>天平：左盘上有一个不知道多重的盒子。把砝码拖到托盘上，或点一下让它在砝码盒、左盘、右盘之间轮换；横梁会向重的一边倒，稍微晃一下才停。配平时盒子会亮出它的重量。键盘：选中砝码后按左右方向键放到左盘或右盘，向下键放回盒子。</p>
+        <output class="log" data-log="balance"></output>
+        <span class="how"><b>怎么做的</b>倾角 = 最大角 × tanh(2.2 × (右 − 左) ÷ 总重)：差得越多倒得越厉害，但不会超过最大角。托盘反向转同样的角度，所以一直保持水平；过冲来自一条回弹的缓动曲线。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-protractor id="protractor" value="60" label="角度"></mo-protractor></div>
+        <p>量角器：拖动红色指针（或在半圆里任意位置按下拖动），扫过的角度会填上颜色，下面说出是锐角、直角、钝角还是平角，每过 10° 轻轻震一下。键盘：方向键 1°，Shift 加方向键 10°。</p>
+        <output class="log" data-log="protractor"></output>
+        <span class="how"><b>怎么做的</b>以底边中点为圆心，用 atan2 算出指针方向；点在底边下方时贴到最近的一端。按 <code>step</code> 取整，所以拖动时不会抖。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-spirit-level id="level" value="3" sensor sensor-label="用手机的倾斜" label="水平仪"></mo-spirit-level></div>
+        <p>水平仪：按住一端往上或往下拖，尺子跟着倾斜，气泡跑向高的那一头，像液体一样慢半拍；停在两条线中间就亮起绿光。在手机上点“用手机的倾斜”，它会跟着手机转。</p>
+        <output class="log" data-log="level"></output>
+        <span class="how"><b>怎么做的</b>气泡位置 = −倾角 ÷ 量程，限制在 −1…1；±0.5° 以内算水平。手机上竖屏读 gamma、横屏读 beta，并按屏幕方向换算正负。</span>
+      </article>
+    </section>
+
+    <h2 id="mechanics">机械</h2>
+    <section class="grid" aria-label="机械">
+      <article class="wide">
+        <div class="stage block"><mo-gear-train id="gears" teeth="24 12 36 18" label="齿轮组"></mo-gear-train></div>
+        <p>齿轮组：抓住橙色主动轮上的摇柄转圈，后面的齿轮按齿数比跟着转，相邻的方向相反；用力甩一下会继续转，直到被摩擦停住。键盘：方向键转 15°，Page Up / Down 转 90°。</p>
+        <output class="log" data-log="gears"></output>
+        <span class="how"><b>怎么做的</b>第 i 个齿轮的转速 = (−1)^i × 主动轮齿数 ÷ 自己的齿数。齿轮按节圆相切排开，每隔一个先转半个齿，齿才能互相卡进去；甩动后的速度每毫秒乘 0.9975 衰减。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-combination-lock id="lock" wheels="4" value="1357" code="2468" label="密码锁"></mo-combination-lock></div>
+        <p>密码锁：上下拖动拨轮、用滚轮或方向键转动，每过一格咔哒一下；密码是 2468，对上时锁梁弹起。按一下弹起的锁梁就锁回去（第一个拨轮会被拨走一格）。也可以选中拨轮直接按数字。</p>
+        <output class="log" data-log="lock"></output>
+        <span class="how"><b>怎么做的</b>每个拨轮里排着三遍 0–9，窗口始终能看到上下两格；拖动距离除以格高四舍五入成整格，余下的像素让拨轮跟着手指走，松手吸附到最近的数字。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-sliding-puzzle id="puzzle" size="3" seed="7" label="华容道" shuffle-label="打乱"></mo-sliding-puzzle></div>
+        <p>数字华容道：点一下（或朝空格方向滑一下）挨着空格的方块，它就滑过去；方向键把对应方向的方块推进空格。已经回到原位的数字会变绿，拼好时外框亮起。</p>
+        <output class="log" data-log="puzzle"></output>
+        <span class="how"><b>怎么做的</b>打乱只是从拼好的状态随机走 120 步合法的移动，并且不走回头路，所以一定能拼回去；随机数由 <code>seed</code> 决定，每次打开都是同一局。</span>
+      </article>
+    </section>
+
+    <h2 id="everyday">随手用</h2>
+    <section class="grid" aria-label="随手用">
+      <article>
+        <div class="stage block"><mo-zipper id="zip" teeth="18" label="拉链"><p><strong>拉开了！</strong>今天的待办：给齿轮上油、校准水平仪、把书放回书架。</p></mo-zipper></div>
+        <p>拉链：按住银色拉头往下拉，上面的链齿呈 V 字形分开，露出里面的内容；拉过 85% 松手会一路拉到底、两片布向两边打开，没拉够就自己合回去。键盘：方向键一次 10%，回车一下子拉开或合上。</p>
+        <output class="log" data-log="zip"></output>
+        <span class="how"><b>怎么做的</b>每对链齿按“拉头已经经过它多远”分开，越靠上分得越开，最多分开 4 对齿的距离，所以裂口是一个 V。两片布用 clip-path 剪出同一条斜边。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-bookshelf id="shelf" label="书架">
+          <div title="设计笔记">关于留白、对齐和节奏的几页笔记：先定网格，再定字号，最后才是颜色。</div>
+          <div title="旅行手册">京都七日：第一天清水寺，第二天岚山，第三天伏见稻荷……</div>
+          <div title="菜谱">番茄牛腩：牛腩焯水，番茄炒出沙，小火炖九十分钟。</div>
+          <div title="诗集">“山中何事？松花酿酒，春水煎茶。”</div>
+          <div title="电路入门">欧姆定律、串联与并联，以及为什么拨码开关要接上拉电阻。</div>
+        </mo-bookshelf></div>
+        <p>书架：每本书的高矮、厚薄和颜色都由书名算出来，每次打开都一样。点一本书，它往上抽出来并向外倾斜，旁边的书往空位歪一点，内容在书架下展开；再点一次放回去。键盘：方向键选书，Esc 放回。</p>
+        <output class="log" data-log="shelf"></output>
+        <span class="how"><b>怎么做的</b>对书名做 FNV-1a 哈希，从同一个数里取出高度（书架的 72%–100%）、厚度（26–41px）、色相和是否有色带。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-chess-clock id="clock" time="3+2" left-label="白方" right-label="黑方" pause-label="暂停" reset-label="重置"></mo-chess-clock></div>
+        <p>棋钟：先由黑方按一下，白方的时间开始走；走完一步按自己那边的按钮，时间停下并加 2 秒，对方开始计时。少于十秒显示到十分之一秒，时间用完会“落旗”。暂停后，由不该走棋的一方按按钮继续。</p>
+        <output class="log" data-log="clock"></output>
+        <span class="how"><b>怎么做的</b>只记录“轮到谁、从什么时候开始、还剩多少”，显示时现算；用一个定时器在时间耗尽的那一刻落旗，所以切到别的标签页也照样准。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 17.31 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/workbench-17-31.md">docs/workbench-17-31.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.31');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#piano', 'note', (d) => log('piano', `弹了 ${d.note}（${d.freq} Hz）`));
+    on('#abacus', 'change', (d) => log('abacus', `算盘上是 ${d.value}`));
+    on('#abacus', 'clear', () => log('abacus', '清盘了'));
+    on('#dip', 'change', (d) => log('dip', `地址改成 ${d.value}`));
+    on('#balance', 'change', (d) => !d.balanced && log('balance', `左 ${d.left} g，右 ${d.right} g，倾斜 ${d.tilt}°`));
+    on('#balance', 'balance', (d) => log('balance', `配平了！两边都是 ${d.right} g，盒子重 ${d.right - (d.left - 7)} g`));
+    on('#protractor', 'change', (d) => log('protractor', `${d.angle}°（${{ zero: '零角', acute: '锐角', right: '直角', obtuse: '钝角', straight: '平角' }[d.kind]}）`));
+    on('#level', 'level', () => log('level', '水平了'));
+    on('#level', 'sensor', (d) => log('level', d.on ? '正在跟随手机的倾斜' : '改回手动'));
+    on('#gears', 'change', (d) => log('gears', `主动轮转了 ${d.turns} 圈`));
+    on('#lock', 'unlock', () => log('lock', '打开了！'));
+    on('#lock', 'lock', () => log('lock', '锁上了'));
+    on('#lock', 'change', (d) => log('lock', `现在是 ${d.value}`));
+    on('#puzzle', 'move', (d) => log('puzzle', `第 ${d.moves} 步，${d.home} 块已归位`));
+    on('#puzzle', 'solve', (d) => log('puzzle', `拼好了，用了 ${d.moves} 步`));
+    on('#zip', 'open', () => log('zip', '拉开了'));
+    on('#zip', 'close', () => log('zip', '拉上了'));
+    on('#shelf', 'open', (d) => log('shelf', `拿出了《${d.title}》`));
+    on('#shelf', 'close', (d) => log('shelf', `放回了《${d.title}》`));
+    on('#clock', 'switch', (d) => log('clock', `轮到${d.running === 'left' ? '白方' : '黑方'}`));
+    on('#clock', 'flag', (d) => log('clock', `${d.side === 'left' ? '白方' : '黑方'}超时了`));
+    on('#clock', 'pause', () => log('clock', '暂停'));
+  </script>
+</body>
+</html>

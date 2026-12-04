@@ -1,36 +1,10 @@
-# Motionary components (495)
+# Motionary components (507)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
-## transitions
-
-- [`<mo-accordion>`](usa-accordion.md) — Accordion
-- [`<mo-dialog>`](usa-dialog.md) — Modal & drawer
-- [`<mo-disclosure>`](usa-disclosure.md) — Accordion 2.0
-- [`<mo-modal>`](usa-modal.md) — Modal dialog
-- [`<mo-route-transition>`](usa-route-transition.md) — Route transition container
-- [`<mo-sheet>`](usa-sheet.md) — Drawer / bottom sheet
-- [`<mo-view-switch>`](usa-view-switch.md) — View switch
-
-## background
-
-- [`<mo-acrylic>`](usa-acrylic.md) — Acrylic & Mica
-- [`<mo-aurora>`](usa-aurora.md) — Aurora
-- [`<mo-blobs>`](usa-blobs.md) — Fluid blobs
-- [`<mo-dither-gradient>`](usa-dither-gradient.md) — Dither gradient
-- [`<mo-dot-network>`](usa-dot-network.md) — Dot network
-- [`<mo-grain>`](usa-grain.md) — Film grain
-- [`<mo-grid-glow>`](usa-grid-glow.md) — Grid glow
-- [`<mo-magnet-lines>`](usa-magnet-lines.md) — Magnet lines
-- [`<mo-marquee>`](usa-marquee.md) — Marquee
-- [`<mo-meteors>`](usa-meteors.md) — Meteor shower
-- [`<mo-particles>`](usa-particles.md) — Particles
-- [`<mo-retro-grid>`](usa-retro-grid.md) — Retro grid
-- [`<mo-ripple-grid>`](usa-ripple-grid.md) — Ripple grid
-- [`<mo-water-ripple>`](usa-water-ripple.md) — Water ripple
-
 ## ui
 
+- [`<mo-abacus>`](usa-abacus.md) — Abacus
 - [`<mo-activity-wall>`](usa-activity-wall.md) — Live activity wall
 - [`<mo-add-to-cart>`](usa-add-to-cart.md) — Add to cart (fly-to-cart)
 - [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
@@ -40,10 +14,12 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-avatar-stack>`](usa-avatar-stack.md) — Avatar stack
 - [`<mo-badge>`](usa-badge.md) — Badge
 - [`<mo-badge-wall>`](usa-badge-wall.md) — Badge wall
+- [`<mo-balance-scale>`](usa-balance-scale.md) — Balance scale
 - [`<mo-bar-chart>`](usa-bar-chart.md) — Animated bar chart
 - [`<mo-bell-toggle>`](usa-bell-toggle.md) — Bell toggle
 - [`<mo-bg-generator>`](usa-bg-generator.md) — Background generator
 - [`<mo-bloom-toggle>`](usa-bloom-toggle.md) — Bloom toggle
+- [`<mo-bookshelf>`](usa-bookshelf.md) — Bookshelf
 - [`<mo-bottom-sheet>`](usa-bottom-sheet.md) — Bottom sheet
 - [`<mo-bounce-button>`](usa-bounce-button.md) — Bounce button
 - [`<mo-breadcrumbs>`](usa-breadcrumbs.md) — Breadcrumbs (animated, collapsing)
@@ -59,6 +35,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-chat-composer>`](usa-chat-composer.md) — AI chat composer
 - [`<mo-chat-head>`](usa-chat-head.md) — Chat head
 - [`<mo-checklist>`](usa-checklist.md) — Onboarding checklist
+- [`<mo-chess-clock>`](usa-chess-clock.md) — Chess clock
 - [`<mo-chip-input>`](usa-chip-input.md) — Chip input
 - [`<mo-clip-trimmer>`](usa-clip-trimmer.md) — Clip trimmer
 - [`<mo-clock-control>`](usa-clock-control.md) — Motion clock control
@@ -68,6 +45,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-coffee-timer>`](usa-coffee-timer.md) — Coffee timer
 - [`<mo-color-picker>`](usa-color-picker.md) — Color picker
 - [`<mo-color-swatches>`](usa-color-swatches.md) — Colour swatches
+- [`<mo-combination-lock>`](usa-combination-lock.md) — Combination lock
 - [`<mo-combobox>`](usa-combobox.md) — Search combobox
 - [`<mo-command-palette>`](usa-command-palette.md) — Command palette (⌘K)
 - [`<mo-comment-thread>`](usa-comment-thread.md) — Comment thread
@@ -82,6 +60,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-date-picker>`](usa-date-picker.md) — Date picker
 - [`<mo-delivery-tracker>`](usa-delivery-tracker.md) — Delivery tracker
 - [`<mo-dice-roll>`](usa-dice-roll.md) — Dice roll
+- [`<mo-dip-switch>`](usa-dip-switch.md) — DIP switch
 - [`<mo-dock>`](usa-dock.md) — macOS-style dock
 - [`<mo-domino-row>`](usa-domino-row.md) — Domino row
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
@@ -112,6 +91,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-fortune-cookie>`](usa-fortune-cookie.md) — Fortune cookie
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
+- [`<mo-gear-train>`](usa-gear-train.md) — Gear train
 - [`<mo-gen-art>`](usa-gen-art.md) — Generative artwork
 - [`<mo-generation-queue>`](usa-generation-queue.md) — Generation queue
 - [`<mo-gesture-sticker>`](usa-gesture-sticker.md) — Multi-touch sticker
@@ -203,6 +183,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-peel-card>`](usa-peel-card.md) — Peel card
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
+- [`<mo-piano-keys>`](usa-piano-keys.md) — Piano keys
 - [`<mo-pinch-stage>`](usa-pinch-stage.md) — Pinch stage
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
@@ -216,6 +197,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-product-stage>`](usa-product-stage.md) — Product stage · Requires: motionary/runtime/spatial-instruments
 - [`<mo-progress-tabs>`](usa-progress-tabs.md) — Autoplay feature tabs
 - [`<mo-prop-panel>`](usa-prop-panel.md) — Property panel
+- [`<mo-protractor>`](usa-protractor.md) — Protractor
 - [`<mo-pull-refresh>`](usa-pull-refresh.md) — Pull to refresh
 - [`<mo-quarter-ring>`](usa-quarter-ring.md) — Quarter ring
 - [`<mo-race-telemetry>`](usa-race-telemetry.md) — Race telemetry
@@ -248,11 +230,13 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-sketch-chart>`](usa-sketch-chart.md) — Sketch chart
 - [`<mo-slide-confirm>`](usa-slide-confirm.md) — Slide to confirm
 - [`<mo-slider>`](usa-slider.md) — Slider
+- [`<mo-sliding-puzzle>`](usa-sliding-puzzle.md) — Sliding puzzle
 - [`<mo-snap-carousel>`](usa-snap-carousel.md) — Snap carousel (drag · inertia · snap) · Requires: motionary/runtime/drag-snap
 - [`<mo-snow-globe>`](usa-snow-globe.md) — Snow globe
 - [`<mo-softbody-panel>`](usa-softbody-panel.md) — Soft-body panel
 - [`<mo-sparkline>`](usa-sparkline.md) — Sparkline
 - [`<mo-spatial-card>`](usa-spatial-card.md) — Spatial card
+- [`<mo-spirit-level>`](usa-spirit-level.md) — Spirit level
 - [`<mo-spring-accordion>`](usa-spring-accordion.md) — Spring accordion
 - [`<mo-spring-chain>`](usa-spring-chain.md) — Spring chain
 - [`<mo-spring-code>`](usa-spring-code.md) — Spring code
@@ -322,7 +306,35 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-worker-canvas>`](usa-worker-canvas.md) — Worker canvas
 - [`<mo-workout-player>`](usa-workout-player.md) — Workout player
 - [`<mo-xp-bar>`](usa-xp-bar.md) — XP bar
+- [`<mo-zipper>`](usa-zipper.md) — Zip
 - [`<mo-zoom-slider>`](usa-zoom-slider.md) — Zoom slider
+
+## transitions
+
+- [`<mo-accordion>`](usa-accordion.md) — Accordion
+- [`<mo-dialog>`](usa-dialog.md) — Modal & drawer
+- [`<mo-disclosure>`](usa-disclosure.md) — Accordion 2.0
+- [`<mo-modal>`](usa-modal.md) — Modal dialog
+- [`<mo-route-transition>`](usa-route-transition.md) — Route transition container
+- [`<mo-sheet>`](usa-sheet.md) — Drawer / bottom sheet
+- [`<mo-view-switch>`](usa-view-switch.md) — View switch
+
+## background
+
+- [`<mo-acrylic>`](usa-acrylic.md) — Acrylic & Mica
+- [`<mo-aurora>`](usa-aurora.md) — Aurora
+- [`<mo-blobs>`](usa-blobs.md) — Fluid blobs
+- [`<mo-dither-gradient>`](usa-dither-gradient.md) — Dither gradient
+- [`<mo-dot-network>`](usa-dot-network.md) — Dot network
+- [`<mo-grain>`](usa-grain.md) — Film grain
+- [`<mo-grid-glow>`](usa-grid-glow.md) — Grid glow
+- [`<mo-magnet-lines>`](usa-magnet-lines.md) — Magnet lines
+- [`<mo-marquee>`](usa-marquee.md) — Marquee
+- [`<mo-meteors>`](usa-meteors.md) — Meteor shower
+- [`<mo-particles>`](usa-particles.md) — Particles
+- [`<mo-retro-grid>`](usa-retro-grid.md) — Retro grid
+- [`<mo-ripple-grid>`](usa-ripple-grid.md) — Ripple grid
+- [`<mo-water-ripple>`](usa-water-ripple.md) — Water ripple
 
 ## page
 

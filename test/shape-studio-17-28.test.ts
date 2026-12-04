@@ -253,7 +253,7 @@ describe('17.28 shape & studio widgets', () => {
     for (const p of PRESETS) expect(page, p).toContain(p);
     expect(read('showcase/index.html')).toContain('./shape-studio.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'shape-studio');
-    expect((COLLECTIONS as any[])[0]).toBe(tab);
+    expect((COLLECTIONS as any[])[1]).toBe(tab);
     expect(tab.page).toBe('./shape-studio.html');
     expect(tab.since).toBe('17.28');
     expect(tab.items.length).toBe(6);
