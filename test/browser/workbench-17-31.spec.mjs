@@ -78,8 +78,9 @@ test('17.31 workbench works by keyboard and pointer', async ({ page }) => {
     await sensor.click();
     await expect(logOf('level')).toHaveText('正在跟随手机的倾斜');
     await expect(sensor).toHaveAttribute('aria-pressed', 'true');
-    // a tilt to the right follows the device
-    await page.evaluate(() => window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta: 0, gamma: 4 })));
+    // a tilt to the right follows the device (Safari will not construct a DeviceOrientationEvent,
+    // so a plain event carries the same readings)
+    await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('deviceorientation'), { alpha: 0, beta: 0, gamma: 4 })));
     await expect(level).toHaveAttribute('aria-valuetext', '4.0 degrees, right end low');
     await sensor.click();
     await expect(logOf('level')).toHaveText('改回手动');
