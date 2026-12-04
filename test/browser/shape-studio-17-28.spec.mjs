@@ -24,7 +24,7 @@ test('17.28 shape & studio parts, field effects and scroll presets work on the d
 
   // tone curve: a preset morphs and reports when it lands; the picture carries the SVG filter
   await expect(page.locator('#curve .usa-tone-picture')).toHaveCSS('filter', /url\(/);
-  await page.getByRole('button', { name: '反相', exact: true }).click();
+  await page.locator('#curve [data-preset="invert"]').click();
   await expect(logOf('curve')).toHaveText('rgb 通道，2 个点', { timeout: 5000 });
 
   // mixer: a scene recall moves every fader to its mark
