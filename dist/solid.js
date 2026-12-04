@@ -85,4 +85,4 @@ function useScrollAnimate(options = {}) {
 }
 
 export { scrollAnimate, scrollStagger, useScrollAnimate };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/solid.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/solid.js.map

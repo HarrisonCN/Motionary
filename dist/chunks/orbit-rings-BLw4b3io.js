@@ -66,4 +66,4 @@ function defineOrbitRings(tag = 'usa-orbit-rings') {
 }
 
 export { defineOrbitRings as d, orbitAngle as o };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/chunks/orbit-rings-BLw4b3io.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/chunks/orbit-rings-BLw4b3io.js.map

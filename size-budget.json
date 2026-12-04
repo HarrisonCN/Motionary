@@ -2207,6 +2207,66 @@
     "limit": 3584
   },
   {
+    "name": "import 'motionary/widgets/piano-keys' (per-entry, fixed)",
+    "import": "import { definePianoKeys } from 'pkg/widgets/piano-keys'; console.log(definePianoKeys);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/abacus' (per-entry, fixed)",
+    "import": "import { defineAbacus } from 'pkg/widgets/abacus'; console.log(defineAbacus);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/combination-lock' (per-entry, fixed)",
+    "import": "import { defineCombinationLock } from 'pkg/widgets/combination-lock'; console.log(defineCombinationLock);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/balance-scale' (per-entry, fixed)",
+    "import": "import { defineBalanceScale } from 'pkg/widgets/balance-scale'; console.log(defineBalanceScale);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/gear-train' (per-entry, fixed)",
+    "import": "import { defineGearTrain } from 'pkg/widgets/gear-train'; console.log(defineGearTrain);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/dip-switch' (per-entry, fixed)",
+    "import": "import { defineDipSwitch } from 'pkg/widgets/dip-switch'; console.log(defineDipSwitch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/sliding-puzzle' (per-entry, fixed)",
+    "import": "import { defineSlidingPuzzle } from 'pkg/widgets/sliding-puzzle'; console.log(defineSlidingPuzzle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/protractor' (per-entry, fixed)",
+    "import": "import { defineProtractor } from 'pkg/widgets/protractor'; console.log(defineProtractor);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/zipper' (per-entry, fixed)",
+    "import": "import { defineZipper } from 'pkg/widgets/zipper'; console.log(defineZipper);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/bookshelf' (per-entry, fixed)",
+    "import": "import { defineBookshelf } from 'pkg/widgets/bookshelf'; console.log(defineBookshelf);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/chess-clock' (per-entry, fixed)",
+    "import": "import { defineChessClock } from 'pkg/widgets/chess-clock'; console.log(defineChessClock);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/spirit-level' (per-entry, fixed)",
+    "import": "import { defineSpiritLevel } from 'pkg/widgets/spirit-level'; console.log(defineSpiritLevel);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/luminous-switch' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/luminous-switch';",
     "limit": 5120

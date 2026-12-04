@@ -11,4 +11,4 @@ function registerNod() {
 }
 
 export { effect, registerNod as register, registerNod };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/nod.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/nod.js.map

@@ -183,7 +183,7 @@ describe('17.25 desk toys', () => {
     expect(page.match(/<output class="log"/g)?.length).toBe(8);
     expect(read('showcase/index.html')).toContain('./desk-toys.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'desk-toys');
-    expect((COLLECTIONS as any[])[3]).toBe(tab);
+    expect((COLLECTIONS as any[])[4]).toBe(tab);
     expect(tab.page).toBe('./desk-toys.html');
     expect(tab.items.length).toBe(8);
     expect(tab.items.every(Boolean)).toBe(true);

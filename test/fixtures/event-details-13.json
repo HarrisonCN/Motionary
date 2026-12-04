@@ -2850,6 +2850,117 @@
       "usa:input": [
         "object: detail()"
       ]
+    },
+    "usa-abacus": {
+      "usa:change": [
+        "{digits, value}"
+      ],
+      "usa:clear": [
+        "(none)"
+      ]
+    },
+    "usa-balance-scale": {
+      "usa:balance": [
+        "{left, right}"
+      ],
+      "usa:change": [
+        "{balanced, left, right, tilt}"
+      ]
+    },
+    "usa-bookshelf": {
+      "usa:close": [
+        "{index, title}"
+      ],
+      "usa:open": [
+        "{index, title}"
+      ]
+    },
+    "usa-chess-clock": {
+      "usa:flag": [
+        "{side}"
+      ],
+      "usa:pause": [
+        "{left, right}"
+      ],
+      "usa:reset": [
+        "(none)"
+      ],
+      "usa:switch": [
+        "{left, right, running}"
+      ]
+    },
+    "usa-combination-lock": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:lock": [
+        "{value}"
+      ],
+      "usa:unlock": [
+        "{value}"
+      ]
+    },
+    "usa-dip-switch": {
+      "usa:change": [
+        "{bits, value}"
+      ]
+    },
+    "usa-gear-train": {
+      "usa:change": [
+        "{angle, turns}"
+      ],
+      "usa:turn": [
+        "{angle, turns}"
+      ]
+    },
+    "usa-piano-keys": {
+      "usa:note": [
+        "{freq, midi, note}"
+      ],
+      "usa:release": [
+        "{midi, note}"
+      ]
+    },
+    "usa-protractor": {
+      "usa:change": [
+        "{angle, kind}"
+      ],
+      "usa:input": [
+        "{angle, kind}"
+      ]
+    },
+    "usa-sliding-puzzle": {
+      "usa:move": [
+        "{home, moves, tile}"
+      ],
+      "usa:shuffle": [
+        "(none)"
+      ],
+      "usa:solve": [
+        "{moves}"
+      ]
+    },
+    "usa-spirit-level": {
+      "usa:input": [
+        "{angle, level}"
+      ],
+      "usa:level": [
+        "{angle}"
+      ],
+      "usa:sensor": [
+        "{on}"
+      ]
+    },
+    "usa-zipper": {
+      "usa:close": [
+        "(none)"
+      ],
+      "usa:input": [
+        "{progress}"
+      ],
+      "usa:open": [
+        "(none)"
+      ]
     }
   }
 }

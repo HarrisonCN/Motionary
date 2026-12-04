@@ -228,6 +228,18 @@ import { defineClipTrimmer, type UsaClipTrimmerElement } from './clip-trimmer';
 import { defineContextualToolbar, type UsaContextualToolbarElement } from './contextual-toolbar';
 import { defineTurntable, type UsaTurntableElement } from './turntable';
 import { defineSquircle, type UsaSquircleElement } from './squircle';
+import { definePianoKeys, type UsaPianoKeysElement } from './piano-keys';
+import { defineAbacus, type UsaAbacusElement } from './abacus';
+import { defineCombinationLock, type UsaCombinationLockElement } from './combination-lock';
+import { defineBalanceScale, type UsaBalanceScaleElement } from './balance-scale';
+import { defineGearTrain, type UsaGearTrainElement } from './gear-train';
+import { defineDipSwitch, type UsaDipSwitchElement } from './dip-switch';
+import { defineSlidingPuzzle, type UsaSlidingPuzzleElement } from './sliding-puzzle';
+import { defineProtractor, type UsaProtractorElement } from './protractor';
+import { defineZipper, type UsaZipperElement } from './zipper';
+import { defineBookshelf, type UsaBookshelfElement } from './bookshelf';
+import { defineChessClock, type UsaChessClockElement } from './chess-clock';
+import { defineSpiritLevel, type UsaSpiritLevelElement } from './spirit-level';
 import { defineGradientEditor, type UsaGradientEditorElement } from './gradient-editor';
 import { defineToneCurve, type UsaToneCurveElement } from './tone-curve';
 import { defineAudioMixer, type UsaAudioMixerElement } from './audio-mixer';
@@ -628,6 +640,19 @@ export { defineClipTrimmer, type UsaClipTrimmerElement };
 export { defineContextualToolbar, type UsaContextualToolbarElement };
 export { defineTurntable, type UsaTurntableElement };
 export { defineSquircle, type UsaSquircleElement };
+export { definePianoKeys, type UsaPianoKeysElement };
+export { defineAbacus, type UsaAbacusElement };
+export { defineCombinationLock, type UsaCombinationLockElement };
+export { defineBalanceScale, type UsaBalanceScaleElement };
+export { defineGearTrain, type UsaGearTrainElement };
+export { defineDipSwitch, type UsaDipSwitchElement };
+export { defineSlidingPuzzle, type UsaSlidingPuzzleElement };
+export { defineProtractor, type UsaProtractorElement };
+export { defineZipper, type UsaZipperElement };
+export { defineBookshelf, type UsaBookshelfElement };
+export { defineChessClock, type UsaChessClockElement };
+export { defineSpiritLevel, type UsaSpiritLevelElement };
+export { noteName, parseNote, noteFreq, isBlack, keyLayout, KEY_ROW, rodBeads, beadTouch, abacusDigits, abacusValue, wheelStep, wheelDrag, lockMatch, parseWeights, beamTilt, panSums, parseTeeth, gearRatios, gearRadius, gearPath, gearPhase, bitsOf, valueOfBits, bitText, solvedBoard, isSolved as puzzleSolved, canSlide, slide as slideTile, arrowTile, shuffleBoard, seeded as benchSeeded, tilesHome, protractorAngle, snapAngle, angleKind, zipperGap, zipperSettle, hashText, spineLook, spineLean, clockFace, parseControl, bubbleAt, isLevel, deviceTilt } from './bench-kit-31';
 export { defineGradientEditor, type UsaGradientEditorElement };
 export { defineToneCurve, type UsaToneCurveElement };
 export { defineAudioMixer, type UsaAudioMixerElement };
@@ -945,6 +970,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
   '17.28': { 'usa-squircle': defineSquircle, 'usa-gradient-editor': defineGradientEditor, 'usa-tone-curve': defineToneCurve, 'usa-audio-mixer': defineAudioMixer, 'usa-contact-sheet': defineContactSheet, 'usa-storyboard': defineStoryboard },
   '17.27': { 'usa-magnetic-cluster': defineMagneticCluster, 'usa-pinch-stage': definePinchStage, 'usa-softbody-panel': defineSoftbodyPanel, 'usa-liquid-lens': defineLiquidLens, 'usa-iridescent-surface': defineIridescentSurface, 'usa-product-stage': defineProductStage, 'usa-fluid-orb': defineFluidOrb, 'usa-ai-stream': defineAiStream, 'usa-generation-queue': defineGenerationQueue, 'usa-node-canvas': defineNodeCanvas, 'usa-clip-trimmer': defineClipTrimmer, 'usa-contextual-toolbar': defineContextualToolbar, 'usa-turntable': defineTurntable },
   '17.26': { 'usa-rotary-dial': defineRotaryDial, 'usa-cassette-tape': defineCassetteTape, 'usa-polaroid-print': definePolaroidPrint, 'usa-radio-tuner': defineRadioTuner, 'usa-nixie-tube': defineNixieTube, 'usa-metronome': defineMetronome, 'usa-label-maker': defineLabelMaker, 'usa-tape-measure': defineTapeMeasure },
@@ -1396,6 +1422,30 @@ declare global {
     'mo-contextual-toolbar': UsaContextualToolbarElement;
     'usa-turntable': UsaTurntableElement;
     'mo-turntable': UsaTurntableElement;
+    'usa-piano-keys': UsaPianoKeysElement;
+    'mo-piano-keys': UsaPianoKeysElement;
+    'usa-abacus': UsaAbacusElement;
+    'mo-abacus': UsaAbacusElement;
+    'usa-combination-lock': UsaCombinationLockElement;
+    'mo-combination-lock': UsaCombinationLockElement;
+    'usa-balance-scale': UsaBalanceScaleElement;
+    'mo-balance-scale': UsaBalanceScaleElement;
+    'usa-gear-train': UsaGearTrainElement;
+    'mo-gear-train': UsaGearTrainElement;
+    'usa-dip-switch': UsaDipSwitchElement;
+    'mo-dip-switch': UsaDipSwitchElement;
+    'usa-sliding-puzzle': UsaSlidingPuzzleElement;
+    'mo-sliding-puzzle': UsaSlidingPuzzleElement;
+    'usa-protractor': UsaProtractorElement;
+    'mo-protractor': UsaProtractorElement;
+    'usa-zipper': UsaZipperElement;
+    'mo-zipper': UsaZipperElement;
+    'usa-bookshelf': UsaBookshelfElement;
+    'mo-bookshelf': UsaBookshelfElement;
+    'usa-chess-clock': UsaChessClockElement;
+    'mo-chess-clock': UsaChessClockElement;
+    'usa-spirit-level': UsaSpiritLevelElement;
+    'mo-spirit-level': UsaSpiritLevelElement;
     'usa-squircle': UsaSquircleElement;
     'mo-squircle': UsaSquircleElement;
     'usa-gradient-editor': UsaGradientEditorElement;

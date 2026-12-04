@@ -15,4 +15,4 @@ function registerHoldFill() {
 exports.effect = effect;
 exports.register = registerHoldFill;
 exports.registerHoldFill = registerHoldFill;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/hold-fill.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/hold-fill.cjs.map

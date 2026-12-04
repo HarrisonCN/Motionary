@@ -178,4 +178,4 @@ function definePeelCard(tag = 'usa-peel-card') {
 }
 
 export { definePeelCard };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/peel-card.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/peel-card.js.map
