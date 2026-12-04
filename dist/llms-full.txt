@@ -6820,7 +6820,7 @@ A surface with continuous-curvature corners: the corners blend into the edges in
 - Methods: `morph()`
 
 ```html
-<mo-squircle radius="auto" press-radius="34" label="卡片" style="width:220px;height:140px;padding:18px"><mo-squircle nested style="height:100%;background:var(--mo-kit-accent-soft,#e7ecff)"></mo-squircle></mo-squircle>
+<mo-squircle radius="auto" press-radius="34" label="卡片" style="width:220px;height:140px;--usa-sq-padding:18px"><mo-squircle nested style="--usa-sq-fill:var(--mo-kit-accent-soft,#e7ecff)"></mo-squircle></mo-squircle>
 ```
 
 ### <mo-squish-indicator> (legacy <usa-squish-indicator>) — Squish indicator

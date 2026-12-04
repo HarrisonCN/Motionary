@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
-var shapeKit28 = require('../chunks/shape-kit-28-DjZq6DGI.cjs');
+var shapeKit28 = require('../chunks/shape-kit-28-DflzS6TI.cjs');
 
 /** The squircle elements on the page share this attribute name to find each other for `nested`. */
 const MARK = 'data-usa-squircle';
