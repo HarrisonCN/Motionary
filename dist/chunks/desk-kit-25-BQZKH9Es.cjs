@@ -267,4 +267,4 @@ exports.stampPress = stampPress;
 exports.stampSpot = stampSpot;
 exports.stampTilt = stampTilt;
 exports.tinePoints = tinePoints;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/chunks/desk-kit-25-BQZKH9Es.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/chunks/desk-kit-25-BQZKH9Es.cjs.map

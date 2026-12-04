@@ -4,9 +4,10 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var runtimeLink = require('../chunks/runtime-link-CkabyHDa.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
-var registry = require('../chunks/registry-Blqf8U_u.cjs');
+var runtimeLink = require('../chunks/runtime-link-DX3WVVoO.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
+var registry = require('../chunks/registry-1_VEzRgb.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 const WORDS = { idle: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', error: 'Something went wrong' };
@@ -23,7 +24,7 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
         }
         get state() {
             const s = this.str('state', 'idle');
-            return spatialKit27.ORB_STATES.includes(s) ? s : 'idle';
+            return spatialKit27$1.ORB_STATES.includes(s) ? s : 'idle';
         }
         set state(v) {
             this.setAttribute('state', String(v));
@@ -61,7 +62,7 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
             const toggle = this.flag('toggle');
             const label = this.str('label', 'Assistant');
             const names = this.str('states', '').split(',').map((w) => w.trim());
-            const words = Object.fromEntries(spatialKit27.ORB_STATES.map((k, i) => [k, names[i] || WORDS[k]]));
+            const words = Object.fromEntries(spatialKit27$1.ORB_STATES.map((k, i) => [k, names[i] || WORDS[k]]));
             this._level = Math.max(0, Math.min(1, this.num('level', 0)));
             const root = moments.make('div', 'usa-sp usa-orb');
             root.style.setProperty('--size', `${size}px`);
@@ -101,7 +102,7 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
             this.append(root);
             // ----- motion state: every number eases towards the state's target
             let state = this.state;
-            let target = spatialKit27.orbMotion(state, this._level);
+            let target = spatialKit27$1.orbMotion(state, this._level);
             const cur = { ...target };
             let level = 0;
             let phase = 0;
@@ -127,10 +128,10 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
                     const a = (i / n) * Math.PI * 2;
                     const x = Math.cos(a);
                     const y = Math.sin(a);
-                    const k = 1 + (this.reduced ? 0 : spatialKit27.orbNoise(x, y, 0.3, phase, cur.swirl) * cur.amp);
+                    const k = 1 + (this.reduced ? 0 : spatialKit27$1.orbNoise(x, y, 0.3, phase, cur.swirl) * cur.amp);
                     return { x: x * r * k, y: y * r * k };
                 });
-                blob.setAttribute('d', spatialKit27.smoothPath(pts, 1));
+                blob.setAttribute('d', spatialKit27$1.smoothPath(pts, 1));
                 const h = cur.hue;
                 stops[0].setAttribute('stop-color', `hsl(${(h + 30).toFixed(0)} 90% 74%)`);
                 stops[1].setAttribute('stop-color', `hsl(${h.toFixed(0)} 78% 52%)`);
@@ -152,8 +153,8 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
             };
             const loop = (_t, dtMs) => {
                 const dt = Math.min(0.1, dtMs / 1000);
-                level = spatialKit27.levelFollow(level, this._level, dt);
-                target = spatialKit27.orbMotion(state, level);
+                level = spatialKit27$1.levelFollow(level, this._level, dt);
+                target = spatialKit27$1.orbMotion(state, level);
                 const k = 1 - Math.exp(-dt / 0.35);
                 cur.amp = ease(cur.amp, target.amp, Math.min(1, k * 2.5));
                 cur.speed = ease(cur.speed, target.speed, k);
@@ -166,7 +167,7 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
             const run = () => {
                 if (this.reduced) {
                     // no motion: jump to the state's look and draw once
-                    Object.assign(cur, spatialKit27.orbMotion(state, 0));
+                    Object.assign(cur, spatialKit27$1.orbMotion(state, 0));
                     draw();
                     return;
                 }
@@ -230,7 +231,7 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
             });
             this._api = {
                 state: (s) => {
-                    const next = spatialKit27.ORB_STATES.includes(s) ? s : 'idle';
+                    const next = spatialKit27$1.ORB_STATES.includes(s) ? s : 'idle';
                     if (next === state)
                         return;
                     state = next;
@@ -264,4 +265,4 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
 }
 
 exports.defineFluidOrb = defineFluidOrb;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/fluid-orb.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/fluid-orb.cjs.map

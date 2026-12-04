@@ -15,4 +15,4 @@ function registerPathMorph() {
 exports.effect = effect;
 exports.register = registerPathMorph;
 exports.registerPathMorph = registerPathMorph;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/effects/path-morph.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/path-morph.cjs.map

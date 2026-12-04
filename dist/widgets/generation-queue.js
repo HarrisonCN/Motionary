@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { a0 as css, n as fillText, I as dropIndex, L as queueSummary, K as moveItem, J as JOB_STATES } from '../chunks/spatial-kit-27-D9uOoDw2.js';
+import { n as fillText, I as dropIndex, L as queueSummary, K as moveItem, J as JOB_STATES } from '../chunks/spatial-kit-27-Ba-RTD37.js';
+import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
 
 const STATE_TEXT = { queued: 'Queued', running: 'Running', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
 const STATE_KEYS = ['queued', 'running', 'done', 'failed', 'cancelled'];
@@ -374,4 +375,4 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
 }
 
 export { defineGenerationQueue };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/generation-queue.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/generation-queue.js.map

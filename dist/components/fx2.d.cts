@@ -923,6 +923,52 @@ declare function registerMatterPack(): void;
 declare const DRAW_FX: EffectDefinition[];
 declare function registerDrawPack(): void;
 
+/**
+ * 17.28 — Field pack (`motionary/fx/field` = `motionary/components/fx-field`): six effects for surfaces and backgrounds,
+ * registered through `registerEffect()`. Each is persistent: run it once (`bindEffect(el, name, { trigger: 'load' })` or
+ * `<usa-fx trigger="load">`) and it keeps reacting until the returned cleanup runs.
+ *
+ * What each one really is, so a page can choose honestly:
+ * - `marbling` — Canvas 2D. Paper marbling: drops of ink float on the surface and keep their area exactly as they push
+ *   each other aside; drag through them to comb, tap to drop more ink. Jaffer's marbling maths on the CPU, not a shader.
+ * - `moire-field` — styles only. Two sets of fine rings interfere into large moving patterns; one set follows the pointer.
+ * - `caustics` — a real WebGL2 fragment shader (rippled light like the floor of a pool), lit from the pointer. Without
+ *   WebGL2 it falls back to a CSS gradient approximation and marks the element `data-usa-fx-fallback="css"`.
+ * - `chromatic-split` — a CSS / SVG approximation of lens colour fringing: red and cyan copies of the element (as
+ *   `drop-shadow` filters) part in the direction the pointer moves and settle back on a spring. No shader.
+ * - `directional-hover` — a fill slides in from the edge the pointer came in by and leaves by the edge it went out by.
+ *   CSS `clip-path` on a layer.
+ * - `surface-dent` — the surface gives under a press: a soft dent with shading under the pointer (or the centre, for
+ *   Enter / Space) that springs back without wobbling. CSS gradients.
+ *
+ * Input: everything works with mouse, pen, touch and trackpad (pointer events) and with the keyboard (focus counts as
+ * hover; Enter / Space as a press). On screens without hover, hover effects answer to a press instead.
+ * Performance: canvases stop off screen and in hidden tabs, keep the device-pixel ratio under a cap and size their work
+ * by `quality` (`low` | `medium` | `high` | `ultra` | `auto`, the default, which reads the device). Reduced motion:
+ * the background effects draw one still frame; the hover and press effects keep their end state without motion.
+ */
+
+type Quality = 'low' | 'medium' | 'high' | 'ultra';
+declare const QUALITY_LEVELS: readonly Quality[];
+/** Work per quality level: the device-pixel-ratio cap for canvases and the most outline points per marbling drop. */
+declare const QUALITY: Record<Quality, {
+    dpr: number;
+    points: number;
+}>;
+/**
+ * `auto` picks a level from what the device says about itself: data saver or ≤ 2 cores → low, ≤ 4 cores or ≤ 4 GB → medium,
+ * otherwise high (ultra only when asked for). Anything else is read as a level name.
+ */
+declare function qualityLevel(option: unknown, device?: {
+    cores?: number;
+    memory?: number;
+    saveData?: boolean;
+}): Quality;
+declare const FIELD_FX: EffectDefinition[];
+/** What each field effect is made with: `shader` (GPU program), `canvas` (2D canvas on the CPU) or `css` (styles only). */
+declare const FIELD_TECH: Record<string, 'shader' | 'canvas' | 'css'>;
+declare function registerFieldPack(): void;
+
 interface GenFrame {
     ctx: CanvasRenderingContext2D;
     /** CSS-pixel size of the canvas. */
@@ -1010,5 +1056,5 @@ declare function effectPlugins(): MotionPlugin[];
 /** Register plugins (each once); returns the names of their effects (9.9). */
 declare function usePlugins(...plugins: MotionPlugin[]): string[];
 
-export { AI_FX, CAMERA_MOVES, CHART_FX, CINEMA_FX, CYBER_FX, DEFAULT_MOTION_PREFS, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, EFFECT_PACK_FORMAT, FESTIVAL_FX, FOCUS_FX, FORM_FX, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GLSL_HEAD, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MOTION_PREFS_KEY, MUSIC_FX, ORGANIC_FX, PALETTES, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, SURFACE_THEMES, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, VerletWorld, WEATHER_FX, WGSL_HEAD, applyMotionPreferences, applySurfaceTheme, arcPath, blobRadius, cameraFrame, crossDocumentTransitions, decodeFrame, definePlugin, effectPlugins, fanAngles, fieldFallback, flashCount, fpsMeter, frameSequence, glslToWgsl, isFlashSafe, loadEffectPack, loadMotionPreferences, lottieToKeyframes, lottieToSvg, meshGradient, musicSample, offscreenRender, orientationToTilt, packManifest, pageTransition, paperRandom, parseFigure, pinchAngle, pinchScale, pixelSteps, pointsToPath, register3dPack, registerAiPack, registerAllPlugins, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, riveInputs, roughLine, routeLength, runInWorker, samplePath, scrollProgress, scrubVideo, seededRandom, shaderBackground, shakeFrames, skyAt, sparkVectors, splitChars, splitWords, supportsWebGL2, supportsWebGPU, syntheticSample, throwPath, trackPointer, usePlugins, validateManifest, vestibularSafe, webgpuBackground, wgslModule, xrSupport, yawToOffset };
-export type { EffectPackManifest, MotionPlugin, ShaderSpec };
+export { AI_FX, CAMERA_MOVES, CHART_FX, CINEMA_FX, CYBER_FX, DEFAULT_MOTION_PREFS, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, EFFECT_PACK_FORMAT, FESTIVAL_FX, FIELD_FX, FIELD_TECH, FOCUS_FX, FORM_FX, QUALITY as FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GLSL_HEAD, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MOTION_PREFS_KEY, MUSIC_FX, ORGANIC_FX, PALETTES, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, SURFACE_THEMES, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, VerletWorld, WEATHER_FX, WGSL_HEAD, applyMotionPreferences, applySurfaceTheme, arcPath, blobRadius, cameraFrame, crossDocumentTransitions, decodeFrame, definePlugin, effectPlugins, fanAngles, fieldFallback, flashCount, fpsMeter, frameSequence, qualityLevel as fxQualityLevel, glslToWgsl, isFlashSafe, loadEffectPack, loadMotionPreferences, lottieToKeyframes, lottieToSvg, meshGradient, musicSample, offscreenRender, orientationToTilt, packManifest, pageTransition, paperRandom, parseFigure, pinchAngle, pinchScale, pixelSteps, pointsToPath, register3dPack, registerAiPack, registerAllPlugins, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, riveInputs, roughLine, routeLength, runInWorker, samplePath, scrollProgress, scrubVideo, seededRandom, shaderBackground, shakeFrames, skyAt, sparkVectors, splitChars, splitWords, supportsWebGL2, supportsWebGPU, syntheticSample, throwPath, trackPointer, usePlugins, validateManifest, vestibularSafe, webgpuBackground, wgslModule, xrSupport, yawToOffset };
+export type { EffectPackManifest, Quality as FxQuality, MotionPlugin, ShaderSpec };

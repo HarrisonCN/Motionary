@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 function defineNodeCanvas(tag = 'usa-node-canvas') {
@@ -18,10 +19,10 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
             return ['graph', 'grid', 'label', 'fit-label', 'input-label', 'output-label', 'wire-label', 'invalid-label', 'self-label', 'duplicate-label', 'loop-label', 'connected-label', 'removed-label', 'cancelled-label', 'connecting-label', 'pick-label'];
         }
         get graph() {
-            return this._api?.get() ?? spatialKit27.parseGraph(this.str('graph'));
+            return this._api?.get() ?? spatialKit27$1.parseGraph(this.str('graph'));
         }
         set graph(g) {
-            const clean = spatialKit27.parseGraph(JSON.stringify(g ?? {}));
+            const clean = spatialKit27$1.parseGraph(JSON.stringify(g ?? {}));
             if (this._api)
                 this._api.set(clean);
             else
@@ -40,7 +41,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
             if (name === 'graph' && this._quiet)
                 return;
             if (name === 'graph' && this._api)
-                return void this._api.set(spatialKit27.parseGraph(this.str('graph')));
+                return void this._api.set(spatialKit27$1.parseGraph(this.str('graph')));
             super.changed(name);
         }
         mount() {
@@ -83,7 +84,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
             live.setAttribute('aria-live', 'polite');
             root.append(viewport, tools, live);
             this.append(root);
-            let graph = spatialKit27.parseGraph(this.str('graph'));
+            let graph = spatialKit27$1.parseGraph(this.str('graph'));
             let view = { x: 24, y: 24, scale: 1, rotate: 0 };
             const nodeEls = new Map();
             const wireEls = new Map();
@@ -116,7 +117,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                 b.dataset.node = n.id;
                 b.dataset.port = p;
                 b.dataset.side = side;
-                b.setAttribute('aria-label', spatialKit27.fillText(side === 'in' ? words.input : words.output, { port: p, node: n.title }));
+                b.setAttribute('aria-label', spatialKit27$1.fillText(side === 'in' ? words.input : words.output, { port: p, node: n.title }));
                 const dot = moments.make('span', 'usa-port-dot');
                 dot.setAttribute('aria-hidden', 'true');
                 b.append(dot, moments.make('span', 'usa-port-name', p));
@@ -158,12 +159,12 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
             };
             const drawWires = () => {
                 for (const e of graph.edges) {
-                    const p = wireEls.get(spatialKit27.edgeKey(e));
+                    const p = wireEls.get(spatialKit27$1.edgeKey(e));
                     if (!p)
                         continue;
                     const a = portAt(e.from, e.out, 'out');
                     const b = portAt(e.to, e.in, 'in');
-                    p.setAttribute('d', spatialKit27.wire(a.x, a.y, b.x, b.y));
+                    p.setAttribute('d', spatialKit27$1.wire(a.x, a.y, b.x, b.y));
                 }
             };
             const markPorts = () => {
@@ -174,21 +175,21 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                 }
             };
             const buildWires = () => {
-                const keep = new Set(graph.edges.map(spatialKit27.edgeKey));
+                const keep = new Set(graph.edges.map(spatialKit27$1.edgeKey));
                 for (const [k, p] of wireEls)
                     if (!keep.has(k)) {
                         p.remove();
                         wireEls.delete(k);
                     }
                 for (const e of graph.edges) {
-                    const k = spatialKit27.edgeKey(e);
+                    const k = spatialKit27$1.edgeKey(e);
                     if (wireEls.has(k))
                         continue;
                     const p = document.createElementNS(SVG, 'path');
                     p.setAttribute('class', 'usa-wire');
                     p.setAttribute('tabindex', '0');
                     p.setAttribute('role', 'button');
-                    p.setAttribute('aria-label', spatialKit27.fillText(words.wire, { from: titleOf(e.from), out: e.out, to: titleOf(e.to), in: e.in }));
+                    p.setAttribute('aria-label', spatialKit27$1.fillText(words.wire, { from: titleOf(e.from), out: e.out, to: titleOf(e.to), in: e.in }));
                     p.dataset.key = k;
                     svg.insertBefore(p, ghost);
                     wireEls.set(k, p);
@@ -224,16 +225,16 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                     return reject('invalid', words.invalid);
                 if (e.from === e.to)
                     return reject('self', words.self_);
-                if (graph.edges.some((x) => spatialKit27.edgeKey(x) === spatialKit27.edgeKey(e)))
+                if (graph.edges.some((x) => spatialKit27$1.edgeKey(x) === spatialKit27$1.edgeKey(e)))
                     return reject('duplicate', words.duplicate);
                 // an input takes one wire: the old one goes
                 const replaced = graph.edges.find((x) => x.to === e.to && x.in === e.in) ?? null;
                 const rest = graph.edges.filter((x) => x !== replaced);
-                if (spatialKit27.makesCycle(rest, e.from, e.to))
+                if (spatialKit27$1.makesCycle(rest, e.from, e.to))
                     return reject('cycle', words.loop);
                 graph = { nodes: graph.nodes, edges: [...rest, { from: e.from, out: e.out, to: e.to, in: e.in }] };
                 buildWires();
-                const p = wireEls.get(spatialKit27.edgeKey(e));
+                const p = wireEls.get(spatialKit27$1.edgeKey(e));
                 if (p && !this.reduced) {
                     const len = p.getTotalLength?.() || 0;
                     if (len)
@@ -241,18 +242,18 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                 }
                 microKit16.tick(this, 8);
                 if (announce)
-                    say(spatialKit27.fillText(words.connected, { from: from.title, out: e.out, to: to.title, in: e.in }));
+                    say(spatialKit27$1.fillText(words.connected, { from: from.title, out: e.out, to: to.title, in: e.in }));
                 this.emit('connect', { edge: { ...e }, replaced });
                 write();
                 return true;
             };
             const drop = (e) => {
-                const k = spatialKit27.edgeKey(e);
-                if (!graph.edges.some((x) => spatialKit27.edgeKey(x) === k))
+                const k = spatialKit27$1.edgeKey(e);
+                if (!graph.edges.some((x) => spatialKit27$1.edgeKey(x) === k))
                     return;
-                graph = { nodes: graph.nodes, edges: graph.edges.filter((x) => spatialKit27.edgeKey(x) !== k) };
+                graph = { nodes: graph.nodes, edges: graph.edges.filter((x) => spatialKit27$1.edgeKey(x) !== k) };
                 buildWires();
-                say(spatialKit27.fillText(words.removed, { from: titleOf(e.from), to: titleOf(e.to) }));
+                say(spatialKit27$1.fillText(words.removed, { from: titleOf(e.from), to: titleOf(e.to) }));
                 this.emit('disconnect', { edge: { ...e } });
                 write();
             };
@@ -281,7 +282,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                 applyView();
             };
             const zoomAt = (factor, px, py) => {
-                view = spatialKit27.zoomAbout(view, factor, px, py, 0.4, 2.5);
+                view = spatialKit27$1.zoomAbout(view, factor, px, py, 0.4, 2.5);
                 applyView();
             };
             this._api = {
@@ -350,7 +351,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                     const [a, b] = [...touches.values()];
                     const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
                     const r = viewport.getBoundingClientRect();
-                    view = spatialKit27.zoomAbout(view, (pinch.scale * (d / pinch.d)) / view.scale, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, 0.4, 2.5);
+                    view = spatialKit27$1.zoomAbout(view, (pinch.scale * (d / pinch.d)) / view.scale, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, 0.4, 2.5);
                     applyView();
                     return;
                 }
@@ -382,7 +383,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                 else {
                     const a = portAt(drag.node, drag.port, 'out');
                     const b = toWorld(e);
-                    ghost.setAttribute('d', spatialKit27.wire(a.x, a.y, b.x, b.y));
+                    ghost.setAttribute('d', spatialKit27$1.wire(a.x, a.y, b.x, b.y));
                     // light up the input under the pointer
                     const hit = document.elementFromPoint?.(e.clientX, e.clientY)?.closest?.('.usa-port-in');
                     world.querySelectorAll('.usa-port-in[data-target]').forEach((x) => x !== hit && x.removeAttribute('data-target'));
@@ -406,8 +407,8 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                     const n = graph.nodes.find((x) => x.id === d.id);
                     if (!n)
                         return;
-                    n.x = spatialKit27.snapGrid(n.x, grid);
-                    n.y = spatialKit27.snapGrid(n.y, grid);
+                    n.x = spatialKit27$1.snapGrid(n.x, grid);
+                    n.y = spatialKit27$1.snapGrid(n.y, grid);
                     place(n);
                     drawWires();
                     this.emit('move', { id: n.id, x: n.x, y: n.y });
@@ -467,8 +468,8 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                     if (!n || !d)
                         return;
                     e.preventDefault();
-                    n.x = spatialKit27.snapGrid(n.x + d[0], grid);
-                    n.y = spatialKit27.snapGrid(n.y + d[1], grid);
+                    n.x = spatialKit27$1.snapGrid(n.x + d[0], grid);
+                    n.y = spatialKit27$1.snapGrid(n.y + d[1], grid);
                     place(n);
                     drawWires();
                     this.emit('move', { id: n.id, x: n.x, y: n.y });
@@ -478,7 +479,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                 if (t.classList?.contains('usa-wire') && (e.key === 'Delete' || e.key === 'Backspace')) {
                     e.preventDefault();
                     const k = t.dataset.key;
-                    const edge = graph.edges.find((x) => spatialKit27.edgeKey(x) === k);
+                    const edge = graph.edges.find((x) => spatialKit27$1.edgeKey(x) === k);
                     if (edge)
                         drop(edge);
                     viewport.focus();
@@ -516,7 +517,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
                     pending = { node, port: name };
                     port.toggleAttribute('data-pending', true);
                     root.toggleAttribute('data-connecting', true);
-                    say(spatialKit27.fillText(words.connecting, { node: titleOf(node), port: name }));
+                    say(spatialKit27$1.fillText(words.connecting, { node: titleOf(node), port: name }));
                 }
                 else if (pending) {
                     const p = pending;
@@ -528,7 +529,7 @@ function defineNodeCanvas(tag = 'usa-node-canvas') {
             });
             this.listen(svg, 'dblclick', (e) => {
                 const k = e.target.dataset?.key;
-                const edge = graph.edges.find((x) => spatialKit27.edgeKey(x) === k);
+                const edge = graph.edges.find((x) => spatialKit27$1.edgeKey(x) === k);
                 if (edge)
                     drop(edge);
             });
@@ -557,4 +558,4 @@ function structuredCloneSafe(g) {
 }
 
 exports.defineNodeCanvas = defineNodeCanvas;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/node-canvas.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/node-canvas.cjs.map

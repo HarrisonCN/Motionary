@@ -6,9 +6,10 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
-var runtimeLink = require('../chunks/runtime-link-CkabyHDa.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-D4P2fgmZ.cjs');
-var registry = require('../chunks/registry-Blqf8U_u.cjs');
+var runtimeLink = require('../chunks/runtime-link-DX3WVVoO.cjs');
+var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
+var registry = require('../chunks/registry-1_VEzRgb.cjs');
 
 const MODELS = ['vessel', 'puck', 'knob'];
 const deg = (r) => Math.round(((((r * 180) / Math.PI) % 360) + 360) % 360);
@@ -23,7 +24,7 @@ function defineProductStage(tag = 'usa-product-stage') {
             return ['model', 'material', 'materials', 'spin', 'label', 'material-label', 'viewer-label', 'hint-label'];
         }
         get material() {
-            return this._api?.material() ?? spatialKit27.materialOf(this.str('material')).id;
+            return this._api?.material() ?? spatialKit27$1.materialOf(this.str('material')).id;
         }
         set material(v) {
             if (this._api)
@@ -66,9 +67,9 @@ function defineProductStage(tag = 'usa-product-stage') {
                     names.set(key, nm);
                 return key;
             })
-                .filter((id) => spatialKit27.MATERIALS.some((m) => m.id === id));
+                .filter((id) => spatialKit27$1.MATERIALS.some((m) => m.id === id));
             const named = (m) => (names.has(m.id) ? { ...m, name: names.get(m.id) } : m);
-            const mats = (offered.length ? spatialKit27.MATERIALS.filter((m) => offered.includes(m.id)) : [...spatialKit27.MATERIALS]).map(named);
+            const mats = (offered.length ? spatialKit27$1.MATERIALS.filter((m) => offered.includes(m.id)) : [...spatialKit27$1.MATERIALS]).map(named);
             const label = this.str('label', 'Product');
             const spin = this.flag('spin');
             const hintWords = this.str('hint-label', '{material}. Turned {deg} degrees, zoom {zoom} times. Arrow keys turn and tilt, plus and minus zoom, 0 resets.');
@@ -107,7 +108,7 @@ function defineProductStage(tag = 'usa-product-stage') {
             root.append(view, name, swatches);
             this.append(root);
             // ----- state
-            const want = spatialKit27.materialOf(this.str('material')).id;
+            const want = spatialKit27$1.materialOf(this.str('material')).id;
             let current = mats.find((m) => m.id === want) ?? mats[0];
             let shown = current;
             let from = current;
@@ -160,13 +161,13 @@ function defineProductStage(tag = 'usa-product-stage') {
                 root.dataset.material = current.id;
             };
             const describe = () => {
-                hint.textContent = spatialKit27.fillText(hintWords, { material: current.name, deg: deg(yaw), zoom: zoom.toFixed(1) });
+                hint.textContent = spatialKit27$1.fillText(hintWords, { material: current.name, deg: deg(yaw), zoom: zoom.toFixed(1) });
             };
             // ----- springs
             const blend = spring.createSpring({
                 value: 1,
                 spring: { stiffness: 120, damping: 20, precision: 0.001 },
-                onUpdate: (t) => ((shown = spatialKit27.mixMaterial(from, current, Math.min(1, Math.max(0, t)))), invalidate()),
+                onUpdate: (t) => ((shown = spatialKit27$1.mixMaterial(from, current, Math.min(1, Math.max(0, t)))), invalidate()),
             });
             let restKey = '';
             const atRest = () => {
@@ -500,4 +501,4 @@ function defineProductStage(tag = 'usa-product-stage') {
 }
 
 exports.defineProductStage = defineProductStage;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/product-stage.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/product-stage.cjs.map

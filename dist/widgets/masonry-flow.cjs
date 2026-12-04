@@ -128,4 +128,4 @@ function defineMasonryFlow(tag = 'usa-masonry-flow') {
 }
 
 exports.defineMasonryFlow = defineMasonryFlow;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/masonry-flow.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/masonry-flow.cjs.map

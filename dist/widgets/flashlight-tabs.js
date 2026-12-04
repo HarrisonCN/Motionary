@@ -228,4 +228,4 @@ function defineFlashlightTabs(tag = 'usa-flashlight-tabs') {
 }
 
 export { defineFlashlightTabs };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/flashlight-tabs.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/flashlight-tabs.js.map

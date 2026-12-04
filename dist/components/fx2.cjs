@@ -35,6 +35,7 @@ var components_fxPerf = require('./fx-perf.cjs');
 var components_fxHover = require('./fx-hover.cjs');
 var components_fxMatter = require('./fx-matter.cjs');
 var components_fxDraw = require('./fx-draw.cjs');
+var components_fxField = require('./fx-field.cjs');
 var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** The 6.x effect packs by name. */
@@ -73,6 +74,7 @@ const EFFECT_PACKS = {
     hover: components_fxHover.HOVER_FX,
     matter: components_fxMatter.MATTER_FX,
     draw: components_fxDraw.DRAW_FX,
+    field: components_fxField.FIELD_FX,
 };
 /** Register every built-in effect pack — each one is a plugin (9.9; idempotent). */
 function registerAllPlugins() {
@@ -110,6 +112,7 @@ function registerAllPlugins() {
     components_fxHover.registerHoverPack();
     components_fxMatter.registerMatterPack();
     components_fxDraw.registerDrawPack();
+    components_fxField.registerFieldPack();
 }
 const PACK_SOURCES = EFFECT_PACKS;
 /** Make a plugin object (9.9). */
@@ -269,9 +272,15 @@ exports.MATTER_FX = components_fxMatter.MATTER_FX;
 exports.registerMatterPack = components_fxMatter.registerMatterPack;
 exports.DRAW_FX = components_fxDraw.DRAW_FX;
 exports.registerDrawPack = components_fxDraw.registerDrawPack;
+exports.FIELD_FX = components_fxField.FIELD_FX;
+exports.FIELD_TECH = components_fxField.FIELD_TECH;
+exports.FX_QUALITY = components_fxField.FX_QUALITY;
+exports.FX_QUALITY_LEVELS = components_fxField.QUALITY_LEVELS;
+exports.fxQualityLevel = components_fxField.fxQualityLevel;
+exports.registerFieldPack = components_fxField.registerFieldPack;
 exports.EFFECT_PACKS = EFFECT_PACKS;
 exports.definePlugin = definePlugin;
 exports.effectPlugins = effectPlugins;
 exports.registerAllPlugins = registerAllPlugins;
 exports.usePlugins = usePlugins;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/components/fx2.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/fx2.cjs.map

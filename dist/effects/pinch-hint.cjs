@@ -15,4 +15,4 @@ function registerPinchHint() {
 exports.effect = effect;
 exports.register = registerPinchHint;
 exports.registerPinchHint = registerPinchHint;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/effects/pinch-hint.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/pinch-hint.cjs.map

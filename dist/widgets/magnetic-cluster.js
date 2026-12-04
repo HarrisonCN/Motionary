@@ -3,7 +3,8 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
-import { a0 as css, i as clusterSeed, t as isTap, j as clusterStep, h as clusterAtRest } from '../chunks/spatial-kit-27-D9uOoDw2.js';
+import { i as clusterSeed, t as isTap, j as clusterStep, h as clusterAtRest } from '../chunks/spatial-kit-27-Ba-RTD37.js';
+import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
 
 const list = (s) => [...new Set(s.split(',').map((x) => x.trim()).filter(Boolean))].slice(0, 60);
 function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
@@ -312,4 +313,4 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
 }
 
 export { defineMagneticCluster };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/magnetic-cluster.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/magnetic-cluster.js.map

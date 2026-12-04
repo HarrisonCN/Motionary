@@ -1,7 +1,8 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { a0 as css, s as inlineParts, R as settledText, U as streamWords } from '../chunks/spatial-kit-27-D9uOoDw2.js';
+import { s as inlineParts, R as settledText, U as streamWords } from '../chunks/spatial-kit-27-Ba-RTD37.js';
+import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
 
 const TAGS = { text: 'span', code: 'code', strong: 'strong', em: 'em', break: 'br' };
 function defineAiStream(tag = 'usa-ai-stream') {
@@ -345,4 +346,4 @@ function defineAiStream(tag = 'usa-ai-stream') {
 }
 
 export { defineAiStream };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.27.0/dist/widgets/ai-stream.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/ai-stream.js.map
