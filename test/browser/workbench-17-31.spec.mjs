@@ -1,9 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('17.31 workbench works by keyboard and pointer', async ({ page, browserName }) => {
+test('17.31 workbench works by keyboard and pointer', async ({ page }) => {
   test.setTimeout(90_000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  // newer Chromium asks for the motion sensor like Safari does, and a headless run cannot answer:
+  // grant it, so every browser goes through the same permission path
+  await page.addInitScript(() => {
+    if ('DeviceOrientationEvent' in window)
+      Object.defineProperty(DeviceOrientationEvent, 'requestPermission', { configurable: true, value: () => Promise.resolve('granted') });
+  });
   await page.goto('/showcase/workbench.html');
   const logOf = (name) => page.locator(`[data-log="${name}"]`);
 
@@ -65,13 +71,19 @@ test('17.31 workbench works by keyboard and pointer', async ({ page, browserName
   await page.keyboard.press('Home');
   await expect(logOf('level')).toHaveText('水平了');
   await expect(level).toHaveAttribute('aria-valuetext', 'Level (0.0 degrees)');
-  // the sensor button: Chromium has the sensor API without a permission prompt; Safari asks for permission
+  // the sensor button: the permission is granted by the init script above; a browser with no
+  // orientation events shows no button at all
   const sensor = tools.getByRole('button', { name: '用手机的倾斜' });
-  if (browserName === 'chromium') {
+  if (await sensor.count()) {
     await sensor.click();
     await expect(logOf('level')).toHaveText('正在跟随手机的倾斜');
+    await expect(sensor).toHaveAttribute('aria-pressed', 'true');
+    // a tilt to the right follows the device
+    await page.evaluate(() => window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta: 0, gamma: 4 })));
+    await expect(level).toHaveAttribute('aria-valuetext', '4.0 degrees, right end low');
     await sensor.click();
     await expect(logOf('level')).toHaveText('改回手动');
+    await expect(sensor).toHaveAttribute('aria-pressed', 'false');
   }
 
   // gears: Page Up turns the driver a quarter turn
