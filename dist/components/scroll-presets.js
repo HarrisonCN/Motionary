@@ -1,4 +1,4 @@
-import { p as prefersReducedMotion } from '../chunks/base-CyfWSCZg.js';
+import { p as prefersReducedMotion, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
 
 /**
@@ -264,7 +264,7 @@ const DEFS = [
         },
     },
 ];
-const SCROLL_PRESETS = Object.fromEntries(DEFS.map((d) => [d.name, d]));
+const SCROLL_PRESETS = /*#__PURE__*/ Object.fromEntries(DEFS.map((d) => [d.name, d]));
 /** Add or replace a preset. */
 function registerScrollPreset(def) {
     if (def && typeof def.name === 'string' && typeof def.targets === 'function')
@@ -400,7 +400,7 @@ function scrollPreset(el, preset, options = {}) {
         };
         const schedule = () => {
             if (!frame)
-                frame = requestAnimationFrame(measure);
+                frame = raf(measure);
         };
         // passive, capture: inner scrolling boxes count too, and nothing here can block or slow the scroll
         window.addEventListener('scroll', schedule, { passive: true, capture: true });
@@ -408,7 +408,8 @@ function scrollPreset(el, preset, options = {}) {
         measure();
         refreshFn = schedule;
         teardown = () => {
-            cancelAnimationFrame(frame);
+            caf(frame);
+            frame = 0;
             window.removeEventListener('scroll', schedule, { capture: true });
             window.removeEventListener('resize', schedule);
             springs.forEach((s) => s.stop());

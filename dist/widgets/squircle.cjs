@@ -170,7 +170,7 @@ function defineSquircle(tag = 'usa-squircle') {
             const parent = outer();
             if (parent)
                 this.listen(parent, 'usa:shape', (e) => e.target === parent && ((w = 0), measure()));
-            measure();
+            // the API goes up before the first measure, so a nested squircle that hears this one's first usa:shape can read its radius
             this._api = {
                 r: () => +(base[0] * k).toFixed(3),
                 path: () => d,
@@ -185,6 +185,7 @@ function defineSquircle(tag = 'usa-squircle') {
                     spring$1.set(target(String(r)));
                 },
             };
+            measure();
             this.onCleanup(() => {
                 spring$1.stop();
                 press.stop();
