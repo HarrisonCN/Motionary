@@ -1,4 +1,4 @@
-# Motionary 17.30.0 — full component reference
+# Motionary 17.31.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -566,6 +566,20 @@ provideGltfDecoder('ktx2', () => window.BASIS);
 
 ## Components
 
+### <mo-abacus> (legacy <usa-abacus>) — Abacus
+
+A counting frame: on each rod one bead above the bar is worth five and four below it one each. Tap a bead and it moves with the beads it pushes, the number below follows, and Clear sweeps them all away. Each rod is a slider from 0 to 9.
+
+- Import: `import { defineAbacus } from 'motionary/components/widgets'; defineAbacus();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `rods`, `value`, `label`, `clear-label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:clear`
+- Methods: `clear()`
+
+```html
+<mo-abacus rods="5" value="2026" label="算盘" clear-label="清盘"></mo-abacus>
+```
+
 ### <mo-accordion> (legacy <usa-accordion>) — Accordion
 
 Smooth expand / collapse for native <details> — semantics, keyboard and find-in-page kept; no wrapper elements.
@@ -866,6 +880,20 @@ Count or dot badge that bumps with a spring when its value changes; 99+ capping,
 <script>addEventListener('DOMContentLoaded', () => { const wall = document.querySelector('usa-badge-wall'); wall.unlock('7-day streak'); });</script>
 ```
 
+### <mo-balance-scale> (legacy <usa-balance-scale>) — Balance scale
+
+A pan balance with a tray of weights. Drag a weight onto a pan (or tap it to move it tray → left → right) and the beam tips toward the heavier side with a little overshoot. With `mystery` an unknown box sits on the left: balance it to find its weight.
+
+- Import: `import { defineBalanceScale } from 'motionary/components/widgets'; defineBalanceScale();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `weights`, `unit`, `mystery`, `max-tilt`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:balance`
+- Methods: `place()`, `reset()`
+
+```html
+<mo-balance-scale weights="1|2|2|5|10" mystery="7" unit="g" label="天平"></mo-balance-scale>
+```
+
 ### <mo-bar-chart> (legacy <usa-bar-chart>) — Animated bar chart
 
 7.2: bars grow from the baseline in a stagger on first view and new data glides every bar to its new height — bars that appear grow in, bars that leave shrink away. Data from values/labels, <data> children or the data property.
@@ -971,6 +999,20 @@ A toggle shaped like a bud whose petals unfold one after another round the centr
 
 ```html
 <mo-bloom-toggle label="Bloom"></mo-bloom-toggle>
+```
+
+### <mo-bookshelf> (legacy <usa-bookshelf>) — Bookshelf
+
+A shelf of books, one for each child. Every spine takes its height, thickness and colour from its title; tap one and it slides up and tips out while its neighbours lean into the gap, and its content opens below the shelf.
+
+- Import: `import { defineBookshelf } from 'motionary/components/widgets'; defineBookshelf();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `open`, `label`, `haptics`
+- Events: `usa:close`, `usa:open`
+- Methods: `show()`, `close()`
+
+```html
+<mo-bookshelf label="书架"><div title="设计笔记">关于留白、对齐和节奏的笔记。</div><div title="旅行手册">京都七日的路线。</div><div title="菜谱">番茄牛腩的做法。</div></mo-bookshelf>
 ```
 
 ### <mo-border-beam> (legacy <usa-border-beam>) — Border beam
@@ -1324,6 +1366,20 @@ Real checkboxes with a progress ring; the ring pops and the heading changes when
 <mo-checklist label="Get started"><span>Create a project</span><span>Invite a teammate</span><span>Publish</span></mo-checklist>
 ```
 
+### <mo-chess-clock> (legacy <usa-chess-clock>) — Chess clock
+
+A two-sided game clock. Press your plunger when your move is done: your time stops, gains the increment, and the other side starts. A side that runs out shows its flag. Under ten seconds it shows tenths; it keeps time off screen too.
+
+- Import: `import { defineChessClock } from 'motionary/components/widgets'; defineChessClock();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `time`, `left-label`, `right-label`, `pause-label`, `reset-label`, `label`, `disabled`, `haptics`
+- Events: `usa:flag`, `usa:switch`, `usa:pause`, `usa:reset`
+- Methods: `press()`, `pause()`, `reset()`
+
+```html
+<mo-chess-clock time="3+2" left-label="白方" right-label="黑方" pause-label="暂停" reset-label="重置"></mo-chess-clock>
+```
+
 ### <mo-chip-input> (legacy <usa-chip-input>) — Chip input
 
 Type and press Enter or comma to make a chip that pops in; Backspace removes the last.
@@ -1496,6 +1552,20 @@ Pick a colour from round or square swatches; the check turns black or white to s
 
 ```html
 <mo-color-swatches colors="#1f2937,#e11d48,#2563eb,#16a34a,#f5f5f4" names="Graphite,Rose,Ocean,Forest,Chalk" value="#2563eb"></mo-color-swatches>
+```
+
+### <mo-combination-lock> (legacy <usa-combination-lock>) — Combination lock
+
+A luggage lock with number wheels. Roll a wheel by dragging, the mouse wheel or the arrow keys and it clicks from number to number; when the wheels show `code` the shackle springs up. Without `code` it is simply a code entry.
+
+- Import: `import { defineCombinationLock } from 'motionary/components/widgets'; defineCombinationLock();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `wheels`, `value`, `code`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+- Methods: `lock()`
+
+```html
+<mo-combination-lock wheels="4" value="1234" code="2468" label="密码锁"></mo-combination-lock>
 ```
 
 ### <mo-combobox> (legacy <usa-combobox>) — Search combobox
@@ -1928,6 +1998,20 @@ Two pre blocks compared line by line, unified or side by side, with changed char
 }</pre><pre data-after>function greet(name = "you") {
   return `Hello, ${name}!`;
 }</pre></mo-diff-viewer>
+```
+
+### <mo-dip-switch> (legacy <usa-dip-switch>) — DIP switch
+
+A bank of DIP switches on a red block. Flick one with a tap or Space, or run a finger along the bank to set several at once, and the value is shown in binary, hex and decimal. Each rocker is a switch; switch 1 is the lowest bit.
+
+- Import: `import { defineDipSwitch } from 'motionary/components/widgets'; defineDipSwitch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `bits`, `value`, `label`, `on-label`, `disabled`, `haptics`
+- Events: `usa:change`
+- Methods: `flip()`
+
+```html
+<mo-dip-switch bits="8" value="42" label="地址"></mo-dip-switch>
 ```
 
 ### <mo-disclosure> (legacy <usa-disclosure>) — Accordion 2.0
@@ -2716,6 +2800,19 @@ Task bars grow from their start dates with progress fills, dependency links and 
 
 ```html
 <usa-gauge value="72" unit="%" label="CPU" zones="60:#22c55e,85:#f59e0b,100:#ef4444"></usa-gauge>
+```
+
+### <mo-gear-train> (legacy <usa-gear-train>) — Gear train
+
+A row of meshing gears. Turn the driver by its crank and every gear turns at the speed its teeth give, neighbours the other way; a flick keeps it spinning until friction stops it. The readout shows each gear's ratio.
+
+- Import: `import { defineGearTrain } from 'motionary/components/widgets'; defineGearTrain();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `teeth`, `rpm`, `label`, `disabled`, `haptics`
+- Methods: `turn()`
+
+```html
+<mo-gear-train teeth="24 12 36 18" label="齿轮组"></mo-gear-train>
 ```
 
 ### <mo-gen-art> (legacy <usa-gen-art>) — Generative artwork
@@ -4967,6 +5064,20 @@ definePhysicsPlayground(); // registers <usa-physics-playground> — after the p
 <usa-physics-playground preset="pyramid" spawn label="Knock the pyramid over"></usa-physics-playground>
 ```
 
+### <mo-piano-keys> (legacy <usa-piano-keys>) — Piano keys
+
+A small piano keyboard. Press a key and it goes down (with a soft tone when `sound` is set); slide a finger across the keys to play them in turn. On a computer the row A W S E D F T G… plays it like a piano, and several keys can be held at once.
+
+- Import: `import { definePianoKeys } from 'motionary/components/widgets'; definePianoKeys();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `from`, `keys`, `sound`, `label`, `disabled`, `haptics`
+- Events: `usa:note`, `usa:release`
+- Methods: `play()`
+
+```html
+<mo-piano-keys from="C4" keys="13" sound label="钢琴"></mo-piano-keys>
+```
+
 ### <mo-pinch-stage> (legacy <usa-pinch-stage>) — Pinch stage
 
 A pan-and-zoom stage for a picture, map or diagram. Drag to pan with a gliding flick and rubber-band edges, pinch to zoom about your fingers, double-tap to zoom on a spot, Ctrl + scroll to zoom at the cursor. Keys: + − arrows 0.
@@ -5298,6 +5409,19 @@ Feature tabs that fill a progress bar and open the next tab when it is full; pau
 ```html
 <usa-star-rating id="r" value="3"></usa-star-rating>
 <usa-prop-panel for="#r" props="value:number:0:5, icon:select:star|heart, readonly:boolean"></usa-prop-panel>
+```
+
+### <mo-protractor> (legacy <usa-protractor>) — Protractor
+
+A clear protractor with a swinging arm. Drag the arm round the centre and the swept angle fills in; the reading names the kind of angle (acute, right, obtuse, straight). It snaps to `step` degrees; the arm is a slider from 0 to 180.
+
+- Import: `import { defineProtractor } from 'motionary/components/widgets'; defineProtractor();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `step`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`
+
+```html
+<mo-protractor value="60" step="1" label="角度"></mo-protractor>
 ```
 
 ### <mo-pull-cord> (legacy <usa-pull-cord>) — Lamp pull-cord switch
@@ -6264,6 +6388,20 @@ A form-associated range slider: spring-following thumb, value bubble, full keybo
 <usa-slider name="volume" value="40" bubble label="Volume"></usa-slider>
 ```
 
+### <mo-sliding-puzzle> (legacy <usa-sliding-puzzle>) — Sliding puzzle
+
+A sliding tile puzzle. Tap or swipe a tile next to the gap and it slides across; the arrow keys push tiles into the gap. Shuffle only makes legal moves from the solved board, so it can always be solved, and the first board comes from `seed`.
+
+- Import: `import { defineSlidingPuzzle } from 'motionary/components/widgets'; defineSlidingPuzzle();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `size`, `label`, `shuffle-label`, `moves`, `seed`, `solved`, `disabled`, `haptics`
+- Events: `usa:move`, `usa:solve`, `usa:shuffle`
+- Methods: `shuffle()`, `move()`
+
+```html
+<mo-sliding-puzzle size="3" seed="7" label="华容道" shuffle-label="打乱"></mo-sliding-puzzle>
+```
+
 ### <mo-slope-chart> (legacy <usa-slope-chart>) — Slope chart
 
 Lines from before to after show rises and falls; end labels never overlap and each item reports its change.
@@ -6430,6 +6568,19 @@ Six indeterminate indicators: the WinUI progress ring, the Windows 10 orbiting d
 ```html
 <usa-spinner kind="fluent"></usa-spinner>
 <usa-spinner kind="windows" size="40"></usa-spinner>
+```
+
+### <mo-spirit-level> (legacy <usa-spirit-level>) — Spirit level
+
+A spirit level. Tilt it by dragging an end or with the arrow keys and the bubble runs to the high end, lagging a little like liquid; between the lines it lights up and reads Level. With `sensor` it can follow the tilt of a phone.
+
+- Import: `import { defineSpiritLevel } from 'motionary/components/widgets'; defineSpiritLevel();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `step`, `range`, `tolerance`, `sensor`, `sensor-label`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:level`, `usa:sensor`
+
+```html
+<mo-spirit-level value="3" label="水平仪"></mo-spirit-level>
 ```
 
 ### <mo-splash> (legacy <usa-splash>) — Splash screen
@@ -8013,6 +8164,20 @@ Elapsed time, distance, waveform and keyboard-accessible playback actions.
 <usa-xp-bar level="3" xp="40" per="100"></usa-xp-bar>
 <!-- +75 XP → level 4, 15 XP -->
 <script>addEventListener('DOMContentLoaded', () => document.querySelector('usa-xp-bar').add(75));</script>
+```
+
+### <mo-zipper> (legacy <usa-zipper>) — Zip
+
+A zip that opens onto its content. Pull the tab down and the teeth part above it in a V; let go past `commit` and it runs to the bottom and the flaps fall open, otherwise it zips back up. The children are the content.
+
+- Import: `import { defineZipper } from 'motionary/components/widgets'; defineZipper();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `teeth`, `commit`, `open`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:close`
+- Methods: `open()`, `close()`
+
+```html
+<mo-zipper teeth="18" label="拉链"><p>拉开了！里面是今天的待办。</p></mo-zipper>
 ```
 
 ### <mo-zoom-lens> (legacy <usa-zoom-lens>) — Zoom lens

@@ -11,4 +11,4 @@ function registerBellRing() {
 }
 
 export { effect, registerBellRing as register, registerBellRing };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/bell-ring.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/bell-ring.js.map

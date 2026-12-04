@@ -11,4 +11,4 @@ function registerTicketTear() {
 }
 
 export { effect, registerTicketTear as register, registerTicketTear };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/ticket-tear.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/ticket-tear.js.map

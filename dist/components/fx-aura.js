@@ -560,4 +560,4 @@ function registerAuraPack() {
 }
 
 export { AURA_FX, AURA_HEAD, AURA_SPECS, AURA_TECH, auraColors, auraDpr, auraSource, hexToRgb, idleLight, mountAura, registerAuraPack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/components/fx-aura.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/components/fx-aura.js.map

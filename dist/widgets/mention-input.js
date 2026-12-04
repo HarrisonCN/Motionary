@@ -158,4 +158,4 @@ function defineMentionInput(tag = 'usa-mention-input') {
 }
 
 export { defineMentionInput };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/mention-input.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/mention-input.js.map

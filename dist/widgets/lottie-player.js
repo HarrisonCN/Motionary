@@ -1,2 +1,2 @@
-export { d as defineLottiePlayer } from '../chunks/lottie-player-BABytRJw.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/lottie-player.js.map
+export { d as defineLottiePlayer } from '../chunks/lottie-player-ZxS-daNK.js';
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/lottie-player.js.map

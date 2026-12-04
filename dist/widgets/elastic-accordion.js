@@ -85,4 +85,4 @@ function defineElasticAccordion(tag = 'usa-elastic-accordion') {
 }
 
 export { defineElasticAccordion };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/elastic-accordion.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/elastic-accordion.js.map

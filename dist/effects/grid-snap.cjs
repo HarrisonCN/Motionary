@@ -15,4 +15,4 @@ function registerGridSnap() {
 exports.effect = effect;
 exports.register = registerGridSnap;
 exports.registerGridSnap = registerGridSnap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/grid-snap.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/grid-snap.cjs.map

@@ -235,4 +235,4 @@ function defineSpringToasts(tag = 'usa-spring-toasts') {
 }
 
 exports.defineSpringToasts = defineSpringToasts;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/spring-toasts.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/spring-toasts.cjs.map

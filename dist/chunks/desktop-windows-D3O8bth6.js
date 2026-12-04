@@ -173,4 +173,4 @@ function defineDesktopWindows(tag = 'usa-desktop-windows') {
 }
 
 export { clampWindow as c, defineDesktopWindows as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/chunks/desktop-windows-D3O8bth6.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/chunks/desktop-windows-D3O8bth6.js.map

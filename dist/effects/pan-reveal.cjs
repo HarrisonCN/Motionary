@@ -15,4 +15,4 @@ function registerPanReveal() {
 exports.effect = effect;
 exports.register = registerPanReveal;
 exports.registerPanReveal = registerPanReveal;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/pan-reveal.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/pan-reveal.cjs.map

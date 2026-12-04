@@ -78,4 +78,4 @@ function defineStickyCta(tag = 'usa-sticky-cta') {
 }
 
 exports.defineStickyCta = defineStickyCta;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/sticky-cta.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/sticky-cta.cjs.map
