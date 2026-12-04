@@ -5,4 +5,4 @@ var widgets_xpBar = require('../chunks/xp-bar-BghL6ui1.cjs');
 
 
 exports.defineXpBar = widgets_xpBar.defineXpBar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/xp-bar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/xp-bar.cjs.map

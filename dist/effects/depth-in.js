@@ -11,4 +11,4 @@ function registerDepthIn() {
 }
 
 export { effect, registerDepthIn as register, registerDepthIn };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/depth-in.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/depth-in.js.map

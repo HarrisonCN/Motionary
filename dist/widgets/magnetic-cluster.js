@@ -313,4 +313,4 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
 }
 
 export { defineMagneticCluster };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/magnetic-cluster.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/magnetic-cluster.js.map

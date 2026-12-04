@@ -64,6 +64,8 @@ import { MATTER_FX, registerMatterPack } from './fx-matter.js';
 import { DRAW_FX, registerDrawPack } from './fx-draw.js';
 import { FIELD_FX, registerFieldPack } from './fx-field.js';
 export { FIELD_TECH, FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, fxQualityLevel } from './fx-field.js';
+import { AURA_FX, registerAuraPack } from './fx-aura.js';
+export { AURA_TECH } from './fx-aura.js';
 import { registerEffects } from '../chunks/registry-Cpusfm3q.js';
 
 /** The 6.x effect packs by name. */
@@ -103,6 +105,7 @@ const EFFECT_PACKS = {
     matter: MATTER_FX,
     draw: DRAW_FX,
     field: FIELD_FX,
+    aura: AURA_FX,
 };
 /** Register every built-in effect pack — each one is a plugin (9.9; idempotent). */
 function registerAllPlugins() {
@@ -141,6 +144,7 @@ function registerAllPlugins() {
     registerMatterPack();
     registerDrawPack();
     registerFieldPack();
+    registerAuraPack();
 }
 const PACK_SOURCES = EFFECT_PACKS;
 /** Make a plugin object (9.9). */
@@ -168,5 +172,5 @@ function usePlugins(...plugins) {
     return names;
 }
 
-export { AI_FX, CHART_FX, CINEMA_FX, CYBER_FX, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, FESTIVAL_FX, FIELD_FX, FOCUS_FX, FORM_FX, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MUSIC_FX, ORGANIC_FX, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, WEATHER_FX, definePlugin, effectPlugins, register3dPack, registerAiPack, registerAllPlugins, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, usePlugins };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/fx2.js.map
+export { AI_FX, AURA_FX, CHART_FX, CINEMA_FX, CYBER_FX, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, FESTIVAL_FX, FIELD_FX, FOCUS_FX, FORM_FX, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MUSIC_FX, ORGANIC_FX, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, WEATHER_FX, definePlugin, effectPlugins, register3dPack, registerAiPack, registerAllPlugins, registerAuraPack, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, usePlugins };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/fx2.js.map

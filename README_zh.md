@@ -386,7 +386,7 @@ el.animate(intent.keyframes, intent.options);
 组件数量和产物体积都不设上限。[`size-budget.json`](./size-budget.json) 保留历史参考值，CI 报告实测体积；超过参考值不会让 CI 失败（[体积策略](./docs/size-policy.md)）。
 
 <!-- size-table:start -->
-17.28.0 构建的实测值（minify + gzip），由 `scripts/size.mjs --report` 生成：
+17.29.0 构建的实测值（minify + gzip），由 `scripts/size.mjs --report` 生成：
 
 | 导入内容 | gzip | 历史参考 |
 |---|---:|---:|
@@ -399,7 +399,7 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/runtime`（运行时核心） | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite`（全部元素，CSS 按需） | 80.06 KB | 79.00 KB |
-| `motionary/components`（全部元素 + CSS） | 96.94 KB | 93.75 KB |
+| `motionary/components`（全部元素 + CSS） | 96.96 KB | 93.75 KB |
 | `dist/components.umd.js`（CDN，全部） | 120.64 KB | 115.75 KB |
 <!-- size-table:end -->
 

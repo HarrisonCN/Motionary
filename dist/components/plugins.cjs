@@ -35,6 +35,7 @@ var components_fxHover = require('./fx-hover.cjs');
 var components_fxMatter = require('./fx-matter.cjs');
 var components_fxDraw = require('./fx-draw.cjs');
 var components_fxField = require('./fx-field.cjs');
+var components_fxAura = require('./fx-aura.cjs');
 
 const P = (name, effects) => ({ name, effects });
 /** The `gpu` pack. */
@@ -107,11 +108,14 @@ const matter = /*#__PURE__*/ P('matter', components_fxMatter.MATTER_FX);
 const draw = /*#__PURE__*/ P('draw', components_fxDraw.DRAW_FX);
 /** Field effects (17.28: marbling, caustics shader, moire, chromatic split, directional hover, surface dent). */
 const field = /*#__PURE__*/ P('field', components_fxField.FIELD_FX);
+/** Aura shaders (17.29: sixteen WebGL2 fragment-shader backgrounds, each with a labelled CSS fallback). */
+const aura = /*#__PURE__*/ P('aura', components_fxAura.AURA_FX);
 /** Every built-in plugin. */
-const ALL_PLUGINS = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field];
+const ALL_PLUGINS = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field, aura];
 
 exports.ALL_PLUGINS = ALL_PLUGINS;
 exports.ai = ai;
+exports.aura = aura;
 exports.chart = chart;
 exports.cinema = cinema;
 exports.cyber = cyber;
@@ -146,4 +150,4 @@ exports.text = text;
 exports.transitions = transitions;
 exports.video = video;
 exports.weather = weather;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/plugins.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/plugins.cjs.map

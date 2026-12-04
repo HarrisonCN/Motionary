@@ -1,2 +1,2 @@
 export { d as defineSquishIndicator } from '../chunks/squish-indicator-DUzS-qtf.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/squish-indicator.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/squish-indicator.js.map

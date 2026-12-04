@@ -5,4 +5,4 @@ var widgets_desktopWindows = require('../chunks/desktop-windows-C62Gh4XR.cjs');
 
 
 exports.defineDesktopWindows = widgets_desktopWindows.defineDesktopWindows;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/desktop-windows.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/desktop-windows.cjs.map

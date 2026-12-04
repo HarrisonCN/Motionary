@@ -201,4 +201,4 @@ function createTimelinePreview(root, doc, o = {}) {
 }
 
 export { createFixedClock as a, createTimelinePreview as c, interpolateValue as i, sampleTimelineDoc as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/chunks/preview-BkBqVWbT.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/chunks/preview-BkBqVWbT.js.map

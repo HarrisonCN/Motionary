@@ -11,4 +11,4 @@ function registerProductSpin() {
 }
 
 export { effect, registerProductSpin as register, registerProductSpin };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/product-spin.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/product-spin.js.map

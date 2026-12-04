@@ -15,4 +15,4 @@ function registerRippleDissolve() {
 exports.effect = effect;
 exports.register = registerRippleDissolve;
 exports.registerRippleDissolve = registerRippleDissolve;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/ripple-dissolve.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/ripple-dissolve.cjs.map

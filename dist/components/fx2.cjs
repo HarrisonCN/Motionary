@@ -36,6 +36,7 @@ var components_fxHover = require('./fx-hover.cjs');
 var components_fxMatter = require('./fx-matter.cjs');
 var components_fxDraw = require('./fx-draw.cjs');
 var components_fxField = require('./fx-field.cjs');
+var components_fxAura = require('./fx-aura.cjs');
 var registry = require('../chunks/registry-BEkUBqxa.cjs');
 
 /** The 6.x effect packs by name. */
@@ -75,6 +76,7 @@ const EFFECT_PACKS = {
     matter: components_fxMatter.MATTER_FX,
     draw: components_fxDraw.DRAW_FX,
     field: components_fxField.FIELD_FX,
+    aura: components_fxAura.AURA_FX,
 };
 /** Register every built-in effect pack — each one is a plugin (9.9; idempotent). */
 function registerAllPlugins() {
@@ -113,6 +115,7 @@ function registerAllPlugins() {
     components_fxMatter.registerMatterPack();
     components_fxDraw.registerDrawPack();
     components_fxField.registerFieldPack();
+    components_fxAura.registerAuraPack();
 }
 const PACK_SOURCES = EFFECT_PACKS;
 /** Make a plugin object (9.9). */
@@ -278,9 +281,12 @@ exports.FX_QUALITY = components_fxField.FX_QUALITY;
 exports.FX_QUALITY_LEVELS = components_fxField.QUALITY_LEVELS;
 exports.fxQualityLevel = components_fxField.fxQualityLevel;
 exports.registerFieldPack = components_fxField.registerFieldPack;
+exports.AURA_FX = components_fxAura.AURA_FX;
+exports.AURA_TECH = components_fxAura.AURA_TECH;
+exports.registerAuraPack = components_fxAura.registerAuraPack;
 exports.EFFECT_PACKS = EFFECT_PACKS;
 exports.definePlugin = definePlugin;
 exports.effectPlugins = effectPlugins;
 exports.registerAllPlugins = registerAllPlugins;
 exports.usePlugins = usePlugins;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/fx2.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/fx2.cjs.map

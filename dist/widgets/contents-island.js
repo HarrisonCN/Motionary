@@ -278,4 +278,4 @@ function defineContentsIsland(tag = 'usa-contents-island') {
 }
 
 export { defineContentsIsland };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/contents-island.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/contents-island.js.map

@@ -468,4 +468,4 @@ function defineTurntable(tag = 'usa-turntable') {
 }
 
 exports.defineTurntable = defineTurntable;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/turntable.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/turntable.cjs.map

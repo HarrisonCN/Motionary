@@ -258,4 +258,4 @@ function defineSpringList(tag = 'usa-spring-list') {
 }
 
 export { defineSpringList };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/spring-list.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/spring-list.js.map

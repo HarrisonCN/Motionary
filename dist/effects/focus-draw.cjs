@@ -15,4 +15,4 @@ function registerFocusDraw() {
 exports.effect = effect;
 exports.register = registerFocusDraw;
 exports.registerFocusDraw = registerFocusDraw;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/focus-draw.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/focus-draw.cjs.map

@@ -26,4 +26,4 @@ function defineVitalWave(tag = 'usa-vital-wave') {
 }
 
 exports.defineVitalWave = defineVitalWave;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/widgets/vital-wave.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/widgets/vital-wave.cjs.map

@@ -11,4 +11,4 @@ function registerChromaticSplit() {
 }
 
 export { effect, registerChromaticSplit as register, registerChromaticSplit };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/effects/chromatic-split.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/effects/chromatic-split.js.map

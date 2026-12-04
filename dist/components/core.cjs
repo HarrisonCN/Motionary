@@ -322,4 +322,4 @@ exports.applyMotionAttributes = applyMotionAttributes;
 exports.createMotion = createMotion;
 exports.parseMotionAttr = parseMotionAttr;
 exports.preferredBackend = preferredBackend;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/core.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/core.cjs.map

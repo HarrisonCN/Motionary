@@ -33,6 +33,7 @@ import { HOVER_FX } from './fx-hover.js';
 import { MATTER_FX } from './fx-matter.js';
 import { DRAW_FX } from './fx-draw.js';
 import { FIELD_FX } from './fx-field.js';
+import { AURA_FX } from './fx-aura.js';
 
 const P = (name, effects) => ({ name, effects });
 /** The `gpu` pack. */
@@ -105,8 +106,10 @@ const matter = /*#__PURE__*/ P('matter', MATTER_FX);
 const draw = /*#__PURE__*/ P('draw', DRAW_FX);
 /** Field effects (17.28: marbling, caustics shader, moire, chromatic split, directional hover, surface dent). */
 const field = /*#__PURE__*/ P('field', FIELD_FX);
+/** Aura shaders (17.29: sixteen WebGL2 fragment-shader backgrounds, each with a labelled CSS fallback). */
+const aura = /*#__PURE__*/ P('aura', AURA_FX);
 /** Every built-in plugin. */
-const ALL_PLUGINS = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field];
+const ALL_PLUGINS = [gpu, text, light, depth, morph, transitions, weather, physics, focus, music, chart, shop, social, game, geo, form, ai, festival, retro, organic, cyber, paper, surface, gesture3, spatial, cinema, lottie, genart, video, safe, perf3, hover, matter, draw, field, aura];
 
-export { ALL_PLUGINS, ai, chart, cinema, cyber, depth, draw, festival, field, focus, form, game, genart, geo, gesture3, gpu, hover, light, lottie, matter, morph, music, organic, paper, perf3, physics, retro, safe, shop, social, spatial, surface, text, transitions, video, weather };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.28.0/dist/components/plugins.js.map
+export { ALL_PLUGINS, ai, aura, chart, cinema, cyber, depth, draw, festival, field, focus, form, game, genart, geo, gesture3, gpu, hover, light, lottie, matter, morph, music, organic, paper, perf3, physics, retro, safe, shop, social, spatial, surface, text, transitions, video, weather };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.29.0/dist/components/plugins.js.map

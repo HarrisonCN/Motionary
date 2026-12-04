@@ -386,7 +386,7 @@ el.animate(intent.keyframes, intent.options);
 コンポーネント数と成果物のサイズに上限はありません。[`size-budget.json`](./size-budget.json) は過去の参考値を残し、CI は実測サイズを報告します。参考値を超えても CI は失敗しません（[サイズポリシー](./docs/size-policy.md)）。
 
 <!-- size-table:start -->
-17.28.0 ビルドでの実測値（minify ＋ gzip、`scripts/size.mjs --report` で生成）：
+17.29.0 ビルドでの実測値（minify ＋ gzip、`scripts/size.mjs --report` で生成）：
 
 | インポートするもの | gzip | 参考値 |
 |---|---:|---:|
@@ -399,7 +399,7 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/runtime`（ランタイムのコア） | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.06 KB | 79.00 KB |
-| `motionary/components`（全要素 ＋ CSS） | 96.94 KB | 93.75 KB |
+| `motionary/components`（全要素 ＋ CSS） | 96.96 KB | 93.75 KB |
 | `dist/components.umd.js`（CDN、すべて） | 120.64 KB | 115.75 KB |
 <!-- size-table:end -->
 

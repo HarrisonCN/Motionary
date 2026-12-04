@@ -969,6 +969,42 @@ declare const FIELD_FX: EffectDefinition[];
 declare const FIELD_TECH: Record<string, 'shader' | 'canvas' | 'css'>;
 declare function registerFieldPack(): void;
 
+/**
+ * 17.29 — Aura pack (`motionary/fx/aura` = `motionary/components/fx-aura`): sixteen backgrounds, each a real WebGL2
+ * fragment shader running on the GPU. Without WebGL2 (or when the GPU takes the context back) each one falls back to a
+ * CSS gradient approximation, marks the element `data-usa-fx-fallback="css"` and sets `data-usa-backend="css"`; with
+ * the shader running it sets `data-usa-backend="webgl2"`. Nothing here pretends: the fallback is named as one.
+ *
+ * - `plasma` — interfering sine fields, the classic demo-scene plasma, with a fourth wave centred on the pointer.
+ * - `glitter-glint` — a field of tiny flakes, each tilted its own way; flakes facing the light (the pointer) glint.
+ * - `stone-veins` — polished stone: warped noise cut into thin dark veins, with a soft sheen under the pointer.
+ * - `ripple-pool` — a water surface lit from above; a tap or Enter / Space drops a ring of ripples where you are.
+ * - `kinetic-dots` — a grid of dots carried by a travelling wave and pushed aside around the pointer.
+ * - `sdf-morph` — one shape that morphs circle → squircle → soft star and back (signed distance fields), with a glow.
+ * - `light-leaks` — warm film light leaks drifting in from the edges, with a little grain.
+ * - `ocean-swell` — open sea seen towards the horizon: summed directional waves with sun glitter (the sun follows the pointer).
+ * - `grid-tunnel` — flying down a tunnel of grid lines; the tunnel bends toward the pointer.
+ * - `silk-folds` — folds of silk lit by a light that follows the pointer.
+ * - `woven-sheen` — woven threads going over and under, with a sheen that turns with the light direction.
+ * - `hex-pulse` — a honeycomb whose cells pulse in rings from the pointer; a tap sends one bright ring out.
+ * - `cloud-sky` — drifting clouds lit from the side the sun (the pointer) is on.
+ * - `nebula` — slowly turning clouds of coloured gas with twinkling stars.
+ * - `prism-bands` — a beam of light split into a spectrum, as through a prism; its angle follows the pointer.
+ * - `terrain-flight` — flying low over ray-marched hills into haze (the heaviest one; it renders at a lower resolution).
+ *
+ * Every effect works with no pointer at all: the light drifts on its own. Pointers of every kind (mouse, pen, touch,
+ * trackpad) move it; keyboard focus inside the element moves it to the focused control, and Enter / Space there counts
+ * as a tap. Options: `colors` (three colours, space- or comma-separated), `speed` (0–4), `scale` (0.25–4), `quality`
+ * (`low` | `medium` | `high` | `ultra` | `auto`: resolution cap and loop counts; `auto` also lowers the resolution if
+ * frames run slow). The canvas stops while off screen or in a hidden tab, gives its GPU context back on cleanup, and
+ * under reduced motion draws one still frame.
+ */
+
+declare const AURA_FX: EffectDefinition[];
+/** What each aura effect is made with: every one is a GPU fragment shader (with a labelled CSS fallback). */
+declare const AURA_TECH: Record<string, 'shader'>;
+declare function registerAuraPack(): void;
+
 interface GenFrame {
     ctx: CanvasRenderingContext2D;
     /** CSS-pixel size of the canvas. */
@@ -1056,5 +1092,5 @@ declare function effectPlugins(): MotionPlugin[];
 /** Register plugins (each once); returns the names of their effects (9.9). */
 declare function usePlugins(...plugins: MotionPlugin[]): string[];
 
-export { AI_FX, CAMERA_MOVES, CHART_FX, CINEMA_FX, CYBER_FX, DEFAULT_MOTION_PREFS, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, EFFECT_PACK_FORMAT, FESTIVAL_FX, FIELD_FX, FIELD_TECH, FOCUS_FX, FORM_FX, QUALITY as FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GLSL_HEAD, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MOTION_PREFS_KEY, MUSIC_FX, ORGANIC_FX, PALETTES, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, SURFACE_THEMES, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, VerletWorld, WEATHER_FX, WGSL_HEAD, applyMotionPreferences, applySurfaceTheme, arcPath, blobRadius, cameraFrame, crossDocumentTransitions, decodeFrame, definePlugin, effectPlugins, fanAngles, fieldFallback, flashCount, fpsMeter, frameSequence, qualityLevel as fxQualityLevel, glslToWgsl, isFlashSafe, loadEffectPack, loadMotionPreferences, lottieToKeyframes, lottieToSvg, meshGradient, musicSample, offscreenRender, orientationToTilt, packManifest, pageTransition, paperRandom, parseFigure, pinchAngle, pinchScale, pixelSteps, pointsToPath, register3dPack, registerAiPack, registerAllPlugins, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, riveInputs, roughLine, routeLength, runInWorker, samplePath, scrollProgress, scrubVideo, seededRandom, shaderBackground, shakeFrames, skyAt, sparkVectors, splitChars, splitWords, supportsWebGL2, supportsWebGPU, syntheticSample, throwPath, trackPointer, usePlugins, validateManifest, vestibularSafe, webgpuBackground, wgslModule, xrSupport, yawToOffset };
+export { AI_FX, AURA_FX, AURA_TECH, CAMERA_MOVES, CHART_FX, CINEMA_FX, CYBER_FX, DEFAULT_MOTION_PREFS, DEPTH3_FX, DRAW_FX, EFFECT_PACKS, EFFECT_PACK_FORMAT, FESTIVAL_FX, FIELD_FX, FIELD_TECH, FOCUS_FX, FORM_FX, QUALITY as FX_QUALITY, QUALITY_LEVELS as FX_QUALITY_LEVELS, GAME_FX, GENART_FX, GEO_FX, GESTURE3_FX, GLSL_HEAD, GPU_FX, HOVER_FX, LIGHT_FX, LOTTIE_FX, MATTER_FX, MORPH2_FX, MOTION_PREFS_KEY, MUSIC_FX, ORGANIC_FX, PALETTES, PAPER_FX, PERF3_FX, PHYSICS2_FX, RETRO_FX, SAFE_FX, SHOP_FX, SOCIAL_FX, SPATIAL_FX, SURFACE_FX, SURFACE_THEMES, TEXT3_FX, TRANSITIONS2_FX, VIDEO_FX, VerletWorld, WEATHER_FX, WGSL_HEAD, applyMotionPreferences, applySurfaceTheme, arcPath, blobRadius, cameraFrame, crossDocumentTransitions, decodeFrame, definePlugin, effectPlugins, fanAngles, fieldFallback, flashCount, fpsMeter, frameSequence, qualityLevel as fxQualityLevel, glslToWgsl, isFlashSafe, loadEffectPack, loadMotionPreferences, lottieToKeyframes, lottieToSvg, meshGradient, musicSample, offscreenRender, orientationToTilt, packManifest, pageTransition, paperRandom, parseFigure, pinchAngle, pinchScale, pixelSteps, pointsToPath, register3dPack, registerAiPack, registerAllPlugins, registerAuraPack, registerChartPack, registerCinemaPack, registerCyberPack, registerDrawPack, registerFestivalPack, registerFieldPack, registerFocusPack, registerFormPack, registerGamePack, registerGenArtPack, registerGeoPack, registerGesture3Pack, registerGpuPack, registerHoverPack, registerLightPack, registerLottiePack, registerMatterPack, registerMorphPack, registerMusicPack, registerOrganicPack, registerPaperPack, registerPerf3Pack, registerPhysicsPack, registerRetroPack, registerSafePack, registerShopPack, registerSocialPack, registerSpatialPack, registerSurfacePack, registerTextPack, registerTransitionsPack, registerVideoPack, registerWeatherPack, riveInputs, roughLine, routeLength, runInWorker, samplePath, scrollProgress, scrubVideo, seededRandom, shaderBackground, shakeFrames, skyAt, sparkVectors, splitChars, splitWords, supportsWebGL2, supportsWebGPU, syntheticSample, throwPath, trackPointer, usePlugins, validateManifest, vestibularSafe, webgpuBackground, wgslModule, xrSupport, yawToOffset };
 export type { EffectPackManifest, Quality as FxQuality, MotionPlugin, ShaderSpec };
