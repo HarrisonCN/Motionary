@@ -11,4 +11,4 @@ function registerIrisReveal() {
 }
 
 export { effect, registerIrisReveal as register, registerIrisReveal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/iris-reveal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/iris-reveal.js.map

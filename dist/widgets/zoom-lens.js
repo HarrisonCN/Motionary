@@ -1,2 +1,2 @@
 export { d as defineZoomLens } from '../chunks/zoom-lens-C7HszuJx.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/widgets/zoom-lens.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/zoom-lens.js.map

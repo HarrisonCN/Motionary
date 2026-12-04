@@ -165,4 +165,4 @@ function defineStackSlider(tag = 'usa-stack-slider') {
 
 exports.defineStackSlider = defineStackSlider;
 exports.stackPose = stackPose;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/chunks/stack-slider-B-z8vlRX.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/chunks/stack-slider-B-z8vlRX.cjs.map

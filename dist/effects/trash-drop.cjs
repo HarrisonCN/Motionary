@@ -15,4 +15,4 @@ function registerTrashDrop() {
 exports.effect = effect;
 exports.register = registerTrashDrop;
 exports.registerTrashDrop = registerTrashDrop;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/trash-drop.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/trash-drop.cjs.map

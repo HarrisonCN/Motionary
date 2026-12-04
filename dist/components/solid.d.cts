@@ -1673,6 +1673,14 @@ declare function bindUsa(el: HTMLElement, binding?: UsaBinding): {
 
 /** Documented attributes of every shipped `<usa-*>` element, keyed by tag (attribute values are strings / flags). */
 interface LegacyAttributes {
+    'usa-abacus': {
+        'clear-label'?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        rods?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-accordion': {
         duration?: string | boolean | number;
         multiple?: string | boolean | number;
@@ -1805,6 +1813,15 @@ interface LegacyAttributes {
     'usa-badge-wall': {
         label?: string | boolean | number;
     };
+    'usa-balance-scale': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'max-tilt'?: string | boolean | number;
+        mystery?: string | boolean | number;
+        unit?: string | boolean | number;
+        weights?: string | boolean | number;
+    };
     'usa-bar-chart': {
         horizontal?: string | boolean | number;
         label?: string | boolean | number;
@@ -1868,6 +1885,11 @@ interface LegacyAttributes {
         'hide-label'?: string | boolean | number;
         label?: string | boolean | number;
         petals?: string | boolean | number;
+    };
+    'usa-bookshelf': {
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
     };
     'usa-border-beam': {
         colors?: string | boolean | number;
@@ -2032,6 +2054,16 @@ interface LegacyAttributes {
         'done-label'?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-chess-clock': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'left-label'?: string | boolean | number;
+        'pause-label'?: string | boolean | number;
+        'reset-label'?: string | boolean | number;
+        'right-label'?: string | boolean | number;
+        time?: string | boolean | number;
+    };
     'usa-chip-input': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -2121,6 +2153,14 @@ interface LegacyAttributes {
         shape?: string | boolean | number;
         size?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-combination-lock': {
+        code?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+        wheels?: string | boolean | number;
     };
     'usa-combobox': {
         disabled?: string | boolean | number;
@@ -2335,6 +2375,14 @@ interface LegacyAttributes {
         'removed-label'?: string | boolean | number;
         'split-label'?: string | boolean | number;
         'unified-label'?: string | boolean | number;
+    };
+    'usa-dip-switch': {
+        bits?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        'on-label'?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-disclosure': {
         multiple?: string | boolean | number;
@@ -2698,6 +2746,13 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         value?: string | boolean | number;
         zones?: string | boolean | number;
+    };
+    'usa-gear-train': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        rpm?: string | boolean | number;
+        teeth?: string | boolean | number;
     };
     'usa-gen-art': {
         art?: string | boolean | number;
@@ -3753,6 +3808,14 @@ interface LegacyAttributes {
         spawn?: string | boolean | number;
         src?: string | boolean | number;
     };
+    'usa-piano-keys': {
+        disabled?: string | boolean | number;
+        from?: string | boolean | number;
+        haptics?: string | boolean | number;
+        keys?: string | boolean | number;
+        label?: string | boolean | number;
+        sound?: string | boolean | number;
+    };
     'usa-pinch-stage': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -3880,6 +3943,13 @@ interface LegacyAttributes {
         for?: string | boolean | number;
         label?: string | boolean | number;
         props?: string | boolean | number;
+    };
+    'usa-protractor': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-pull-cord': {
         label?: string | boolean | number;
@@ -4372,6 +4442,16 @@ interface LegacyAttributes {
         step?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-sliding-puzzle': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        moves?: string | boolean | number;
+        seed?: string | boolean | number;
+        'shuffle-label'?: string | boolean | number;
+        size?: string | boolean | number;
+        solved?: string | boolean | number;
+    };
     'usa-slope-chart': {
         after?: string | boolean | number;
         before?: string | boolean | number;
@@ -4436,6 +4516,17 @@ interface LegacyAttributes {
         kind?: string | boolean | number;
         label?: string | boolean | number;
         size?: string | boolean | number;
+    };
+    'usa-spirit-level': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        range?: string | boolean | number;
+        sensor?: string | boolean | number;
+        'sensor-label'?: string | boolean | number;
+        step?: string | boolean | number;
+        tolerance?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-splash': {
         exit?: string | boolean | number;
@@ -5248,6 +5339,14 @@ interface LegacyAttributes {
         level?: string | boolean | number;
         per?: string | boolean | number;
         xp?: string | boolean | number;
+    };
+    'usa-zipper': {
+        commit?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
+        teeth?: string | boolean | number;
     };
     'usa-zoom-lens': {
         label?: string | boolean | number;

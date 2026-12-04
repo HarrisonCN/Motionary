@@ -21,4 +21,4 @@ function keyClick(el) {
 }
 
 export { keyClick as k };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/chunks/key-click-MfGqeprP.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/chunks/key-click-MfGqeprP.js.map

@@ -15,4 +15,4 @@ function registerSaleShine() {
 exports.effect = effect;
 exports.register = registerSaleShine;
 exports.registerSaleShine = registerSaleShine;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.30.0/dist/effects/sale-shine.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/sale-shine.cjs.map
