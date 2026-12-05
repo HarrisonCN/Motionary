@@ -1,0 +1,147 @@
+name: Tag and release on version change
+
+# 17.32: when a push to main raises the version in package.json, tag that commit v<version> and publish a GitHub Release
+# whose notes are the version's CHANGELOG.md section (scripts/auto-release.mjs). Nothing happens when the tag, or any
+# release for it (a draft included), already exists.
+# npm is NOT published here: publish.yml only runs when dispatched by hand, as before.
+# A release created with GITHUB_TOKEN starts no other workflow, so release.yml (package and source-map archives) is
+# called from this run instead of by the release event.
+# Dispatch with a version to release one that was merged before this workflow existed: it tags the first commit on
+# main's first-parent history whose package.json has that version. docs/release-gate.md#automatic-tags-and-releases
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version already merged to main to tag and release, e.g. 17.27.0'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    name: Tag and release
+    if: github.repository == 'HarrisonCN/Motionary' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.create.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          # A dispatch searches main's history for the commit that set the version; trees only, file contents on demand.
+          fetch-depth: ${{ github.event_name == 'workflow_dispatch' && '0' || '1' }}
+          filter: ${{ github.event_name == 'workflow_dispatch' && 'blob:none' || '' }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Decide what to release
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          INPUT_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version_at() { git show "$1:package.json" | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0, 'utf8')).version || ''))"; }
+          skip() { echo "$1"; echo "### Nothing released"$'\n\n'"$1" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+
+          if [ "$EVENT" = push ]; then
+            version=$(version_at HEAD)
+            if [ -z "${BEFORE//0/}" ]; then skip "No earlier commit to compare package.json with."; fi
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            previous=$(version_at "$BEFORE")
+            if [ "$version" = "$previous" ]; then skip "package.json is still at $version (no version change)."; fi
+            if [ "$(node scripts/auto-release.mjs compare "$version" "$previous")" != 1 ]; then
+              echo "::warning::The version went from $previous to $version, which is not a step up, so nothing was tagged. Dispatch this workflow with version $version if it should be released."
+              skip "The version went from $previous to $version (not a step up)."
+            fi
+            target=$GITHUB_SHA
+          else
+            version=${INPUT_VERSION#v}
+            node scripts/auto-release.mjs compare "$version" "$version" > /dev/null
+            target=
+            for sha in $(git log --first-parent --format=%H HEAD -- package.json); do
+              v=$(version_at "$sha" 2> /dev/null || true)
+              node scripts/auto-release.mjs compare "$v" "$v" > /dev/null 2>&1 || continue
+              if [ "$v" = "$version" ]; then
+                target=$sha
+              elif [ -n "$target" ] || [ "$(node scripts/auto-release.mjs compare "$v" "$version")" = -1 ]; then
+                break
+              fi
+            done
+            if [ -z "$target" ]; then echo "::error::No commit on main has version $version in package.json."; exit 1; fi
+          fi
+
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then skip "Tag $tag already exists."; fi
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[] | select(.tag_name == \"$tag\")] | length")
+          if [ "$existing" != 0 ]; then
+            echo "::warning::A release for $tag already exists (probably a draft). Publish or delete it by hand; nothing was created."
+            skip "A release for $tag already exists (probably a draft)."
+          fi
+
+          git show "$target:CHANGELOG.md" > "$RUNNER_TEMP/CHANGELOG.md"
+          node scripts/auto-release.mjs plan "$version" "$RUNNER_TEMP/CHANGELOG.md" "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+          {
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "target=$target"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create the tag and the release
+        id: create
+        if: steps.plan.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          TARGET: ${{ steps.plan.outputs.target }}
+          TITLE: ${{ steps.plan.outputs.title }}
+          PRERELEASE: ${{ steps.plan.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          # Only the newest stable version becomes "Latest"; an older one released by dispatch does not take that away.
+          latest=false
+          if [ "$PRERELEASE" = false ]; then
+            current=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2> /dev/null || true)
+            if [ -z "$current" ] || [ "$(node scripts/auto-release.mjs compare "$VERSION" "${current#v}")" = 1 ]; then latest=true; fi
+          fi
+          args=(--target "$TARGET" --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md" "--latest=$latest")
+          if [ "$PRERELEASE" = true ]; then args+=(--prerelease); fi
+          gh release create "$TAG" "${args[@]}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Released $TAG"
+            echo
+            echo "- Commit: \`$TARGET\`"
+            echo "- Title: $TITLE"
+            echo "- Latest: $latest, prerelease: $PRERELEASE"
+            echo "- npm: not published by this workflow (dispatch publish.yml with tag $TAG when wanted)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  assets:
+    name: Release assets
+    needs: release
+    if: needs.release.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
