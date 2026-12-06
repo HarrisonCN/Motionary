@@ -49,7 +49,7 @@ const OPS: Record<string, (a: number, b: number) => number> = {
 export function calcKey(key: string): string | null {
   if (/^[0-9.]$/.test(key)) return key;
   if (key === ',') return '.';
-  const map: Record<string, string> = { '+': '+', '-': '-', '*': '×', x: '×', '×': '×', '/': '÷', '÷': '÷', '=': '=', Enter: '=', Escape: 'C', c: 'C', C: 'C', Delete: 'C', Backspace: '⌫', '%': '%', F9: '±', '±': '±' };
+  const map: Record<string, string> = { '+': '+', '-': '-', '*': '×', x: '×', '×': '×', '/': '÷', '÷': '÷', '=': '=', Enter: '=', Escape: 'C', c: 'C', C: 'C', Delete: 'C', Backspace: '⌫', '⌫': '⌫', '%': '%', F9: '±', '±': '±' };
   return map[key] ?? null;
 }
 

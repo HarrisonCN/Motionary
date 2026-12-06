@@ -180,6 +180,13 @@ export function defineTicTacToe(tag = 'usa-tic-tac-toe'): CustomElementConstruct
         draw();
         cells[focus].focus();
       });
+      // keep the one tab stop on the square that has focus, however focus got there (a tap, a screen reader)
+      this.listen(grid, 'focusin', (e: FocusEvent) => {
+        const i = cells.indexOf(e.target as HTMLButtonElement);
+        if (i < 0 || i === focus) return;
+        focus = i;
+        draw();
+      });
       this.listen(again, 'click', restart);
 
       this.onCleanup(() => {

@@ -69,7 +69,7 @@ describe('17.32 everyday machine helpers', () => {
     calcStep(s, '3');
     expect(s).toEqual(copy);
     expect([0.1 + 0.2, 1e12, 1 / 3, -0, 2e-10, Infinity, 123456789012.5].map(calcFormat)).toEqual(['0.3', '1e12', '0.333333333333', '0', '2e-10', 'Error', '123456789013']);
-    expect(['*', '/', 'Enter', 'Escape', 'Backspace', '%', ',', 'a', 'x', 'F9'].map(calcKey)).toEqual(['×', '÷', '=', 'C', '⌫', '%', '.', null, '×', '±']);
+    expect(['*', '/', 'Enter', 'Escape', 'Backspace', '⌫', '%', ',', 'a', 'x', 'F9'].map(calcKey)).toEqual(['×', '÷', '=', 'C', '⌫', '⌫', '%', '.', null, '×', '±']);
   });
 
   it('ticket dispenser: padded labels that wrap, and the queue ahead', () => {
@@ -306,6 +306,10 @@ describe('17.32 everyday machines', () => {
     expect(el.display).toBe('0');
     for (const k of ['1', '2', '3', 'Backspace']) key(root, k);
     expect(el.display).toBe('12');
+    // the Delete key on the calculator does the same
+    btn('⌫').click();
+    expect(el.display).toBe('1');
+    expect(inputs.at(-1)).toEqual({ key: '⌫', display: '1' });
     // Enter on a focused key is that key's own click, and Space never types
     const before = inputs.length;
     key(btn('7'), 'Enter');

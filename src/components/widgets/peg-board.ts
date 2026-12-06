@@ -207,6 +207,13 @@ export function definePegBoard(tag = 'usa-peg-board'): CustomElementConstructor 
         }
         draw();
       });
+      // keep the one tab stop on the hole that has focus, however focus got there (a tap, a screen reader)
+      this.listen(board, 'focusin', (e: FocusEvent) => {
+        const i = holes.indexOf(e.target as HTMLButtonElement);
+        if (i < 0 || i === focus) return;
+        focus = i;
+        draw();
+      });
       this.listen(root, 'keydown', (e: KeyboardEvent) => {
         if (disabled || e.ctrlKey || e.metaKey || e.altKey) return;
         const n = Number(e.key);

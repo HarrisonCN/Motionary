@@ -230,6 +230,15 @@ export function defineMusicBox(tag = 'usa-music-box'): CustomElementConstructor 
         draw();
         cells[focus.r][focus.c].focus();
       });
+      // keep the one tab stop on the pin that has focus, however focus got there (a tap, a screen reader)
+      this.listen(drum, 'focusin', (e: FocusEvent) => {
+        const b = e.target as HTMLElement;
+        if (!b.dataset?.r) return;
+        const to = { r: Number(b.dataset.r), c: Number(b.dataset.c) };
+        if (to.r === focus.r && to.c === focus.c) return;
+        focus = to;
+        draw();
+      });
       this.listen(crank, 'keydown', (e: KeyboardEvent) => {
         if (disabled) return;
         const by: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 4, PageDown: -4 };
