@@ -11,4 +11,4 @@ function registerRemoveStrike() {
 }
 
 export { effect, registerRemoveStrike as register, registerRemoveStrike };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/remove-strike.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/remove-strike.js.map

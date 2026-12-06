@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 function defineSpiritLevel(tag = 'usa-spirit-level') {
     const ctor = base.defineElement(tag, (Base) => class SpiritLevel extends Base {
@@ -62,12 +63,12 @@ function defineSpiritLevel(tag = 'usa-spirit-level') {
                 read.append(sensorBtn);
             }
             this.append(root);
-            let wasLevel = benchKit31.isLevel(angle, tol);
+            let wasLevel = benchKit31$1.isLevel(angle, tol);
             let sensorOn = false;
             const draw = () => {
-                const lvl = benchKit31.isLevel(angle, tol);
+                const lvl = benchKit31$1.isLevel(angle, tol);
                 root.style.setProperty('--tilt', `${angle}deg`);
-                root.style.setProperty('--b', String(benchKit31.bubbleAt(angle, range)));
+                root.style.setProperty('--b', String(benchKit31$1.bubbleAt(angle, range)));
                 root.toggleAttribute('data-level', lvl);
                 deg.textContent = `${angle > 0 ? '+' : ''}${angle.toFixed(1)}°`;
                 word.textContent = lvl ? 'Level' : angle > 0 ? 'Right end low' : 'Left end low';
@@ -81,7 +82,7 @@ function defineSpiritLevel(tag = 'usa-spirit-level') {
                     return;
                 angle = next;
                 draw();
-                const lvl = benchKit31.isLevel(angle, tol);
+                const lvl = benchKit31$1.isLevel(angle, tol);
                 this.emit('input', { angle, level: lvl });
                 if (lvl && !wasLevel) {
                     microKit16.tick(this, [6, 24, 6]);
@@ -89,7 +90,7 @@ function defineSpiritLevel(tag = 'usa-spirit-level') {
                 }
                 wasLevel = lvl;
             };
-            this._api = { get: () => angle, set, level: () => benchKit31.isLevel(angle, tol) };
+            this._api = { get: () => angle, set, level: () => benchKit31$1.isLevel(angle, tol) };
             // drag an end of the bar: the tilt follows the line from the bar's centre to the pointer
             let drag = null;
             this.listen(bar, 'pointerdown', (e) => {
@@ -139,7 +140,7 @@ function defineSpiritLevel(tag = 'usa-spirit-level') {
                 if (e.beta === null && e.gamma === null)
                     return;
                 const turn = (screen.orientation?.angle ?? window.orientation ?? 0);
-                set(benchKit31.deviceTilt(e.beta ?? 0, e.gamma ?? 0, turn));
+                set(benchKit31$1.deviceTilt(e.beta ?? 0, e.gamma ?? 0, turn));
             };
             const sensor = (on) => {
                 if (on === sensorOn)
@@ -177,4 +178,4 @@ function defineSpiritLevel(tag = 'usa-spirit-level') {
 }
 
 exports.defineSpiritLevel = defineSpiritLevel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/spirit-level.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/spirit-level.cjs.map

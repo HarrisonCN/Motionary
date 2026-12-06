@@ -11,4 +11,4 @@ function registerPortalOpen() {
 }
 
 export { effect, registerPortalOpen as register, registerPortalOpen };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/portal-open.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/portal-open.js.map

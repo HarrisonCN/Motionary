@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { T as css, z as parseControl, k as clockFace } from '../chunks/bench-kit-31-BYvVfGPP.js';
+import { z as parseControl, k as clockFace } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { c as css } from '../chunks/bench-kit-31-BHdXacFx.js';
 
 const NAME = ['left', 'right'];
 function defineChessClock(tag = 'usa-chess-clock') {
@@ -169,4 +170,4 @@ function defineChessClock(tag = 'usa-chess-clock') {
 }
 
 export { defineChessClock };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/chess-clock.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/chess-clock.js.map

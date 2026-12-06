@@ -11,4 +11,4 @@ function registerTimerWedge() {
 }
 
 export { effect, registerTimerWedge as register, registerTimerWedge };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/timer-wedge.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/timer-wedge.js.map

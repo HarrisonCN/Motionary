@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 function defineDipSwitch(tag = 'usa-dip-switch') {
     const ctor = base.defineElement(tag, (Base) => class DipSwitch extends Base {
@@ -16,12 +17,12 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
             return ['bits', 'value', 'label', 'on-label', 'disabled', 'haptics'];
         }
         get value() {
-            return this._api ? benchKit31.valueOfBits(this._api.get()) : this.num('value', 0);
+            return this._api ? benchKit31$1.valueOfBits(this._api.get()) : this.num('value', 0);
         }
         set value(v) {
             if (!this._api)
                 return;
-            this._api.set(benchKit31.bitsOf(Number(v) || 0, this._api.get().length));
+            this._api.set(benchKit31$1.bitsOf(Number(v) || 0, this._api.get().length));
         }
         get bits() {
             return this._api?.get().slice() ?? [];
@@ -40,7 +41,7 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
             const n = Math.min(16, Math.max(1, Math.round(this.num('bits', 8))));
             const disabled = this.flag('disabled');
             const label = this.str('label', 'DIP switch');
-            let bits = benchKit31.bitsOf(this.num('value', 0), n);
+            let bits = benchKit31$1.bitsOf(this.num('value', 0), n);
             const root = moments.make('div', 'usa-bench usa-dip');
             root.setAttribute('role', 'group');
             root.setAttribute('aria-label', label);
@@ -76,7 +77,7 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
                     sws[i].setAttribute('aria-checked', String(b));
                     sws[i].toggleAttribute('data-on', b);
                 });
-                const t = benchKit31.bitText(benchKit31.valueOfBits(bits), n);
+                const t = benchKit31$1.bitText(benchKit31$1.valueOfBits(bits), n);
                 bin.textContent = t.bin;
                 hex.textContent = t.hex;
                 dec.textContent = t.dec;
@@ -88,7 +89,7 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
                 bits = next.slice(0, n);
                 draw();
                 microKit16.tick(this, 5);
-                this.emit('change', { value: benchKit31.valueOfBits(bits), bits: bits.slice() });
+                this.emit('change', { value: benchKit31$1.valueOfBits(bits), bits: bits.slice() });
             };
             this._api = { get: () => bits, set };
             const setOne = (i, v) => {
@@ -171,4 +172,4 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
 }
 
 exports.defineDipSwitch = defineDipSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/dip-switch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/dip-switch.cjs.map

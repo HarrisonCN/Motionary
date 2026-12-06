@@ -11,4 +11,4 @@ function registerSilkFolds() {
 }
 
 export { effect, registerSilkFolds as register, registerSilkFolds };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/silk-folds.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/silk-folds.js.map

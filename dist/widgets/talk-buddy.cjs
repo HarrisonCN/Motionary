@@ -144,4 +144,4 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
 }
 
 exports.defineTalkBuddy = defineTalkBuddy;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/talk-buddy.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/talk-buddy.cjs.map

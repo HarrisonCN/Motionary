@@ -167,4 +167,4 @@ function defineCalendarStrip(tag = 'usa-calendar-strip') {
 }
 
 export { defineCalendarStrip };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/calendar-strip.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/calendar-strip.js.map

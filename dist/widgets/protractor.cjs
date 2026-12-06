@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 const NS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs = {}) => {
@@ -31,7 +32,7 @@ function defineProtractor(tag = 'usa-protractor') {
         mount() {
             const disabled = this.flag('disabled');
             const step = Math.max(0.1, Math.min(45, this.num('step', 1)));
-            let angle = benchKit31.snapAngle(this.num('value', 45), step);
+            let angle = benchKit31$1.snapAngle(this.num('value', 45), step);
             const root = moments.make('div', 'usa-bench usa-protractor');
             if (disabled)
                 root.toggleAttribute('data-disabled', true);
@@ -86,7 +87,7 @@ function defineProtractor(tag = 'usa-protractor') {
                 arc.setAttribute('d', angle > 0 ? `M${r},0A${r},${r} 0 0 0 ${(x * r).toFixed(2)},${(y * r).toFixed(2)}` : '');
                 handle.style.setProperty('--hx', `${(50 + (x * (R + 6) * 100) / 220).toFixed(2)}%`);
                 handle.style.setProperty('--hy', `${(((y * (R + 6) + 112) / 122) * 100).toFixed(2)}%`);
-                const k = benchKit31.angleKind(angle);
+                const k = benchKit31$1.angleKind(angle);
                 root.dataset.kind = k;
                 num.textContent = `${angle}°`;
                 kind.textContent = k === 'zero' ? '' : k;
@@ -95,16 +96,16 @@ function defineProtractor(tag = 'usa-protractor') {
             };
             draw();
             const set = (v, final) => {
-                const next = benchKit31.snapAngle(Number.isFinite(v) ? v : angle, step);
+                const next = benchKit31$1.snapAngle(Number.isFinite(v) ? v : angle, step);
                 if (next !== angle) {
                     if (Math.floor(next / 10) !== Math.floor(angle / 10))
                         microKit16.tick(this, 3);
                     angle = next;
                     draw();
-                    this.emit('input', { angle, kind: benchKit31.angleKind(angle) });
+                    this.emit('input', { angle, kind: benchKit31$1.angleKind(angle) });
                 }
                 if (final)
-                    this.emit('change', { angle, kind: benchKit31.angleKind(angle) });
+                    this.emit('change', { angle, kind: benchKit31$1.angleKind(angle) });
             };
             this._api = { get: () => angle, set };
             // the centre of the base line in screen pixels
@@ -115,7 +116,7 @@ function defineProtractor(tag = 'usa-protractor') {
             let dragging = false;
             const follow = (e, final) => {
                 const c = centre();
-                set(benchKit31.protractorAngle(e.clientX - c.x, e.clientY - c.y), final);
+                set(benchKit31$1.protractorAngle(e.clientX - c.x, e.clientY - c.y), final);
             };
             this.listen(face, 'pointerdown', (e) => {
                 if (disabled || e.button !== 0)
@@ -171,4 +172,4 @@ function defineProtractor(tag = 'usa-protractor') {
 }
 
 exports.defineProtractor = defineProtractor;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/protractor.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/protractor.cjs.map

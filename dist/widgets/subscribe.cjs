@@ -5,4 +5,4 @@ var widgets_subscribe = require('../chunks/subscribe-Dld_RdWa.cjs');
 
 
 exports.defineSubscribe = widgets_subscribe.defineSubscribe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/subscribe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/subscribe.cjs.map

@@ -137,4 +137,4 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
 }
 
 exports.definePeekBuddy = definePeekBuddy;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/peek-buddy.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/peek-buddy.cjs.map

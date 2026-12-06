@@ -1,2 +1,2 @@
 export { d as defineRive } from '../chunks/rive-bD7RMQC4.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/rive.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/rive.js.map

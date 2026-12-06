@@ -11,4 +11,4 @@ function registerCutSnip() {
 }
 
 export { effect, registerCutSnip as register, registerCutSnip };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/cut-snip.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/cut-snip.js.map

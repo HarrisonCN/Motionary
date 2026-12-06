@@ -1,4 +1,4 @@
-# Motionary 17.31.0 — full component reference
+# Motionary 17.32.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -1132,6 +1132,20 @@ Spring-driven button click deformation: squash & stretch, elastic border-radius 
 <usa-button deform="dent"><button>Dent</button></usa-button>
 ```
 
+### <mo-calculator> (legacy <usa-calculator>) — Calculator
+
+A pocket calculator that works like the one in a drawer: operations run left to right, = again repeats the last step, ÷ 0 shows Error, and % and ± do what they say. Keys work by press, touch and the computer keyboard; the display is read out.
+
+- Import: `import { defineCalculator } from 'motionary/components/widgets'; defineCalculator();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `label`, `sound`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:result`
+- Methods: `press()`, `clear()`
+
+```html
+<mo-calculator label="计算器"></mo-calculator>
+```
+
 ### <mo-calendar-strip> (legacy <usa-calendar-strip>) — Calendar strip
 
 A week of day buttons with paging, today marked and dots on busy days; arrow keys page past the ends.
@@ -2249,6 +2263,20 @@ A side panel that springs in, drags / swipes closed, traps the page behind a bac
 <usa-drawer id="nav" side="left" label="Navigation">…</usa-drawer>
 ```
 
+### <mo-drum-pad> (legacy <usa-drum-pad>) — Drum pad
+
+A grid of rubber drum pads that sound on the press, so they keep time. Play by finger, mouse or the computer keyboard (1 2 3 4 / Q W E R / A S D F / Z X C V); with `sound` each pad plays a drum synthesized on the spot.
+
+- Import: `import { defineDrumPad } from 'motionary/components/widgets'; defineDrumPad();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `pads`, `cols`, `label`, `sound`, `disabled`, `haptics`
+- Events: `usa:hit`
+- Methods: `hit()`
+
+```html
+<mo-drum-pad sound></mo-drum-pad>
+```
+
 ### <mo-eclipse-toggle> (legacy <usa-eclipse-toggle>) — Eclipse toggle
 
 A sun slides behind a moon as the switch turns on; a native switch button underneath.
@@ -2355,6 +2383,20 @@ A string between two pins: pull it and it bends to the point you hold, resisting
 
 ```html
 <mo-elastic-string label="Pluck me"></mo-elastic-string>
+```
+
+### <mo-elevator-panel> (legacy <usa-elevator-panel>) — Elevator panel
+
+An elevator: the button panel beside a shaft that shows the car. Press floors in any order and each lights until the car stops there; the car keeps its direction while there are calls ahead, then turns round, and opens its doors at every stop.
+
+- Import: `import { defineElevatorPanel } from 'motionary/components/widgets'; defineElevatorPanel();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `floors`, `floor`, `travel-ms`, `door-ms`, `label`, `sound`, `disabled`, `haptics`
+- Events: `usa:door`, `usa:arrive`, `usa:call`
+- Methods: `call()`, `openDoor()`, `closeDoor()`
+
+```html
+<mo-elevator-panel floors="B1 1 2 3 4 5" floor="1"></mo-elevator-panel>
 ```
 
 ### <mo-emoji-picker> (legacy <usa-emoji-picker>) — Emoji picker
@@ -4524,6 +4566,20 @@ Filter native checkboxes, remove tokens and submit multiple form values.
 <mo-multi-select label="Interests" name="interests" values='["portrait"]' max="3" options='[{"value":"editorial","label":"Editorial"},{"value":"portrait","label":"Portrait"},{"value":"travel","label":"Travel"},{"value":"archive","label":"Archive","disabled":true}]'></mo-multi-select>
 ```
 
+### <mo-music-box> (legacy <usa-music-box>) — Music box
+
+A hand-cranked music box you can write tunes for: set pins on the drum, then turn the crank (drag it round or use the arrow keys) and every pin under the comb rings; Play turns it for you and loops. The tune is plain text.
+
+- Import: `import { defineMusicBox } from 'motionary/components/widgets'; defineMusicBox();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `notes`, `steps`, `pins`, `tempo`, `label`, `sound`, `disabled`, `haptics`
+- Events: `usa:step`, `usa:play`, `usa:stop`, `usa:change`
+- Methods: `play()`, `stop()`, `turn()`, `toggle()`
+
+```html
+<mo-music-box sound tempo="100"></mo-music-box>
+```
+
 ### <mo-music-player> (legacy <usa-music-player>) — Music player
 
 7.1: the cover spins like a record while playing, play morphs to pause, mini equalizer bars dance and the progress bar is a scrubbable slider. Plays a child <audio> or simulates a track.
@@ -5013,6 +5069,20 @@ A card like a sticker whose corner lifts when you point at it: drag the corner (
 
 ```html
 <mo-peel-card label="翻开"><div style="padding:22px">正面：拖右下角</div><div style="padding:22px;display:grid;place-items:end">背面的小惊喜</div></mo-peel-card>
+```
+
+### <mo-peg-board> (legacy <usa-peg-board>) — Peg board
+
+A peg board for little pictures: pick a colour, then tap holes or draw across them (a quick stroke still fills every hole it crosses); starting on a peg of the same colour pulls pegs out. Works from the keyboard too, and the picture is plain text.
+
+- Import: `import { definePegBoard } from 'motionary/components/widgets'; definePegBoard();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `cols`, `rows`, `colors`, `value`, `label`, `clear-label`, `disabled`, `haptics`
+- Events: `usa:change`
+- Methods: `pick()`, `clear()`
+
+```html
+<mo-peg-board cols="12" rows="8"></mo-peg-board>
 ```
 
 ### <mo-perf-monitor> (legacy <usa-perf-monitor>) — Perf monitor
@@ -5875,6 +5945,20 @@ A grid of icons that flee the pointer as it passes, like filings fleeing a magne
   <img src="harbor.jpg" alt="Harbor at dawn">
   <p data-caption data-at="0.4">Dawn, 1912.</p>
 </usa-scene>
+```
+
+### <mo-scoreboard> (legacy <usa-scoreboard>) — Scoreboard
+
+A two-team scoreboard with flip-card digits: a button for each point value (+1 +2 +3 for basketball) and a minus to take one back, a period counter, and the leading side marked. Each score is read out when it changes.
+
+- Import: `import { defineScoreboard } from 'motionary/components/widgets'; defineScoreboard();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `home-label`, `away-label`, `home-score`, `away-score`, `points`, `period`, `periods`, `width`, `label`, `disabled`, `haptics`
+- Events: `usa:score`, `usa:period`
+- Methods: `add()`, `setScore()`, `nextPeriod()`, `reset()`
+
+```html
+<mo-scoreboard home-label="主队" away-label="客队" points="1 2 3"></mo-scoreboard>
 ```
 
 ### <mo-scramble> (legacy <usa-scramble>) — Scramble / decode
@@ -7156,6 +7240,20 @@ Cards stick while you scroll and the covered ones shrink and dim as the next sli
 </usa-sticky-wall>
 ```
 
+### <mo-stopwatch> (legacy <usa-stopwatch>) — Stopwatch
+
+A stopwatch with laps: Start and Stop, Lap while running and Reset while stopped, a sweep hand that goes round once a minute, and a lap list with the fastest and slowest marked. It keeps time on the clock, so it stays right off screen.
+
+- Import: `import { defineStopwatch } from 'motionary/components/widgets'; defineStopwatch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `start-label`, `stop-label`, `lap-label`, `reset-label`, `disabled`, `haptics`
+- Events: `usa:start`, `usa:stop`, `usa:lap`, `usa:reset`
+- Methods: `start()`, `stop()`, `lap()`, `reset()`
+
+```html
+<mo-stopwatch label="秒表"></mo-stopwatch>
+```
+
 ### <mo-stories> (legacy <usa-stories>) — Stories viewer
 
 6.2: segmented progress bars, auto-advance, tap left / right to step, press and hold to pause, plus a pause button. Under reduced motion it waits for the user instead of advancing.
@@ -7603,6 +7701,20 @@ Native multiline input, bounded auto-resize, character counter and reset.
 <usa-theme-switcher themes="light,dark,neon,glass,neu" persist></usa-theme-switcher>
 ```
 
+### <mo-thermostat> (legacy <usa-thermostat>) — Thermostat
+
+A round wall thermostat. Turn the ring to set the target (drag round it or use the arrow keys); the room drifts toward it, and the ring glows warm while heating and cool while cooling. A button switches °C and °F.
+
+- Import: `import { defineThermostat } from 'motionary/components/widgets'; defineThermostat();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `room`, `min`, `max`, `step`, `rate`, `unit`, `label`, `disabled`, `haptics`
+- Events: `usa:mode`, `usa:change`, `usa:input`
+- Methods: `setUnit()`
+
+```html
+<mo-thermostat value="21" room="18"></mo-thermostat>
+```
+
 ### <mo-three-dot-bounce> (legacy <usa-three-dot-bounce>) — Three dot bounce
 
 Three dots hop in turn, the classic typing indicator.
@@ -7613,6 +7725,34 @@ Three dots hop in turn, the classic typing indicator.
 
 ```html
 <mo-three-dot-bounce></mo-three-dot-bounce>
+```
+
+### <mo-tic-tac-toe> (legacy <usa-tic-tac-toe>) — Tic-tac-toe
+
+Noughts and crosses on a chalk grid, for two people or against the computer, which plays perfectly (the best you can do is draw). Tap a square or move with the arrow keys; three in a row light up and a tally keeps score.
+
+- Import: `import { defineTicTacToe } from 'motionary/components/widgets'; defineTicTacToe();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `computer`, `think-ms`, `label`, `restart-label`, `disabled`, `haptics`
+- Events: `usa:end`, `usa:move`
+- Methods: `play()`, `restart()`
+
+```html
+<mo-tic-tac-toe computer="o"></mo-tic-tac-toe>
+```
+
+### <mo-ticket-dispenser> (legacy <usa-ticket-dispenser>) — Ticket dispenser
+
+A take-a-number machine with its now-serving sign. Take a number and a paper ticket slides out of the slot, telling you how many are ahead; Call next moves the sign on with a chime. Numbers pad and wrap like a real roll.
+
+- Import: `import { defineTicketDispenser } from 'motionary/components/widgets'; defineTicketDispenser();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `prefix`, `digits`, `next`, `serving`, `per`, `take-label`, `call-label`, `label`, `sound`, `disabled`, `haptics`
+- Events: `usa:take`, `usa:call`
+- Methods: `take()`, `call()`
+
+```html
+<mo-ticket-dispenser prefix="A" next="24" serving="20"></mo-ticket-dispenser>
 ```
 
 ### <mo-tide-progress> (legacy <usa-tide-progress>) — Tide progress
@@ -7819,6 +7959,20 @@ A guided tour: the page dims around each target and a card with Back / Next / Sk
 <mo-tour><button data-start>Start tour</button><div data-step data-target="#tour-demo-a" data-title="Search">Find anything here.</div><div data-step data-target="#tour-demo-b" data-title="Save">Your work is kept here.</div></mo-tour><p><span id="tour-demo-a">🔍 Search</span> · <span id="tour-demo-b">💾 Save</span></p>
 ```
 
+### <mo-traffic-light> (legacy <usa-traffic-light>) — Traffic light
+
+A crossing: the cars' light beside a walk signal and its push button. Push to cross lights Wait; the light goes yellow, then red, and the walking figure shows with a countdown. With `auto` it keeps cycling and a push only cuts the green short.
+
+- Import: `import { defineTrafficLight } from 'motionary/components/widgets'; defineTrafficLight();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `times`, `wait`, `auto`, `label`, `push-label`, `disabled`, `haptics`
+- Events: `usa:count`, `usa:change`, `usa:request`
+- Methods: `request()`
+
+```html
+<mo-traffic-light times="8 2 6"></mo-traffic-light>
+```
+
 ### <mo-transfer-button> (legacy <usa-transfer-button>) — Transfer button
 
 A squishy download / upload key with a progress ring that turns into a tick at 100.
@@ -7953,6 +8107,20 @@ Native validity messages become links to the actual fields; no values are emitte
 
 ```html
 <form><label>Email <input id="form-craft-email" type="email" required></label><mo-validation-summary></mo-validation-summary><button type="submit">Check form</button></form>
+```
+
+### <mo-vending-machine> (legacy <usa-vending-machine>) — Vending machine
+
+A vending machine: put coins in, then press a slot or type its code on the keypad. With enough money the item drops into the tray and the change falls into the cup; too little and the display says how much more; empty slots say Sold out.
+
+- Import: `import { defineVendingMachine } from 'motionary/components/widgets'; defineVendingMachine();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `items`, `cols`, `coins`, `currency`, `label`, `disabled`, `haptics`
+- Events: `usa:credit`, `usa:refuse`, `usa:vend`, `usa:refund`, `usa:take`
+- Methods: `insert()`, `choose()`, `refund()`, `take()`
+
+```html
+<mo-vending-machine items="水:1.5|可乐:2|果汁:2.5" currency="¥"></mo-vending-machine>
 ```
 
 ### <mo-video-card> (legacy <usa-video-card>) — Video card

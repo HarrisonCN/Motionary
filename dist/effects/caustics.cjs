@@ -15,4 +15,4 @@ function registerCaustics() {
 exports.effect = effect;
 exports.register = registerCaustics;
 exports.registerCaustics = registerCaustics;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/caustics.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/caustics.cjs.map

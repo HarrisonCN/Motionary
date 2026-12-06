@@ -24,4 +24,4 @@ function defineCoffeeTimer(tag = 'usa-coffee-timer') {
 }
 
 export { defineCoffeeTimer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/coffee-timer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/coffee-timer.js.map

@@ -85,4 +85,4 @@ function defineHueOrbit(tag = 'usa-hue-orbit') {
 }
 
 export { defineHueOrbit as d, hueColor as h };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/chunks/hue-orbit-Doe-p90b.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/hue-orbit-Doe-p90b.js.map

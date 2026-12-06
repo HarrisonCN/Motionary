@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 const SIDE = { tray: 0, left: 1, right: 2 };
 function defineBalanceScale(tag = 'usa-balance-scale') {
@@ -37,7 +38,7 @@ function defineBalanceScale(tag = 'usa-balance-scale') {
             const disabled = this.flag('disabled');
             const unit = this.str('unit', 'g');
             const maxTilt = Math.max(0, Math.min(40, this.num('max-tilt', 16)));
-            let weights = benchKit31.parseWeights(this.getAttribute('weights'));
+            let weights = benchKit31$1.parseWeights(this.getAttribute('weights'));
             if (!weights.length)
                 weights = [1, 2, 2, 5, 10];
             const mysteryRaw = Number.parseFloat(this.getAttribute('mystery') ?? '');
@@ -82,13 +83,13 @@ function defineBalanceScale(tag = 'usa-balance-scale') {
             this.append(root);
             let wasLevel = false;
             const sums = () => {
-                const s = benchKit31.panSums(weights, where);
+                const s = benchKit31$1.panSums(weights, where);
                 return { left: s.left + mystery, right: s.right };
             };
             const name = (i) => `${fmt(weights[i])}, ${['in the tray', 'on the left pan', 'on the right pan'][where[i]]}`;
             const draw = (quiet = false) => {
                 const s = sums();
-                const tilt = benchKit31.beamTilt(s.left, s.right, maxTilt);
+                const tilt = benchKit31$1.beamTilt(s.left, s.right, maxTilt);
                 const level = s.left === s.right && s.left > 0;
                 root.style.setProperty('--tilt', `${tilt}deg`);
                 root.toggleAttribute('data-level', level);
@@ -209,4 +210,4 @@ function defineBalanceScale(tag = 'usa-balance-scale') {
 }
 
 exports.defineBalanceScale = defineBalanceScale;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/balance-scale.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/balance-scale.cjs.map

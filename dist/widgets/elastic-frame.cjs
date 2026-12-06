@@ -5,4 +5,4 @@ var widgets_elasticFrame = require('../chunks/elastic-frame-D0bJ6xN4.cjs');
 
 
 exports.defineElasticFrame = widgets_elasticFrame.defineElasticFrame;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/elastic-frame.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/elastic-frame.cjs.map
