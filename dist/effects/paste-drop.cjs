@@ -15,4 +15,4 @@ function registerPasteDrop() {
 exports.effect = effect;
 exports.register = registerPasteDrop;
 exports.registerPasteDrop = registerPasteDrop;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/paste-drop.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/paste-drop.cjs.map

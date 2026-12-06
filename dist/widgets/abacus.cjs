@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 function defineAbacus(tag = 'usa-abacus') {
     const ctor = base.defineElement(tag, (Base) => class Abacus extends Base {
@@ -28,7 +29,7 @@ function defineAbacus(tag = 'usa-abacus') {
             const rods = Math.min(13, Math.max(1, Math.round(this.num('rods', 5))));
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Abacus');
-            let digits = benchKit31.abacusDigits(this.num('value', 0), rods);
+            let digits = benchKit31$1.abacusDigits(this.num('value', 0), rods);
             const root = moments.make('div', 'usa-bench usa-abacus');
             root.setAttribute('role', 'group');
             root.setAttribute('aria-label', label);
@@ -71,7 +72,7 @@ function defineAbacus(tag = 'usa-abacus') {
             this.append(root);
             const draw = () => {
                 digits.forEach((d, r) => {
-                    const { five, ones } = benchKit31.rodBeads(d);
+                    const { five, ones } = benchKit31$1.rodBeads(d);
                     const rod = rodEls[r];
                     rod.setAttribute('aria-valuenow', String(d));
                     rod.toggleAttribute('data-five', five);
@@ -81,7 +82,7 @@ function defineAbacus(tag = 'usa-abacus') {
                         b.toggleAttribute('data-on', k === 'heaven' ? five : Number(k) < ones);
                     });
                 });
-                read.textContent = benchKit31.abacusValue(digits).toLocaleString('en-US');
+                read.textContent = benchKit31$1.abacusValue(digits).toLocaleString('en-US');
             };
             draw();
             const commit = (next) => {
@@ -90,7 +91,7 @@ function defineAbacus(tag = 'usa-abacus') {
                 digits = next;
                 draw();
                 microKit16.tick(this, 6);
-                this.emit('change', { value: benchKit31.abacusValue(digits), digits: digits.slice() });
+                this.emit('change', { value: benchKit31$1.abacusValue(digits), digits: digits.slice() });
             };
             const setRod = (r, d) => {
                 const next = digits.slice();
@@ -102,12 +103,12 @@ function defineAbacus(tag = 'usa-abacus') {
                     return;
                 root.toggleAttribute('data-sweep', true);
                 window.setTimeout(() => root.removeAttribute('data-sweep'), 360);
-                const had = benchKit31.abacusValue(digits);
+                const had = benchKit31$1.abacusValue(digits);
                 commit(digits.map(() => 0));
                 if (had)
                     this.emit('clear');
             };
-            this._api = { set: (v) => commit(benchKit31.abacusDigits(Number.isFinite(v) ? v : 0, rods)), get: () => benchKit31.abacusValue(digits), clear };
+            this._api = { set: (v) => commit(benchKit31$1.abacusDigits(Number.isFinite(v) ? v : 0, rods)), get: () => benchKit31$1.abacusValue(digits), clear };
             this.listen(frame, 'click', (e) => {
                 if (disabled)
                     return;
@@ -118,7 +119,7 @@ function defineAbacus(tag = 'usa-abacus') {
                 if (r < 0)
                     return;
                 const k = b.dataset.bead === 'heaven' ? 'heaven' : Number(b.dataset.bead);
-                setRod(r, benchKit31.beadTouch(digits[r], k));
+                setRod(r, benchKit31$1.beadTouch(digits[r], k));
                 rodEls.forEach((rod, j) => (rod.tabIndex = j === r ? 0 : -1));
             });
             this.listen(frame, 'keydown', (e) => {
@@ -164,4 +165,4 @@ function defineAbacus(tag = 'usa-abacus') {
 }
 
 exports.defineAbacus = defineAbacus;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/abacus.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/abacus.cjs.map

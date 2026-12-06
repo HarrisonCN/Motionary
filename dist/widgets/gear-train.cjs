@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 const NS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs = {}) => {
@@ -33,11 +34,11 @@ function defineGearTrain(tag = 'usa-gear-train') {
         }
         mount() {
             const disabled = this.flag('disabled');
-            const teeth = benchKit31.parseTeeth(this.getAttribute('teeth'));
-            const ratios = benchKit31.gearRatios(teeth);
+            const teeth = benchKit31$1.parseTeeth(this.getAttribute('teeth'));
+            const ratios = benchKit31$1.gearRatios(teeth);
             const rpm = this.num('rpm', 0);
             const mod = 4;
-            const radii = teeth.map((t) => benchKit31.gearRadius(t, mod));
+            const radii = teeth.map((t) => benchKit31$1.gearRadius(t, mod));
             // centres in a row, each gear touching the last at the pitch circle; a little zig-zag keeps the row compact
             const cx = [];
             const cy = [];
@@ -62,7 +63,7 @@ function defineGearTrain(tag = 'usa-gear-train') {
             pic.setAttribute('aria-hidden', 'true');
             const groups = teeth.map((t, i) => {
                 const g = svg('g', { class: i ? 'usa-gear' : 'usa-gear usa-gear-driver' });
-                g.append(svg('path', { d: benchKit31.gearPath(t, radii[i]), 'fill-rule': 'evenodd' }));
+                g.append(svg('path', { d: benchKit31$1.gearPath(t, radii[i]), 'fill-rule': 'evenodd' }));
                 g.append(svg('line', { x1: 0, y1: 0, x2: radii[i] * 0.62, y2: 0, class: 'usa-gear-mark' }));
                 if (!i)
                     g.append(svg('circle', { cx: radii[0] * 0.62, cy: 0, r: 5, class: 'usa-gear-crank' }));
@@ -101,7 +102,7 @@ function defineGearTrain(tag = 'usa-gear-train') {
                 loop = undefined;
             };
             const draw = () => {
-                groups.forEach((g, i) => g.setAttribute('transform', `rotate(${(angle * ratios[i] + benchKit31.gearPhase(teeth[i], i)).toFixed(2)})`));
+                groups.forEach((g, i) => g.setAttribute('transform', `rotate(${(angle * ratios[i] + benchKit31$1.gearPhase(teeth[i], i)).toFixed(2)})`));
                 const turns = Math.round((angle / 360) * 100) / 100;
                 const a = ((Math.round(angle) % 360) + 360) % 360;
                 knob.setAttribute('aria-valuenow', String(a));
@@ -235,4 +236,4 @@ function defineGearTrain(tag = 'usa-gear-train') {
 }
 
 exports.defineGearTrain = defineGearTrain;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/gear-train.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/gear-train.cjs.map

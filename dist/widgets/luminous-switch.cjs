@@ -81,4 +81,4 @@ function defineLuminousSwitch(tag = 'usa-luminous-switch') {
 }
 
 exports.defineLuminousSwitch = defineLuminousSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/luminous-switch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/luminous-switch.cjs.map

@@ -5,4 +5,4 @@ var widgets_clothesline = require('../chunks/clothesline-421iIPNy.cjs');
 
 
 exports.defineClothesline = widgets_clothesline.defineClothesline;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/clothesline.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/clothesline.cjs.map

@@ -93,4 +93,4 @@ function defineRockerSwitch(tag = 'usa-rocker-switch') {
 }
 
 export { defineRockerSwitch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/rocker-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/rocker-switch.js.map

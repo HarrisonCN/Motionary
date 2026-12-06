@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { T as css, O as valueOfBits, h as bitsOf, g as bitText } from '../chunks/bench-kit-31-BYvVfGPP.js';
+import { O as valueOfBits, h as bitsOf, g as bitText } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { c as css } from '../chunks/bench-kit-31-BHdXacFx.js';
 
 function defineDipSwitch(tag = 'usa-dip-switch') {
     const ctor = defineElement(tag, (Base) => class DipSwitch extends Base {
@@ -169,4 +170,4 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
 }
 
 export { defineDipSwitch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/dip-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/dip-switch.js.map

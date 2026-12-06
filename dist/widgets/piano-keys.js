@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { T as css, A as parseNote, u as keyLayout, x as noteName, K as KEY_ROW, w as noteFreq } from '../chunks/bench-kit-31-BYvVfGPP.js';
+import { A as parseNote, u as keyLayout, x as noteName, K as KEY_ROW, w as noteFreq } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { c as css } from '../chunks/bench-kit-31-BHdXacFx.js';
 
 let audio = null;
 function definePianoKeys(tag = 'usa-piano-keys') {
@@ -236,4 +237,4 @@ function definePianoKeys(tag = 'usa-piano-keys') {
 }
 
 export { definePianoKeys };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/piano-keys.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/piano-keys.js.map

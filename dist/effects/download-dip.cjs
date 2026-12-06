@@ -15,4 +15,4 @@ function registerDownloadDip() {
 exports.effect = effect;
 exports.register = registerDownloadDip;
 exports.registerDownloadDip = registerDownloadDip;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/download-dip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/download-dip.cjs.map

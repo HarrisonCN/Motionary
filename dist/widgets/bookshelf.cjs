@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 let uid = 0;
 function defineBookshelf(tag = 'usa-bookshelf') {
@@ -36,7 +37,7 @@ function defineBookshelf(tag = 'usa-bookshelf') {
             const row = moments.make('div', 'usa-shelf-row');
             const n = ++uid;
             const spines = titles.map((t, i) => {
-                const look = benchKit31.spineLook(t);
+                const look = benchKit31$1.spineLook(t);
                 const b = moments.make('button', 'usa-shelf-book');
                 b.type = 'button';
                 b.id = `usa-shelf-${n}-${i}`;
@@ -67,7 +68,7 @@ function defineBookshelf(tag = 'usa-bookshelf') {
                 spines.forEach((s, i) => {
                     s.setAttribute('aria-expanded', String(i === open));
                     s.toggleAttribute('data-out', i === open);
-                    s.style.setProperty('--lean', `${benchKit31.spineLean(i, open)}deg`);
+                    s.style.setProperty('--lean', `${benchKit31$1.spineLean(i, open)}deg`);
                     books[i].hidden = i !== open;
                 });
                 root.toggleAttribute('data-open', open >= 0);
@@ -151,4 +152,4 @@ function defineBookshelf(tag = 'usa-bookshelf') {
 }
 
 exports.defineBookshelf = defineBookshelf;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/bookshelf.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/bookshelf.cjs.map

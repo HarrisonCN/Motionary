@@ -15,4 +15,4 @@ function registerCloudSky() {
 exports.effect = effect;
 exports.register = registerCloudSky;
 exports.registerCloudSky = registerCloudSky;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/cloud-sky.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/cloud-sky.cjs.map

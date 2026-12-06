@@ -15,4 +15,4 @@ function registerExpandCorners() {
 exports.effect = effect;
 exports.register = registerExpandCorners;
 exports.registerExpandCorners = registerExpandCorners;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/expand-corners.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/expand-corners.cjs.map
