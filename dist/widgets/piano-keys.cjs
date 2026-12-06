@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 let audio = null;
 function definePianoKeys(tag = 'usa-piano-keys') {
@@ -20,14 +21,14 @@ function definePianoKeys(tag = 'usa-piano-keys') {
             return this._api?.held() ?? [];
         }
         play(note, ms = 300) {
-            const m = typeof note === 'number' ? Math.round(note) : benchKit31.parseNote(note, -1);
+            const m = typeof note === 'number' ? Math.round(note) : benchKit31$1.parseNote(note, -1);
             if (m >= 0)
                 this._api?.play(m, Math.max(30, Number(ms) || 300));
         }
         mount() {
             const disabled = this.flag('disabled');
             const sound = this.flag('sound');
-            const layout = benchKit31.keyLayout(benchKit31.parseNote(this.getAttribute('from'), 60), this.num('keys', 13));
+            const layout = benchKit31$1.keyLayout(benchKit31$1.parseNote(this.getAttribute('from'), 60), this.num('keys', 13));
             const whites = layout.filter((k) => !k.black).length;
             const root = moments.make('div', 'usa-bench usa-piano');
             root.setAttribute('role', 'group');
@@ -40,13 +41,13 @@ function definePianoKeys(tag = 'usa-piano-keys') {
                 b.type = 'button';
                 b.style.setProperty('--x', String(k.x));
                 b.dataset.midi = String(k.midi);
-                b.setAttribute('aria-label', benchKit31.noteName(k.midi).replace('#', '♯'));
+                b.setAttribute('aria-label', benchKit31$1.noteName(k.midi).replace('#', '♯'));
                 b.setAttribute('aria-pressed', 'false');
                 b.tabIndex = i === 0 && !disabled ? 0 : -1;
                 if (disabled)
                     b.disabled = true;
                 if (!k.black && k.midi % 12 === 0)
-                    b.append(moments.make('span', 'usa-piano-c', benchKit31.noteName(k.midi)));
+                    b.append(moments.make('span', 'usa-piano-c', benchKit31$1.noteName(k.midi)));
                 return root.appendChild(b);
             });
             this.append(root);
@@ -73,7 +74,7 @@ function definePianoKeys(tag = 'usa-piano-keys') {
                     const o = a.createOscillator();
                     const g = a.createGain();
                     o.type = 'triangle';
-                    o.frequency.value = benchKit31.noteFreq(m);
+                    o.frequency.value = benchKit31$1.noteFreq(m);
                     g.gain.setValueAtTime(0.0001, t);
                     g.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
                     g.gain.exponentialRampToValueAtTime(0.08, t + 0.4);
@@ -109,7 +110,7 @@ function definePianoKeys(tag = 'usa-piano-keys') {
                 k.toggleAttribute('data-down', true);
                 start(m);
                 microKit16.tick(this, 6);
-                this.emit('note', { note: benchKit31.noteName(m), midi: m, freq: benchKit31.noteFreq(m) });
+                this.emit('note', { note: benchKit31$1.noteName(m), midi: m, freq: benchKit31$1.noteFreq(m) });
             };
             const release = (m) => {
                 if (!down.delete(m))
@@ -119,7 +120,7 @@ function definePianoKeys(tag = 'usa-piano-keys') {
                 k?.removeAttribute('data-down');
                 voices.get(m)?.stop();
                 voices.delete(m);
-                this.emit('release', { note: benchKit31.noteName(m), midi: m });
+                this.emit('release', { note: benchKit31$1.noteName(m), midi: m });
             };
             const timers = new Set();
             const play = (m, ms) => {
@@ -130,7 +131,7 @@ function definePianoKeys(tag = 'usa-piano-keys') {
                 }, ms);
                 timers.add(t);
             };
-            this._api = { play, held: () => [...down].sort((a, b) => a - b).map(benchKit31.noteName) };
+            this._api = { play, held: () => [...down].sort((a, b) => a - b).map(benchKit31$1.noteName) };
             // pointer: each pointer holds one key, and sliding over the row hands it on to the next key
             const pointers = new Map();
             const keyAt = (e) => {
@@ -197,7 +198,7 @@ function definePianoKeys(tag = 'usa-piano-keys') {
                         press(Number(keys[i].dataset.midi));
                 }
                 else {
-                    const j = benchKit31.KEY_ROW.indexOf(e.key.toLowerCase());
+                    const j = benchKit31$1.KEY_ROW.indexOf(e.key.toLowerCase());
                     if (j < 0 || j >= layout.length)
                         return;
                     if (!e.repeat && !letters.has(e.key.toLowerCase())) {
@@ -238,4 +239,4 @@ function definePianoKeys(tag = 'usa-piano-keys') {
 }
 
 exports.definePianoKeys = definePianoKeys;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/piano-keys.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/piano-keys.cjs.map

@@ -15,4 +15,4 @@ function registerCopyStack() {
 exports.effect = effect;
 exports.register = registerCopyStack;
 exports.registerCopyStack = registerCopyStack;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/copy-stack.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/copy-stack.cjs.map

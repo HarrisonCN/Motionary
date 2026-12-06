@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 function defineZipper(tag = 'usa-zipper') {
     const ctor = base.defineElement(tag, (Base) => class Zipper extends Base {
@@ -64,7 +65,7 @@ function defineZipper(tag = 'usa-zipper') {
             this.append(root);
             const draw = () => {
                 root.style.setProperty('--p', String(Math.round(progress * 1000) / 1000));
-                pairs.forEach((p, i) => p.style.setProperty('--gap', String(benchKit31.zipperGap(progress, i, count))));
+                pairs.forEach((p, i) => p.style.setProperty('--gap', String(benchKit31$1.zipperGap(progress, i, count))));
                 const pct = Math.round(progress * 100);
                 pull.setAttribute('aria-valuenow', String(pct));
                 pull.setAttribute('aria-valuetext', opened ? 'open' : pct ? `${pct}% open` : 'closed');
@@ -154,7 +155,7 @@ function defineZipper(tag = 'usa-zipper') {
                     return;
                 drag = null;
                 root.removeAttribute('data-drag');
-                to(benchKit31.zipperSettle(progress, commit));
+                to(benchKit31$1.zipperSettle(progress, commit));
             };
             this.listen(pull, 'pointerup', letGo);
             this.listen(pull, 'pointercancel', letGo);
@@ -199,4 +200,4 @@ function defineZipper(tag = 'usa-zipper') {
 }
 
 exports.defineZipper = defineZipper;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/zipper.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/zipper.cjs.map

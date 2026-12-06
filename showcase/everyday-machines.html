@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日常机器 · Motionary</title>
+  <meta name="description" content="Motionary 17.32：每天都会碰到的十二台机器：计算器、取号机、记分牌、秒表、电梯按钮、自动售货机、红绿灯、温控器、井字棋、钉板画、打击垫和八音盒。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#e7eaee}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #cdd3da; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f9fb; border:1px solid #d9dee4; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid #cdd3da; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#eef1f5; border:1px dashed #c3cbd5; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="workbench.html">工作台（17.31）</a> · <a href="retro-gadgets.html">老物件（17.26）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>日常机器</h1>
+      <p>这一版把每天都会碰到的十二台机器做成了网页部件：计算器、取号机、记分牌、秒表、电梯按钮、自动售货机、红绿灯、温控器、井字棋、钉板画、打击垫和八音盒。每一台都是真能用的控件：计算器真的会算，电梯按你按的顺序合理地停靠，售货机会找零，温控器是一个圆形滑块，井字棋的电脑不会输。</p>
+      <p class="note">全部是 Motionary 的原创实现，没有参考其他库或网站，所以不需要署名。点击、触摸、键盘都能用，读屏会读出数值和结果；开启“减少动态效果”后不再有移动和翻转，只保留状态变化。会发声的几件（打击垫、八音盒）只有加上 <code>sound</code> 才出声。</p>
+    </header>
+
+    <h2 id="keys">按键与计数</h2>
+    <section class="grid" aria-label="按键与计数">
+      <article>
+        <div class="stage"><mo-calculator id="calc" label="计算器"></mo-calculator></div>
+        <p>计算器：和抽屉里那台口袋计算器一样，按顺序算（2 + 3 × 4 = 20），连按 = 会重复上一步，除以 0 显示 Error，按 C 清零。电脑键盘直接输数字和 + − * /，回车是 =，Esc 清零，退格删一位。</p>
+        <output class="log" data-log="calc"></output>
+        <span class="how"><b>怎么做的</b>状态只有四样：显示的数、存着的左边那个数、按下的运算符、下一个数字是不是从头输。按运算符时先把前面那步算掉；数字最多 12 位，结果先按 12 位有效数字取整，所以 0.1 + 0.2 显示 0.3。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-ticket-dispenser id="ticket" prefix="A" next="24" serving="20" take-label="取号" call-label="叫下一位" label="排队"></mo-ticket-dispenser></div>
+        <p>取号机：按“取号”，一张纸票从出票口滑出来，上面是你的号码，读屏会告诉你前面还有几个人；按“叫下一位”，上面的号码牌往前走一位并闪一下。没人等的时候“叫下一位”按不了。</p>
+        <output class="log" data-log="ticket"></output>
+        <span class="how"><b>怎么做的</b>只记两个数：发到第几号、叫到第几号。前面的人数 = 我的号 − 正在叫的号 − 1；号码按位数补零，超过 999 从 1 重新开始，和纸卷一样。</span>
+      </article>
+      <article class="wide">
+        <div class="stage"><mo-scoreboard id="score" home-label="主队" away-label="客队" points="1 2 3" periods="4"></mo-scoreboard></div>
+        <p>记分牌：每队都有 +1、+2、+3 和一个 − 键，变了的那一位数字会像翻页卡一样翻下来；领先的一方队名变成金色；“Next period”进入下一节。每次比分变化都会读出来。</p>
+        <output class="log" data-log="score"></output>
+        <span class="how"><b>怎么做的</b>比分按位拆成数字卡，只有变了的那一张才播放翻转动画（绕 X 轴先翻到 −88°，再从 88° 翻回来）；减分最低到 0，减分键在 0 分时自动禁用。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-stopwatch id="watch" label="秒表" start-label="开始" stop-label="停止" lap-label="分圈" reset-label="复位"></mo-stopwatch></div>
+        <p>秒表：按“开始”计时，计时中左边的按钮是“分圈”，停下以后变成“复位”。分圈从新到旧列出来，两圈以上时最快的一圈是绿色、最慢的是红色。秒针一分钟走一圈。</p>
+        <output class="log" data-log="watch"></output>
+        <span class="how"><b>怎么做的</b>只记“已经累计了多少”和“这次从什么时候开始”，显示时用 performance.now() 现算，所以切到别的标签页回来也不会少；分圈时间 = 现在 − 上一次分圈的时刻。</span>
+      </article>
+    </section>
+
+    <h2 id="street">街头与楼里</h2>
+    <section class="grid" aria-label="街头与楼里">
+      <article class="wide">
+        <div class="stage"><mo-elevator-panel id="lift" floors="B1 1 2 3 4 5 6" floor="1" travel-ms="700" door-ms="1400" label="电梯"></mo-elevator-panel></div>
+        <p>电梯：随便按几层，按过的按钮会亮着，直到电梯停在那一层。电梯会先把同一个方向上的楼层送完再掉头，每停一层都开门；开门键让门多开一会儿，关门键让门马上关。读屏会说“3, going up”“3, doors open”。</p>
+        <output class="log" data-log="lift"></output>
+        <span class="how"><b>怎么做的</b>用的是电梯常用的“LOOK”规则：往上走时只要上面还有请求就继续往上，否则掉头；空闲时去最近的那一层。每层之间用一个定时器，门开着的时候不走。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-vending-machine id="vend" items="矿泉水:1.5|可乐:2|果汁:2.5|薯片:1|口香糖:0.5|巧克力:2:0" coins="0.5 1 2" currency="¥" label="售货机"></mo-vending-machine></div>
+        <p>自动售货机：先点硬币投币，再点货道，或者在小键盘上按字母再按数字（比如 B2）。钱够就掉货，找的零钱落进零钱槽；钱不够显示屏告诉你还差多少；巧克力已经卖空了。“Coin return”退回投进去的钱，“Take”把东西拿走。</p>
+        <output class="log" data-log="vend"></output>
+        <span class="how"><b>怎么做的</b>所有金额都换成“分”的整数再算，避免 0.1 + 0.2 的小数误差；找零是贪心算法：从最大的硬币开始尽量多给。买得起的货道外面会有一圈绿边。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-traffic-light id="light" times="6 2 5" wait="1" label="人行横道" push-label="按钮过街"></mo-traffic-light></div>
+        <p>红绿灯：平时车行绿灯、行人红色小人。按下过街按钮，“WAIT”亮起，一秒后变黄灯，再变红灯，行人灯变成走路的小人并倒数；走完重新给车绿灯。</p>
+        <output class="log" data-log="light"></output>
+        <span class="how"><b>怎么做的</b>每个阶段一个定时器：黄灯结束进红灯，红灯结束回绿灯；倒数是按“这一阶段从什么时候开始”现算的，所以不会越走越慢。加上 auto 就一直循环。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-thermostat id="thermo" value="21" room="18.5" rate="6" label="温控器"></mo-thermostat></div>
+        <p>温控器：拖着外圈绕一圈来设温度，或者选中后用方向键（每次 0.5°，Page Up/Down 每次 1°）。室温会朝设定值慢慢靠近，制热时外圈是暖橙色，制冷时是冷蓝色，到了就变灰。下面的按钮切换 °C 和 °F。</p>
+        <output class="log" data-log="thermo"></output>
+        <span class="how"><b>怎么做的</b>刻度盘从正下方顺时针量角度，45° 是最低、315° 是最高，中间 270° 平均分；指针位置用 atan2 换成角度再换成温度，底部的空档归到较近的一头。</span>
+      </article>
+    </section>
+
+    <h2 id="play">玩与奏</h2>
+    <section class="grid" aria-label="玩与奏">
+      <article>
+        <div class="stage"><mo-tic-tac-toe id="ttt" computer="o" label="井字棋" restart-label="再来一局"></mo-tic-tac-toe></div>
+        <p>井字棋：你是 X，电脑是 O。点格子下棋，或者用方向键移动、回车落子。电脑用完整的极小化极大搜索，永远不会输，所以你最好的结果是平局；连成一线会亮起来。</p>
+        <output class="log" data-log="ttt"></output>
+        <span class="how"><b>怎么做的</b>极小化极大：把每一种下法一直推到终局打分，赢得越早分越高、输得越晚越好；分数一样时先选中间，再选角，最后选边。九格的棋盘一共只有几千种局面，搜一次不到一毫秒。</span>
+      </article>
+      <article>
+        <div class="stage block"><mo-peg-board id="peg" cols="12" rows="8" label="钉板" clear-label="清空" value="............/..1......1../.111....111./.1111111111./..11111111../...111111.../....1111..../.....11....."></mo-peg-board></div>
+        <p>钉板画：先在上面选颜色，再点孔或者按住划过去；从同一种颜色的钉子上开始划，就是把钉子拔掉。键盘：方向键移动、空格插钉、Delete 拔钉、数字键 1–6 换颜色。</p>
+        <output class="log" data-log="peg"></output>
+        <span class="how"><b>怎么做的</b>手指划得快时两次事件之间会跳过几个孔，所以用 Bresenham 直线算法把中间的孔都补上。整幅画存成一段文字：每行一串“.”和颜色编号。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-drum-pad id="drums" sound label="打击垫"></mo-drum-pad></div>
+        <p>打击垫：按下的一瞬间就出声，不等松手，所以节奏不会拖。电脑键盘 1 2 3 4 / Q W E R / A S D F / Z X C V 对应每一行的垫子（先点一下垫子让它获得焦点）。</p>
+        <output class="log" data-log="drums"></output>
+        <span class="how"><b>怎么做的</b>鼓声都是现场合成的：底鼓是一个从 150 Hz 快速滑到 45 Hz 的正弦波，镲片是白噪声经过高通滤波，军鼓是两者混在一起；音量按指数曲线衰减。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-music-box id="mbox" sound tempo="110" label="八音盒"></mo-music-box></div>
+        <p>八音盒：滚筒上每一行是一个音（最高的在上面），每一列是一拍的一半。点格子插钉或拔钉，转动右边的摇柄（拖着绕圈，或者选中后用方向键），梳齿下的钉子就会响；“Play”自动转并循环。</p>
+        <output class="log" data-log="mbox"></output>
+        <span class="how"><b>怎么做的</b>摇柄每转 45° 走一步；自动播放时每步的时间是 30000 ÷ 速度毫秒（两步一拍）。音高按 MIDI 音号算频率，铃声是一个正弦波加上一个更轻的三倍频泛音。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 17.32 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/everyday-machines-17-32.md">docs/everyday-machines-17-32.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.32');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#calc', 'input', (d) => log('calc', `显示 ${d.display}`));
+    on('#calc', 'result', (d) => log('calc', `${d.expression} = ${d.display}`));
+    on('#ticket', 'take', (d) => log('ticket', `取到 ${d.label}，前面还有 ${d.ahead} 人`));
+    on('#ticket', 'call', (d) => log('ticket', `请 ${d.label} 号`));
+    on('#score', 'score', (d) => log('score', `主队 ${d.home} : ${d.away} 客队`));
+    on('#score', 'period', (d) => log('score', `第 ${d.period} 节`));
+    on('#watch', 'start', () => log('watch', '开始计时'));
+    on('#watch', 'stop', (d) => log('watch', `停在 ${(d.elapsed / 1000).toFixed(2)} 秒`));
+    on('#watch', 'lap', (d) => log('watch', `第 ${d.lap} 圈 ${(d.time / 1000).toFixed(2)} 秒`));
+    on('#watch', 'reset', () => log('watch', '复位了'));
+    on('#lift', 'call', (d) => log('lift', `按了 ${d.floor} 层`));
+    on('#lift', 'arrive', (d) => log('lift', `到 ${d.floor} 层了`));
+    on('#vend', 'credit', (d) => log('vend', `已投 ¥${d.credit.toFixed(2)}`));
+    on('#vend', 'vend', (d) => log('vend', `买到${d.name}，找零 ¥${d.change.toFixed(2)}`));
+    on('#vend', 'refuse', (d) => log('vend', d.reason === 'empty' ? `${d.code} 卖完了` : `还差 ¥${d.need.toFixed(2)}`));
+    on('#vend', 'refund', (d) => log('vend', `退回 ¥${d.amount.toFixed(2)}`));
+    on('#vend', 'take', (d) => log('vend', d.items.length ? `拿走了${d.items.join('、')}` : '拿走了零钱'));
+    on('#light', 'request', () => log('light', '等待过街'));
+    on('#light', 'change', (d) => log('light', d.walk ? '行人通行' : d.phase === 'yellow' ? '黄灯' : '车辆通行'));
+    on('#thermo', 'change', (d) => log('thermo', `设定 ${d.value}°C`));
+    on('#thermo', 'mode', (d) => log('thermo', `${{ heat: '制热', cool: '制冷', idle: '保持' }[d.mode]}，室温 ${d.room}°C`));
+    on('#ttt', 'move', (d) => log('ttt', `${d.player.toUpperCase()} 下在第 ${d.row} 行第 ${d.column} 列`));
+    on('#ttt', 'end', (d) => log('ttt', d.winner === 'draw' ? '平局' : `${d.winner.toUpperCase()} 赢了`));
+    on('#peg', 'change', (d) => log('peg', `板上有 ${d.filled} 颗钉子`));
+    on('#drums', 'hit', (d) => log('drums', `敲了 ${d.pad}`));
+    on('#mbox', 'step', (d) => d.notes.length && log('mbox', `第 ${d.step} 步：${d.notes.join(' ')}`));
+    on('#mbox', 'change', () => log('mbox', '改了曲子'));
+    on('#mbox', 'play', () => log('mbox', '播放'));
+    on('#mbox', 'stop', () => log('mbox', '停了'));
+  </script>
+</body>
+</html>

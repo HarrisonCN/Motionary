@@ -212,7 +212,7 @@ describe('17.31 workbench', () => {
     expect(page.match(/<output class="log"/g)?.length).toBe(12);
     expect(read('showcase/index.html')).toContain('./workbench.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'workbench');
-    expect((COLLECTIONS as any[])[0]).toBe(tab);
+    expect((COLLECTIONS as any[])[1]).toBe(tab);
     expect(tab.page).toBe('./workbench.html');
     expect(tab.since).toBe('17.31');
     expect(tab.items.length).toBe(8);

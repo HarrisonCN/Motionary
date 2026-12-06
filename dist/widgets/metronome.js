@@ -255,4 +255,4 @@ function defineMetronome(tag = 'usa-metronome') {
 }
 
 export { defineMetronome };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/metronome.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/metronome.js.map

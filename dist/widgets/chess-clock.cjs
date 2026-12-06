@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 const NAME = ['left', 'right'];
 function defineChessClock(tag = 'usa-chess-clock') {
@@ -21,10 +22,10 @@ function defineChessClock(tag = 'usa-chess-clock') {
             return r < 0 ? '' : NAME[r];
         }
         get left() {
-            return Math.round(this._api?.left()[0] ?? benchKit31.parseControl(this.getAttribute('time')).base);
+            return Math.round(this._api?.left()[0] ?? benchKit31$1.parseControl(this.getAttribute('time')).base);
         }
         get right() {
-            return Math.round(this._api?.left()[1] ?? benchKit31.parseControl(this.getAttribute('time')).base);
+            return Math.round(this._api?.left()[1] ?? benchKit31$1.parseControl(this.getAttribute('time')).base);
         }
         press(side) {
             this._api?.press(side === 'right' ? 1 : 0);
@@ -37,7 +38,7 @@ function defineChessClock(tag = 'usa-chess-clock') {
         }
         mount() {
             const disabled = this.flag('disabled');
-            const { base, inc } = benchKit31.parseControl(this.getAttribute('time') ?? '5');
+            const { base, inc } = benchKit31$1.parseControl(this.getAttribute('time') ?? '5');
             const labels = [this.str('left-label', 'White'), this.str('right-label', 'Black')];
             const left = [base, base];
             let run = -1; // the side counting down, −1 when stopped
@@ -83,11 +84,11 @@ function defineChessClock(tag = 'usa-chess-clock') {
             const draw = () => {
                 faces.forEach((f, s) => {
                     const ms = remaining(s);
-                    f.face.textContent = benchKit31.clockFace(ms);
+                    f.face.textContent = benchKit31$1.clockFace(ms);
                     f.side.toggleAttribute('data-running', s === run);
                     f.side.toggleAttribute('data-low', ms < 10000);
                     f.side.toggleAttribute('data-flag', s === flagged);
-                    f.plunger.setAttribute('aria-label', `${labels[s]}: ${benchKit31.clockFace(ms)}${s === run ? ', running, press to end the move' : ''}${s === flagged ? ', out of time' : ''}`);
+                    f.plunger.setAttribute('aria-label', `${labels[s]}: ${benchKit31$1.clockFace(ms)}${s === run ? ', running, press to end the move' : ''}${s === flagged ? ', out of time' : ''}`);
                 });
                 pauseBtn.disabled = disabled || run < 0;
             };
@@ -129,7 +130,7 @@ function defineChessClock(tag = 'usa-chess-clock') {
                 arm();
                 draw();
                 microKit16.tick(this, 8);
-                status.textContent = `${labels[run]} to move, ${benchKit31.clockFace(left[run])}`;
+                status.textContent = `${labels[run]} to move, ${benchKit31$1.clockFace(left[run])}`;
                 const t = times();
                 this.emit('switch', { running: NAME[run], left: t.left, right: t.right });
             };
@@ -171,4 +172,4 @@ function defineChessClock(tag = 'usa-chess-clock') {
 }
 
 exports.defineChessClock = defineChessClock;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/chess-clock.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/chess-clock.cjs.map

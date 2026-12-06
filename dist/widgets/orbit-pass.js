@@ -24,4 +24,4 @@ function defineOrbitPass(tag = 'usa-orbit-pass') {
 }
 
 export { defineOrbitPass };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/orbit-pass.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/orbit-pass.js.map

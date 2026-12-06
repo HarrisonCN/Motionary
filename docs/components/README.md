@@ -1,4 +1,4 @@
-# Motionary components (507)
+# Motionary components (519)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -25,6 +25,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-breadcrumbs>`](usa-breadcrumbs.md) — Breadcrumbs (animated, collapsing)
 - [`<mo-breath-orb>`](usa-breath-orb.md) — Breath orb
 - [`<mo-bulge-volume>`](usa-bulge-volume.md) — Bulge volume
+- [`<mo-calculator>`](usa-calculator.md) — Calculator
 - [`<mo-calendar-strip>`](usa-calendar-strip.md) — Calendar strip
 - [`<mo-carousel>`](usa-carousel.md) — Carousel / slider
 - [`<mo-cart-badge>`](usa-cart-badge.md) — Cart badge
@@ -66,12 +67,14 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
 - [`<mo-download-menu>`](usa-download-menu.md) — Download menu
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
+- [`<mo-drum-pad>`](usa-drum-pad.md) — Drum pad
 - [`<mo-eclipse-toggle>`](usa-eclipse-toggle.md) — Eclipse toggle
 - [`<mo-edge-glow>`](usa-edge-glow.md) — Edge glow
 - [`<mo-elastic-accordion>`](usa-elastic-accordion.md) — Elastic accordion
 - [`<mo-elastic-scroll>`](usa-elastic-scroll.md) — Elastic scroll
 - [`<mo-elastic-slider>`](usa-elastic-slider.md) — Elastic slider
 - [`<mo-elastic-string>`](usa-elastic-string.md) — Elastic string
+- [`<mo-elevator-panel>`](usa-elevator-panel.md) — Elevator panel
 - [`<mo-emoji-picker>`](usa-emoji-picker.md) — Emoji picker
 - [`<mo-fab>`](usa-fab.md) — FAB speed dial
 - [`<mo-festival-banner>`](usa-festival-banner.md) — Festival banner
@@ -156,6 +159,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-motion-prompt>`](usa-motion-prompt.md) — Motion prompt (text → motion)
 - [`<mo-motion-spec>`](usa-motion-spec.md) — Motion spec sheet
 - [`<mo-multi-select>`](usa-multi-select.md) — Token multi-select
+- [`<mo-music-box>`](usa-music-box.md) — Music box
 - [`<mo-music-player>`](usa-music-player.md) — Music player
 - [`<mo-native-preview>`](usa-native-preview.md) — Native preview
 - [`<mo-nav-flyout>`](usa-nav-flyout.md) — Nav flyouts (shared background)
@@ -181,6 +185,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-pebble-rating>`](usa-pebble-rating.md) — Pebble rating
 - [`<mo-peek-buddy>`](usa-peek-buddy.md) — Peek buddy
 - [`<mo-peel-card>`](usa-peel-card.md) — Peel card
+- [`<mo-peg-board>`](usa-peg-board.md) — Peg board
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
 - [`<mo-piano-keys>`](usa-piano-keys.md) — Piano keys
@@ -217,6 +222,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-sand-rake>`](usa-sand-rake.md) — Zen sand rake
 - [`<mo-scatter-field>`](usa-scatter-field.md) — Scatter field
 - [`<mo-scene>`](usa-scene.md) — Cinematic scene
+- [`<mo-scoreboard>`](usa-scoreboard.md) — Scoreboard
 - [`<mo-scrub-number>`](usa-scrub-number.md) — Scrub number
 - [`<mo-scrub-wave>`](usa-scrub-wave.md) — Scrub wave
 - [`<mo-search-bar>`](usa-search-bar.md) — Expanding search bar
@@ -262,6 +268,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-step-track>`](usa-step-track.md) — Step track
 - [`<mo-stepper>`](usa-stepper.md) — Stepper / wizard
 - [`<mo-sticky-wall>`](usa-sticky-wall.md) — Sticky-note wall
+- [`<mo-stopwatch>`](usa-stopwatch.md) — Stopwatch
 - [`<mo-stories>`](usa-stories.md) — Stories viewer
 - [`<mo-storyboard>`](usa-storyboard.md) — Storyboard
 - [`<mo-strength-meter>`](usa-strength-meter.md) — Strength meter
@@ -282,7 +289,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-textarea>`](usa-textarea.md) — Adaptive textarea
 - [`<mo-theme-surface>`](usa-theme-surface.md) — Theme surface
 - [`<mo-theme-switcher>`](usa-theme-switcher.md) — Theme switcher
+- [`<mo-thermostat>`](usa-thermostat.md) — Thermostat
 - [`<mo-three-dot-bounce>`](usa-three-dot-bounce.md) — Three dot bounce
+- [`<mo-tic-tac-toe>`](usa-tic-tac-toe.md) — Tic-tac-toe
+- [`<mo-ticket-dispenser>`](usa-ticket-dispenser.md) — Ticket dispenser
 - [`<mo-tide-progress>`](usa-tide-progress.md) — Tide progress
 - [`<mo-tile-relay>`](usa-tile-relay.md) — Tile relay
 - [`<mo-tile-toss>`](usa-tile-toss.md) — Tile toss
@@ -293,12 +303,14 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-token-editor>`](usa-token-editor.md) — Motion token editor (W3C DTCG)
 - [`<mo-tone-curve>`](usa-tone-curve.md) — Tone curve
 - [`<mo-tour>`](usa-tour.md) — Product tour
+- [`<mo-traffic-light>`](usa-traffic-light.md) — Traffic light
 - [`<mo-transit-progress>`](usa-transit-progress.md) — Transit progress
 - [`<mo-triple-pulse>`](usa-triple-pulse.md) — Triple pulse
 - [`<mo-tristate-check>`](usa-tristate-check.md) — Tri-state checkbox
 - [`<mo-turntable>`](usa-turntable.md) — Turntable
 - [`<mo-upload-progress>`](usa-upload-progress.md) — Upload progress
 - [`<mo-validation-summary>`](usa-validation-summary.md) — Validation summary
+- [`<mo-vending-machine>`](usa-vending-machine.md) — Vending machine
 - [`<mo-video-card>`](usa-video-card.md) — Video card
 - [`<mo-vital-wave>`](usa-vital-wave.md) — Vital dot wave
 - [`<mo-voice-button>`](usa-voice-button.md) — Voice button

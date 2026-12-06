@@ -2961,6 +2961,126 @@
       "usa:open": [
         "(none)"
       ]
+    },
+    "usa-calculator": {
+      "usa:input": [
+        "{display, key}"
+      ],
+      "usa:result": [
+        "{display, expression, value}"
+      ]
+    },
+    "usa-drum-pad": {
+      "usa:hit": [
+        "{index, key, pad}"
+      ]
+    },
+    "usa-elevator-panel": {
+      "usa:arrive": [
+        "{floor, index}"
+      ],
+      "usa:call": [
+        "{floor, index}"
+      ],
+      "usa:door": [
+        "{floor, open}"
+      ]
+    },
+    "usa-music-box": {
+      "usa:change": [
+        "{pins}"
+      ],
+      "usa:play": [
+        "(none)"
+      ],
+      "usa:step": [
+        "{notes, step}"
+      ],
+      "usa:stop": [
+        "(none)"
+      ]
+    },
+    "usa-peg-board": {
+      "usa:change": [
+        "{filled, value}"
+      ]
+    },
+    "usa-scoreboard": {
+      "usa:period": [
+        "{period}"
+      ],
+      "usa:score": [
+        "{away, by, home, lead, side}"
+      ]
+    },
+    "usa-stopwatch": {
+      "usa:lap": [
+        "{lap, split, time}"
+      ],
+      "usa:reset": [
+        "(none)"
+      ],
+      "usa:start": [
+        "{elapsed}"
+      ],
+      "usa:stop": [
+        "{elapsed}"
+      ]
+    },
+    "usa-thermostat": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:input": [
+        "{value}"
+      ],
+      "usa:mode": [
+        "{mode, room}"
+      ]
+    },
+    "usa-tic-tac-toe": {
+      "usa:end": [
+        "{line, winner}"
+      ],
+      "usa:move": [
+        "{by, cell, column, player, row}"
+      ]
+    },
+    "usa-ticket-dispenser": {
+      "usa:call": [
+        "{label, number, waiting}"
+      ],
+      "usa:take": [
+        "{ahead, label, minutes, number}"
+      ]
+    },
+    "usa-traffic-light": {
+      "usa:change": [
+        "{phase, walk}"
+      ],
+      "usa:count": [
+        "{left}"
+      ],
+      "usa:request": [
+        "(none)"
+      ]
+    },
+    "usa-vending-machine": {
+      "usa:credit": [
+        "{coin, credit}"
+      ],
+      "usa:refund": [
+        "{amount, coins}"
+      ],
+      "usa:refuse": [
+        "{code, need, reason}"
+      ],
+      "usa:take": [
+        "{items}"
+      ],
+      "usa:vend": [
+        "{change, code, coins, name, price}"
+      ]
     }
   }
 }

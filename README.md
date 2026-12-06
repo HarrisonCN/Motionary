@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary reveals content as it scrolls into view and gives you <!--fact:public-->507<!--/fact--> animated `<mo-*>` custom elements:
+Motionary reveals content as it scrolls into view and gives you <!--fact:public-->519<!--/fact--> animated `<mo-*>` custom elements:
 buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL and more.
 It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
 There are no runtime dependencies, every entry point is tree-shakeable with its gzip size measured in CI, and every
@@ -48,7 +48,7 @@ Try it online: [StackBlitz examples](./examples/stackblitz/README.md).
 |---|---|---|
 | **Scroll reveal** | 214 presets in 14 families: 33 in the core and 181 more in `motionary/presets/extended` (fades, zooms, 3D flips, clip-path shapes, blur and mask, bounce, glitch, scroll-linked `scrub-*`). Plus `timeline()`, `staggerChildren()` and `parallax()` | [Presets](./docs/presets.md) · [API](./docs/API.md) |
 | **Core components** | <!--fact:core-->91<!--/fact--> elements in `motionary/components`, imported by category: text, buttons, cards, backgrounds, transitions, gestures, SVG, WebGL and more | [Components](#components) |
-| **Widgets** | <!--fact:widgets-->416<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
+| **Widgets** | <!--fact:widgets-->428<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
 | **Effects** | <!--fact:effects-->221<!--/fact--> effects, each with its own entry point `motionary/effects/<name>`, or on any element through `<mo-fx>` | [Animation Store](https://harrisoncn.github.io/Motionary/showcase/) |
 | **Style variants and looks** | Six built-in variants (`minimal`, `neon`, `glass`, `brutalist`, `fluent`, `material`) set through shared design tokens, plus 2040 looks for the kit widgets: 40 palettes × 17 treatments × 3 families | [Style variants](#style-variants) · [Looks](#looks) |
 | **Motion Core and runtime** | `createMotion()` from `motionary/core` (about 2.5 KB gzip), and `motionary/runtime` with <!--fact:runtimeModules-->21<!--/fact--> modules in three tiers: scroll scenes, smooth scrolling, text splitting, SVG, sprites, GIF / APNG / WebP, Lottie, WebGL2, glTF / OBJ, 2D physics | [Runtime](#runtime-and-tiers) |
@@ -271,6 +271,7 @@ Recent releases add widgets in themed sets. Each set has a lab page and an API p
 
 | Collection | What is in it | Lab · Docs |
 |---|---|---|
+| Everyday machines (17.32) | 12 machines met every day, each a real control: a pocket calculator that works from the computer keyboard, a take-a-number dispenser with its now-serving sign, a scoreboard with flip-card digits, a stopwatch with laps, an elevator panel whose car schedules its stops like a real lift, a vending machine that takes coins and gives exact change, a crossing light with a walk countdown, a round thermostat whose room drifts toward the target, noughts and crosses against a computer that never loses, a peg board, a drum pad and a music box you can write tunes for (both with optional synthesized sound). Original designs, keyboard and screen-reader ready, no travel or flips under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [Docs](./docs/everyday-machines-17-32.md) |
 | Workbench (17.31) | 12 tools and instruments from a workbench, each a real control: a piano keyboard you can play from the computer keyboard (with an optional soft tone), an abacus and a combination lock that are number inputs, a pan balance with a mystery weight to find, a gear train that turns by its ratios and coasts after a flick, a bank of DIP switches read in binary, hex and decimal, a sliding tile puzzle that can always be solved, a protractor, a zip that opens onto its content, a bookshelf whose spines come from their titles, a chess clock with increments and a spirit level that can follow the phone's tilt. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [Docs](./docs/workbench-17-31.md) |
 | Press actions (17.30) | 40 pieces of press feedback in `motionary/fx/actions`, each a metaphor for what the press did: a copy lifts off (copied), the element sinks into a slot (archived), the icon flies off like a paper plane (sent), a latch drops shut (locked), sound arcs and a slash (muted), a bell swings with a badge, a stamp comes down, a ticket stub tears, a switch knob travels with a FLIP stretch, a list re-sorts, plus hold-to-confirm, swipe-to-dismiss and pull-and-spring-back. Mouse, pen, touch, Enter and Space; no hover needed; all CSS (Web Animations), labelled per effect; a dim instead of motion under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [Docs](./docs/press-actions-17-30.md) |
 | Narrative & light (17.29) | 41 scroll presets for telling a story down a page, in `motionary/scroll-presets/narrative`: text that lights up word by word, rises out of line masks or counts up, grids that fill by column, row or diagonal, a vertical scroll that pans a row sideways, SVG charts whose bars, donuts and points build with the scroll, 3D page turns and card rings, and pictures that assemble from a mosaic. Plus 16 background effects in `motionary/fx/aura` that are all real WebGL2 shaders (plasma, water ripples, open sea, clouds, nebula, ray-marched hills and more), each with a labelled CSS fallback, and the presets in Alpine and Stimulus. Bidirectional, never take over scrolling, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/narrative-light.html) · [Docs](./docs/narrative-light-17-29.md) |
@@ -444,7 +445,7 @@ Component count and artifact size have no caps. [`size-budget.json`](./size-budg
 CI reports the measured sizes; going over a reference does not fail CI ([size policy](./docs/size-policy.md)).
 
 <!-- size-table:start -->
-Measured on the 17.31.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
+Measured on the 17.32.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
 
 | What you import | gzip | Historical reference |
 |---|---:|---:|
@@ -456,9 +457,9 @@ Measured on the 17.31.0 build (minified + gzip), generated by `scripts/size.mjs 
 | `motionary/presets/extended` (181 presets) | 4.69 KB | 5.25 KB |
 | `motionary/runtime` (runtime core) | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite` (every element, CSS on demand) | 80.13 KB | 79.00 KB |
-| `motionary/components` (every element + CSS) | 97.02 KB | 93.75 KB |
-| `dist/components.umd.js` (CDN, everything) | 120.72 KB | 115.75 KB |
+| `motionary/components/lite` (every element, CSS on demand) | 80.21 KB | 79.00 KB |
+| `motionary/components` (every element + CSS) | 97.09 KB | 93.75 KB |
+| `dist/components.umd.js` (CDN, everything) | 120.80 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - No scroll listeners by default (IntersectionObserver instead), and animations stay on the compositor (`transform`,
@@ -476,7 +477,7 @@ where it does not. `baselineReport()` checks a given browser.
 
 ## Versions and upgrading
 
-- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->17.31.0<!--/ver-->; minors move it since 14.1). Each minor also
+- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->17.32.0<!--/ver-->; minors move it since 14.1). Each minor also
   gets its own tag `v<major>-<minor>` (for example `v15-0`), `v15-line` follows the 15.x line and `v14-lts` is 14.9.x.
   `motionary` and `use-scroll-animate` are published together at the same versions.
 - **CDN:** URLs pin a major (`motionary@<!--ver:major-->17<!--/ver-->`). Exact pins (`motionary@12.4.0`) keep working.

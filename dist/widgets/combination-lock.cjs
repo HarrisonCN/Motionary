@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var benchKit31 = require('../chunks/bench-kit-31-A4ogXzER.cjs');
+var benchKit31$1 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
+var benchKit31 = require('../chunks/bench-kit-31-C01TK8vl.cjs');
 
 function defineCombinationLock(tag = 'usa-combination-lock') {
     const ctor = base.defineElement(tag, (Base) => class CombinationLock extends Base {
@@ -87,12 +88,12 @@ function defineCombinationLock(tag = 'usa-combination-lock') {
                 microKit16.tick(this, open ? [10, 40, 18] : 8);
                 this.emit(open ? 'unlock' : 'lock', { value: digits.join('') });
             };
-            const check = (quiet = false) => setOpen(benchKit31.lockMatch(digits, code), quiet);
+            const check = (quiet = false) => setOpen(benchKit31$1.lockMatch(digits, code), quiet);
             check(true);
             const turn = (i, steps) => {
                 if (disabled || !steps)
                     return;
-                digits[i] = benchKit31.wheelStep(digits[i], steps);
+                digits[i] = benchKit31$1.wheelStep(digits[i], steps);
                 draw(i);
                 microKit16.tick(this, 4);
                 this.emit('change', { value: digits.join('') });
@@ -102,8 +103,8 @@ function defineCombinationLock(tag = 'usa-combination-lock') {
                 if (!open)
                     return;
                 // turning the first wheel one click is how a real lock is closed: the code no longer shows
-                if (benchKit31.lockMatch(digits, code)) {
-                    digits[0] = benchKit31.wheelStep(digits[0], 1);
+                if (benchKit31$1.lockMatch(digits, code)) {
+                    digits[0] = benchKit31$1.wheelStep(digits[0], 1);
                     draw(0);
                     this.emit('change', { value: digits.join('') });
                 }
@@ -169,7 +170,7 @@ function defineCombinationLock(tag = 'usa-combination-lock') {
             this.listen(body, 'pointermove', (e) => {
                 if (!drag)
                     return;
-                const { steps, rest } = benchKit31.wheelDrag(e.clientY - drag.y, drag.cell);
+                const { steps, rest } = benchKit31$1.wheelDrag(e.clientY - drag.y, drag.cell);
                 if (steps !== drag.done) {
                     turn(drag.i, steps - drag.done);
                     drag.done = steps;
@@ -204,4 +205,4 @@ function defineCombinationLock(tag = 'usa-combination-lock') {
 }
 
 exports.defineCombinationLock = defineCombinationLock;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/combination-lock.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/combination-lock.cjs.map

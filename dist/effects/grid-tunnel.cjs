@@ -15,4 +15,4 @@ function registerGridTunnel() {
 exports.effect = effect;
 exports.register = registerGridTunnel;
 exports.registerGridTunnel = registerGridTunnel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/grid-tunnel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/grid-tunnel.cjs.map

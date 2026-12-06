@@ -115,4 +115,4 @@ function defineAnnouncementBar(tag = 'usa-announcement-bar') {
 }
 
 exports.defineAnnouncementBar = defineAnnouncementBar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/announcement-bar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/announcement-bar.cjs.map

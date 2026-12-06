@@ -26,4 +26,4 @@ function defineGlucoseSparkline(tag = 'usa-glucose-sparkline') {
 }
 
 exports.defineGlucoseSparkline = defineGlucoseSparkline;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/widgets/glucose-sparkline.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/glucose-sparkline.cjs.map

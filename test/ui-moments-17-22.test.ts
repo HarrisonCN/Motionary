@@ -176,7 +176,7 @@ describe('17.22 UI Moments parts', () => {
     expect(read('showcase/index.html')).toContain('./guanmo.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'guanmo');
     // 17.23 put its own tab first; this one follows it
-    expect((COLLECTIONS as any[])[7]).toBe(tab);
+    expect((COLLECTIONS as any[])[8]).toBe(tab);
     expect(tab.page).toBe('./guanmo.html');
     expect(tab.items.length).toBe(8);
     for (const f of ['README.md', 'README_zh.md', 'README_ja.md']) expect(read(f), f).toContain('showcase/guanmo.html');

@@ -15,4 +15,4 @@ function registerBookmarkFold() {
 exports.effect = effect;
 exports.register = registerBookmarkFold;
 exports.registerBookmarkFold = registerBookmarkFold;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/bookmark-fold.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/bookmark-fold.cjs.map

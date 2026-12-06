@@ -11,4 +11,4 @@ function registerCloudSky() {
 }
 
 export { effect, registerCloudSky as register, registerCloudSky };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.31.0/dist/effects/cloud-sky.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/cloud-sky.js.map
