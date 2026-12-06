@@ -15,7 +15,8 @@ test('17.32 library: card wall, split workbench, rebuild pack, speed and deep li
   // search narrows the wall
   await page.locator('#lib-q').fill('算盘');
   await expect(page.locator('#lib-grid button[data-id="abacus"]')).toBeVisible();
-  expect(await cards.count()).toBeLessThan(10);
+  // the search is debounced, so wait for the wall to narrow rather than reading the count once
+  await expect.poll(() => cards.count()).toBeLessThan(10);
 
   // the card opens the workbench with its pack
   await page.locator('#lib-grid button[data-id="abacus"]').click();
@@ -48,5 +49,8 @@ test('17.32 library: card wall, split workbench, rebuild pack, speed and deep li
   await expect(page).not.toHaveURL(/#c-/);
   await page.goto('/showcase/library.html#c-abacus');
   await expect(page.locator('#wb')).toBeVisible();
-  expect(errors).toEqual([]);
+  // WebKit reports "ResizeObserver loop completed with undelivered notifications." as a page error while the live
+  // preview frames rescale their demos; per spec those notifications are delivered next frame (not a thrown error).
+  // Only that exact message is dropped (as in mobile.spec.mjs); everything else still fails the test.
+  expect(errors.filter((m) => m !== 'ResizeObserver loop completed with undelivered notifications.')).toEqual([]);
 });
