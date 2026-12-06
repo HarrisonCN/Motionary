@@ -83,11 +83,13 @@ test('17.32 everyday machines work by keyboard and pointer', async ({ page }) =>
   await expect(dial).toHaveAttribute('aria-valuenow', '30');
 
   // tic-tac-toe: the person takes a corner, the computer answers in the centre
+  // the peg board names its holes by row and column too, so look inside the game itself
   const play = page.locator('section[aria-label="玩与奏"]');
-  await play.getByRole('button', { name: 'Row 1, column 1, empty', exact: true }).click();
+  const ttt = play.locator('#ttt');
+  await ttt.getByRole('button', { name: 'Row 1, column 1, empty', exact: true }).click();
   await expect(logOf('ttt')).toHaveText('O 下在第 2 行第 2 列', { timeout: 5000 });
-  await expect(play.getByRole('button', { name: 'Row 1, column 1, X', exact: true })).toBeVisible();
-  await expect(play.getByRole('button', { name: 'Row 2, column 2, O', exact: true })).toBeVisible();
+  await expect(ttt.getByRole('button', { name: 'Row 1, column 1, X', exact: true })).toBeVisible();
+  await expect(ttt.getByRole('button', { name: 'Row 2, column 2, O', exact: true })).toBeVisible();
 
   // peg board: a tap puts a peg in; Space on a focused hole puts in another
   const peg = play.locator('#peg');
