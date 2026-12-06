@@ -13,9 +13,9 @@
   <meta property="og:image" content="https://harrisoncn.github.io/Motionary/showcase/assets/og-motionary.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b0d12" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cff'/%3E%3Cpath d='M18 40 32 22l14 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232456e8'/%3E%3Cpath d='M18 40 32 22l14 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
-    :root { color-scheme: dark; --accent: #7c5cff; }
+    :root { color-scheme: dark; --accent: #2456e8; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; background: #0b0d12; color: #e7e9ee; }
     header, .intro, footer { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
@@ -27,7 +27,7 @@
     .pin { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
     .pin [data-stage] { height: 100vh; display: grid; place-items: center; }
     .pin .chart { width: min(360px, 80%); aspect-ratio: 1; border-radius: 24px; display: grid; place-items: center; font-size: 4rem; font-weight: 800; background: #1b1f2a; transition: background .4s, transform .4s; }
-    .pin [data-stage][data-active-step="1"] .chart { background: #7c5cff; transform: rotate(-6deg); }
+    .pin [data-stage][data-active-step="1"] .chart { background: #2456e8; transform: rotate(-6deg); }
     .pin [data-stage][data-active-step="2"] .chart { background: #ff5c8a; transform: rotate(6deg) scale(1.05); }
     .pin [data-step] { display: flex; align-items: center; font-size: 1.4rem; }
     .pin .steps { grid-column: 2; }
@@ -38,13 +38,13 @@
     .gallery [data-track] { padding: 0 10vw; }
     /* zoom */
     .zoom { height: 250vh; }
-    .zoom .portal { font-size: clamp(3rem, 12vw, 9rem); font-weight: 900; background: linear-gradient(90deg, #7c5cff, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .zoom .portal { font-size: clamp(3rem, 12vw, 9rem); font-weight: 900; background: linear-gradient(90deg, #2456e8, #7cc4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     /* compare */
     .compare { height: 220vh; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
     .compare [data-sticky] { --usa-story-h: 70vh; top: 15vh; border-radius: 24px; }
     .compare [data-before], .compare [data-after] { display: grid; place-items: center; font-size: 3rem; font-weight: 800; }
     .compare [data-before] { background: #334155; }
-    .compare [data-after] { background: linear-gradient(135deg, #7c5cff, #ff5c8a); }
+    .compare [data-after] { background: linear-gradient(135deg, #0b1530, #2456e8); }
     /* counter */
     .counter { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; padding: 20vh 20px; }
     .counter div { background: #151924; border-radius: 20px; padding: 28px; text-align: center; }
@@ -77,9 +77,9 @@
   <usa-story template="gallery" class="gallery">
     <div data-sticky>
       <div data-track>
-        <div class="tile" style="background:#7c5cff">1</div>
+        <div class="tile" style="background:#2456e8">1</div>
         <div class="tile" style="background:#ff5c8a">2</div>
-        <div class="tile" style="background:#22d3ee">3</div>
+        <div class="tile" style="background:#7cc4ff">3</div>
         <div class="tile" style="background:#facc15;color:#111">4</div>
         <div class="tile" style="background:#34d399;color:#111">5</div>
       </div>

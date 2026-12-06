@@ -1,0 +1,101 @@
+# Motionary design spec · 设计规范
+
+The showcase site (since 17.32) and every new component follow these rules. They are written for people and for the AI
+assistants that build with Motionary: the library page's **AI rebuild pack** (`showcase/library.html`, "AI 复刻包")
+carries the short version of them next to each component's code.
+
+演示站（17.32 起）和每个新组件都按这份规范来。它既写给人看，也写给用 Motionary 干活的 AI：组件库页面的 **AI 复刻包**
+会把精简版和每个组件的代码一起带走。
+
+Inspiration: the article by @VaneAILab on why AI-made interfaces all look alike and how a designer's constraints fix it
+(https://x.com/VaneAILab/status/2129450720747466978, 2026-12-06). The rules below are Motionary's own wording; no text,
+code or artwork was copied.
+
+灵感来自 @VaneAILab 那篇讲“AI 做的界面为什么都一个味、设计师的约束怎么救回来”的文章（2026-12-06）。下面是
+Motionary 自己的写法，没有照搬任何文字、代码或图片。
+
+## Why · 为什么
+
+AI-made UI is rarely ugly; it stops at the safe default for every choice: a purple-blue gradient, a frosted blur, a neon
+glow to look premium. Each one is fine alone; together they read as plastic. A reference that a designer has already
+settled gives the AI something better to copy than its defaults.
+
+AI 做的界面大多不丑，只是每个选择都停在最保险的默认值：紫蓝渐变、毛玻璃、想显得高级就加一圈外发光。单看都没错，
+放在一起就是塑料感。给 AI 一个设计师定好的参照，它就有比默认值更好的东西可以照着做。
+
+## Colour · 色彩
+
+- Two stages only: white `#FFFFFF` / cool white `#F8F9FB`, or deep black `#050608`.
+  只用两种舞台：纯白 / 冷白，或深黑。
+- One accent, running from ice blue `#7CC4FF` to cobalt `#2456E8`. It lights **one** focus at a time: the end of a
+  progress arc, the live reading, the active tab.
+  只有一种强调色，冰蓝到钴蓝，一次只点亮一个焦点。
+- Never: purple-to-blue gradients, rainbow palettes, neon outer glow, dopamine colour sets.
+  不要：紫蓝渐变、彩虹色、霓虹外发光、多巴胺配色。
+- Light-born things (glass, paper, instruments) sit on white; light-emitting things (glow, particles, WebGL) on black.
+  靠受光表现的东西（玻璃、纸、仪表）放白底；自己发光的东西（光效、粒子、WebGL）放黑底。
+
+Tokens (`showcase/styles.css`): `--ice`, `--cobalt`, `--accent` (= cobalt), `--accent-2` (= ice on black, a deeper blue
+on white), `--ink` / `--ink-ink` for the one solid button per view.
+
+## Type · 字体
+
+- Text in Inter / SF Pro; readings, counts and tags in a monospace (SF Mono / JetBrains Mono).
+  正文 Inter / SF Pro；读数、计数和标签用等宽字体。
+- Numbers use tabular digits and change in place; they never shift left and right while they count.
+  数字用等宽数字，原地跳动，不左右晃。
+
+## Material · 材质
+
+- Glass refracts what is behind it (and may split it into a hint of colour at the edge); a `backdrop-filter` blur alone
+  is not glass.
+  玻璃要折射背后的东西，边缘可以有一点点色散；只糊一层 `backdrop-filter` 不算玻璃。
+- Shadows come in two layers: a neutral ambient shadow and a faint, cool transmitted one (`--shadow`).
+  阴影两层：一层中性环境影，一层很淡的冷色透射影。
+- Text over anything that moves gets a faint dark halo behind it. Looks can give a little; legibility cannot.
+  文字压在会动的东西上，后面垫一层很淡的暗色光晕。好看可以让一步，看不清不行。
+
+## Hierarchy · 层级
+
+- Hierarchy comes from rhythm, not from more boxes: every fifth tick longer and brighter, both ends of a scale fading
+  out, so the eye lands in the middle.
+  层级靠节奏，不靠加东西：刻度逢 5 加长加亮，两端渐隐，视线自然落在中间。
+- No extra cards, labels or ornaments around a component.
+  组件外面不额外加卡片、标签和装饰。
+
+## Motion · 动效
+
+- 60 fps. Whatever follows the pointer uses exponential damping, so a fast flick never jumps.
+  60fps。跟随指针的东西用指数阻尼，快甩也不跳。
+- Easing is a spring with a small overshoot (`springEase()`, `--mo-spring-ease`), never linear.
+  缓动用带一点回弹的弹簧，不用线性。
+- Idle things loop seamlessly (about five seconds); after a release they glide back into the loop.
+  空闲时无缝循环（约 5 秒），松手后平滑回到循环。
+- The test: picture it with your eyes closed. Does it move like an object with weight?
+  判断标准：闭上眼想一下，它像不像一个有重量的实物在动。
+- `prefers-reduced-motion` turns motion into a fade or an instant change, always.
+  开启“减少动态效果”时，动效一律收成淡入或直接到位。
+
+## Building one · 怎么做一件
+
+1. Start from a real object: a vernier caliper, a watch bezel, a mixing-desk fader, a sheet of glass. Decide what it is
+   like before drawing it. Flat vector is enough; it does not need to look old.
+   先找一个真实世界的参照物，想清楚它像什么再动手。平面矢量就够，不必画成老式拟物。
+2. One idea per component, named by its reference and its signature move ("a scale like a vernier, and the reading
+   follows the drag").
+   一件只给一个创意：说清参照物和招牌动作。
+3. Tune one thing at a time: material, rhythm, damping. Most of the time goes here.
+   一次只调一件事：材质、节奏、阻尼分开调。大部分时间花在这里。
+4. When it is right, ship the tuned values as the defaults, so the copy someone takes is the finished version.
+   调好之后把参数定成默认值，别人拿走的就是定稿版本。
+
+## Using it with an AI · 配合 AI 使用
+
+Open a card in the [library](https://harrisoncn.github.io/Motionary/showcase/library.html), press **Copy pack**, paste it
+into Claude Code, Cursor, Codex or any assistant, and add one sentence about where it goes. The pack tells the assistant
+to use the Motionary element instead of rebuilding it, gives the install, register and markup lines, lists the API from
+the manifest, and repeats the "do not add" rules above.
+
+在[组件库](https://harrisoncn.github.io/Motionary/showcase/library.html)里点开一张卡片，按“复制复刻包”，粘给 Claude Code、
+Cursor、Codex 等任意 AI，再补一句放在哪里。复刻包会让 AI 直接用 Motionary 的元素而不是重写，附上安装、注册和标记，
+列出清单里的 API，并重复上面那几条“不要加”的规矩。

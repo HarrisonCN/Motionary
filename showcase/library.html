@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motionary · 组件库</title>
+  <meta name="description" content="Motionary 的全部动效组件：每一件都能在线上手试，进分屏工作台调速度、切桌面和手机画框，再一键复制 AI 复刻包。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Motionary" />
+  <meta property="og:title" content="Motionary · Library" />
+  <meta property="og:description" content="Every Motionary motion component, live: play with it in a split workbench, then copy the AI rebuild pack." />
+  <meta property="og:url" content="https://harrisoncn.github.io/Motionary/showcase/library.html" />
+  <meta name="theme-color" content="#f8f9fb" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050608'/%3E%3Cpath d='M18 40 32 22l14 18' fill='none' stroke='%237cc4ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        var theme = localStorage.getItem('usa-showcase:theme');
+        d.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+        var lang = localStorage.getItem('usa-showcase:lang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+        d.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./library.css" />
+</head>
+<body class="lib-page">
+  <a class="skip" href="#lib-grid" data-t="skip">跳到组件</a>
+
+  <header class="lib-nav" id="top">
+    <a class="lib-brand" href="./library.html" aria-label="Motionary">
+      <span class="lib-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15 12 7l7 8" /></svg></span>
+      <span>Motionary<span class="lib-dot">.</span></span>
+    </a>
+    <nav class="lib-pill" aria-label="站点" data-t-aria="nav.site">
+      <a href="./library.html" aria-current="page"><span data-t="nav.library">组件库</span> <span class="lib-count" id="nav-count" data-tabular></span></a>
+      <a href="./index.html" data-t="nav.store">动效商店</a>
+      <a href="./components.html" data-t="nav.gallery">组件画廊</a>
+      <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/design-spec.md" data-t="nav.spec">设计规范</a>
+    </nav>
+    <div class="lib-tools">
+      <label class="lib-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+        <span class="sr-only" data-t="search.label">搜索组件</span>
+        <input id="lib-q" type="search" autocomplete="off" spellcheck="false" placeholder="搜索组件…" data-t-ph="search.ph" />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <button class="lib-btn" id="lib-lang" type="button" data-t="lang.toggle">EN</button>
+      <button class="lib-btn" id="lib-theme" type="button" aria-label="切换深浅色" data-t-aria="theme.toggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" class="lib-half" /></svg>
+      </button>
+      <a class="lib-btn lib-gh" href="https://github.com/HarrisonCN/Motionary" aria-label="GitHub">GitHub</a>
+    </div>
+  </header>
+
+  <section class="lib-hero" aria-labelledby="lib-title">
+    <h1 id="lib-title"><span data-t="hero.l1">先上手拖一拖，</span><br /><span data-t="hero.l2">满意了再带走。</span></h1>
+    <p data-t="hero.lead">每张卡片都是真组件在跑。点开进分屏工作台：调播放速度、切桌面和手机画框，再把 AI 复刻包复制给你的 AI。</p>
+  </section>
+
+  <div class="lib-shell">
+    <aside class="lib-side" aria-label="分类" data-t-aria="side.label" data-smooth-ignore>
+      <p class="lib-side-h" data-t="side.h">分类</p>
+      <ul id="lib-cats" class="lib-cats"></ul>
+      <div class="lib-spec">
+        <p class="lib-side-h" data-t="spec.h">设计规范</p>
+        <p data-t="spec.lead">两种舞台、一种强调色、有重量的动效。</p>
+        <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/design-spec.md" data-t="spec.link">读完整规范</a>
+      </div>
+    </aside>
+
+    <main class="lib-main" id="main">
+      <div class="lib-head">
+        <h2 id="lib-heading">全部</h2>
+        <span class="lib-count" id="lib-total" data-tabular></span>
+        <p class="lib-sub" id="lib-sub"></p>
+      </div>
+      <ul class="lib-grid" id="lib-grid" aria-labelledby="lib-heading"></ul>
+      <p class="lib-empty" id="lib-empty" hidden data-t="empty">没有找到，换个词试试。</p>
+    </main>
+  </div>
+
+  <div class="wb" id="wb" hidden role="dialog" aria-modal="true" aria-labelledby="wb-title">
+    <div class="wb-stage-col">
+      <div class="wb-bar" role="toolbar" aria-label="预览设置" data-t-aria="wb.toolbar">
+        <button class="wb-icon" id="wb-close" type="button" aria-label="关闭工作台" data-t-aria="wb.close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
+        </button>
+        <div class="wb-seg" role="group" aria-label="画框" data-t-aria="wb.frame">
+          <button type="button" data-frame="desktop" aria-pressed="true" data-t="wb.desktop">桌面</button>
+          <button type="button" data-frame="phone" aria-pressed="false" data-t="wb.phone">手机</button>
+        </div>
+        <div class="wb-seg" role="group" aria-label="舞台" data-t-aria="wb.stage">
+          <button type="button" data-tone="light" aria-pressed="true" data-t="wb.light">白</button>
+          <button type="button" data-tone="dark" aria-pressed="false" data-t="wb.dark">黑</button>
+        </div>
+        <label class="wb-speed">
+          <span data-t="wb.speed">速度</span>
+          <input id="wb-speed" type="range" min="0" max="5" step="1" value="3" />
+          <output id="wb-speed-out" data-tabular>1×</output>
+        </label>
+        <button class="wb-icon" id="wb-replay" type="button" aria-label="重新播放" data-t-aria="wb.replay">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4h4" /></svg>
+        </button>
+      </div>
+      <div class="wb-stage" id="wb-stage" data-frame="desktop" data-tone="light">
+        <div class="wb-frame" id="wb-frame"></div>
+      </div>
+    </div>
+    <div class="wb-panel" data-smooth-ignore>
+      <div class="wb-meta">
+        <p class="wb-kicker" id="wb-kicker"></p>
+        <h2 id="wb-title"></h2>
+        <code class="wb-tag" id="wb-tag"></code>
+        <p class="wb-desc" id="wb-desc"></p>
+      </div>
+      <div class="wb-tabs" role="tablist" aria-label="内容" data-t-aria="wb.tabs">
+        <button role="tab" id="tab-pack" aria-controls="pane-pack" aria-selected="true" data-t="tab.pack">AI 复刻包</button>
+        <button role="tab" id="tab-code" aria-controls="pane-code" aria-selected="false" tabindex="-1" data-t="tab.code">代码</button>
+        <button role="tab" id="tab-notes" aria-controls="pane-notes" aria-selected="false" tabindex="-1" data-t="tab.notes">设计笔记</button>
+      </div>
+      <section class="wb-pane" id="pane-pack" role="tabpanel" aria-labelledby="tab-pack">
+        <div class="wb-copyrow">
+          <p data-t="pack.lead">设计约束、安装、注册和标记一次带走。粘给你的 AI，补一句“把它放进我的首页”。</p>
+          <button class="lib-cta" type="button" data-copy="pack" data-t="pack.copy">复制复刻包</button>
+        </div>
+        <pre class="wb-pre" id="wb-pack"></pre>
+      </section>
+      <section class="wb-pane" id="pane-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <div class="wb-codetabs" id="wb-codetabs" role="group" aria-label="写法" data-t-aria="code.kind"></div>
+        <div class="wb-copyrow">
+          <span></span>
+          <button class="lib-cta" type="button" data-copy="code" data-t="code.copy">复制代码</button>
+        </div>
+        <pre class="wb-pre" id="wb-code"></pre>
+      </section>
+      <section class="wb-pane" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+        <div id="wb-notes" class="wb-notes"></div>
+      </section>
+      <div class="wb-nav">
+        <button class="lib-btn" type="button" id="wb-prev" data-t="wb.prev">← 上一件</button>
+        <button class="lib-btn" type="button" id="wb-next" data-t="wb.next">下一件 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lib-toast" id="lib-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./damped.js"></script>
+  <script type="module" src="./library.js"></script>
+</body>
+</html>
