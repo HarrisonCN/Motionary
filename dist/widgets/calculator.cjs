@@ -4,8 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-ClzP8YjP.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-uujqR8mX.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
 
 const KEYS = ['C', '±', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '-', '1', '2', '3', '+', '0', '.', '⌫', '='];
 const SAY = { C: 'Clear', '±': 'Change sign', '%': 'Percent', '÷': 'Divide', '×': 'Times', '-': 'Minus', '+': 'Plus', '.': 'Point', '⌫': 'Delete', '=': 'Equals' };

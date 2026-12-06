@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { M as css, r as pegDecode, s as pegEncode, t as pegLine } from '../chunks/machine-kit-32-D3JkQ73l.js';
+import { M as css, r as pegDecode, s as pegEncode, t as pegLine } from '../chunks/machine-kit-32-cT7duBlx.js';
 
 const COLORS = '#e4572e #f3a712 #29bf12 #2f6fde #9b5de5 #1f2125';
 const NAMES = { '#e4572e': 'red', '#f3a712': 'yellow', '#29bf12': 'green', '#2f6fde': 'blue', '#9b5de5': 'purple', '#1f2125': 'black' };
@@ -204,6 +204,14 @@ function definePegBoard(tag = 'usa-peg-board') {
                     tick(this, 4);
                     changed();
                 }
+                draw();
+            });
+            // keep the one tab stop on the hole that has focus, however focus got there (a tap, a screen reader)
+            this.listen(board, 'focusin', (e) => {
+                const i = holes.indexOf(e.target);
+                if (i < 0 || i === focus)
+                    return;
+                focus = i;
                 draw();
             });
             this.listen(root, 'keydown', (e) => {

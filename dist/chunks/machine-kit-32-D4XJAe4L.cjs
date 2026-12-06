@@ -39,7 +39,7 @@ function calcKey(key) {
         return key;
     if (key === ',')
         return '.';
-    const map = { '+': '+', '-': '-', '*': '×', x: '×', '×': '×', '/': '÷', '÷': '÷', '=': '=', Enter: '=', Escape: 'C', c: 'C', C: 'C', Delete: 'C', Backspace: '⌫', '%': '%', F9: '±', '±': '±' };
+    const map = { '+': '+', '-': '-', '*': '×', x: '×', '×': '×', '/': '÷', '÷': '÷', '=': '=', Enter: '=', Escape: 'C', c: 'C', C: 'C', Delete: 'C', Backspace: '⌫', '⌫': '⌫', '%': '%', F9: '±', '±': '±' };
     return map[key] ?? null;
 }
 /** Presses one key on the calculator and returns the new state (the old one is not changed). Keys: `0`–`9`, `.`,
@@ -501,4 +501,4 @@ exports.tttBest = tttBest;
 exports.tttTurn = tttTurn;
 exports.tttWinner = tttWinner;
 exports.vendCheck = vendCheck;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/machine-kit-32-ClzP8YjP.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/machine-kit-32-D4XJAe4L.cjs.map

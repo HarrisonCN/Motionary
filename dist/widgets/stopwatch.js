@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { M as css, B as stopwatchFace, l as lapMarks } from '../chunks/machine-kit-32-D3JkQ73l.js';
+import { M as css, B as stopwatchFace, l as lapMarks } from '../chunks/machine-kit-32-cT7duBlx.js';
 
 function defineStopwatch(tag = 'usa-stopwatch') {
     const ctor = defineElement(tag, (Base) => class Stopwatch extends Base {
