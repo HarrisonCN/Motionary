@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Releases: a merge to `main` that raises the version in `package.json` now tags that commit and publishes its GitHub Release, with the version's CHANGELOG section as the notes (`.github/workflows/auto-release.yml`, `scripts/auto-release.mjs`). npm publishing is unchanged: `publish.yml` still runs only when dispatched by hand. Versions merged earlier can be released one at a time by dispatching the workflow with the version. `release.yml` can now also be called by another workflow, since a release created with `GITHUB_TOKEN` fires no `release` event. Docs: `docs/release-gate.md#automatic-tags-and-releases`.
+
 ## [17.32.0] - 2026-12-06 — Everyday machines
 
 - Release: builds on 17.31.0 ([#233](https://github.com/HarrisonCN/Motionary/pull/233)); 17.32.0 also ships everything under 17.31.0 and the releases it lists if those are not published first.
