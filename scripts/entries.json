@@ -1587,6 +1587,162 @@
  },
  {
   "kind": "widget",
+  "name": "calculator",
+  "entry": "motionary/widgets/calculator",
+  "src": "src/entries/widgets/calculator.ts",
+  "tag": "usa-calculator",
+  "define": "defineCalculator",
+  "types": [
+   "UsaCalculatorElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/calculator"
+ },
+ {
+  "kind": "widget",
+  "name": "ticket-dispenser",
+  "entry": "motionary/widgets/ticket-dispenser",
+  "src": "src/entries/widgets/ticket-dispenser.ts",
+  "tag": "usa-ticket-dispenser",
+  "define": "defineTicketDispenser",
+  "types": [
+   "UsaTicketDispenserElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/ticket-dispenser"
+ },
+ {
+  "kind": "widget",
+  "name": "scoreboard",
+  "entry": "motionary/widgets/scoreboard",
+  "src": "src/entries/widgets/scoreboard.ts",
+  "tag": "usa-scoreboard",
+  "define": "defineScoreboard",
+  "types": [
+   "UsaScoreboardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/scoreboard"
+ },
+ {
+  "kind": "widget",
+  "name": "stopwatch",
+  "entry": "motionary/widgets/stopwatch",
+  "src": "src/entries/widgets/stopwatch.ts",
+  "tag": "usa-stopwatch",
+  "define": "defineStopwatch",
+  "types": [
+   "UsaStopwatchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/stopwatch"
+ },
+ {
+  "kind": "widget",
+  "name": "elevator-panel",
+  "entry": "motionary/widgets/elevator-panel",
+  "src": "src/entries/widgets/elevator-panel.ts",
+  "tag": "usa-elevator-panel",
+  "define": "defineElevatorPanel",
+  "types": [
+   "UsaElevatorPanelElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/elevator-panel"
+ },
+ {
+  "kind": "widget",
+  "name": "vending-machine",
+  "entry": "motionary/widgets/vending-machine",
+  "src": "src/entries/widgets/vending-machine.ts",
+  "tag": "usa-vending-machine",
+  "define": "defineVendingMachine",
+  "types": [
+   "UsaVendingMachineElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/vending-machine"
+ },
+ {
+  "kind": "widget",
+  "name": "traffic-light",
+  "entry": "motionary/widgets/traffic-light",
+  "src": "src/entries/widgets/traffic-light.ts",
+  "tag": "usa-traffic-light",
+  "define": "defineTrafficLight",
+  "types": [
+   "UsaTrafficLightElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/traffic-light"
+ },
+ {
+  "kind": "widget",
+  "name": "thermostat",
+  "entry": "motionary/widgets/thermostat",
+  "src": "src/entries/widgets/thermostat.ts",
+  "tag": "usa-thermostat",
+  "define": "defineThermostat",
+  "types": [
+   "UsaThermostatElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/thermostat"
+ },
+ {
+  "kind": "widget",
+  "name": "tic-tac-toe",
+  "entry": "motionary/widgets/tic-tac-toe",
+  "src": "src/entries/widgets/tic-tac-toe.ts",
+  "tag": "usa-tic-tac-toe",
+  "define": "defineTicTacToe",
+  "types": [
+   "UsaTicTacToeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tic-tac-toe"
+ },
+ {
+  "kind": "widget",
+  "name": "peg-board",
+  "entry": "motionary/widgets/peg-board",
+  "src": "src/entries/widgets/peg-board.ts",
+  "tag": "usa-peg-board",
+  "define": "definePegBoard",
+  "types": [
+   "UsaPegBoardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/peg-board"
+ },
+ {
+  "kind": "widget",
+  "name": "drum-pad",
+  "entry": "motionary/widgets/drum-pad",
+  "src": "src/entries/widgets/drum-pad.ts",
+  "tag": "usa-drum-pad",
+  "define": "defineDrumPad",
+  "types": [
+   "UsaDrumPadElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/drum-pad"
+ },
+ {
+  "kind": "widget",
+  "name": "music-box",
+  "entry": "motionary/widgets/music-box",
+  "src": "src/entries/widgets/music-box.ts",
+  "tag": "usa-music-box",
+  "define": "defineMusicBox",
+  "types": [
+   "UsaMusicBoxElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/music-box"
+ },
+ {
+  "kind": "widget",
   "name": "piano-keys",
   "entry": "motionary/widgets/piano-keys",
   "src": "src/entries/widgets/piano-keys.ts",

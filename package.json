@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.31.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 507 animated Web Components (91 core, 416 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.32.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 519 animated Web Components (91 core, 428 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3298,6 +3298,126 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/calculator": {
+      "import": {
+        "types": "./dist/widgets/calculator.d.ts",
+        "default": "./dist/widgets/calculator.js"
+      },
+      "require": {
+        "types": "./dist/widgets/calculator.d.cts",
+        "default": "./dist/widgets/calculator.cjs"
+      }
+    },
+    "./widgets/ticket-dispenser": {
+      "import": {
+        "types": "./dist/widgets/ticket-dispenser.d.ts",
+        "default": "./dist/widgets/ticket-dispenser.js"
+      },
+      "require": {
+        "types": "./dist/widgets/ticket-dispenser.d.cts",
+        "default": "./dist/widgets/ticket-dispenser.cjs"
+      }
+    },
+    "./widgets/scoreboard": {
+      "import": {
+        "types": "./dist/widgets/scoreboard.d.ts",
+        "default": "./dist/widgets/scoreboard.js"
+      },
+      "require": {
+        "types": "./dist/widgets/scoreboard.d.cts",
+        "default": "./dist/widgets/scoreboard.cjs"
+      }
+    },
+    "./widgets/stopwatch": {
+      "import": {
+        "types": "./dist/widgets/stopwatch.d.ts",
+        "default": "./dist/widgets/stopwatch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/stopwatch.d.cts",
+        "default": "./dist/widgets/stopwatch.cjs"
+      }
+    },
+    "./widgets/elevator-panel": {
+      "import": {
+        "types": "./dist/widgets/elevator-panel.d.ts",
+        "default": "./dist/widgets/elevator-panel.js"
+      },
+      "require": {
+        "types": "./dist/widgets/elevator-panel.d.cts",
+        "default": "./dist/widgets/elevator-panel.cjs"
+      }
+    },
+    "./widgets/vending-machine": {
+      "import": {
+        "types": "./dist/widgets/vending-machine.d.ts",
+        "default": "./dist/widgets/vending-machine.js"
+      },
+      "require": {
+        "types": "./dist/widgets/vending-machine.d.cts",
+        "default": "./dist/widgets/vending-machine.cjs"
+      }
+    },
+    "./widgets/traffic-light": {
+      "import": {
+        "types": "./dist/widgets/traffic-light.d.ts",
+        "default": "./dist/widgets/traffic-light.js"
+      },
+      "require": {
+        "types": "./dist/widgets/traffic-light.d.cts",
+        "default": "./dist/widgets/traffic-light.cjs"
+      }
+    },
+    "./widgets/thermostat": {
+      "import": {
+        "types": "./dist/widgets/thermostat.d.ts",
+        "default": "./dist/widgets/thermostat.js"
+      },
+      "require": {
+        "types": "./dist/widgets/thermostat.d.cts",
+        "default": "./dist/widgets/thermostat.cjs"
+      }
+    },
+    "./widgets/tic-tac-toe": {
+      "import": {
+        "types": "./dist/widgets/tic-tac-toe.d.ts",
+        "default": "./dist/widgets/tic-tac-toe.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tic-tac-toe.d.cts",
+        "default": "./dist/widgets/tic-tac-toe.cjs"
+      }
+    },
+    "./widgets/peg-board": {
+      "import": {
+        "types": "./dist/widgets/peg-board.d.ts",
+        "default": "./dist/widgets/peg-board.js"
+      },
+      "require": {
+        "types": "./dist/widgets/peg-board.d.cts",
+        "default": "./dist/widgets/peg-board.cjs"
+      }
+    },
+    "./widgets/drum-pad": {
+      "import": {
+        "types": "./dist/widgets/drum-pad.d.ts",
+        "default": "./dist/widgets/drum-pad.js"
+      },
+      "require": {
+        "types": "./dist/widgets/drum-pad.d.cts",
+        "default": "./dist/widgets/drum-pad.cjs"
+      }
+    },
+    "./widgets/music-box": {
+      "import": {
+        "types": "./dist/widgets/music-box.d.ts",
+        "default": "./dist/widgets/music-box.js"
+      },
+      "require": {
+        "types": "./dist/widgets/music-box.d.cts",
+        "default": "./dist/widgets/music-box.cjs"
       }
     },
     "./widgets/piano-keys": {

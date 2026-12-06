@@ -20,6 +20,7 @@ import { components as retroGadgets } from './catalog/retro-gadgets.js';
 import { components as spatialMaterial } from './catalog/spatial-material.js';
 import { components as shapeStudio } from './catalog/shape-studio.js';
 import { components as workbench } from './catalog/workbench.js';
+import { components as everydayMachines } from './catalog/everyday-machines.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
 import { components as damped } from './catalog/damped.js';
@@ -46,6 +47,13 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  {
+    id: 'everyday-machines', since: '17.32', page: './everyday-machines.html',
+    title: { en: 'Everyday machines', zh: '日常机器' },
+    blurb: { en: 'Twelve machines met every day, each a real control: a pocket calculator, a take-a-number dispenser, a flip-card scoreboard, a stopwatch, an elevator panel, a vending machine, a crossing light, a thermostat, noughts and crosses, a peg board, a drum pad and a music box. Original work.', zh: '每天都会碰到的十二台机器，每一台都是能用的控件：计算器、取号机、翻页记分牌、秒表、电梯按钮、自动售货机、红绿灯、温控器、井字棋、钉板画、打击垫和八音盒。全部原创实现。' },
+    items: pick(everydayMachines, 'calculator vending-machine elevator-panel traffic-light thermostat tic-tac-toe drum-pad music-box'),
+    total: everydayMachines.length,
+  },
   {
     id: 'workbench', since: '17.31', page: './workbench.html',
     title: { en: 'Workbench', zh: '工作台' },

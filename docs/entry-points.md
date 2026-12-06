@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (416)
+## Widgets (428)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,18 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-calculator>` | `motionary/widgets/calculator` | `defineCalculator()` |
+| `<usa-ticket-dispenser>` | `motionary/widgets/ticket-dispenser` | `defineTicketDispenser()` |
+| `<usa-scoreboard>` | `motionary/widgets/scoreboard` | `defineScoreboard()` |
+| `<usa-stopwatch>` | `motionary/widgets/stopwatch` | `defineStopwatch()` |
+| `<usa-elevator-panel>` | `motionary/widgets/elevator-panel` | `defineElevatorPanel()` |
+| `<usa-vending-machine>` | `motionary/widgets/vending-machine` | `defineVendingMachine()` |
+| `<usa-traffic-light>` | `motionary/widgets/traffic-light` | `defineTrafficLight()` |
+| `<usa-thermostat>` | `motionary/widgets/thermostat` | `defineThermostat()` |
+| `<usa-tic-tac-toe>` | `motionary/widgets/tic-tac-toe` | `defineTicTacToe()` |
+| `<usa-peg-board>` | `motionary/widgets/peg-board` | `definePegBoard()` |
+| `<usa-drum-pad>` | `motionary/widgets/drum-pad` | `defineDrumPad()` |
+| `<usa-music-box>` | `motionary/widgets/music-box` | `defineMusicBox()` |
 | `<usa-piano-keys>` | `motionary/widgets/piano-keys` | `definePianoKeys()` |
 | `<usa-abacus>` | `motionary/widgets/abacus` | `defineAbacus()` |
 | `<usa-combination-lock>` | `motionary/widgets/combination-lock` | `defineCombinationLock()` |

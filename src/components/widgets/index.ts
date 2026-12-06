@@ -240,6 +240,18 @@ import { defineZipper, type UsaZipperElement } from './zipper';
 import { defineBookshelf, type UsaBookshelfElement } from './bookshelf';
 import { defineChessClock, type UsaChessClockElement } from './chess-clock';
 import { defineSpiritLevel, type UsaSpiritLevelElement } from './spirit-level';
+import { defineCalculator, type UsaCalculatorElement } from './calculator';
+import { defineTicketDispenser, type UsaTicketDispenserElement } from './ticket-dispenser';
+import { defineScoreboard, type UsaScoreboardElement } from './scoreboard';
+import { defineStopwatch, type UsaStopwatchElement } from './stopwatch';
+import { defineElevatorPanel, type UsaElevatorPanelElement } from './elevator-panel';
+import { defineVendingMachine, type UsaVendingMachineElement } from './vending-machine';
+import { defineTrafficLight, type UsaTrafficLightElement } from './traffic-light';
+import { defineThermostat, type UsaThermostatElement } from './thermostat';
+import { defineTicTacToe, type UsaTicTacToeElement } from './tic-tac-toe';
+import { definePegBoard, type UsaPegBoardElement } from './peg-board';
+import { defineDrumPad, type UsaDrumPadElement } from './drum-pad';
+import { defineMusicBox, type UsaMusicBoxElement } from './music-box';
 import { defineGradientEditor, type UsaGradientEditorElement } from './gradient-editor';
 import { defineToneCurve, type UsaToneCurveElement } from './tone-curve';
 import { defineAudioMixer, type UsaAudioMixerElement } from './audio-mixer';
@@ -652,6 +664,19 @@ export { defineZipper, type UsaZipperElement };
 export { defineBookshelf, type UsaBookshelfElement };
 export { defineChessClock, type UsaChessClockElement };
 export { defineSpiritLevel, type UsaSpiritLevelElement };
+export { defineCalculator, type UsaCalculatorElement };
+export { defineTicketDispenser, type UsaTicketDispenserElement };
+export { defineScoreboard, type UsaScoreboardElement };
+export { defineStopwatch, type UsaStopwatchElement };
+export { defineElevatorPanel, type UsaElevatorPanelElement };
+export { defineVendingMachine, type UsaVendingMachineElement };
+export { defineTrafficLight, type UsaTrafficLightElement };
+export { defineThermostat, type UsaThermostatElement };
+export { defineTicTacToe, type UsaTicTacToeElement };
+export { definePegBoard, type UsaPegBoardElement };
+export { defineDrumPad, type UsaDrumPadElement };
+export { defineMusicBox, type UsaMusicBoxElement };
+export { type CalcState, calcInit, calcFormat, calcKey, calcStep, calcRun, ticketLabel, queueAhead, scoreDigits, parseScorePoints, scoreLead, stopwatchFace, lapMarks, parseFloors, nextStop, type VendItem, parseItems, vendCheck, changeCoins, money, parseTimes, lightPhase, thermoAngle, thermoValue, thermoDrift, thermoMode, tempIn, tttWinner, tttTurn, tttBest, pegEncode, pegDecode, pegLine, PAD_KEYS, padKey, drumVoice, parsePads, pinsEncode, pinsDecode, stepMs, pinsAt } from './machine-kit-32';
 export { noteName, parseNote, noteFreq, isBlack, keyLayout, KEY_ROW, rodBeads, beadTouch, abacusDigits, abacusValue, wheelStep, wheelDrag, lockMatch, parseWeights, beamTilt, panSums, parseTeeth, gearRatios, gearRadius, gearPath, gearPhase, bitsOf, valueOfBits, bitText, solvedBoard, isSolved as puzzleSolved, canSlide, slide as slideTile, arrowTile, shuffleBoard, seeded as benchSeeded, tilesHome, protractorAngle, snapAngle, angleKind, zipperGap, zipperSettle, hashText, spineLook, spineLean, clockFace, parseControl, bubbleAt, isLevel, deviceTilt } from './bench-kit-31';
 export { defineGradientEditor, type UsaGradientEditorElement };
 export { defineToneCurve, type UsaToneCurveElement };
@@ -970,6 +995,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.32': { 'usa-calculator': defineCalculator, 'usa-ticket-dispenser': defineTicketDispenser, 'usa-scoreboard': defineScoreboard, 'usa-stopwatch': defineStopwatch, 'usa-elevator-panel': defineElevatorPanel, 'usa-vending-machine': defineVendingMachine, 'usa-traffic-light': defineTrafficLight, 'usa-thermostat': defineThermostat, 'usa-tic-tac-toe': defineTicTacToe, 'usa-peg-board': definePegBoard, 'usa-drum-pad': defineDrumPad, 'usa-music-box': defineMusicBox },
   '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
   '17.28': { 'usa-squircle': defineSquircle, 'usa-gradient-editor': defineGradientEditor, 'usa-tone-curve': defineToneCurve, 'usa-audio-mixer': defineAudioMixer, 'usa-contact-sheet': defineContactSheet, 'usa-storyboard': defineStoryboard },
   '17.27': { 'usa-magnetic-cluster': defineMagneticCluster, 'usa-pinch-stage': definePinchStage, 'usa-softbody-panel': defineSoftbodyPanel, 'usa-liquid-lens': defineLiquidLens, 'usa-iridescent-surface': defineIridescentSurface, 'usa-product-stage': defineProductStage, 'usa-fluid-orb': defineFluidOrb, 'usa-ai-stream': defineAiStream, 'usa-generation-queue': defineGenerationQueue, 'usa-node-canvas': defineNodeCanvas, 'usa-clip-trimmer': defineClipTrimmer, 'usa-contextual-toolbar': defineContextualToolbar, 'usa-turntable': defineTurntable },
@@ -1446,6 +1472,30 @@ declare global {
     'mo-chess-clock': UsaChessClockElement;
     'usa-spirit-level': UsaSpiritLevelElement;
     'mo-spirit-level': UsaSpiritLevelElement;
+    'usa-calculator': UsaCalculatorElement;
+    'mo-calculator': UsaCalculatorElement;
+    'usa-ticket-dispenser': UsaTicketDispenserElement;
+    'mo-ticket-dispenser': UsaTicketDispenserElement;
+    'usa-scoreboard': UsaScoreboardElement;
+    'mo-scoreboard': UsaScoreboardElement;
+    'usa-stopwatch': UsaStopwatchElement;
+    'mo-stopwatch': UsaStopwatchElement;
+    'usa-elevator-panel': UsaElevatorPanelElement;
+    'mo-elevator-panel': UsaElevatorPanelElement;
+    'usa-vending-machine': UsaVendingMachineElement;
+    'mo-vending-machine': UsaVendingMachineElement;
+    'usa-traffic-light': UsaTrafficLightElement;
+    'mo-traffic-light': UsaTrafficLightElement;
+    'usa-thermostat': UsaThermostatElement;
+    'mo-thermostat': UsaThermostatElement;
+    'usa-tic-tac-toe': UsaTicTacToeElement;
+    'mo-tic-tac-toe': UsaTicTacToeElement;
+    'usa-peg-board': UsaPegBoardElement;
+    'mo-peg-board': UsaPegBoardElement;
+    'usa-drum-pad': UsaDrumPadElement;
+    'mo-drum-pad': UsaDrumPadElement;
+    'usa-music-box': UsaMusicBoxElement;
+    'mo-music-box': UsaMusicBoxElement;
     'usa-squircle': UsaSquircleElement;
     'mo-squircle': UsaSquircleElement;
     'usa-gradient-editor': UsaGradientEditorElement;

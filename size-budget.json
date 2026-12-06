@@ -2267,6 +2267,66 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/calculator' (per-entry, fixed)",
+    "import": "import { defineCalculator } from 'pkg/widgets/calculator'; console.log(defineCalculator);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/ticket-dispenser' (per-entry, fixed)",
+    "import": "import { defineTicketDispenser } from 'pkg/widgets/ticket-dispenser'; console.log(defineTicketDispenser);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/scoreboard' (per-entry, fixed)",
+    "import": "import { defineScoreboard } from 'pkg/widgets/scoreboard'; console.log(defineScoreboard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/stopwatch' (per-entry, fixed)",
+    "import": "import { defineStopwatch } from 'pkg/widgets/stopwatch'; console.log(defineStopwatch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/elevator-panel' (per-entry, fixed)",
+    "import": "import { defineElevatorPanel } from 'pkg/widgets/elevator-panel'; console.log(defineElevatorPanel);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/vending-machine' (per-entry, fixed)",
+    "import": "import { defineVendingMachine } from 'pkg/widgets/vending-machine'; console.log(defineVendingMachine);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/traffic-light' (per-entry, fixed)",
+    "import": "import { defineTrafficLight } from 'pkg/widgets/traffic-light'; console.log(defineTrafficLight);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/thermostat' (per-entry, fixed)",
+    "import": "import { defineThermostat } from 'pkg/widgets/thermostat'; console.log(defineThermostat);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tic-tac-toe' (per-entry, fixed)",
+    "import": "import { defineTicTacToe } from 'pkg/widgets/tic-tac-toe'; console.log(defineTicTacToe);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/peg-board' (per-entry, fixed)",
+    "import": "import { definePegBoard } from 'pkg/widgets/peg-board'; console.log(definePegBoard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/drum-pad' (per-entry, fixed)",
+    "import": "import { defineDrumPad } from 'pkg/widgets/drum-pad'; console.log(defineDrumPad);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/music-box' (per-entry, fixed)",
+    "import": "import { defineMusicBox } from 'pkg/widgets/music-box'; console.log(defineMusicBox);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/luminous-switch' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/luminous-switch';",
     "limit": 5120
