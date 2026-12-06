@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-ClzP8YjP.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
 
 function defineTicTacToe(tag = 'usa-tic-tac-toe') {
     const ctor = base.defineElement(tag, (Base) => class TicTacToe extends Base {
@@ -171,6 +171,14 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
                 focus = to;
                 draw();
                 cells[focus].focus();
+            });
+            // keep the one tab stop on the square that has focus, however focus got there (a tap, a screen reader)
+            this.listen(grid, 'focusin', (e) => {
+                const i = cells.indexOf(e.target);
+                if (i < 0 || i === focus)
+                    return;
+                focus = i;
+                draw();
             });
             this.listen(again, 'click', restart);
             this.onCleanup(() => {

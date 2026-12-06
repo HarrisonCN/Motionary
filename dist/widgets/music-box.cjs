@@ -5,8 +5,8 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var benchKit31 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-ClzP8YjP.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-uujqR8mX.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
 
 const TUNE = 'x.......x.......\n..x.......x.....\n....x.......x...\n......x.......x.\n...x...x...x...x\nx...x...x...x...';
 function defineMusicBox(tag = 'usa-music-box') {
@@ -221,6 +221,17 @@ function defineMusicBox(tag = 'usa-music-box') {
                 focus = to;
                 draw();
                 cells[focus.r][focus.c].focus();
+            });
+            // keep the one tab stop on the pin that has focus, however focus got there (a tap, a screen reader)
+            this.listen(drum, 'focusin', (e) => {
+                const b = e.target;
+                if (!b.dataset?.r)
+                    return;
+                const to = { r: Number(b.dataset.r), c: Number(b.dataset.c) };
+                if (to.r === focus.r && to.c === focus.c)
+                    return;
+                focus = to;
+                draw();
             });
             this.listen(crank, 'keydown', (e) => {
                 if (disabled)

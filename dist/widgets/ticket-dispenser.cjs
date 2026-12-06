@@ -4,8 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-ClzP8YjP.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-uujqR8mX.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
 
 function defineTicketDispenser(tag = 'usa-ticket-dispenser') {
     const ctor = base.defineElement(tag, (Base) => class TicketDispenser extends Base {

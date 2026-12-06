@@ -2,8 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { M as css, k as parsePads, P as PAD_KEYS, p as padKey } from '../chunks/machine-kit-32-D3JkQ73l.js';
-import { a as machineDrum } from '../chunks/machine-audio-32-dSU2HYAv.js';
+import { M as css, k as parsePads, P as PAD_KEYS, p as padKey } from '../chunks/machine-kit-32-cT7duBlx.js';
+import { a as machineDrum } from '../chunks/machine-audio-32-tyHckzbp.js';
 
 function defineDrumPad(tag = 'usa-drum-pad') {
     const ctor = defineElement(tag, (Base) => class DrumPad extends Base {

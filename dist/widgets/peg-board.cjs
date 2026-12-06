@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-ClzP8YjP.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
 
 const COLORS = '#e4572e #f3a712 #29bf12 #2f6fde #9b5de5 #1f2125';
 const NAMES = { '#e4572e': 'red', '#f3a712': 'yellow', '#29bf12': 'green', '#2f6fde': 'blue', '#9b5de5': 'purple', '#1f2125': 'black' };
@@ -206,6 +206,14 @@ function definePegBoard(tag = 'usa-peg-board') {
                     microKit16.tick(this, 4);
                     changed();
                 }
+                draw();
+            });
+            // keep the one tab stop on the hole that has focus, however focus got there (a tap, a screen reader)
+            this.listen(board, 'focusin', (e) => {
+                const i = holes.indexOf(e.target);
+                if (i < 0 || i === focus)
+                    return;
+                focus = i;
                 draw();
             });
             this.listen(root, 'keydown', (e) => {
