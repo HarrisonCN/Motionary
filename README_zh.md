@@ -2,19 +2,37 @@
 
 # Motionary
 
-**零依赖 · 体积实测 · 默认无障碍。** 面向 Web 的滚动动画与动画 Web Components。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/readme-hero-dark-zh.svg">
+  <img src="./docs/images/readme-hero-light-zh.svg" alt="Motionary：一条阻尼弹簧曲线，和一个弹到静止位置的方块" width="880">
+</picture>
 
-_原名 **use-scroll-animate**。旧 npm 包仍会作为别名，与 motionary 同版本、同构建一起发布。_
+**面向 Web 的滚动动画与动画 Web Components。**<br>
+零依赖 · 体积实测 · 默认无障碍。
 
-[![npm](https://img.shields.io/npm/v/motionary?style=flat-square)](https://www.npmjs.com/package/motionary) [![CI](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml/badge.svg)](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml) [![motionary/core size](https://deno.bundlejs.com/?q=motionary/core&badge)](https://bundlejs.com/?q=motionary/core) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HarrisonCN/Motionary/badge)](https://scorecard.dev/viewer/?uri=github.com/HarrisonCN/Motionary)
+[![npm](https://img.shields.io/npm/v/motionary?style=flat-square&color=2456E8&label=npm)](https://www.npmjs.com/package/motionary)
+[![CI](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml/badge.svg)](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml)
+[![motionary/core size](https://deno.bundlejs.com/?q=motionary/core&badge)](https://bundlejs.com/?q=motionary/core)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HarrisonCN/Motionary/badge)](https://scorecard.dev/viewer/?uri=github.com/HarrisonCN/Motionary)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0B0D12?style=flat-square)](./LICENSE)
 
-[English](./README.md) | **简体中文** | [日本語](./README_ja.md)
+**[动画商店](https://harrisoncn.github.io/Motionary/showcase/)** ·
+**[组件库](https://harrisoncn.github.io/Motionary/showcase/components.html)** ·
+**[组件演练场](https://harrisoncn.github.io/Motionary/showcase/run.html)** ·
+**[时间线编辑器](https://harrisoncn.github.io/Motionary/showcase/playground.html)** ·
+**[滚动叙事](https://harrisoncn.github.io/Motionary/showcase/story.html)**
 
-**[动画商店](https://harrisoncn.github.io/Motionary/showcase/)** · **[组件库](https://harrisoncn.github.io/Motionary/showcase/components.html)** · **[组件演练场](https://harrisoncn.github.io/Motionary/showcase/run.html)** · **[时间线编辑器](https://harrisoncn.github.io/Motionary/showcase/playground.html)** · **[滚动叙事](https://harrisoncn.github.io/Motionary/showcase/story.html)**
+[English](./README.md) · **简体中文** · [日本語](./README_ja.md)
+
+<sub>原名 <b>use-scroll-animate</b>。旧 npm 包仍作为别名，与 motionary 同版本、同构建一起发布。</sub>
 
 </div>
 
+<br>
+
 <p align="center"><img src="./docs/images/demo.gif" alt="Motionary 滚动叙事演示：元素随页面滚动登场与变换" width="640"></p>
+
+<h3 align="center">三行上手</h3>
 
 ```bash
 npm i motionary
@@ -24,13 +42,40 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->519<!--/fact--> 个开箱即用的 `<mo-*>` 动画自定义元素：按钮、卡片、表单、加载动画、页面区块、物理效果、页面转场、生成式背景、Lottie、WebGL 等等。纯 HTML、React、Vue、Svelte、Solid、Angular，以及 Electron、Tauri、WebView2 这类桌面 Web 视图都能直接使用。运行时零依赖，每个入口都可 tree-shaking 并在 CI 中实测 gzip 体积；所有动画都遵循 `prefers-reduced-motion`。
+Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->519<!--/fact--> 个开箱即用的 `<mo-*>` 动画自定义元素：按钮、卡片、表单、加载动画、页面区块、物理效果、页面转场、生成式背景、Lottie、WebGL 等等。纯 HTML、React、Vue、Svelte、Solid、Angular，以及 Electron、Tauri、WebView2 这类桌面 Web 视图都能直接使用。
 
-各版本的更新说明：[CHANGELOG.md](./CHANGELOG.md) · 供应链：[docs/supply-chain.md](./docs/supply-chain.md) · 带 SRI 哈希的 CDN 用法：[docs/cdn-sri.md](./docs/cdn-sri.md) · 与 AOS、GSAP、Lenis、Motion 的对比：[docs/compare](./docs/compare/README.md) · 在线试用：[StackBlitz 示例](./examples/stackblitz/README.md)。
+<table>
+<tr>
+<td width="33%" valign="top"><b>零依赖</b><br><sub>运行时没有任何依赖。每个入口都可 tree-shaking，导入没有副作用。</sub></td>
+<td width="33%" valign="top"><b>体积实测，不靠估</b><br><sub>CI 实测每个入口的 gzip 体积，并在无头 Chrome 里检查每个 PR 的帧稳定性。</sub></td>
+<td width="33%" valign="top"><b>默认无障碍</b><br><sub>所有动画都遵循 <code>prefers-reduced-motion</code>，每个元素都遵守同一份键盘与焦点契约。</sub></td>
+</tr>
+<tr>
+<td valign="top"><b>带重量的动效</b><br><sub>精确的弹簧求解器，可随时打断、带速度衔接，快速一甩也不会跳。</sub></td>
+<td valign="top"><b>任何框架都能用</b><br><sub>Web Components 到处可用，另有 React、Vue、Svelte、Solid、Angular 适配器；在服务端导入也安全。</sub></td>
+<td valign="top"><b>为 AI 助手准备好了</b><br><sub>Agent Skill、只读 MCP 服务器，每个演练场都有 <b>复制为 AI 提示词</b>。</sub></td>
+</tr>
+</table>
+
+<p align="center">
+<a href="./CHANGELOG.md">更新日志</a> ·
+<a href="./docs/supply-chain.md">供应链</a> ·
+<a href="./docs/cdn-sri.md">带 SRI 的 CDN</a> ·
+<a href="./docs/compare/README.md">与 AOS、GSAP、Lenis、Motion 对比</a> ·
+<a href="./examples/stackblitz/README.md">StackBlitz 示例</a>
+</p>
 
 ## 目录
 
-[包含什么](#包含什么) · [安装](#安装) · [快速上手](#快速上手) · [演示](#演示与演练场) · [组件](#组件) · [风格变体](#风格变体) · [运行时](#运行时与分级) · [AI 工作流](#ai-工作流) · [CLI](#cli) · [Figma 插件](#figma-插件) · [无障碍](#无障碍) · [性能](#性能与体积) · [版本](#版本与升级) · [文档](#文档) · [参与贡献](#参与贡献) · [许可证](#许可证) · [参考](#参考)
+<table>
+<tr>
+<td valign="top"><b>开始</b><br><a href="#包含什么">包含什么</a><br><a href="#安装">安装</a><br><a href="#快速上手">快速上手</a><br><a href="#演示与演练场">演示</a></td>
+<td valign="top"><b>构建</b><br><a href="#组件">组件</a><br><a href="#主题合集">主题合集</a><br><a href="#风格变体">风格变体</a><br><a href="#运行时与分级">运行时</a></td>
+<td valign="top"><b>工具</b><br><a href="#ai-工作流">AI 工作流</a><br><a href="#cli">CLI</a><br><a href="#figma-插件">Figma 插件</a></td>
+<td valign="top"><b>质量</b><br><a href="#无障碍">无障碍</a><br><a href="#性能与体积">性能</a><br><a href="#版本与升级">版本</a></td>
+<td valign="top"><b>更多</b><br><a href="#文档">文档</a><br><a href="#参与贡献">参与贡献</a><br><a href="#许可证">许可证</a><br><a href="#参考">参考</a></td>
+</tr>
+</table>
 
 ## 包含什么
 
@@ -130,6 +175,9 @@ await motion.play(hero, 'dolly-in', { duration: 900 });   // 播放一次并等�
 
 每个适配器都是独立入口，并在卸载时自动清理。
 
+<details>
+<summary><b>React</b></summary>
+
 ```jsx
 // React
 import React from 'react';
@@ -142,6 +190,11 @@ export function Card() {
 }
 ```
 
+</details>
+
+<details>
+<summary><b>Vue 3</b></summary>
+
 ```vue
 <!-- Vue 3 -->
 <script setup>
@@ -153,6 +206,11 @@ const { animateRef } = useScrollAnimate({ animation: 'zoom-in' });
 <template><div ref="animateRef">Hello</div></template>
 ```
 
+</details>
+
+<details>
+<summary><b>Svelte 3–5</b></summary>
+
 ```svelte
 <!-- Svelte 3–5 -->
 <script>
@@ -161,12 +219,22 @@ const { animateRef } = useScrollAnimate({ animation: 'zoom-in' });
 <div use:scrollAnimate={{ animation: 'flip-up' }}>Hello</div>
 ```
 
+</details>
+
+<details>
+<summary><b>Solid</b></summary>
+
 ```jsx
 // Solid
 import { scrollAnimate } from 'motionary/solid';
 scrollAnimate; // 保留指令导入（TypeScript）
 export const Card = () => <div use:scrollAnimate={{ animation: 'blur-in-up' }}>Hello</div>;
 ```
+
+</details>
+
+<details>
+<summary><b>Angular (standalone)</b></summary>
 
 ```ts
 // Angular（standalone）：<mo-*> 元素（以及旧的 <usa-*> 名称）
@@ -178,6 +246,8 @@ import { provideUsa, usaDetail } from 'motionary/angular';
   template: `<mo-checkbox label="Motion" [checked]="on" [usaOn]="{ change: onChange }"></mo-checkbox>` })
 export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetail(e).checked); }
 ```
+
+</details>
 
 元素封装位于 `motionary/components/react` · `vue` · `svelte` · `solid`。SSR、Next.js、Nuxt、SvelteKit 见 [docs/frameworks-ssr.md](./docs/frameworks-ssr.md)（React 19 + SSR：请用 ref 加 `bindUsa` 绑定 `usa:*` 事件，因为 React 19 不会把 `onusa:*` 属性挂到水合后的元素上）。测试过的框架版本：[docs/frameworks-matrix.md](https://github.com/HarrisonCN/Motionary/blob/main/docs/frameworks-matrix.md)。按分层列出的全部公开子路径：[docs/public-api.md](./docs/public-api.md)。
 
@@ -246,42 +316,52 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 ### 主题合集
 
-最近几个版本按主题成组新增小部件。每组都有实验页和 API 文档；从 17.12 起，[首页](https://harrisoncn.github.io/Motionary/showcase/#collections)的“合集”区用标签页直接展示每一组的实时演示：
+最近几个版本按主题成组新增小部件。每组都有演示页和文档；[首页](https://harrisoncn.github.io/Motionary/showcase/#collections)的“合集”区用标签页直接运行每一组。每组都支持键盘和读屏，开启“减少动态效果”时保持安静。
 
-| 合集 | 内容 | 实验页 · 文档 |
+| 合集 | 能玩什么 | 链接 |
 |---|---|---|
-| 日常机器（17.32） | 每天都会遇到的 12 台机器，每台都是真能用的控件：能用电脑键盘按的计算器、带“正在叫号”牌的取号机、翻页数字记分牌、带分圈的秒表、像真电梯一样安排停靠的电梯按钮面板、投币后能准确找零的自动售货机、带行人倒计时的红绿灯、室温会慢慢靠近设定值的圆形温控器、和永远不会输的电脑下的井字棋、钉板画、打击垫，以及能自己编曲的八音盒（后两者都能发出合成声音）。原创设计，支持键盘和读屏，减少动态效果时不移动也不翻页 | [演示](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [文档](./docs/everyday-machines-17-32.md) |
-| 工作台（17.31） | 工作台上的 12 件工具和仪器，每件都是真能用的控件：能用电脑键盘弹的钢琴键（可以发出柔和的琴声）、作为数字输入的算盘和密码锁、要配平神秘砝码的天平、按齿数比转动并且甩一下会继续转的齿轮组、同时显示二进制、十六进制和十进制的拨码开关、一定能拼回去的数字华容道、量角器、拉开才露出内容的拉链、书脊由书名决定的书架、带每步加秒的棋钟，以及能跟随手机倾斜的水平仪。原创设计，支持键盘和读屏，减少动态效果时直接显示结果 | [演示](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [文档](./docs/workbench-17-31.md) |
-| 按下就有回应（17.30） | `motionary/fx/actions` 里 40 个动作反馈，每个都用一个比喻说明按下做了什么：副本飘走（已复制）、沉进一道缝（已归档）、图标像纸飞机飞走（已发送）、锁扣落下（已上锁）、声波加斜线（已静音）、铃铛摆动并弹出圆点、印章落下、票根撕开、开关圆钮按 FLIP 拉伸滑过、列表重新排序，另有按住确认、滑动移除和拖拽回弹。鼠标、触控笔、触摸、回车和空格都能触发，不需要悬停；全部是 CSS（Web Animations），逐个标明；减少动态效果时只调暗一下 | [演示](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [文档](./docs/press-actions-17-30.md) |
-| 叙事与光（17.29） | `motionary/scroll-presets/narrative` 里 41 个讲故事用的滚动预设：逐词亮起、从行遮罩里升起或数字递增的文字，按列、按行、按斜线填满的网格，竖着滚、横着走的一排图片，柱子、环形和散点随滚动长出来的 SVG 图表，3D 翻页和卡片环，以及从马赛克拼回来的图片。还有 `motionary/fx/aura` 里 16 个全部是真正 WebGL2 着色器的背景（等离子、水波、海面、云、星云、光线步进的丘陵等），每个都有标明的 CSS 后备，以及这些预设在 Alpine 和 Stimulus 中的绑定。双向播放，从不接管滚动，减少动态效果时不再运动 | [演示](https://harrisoncn.github.io/Motionary/showcase/narrative-light.html) · [文档](./docs/narrative-light-17-29.md) |
-| 形状与创作（17.28） | 6 个关于形状和创作工具的组件：连续曲率圆角（`mo-squircle`，真实路径，图片也按它裁切，支持自动半径和嵌套半径）、在 OKLab 中混色并能把色标撕下来的渐变编辑器、以真实 SVG 查找表滤镜生效的曲线调色、手感像硬件推子并能调用场景的调音台、带弹簧放大镜的胶片小样，以及能播放的分镜。这一版还有场效果包 `motionary/fx/field`（Canvas 大理石纹、WebGL2 着色器焦散和四个 CSS 效果）、`motionary/scroll-presets` 里的 12 个滚动预设，以及它们在 React、Vue、Svelte、Solid、Lit 中的绑定。原创设计，支持键盘和读屏，减少动态效果时不再运动 | [演示](https://harrisoncn.github.io/Motionary/showcase/shape-studio.html) · [文档](./docs/shape-studio-17-28.md) |
-| 空间与材质（17.27） | 13 个关于手感和材质的组件：像磁铁一样相吸的标签多选、可捏合缩放的舞台、一拉就晃的果冻面板、能拖动的液态玻璃放大镜、薄膜干涉的珠光表面、能换真实材质的产品展示台（通过 `spatial-instruments` 运行时用 WebGL 渲染，没有时用 CSS），以及给 AI 和媒体工具用的界面：语音球、流式回答、生成队列、节点编辑器、片段裁剪、划词工具栏和能搓碟的黑胶唱机。原创设计，所有文字都能换成别的语言，支持键盘和读屏，减少动态效果时不再晃动和漂移 | [演示](https://harrisoncn.github.io/Motionary/showcase/spatial-material.html) · [文档](./docs/spatial-material-17-27.md) |
-| 老物件（17.26） | 8 个家里曾经常见的老物件，每个都是能用的控件：拨号后自动回转、输入号码的转盘电话、边放边绕带的磁带（可以控制 `<audio>`）、相纸慢慢显影的拍立得、能停到电台上的收音机调台旋钮、会发光的辉光管数字或时钟、滑动砝码调速的节拍器、压字标签机，以及松手就弹回的卷尺。原创设计，支持键盘和读屏，减少动态效果时直接显示结果 | [演示](https://harrisoncn.github.io/Motionary/showcase/retro-gadgets.html) · [文档](./docs/retro-gadgets-17-26.md) |
-| 桌面小玩具（17.25） | 8 个忙里偷闲时拨弄的小玩意：来回撞击的牛顿摆、摇一摇的雪花水晶球、盖出歪歪印子的橡皮图章、沙漏计时器、会报总点数的立体骰子、能掰开的幸运饼干、可以耙沙的枯山水沙盘和撕页便签本。原创设计，支持键盘和读屏，减少动态效果时直接显示结果 | [演示](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [文档](./docs/desk-toys-17-25.md) |
-| yuidot.net 玩具动效（17.24） | 参考 yui. 的作品集网站 yuidot.net 上的互动做的 8 个玩具感部件，每个都注明出处：点一下会说话的小家伙、从卡片后探头的小家伙、会破的泡泡、能撕开一角的卡片、被抛进盒子的图标、蓄力起跳的麻薯、带描边分身的标题，以及跟着指针转的眼睛。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [文档](./docs/toy-motion-17-24.md) |
-| 观默 UI Moments · 续（17.23） | 再从观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集复刻 8 个部件，每个都注明出处：可以拨的琴弦、会融成一滴的水滴、晃悠悠的果冻方块、能拖动的语音波形、刻度像程序坞一样立起的缩放滑块、纸飞机起飞的发送按钮、会摇的铃铛开关，以及横杠能弯成对勾的全选复选框。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo-more.html) · [文档](./docs/ui-moments-17-23.md) |
-| 观默 UI Moments（17.22） | 8 个复刻自观默（@guanmo_ai）在 𝕏 上分享的 UI Moments 合集的部件，每个都注明出处：被墨水填满的开关、花瓣会绽开的开关、插线板式翘板开关、像书页一样翻动的标签页、会晃荡的水瓶进度、用石子堆成的评分、骨牌依次倒下又立起的按钮，以及可以抛的硬币。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo.html) · [文档](./docs/ui-moments-17-22.md) |
-| 𝕏 灵感复刻（17.21） | 6 个从 𝕏 上的交互帖子复刻的部件，每个都注明灵感来源：一行行“打印”出来的 ASCII 图片或球体、抖成粗像素的渐变、被跟随指针的手电筒照亮的深色标签栏、随麦克风音量呼吸的助手边缘流光、能展开成目录的悬浮目录岛，以及随滚动连续伸缩的指示点。原创实现，支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [文档](./docs/inspired-parts-17-21.md) |
-| 斥力场（17.21） | 1 个组件：一组图标会躲开经过的光标、被点击时从落点向外炸散，再各自沿阻尼弹簧回到原位；图标里的链接和按钮照常可点，按回车或空格从中心散开。开启“减少动态效果”后保持不动 | [演示](https://harrisoncn.github.io/Motionary/showcase/force.html) · [文档](./docs/force-parts-17-21.md) |
-| 吸附与摆动（17.20） | 6 个能甩、能转、能拖，最后吸附到位或按真实物理摆动的部件：在指针下滑行的刻度尺、带档位的拨盘、像手机桌面一样重排的网格、停靠到边缘或被磁吸进关闭圈的悬浮头像、指示条跟随滑动的标签页，以及像钟摆一样摆动的挂牌。支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [文档](./docs/snap-parts-17-20.md) |
-| 甩动部件（17.19） | 7 个可以甩动、最后落在弹簧上的小部件：甩到角落的画中画小窗、会长成卡片的灵动岛、按住预览、带章节气泡的弹性滚动条、滑动确认、跟随指针的弹簧链和可以拖拽甩动的跑马灯。支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [文档](./docs/fling-parts-17-19.md) |
-| 阻尼部件（17.18） | 6 个带阻尼滑动感的小部件：折叠面板、展开全文、带吸附点的底部抽屉、两端有橡皮筋阻力的分页器、弹性滚动区和会依次展开的卡片堆。另有 `springExpand()`，任何盒子或 `<details>` 都能阻尼展开。支持键盘和读屏，减少动态效果时保持静止 | [演示](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [文档](./docs/damped-motion-17-18.md) |
-| 弹簧部件（17.17） | 10 个基于弹簧核心的小部件：会炸开的点赞、星级评分、复制按钮、标签输入、验证码格子、可拖拽也可键盘操作的排序列表、侧滑操作行、通知栈、手风琴和滚动数字。可打断，支持键盘和读屏，减少动态效果时保持静止。可用 2040 种样式预设 | [演示](https://harrisoncn.github.io/Motionary/showcase/springs.html) · [文档](./docs/spring-parts-17-17.md) |
-| 微交互（17.16） | 8 个小部件，基于新的弹簧核心：精确弹簧求解、16 个调好的弹簧和 7 种手感；`micro()` 让任意元素获得按压、悬停、抬升、磁吸、倾斜、光晕、挤压、带惯性的拖拽和聚焦反馈；反馈冲量（摇头、点头、弹出等）；以及弹簧控件（开关、复选框、输入框、状态按钮、滑块、分段控件、步进器）。可打断、保留速度，减少动态效果时保持静止。可用 2040 种样式预设 | [实验页](https://harrisoncn.github.io/Motionary/showcase/micro.html) · [文档](./docs/micro-17-16.md) |
-| 工具箱：界面部件与图表（17.15） | 12 个小部件：常用界面部件（环形菜单、悬停卡片、切换按钮组、时间选择器、色板选择、日期横条、对比表）和数据图表（环形进度条、排名赛跑图、子弹图、斜率图、点图）。可用 2040 种样式预设 | [实验页](https://harrisoncn.github.io/Motionary/showcase/toolkit.html) · [文档](./docs/toolkit-17-15.md) |
-| 图标（17.14–17.17） | 753 个图标：34 类原创线条图标（箭头、界面、媒体、文件、沟通、设备、天气、商业、编辑、地图出行、人物、自然、形状、时间，以及 17.15 新增的开发、安全、健康、餐饮、家居、运动、教育、金融、图表、工具，以及 17.17 新增的动物、音乐、游戏、交通、办公、科学、建筑、节庆、服饰、手势），统一 24px 网格，颜色随文字。`mo-icon` 可在循环、悬停、点击或进入视口时播放 12 种动效之一（旋转、脉冲、心跳、弹跳、摇摆、抖动、铃响、漂浮、翻转、描线、弹出、闪烁）；`mo-icon-picker` 支持中英文搜索，可复制名称、标签或 SVG | [实验页](https://harrisoncn.github.io/Motionary/showcase/icons.html) · [文档](./docs/icons-17-14.md) |
-| 工作室：协作、图表与趣味动效（17.13） | 20 个小部件：协作与输入（产品导览、签名板、滚轮选择器、@提及输入框、表情选择器、评论串、代码差异）、数据图表（折线图、漏斗图、矩形树图、甘特图、华夫图）和趣味动效（翻牌显示屏、刮刮卡、翻页书、环形文字、像素切换、磁力线、文字压感、洗牌网格）。可用 2040 种样式预设 | [实验页](https://harrisoncn.github.io/Motionary/showcase/studio.html) · [文档](./docs/studio-17-13.md) |
-| 部件与首页合集（17.12） | 18 个小部件：界面部件（进度标签页、代码标签页、有用投票、分享按钮、行内编辑、标签云）、数据与交互（热力图、环形图、可排序列表、放大镜、评分条、待办清单）和动效（流星、连接光束、复古网格、环绕轨道、字母翻转、波纹网格） | [实验页](https://harrisoncn.github.io/Motionary/showcase/parts.html) · [文档](./docs/parts-17-12.md) |
-| 页面块、组件与纵深动效（17.11） | 20 个小部件：页面区块（搜索栏、订阅框、下载按钮、揭示式页脚、形状分隔线）、界面部件（虚拟列表、无限滚动、右键菜单、分栏、桌面窗口、变形卡片）和纵深动效（滚动缩放、图片隧道、环绕画廊、边框光束）。可配合 [2040 种样式预设](#样式预设) | [实验页](https://harrisoncn.github.io/Motionary/showcase/blocks.html) · [文档](./docs/blocks-17-11.md) |
-| 界面、组件与动效（17.10） | 21 个小部件：页面区块（侧边栏、目录跟随、价格表、便当格布局、吸底按钮）、数据与媒体（灯箱、数据表、JSON 查看器、热点图）和动效界面（横向滚动、图片拖尾、液态玻璃、路径动画） | [实验页](https://harrisoncn.github.io/Motionary/showcase/kit.html) · [文档](./docs/kit-17-10.md) |
-| 微交互与触感（17.9） | 34 个小部件：微交互、Q 弹的触感控件、纯 CSS 加载动画、表单细节（标签输入、套餐选择、弹性滑块、密码强度） | [实验页](https://harrisoncn.github.io/Motionary/showcase/moments.html) · [文档](./docs/moments-tactile.md) |
-| 空间仪器（17.8） | 3 个可拖动探索的 3D 卡片和 3 个效果，基于可选的 Three.js 渲染器 | [实验页](https://harrisoncn.github.io/Motionary/showcase/instruments.html) · [文档](./docs/runtime/spatial-instruments.md) |
-| Form Atelier（17.7） | 12 个表单小部件（下拉选择、组合框、多选、密码、区间滑块、分步表单）和 4 个 SVG 反馈效果 | [实验页](https://harrisoncn.github.io/Motionary/showcase/forms.html) · [文档](./docs/form-atelier.md) |
-| Matter & Motion（17.6） | 13 个可交互的物理场、流体文字和曲线实验，以及 6 个效果 | [实验页](https://harrisoncn.github.io/Motionary/showcase/matter.html) · [文档](./docs/matter-motion.md) |
-| 实时动态（17.5） | 15 个紧凑的动态卡片（航班状态、快递追踪、运动播放器）和一面漂移的卡片墙 | [实验页](https://harrisoncn.github.io/Motionary/showcase/activity.html) · [文档](./docs/live-activities.md) |
-| 发光控件（17.4） | 6 个发光控件：昼夜开关、粒子图标与按钮、光晕滑块、环形进度 | [实验页](https://harrisoncn.github.io/Motionary/showcase/luminous.html) · [文档](./docs/luminous-controls.md) |
+| **日常机器** <sub>17.32</sub> | 12 台真能用的机器：能用键盘按的计算器、像真电梯一样安排停靠的电梯面板、能准确找零的自动售货机、能自己编曲的八音盒 | [演示](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [文档](./docs/everyday-machines-17-32.md) |
+| **工作台** <sub>17.31</sub> | 工作台上的 12 件工具：能弹的钢琴键、算盘、甩一下会继续转的齿轮组、同时显示二进制、十六进制和十进制的拨码开关 | [演示](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [文档](./docs/workbench-17-31.md) |
+| **按下就有回应** <sub>17.30</sub> | `motionary/fx/actions` 里 40 个动作反馈，每个都用一个比喻说明按下做了什么：已复制、已归档、已发送、已上锁、已静音 | [演示](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [文档](./docs/press-actions-17-30.md) |
+| **叙事与光** <sub>17.29</sub> | `motionary/scroll-presets/narrative` 里 41 个讲故事的滚动预设，加上 `motionary/fx/aura` 里 16 个 WebGL2 着色器背景，每个都有 CSS 后备 | [演示](https://harrisoncn.github.io/Motionary/showcase/narrative-light.html) · [文档](./docs/narrative-light-17-29.md) |
+| **形状与创作** <sub>17.28</sub> | 连续曲率圆角（`mo-squircle`）、OKLab 渐变编辑器、曲线调色、调音台、胶片小样和分镜 | [演示](https://harrisoncn.github.io/Motionary/showcase/shape-studio.html) · [文档](./docs/shape-studio-17-28.md) |
+| **空间与材质** <sub>17.27</sub> | 磁吸标签、果冻面板、液态玻璃水滴、能换真实材质的产品展示台，以及给 AI 和媒体工具用的界面 | [演示](https://harrisoncn.github.io/Motionary/showcase/spatial-material.html) · [文档](./docs/spatial-material-17-27.md) |
 
-更早的小部件（文件树、下载菜单、电影片头等）：[docs/gallery-components.md](./docs/gallery-components.md)。
+<details>
+<summary><b>更早的合集：17.4 到 17.26</b></summary>
+
+<br>
+
+| 合集 | 能玩什么 | 链接 |
+|---|---|---|
+| **老物件** <sub>17.26</sub> | 转盘电话、能驱动 `<audio>` 的磁带、拍立得、辉光管数字、节拍器和卷尺 | [演示](https://harrisoncn.github.io/Motionary/showcase/retro-gadgets.html) · [文档](./docs/retro-gadgets-17-26.md) |
+| **桌面小玩具** <sub>17.25</sub> | 牛顿摆、摇一摇的雪花水晶球、3D 骰子、沙漏、枯山水沙盘和撕页便签 | [演示](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [文档](./docs/desk-toys-17-25.md) |
+| **yuidot.net 玩具动效** <sub>17.24</sub> | 参考 yui. 的作品集网站做的 8 个玩具感部件，每个都注明出处：会说话的小家伙、会破的泡泡、会蓄力跳的麻薯 | [演示](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [文档](./docs/toy-motion-17-24.md) |
+| **观默 UI Moments · 续** <sub>17.23</sub> | 再从观默（@guanmo_ai）的 UI Moments 合集复刻 8 个部件，每个都注明出处：能拨的弦、会融合的水滴 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo-more.html) · [文档](./docs/ui-moments-17-23.md) |
+| **观默 UI Moments** <sub>17.22</sub> | 同一合集的 8 个部件：墨水开关、像书页一样翻的标签页、叠石评分、能抛的硬币 | [演示](https://harrisoncn.github.io/Motionary/showcase/guanmo.html) · [文档](./docs/ui-moments-17-22.md) |
+| **𝕏 灵感复刻** <sub>17.21</sub> | 6 个从 𝕏 上的交互帖子复刻的部件，每个都注明来源：ASCII 打印、像素抖动、手电筒标签栏 | [演示](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [文档](./docs/inspired-parts-17-21.md) |
+| **斥力场** <sub>17.21</sub> | 一组会躲开光标、再弹回原位的图标 | [演示](https://harrisoncn.github.io/Motionary/showcase/force.html) · [文档](./docs/force-parts-17-21.md) |
+| **吸附与摆动** <sub>17.20</sub> | 能甩、能转、能拖，最后吸附到位的部件：会滑行的刻度尺、带档位的旋钮、会摆的吊牌 | [演示](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [文档](./docs/snap-parts-17-20.md) |
+| **甩动部件** <sub>17.19</sub> | 甩到角落的画中画小窗、滑动确认、能甩的跑马灯 | [演示](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [文档](./docs/fling-parts-17-19.md) |
+| **阻尼部件** <sub>17.18</sub> | 带阻尼的滑动：有吸附点的底部抽屉、两端有橡皮筋效果的翻页器、`springExpand()` | [演示](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [文档](./docs/damped-motion-17-18.md) |
+| **弹簧部件** <sub>17.17</sub> | 10 个基于弹簧核心的部件：会炸开的点赞、拖拽排序列表、通知堆叠、滚动计数 | [演示](https://harrisoncn.github.io/Motionary/showcase/springs.html) · [文档](./docs/spring-parts-17-17.md) |
+| **微交互** <sub>17.16</sub> | 弹簧核心：16 个调好的弹簧、7 种手感，以及给任何元素加按压、悬停、抬起、磁吸、倾斜的 `micro()` | [实验页](https://harrisoncn.github.io/Motionary/showcase/micro.html) · [文档](./docs/micro-17-16.md) |
+| **工具箱：界面部件与图表** <sub>17.15</sub> | 常用界面部件（环形菜单、时间选择器、日历条）和图表（条形图竞赛、斜率图） | [实验页](https://harrisoncn.github.io/Motionary/showcase/toolkit.html) · [文档](./docs/toolkit-17-15.md) |
+| **图标** <sub>17.14–17.17</sub> | 753 个原创线条图标，34 类，同一套 24px 网格；12 种图标动效，以及能用中英文搜索的图标选择器 | [实验页](https://harrisoncn.github.io/Motionary/showcase/icons.html) · [文档](./docs/icons-17-14.md) |
+| **工作室** <sub>17.13</sub> | 协作与输入、数据图表和趣味动效：签名板、甘特图、翻牌、刮刮卡 | [实验页](https://harrisoncn.github.io/Motionary/showcase/studio.html) · [文档](./docs/studio-17-13.md) |
+| **部件与首页合集** <sub>17.12</sub> | 界面部件、数据与交互、动效表面：热力图、环形图、流星、环绕轨道 | [实验页](https://harrisoncn.github.io/Motionary/showcase/parts.html) · [文档](./docs/parts-17-12.md) |
+| **页面块、组件与纵深动效** <sub>17.11</sub> | 页面区块、界面部件和纵深表面：虚拟列表、桌面窗口、图片隧道、边框光束 | [实验页](https://harrisoncn.github.io/Motionary/showcase/blocks.html) · [文档](./docs/blocks-17-11.md) |
+| **界面、组件与动效** <sub>17.10</sub> | 侧边栏、价格表、便当格布局、灯箱、数据表格、液态玻璃、路径动画 | [实验页](https://harrisoncn.github.io/Motionary/showcase/kit.html) · [文档](./docs/kit-17-10.md) |
+| **微交互与触感** <sub>17.9</sub> | 34 个微交互、Q 弹的触感控件、纯 CSS 加载动画和表单细节 | [实验页](https://harrisoncn.github.io/Motionary/showcase/moments.html) · [文档](./docs/moments-tactile.md) |
+| **空间仪器** <sub>17.8</sub> | 基于可选 Three.js 渲染器、可拖动探索的 3D 卡片和效果 | [实验页](https://harrisoncn.github.io/Motionary/showcase/instruments.html) · [文档](./docs/runtime/spatial-instruments.md) |
+| **Form Atelier** <sub>17.7</sub> | 12 个表单小部件和 4 个 SVG 反馈效果 | [实验页](https://harrisoncn.github.io/Motionary/showcase/forms.html) · [文档](./docs/form-atelier.md) |
+| **Matter & Motion** <sub>17.6</sub> | 13 个可交互的物理场、流体文字和曲线实验 | [实验页](https://harrisoncn.github.io/Motionary/showcase/matter.html) · [文档](./docs/matter-motion.md) |
+| **实时动态** <sub>17.5</sub> | 15 个紧凑的动态卡片（航班状态、快递追踪、运动播放器） | [实验页](https://harrisoncn.github.io/Motionary/showcase/activity.html) · [文档](./docs/live-activities.md) |
+| **发光控件** <sub>17.4</sub> | 6 个发光控件：昼夜开关、光晕滑块、环形进度 | [实验页](https://harrisoncn.github.io/Motionary/showcase/luminous.html) · [文档](./docs/luminous-controls.md) |
+
+17.11、17.13 以及 17.15 到 17.17 这几组可以配合 [2040 种样式预设](#样式预设)。更早的小部件（文件树、下载菜单、电影片头等）：[docs/gallery-components.md](./docs/gallery-components.md)。
+
+</details>
 
 ## 风格变体
 
@@ -331,11 +411,16 @@ defineScrollScene();  // 再定义依赖它的组件
 
 ## AI 工作流
 
-**复制为 AI 提示词。** 动画商店的效果详情、时间线编辑器和组件演练场都有 **复制为 AI 提示词** 按钮，会把代码连同你调过的每个参数一起复制，直接粘贴给编程助手即可。
+让编程助手第一次就写出能跑的 Motionary 代码，有四种方式：
 
-**Agent Skill。** [`skills/motionary/SKILL.md`](./skills/motionary/SKILL.md) 告诉 Claude Code、Codex 等支持 Agent Skills 的智能体：怎样安装、注册和挑选 Motionary 组件，以及要遵守哪些规则。用 `npx skills add HarrisonCN/Motionary` 安装，或把这个文件夹复制到 `.claude/skills/`。
+| | 作用 |
+|---|---|
+| **复制为 AI 提示词** | 动画商店的效果详情、时间线编辑器和组件演练场都有这个按钮，会把代码连同你调过的每个参数一起复制，直接粘贴给编程助手。 |
+| **Agent Skill** | [`skills/motionary/SKILL.md`](./skills/motionary/SKILL.md) 告诉 Claude Code、Codex 等支持 Agent Skills 的智能体怎样安装、注册和挑选组件。用 `npx skills add HarrisonCN/Motionary` 安装，或把这个文件夹复制到 `.claude/skills/`。 |
+| **MCP 服务器** | `motionary-mcp` 是一个只读的 [Model Context Protocol](https://modelcontextprotocol.io) 服务器。Claude、Cursor、VS Code、Windsurf、Zed 等客户端可以查询组件目录，拿到已经按正确顺序安装、导入、注册好全部前置依赖的代码片段。 |
+| **用文字描述动效** | `motionary/tooling/ai` 能把“卡片从下往上依次淡入”转换成效果、关键帧、CSS 以及对应的组件。默认解析器在本地运行、结果确定（支持中文和英文）。 |
 
-**MCP 服务器。** `motionary-mcp` 是一个只读的 [Model Context Protocol](https://modelcontextprotocol.io) 服务器。Claude、Cursor、VS Code、Windsurf、Zed 等 MCP 客户端可以通过它查询组件目录，并拿到已经按正确顺序安装、导入、注册好全部前置依赖的代码片段。
+**配置 MCP**
 
 ```json
 { "mcpServers": { "motionary": { "command": "npx", "args": ["-y", "-p", "motionary", "motionary-mcp"] } } }
@@ -348,13 +433,15 @@ Claude Code：`claude mcp add motionary -- npx -y -p motionary motionary-mcp`。
 - 回答会按你项目中安装的版本给出；`check_compat` 会列出该版本缺少或行为不同的部分。
 - 完整指南：[docs/mcp.md](./docs/mcp.md)。
 
-**用文字描述动效。** `motionary/tooling/ai` 能把“卡片从下往上依次淡入”这样的描述转换成效果、关键帧、CSS 以及对应的组件。默认解析器在本地运行、结果确定（支持中文和英文）。想用自己的 LLM，给 `suggestMotion()` 传入一个 provider 即可。Motionary 不内置任何厂商 SDK，除非你传入 provider，否则不会发起网络请求。模型的回答会经过 JSON Schema 校验，不通过时自动回退到本地结果。
+**用文字描述动效**
 
 ```ts
 import { suggestMotion } from 'motionary/tooling/ai';
 const { intent, source } = await suggestMotion('卡片像多米诺骨牌一样依次倒下', { provider }); // provider 可省略
 el.animate(intent.keyframes, intent.options);
 ```
+
+想用自己的 LLM，给 `suggestMotion()` 传入一个 provider 即可。Motionary 不内置任何厂商 SDK，除非你传入 provider，否则不会发起网络请求。模型的回答会经过 JSON Schema 校验，不通过时自动回退到本地结果。
 
 更多：[AGENTS.md](./AGENTS.md) · [docs/ai-provider.md](./docs/ai-provider.md) · [提示词指南](./docs/ai-prompt-guide.md) · 网站提供 [`components.json`](https://harrisoncn.github.io/Motionary/components.json) 与 [`llms.txt`](https://harrisoncn.github.io/Motionary/llms.txt)。
 
