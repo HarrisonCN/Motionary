@@ -56,3 +56,26 @@ The gate in the script protects the release flow; branch protection protects `ma
 
 When a CI job is renamed or added, update `.github/required-checks.json` (the unit test fails until you do) and the
 required checks in the branch settings in the same pull request.
+
+## Automatic tags and releases
+
+[`.github/workflows/auto-release.yml`](../.github/workflows/auto-release.yml) runs on every push to `main` that touches
+`package.json`. When the `version` field went up (compared with the commit before the push), it tags that merge commit
+`v<version>` and publishes a GitHub Release titled `Motionary <version> — <name>`, with the version's `CHANGELOG.md`
+section as its notes ([`scripts/auto-release.mjs`](../scripts/auto-release.mjs)). It does nothing when:
+
+- the version did not change (a dependency bump) or went down (a revert);
+- the tag already exists, or a release for it does (a draft included: publish or delete that one by hand);
+- the CHANGELOG has no section for the version, or says it was not published (the run fails and says so).
+
+Only the newest stable version is marked **Latest**; a version with a `-` suffix becomes a pre-release. A release made
+with `GITHUB_TOKEN` starts no other workflow, so the run calls [`release.yml`](../.github/workflows/release.yml) itself
+to attach the package and source-map archives.
+
+**npm is not published by it.** [`publish.yml`](../.github/workflows/publish.yml) still runs only when dispatched by hand
+with the tag and dist-tag.
+
+Versions merged before the workflow existed are released one at a time from **Actions → Tag and release on version
+change → Run workflow** with the version (for example `17.27.0`): it tags the first commit on `main`'s first-parent
+history whose `package.json` has that version, with that commit's CHANGELOG section. An older version released this way
+does not take **Latest** from a newer one.
