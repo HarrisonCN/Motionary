@@ -1,6 +1,7 @@
 name: Showcase (GitHub Pages)
 
-# Builds dist/ and publishes the no-build showcase (showcase/), the preset
+# Builds dist/ and publishes the no-build showcase (showcase/; the site root opens the 17.32 component library,
+# showcase/library.html, and an old #preset deep link still lands in the store), the preset
 # playground (demo/) and the dist/ files they import to GitHub Pages.
 # Requires Settings → Pages → Source: "GitHub Actions".
 on:
@@ -53,9 +54,9 @@ jobs:
           <!doctype html>
           <meta charset="utf-8">
           <title>Motionary</title>
-          <meta http-equiv="refresh" content="0; url=./showcase/">
-          <script>location.replace('./showcase/' + location.hash)</script>
-          <a href="./showcase/">Motionary showcase</a>
+          <meta http-equiv="refresh" content="0; url=./showcase/library.html">
+          <script>location.replace(location.hash ? './showcase/' + location.hash : './showcase/library.html')</script>
+          <a href="./showcase/library.html">Motionary library</a>
           HTML
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
