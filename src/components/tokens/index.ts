@@ -12,7 +12,7 @@
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
-import { MOTION_ERA_ATTR, parseMotionEra, type MotionEra } from '../../era';
+import { MOTION_ERA_ATTR, parseMotionEra, type MotionEra } from '../core/era';
 
 export interface SpringToken {
   stiffness: number;
@@ -260,7 +260,7 @@ export function resolveEasingToken(v: string | undefined, fallback: string): str
 export { resolveTokenAliases, validateDesignTokens, importDesignTokens, exportDesignTokens } from './dtcg';
 
 // 17.33: motion eras — `<html data-mo-era="17|18">` picks the scale (docs/migrating-to-v18.md)
-export { MOTION_ERA_ATTR, DEFAULT_MOTION_ERA, parseMotionEra, motionEra, type MotionEra } from '../../era';
+export { MOTION_ERA_ATTR, DEFAULT_MOTION_ERA, parseMotionEra, motionEra, type MotionEra } from '../core/era';
 
 /** The token scale of an era: `'17'` → `MOTION_TOKENS_17`, `'18'` → `MOTION_TOKENS_18` (a copy). */
 export function motionEraTokens(era: MotionEra): MotionTokens {

@@ -31,10 +31,10 @@
 import { RUNTIME_VERSION, registry, requireModule, type RuntimeModule } from './registry';
 import type { CoreApi } from './index';
 import type { Ticker } from './ticker';
-import { organicJitter } from '../organic';
+import { organicJitter } from '../components/core/organic';
 
 /** The defaults (ms where a time). */
-export const BREATH_DEFAULTS = Object.freeze({
+export const BREATH_DEFAULTS = /*#__PURE__*/ Object.freeze({
   /** One breath, in and out. */
   period: 5500,
   /** Share of the breath spent breathing in (0.2–0.6). */

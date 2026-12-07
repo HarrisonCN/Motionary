@@ -11,8 +11,8 @@ import {
   BREATH_DEFAULTS, breathCurve, breathPhase, restLevel, alignDelay, organicJitter, breathScale, createBreath, getBreath, breath,
 } from '../src/runtime/breath';
 import { registry, RUNTIME_VERSION, RUNTIME_TIERS } from '../src/runtime/registry';
-import { organicDelay } from '../src/organic';
-import { parseMotionEra, motionEra, MOTION_ERA_ATTR, DEFAULT_MOTION_ERA } from '../src/era';
+import { organicDelay } from '../src/components/core/organic';
+import { parseMotionEra, motionEra, MOTION_ERA_ATTR, DEFAULT_MOTION_ERA } from '../src/components/core/era';
 import {
   MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, motionEraTokens, setMotionEra, motionToken, getMotionTokens,
 } from '../src/components/tokens/index';

@@ -6,8 +6,8 @@
 
 import type { AnimateOptions, ScrollAnimateInstance } from './types';
 import { createScrollAnimate, hasDOM, prepareElement, stopAnimation, supportsObserver } from './core';
-import { motionEra } from './era';
-import { organicDelay, organicJitter } from './organic';
+import { motionEra } from './components/core/era';
+import { organicDelay, organicJitter } from './components/core/organic';
 
 export interface StaggerOptions extends AnimateOptions {
   /** Delay between consecutive children in ms (default: 80) */
