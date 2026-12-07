@@ -187,4 +187,4 @@ function defineSpringScrollbar(tag = 'usa-spring-scrollbar') {
 }
 
 exports.defineSpringScrollbar = defineSpringScrollbar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/spring-scrollbar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/spring-scrollbar.cjs.map

@@ -15,4 +15,4 @@ function registerNod() {
 exports.effect = effect;
 exports.register = registerNod;
 exports.registerNod = registerNod;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/nod.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/nod.cjs.map

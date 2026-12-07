@@ -106,4 +106,4 @@ function defineGantt(tag = 'usa-gantt') {
 }
 
 export { defineGantt };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/gantt.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/gantt.js.map

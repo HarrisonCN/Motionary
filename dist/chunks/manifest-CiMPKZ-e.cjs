@@ -78,4 +78,4 @@ exports.EFFECT_PACK_FORMAT = EFFECT_PACK_FORMAT;
 exports.loadEffectPack = loadEffectPack;
 exports.packManifest = packManifest;
 exports.validateManifest = validateManifest;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/manifest-CiMPKZ-e.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/manifest-CiMPKZ-e.cjs.map

@@ -1,4 +1,4 @@
-# Motionary 17.32.0 — full component reference
+# Motionary 17.33.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -502,6 +502,29 @@ const { animation, dotLottie } = await loadLottie('/anim/button.lottie');
 const themed = applyTheme(animation, dotLottie.themes.dark);
 const sm = createStateMachine(dotLottie.stateMachines.toggle, { onState: (s) => console.log(s.name) });
 sm.fire('tap');
+```
+
+### motionary/runtime/breath — One shared breath (17.33, Life & breath)
+
+One slow breath for the whole page (5.5 s: a soft 40 % inhale, a 60 % exhale with a long tail) that every idle loop can follow: CSS loops line up once through a negative animation-delay, script loops read the phase from the shared ticker. One element breathes at a time; after 45 s without input the breath gets shallower, after 3 minutes it sleeps until the next input, a hidden tab sleeps at once, and reduced motion keeps everything still. Opt-in in 17.33; 18.0 turns it on for the built-in loops.
+
+- Install: `npm i motionary`
+- Import: `motionary/runtime/breath`
+- Register: `use(breath);` — Register the core first, then the module: use(breath) also registers the core. CDN: load runtime.iife.js, then runtime/breath.iife.js (it registers itself).
+- CDN:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/breath.iife.js"></script>
+```
+
+```js
+import { use } from 'motionary/runtime';
+import { breath, getBreath } from 'motionary/runtime/breath';
+use(breath);
+const b = getBreath();
+b.align(document.querySelector('.live-dot')); // CSS: animation: pulse var(--mo-breath-period) var(--mo-breath-delay) infinite;
+b.subscribe(({ value, depth }) => (orb.style.scale = String(1 + 0.012 * (value - 0.5) * depth)));
 ```
 
 ### motionary/runtime/gltf-decoders — glTF decoder hooks (Draco, KTX2)

@@ -15,4 +15,4 @@ function registerEdgeTilt() {
 exports.effect = effect;
 exports.register = registerEdgeTilt;
 exports.registerEdgeTilt = registerEdgeTilt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/edge-tilt.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/edge-tilt.cjs.map

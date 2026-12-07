@@ -15,4 +15,4 @@ function registerNeonPulse() {
 exports.effect = effect;
 exports.register = registerNeonPulse;
 exports.registerNeonPulse = registerNeonPulse;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/neon-pulse.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/neon-pulse.cjs.map

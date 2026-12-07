@@ -5,4 +5,4 @@ var widgets_ratingBars = require('../chunks/rating-bars-CIFf6H3E.cjs');
 
 
 exports.defineRatingBars = widgets_ratingBars.defineRatingBars;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/rating-bars.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/rating-bars.cjs.map

@@ -11,4 +11,4 @@ function registerSortShuffle() {
 }
 
 export { effect, registerSortShuffle as register, registerSortShuffle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/sort-shuffle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/sort-shuffle.js.map

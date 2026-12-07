@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
-import { r as runtimeModule } from '../chunks/runtime-link-BzhqhYn5.js';
-import { c as css, d as defineGlScene } from '../chunks/gl-scene-CWwyp2Aq.js';
+import { r as runtimeModule } from '../chunks/runtime-link-IGMUouMg.js';
+import { c as css, d as defineGlScene } from '../chunks/gl-scene-BQ86iMnW.js';
 
 function defineGlModel(tag = 'usa-gl-model') {
     return defineElement(tag, () => {
@@ -22,4 +22,4 @@ function defineGlModel(tag = 'usa-gl-model') {
 }
 
 export { defineGlModel };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/gl-model.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/gl-model.js.map

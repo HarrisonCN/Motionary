@@ -15,4 +15,4 @@ function registerChestOpen() {
 exports.effect = effect;
 exports.register = registerChestOpen;
 exports.registerChestOpen = registerChestOpen;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/chest-open.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/chest-open.cjs.map

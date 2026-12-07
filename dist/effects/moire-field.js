@@ -11,4 +11,4 @@ function registerMoireField() {
 }
 
 export { effect, registerMoireField as register, registerMoireField };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/moire-field.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/moire-field.js.map

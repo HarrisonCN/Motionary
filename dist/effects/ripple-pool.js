@@ -11,4 +11,4 @@ function registerRipplePool() {
 }
 
 export { effect, registerRipplePool as register, registerRipplePool };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/ripple-pool.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/ripple-pool.js.map

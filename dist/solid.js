@@ -1,6 +1,6 @@
 import { createRenderEffect, onMount, onCleanup } from 'solid-js';
 import { c as createScrollAnimate } from './chunks/core-C7MOcLav.js';
-import { s as staggerChildren } from './chunks/stagger-LoVcqArL.js';
+import { s as staggerChildren } from './chunks/stagger-CtW695AC.js';
 
 /**
  * motionary - Solid integration
@@ -85,4 +85,4 @@ function useScrollAnimate(options = {}) {
 }
 
 export { scrollAnimate, scrollStagger, useScrollAnimate };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/solid.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/solid.js.map

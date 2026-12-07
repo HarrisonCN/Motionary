@@ -1,3 +1,6 @@
+import { p as parseMotionEra, M as MOTION_ERA_ATTR } from '../chunks/era-CNFlirMw.js';
+export { D as DEFAULT_MOTION_ERA, m as motionEra } from '../chunks/era-CNFlirMw.js';
+
 /**
  * Motion design tokens 2.0 (10.6): the W3C Design Tokens Community Group
  * format (DTCG, stable 2025.10) — import with alias resolution and
@@ -187,7 +190,7 @@ function exportDesignTokens(tokens = getMotionTokens(), o = {}) {
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
-/** The default motion scale (Material / Fluent-inspired). */
+/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
 const MOTION_TOKENS = {
     duration: { instant: 0, fast: 150, normal: 300, slow: 600, slower: 900, slowest: 1400 },
     easing: {
@@ -205,6 +208,39 @@ const MOTION_TOKENS = {
         bouncy: { stiffness: 260, damping: 12, mass: 1 },
         wobbly: { stiffness: 180, damping: 8, mass: 1 },
         stiff: { stiffness: 500, damping: 40, mass: 1 },
+    },
+};
+/**
+ * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
+ * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
+ */
+const MOTION_TOKENS_17 = /*#__PURE__*/ clone(MOTION_TOKENS);
+/**
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
+ * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
+ * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
+ */
+const MOTION_TOKENS_18 = {
+    duration: { instant: 0, fast: 180, normal: 360, slow: 720, slower: 1100, slowest: 2200, breath: 5500 },
+    easing: {
+        linear: 'linear',
+        standard: 'cubic-bezier(0.3, 0.2, 0.1, 1)',
+        emphasized: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        decelerate: 'cubic-bezier(0, 0, 0, 1)',
+        accelerate: 'cubic-bezier(0.3, 0, 1, 1)',
+        spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        bounce: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        inhale: 'cubic-bezier(0.45, 0, 0.55, 1)',
+        exhale: 'cubic-bezier(0.3, 0.2, 0.1, 1)',
+    },
+    spring: {
+        gentle: { stiffness: 120, damping: 14, mass: 1 },
+        snappy: { stiffness: 300, damping: 30, mass: 1 },
+        bouncy: { stiffness: 260, damping: 12, mass: 1 },
+        wobbly: { stiffness: 180, damping: 8, mass: 1 },
+        stiff: { stiffness: 500, damping: 40, mass: 1 },
+        alive: { stiffness: 140, damping: 18, mass: 1 },
     },
 };
 let active = /*#__PURE__*/ clone(MOTION_TOKENS);
@@ -381,6 +417,28 @@ function resolveEasingToken(v, fallback) {
         return fallback;
     return active.easing[v] ?? v;
 }
+/** The token scale of an era: `'17'` → `MOTION_TOKENS_17`, `'18'` → `MOTION_TOKENS_18` (a copy). */
+function motionEraTokens(era) {
+    return clone(parseMotionEra(era) === '18' ? MOTION_TOKENS_18 : MOTION_TOKENS_17);
+}
+/**
+ * Set the motion era on `root` (default `<html>`): writes `data-mo-era`, applies that era's tokens as CSS custom
+ * properties and makes them the active set for `motionToken()`. Returns an undo function.
+ * In 17.x `setMotionEra('18')` previews 18.0; after 18.0 `setMotionEra('17')` pins the old feel.
+ */
+function setMotionEra(era, root, prefix = '--usa') {
+    const el = root || (typeof document !== 'undefined' ? document.documentElement : null);
+    const prevAttr = el ? el.getAttribute(MOTION_ERA_ATTR) : null;
+    const e = parseMotionEra(era);
+    if (el)
+        el.setAttribute(MOTION_ERA_ATTR, e);
+    const undoTokens = applyMotionTokens(motionEraTokens(e), el || undefined, prefix);
+    return () => {
+        undoTokens();
+        if (el)
+            prevAttr === null ? el.removeAttribute(MOTION_ERA_ATTR) : el.setAttribute(MOTION_ERA_ATTR, prevAttr);
+    };
+}
 
-export { MOTION_TOKENS, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, resolveDurationToken, resolveEasingToken, resolveTokenAliases, validateDesignTokens };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/tokens.js.map
+export { MOTION_ERA_ATTR, MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionEraTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, parseMotionEra, resolveDurationToken, resolveEasingToken, resolveTokenAliases, setMotionEra, validateDesignTokens };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/tokens.js.map

@@ -1,4 +1,22 @@
 /**
+ * 17.33 (18.0 preparation, "Life & breath"): the motion era of a page.
+ *
+ * `<html data-mo-era="18">` previews the 18.0 defaults in 17.x (motion tokens, organic stagger, the shared breath);
+ * `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0. Without the
+ * attribute the page gets the package's own default: `'17'` in 17.x, `'18'` from 18.0.
+ * Reading the attribute is all this module does: no `window` access at import, SSR-safe.
+ */
+type MotionEra = '17' | '18';
+/** The attribute that sets the era (on `<html>`, or on any root passed to `motionEra()`). */
+declare const MOTION_ERA_ATTR = "data-mo-era";
+/** The era a page gets without the attribute (17.x: `'17'`; 18.0 flips it to `'18'`). */
+declare const DEFAULT_MOTION_ERA: MotionEra;
+/** `'17'` / `'18'` from a raw attribute value; anything else is the default era. */
+declare function parseMotionEra(v: unknown): MotionEra;
+/** The era of `root` (default `<html>`); the default era without a DOM. */
+declare function motionEra(root?: Element | null): MotionEra;
+
+/**
  * Motion design tokens 2.0 (10.6): the W3C Design Tokens Community Group
  * format (DTCG, stable 2025.10) — import with alias resolution and
  * validation, export in the stable or the earlier draft shape.
@@ -47,6 +65,7 @@ declare function exportDesignTokens(tokens?: MotionTokens, o?: ExportOptions): R
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
+
 interface SpringToken {
     stiffness: number;
     damping: number;
@@ -60,8 +79,20 @@ interface MotionTokens {
     /** Spring physics parameters. */
     spring: Record<string, SpringToken>;
 }
-/** The default motion scale (Material / Fluent-inspired). */
+/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
 declare const MOTION_TOKENS: MotionTokens;
+/**
+ * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
+ * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
+ */
+declare const MOTION_TOKENS_17: MotionTokens;
+/**
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
+ * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
+ * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
+ */
+declare const MOTION_TOKENS_18: MotionTokens;
 type MotionTokenGroup = keyof MotionTokens;
 type DeepPartialTokens = {
     [K in keyof MotionTokens]?: Partial<MotionTokens[K]>;
@@ -105,5 +136,14 @@ declare function resolveDurationToken(v: number | string | undefined, fallback: 
 /** Resolve an easing that may be a token name (`'emphasized'`) or CSS. */
 declare function resolveEasingToken(v: string | undefined, fallback: string): string;
 
-export { MOTION_TOKENS, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, resolveDurationToken, resolveEasingToken, resolveTokenAliases, validateDesignTokens };
-export type { DeepPartialTokens, MotionTokenGroup, MotionTokens, SpringToken };
+/** The token scale of an era: `'17'` → `MOTION_TOKENS_17`, `'18'` → `MOTION_TOKENS_18` (a copy). */
+declare function motionEraTokens(era: MotionEra): MotionTokens;
+/**
+ * Set the motion era on `root` (default `<html>`): writes `data-mo-era`, applies that era's tokens as CSS custom
+ * properties and makes them the active set for `motionToken()`. Returns an undo function.
+ * In 17.x `setMotionEra('18')` previews 18.0; after 18.0 `setMotionEra('17')` pins the old feel.
+ */
+declare function setMotionEra(era: MotionEra, root?: HTMLElement, prefix?: string): () => void;
+
+export { DEFAULT_MOTION_ERA, MOTION_ERA_ATTR, MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionEra, motionEraTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, parseMotionEra, resolveDurationToken, resolveEasingToken, resolveTokenAliases, setMotionEra, validateDesignTokens };
+export type { DeepPartialTokens, MotionEra, MotionTokenGroup, MotionTokens, SpringToken };

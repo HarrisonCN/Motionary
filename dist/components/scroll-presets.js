@@ -476,4 +476,4 @@ function applyScrollPresets(root = typeof document !== 'undefined' ? document : 
 }
 
 export { SCROLL_PRESETS, applyScrollPresets, edgeTop, mapEasing, optionsFromAttributes, parseEdge, rangeProgress, registerScrollPreset, rippleOrder, scrollPreset, staggerFrames };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/scroll-presets.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/scroll-presets.js.map

@@ -110,4 +110,4 @@ function defineTwinTitle(tag = 'usa-twin-title') {
 }
 
 export { defineTwinTitle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/twin-title.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/twin-title.js.map

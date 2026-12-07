@@ -20,4 +20,4 @@ function defineFluidType(tag = 'usa-fluid-type') {
 }
 
 export { defineFluidType };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/fluid-type.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/fluid-type.js.map
