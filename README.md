@@ -2,19 +2,37 @@
 
 # Motionary
 
-**Zero dependencies · measured sizes · accessible by default.** Scroll animations and animated Web Components for the web.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/readme-hero-dark.svg">
+  <img src="./docs/images/readme-hero-light.svg" alt="Motionary: a damped spring curve and a square that springs to rest" width="880">
+</picture>
 
-_Formerly **use-scroll-animate**. The old npm package is still published as an alias of the same build._
+**Scroll animations and animated Web Components for the web.**<br>
+Zero dependencies · measured sizes · accessible by default.
 
-[![npm](https://img.shields.io/npm/v/motionary?style=flat-square)](https://www.npmjs.com/package/motionary) [![CI](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml/badge.svg)](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml) [![motionary/core size](https://deno.bundlejs.com/?q=motionary/core&badge)](https://bundlejs.com/?q=motionary/core) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HarrisonCN/Motionary/badge)](https://scorecard.dev/viewer/?uri=github.com/HarrisonCN/Motionary)
+[![npm](https://img.shields.io/npm/v/motionary?style=flat-square&color=2456E8&label=npm)](https://www.npmjs.com/package/motionary)
+[![CI](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml/badge.svg)](https://github.com/HarrisonCN/Motionary/actions/workflows/ci.yml)
+[![motionary/core size](https://deno.bundlejs.com/?q=motionary/core&badge)](https://bundlejs.com/?q=motionary/core)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/HarrisonCN/Motionary/badge)](https://scorecard.dev/viewer/?uri=github.com/HarrisonCN/Motionary)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0B0D12?style=flat-square)](./LICENSE)
 
-**English** | [简体中文](./README_zh.md) | [日本語](./README_ja.md)
+**[Animation Store](https://harrisoncn.github.io/Motionary/showcase/)** ·
+**[Components](https://harrisoncn.github.io/Motionary/showcase/components.html)** ·
+**[Component playground](https://harrisoncn.github.io/Motionary/showcase/run.html)** ·
+**[Timeline playground](https://harrisoncn.github.io/Motionary/showcase/playground.html)** ·
+**[Scroll story](https://harrisoncn.github.io/Motionary/showcase/story.html)**
 
-**[Animation Store](https://harrisoncn.github.io/Motionary/showcase/)** · **[Components](https://harrisoncn.github.io/Motionary/showcase/components.html)** · **[Component playground](https://harrisoncn.github.io/Motionary/showcase/run.html)** · **[Timeline playground](https://harrisoncn.github.io/Motionary/showcase/playground.html)** · **[Scroll story](https://harrisoncn.github.io/Motionary/showcase/story.html)**
+**English** · [简体中文](./README_zh.md) · [日本語](./README_ja.md)
+
+<sub>Formerly <b>use-scroll-animate</b>. The old npm package is still published as an alias of the same build.</sub>
 
 </div>
 
+<br>
+
 <p align="center"><img src="./docs/images/demo.gif" alt="Motionary scroll story demo: elements reveal and transform as the page scrolls" width="640"></p>
+
+<h3 align="center">Three lines to start</h3>
 
 ```bash
 npm i motionary
@@ -24,23 +42,42 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary reveals content as it scrolls into view and gives you <!--fact:public-->519<!--/fact--> animated `<mo-*>` custom elements:
-buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL and more.
-It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
-There are no runtime dependencies, every entry point is tree-shakeable with its gzip size measured in CI, and every
-animation respects `prefers-reduced-motion`.
+Motionary reveals content as it scrolls into view and gives you <!--fact:public-->519<!--/fact--> animated `<mo-*>` custom
+elements: buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL
+and more. It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
 
-What changed in each version: [CHANGELOG.md](./CHANGELOG.md) · Supply chain: [docs/supply-chain.md](./docs/supply-chain.md) ·
-CDN with SRI hashes: [docs/cdn-sri.md](./docs/cdn-sri.md) · Compared with AOS, GSAP, Lenis and Motion: [docs/compare](./docs/compare/README.md) ·
-Try it online: [StackBlitz examples](./examples/stackblitz/README.md).
+<table>
+<tr>
+<td width="33%" valign="top"><b>Zero dependencies</b><br><sub>No runtime dependencies. Every entry point is tree-shakeable and imports have no side effects.</sub></td>
+<td width="33%" valign="top"><b>Measured, not guessed</b><br><sub>CI measures the gzip size of every entry point and the frame stability of every PR in headless Chrome.</sub></td>
+<td width="33%" valign="top"><b>Accessible by default</b><br><sub>Every animation honours <code>prefers-reduced-motion</code>, and every element follows one keyboard and focus contract.</sub></td>
+</tr>
+<tr>
+<td valign="top"><b>Motion with weight</b><br><sub>An exact spring solver, interruptible and velocity-aware, so a fast flick never jumps.</sub></td>
+<td valign="top"><b>Any framework</b><br><sub>Web Components that work everywhere, plus adapters for React, Vue, Svelte, Solid and Angular. Safe to import on the server.</sub></td>
+<td valign="top"><b>Ready for AI agents</b><br><sub>An Agent Skill, a read-only MCP server and <b>Copy as AI prompt</b> in every playground.</sub></td>
+</tr>
+</table>
+
+<p align="center">
+<a href="./CHANGELOG.md">Changelog</a> ·
+<a href="./docs/supply-chain.md">Supply chain</a> ·
+<a href="./docs/cdn-sri.md">CDN with SRI</a> ·
+<a href="./docs/compare/README.md">Compared with AOS, GSAP, Lenis and Motion</a> ·
+<a href="./examples/stackblitz/README.md">StackBlitz examples</a>
+</p>
 
 ## Contents
 
-[What's inside](#whats-inside) · [Install](#install) · [Quick start](#quick-start) · [Demos](#demos-and-playgrounds) ·
-[Components](#components) · [Style variants](#style-variants) · [Runtime](#runtime-and-tiers) ·
-[AI workflow](#ai-workflow) · [CLI](#cli) · [Figma plugin](#figma-plugin) · [Accessibility](#accessibility) ·
-[Performance](#performance-and-size) · [Versions](#versions-and-upgrading) · [Docs](#documentation) ·
-[Contributing](#contributing) · [License](#license) · [Reference](#reference)
+<table>
+<tr>
+<td valign="top"><b>Start</b><br><a href="#whats-inside">What's inside</a><br><a href="#install">Install</a><br><a href="#quick-start">Quick start</a><br><a href="#demos-and-playgrounds">Demos</a></td>
+<td valign="top"><b>Build</b><br><a href="#components">Components</a><br><a href="#collections">Collections</a><br><a href="#style-variants">Style variants</a><br><a href="#runtime-and-tiers">Runtime</a></td>
+<td valign="top"><b>Tools</b><br><a href="#ai-workflow">AI workflow</a><br><a href="#cli">CLI</a><br><a href="#figma-plugin">Figma plugin</a></td>
+<td valign="top"><b>Quality</b><br><a href="#accessibility">Accessibility</a><br><a href="#performance-and-size">Performance</a><br><a href="#versions-and-upgrading">Versions</a></td>
+<td valign="top"><b>More</b><br><a href="#documentation">Docs</a><br><a href="#contributing">Contributing</a><br><a href="#license">License</a><br><a href="#reference">Reference</a></td>
+</tr>
+</table>
 
 ## What's inside
 
@@ -145,6 +182,9 @@ More: [docs/core.md](./docs/core.md).
 
 Each adapter is its own entry point and cleans up on unmount.
 
+<details>
+<summary><b>React</b></summary>
+
 ```jsx
 // React
 import React from 'react';
@@ -157,6 +197,11 @@ export function Card() {
 }
 ```
 
+</details>
+
+<details>
+<summary><b>Vue 3</b></summary>
+
 ```vue
 <!-- Vue 3 -->
 <script setup>
@@ -168,6 +213,11 @@ const { animateRef } = useScrollAnimate({ animation: 'zoom-in' });
 <template><div ref="animateRef">Hello</div></template>
 ```
 
+</details>
+
+<details>
+<summary><b>Svelte 3–5</b></summary>
+
 ```svelte
 <!-- Svelte 3–5 -->
 <script>
@@ -176,12 +226,22 @@ const { animateRef } = useScrollAnimate({ animation: 'zoom-in' });
 <div use:scrollAnimate={{ animation: 'flip-up' }}>Hello</div>
 ```
 
+</details>
+
+<details>
+<summary><b>Solid</b></summary>
+
 ```jsx
 // Solid
 import { scrollAnimate } from 'motionary/solid';
 scrollAnimate; // keeps the directive import (TypeScript)
 export const Card = () => <div use:scrollAnimate={{ animation: 'blur-in-up' }}>Hello</div>;
 ```
+
+</details>
+
+<details>
+<summary><b>Angular (standalone)</b></summary>
 
 ```ts
 // Angular (standalone): the <mo-*> elements (and the legacy <usa-*> names)
@@ -193,6 +253,8 @@ import { provideUsa, usaDetail } from 'motionary/angular';
   template: `<mo-checkbox label="Motion" [checked]="on" [usaOn]="{ change: onChange }"></mo-checkbox>` })
 export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetail(e).checked); }
 ```
+
+</details>
 
 Element wrappers live in `motionary/components/react` · `vue` · `svelte` · `solid`. SSR, Next.js, Nuxt and SvelteKit:
 [docs/frameworks-ssr.md](./docs/frameworks-ssr.md) (React 19 + SSR: bind `usa:*` events with a ref and `bindUsa`, because
@@ -267,42 +329,55 @@ shows a **Requires:** badge and the [Reference](#reference) lists them.
 
 ### Collections
 
-Recent releases add widgets in themed sets. Each set has a lab page and an API page, and since 17.12 the [home page](https://harrisoncn.github.io/Motionary/showcase/#collections) shows every set running in one tabbed Collections section:
+Recent releases add widgets in themed sets. Each set has a demo page and a docs page, and the
+[home page](https://harrisoncn.github.io/Motionary/showcase/#collections) runs every set in one tabbed Collections section.
+Every set is keyboard and screen-reader ready and calm under reduced motion.
 
-| Collection | What is in it | Lab · Docs |
+| Collection | What you can play with | Links |
 |---|---|---|
-| Everyday machines (17.32) | 12 machines met every day, each a real control: a pocket calculator that works from the computer keyboard, a take-a-number dispenser with its now-serving sign, a scoreboard with flip-card digits, a stopwatch with laps, an elevator panel whose car schedules its stops like a real lift, a vending machine that takes coins and gives exact change, a crossing light with a walk countdown, a round thermostat whose room drifts toward the target, noughts and crosses against a computer that never loses, a peg board, a drum pad and a music box you can write tunes for (both with optional synthesized sound). Original designs, keyboard and screen-reader ready, no travel or flips under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [Docs](./docs/everyday-machines-17-32.md) |
-| Workbench (17.31) | 12 tools and instruments from a workbench, each a real control: a piano keyboard you can play from the computer keyboard (with an optional soft tone), an abacus and a combination lock that are number inputs, a pan balance with a mystery weight to find, a gear train that turns by its ratios and coasts after a flick, a bank of DIP switches read in binary, hex and decimal, a sliding tile puzzle that can always be solved, a protractor, a zip that opens onto its content, a bookshelf whose spines come from their titles, a chess clock with increments and a spirit level that can follow the phone's tilt. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [Docs](./docs/workbench-17-31.md) |
-| Press actions (17.30) | 40 pieces of press feedback in `motionary/fx/actions`, each a metaphor for what the press did: a copy lifts off (copied), the element sinks into a slot (archived), the icon flies off like a paper plane (sent), a latch drops shut (locked), sound arcs and a slash (muted), a bell swings with a badge, a stamp comes down, a ticket stub tears, a switch knob travels with a FLIP stretch, a list re-sorts, plus hold-to-confirm, swipe-to-dismiss and pull-and-spring-back. Mouse, pen, touch, Enter and Space; no hover needed; all CSS (Web Animations), labelled per effect; a dim instead of motion under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [Docs](./docs/press-actions-17-30.md) |
-| Narrative & light (17.29) | 41 scroll presets for telling a story down a page, in `motionary/scroll-presets/narrative`: text that lights up word by word, rises out of line masks or counts up, grids that fill by column, row or diagonal, a vertical scroll that pans a row sideways, SVG charts whose bars, donuts and points build with the scroll, 3D page turns and card rings, and pictures that assemble from a mosaic. Plus 16 background effects in `motionary/fx/aura` that are all real WebGL2 shaders (plasma, water ripples, open sea, clouds, nebula, ray-marched hills and more), each with a labelled CSS fallback, and the presets in Alpine and Stimulus. Bidirectional, never take over scrolling, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/narrative-light.html) · [Docs](./docs/narrative-light-17-29.md) |
-| Shape & studio (17.28) | 6 widgets for shape and creative tools: continuous-curvature corners (`mo-squircle`, a real path that also clips pictures, with auto and nested radii), a gradient editor that mixes added stops in OKLab and lets you tear a stop off, a tone curve applied as a real SVG lookup-table filter, a mixing desk with hardware-feel faders, metered levels and scene recall, a photographer's contact sheet with a sprung loupe, and a storyboard that plays as an animatic. The release also adds the field effects pack `motionary/fx/field` (marbling on canvas, caustics as a WebGL2 shader, four CSS effects), 12 scroll-linked presets in `motionary/scroll-presets` and their bindings for React, Vue, Svelte, Solid and Lit. Original designs, keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/shape-studio.html) · [Docs](./docs/shape-studio-17-28.md) |
-| Spatial & material (17.27) | 13 widgets about touch and material: chips that pull together like magnets, a pinch-and-pan stage, a jelly panel that stretches and wobbles back, a draggable drop of liquid glass, a thin-film pearl surface and a product viewer with real materials (WebGL through the `spatial-instruments` runtime, CSS without it), plus product UI for AI and media tools: a voice orb, a streaming answer panel, a generation queue, a node editor, a clip trimmer, a selection toolbar and a record player you can scratch. Original designs, every word replaceable for another language, keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/spatial-material.html) · [Docs](./docs/spatial-material-17-27.md) |
-| Retro gadgets (17.26) | 8 gadgets from around the house, each a real control: a rotary phone dial that types a number, a cassette whose reels wind as it plays (it can drive an `<audio>`), an instant camera whose print develops, a radio dial that snaps onto stations, glowing nixie digits or a nixie clock, a metronome with a sliding weight, an embossing label maker and a tape measure that snaps back. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/retro-gadgets.html) · [Docs](./docs/retro-gadgets-17-26.md) |
-| Desk toys (17.25) | 8 small things to fiddle with between tasks: a Newton's cradle that knocks back and forth, a snow globe you shake, a rubber stamp that leaves crooked inked marks, an hourglass timer, 3D dice with a read-out total, a fortune cookie that cracks open, a zen sand tray you rake and a tear-off pad. Original designs, keyboard and screen-reader ready, settled at once under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [Docs](./docs/desk-toys-17-25.md) |
-| Toy motion after yuidot.net (17.24) | 8 toy-like widgets made after the interactions on yui.'s portfolio site yuidot.net, each crediting it: a buddy that talks when you tap it, one that peeks over a card, bubbles that pop, a card whose corner peels back, icon tiles tossed into a box, a mochi that charges and jumps, a title with an outline twin and eyes that follow the pointer. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [Docs](./docs/toy-motion-17-24.md) |
-| More UI Moments by Guanmo (17.23) | 8 more widgets rebuilt from 观默 (@guanmo_ai)'s UI Moments gallery on X, each crediting it: a string you pluck, two drops that merge, a jelly cube that wobbles, a voice-note waveform you scrub, a zoom slider whose ticks rise like a dock, a send button whose paper plane takes off, a bell toggle that rings and a select-all checkbox whose bar bends into a tick. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/guanmo-more.html) · [Docs](./docs/ui-moments-17-23.md) |
-| UI Moments by Guanmo (17.22) | 8 widgets rebuilt from 观默 (@guanmo_ai)'s UI Moments gallery on X, each crediting it: a switch that fills with ink, a toggle whose petals bloom, a rocker power switch, tabs that turn like book pages, a progress flask of sloshing water, a rating built as a cairn of stones, a button whose dominoes topple and stand back up, and a coin you toss. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/guanmo.html) · [Docs](./docs/ui-moments-17-22.md) |
-| Inspired on 𝕏 (17.21) | 6 widgets rebuilt from interaction ideas posted on X, each crediting its post: an image or lit sphere printed in ASCII line by line, a gradient dithered into chunky pixels, a dark tab bar lit by a flashlight that follows the pointer, an assistant edge glow that breathes with the mic level, a floating contents island that grows into the table of contents, and scroll dots that stretch with the scroll. Original implementations; keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [Docs](./docs/inspired-parts-17-21.md) |
-| Force fields (17.21) | 1 widget, a grid of icons that flee the pointer and burst outward from a tap, each pulled back home by its own damped spring; its links and buttons stay clickable, Enter or Space scatters it from the centre. Still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/force.html) · [Docs](./docs/force-parts-17-21.md) |
-| Snap & swing (17.20) | 6 widgets you can fling, spin and drag that snap into place or swing on real physics: a ruler that coasts under a needle, a detented dial, a grid you rearrange like a home screen, a chat head that docks to an edge or is pulled into a close target, tabs whose indicator follows the swipe and a sign that swings like a pendulum. Keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [Docs](./docs/snap-parts-17-20.md) |
-| Fling parts (17.19) | 7 widgets you can fling and that settle on a spring: a picture-in-picture window that snaps to a corner, a pill that grows into a card, press-and-hold preview, a springy scrollbar with section labels, slide to confirm, a chain that trails the pointer and a marquee you can drag and fling. Keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [Docs](./docs/fling-parts-17-19.md) |
-| Damped parts (17.18) | 6 widgets with a damped, physical slide: a collapsible panel, read-more text, a bottom sheet with snap points, a pager with rubber-band ends, an elastic scroll area and a card pile that unrolls. Plus `springExpand()` for any box or `<details>`. Keyboard and screen-reader ready, still under reduced motion | [Demo](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [Docs](./docs/damped-motion-17-18.md) |
-| Spring parts (17.17) | 10 widgets on the spring core: a like button that bursts, a star rating, a copy button, a tag input, one-time-code boxes, a drag-and-keyboard reorder list, a swipe row with actions, a toast pile, an accordion and a rolling counter. Interruptible, keyboard and screen-reader ready, still under reduced motion; styled by the [2040 looks](#looks) | [Demo](https://harrisoncn.github.io/Motionary/showcase/springs.html) · [Docs](./docs/spring-parts-17-17.md) |
-| Micro-interactions (17.16) | 8 widgets on a new spring core: an exact spring solver with 16 tuned springs and 7 feels, `micro()` for press, hover, lift, magnetic, tilt, glow, squish, drag with inertia and focus on any element, feedback impulses (shake, nod, pop …), and spring controls (switch, checkbox, input, state button, slider, segmented control, stepper). Interruptible, velocity-aware and still under reduced motion; styled by the [2040 looks](#looks) | [Lab](https://harrisoncn.github.io/Motionary/showcase/micro.html) · [Docs](./docs/micro-17-16.md) |
-| Toolkit: UI Parts & Charts (17.15) | 12 widgets: everyday UI parts (radial menu, hover card, toggle group, time picker, colour swatches, calendar strip, comparison table) and data charts (radial bars, bar chart race, bullet chart, slope chart, dot plot). Styled by the [2040 looks](#looks) | [Lab](https://harrisoncn.github.io/Motionary/showcase/toolkit.html) · [Docs](./docs/toolkit-17-15.md) |
-| Icons (17.14–17.17) | 753 icons: original line icons in 34 categories (arrows, interface, media, files, communication, devices, weather, commerce, editor, maps and travel, people, nature, shapes, time, plus development, security, health, food and drink, household, sports, education, finance, charts and data, and tools from 17.15, and animals, music, games, transport, office, science, buildings, celebration, clothing and gestures from 17.17), drawn on one 24px grid in the text colour. `mo-icon` plays one of 12 motions (spin, pulse, beat, bounce, wiggle, shake, ring, float, flip, draw, pop, blink) on loop, hover, click or view; `mo-icon-picker` searches them in English or Chinese and copies a name, tag or SVG | [Lab](https://harrisoncn.github.io/Motionary/showcase/icons.html) · [Docs](./docs/icons-17-14.md) |
-| Studio: Collaboration, Charts & Playful Motion (17.13) | 20 widgets: collaboration and input (product tour, signature pad, wheel picker, mention input, emoji picker, comment thread, diff viewer), data charts (line, funnel, treemap, Gantt, waffle) and playful motion (split-flap, scratch card, page flip, circular text, pixel transition, magnet lines, text pressure, shuffle grid). Styled by the [2040 looks](#looks) | [Lab](https://harrisoncn.github.io/Motionary/showcase/studio.html) · [Docs](./docs/studio-17-13.md) |
-| Parts & Home Collections (17.12) | 18 widgets: UI parts (progress tabs, code tabs, helpful vote, share button, inline edit, tag cloud), data and interaction (heatmap, donut chart, sortable list, zoom lens, rating bars, checklist) and motion surfaces (meteors, connect beam, retro grid, orbit rings, letter swap, ripple grid) | [Lab](https://harrisoncn.github.io/Motionary/showcase/parts.html) · [Docs](./docs/parts-17-12.md) |
-| Blocks, Parts & Depth (17.11) | 20 widgets: page blocks (search bar, subscribe, download button, reveal footer, shape divider), interface parts (virtual list, infinite scroll, context menu, split pane, desktop windows, morph card) and depth surfaces (scroll zoom, image tunnel, orbit gallery, border beam). Styled by the [2040 looks](#looks) | [Lab](https://harrisoncn.github.io/Motionary/showcase/blocks.html) · [Docs](./docs/blocks-17-11.md) |
-| UI, Components & Motion (17.10) | 21 widgets: page blocks (sidebar, scrollspy, pricing, bento, sticky CTA), data and media (lightbox, data table, JSON viewer, hotspots) and motion surfaces (horizontal scroll, image trail, liquid glass, path motion) | [Lab](https://harrisoncn.github.io/Motionary/showcase/kit.html) · [Docs](./docs/kit-17-10.md) |
-| Moments & Tactile (17.9) | 34 widgets: micro-interactions, squishy tactile controls, pure-CSS loaders, form moments (chip input, plan picker, elastic slider, strength meter) | [Lab](https://harrisoncn.github.io/Motionary/showcase/moments.html) · [Docs](./docs/moments-tactile.md) |
-| Spatial Instruments (17.8) | 3 drag-to-explore 3D cards and 3 effects, on an opt-in Three.js renderer | [Lab](https://harrisoncn.github.io/Motionary/showcase/instruments.html) · [Docs](./docs/runtime/spatial-instruments.md) |
-| Form Atelier (17.7) | 12 form widgets (select, combobox, multi-select, password, range slider, form stepper) and 4 SVG feedback effects | [Lab](https://harrisoncn.github.io/Motionary/showcase/forms.html) · [Docs](./docs/form-atelier.md) |
-| Matter & Motion (17.6) | 13 interactive fields, fluid type and curve labs, and 6 effects | [Lab](https://harrisoncn.github.io/Motionary/showcase/matter.html) · [Docs](./docs/matter-motion.md) |
-| Live activities (17.5) | 15 compact activity cards (flight status, delivery tracker, workout player) and a drifting card wall | [Lab](https://harrisoncn.github.io/Motionary/showcase/activity.html) · [Docs](./docs/live-activities.md) |
-| Luminous controls (17.4) | 6 glowing controls: day/night switch, particle icon and button, halo slider, orbit progress | [Lab](https://harrisoncn.github.io/Motionary/showcase/luminous.html) · [Docs](./docs/luminous-controls.md) |
+| **Everyday machines** <sub>17.32</sub> | 12 working machines: a calculator you type into, a lift panel that schedules its stops, a vending machine that gives exact change, a music box you write tunes for | [Demo](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [Docs](./docs/everyday-machines-17-32.md) |
+| **Workbench** <sub>17.31</sub> | 12 tools from a workbench: a playable piano, an abacus, a gear train that coasts after a flick, DIP switches read in binary, hex and decimal | [Demo](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [Docs](./docs/workbench-17-31.md) |
+| **Press actions** <sub>17.30</sub> | 40 kinds of press feedback in `motionary/fx/actions`, each a metaphor for what the press did: copied, archived, sent, locked, muted | [Demo](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [Docs](./docs/press-actions-17-30.md) |
+| **Narrative & light** <sub>17.29</sub> | 41 scroll presets for telling a story down a page (`motionary/scroll-presets/narrative`) and 16 WebGL2 background shaders in `motionary/fx/aura`, each with a CSS fallback | [Demo](https://harrisoncn.github.io/Motionary/showcase/narrative-light.html) · [Docs](./docs/narrative-light-17-29.md) |
+| **Shape & studio** <sub>17.28</sub> | Continuous-curvature corners (`mo-squircle`), an OKLab gradient editor, a tone curve, a mixing desk, a contact sheet and a storyboard | [Demo](https://harrisoncn.github.io/Motionary/showcase/shape-studio.html) · [Docs](./docs/shape-studio-17-28.md) |
+| **Spatial & material** <sub>17.27</sub> | Magnetic chips, a jelly panel, a drop of liquid glass, a product viewer with real materials, and UI for AI and media tools | [Demo](https://harrisoncn.github.io/Motionary/showcase/spatial-material.html) · [Docs](./docs/spatial-material-17-27.md) |
 
-Older widgets (file tree, download menu, film titles and more): [docs/gallery-components.md](./docs/gallery-components.md).
+<details>
+<summary><b>Earlier collections, 17.4 to 17.26</b></summary>
+
+<br>
+
+| Collection | What you can play with | Links |
+|---|---|---|
+| **Retro gadgets** <sub>17.26</sub> | A rotary dial, a cassette that can drive an `<audio>`, an instant camera, nixie digits, a metronome and a tape measure | [Demo](https://harrisoncn.github.io/Motionary/showcase/retro-gadgets.html) · [Docs](./docs/retro-gadgets-17-26.md) |
+| **Desk toys** <sub>17.25</sub> | A Newton's cradle, a snow globe you shake, 3D dice, an hourglass, a zen sand tray and a tear-off pad | [Demo](https://harrisoncn.github.io/Motionary/showcase/desk-toys.html) · [Docs](./docs/desk-toys-17-25.md) |
+| **Toy motion after yuidot.net** <sub>17.24</sub> | 8 toy-like widgets made after yui.'s portfolio site, each crediting it: a talking buddy, bubbles that pop, a mochi that jumps | [Demo](https://harrisoncn.github.io/Motionary/showcase/yuidot.html) · [Docs](./docs/toy-motion-17-24.md) |
+| **More UI Moments by Guanmo** <sub>17.23</sub> | 8 more widgets rebuilt from 观默 (@guanmo_ai)'s UI Moments gallery, each crediting it: a string you pluck, drops that merge | [Demo](https://harrisoncn.github.io/Motionary/showcase/guanmo-more.html) · [Docs](./docs/ui-moments-17-23.md) |
+| **UI Moments by Guanmo** <sub>17.22</sub> | 8 widgets rebuilt from the same gallery: an ink switch, tabs that turn like pages, a cairn rating, a coin you toss | [Demo](https://harrisoncn.github.io/Motionary/showcase/guanmo.html) · [Docs](./docs/ui-moments-17-22.md) |
+| **Inspired on 𝕏** <sub>17.21</sub> | 6 widgets rebuilt from ideas posted on X, each crediting its post: ASCII printing, dithered pixels, a flashlight tab bar | [Demo](https://harrisoncn.github.io/Motionary/showcase/inspired.html) · [Docs](./docs/inspired-parts-17-21.md) |
+| **Force fields** <sub>17.21</sub> | A grid of icons that flee the pointer and spring back home | [Demo](https://harrisoncn.github.io/Motionary/showcase/force.html) · [Docs](./docs/force-parts-17-21.md) |
+| **Snap & swing** <sub>17.20</sub> | Things you fling, spin and drag that snap into place: a coasting ruler, a detented dial, a swinging sign | [Demo](https://harrisoncn.github.io/Motionary/showcase/snap.html) · [Docs](./docs/snap-parts-17-20.md) |
+| **Fling parts** <sub>17.19</sub> | A picture-in-picture window that snaps to a corner, slide to confirm, a marquee you can fling | [Demo](https://harrisoncn.github.io/Motionary/showcase/fling.html) · [Docs](./docs/fling-parts-17-19.md) |
+| **Damped parts** <sub>17.18</sub> | Damped, physical slides: a bottom sheet with snap points, a pager with rubber-band ends, `springExpand()` | [Demo](https://harrisoncn.github.io/Motionary/showcase/damped.html) · [Docs](./docs/damped-motion-17-18.md) |
+| **Spring parts** <sub>17.17</sub> | 10 widgets on the spring core: a bursting like button, a reorder list, a toast pile, a rolling counter | [Demo](https://harrisoncn.github.io/Motionary/showcase/springs.html) · [Docs](./docs/spring-parts-17-17.md) |
+| **Micro-interactions** <sub>17.16</sub> | The spring core: 16 tuned springs, 7 feels and `micro()` for press, hover, lift, magnetic and tilt on any element | [Lab](https://harrisoncn.github.io/Motionary/showcase/micro.html) · [Docs](./docs/micro-17-16.md) |
+| **Toolkit: UI Parts & Charts** <sub>17.15</sub> | Everyday UI parts (radial menu, time picker, calendar strip) and charts (bar chart race, slope chart) | [Lab](https://harrisoncn.github.io/Motionary/showcase/toolkit.html) · [Docs](./docs/toolkit-17-15.md) |
+| **Icons** <sub>17.14–17.17</sub> | 753 original line icons in 34 categories on one 24px grid, 12 icon motions and a picker that searches in English or Chinese | [Lab](https://harrisoncn.github.io/Motionary/showcase/icons.html) · [Docs](./docs/icons-17-14.md) |
+| **Studio** <sub>17.13</sub> | Collaboration and input, data charts and playful motion: signature pad, Gantt, split-flap, scratch card | [Lab](https://harrisoncn.github.io/Motionary/showcase/studio.html) · [Docs](./docs/studio-17-13.md) |
+| **Parts & Home Collections** <sub>17.12</sub> | UI parts, data and interaction, motion surfaces: heatmap, donut chart, meteors, orbit rings | [Lab](https://harrisoncn.github.io/Motionary/showcase/parts.html) · [Docs](./docs/parts-17-12.md) |
+| **Blocks, Parts & Depth** <sub>17.11</sub> | Page blocks, interface parts and depth surfaces: virtual list, desktop windows, image tunnel, border beam | [Lab](https://harrisoncn.github.io/Motionary/showcase/blocks.html) · [Docs](./docs/blocks-17-11.md) |
+| **UI, Components & Motion** <sub>17.10</sub> | Sidebar, pricing, bento, lightbox, data table, liquid glass, path motion | [Lab](https://harrisoncn.github.io/Motionary/showcase/kit.html) · [Docs](./docs/kit-17-10.md) |
+| **Moments & Tactile** <sub>17.9</sub> | 34 micro-interactions, squishy controls, pure-CSS loaders and form moments | [Lab](https://harrisoncn.github.io/Motionary/showcase/moments.html) · [Docs](./docs/moments-tactile.md) |
+| **Spatial Instruments** <sub>17.8</sub> | Drag-to-explore 3D cards and effects on an opt-in Three.js renderer | [Lab](https://harrisoncn.github.io/Motionary/showcase/instruments.html) · [Docs](./docs/runtime/spatial-instruments.md) |
+| **Form Atelier** <sub>17.7</sub> | 12 form widgets and 4 SVG feedback effects | [Lab](https://harrisoncn.github.io/Motionary/showcase/forms.html) · [Docs](./docs/form-atelier.md) |
+| **Matter & Motion** <sub>17.6</sub> | 13 interactive fields, fluid type and curve labs | [Lab](https://harrisoncn.github.io/Motionary/showcase/matter.html) · [Docs](./docs/matter-motion.md) |
+| **Live activities** <sub>17.5</sub> | 15 compact activity cards (flight status, delivery tracker, workout player) | [Lab](https://harrisoncn.github.io/Motionary/showcase/activity.html) · [Docs](./docs/live-activities.md) |
+| **Luminous controls** <sub>17.4</sub> | 6 glowing controls: day/night switch, halo slider, orbit progress | [Lab](https://harrisoncn.github.io/Motionary/showcase/luminous.html) · [Docs](./docs/luminous-controls.md) |
+
+The sets from 17.11, 17.13 and 17.15 to 17.17 wear the [2040 looks](#looks). Older widgets (file tree, download menu, film titles
+and more): [docs/gallery-components.md](./docs/gallery-components.md).
+
+</details>
 
 ## Style variants
 
@@ -364,16 +439,16 @@ A component that needs a missing module throws a clear error that names the inst
 
 ## AI workflow
 
-**Copy as AI prompt.** The Animation Store's effect detail, the timeline playground and the component playground each
-have a **Copy as AI prompt** button. It copies the code with every value you tuned, ready to paste into a coding assistant.
+Four ways to let an assistant write Motionary code that works the first time:
 
-**Agent Skill.** [`skills/motionary/SKILL.md`](./skills/motionary/SKILL.md) teaches Claude Code, Codex and other agents
-that read Agent Skills how to install, register and pick Motionary components, and which rules to keep. Add it with
-`npx skills add HarrisonCN/Motionary`, or copy the folder into `.claude/skills/`.
+| | What it does |
+|---|---|
+| **Copy as AI prompt** | The Animation Store's effect detail, the timeline playground and the component playground each have this button. It copies the code with every value you tuned, ready to paste into a coding assistant. |
+| **Agent Skill** | [`skills/motionary/SKILL.md`](./skills/motionary/SKILL.md) teaches Claude Code, Codex and other agents that read Agent Skills how to install, register and pick components. Add it with `npx skills add HarrisonCN/Motionary`, or copy the folder into `.claude/skills/`. |
+| **MCP server** | `motionary-mcp` is a read-only [Model Context Protocol](https://modelcontextprotocol.io) server. Claude, Cursor, VS Code, Windsurf, Zed and other MCP clients look up the catalog and get snippets that already install, import and register every prerequisite in the right order. |
+| **Motion from text** | `motionary/tooling/ai` turns "fade the cards up slowly, one after another" into an effect, keyframes, CSS and matching components, with a local, deterministic parser (English and Chinese). |
 
-**MCP server.** `motionary-mcp` is a read-only [Model Context Protocol](https://modelcontextprotocol.io) server. Claude,
-Cursor, VS Code, Windsurf, Zed and other MCP clients can look up the component catalog and get snippets that already
-install, import and register every prerequisite in the right order.
+**MCP setup**
 
 ```json
 { "mcpServers": { "motionary": { "command": "npx", "args": ["-y", "-p", "motionary", "motionary-mcp"] } } }
@@ -388,16 +463,16 @@ Claude Code: `claude mcp add motionary -- npx -y -p motionary motionary-mcp`.
 - Answers match the version installed in your project; `check_compat` lists what that version is missing or does differently.
 - Full guide: [docs/mcp.md](./docs/mcp.md).
 
-**Motion from text.** `motionary/tooling/ai` turns a description like "fade the cards up slowly, one after another" into
-an effect, keyframes, CSS and matching components. The default parser is local and deterministic (English and Chinese).
-To use your own LLM, pass a provider to `suggestMotion()`. Motionary bundles no vendor SDK and makes no network request
-unless you pass one. Answers are checked against a JSON Schema, and the local result is used if they fail.
+**Motion from text**
 
 ```ts
 import { suggestMotion } from 'motionary/tooling/ai';
 const { intent, source } = await suggestMotion('cards cascade in like falling dominoes', { provider }); // provider is optional
 el.animate(intent.keyframes, intent.options);
 ```
+
+To use your own LLM, pass a provider to `suggestMotion()`. Motionary bundles no vendor SDK and makes no network request
+unless you pass one. Answers are checked against a JSON Schema, and the local result is used if they fail.
 
 More: [AGENTS.md](./AGENTS.md) · [docs/ai-provider.md](./docs/ai-provider.md) · [prompt guide](./docs/ai-prompt-guide.md) ·
 the site serves [`components.json`](https://harrisoncn.github.io/Motionary/components.json) and
