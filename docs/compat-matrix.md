@@ -2,7 +2,7 @@
 
 > Generated from `showcase/catalog/prereqs.js` by `scripts/gen-runtime-docs.mjs` — the same data as each module page in [docs/runtime/](runtime/); every ✅ row is covered by the module tests and sample files. Edit the data, not this page.
 
-From 11.0 this matrix is part of the stable API: a ✅ row is not removed or downgraded before 12.0; minors may only add rows or turn ◐ / ✕ into ✅. Totals: **150** ✅ · **16** ◐ · **25** ✕ across 25 modules.
+From 11.0 this matrix is part of the stable API: a ✅ row is not removed or downgraded before 12.0; minors may only add rows or turn ◐ / ✕ into ✅. Totals: **157** ✅ · **17** ◐ · **25** ✕ across 26 modules.
 
 | Module | Import | ✅ | ◐ | ✕ |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ From 11.0 this matrix is part of the stable API: a ✅ row is not removed or dow
 | [Drag, inertia and snap points](runtime/drag-snap.md) | `motionary/runtime/drag-snap` | 6 | 1 | 1 |
 | [glTF animation, skinning and morph targets](runtime/gltf-anim.md) | `motionary/runtime/gltf-anim` | 7 | 0 | 1 |
 | [dotLottie themes + state machines](runtime/lottie-state.md) | `motionary/runtime/lottie-state` | 7 | 0 | 1 |
+| [One shared breath (17.33, Life & breath)](runtime/breath.md) | `motionary/runtime/breath` | 7 | 1 | 0 |
 | [glTF decoder hooks (Draco, KTX2)](runtime/gltf-decoders.md) | `motionary/runtime/gltf-decoders` | 4 | 1 | 1 |
 | [Official Draco decoder (Google)](runtime/draco3d.md) | `draco3d` | 1 | 0 | 1 |
 | [Official Basis Universal transcoder (Binomial)](runtime/basis-transcoder.md) | `basis_transcoder.js` | 1 | 0 | 1 |
@@ -322,6 +323,19 @@ From 11.0 this matrix is part of the stable API: a ✅ row is not removed or dow
 | actions: Fire, Set*, Toggle, Increment, Decrement, Reset, SetTheme, SetFrame, SetProgress, FireCustomEvent | ✅ yes |  |
 | OpenUrl, blend / tweened transitions, pointer position inputs | ✕ no | OpenUrl is refused on purpose (a file must not navigate the page); listed by inspectStateMachine() |
 | SSR / workers | ✅ yes | pure data + logic |
+
+## One shared breath (17.33, Life & breath) — `motionary/runtime/breath`
+
+| Feature | Supported | Notes |
+|---|---|---|
+| one page-wide breath shared by every copy of the runtime | ✅ yes | getBreath(); createBreath() for a separate one |
+| CSS loops in phase without per-frame writes | ✅ yes | align(el) sets --mo-breath-period and a negative --mo-breath-delay once |
+| script loops: phase, value and depth every frame | ✅ yes | subscribe(); the ticker sleeps when nobody listens |
+| one element breathes at a time | ✅ yes | focus(el) / breathes(el) |
+| rest after 45 s, sleep after 3 min, wake on input, sleep when hidden | ✅ yes | configure({ rest: false }) keeps it awake |
+| state on <html data-mo-breath> | ✅ yes | wake · rest · sleep · still |
+| prefers-reduced-motion | ✅ yes | state still, depth 0 |
+| SSR / workers | ◐ partial | the maths (breathCurve, breathPhase, restLevel, alignDelay, organicJitter, breathScale) is pure |
 
 ## glTF decoder hooks (Draco, KTX2) — `motionary/runtime/gltf-decoders`
 

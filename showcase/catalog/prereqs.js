@@ -15,7 +15,7 @@ const camel = (id) => id.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 
 /** A `motionary/runtime/<id>` module entry. */
 /** 11.4: runtime tier of every prerequisite (same table as RUNTIME_TIERS in src/runtime/registry.ts; a test keeps them equal). */
-export const PREREQ_TIERS = { 'core': 'basic', 'scroll': 'basic', 'text': 'basic', 'format-css': 'basic', 'format-motion': 'basic', 'smooth': 'standard', 'drag-snap': 'standard', 'format-svg': 'standard', 'format-sprite': 'standard', 'format-gif': 'standard', 'format-apng': 'standard', 'format-webp': 'standard', 'vector': 'standard', 'lottie-state': 'standard', 'rive': 'standard', 'gl': 'advanced', 'spatial-instruments': 'advanced', 'format-gltf': 'advanced', 'format-obj': 'advanced', 'gltf-anim': 'advanced', 'gltf-decoders': 'advanced', 'basis-transcoder': 'advanced', 'draco3d': 'advanced', 'physics': 'advanced', 'format-scene': 'advanced' };
+export const PREREQ_TIERS = { 'core': 'basic', 'scroll': 'basic', 'text': 'basic', 'format-css': 'basic', 'format-motion': 'basic', 'breath': 'basic', 'smooth': 'standard', 'drag-snap': 'standard', 'format-svg': 'standard', 'format-sprite': 'standard', 'format-gif': 'standard', 'format-apng': 'standard', 'format-webp': 'standard', 'vector': 'standard', 'lottie-state': 'standard', 'rive': 'standard', 'gl': 'advanced', 'spatial-instruments': 'advanced', 'format-gltf': 'advanced', 'format-obj': 'advanced', 'gltf-anim': 'advanced', 'gltf-decoders': 'advanced', 'basis-transcoder': 'advanced', 'draco3d': 'advanced', 'physics': 'advanced', 'format-scene': 'advanced' };
 const TIER_ORDER = ['basic', 'standard', 'advanced'];
 /** The tier a component pays for: the highest tier among its prerequisites (basic for none). */
 export const tierFor = (ids = []) => TIER_ORDER[Math.max(0, ...ids.map((id) => TIER_ORDER.indexOf(PREREQ_TIERS[id] || 'basic')))];
@@ -362,6 +362,19 @@ export const PREREQS = {
       ['SSR / workers', 'yes', 'pure data + logic'],
     ],
     "import { use } from 'motionary/runtime';\nimport { vector, loadLottie } from 'motionary/runtime/vector';\nimport { lottieState, applyTheme, createStateMachine } from 'motionary/runtime/lottie-state';\nuse(vector, lottieState);\nconst { animation, dotLottie } = await loadLottie('/anim/button.lottie');\nconst themed = applyTheme(animation, dotLottie.themes.dark);\nconst sm = createStateMachine(dotLottie.stateMachines.toggle, { onState: (s) => console.log(s.name) });\nsm.fire('tap');"),
+  breath: R('breath', 'One shared breath (17.33, Life & breath)', 'One slow breath for the whole page (5.5 s: a soft 40 % inhale, a 60 % exhale with a long tail) that every idle loop can follow: CSS loops line up once through a negative animation-delay, script loops read the phase from the shared ticker. One element breathes at a time; after 45 s without input the breath gets shallower, after 3 minutes it sleeps until the next input, a hidden tab sleeps at once, and reduced motion keeps everything still. Opt-in in 17.33; 18.0 turns it on for the built-in loops.', 2560,
+    ['breath', 'createBreath', 'getBreath', 'breathCurve', 'breathPhase', 'restLevel', 'alignDelay', 'organicJitter', 'breathScale', 'BREATH_DEFAULTS'],
+    [
+      ['one page-wide breath shared by every copy of the runtime', 'yes', 'getBreath(); createBreath() for a separate one'],
+      ['CSS loops in phase without per-frame writes', 'yes', 'align(el) sets --mo-breath-period and a negative --mo-breath-delay once'],
+      ['script loops: phase, value and depth every frame', 'yes', 'subscribe(); the ticker sleeps when nobody listens'],
+      ['one element breathes at a time', 'yes', 'focus(el) / breathes(el)'],
+      ['rest after 45 s, sleep after 3 min, wake on input, sleep when hidden', 'yes', 'configure({ rest: false }) keeps it awake'],
+      ['state on <html data-mo-breath>', 'yes', 'wake · rest · sleep · still'],
+      ['prefers-reduced-motion', 'yes', 'state still, depth 0'],
+      ['SSR / workers', 'partial', 'the maths (breathCurve, breathPhase, restLevel, alignDelay, organicJitter, breathScale) is pure'],
+    ],
+    "import { use } from 'motionary/runtime';\nimport { breath, getBreath } from 'motionary/runtime/breath';\nuse(breath);\nconst b = getBreath();\nb.align(document.querySelector('.live-dot')); // CSS: animation: pulse var(--mo-breath-period) var(--mo-breath-delay) infinite;\nb.subscribe(({ value, depth }) => (orb.style.scale = String(1 + 0.012 * (value - 0.5) * depth)));"),
   'gltf-decoders': R('gltf-decoders', 'glTF decoder hooks (Draco, KTX2)', 'Lets motionary/runtime/format-gltf load KHR_draco_mesh_compression meshes and KHR_texture_basisu (KTX2) textures through the official decoders — Google draco3d and the Basis Universal transcoder — registered as lazy loaders; Motionary does not reimplement them.', 3072,
     ['gltfDecoders', 'provideGltfDecoder', 'providedDecoders', 'prepareGltf', 'decodeDraco', 'transcodeKtx2', 'DECODER_EXTENSIONS'],
     [

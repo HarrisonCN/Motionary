@@ -10,6 +10,7 @@
 //   (doctor --v15 / migrate --to 15 were removed in 17.0: npx motionary@v16-lts …)
 //   npx motionary doctor --v16 [paths…] [--json]   everything 16.0 changes: Scene v2 data, variants in meta, exportScene() without a version, MCP 2.x shapes (15.9)
 //   npx motionary migrate --to 16 [paths…] [--dry-run] [--report f] [--json]   Scene v3 preview with a per-file loss report; --write waits for 16.0 (15.9)
+//   npx motionary doctor --v18 [paths…] [--json] / migrate --to 18 [paths…] [--write]   what 18.0 ("Life & breath") changes; pin the 17 feel (17.33)
 //   npx motionary help
 // Old subpaths still work (removed in 13.0) and never warn at runtime; `doctor` is how a project finds them.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -78,6 +79,13 @@ const HELP = `motionary <command>
                              migrate --to 15 in scripts). Exit 1 when any is found — docs/deprecations-v17.md
   migrate --to 17 [paths…] [--write] [--report file] [--json]
                              16.9: rewrite motionary/scene/v3-preview → motionary/scene/v3 (.bak first)
+  doctor --v18 [paths…] [--json]
+                             17.33: everything 18.0 ("Life & breath") changes that code shows: default motion tokens,
+                             loaders without duration (they follow the page breath), staggerChildren() without variance.
+                             Exit 1 when any is found — docs/deprecations-v18.md
+  migrate --to 18 [paths…] [--write] [--report file] [--json]
+                             17.33: keep the 17 feel after 18.0 — adds data-mo-era="17" to <html> in .html pages (.bak first)
+                             and lists the rest as manual work — docs/migrating-to-v18.md
   migrate --to 16 [paths…] [--dry-run] [--report file] [--json]
                              preview Scene v2 → v3 per file (lossless? what changes, what is lost) and list manual work.
                              15.x only previews (a v3 file does not open in 15.x); 16.0 adds --write with .bak copies
@@ -399,6 +407,86 @@ export function runMigrateTo17(rest) {
   return r.problems.length ? 1 : 0;
 }
 
+// ---------------------------------------------------------------- 17.33: v18 preparation ("Life & breath")
+const V18_DOC = 'docs/deprecations-v18.md';
+const dep18 = (id, what, fix, found) => ({ id, changesIn: '18.0', what, fix, found, doc: `${V18_DOC}#${id}` });
+/** What 18.0 changes (announced in 17.33). Nothing is removed: every change has a switch that keeps the 17 behaviour. `found`: 'doctor' when `doctor --v18` lists uses, 'manual' when only a look at the page shows it. */
+export const DEPRECATIONS_V18 = [
+  dep18('motion-tokens', 'the default motion tokens: durations a little longer (fast 180, normal 360, slow 720, slower 1100, slowest 2200), easing.standard becomes the exhale curve, emphasis uses spring.alive instead of spring.bouncy; new duration.breath, easing.inhale / exhale, spring.alive', "keep the 17 values: <html data-mo-era=\"17\"> with setMotionEra('17'), or applyMotionTokens(MOTION_TOKENS_17) / motionTokenSetForEra('17'); preview 18 now with setMotionEra('18')", 'doctor'),
+  dep18('idle-sync', 'the built-in idle loops (the eight loaders: sweep-lines, triple-pulse, breath-orb, quarter-ring, six-dot-orbit, infinity-loop, three-dot-bounce, center-bars) follow the one page breath instead of their own lap when no duration is set', 'set duration="…" on the element to keep its own lap, or breath.configure({ sync: false }) for the page', 'doctor'),
+  dep18('rest-sleep', 'idle loops breathe shallower after 45 s without input and stop after 3 minutes (and at once in a hidden tab); any pointer, key, wheel or touch input wakes them', "breath.configure({ rest: false }) keeps them going; tests and screenshots that wait on a loader should send an input first or use rest: false", 'manual'),
+  dep18('stagger-variance', 'staggerChildren() varies each gap by up to ±12 % and each duration by up to ±6 % (deterministic, order unchanged)', 'pass variance: 0 to keep the exact stagger', 'doctor'),
+  dep18('press-feel', 'pressable components anticipate the press (a short sink before the release) and settle on spring.alive', 'pin <html data-mo-era="17"> for the 17 press', 'manual'),
+  dep18('one-breathes', 'at most one element breathes at rest at a time (the focused one); the others stay still until they are used', 'breathe="on" on an element keeps it breathing', 'manual'),
+];
+const FIX18 = Object.fromEntries(DEPRECATIONS_V18.map((d) => [d.id, d.fix]));
+const TOKENS18_RE = /\bMOTION_TOKENS(?:_2)?\b|\b(?:motionToken|motionVar|motionOptions|motionKeyframes|resolveSemantic)\s*\(|--usa-(?:duration|easing|spring)-/;
+const LOADER18_RE = /<(?:mo|usa)-(?:sweep-lines|triple-pulse|breath-orb|quarter-ring|six-dot-orbit|infinity-loop|three-dot-bounce|center-bars)\b([^>]*)>/;
+const STAGGER18_RE = /\bstaggerChildren\s*\(/;
+const ERA_RE = /\bdata-mo-era\s*=/;
+const SKIP18 = /\.(md|mdx|json)$|\.bak(\.\d+)?$/;
+function scanV18(f, text) {
+  const out = [];
+  text.split('\n').forEach((l, i) => {
+    const hit = (id) => out.push({ file: f, line: i + 1, id, fix: FIX18[id], text: l.trim() });
+    if (TOKENS18_RE.test(l) && !/\bMOTION_TOKENS_(?:17|18|2_18)\b|\bsetMotionEra\s*\(|\bmotionTokenSetForEra\s*\(/.test(l)) hit('motion-tokens');
+    const m = LOADER18_RE.exec(l);
+    if (m && !/\bduration\s*=/.test(m[1])) hit('idle-sync');
+    if (STAGGER18_RE.test(l) && !/\bvariance\b/.test(l)) hit('stagger-variance');
+  });
+  return out;
+}
+/** `doctor --v18` (17.33): every use of what 18.0 changes → [{ file, line, id, fix, text }], grouped by id (DEPRECATIONS_V18 order), then file / line. Docs (.md / .mdx) and JSON are skipped. */
+export function doctorV18(paths) {
+  const found = [];
+  for (const f of v15Files(paths)) if (!SKIP18.test(f)) found.push(...scanV18(f, readFileSync(f, 'utf8')));
+  const ord = (x) => DEPRECATIONS_V18.findIndex((d) => d.id === x.id);
+  return found.sort((a, b) => ord(a) - ord(b) || (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
+}
+/**
+ * `migrate --to 18` (17.33): pins the 17 feel — adds data-mo-era="17" to the <html> tag of every .html page that has
+ * none, so upgrading to 18.0 changes nothing until you remove it (one page at a time, at your pace). Everything
+ * doctor --v18 finds in code is listed as manual work. A dry run unless `write` (`.bak` first, never overwriting a backup).
+ * Returns { format: 'motionary-migrate-report', version: 1, to: '18', write, files, manual, problems }.
+ */
+export function migrateTo18(paths, opts = {}) {
+  const write = !!opts.write;
+  const files = [], manual = [], problems = [];
+  for (const f of v15Files(paths)) {
+    if (SKIP18.test(f)) continue;
+    let text;
+    try { text = readFileSync(f, 'utf8'); } catch (e) { problems.push({ file: f, reason: e.message }); continue; }
+    if (/\.html?$/.test(f) && /<html\b/i.test(text)) {
+      const tag = /<html\b[^>]*>/i.exec(text);
+      if (tag && !ERA_RE.test(tag[0])) {
+        const next = text.replace(/<html\b/i, (m) => `${m} data-mo-era="17"`);
+        const e = { file: f, id: 'pin-era-17', changed: true, rewrites: 1 };
+        if (write) { const b = backupPath(f); writeFileSync(b, text); writeFileSync(f, next); e.backup = b; }
+        files.push(e);
+      }
+    }
+    for (const h of scanV18(f, text)) manual.push({ file: f, line: h.line, id: h.id, reason: h.fix });
+  }
+  const report = { format: 'motionary-migrate-report', version: 1, to: '18', write, files, manual, problems };
+  if (opts.report) writeFileSync(opts.report, JSON.stringify(report, null, 2) + '\n');
+  return report;
+}
+/** `motionary migrate --to 18 [paths…] [--write] [--report file] [--json]`. */
+export function runMigrateTo18(rest) {
+  const VAL = new Set(['--to', '--report']);
+  const paths = rest.filter((a, i) => !a.startsWith('--') && !VAL.has(rest[i - 1]));
+  for (const p of paths) if (!existsSync(p)) { console.error(`motionary migrate --to 18: ${p} not found`); return 2; }
+  const write = rest.includes('--write');
+  const r = migrateTo18(paths, { write, report: flag(rest, 'report') });
+  if (rest.includes('--json')) console.log(JSON.stringify(r, null, 2));
+  else {
+    for (const x of r.files) console.log(`${x.file}  <html> + data-mo-era="17" (keeps the 17 feel after 18.0)${write ? `  (backup ${x.backup})` : '  will change'}`);
+    for (const m of r.manual) console.log(`${m.file}:${m.line}  manual  ${m.id}  ${m.reason}`);
+    console.log(`\nmotionary migrate --to 18: ${r.files.length} page(s) ${write ? 'pinned to the 17 feel' : 'to pin to the 17 feel (dry run — add --write; backups are written first)'}, ${r.manual.length} manual item(s). See ${V18_DOC} and docs/migrating-to-v18.md.`);
+  }
+  return r.problems.length ? 1 : 0;
+}
+
 /** `motionary tokens …` (14.1): `T` = the motion-tokens module (dist/components/motion-tokens.cjs). Returns the exit code. */
 export function runTokens(rest, T) {
   const USAGE = 'usage: motionary tokens <import-figma <file> | export-figma [tokens.json] | validate <file> | css [tokens.json]> [--out file] [--css] [--collection name] [--modes a,b]';
@@ -476,10 +564,11 @@ export function main(argv, env = {}) {
   if (cmd === 'tokens') return runTokens(rest, env.motionTokens || createRequire(import.meta.url)('../dist/components/motion-tokens.cjs'));
   if (cmd === 'migrate' && rest.includes('--to')) {
     const to = flag(rest, 'to');
+    if (to === '18') return runMigrateTo18(rest);
     if (to === '17') return runMigrateTo17(rest);
     if (to === '16') return runMigrateTo16(rest, env);
     if (to === '15') { console.error(removed17('migrate --to 15')); return 2; }
-    console.error('usage: motionary migrate --to 16|17 [paths…] [--write] [--report file] [--json]');
+    console.error('usage: motionary migrate --to 16|17|18 [paths…] [--write] [--report file] [--json]');
     return 2;
   }
   if (cmd === 'migrate' && rest.includes('--code')) return runMigrateCode(rest.filter((a) => a !== '--code'));
@@ -508,6 +597,16 @@ export function main(argv, env = {}) {
     else {
       for (const x of found) console.log(`${x.file}:${x.line}  ${x.id}  ${x.text}\n    → ${x.fix}`);
       console.log(`\n${found.length} use(s) of what 17.0 removes (${V17_DOC}). Fix: npx motionary migrate --to 17 (dry run) then --write`);
+    }
+    return found.length ? 1 : 0;
+  }
+  if ((cmd === 'doctor' || cmd === 'check') && rest.includes('--v18')) {
+    const found = doctorV18(rest.filter((a) => !a.startsWith('--')));
+    if (rest.includes('--json')) console.log(JSON.stringify({ v18: found }, null, 2));
+    else if (!found.length) console.log('motionary doctor --v18: nothing that 18.0 changes was found in code ✓ (rest-sleep, press-feel and one-breathes show only on the page: preview with <html data-mo-era="18">)');
+    else {
+      for (const x of found) console.log(`${x.file}:${x.line}  ${x.id}  ${x.text}\n    → ${x.fix}`);
+      console.log(`\n${found.length} use(s) of what 18.0 changes (${V18_DOC}). Nothing is removed: preview with <html data-mo-era="18">, or keep the 17 feel with npx motionary migrate --to 18 (dry run) then --write`);
     }
     return found.length ? 1 : 0;
   }
