@@ -1,4 +1,6 @@
-import { h, g as glassLayer, t as tw, a as s } from './kit-DhbKGQ1j.js';
+'use strict';
+
+var kit = require('./kit-DLrdJTF_.cjs');
 
 // GlassInput and GlassInputError (glass-input.tsx) for plain DOM: a text field of liquid glass
 // whose clear button is a droplet of it, a shake for a value that fails its check, and the error
@@ -64,7 +66,7 @@ function now(animation) {
         animation.startTime = time;
     return animation;
 }
-const cross = () => s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.25', 'stroke-linecap': 'round', 'aria-hidden': 'true' }, s('path', { d: 'M7 7l10 10M17 7 7 17' }));
+const cross = () => kit.s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.25', 'stroke-linecap': 'round', 'aria-hidden': 'true' }, kit.s('path', { d: 'M7 7l10 10M17 7 7 17' }));
 function glassInput(o = {}) {
     const size = o.size ?? 'md';
     const material = o.material ?? 'clear';
@@ -73,14 +75,14 @@ function glassInput(o = {}) {
     const optics = { ...FIELD_OPTICS, ...o.optics, dark: { ...FIELD_OPTICS.dark, ...o.optics?.dark } };
     const className = o.className ?? '';
     const width = /(^|\s)!?(w-|max-w-full)/.test(className) ? '' : 'w-72 max-w-full';
-    const host = h('div', {
+    const host = kit.h('div', {
         'data-glass-host': '',
         'data-slot': 'input-group',
         'data-mo-lg': '',
         style: { height: sz.h, paddingLeft: sz.pad, paddingRight: sz.pad },
         class: `group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 ${sz.text} ${sz.icon} ${width} ${fallback[material]} ${className}`,
     });
-    const input = h('input', { class: `h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-current/50 disabled:cursor-not-allowed ${o.inputClassName ?? ''}` });
+    const input = kit.h('input', { class: `h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-current/50 disabled:cursor-not-allowed ${o.inputClassName ?? ''}` });
     for (const [k, v] of Object.entries(o.attrs ?? {}))
         if (v !== undefined && v !== false)
             input.setAttribute(k, v === true ? '' : v);
@@ -91,10 +93,10 @@ function glassInput(o = {}) {
     if (o.readOnly)
         input.readOnly = true;
     if (o.start)
-        host.append(h('span', { class: 'flex shrink-0 items-center whitespace-nowrap opacity-60 select-none' }, o.start));
+        host.append(kit.h('span', { class: 'flex shrink-0 items-center whitespace-nowrap opacity-60 select-none' }, o.start));
     host.append(input);
     if (o.end)
-        host.append(h('span', { class: 'flex shrink-0 items-center whitespace-nowrap opacity-60 select-none' }, o.end));
+        host.append(kit.h('span', { class: 'flex shrink-0 items-center whitespace-nowrap opacity-60 select-none' }, o.end));
     // Pressing the glass beside the text puts the caret in the field.
     host.addEventListener('pointerdown', (ev) => {
         if (ev.target instanceof Element && !ev.target.closest('input,button')) {
@@ -107,10 +109,10 @@ function glassInput(o = {}) {
     let face = null;
     if (clearable) {
         // The text's room closes as the body pulls back from the droplet.
-        room = h('span', { 'aria-hidden': 'true', class: `-ml-2 shrink-0 transition-[width] duration-300 ${ease}`, style: { width: 0 } });
-        face = h('span', { 'aria-hidden': 'true', class: `grid place-items-center transition-[opacity,scale,filter] ${ease}` }, cross());
+        room = kit.h('span', { 'aria-hidden': 'true', class: `-ml-2 shrink-0 transition-[width] duration-300 ${ease}`, style: { width: 0 } });
+        face = kit.h('span', { 'aria-hidden': 'true', class: `grid place-items-center transition-[opacity,scale,filter] ${ease}` }, cross());
         // The droplet: the glass draws it at the host's end while there is text. The button rides in it.
-        drop = h('button', {
+        drop = kit.h('button', {
             type: 'button',
             'data-glass-drop': '',
             'aria-label': o.clearLabel ?? 'Clear',
@@ -126,7 +128,7 @@ function glassInput(o = {}) {
         });
         host.append(room, drop);
     }
-    const layer = glassLayer(host, { material, tint: o.tint ?? 0.74, blur: o.blur ?? 3.5, swell: false, droplet: clearable ? 'merged' : 'none', optics });
+    const layer = kit.glassLayer(host, { material, tint: o.tint ?? 0.74, blur: o.blur ?? 3.5, swell: false, droplet: clearable ? 'merged' : 'none', optics });
     let wasOut = null;
     const paint = () => {
         const out = clearable && input.value !== '' && !input.disabled && !input.readOnly;
@@ -141,8 +143,8 @@ function glassInput(o = {}) {
             else
                 drop.setAttribute('aria-hidden', 'true');
             drop.tabIndex = out ? 0 : -1;
-            drop.classList.toggle(tw('pointer-events-none'), !out);
-            face.setAttribute('class', tw(`grid place-items-center transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`));
+            drop.classList.toggle(kit.tw('pointer-events-none'), !out);
+            face.setAttribute('class', kit.tw(`grid place-items-center transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`));
         }
         layer?.set({ droplet: clearable ? (out ? 'apart' : 'merged') : 'none' });
     };
@@ -194,9 +196,9 @@ function glassInput(o = {}) {
  * of its own: `onShownChange` says when one shows, so what is below can make room.
  */
 function glassInputError({ hideAfter = INPUT_ERROR.hideAfter, onShownChange, className = '' } = {}) {
-    const live = h('div', { class: 'sr-only', 'aria-live': 'polite' });
-    const cell = h('div', { 'aria-hidden': 'true', class: 'pointer-events-none absolute inset-x-0 top-1 z-10 grid justify-items-center' });
-    const el = h('div', { class: 'relative h-0', 'data-mo-lg': '' }, live, cell);
+    const live = kit.h('div', { class: 'sr-only', 'aria-live': 'polite' });
+    const cell = kit.h('div', { 'aria-hidden': 'true', class: 'pointer-events-none absolute inset-x-0 top-1 z-10 grid justify-items-center' });
+    const el = kit.h('div', { class: 'relative h-0', 'data-mo-lg': '' }, live, cell);
     const pills = [];
     let told = false;
     let timer;
@@ -214,7 +216,7 @@ function glassInputError({ hideAfter = INPUT_ERROR.hideAfter, onShownChange, cla
         const { leave } = INPUT_ERROR;
         const coming = p.arrival;
         if (coming && coming.playState !== 'finished')
-            coming.commitStyles();
+            coming.commitStyles?.();
         coming?.cancel();
         p.out = reduced()
             ? p.node.animate([{ opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' })
@@ -235,7 +237,7 @@ function glassInputError({ hideAfter = INPUT_ERROR.hideAfter, onShownChange, cla
         show(text) {
             clearTimeout(timer);
             pills.forEach(leave);
-            const node = h('span', { class: `[grid-area:1/1] rounded-full bg-[#CE2C3C1F] px-3.5 py-1.5 text-sm leading-5 tracking-[0.02em] whitespace-nowrap text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC] ${className}` }, typeof text === 'string' ? text : text.cloneNode(true));
+            const node = kit.h('span', { class: `[grid-area:1/1] rounded-full bg-[#CE2C3C1F] px-3.5 py-1.5 text-sm leading-5 tracking-[0.02em] whitespace-nowrap text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC] ${className}` }, typeof text === 'string' ? text : text.cloneNode(true));
             cell.append(node);
             live.textContent = typeof text === 'string' ? text : (text.textContent ?? '');
             // In: from below, a little small and blurred, on the spring.
@@ -266,5 +268,7 @@ function glassInputError({ hideAfter = INPUT_ERROR.hideAfter, onShownChange, cla
     };
 }
 
-export { FIELD_OPTICS as F, glassInputError as a, glassInput as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/input-BL0h7xRm.js.map
+exports.FIELD_OPTICS = FIELD_OPTICS;
+exports.glassInput = glassInput;
+exports.glassInputError = glassInputError;
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/input-Dk6GPLam.cjs.map

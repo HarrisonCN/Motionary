@@ -587,6 +587,9 @@ function glassToaster(o = {}) {
             if (s && !item.leaving && s.version !== item.toast.version) {
                 s.cleanup();
                 const next = makeToast(item.toast, true);
+                // (The new node takes the old one's place, and so its place in the walk.)
+                if (at === s.el)
+                    at = next.el;
                 s.el.replaceWith(next.el);
                 s = { ...next, version: item.toast.version };
                 shown.set(id, s);
@@ -1380,4 +1383,4 @@ function defineGlassToaster(tag = 'usa-glass-toaster') {
 
 exports.defineGlassToaster = defineGlassToaster;
 exports.glassToast = glassToast;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-toaster-B999eUAB.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-toaster-BGkthgXK.cjs.map

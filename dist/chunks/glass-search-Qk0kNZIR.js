@@ -1,10 +1,8 @@
-'use strict';
-
-var base = require('./base-Gf7P220y.cjs');
-var moName = require('./mo-name-CzrokCbG.cjs');
-var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
-var kit = require('./kit-DLrdJTF_.cjs');
-var input = require('./input-DeVIsq1_.cjs');
+import { b as caf, r as raf, f as defineElement } from './base-CyfWSCZg.js';
+import { d as defineMoName } from './mo-name-BW3k-KHu.js';
+import { t as tick } from './micro-kit-16-CRhlGtE0.js';
+import { i as injectGlassCss, h, g as glassLayer, a as s, t as tw, x as tempoOf, b as getGlassEngine, o as stepSpring, B as injectLg, D as tuck, I as ownClass, E as oneOf, N as numIn, F as keptElements, R as glassIcon } from './kit-DhbKGQ1j.js';
+import { F as FIELD_OPTICS } from './input-CUE4CIiT.js';
 
 // GlassSearch (glass-search.tsx) for plain DOM: a search field that looks in several layers at
 // once (apps, files, people: whatever you name) and opens into its results, one body of liquid
@@ -57,13 +55,13 @@ function injectArrive() {
     if (arriveCss || typeof document === 'undefined')
         return;
     arriveCss = true;
-    document.head.append(kit.h('style', { 'data-liquid-glass-search': '' }, ARRIVE_CSS));
+    document.head.append(h('style', { 'data-liquid-glass-search': '' }, ARRIVE_CSS));
 }
 const fallback = {
     clear: 'border border-black/10 bg-white/70 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/70 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
     tinted: '',
 };
-const lens = () => kit.s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'size-[18px] shrink-0 opacity-60' }, kit.s('circle', { cx: '11', cy: '11', r: '7' }), kit.s('path', { d: 'm20 20-3.5-3.5' }));
+const lens = () => s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'size-[18px] shrink-0 opacity-60' }, s('circle', { cx: '11', cy: '11', r: '7' }), s('path', { d: 'm20 20-3.5-3.5' }));
 // Letters compare without case or accents (ç = c, İ = i), so "sik" finds "Şikâyet".
 const fold = (text) => text
     .normalize('NFKD')
@@ -95,8 +93,8 @@ function glassSearch(o) {
     const material = o.material ?? 'clear';
     const layersAfter = o.layersAfter ?? 2000;
     const limit = o.limit ?? 50;
-    const time = () => (kit.tempoOf(o.tempo) === 'quick' ? SEARCH_QUICK : SEARCH);
-    const glass = { ...input.FIELD_OPTICS, ...o.optics, dark: { ...input.FIELD_OPTICS.dark, ...o.optics?.dark } };
+    const time = () => (tempoOf(o.tempo) === 'quick' ? SEARCH_QUICK : SEARCH);
+    const glass = { ...FIELD_OPTICS, ...o.optics, dark: { ...FIELD_OPTICS.dark, ...o.optics?.dark } };
     let layers = o.layers;
     let placeholder = o.placeholder ?? '';
     const id = `glass-search-${++uid}`;
@@ -127,18 +125,18 @@ function glassSearch(o) {
     // DOM.
     if (o.arrive)
         injectArrive();
-    kit.injectGlassCss();
-    const root = kit.h('div', {
+    injectGlassCss();
+    const root = h('div', {
         'data-mo-lg': '',
         'data-glass-arrive': o.arrive ? '' : undefined,
         style: o.arrive ? { '--glass-search-from': String(SEARCH.arriveScale), '--glass-search-ms': `${SEARCH.arriveMs}ms` } : undefined,
     });
-    const host = kit.h('div', { 'data-glass-host': '', 'data-state': 'closed', class: `group/glass absolute inset-x-0 top-0 h-12 cursor-text rounded-[24px] text-[16px] ${fallback[material]}` });
-    const clip = kit.h('div', { class: 'absolute inset-x-0 top-0 h-12 overflow-hidden rounded-[inherit]' });
-    const line = kit.h('div', { class: `flex h-12 items-center gap-2.5 pl-4 transition-[padding] ${EASE} motion-reduce:transition-none` });
-    const chosenSlot = kit.h('span', { style: { display: 'contents' } });
-    const room = kit.h('div', { class: 'relative h-full min-w-0 flex-1' });
-    const input$1 = kit.h('input', {
+    const host = h('div', { 'data-glass-host': '', 'data-state': 'closed', class: `group/glass absolute inset-x-0 top-0 h-12 cursor-text rounded-[24px] text-[16px] ${fallback[material]}` });
+    const clip = h('div', { class: 'absolute inset-x-0 top-0 h-12 overflow-hidden rounded-[inherit]' });
+    const line = h('div', { class: `flex h-12 items-center gap-2.5 pl-4 transition-[padding] ${EASE} motion-reduce:transition-none` });
+    const chosenSlot = h('span', { style: { display: 'contents' } });
+    const room = h('div', { class: 'relative h-full min-w-0 flex-1' });
+    const input = h('input', {
         type: 'text',
         role: 'combobox',
         'aria-label': o.label,
@@ -152,32 +150,32 @@ function glassSearch(o) {
         name: o.name,
         class: 'relative h-full w-full bg-transparent font-medium outline-none placeholder:text-transparent',
     });
-    const ph = kit.h('span', { 'aria-hidden': 'true', class: 'pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-current/50' });
-    const sizer = kit.h('span', { class: 'invisible absolute' });
-    const phText = kit.h('span', { style: { display: 'contents' } });
+    const ph = h('span', { 'aria-hidden': 'true', class: 'pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-current/50' });
+    const sizer = h('span', { class: 'invisible absolute' });
+    const phText = h('span', { style: { display: 'contents' } });
     ph.append(sizer, phText);
-    const completionEl = kit.h('span', { 'aria-hidden': 'true', class: 'pointer-events-none absolute inset-0 flex items-center overflow-hidden font-medium whitespace-pre', hidden: true });
-    room.append(input$1, ph, completionEl);
-    const topSlot = kit.h('span', { style: { display: 'contents' } });
+    const completionEl = h('span', { 'aria-hidden': 'true', class: 'pointer-events-none absolute inset-0 flex items-center overflow-hidden font-medium whitespace-pre', hidden: true });
+    room.append(input, ph, completionEl);
+    const topSlot = h('span', { style: { display: 'contents' } });
     line.append(lens(), chosenSlot, room, topSlot);
-    const body = kit.h('div');
-    const rule = kit.h('div', { 'aria-hidden': 'true', class: 'mx-4 h-px bg-current/10' });
-    const chipRow = kit.h('div', { class: 'flex gap-1.5 overflow-x-auto px-3 pt-2.5 [scrollbar-width:none]' });
-    const list = kit.h('div', { id: `${id}-list`, role: 'listbox', 'aria-label': o.label, class: 'max-h-[min(20rem,60vh)] overflow-y-auto overscroll-contain outline-none' });
-    const ghost = kit.h('div', { 'aria-hidden': 'true', class: 'max-h-[min(20rem,60vh)] overflow-hidden p-1.5' });
-    const emptyEl = kit.h('div', { class: 'px-4 py-6 text-center text-sm opacity-60' }, o.empty ?? 'No results');
-    const status = kit.h('div', { class: 'sr-only', 'aria-live': 'polite' });
+    const body = h('div');
+    const rule = h('div', { 'aria-hidden': 'true', class: 'mx-4 h-px bg-current/10' });
+    const chipRow = h('div', { class: 'flex gap-1.5 overflow-x-auto px-3 pt-2.5 [scrollbar-width:none]' });
+    const list = h('div', { id: `${id}-list`, role: 'listbox', 'aria-label': o.label, class: 'max-h-[min(20rem,60vh)] overflow-y-auto overscroll-contain outline-none' });
+    const ghost = h('div', { 'aria-hidden': 'true', class: 'max-h-[min(20rem,60vh)] overflow-hidden p-1.5' });
+    const emptyEl = h('div', { class: 'px-4 py-6 text-center text-sm opacity-60' }, o.empty ?? 'No results');
+    const status = h('div', { class: 'sr-only', 'aria-live': 'polite' });
     clip.append(line, body);
     host.append(clip);
     root.append(host, status);
     const dropSlot = [];
-    const layerGlass = kit.glassLayer(host, { material, tint: o.tint ?? 0.74, blur: o.blur ?? 3.5, swell: false, droplet: 'merged', restHeight: HEIGHT, optics: glass });
+    const layerGlass = glassLayer(host, { material, tint: o.tint ?? 0.74, blur: o.blur ?? 3.5, swell: false, droplet: 'merged', restHeight: HEIGHT, optics: glass });
     const chosen = () => layers.find((l) => l.value === layer) ?? null;
     const active = () => query !== '' || chosen() !== null;
     const type = (next) => {
         query = next;
-        if (input$1.value !== next)
-            input$1.value = next;
+        if (input.value !== next)
+            input.value = next;
         o.onQueryChange?.(next);
         ask();
         render();
@@ -185,7 +183,7 @@ function glassSearch(o) {
     const pick = (next) => {
         layer = next;
         o.onLayerChange?.(next);
-        input$1.focus();
+        input.focus();
         ask();
         render();
     };
@@ -247,11 +245,11 @@ function glassSearch(o) {
     }
     const rowLine = (row, rootList) => {
         const out = [
-            kit.h('span', { 'aria-hidden': 'true', class: 'grid size-7 shrink-0 place-items-center [&_svg]:size-5' }, copy(row.item.icon ?? row.layer.icon)),
-            kit.h('span', { class: 'min-w-0 flex-1' }, kit.h('span', { class: 'block truncate text-[15px] leading-5 font-medium' }, row.item.label), row.item.description ? kit.h('span', { class: 'block truncate text-xs leading-4 opacity-60' }, row.item.description) : null),
+            h('span', { 'aria-hidden': 'true', class: 'grid size-7 shrink-0 place-items-center [&_svg]:size-5' }, copy(row.item.icon ?? row.layer.icon)),
+            h('span', { class: 'min-w-0 flex-1' }, h('span', { class: 'block truncate text-[15px] leading-5 font-medium' }, row.item.label), row.item.description ? h('span', { class: 'block truncate text-xs leading-4 opacity-60' }, row.item.description) : null),
         ];
         if (rootList)
-            out.push(kit.h('span', { class: 'shrink-0 pr-1 text-xs opacity-50' }, row.layer.label));
+            out.push(h('span', { class: 'shrink-0 pr-1 text-xs opacity-50' }, row.layer.label));
         return out;
     };
     const optionId = (key) => `${id}-o-${encodeURIComponent(key).replace(/%/g, '_')}`;
@@ -264,9 +262,9 @@ function glassSearch(o) {
                 el.scrollIntoView({ block: 'nearest' });
         }
         if (highlighted && open)
-            input$1.setAttribute('aria-activedescendant', optionId(highlighted));
+            input.setAttribute('aria-activedescendant', optionId(highlighted));
         else
-            input$1.removeAttribute('aria-activedescendant');
+            input.removeAttribute('aria-activedescendant');
     }
     function run(key) {
         const row = rows.find((r) => r.key === key);
@@ -297,7 +295,7 @@ function glassSearch(o) {
         if (!open)
             return;
         for (const row of rows) {
-            const item = kit.h('div', { id: optionId(row.key), role: 'option', 'data-key': row.key, 'data-glass-item': '', 'aria-disabled': row.item.disabled ? 'true' : undefined, 'data-disabled': row.item.disabled ? '' : undefined, 'data-pending': pending.has(row.key) ? '' : undefined, class: ROW }, ...rowLine(row, !chosen()));
+            const item = h('div', { id: optionId(row.key), role: 'option', 'data-key': row.key, 'data-glass-item': '', 'aria-disabled': row.item.disabled ? 'true' : undefined, 'data-disabled': row.item.disabled ? '' : undefined, 'data-pending': pending.has(row.key) ? '' : undefined, class: ROW }, ...rowLine(row, !chosen()));
             item.addEventListener('pointermove', () => {
                 if (highlighted !== row.key && !row.item.disabled) {
                     highlighted = row.key;
@@ -317,14 +315,14 @@ function glassSearch(o) {
             host.dataset.drops = want;
             dropSlot.splice(0).forEach((b) => b.remove());
             droplets.forEach((l, i) => {
-                const b = kit.h('button', {
+                const b = h('button', {
                     type: 'button',
                     'data-glass-drop': '',
                     'aria-label': l.label,
                     title: l.label,
                     'aria-pressed': 'false',
                     style: { right: (droplets.length - 1 - i) * (HEIGHT + GAP), translate: 'var(--glass-drop-x, 0px) 0', scale: 'var(--glass-drop-size, 1)' },
-                }, kit.h('span', { 'aria-hidden': 'true', 'data-glass-fallback': '', class: 'absolute inset-0 -z-10 rounded-full border border-black/10 bg-white/70 backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/70' }), kit.h('span', { 'aria-hidden': 'true', class: 'grid place-items-center', style: { opacity: `clamp(0, ${focus}, 1)`, scale: `calc(${SEARCH.iconScale} + ${1 - SEARCH.iconScale} * clamp(0, ${focus}, 1))`, filter: `blur(calc((1 - clamp(0, ${focus}, 1)) * ${SEARCH.iconBlur}px))` } }, copy(l.icon)));
+                }, h('span', { 'aria-hidden': 'true', 'data-glass-fallback': '', class: 'absolute inset-0 -z-10 rounded-full border border-black/10 bg-white/70 backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/70' }), h('span', { 'aria-hidden': 'true', class: 'grid place-items-center', style: { opacity: `clamp(0, ${focus}, 1)`, scale: `calc(${SEARCH.iconScale} + ${1 - SEARCH.iconScale} * clamp(0, ${focus}, 1))`, filter: `blur(calc((1 - clamp(0, ${focus}, 1)) * ${SEARCH.iconBlur}px))` } }, copy(l.icon)));
                 b.addEventListener('click', () => pick(l.value));
                 host.append(b);
                 dropSlot.push(b);
@@ -336,7 +334,7 @@ function glassSearch(o) {
             else
                 b.setAttribute('aria-hidden', 'true');
             b.tabIndex = apart ? 0 : -1;
-            b.setAttribute('class', kit.tw(`absolute top-0 grid size-12 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-5 ${apart ? '' : 'pointer-events-none [[data-glass-host]:not([data-glass-ready])_&]:opacity-0'}`));
+            b.setAttribute('class', tw(`absolute top-0 grid size-12 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-5 ${apart ? '' : 'pointer-events-none [[data-glass-host]:not([data-glass-ready])_&]:opacity-0'}`));
         }
     }
     let shownChips = '';
@@ -388,16 +386,16 @@ function glassSearch(o) {
         placeDroplets(droplets, apart);
         layerGlass?.set({ droplet: apart ? 'apart' : 'merged' });
         // The root and the host.
-        root.setAttribute('class', `${kit.tw(`relative h-12 w-80 max-w-full ${open || leaving ? 'z-20' : ''}`)} ${o.className ? kit.tw(o.className) : ''}`.trim());
+        root.setAttribute('class', `${tw(`relative h-12 w-80 max-w-full ${open || leaving ? 'z-20' : ''}`)} ${o.className ? tw(o.className) : ''}`.trim());
         host.dataset.state = open ? 'open' : 'closed';
-        input$1.setAttribute('aria-expanded', String(open));
+        input.setAttribute('aria-expanded', String(open));
         const t = time();
         line.style.paddingRight = `${apart ? droplets.length * (HEIGHT + GAP) + 8 : 14}px`;
         line.style.transitionDuration = `${apart ? t.rowMs : t.rowBackMs}ms`;
         // The chosen layer, in the field.
         chosenSlot.replaceChildren();
         if (only) {
-            const b = kit.h('button', { type: 'button', 'aria-label': only.label, 'aria-pressed': 'true', class: CHIP }, copy(only.icon), only.label);
+            const b = h('button', { type: 'button', 'aria-label': only.label, 'aria-pressed': 'true', class: CHIP }, copy(only.icon), only.label);
             b.addEventListener('click', () => pick(null));
             chosenSlot.append(b);
         }
@@ -411,9 +409,9 @@ function glassSearch(o) {
             phText.dataset.key = phKey;
             phText.replaceChildren();
             if (!query && flow) {
-                const m = kit.h('span', { 'data-glass-marquee': '', class: 'flex w-max', style: { '--glass-marquee-duration': `${((flow + SEARCH.flowGap) / Math.max(1, SEARCH.flowSpeed)).toFixed(2)}s` } });
+                const m = h('span', { 'data-glass-marquee': '', class: 'flex w-max', style: { '--glass-marquee-duration': `${((flow + SEARCH.flowGap) / Math.max(1, SEARCH.flowSpeed)).toFixed(2)}s` } });
                 for (let i = 0; i < 2; i++)
-                    m.append(kit.h('span', { style: { paddingRight: SEARCH.flowGap } }, placeholder));
+                    m.append(h('span', { style: { paddingRight: SEARCH.flowGap } }, placeholder));
                 phText.append(m);
             }
             else if (!query)
@@ -422,14 +420,14 @@ function glassSearch(o) {
         // The completion.
         completionEl.hidden = !completion;
         if (completion && top)
-            completionEl.replaceChildren(kit.h('span', { class: 'invisible' }, query), kit.h('span', { class: 'rounded-[5px] bg-current/15' }, completion), kit.h('span', { class: 'truncate font-normal opacity-50' }, ` — ${top.layer.label}`));
+            completionEl.replaceChildren(h('span', { class: 'invisible' }, query), h('span', { class: 'rounded-[5px] bg-current/15' }, completion), h('span', { class: 'truncate font-normal opacity-50' }, ` — ${top.layer.label}`));
         // The best match's icon, at the field's end once the field has it back.
         const topKey = open && top && !melting ? top.key : '';
         if (topSlot.dataset.key !== topKey) {
             topSlot.dataset.key = topKey;
             topSlot.replaceChildren();
             if (topKey && top)
-                topSlot.append(kit.h('span', { 'aria-hidden': 'true', class: 'grid size-6 shrink-0 place-items-center [&_svg]:size-5' }, copy(top.item.icon ?? top.layer.icon)));
+                topSlot.append(h('span', { 'aria-hidden': 'true', class: 'grid size-6 shrink-0 place-items-center [&_svg]:size-5' }, copy(top.item.icon ?? top.layer.icon)));
         }
         // The body: a rule, the chips, the list, the picture of the rows it shuts over, and the empty line.
         const parts = [];
@@ -439,18 +437,18 @@ function glassSearch(o) {
         if (chipKey !== shownChips) {
             shownChips = chipKey;
             chipRow.replaceChildren(...shown.chips.map((l) => {
-                const b = kit.h('button', { type: 'button', 'data-glass-pick': '', 'aria-pressed': 'false', tabindex: open ? '0' : '-1', class: `${CHIP} whitespace-nowrap` }, copy(l.icon), l.label);
+                const b = h('button', { type: 'button', 'data-glass-pick': '', 'aria-pressed': 'false', tabindex: open ? '0' : '-1', class: `${CHIP} whitespace-nowrap` }, copy(l.icon), l.label);
                 b.addEventListener('click', () => pick(l.value));
                 return b;
             }));
         }
         if ((open || leaving) && shown.chips.length > 1)
             parts.push(chipRow);
-        list.setAttribute('class', kit.tw(`max-h-[min(20rem,60vh)] overflow-y-auto overscroll-contain outline-none ${open && rows.length ? 'p-1.5' : ''}`));
+        list.setAttribute('class', tw(`max-h-[min(20rem,60vh)] overflow-y-auto overscroll-contain outline-none ${open && rows.length ? 'p-1.5' : ''}`));
         parts.push(list);
         paintRows();
         if (leaving && shown.rows.length > 0) {
-            ghost.replaceChildren(...shown.rows.map((row, i) => kit.h('div', { 'data-highlighted': i === 0 ? '' : undefined, class: ROW }, ...rowLine(row, shown.root))));
+            ghost.replaceChildren(...shown.rows.map((row, i) => h('div', { 'data-highlighted': i === 0 ? '' : undefined, class: ROW }, ...rowLine(row, shown.root))));
             parts.push(ghost);
         }
         if (open && !loading && rows.length === 0)
@@ -495,7 +493,7 @@ function glassSearch(o) {
             const { mass, stiffness, damping } = shutting ? t.closing : t.opening;
             const m = Math.max(0.05, mass);
             const k = Math.max(1, stiffness);
-            const moving = kit.stepSpring(tall, goal, { omega: Math.sqrt(k / m), zeta: Math.max(0.05, damping) / (2 * Math.sqrt(k * m)) }, Math.min(dt, 1 / 30));
+            const moving = stepSpring(tall, goal, { omega: Math.sqrt(k / m), zeta: Math.max(0.05, damping) / (2 * Math.sqrt(k * m)) }, Math.min(dt, 1 / 30));
             clip.style.height = host.style.height;
             host.style.height = `${Math.max(HEIGHT * 0.85, tall.x).toFixed(2)}px`;
             host.dispatchEvent(new Event('glass-measure'));
@@ -506,7 +504,7 @@ function glassSearch(o) {
             return moving;
         };
         running = true;
-        const engine = kit.getGlassEngine();
+        const engine = getGlassEngine();
         if (engine) {
             let done = false;
             const off = engine.drive((dt) => !done && advance(dt));
@@ -521,15 +519,15 @@ function glassSearch(o) {
             const dt = prev ? (now - prev) / 1000 : 1 / 60;
             prev = now;
             if (advance(dt))
-                frame = base.raf(tick);
+                frame = raf(tick);
         };
-        frame = base.raf(tick);
+        frame = raf(tick);
     }
     function stop() {
         running = false;
         release?.();
         release = null;
-        base.caf(frame);
+        caf(frame);
     }
     // The results' own height and the field's width; the placeholder's room.
     const ro = new ResizeObserver(() => {
@@ -547,9 +545,9 @@ function glassSearch(o) {
     ro.observe(room);
     ro.observe(sizer);
     // Typing, keys, focus and the pointer.
-    input$1.addEventListener('input', () => type(input$1.value));
-    input$1.addEventListener('keydown', (e) => {
-        const atEnd = input$1.selectionStart === query.length && input$1.selectionEnd === query.length;
+    input.addEventListener('input', () => type(input.value));
+    input.addEventListener('keydown', (e) => {
+        const atEnd = input.selectionStart === query.length && input.selectionEnd === query.length;
         const top = rows[0];
         const completion = top && query && query.length < 32 && top.item.label.length > query.length && fold(top.item.label.slice(0, query.length)) === fold(query);
         const enabled = rows.filter((r) => !r.item.disabled);
@@ -619,12 +617,12 @@ function glassSearch(o) {
         if (e.target instanceof Element && e.target.closest('button, input, [role="option"]'))
             return;
         e.preventDefault();
-        input$1.focus();
+        input.focus();
     });
     render();
     return {
         el: root,
-        input: input$1,
+        input,
         query: () => query,
         setQuery: (q) => type(q),
         setPlaceholder(text) {
@@ -658,24 +656,24 @@ function readLayers(host) {
             it.keywords = o.dataset.keywords.split(/[\s,]+/).filter(Boolean);
         const own = o.dataset.icon ?? icon;
         if (o.dataset.icon && own)
-            it.icon = kit.glassIcon(own);
+            it.icon = glassIcon(own);
         if (o.hasAttribute('disabled'))
             it.disabled = true;
         return it;
     };
     const layers = [];
     const loose = [];
-    for (const el of kit.keptElements(host)) {
+    for (const el of keptElements(host)) {
         if (el.tagName === 'OPTGROUP') {
             const label = el.getAttribute('label') || 'Results';
             const icon = el.dataset.icon;
-            layers.push({ value: el.dataset.value || label.toLowerCase(), label, icon: kit.glassIcon(icon || 'search'), items: Array.from(el.querySelectorAll('option')).map((o) => item(o)) });
+            layers.push({ value: el.dataset.value || label.toLowerCase(), label, icon: glassIcon(icon || 'search'), items: Array.from(el.querySelectorAll('option')).map((o) => item(o)) });
         }
         else if (el.tagName === 'OPTION')
             loose.push(item(el));
     }
     if (loose.length)
-        layers.push({ value: 'results', label: 'Results', icon: kit.glassIcon('search'), items: loose });
+        layers.push({ value: 'results', label: 'Results', icon: glassIcon('search'), items: loose });
     return layers;
 }
 // The kit's demo: four layers, Files answering half a second later.
@@ -685,7 +683,7 @@ function demoLayers() {
         {
             value: 'apps',
             label: 'Apps',
-            icon: kit.glassIcon('grid'),
+            icon: glassIcon('grid'),
             items: [
                 { value: 'calendar', label: 'Calendar', keywords: ['hijri'] },
                 { value: 'maps', label: 'Maps' },
@@ -698,7 +696,7 @@ function demoLayers() {
         {
             value: 'files',
             label: 'Files',
-            icon: kit.glassIcon('folder'),
+            icon: glassIcon('folder'),
             search: (query, signal) => new Promise((resolve) => {
                 const id = setTimeout(() => resolve(FILES.filter((name) => name.toLowerCase().includes(query.toLowerCase())).map((name) => ({ value: name, label: name, description: 'Documents' }))), 500);
                 signal.addEventListener('abort', () => clearTimeout(id));
@@ -707,7 +705,7 @@ function demoLayers() {
         {
             value: 'people',
             label: 'People',
-            icon: kit.glassIcon('users'),
+            icon: glassIcon('users'),
             items: [
                 { value: 'bilal', label: 'Bilal ibn Rabah', description: 'The first muezzin' },
                 { value: 'muadh', label: 'Muadh ibn Jabal', description: 'Teacher of Yemen' },
@@ -718,7 +716,7 @@ function demoLayers() {
         {
             value: 'actions',
             label: 'Actions',
-            icon: kit.glassIcon('zap'),
+            icon: glassIcon('zap'),
             items: [
                 { value: 'new-note', label: 'New note', keywords: ['create', 'write'] },
                 { value: 'sadaqah', label: 'Give sadaqah', keywords: ['charity', 'donate'] },
@@ -729,7 +727,7 @@ function demoLayers() {
     ];
 }
 function defineGlassSearch(tag = 'usa-glass-search') {
-    const ctor = base.defineElement(tag, (Base) => class GlassSearch extends Base {
+    const ctor = defineElement(tag, (Base) => class GlassSearch extends Base {
         constructor() {
             super(...arguments);
             this._s = null;
@@ -748,26 +746,26 @@ function defineGlassSearch(tag = 'usa-glass-search') {
                 this._pending = String(v);
         }
         mount() {
-            kit.injectLg();
+            injectLg();
             const layers = readLayers(this);
-            this.onCleanup(kit.tuck(this));
+            this.onCleanup(tuck(this));
             const placeholder = this.str('placeholder', 'Search');
             const tempo = this.getAttribute('tempo');
             const s = glassSearch({
                 layers: layers.length ? layers : demoLayers(),
                 label: this.str('label', placeholder),
                 placeholder,
-                layersAfter: kit.numIn(this.getAttribute('layers-after'), 0, 60000, 2000),
-                limit: kit.numIn(this.getAttribute('limit'), 1, 200, 50),
+                layersAfter: numIn(this.getAttribute('layers-after'), 0, 60000, 2000),
+                limit: numIn(this.getAttribute('limit'), 1, 200, 50),
                 arrive: this.flag('arrive'),
                 empty: this.str('empty', 'No results'),
                 name: this.getAttribute('name') || undefined,
-                tempo: tempo ? kit.oneOf(tempo, ['default', 'quick'], 'default') : undefined,
-                className: kit.ownClass(this),
+                tempo: tempo ? oneOf(tempo, ['default', 'quick'], 'default') : undefined,
+                className: ownClass(this),
                 onQueryChange: (query) => this.emit('input', { query }),
                 onLayerChange: (layer) => this.emit('layer', { layer }),
                 onAction: (item, layer) => {
-                    microKit16.tick(this, 6);
+                    tick(this, 6);
                     this.emit('select', { value: item.value, label: item.label, layer: layer.value });
                 },
             });
@@ -786,10 +784,9 @@ function defineGlassSearch(tag = 'usa-glass-search') {
             });
         }
     });
-    moName.defineMoName(tag, ctor);
+    defineMoName(tag, ctor);
     return ctor;
 }
 
-exports.defineGlassSearch = defineGlassSearch;
-exports.glassSearch = glassSearch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-search-DI73nhG1.cjs.map
+export { defineGlassSearch as d, glassSearch as g };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-search-Qk0kNZIR.js.map

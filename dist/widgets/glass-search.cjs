@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_glassSearch = require('../chunks/glass-search-DI73nhG1.cjs');
+var widgets_glassSearch = require('../chunks/glass-search-VL18NIai.cjs');
 
 
 
