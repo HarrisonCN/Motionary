@@ -8,6 +8,7 @@ touch it, it answers like an object with weight; when nobody is there, it rests.
 实物那样回应；没人在的时候，它就休息。
 
 Colour does not change: the stages, the one accent and the type stay as in [design-spec.md](./design-spec.md).
+See it live: [showcase/life.html](../showcase/life.html), seven chapters driven by the breath core.
 What is breaking and how to keep 17: [deprecations-v18.md](./deprecations-v18.md) · [migrating-to-v18.md](./migrating-to-v18.md).
 
 ## Seven rules · 七条
@@ -82,4 +83,4 @@ breath, press anticipation, one element breathing) lands in 18.0 and later 18.x,
 |---|---|
 | 17.33 | Opt-in: `motionary/runtime/breath`, the 18 tokens, `data-mo-era` / `setMotionEra()`, `staggerChildren({ variance })`, `doctor --v18`, `migrate --to 18`, these docs. No default changes. |
 | 18.0 | The defaults change ([deprecations-v18.md](./deprecations-v18.md)); `data-mo-era="17"` keeps the 17 feel. Nothing is removed. |
-| 18.1+ | Rest states per component family, a showcase page for the breath. |
+| 18.1+ | Rest states per component family. |
