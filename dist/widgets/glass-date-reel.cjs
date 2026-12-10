@@ -1178,6 +1178,17 @@ const lang = () => document.documentElement.lang || undefined;
 const nextMonday = () => (8 - new Date().getDay()) % 7 || 7;
 /** Words in the page's language (its `lang`), chosen by CSS so the first paint is already right. */
 const say = (en, tr) => [kit.h('span', { class: '[&:lang(tr)]:hidden' }, en), kit.h('span', { class: 'hidden [&:lang(tr)]:inline' }, tr)];
+/** A locale the browser accepts, or none (the page's own): a bad tag must not throw out of Intl. */
+function localeOf(tag) {
+    if (!tag)
+        return undefined;
+    try {
+        return Intl.getCanonicalLocales(tag)[0];
+    }
+    catch {
+        return undefined;
+    }
+}
 function defineGlassDateReel(tag = 'usa-glass-date-reel') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change
     const ctor = base.defineElement(tag, (Base) => class GlassDateReel extends Base {
@@ -1212,7 +1223,7 @@ function defineGlassDateReel(tag = 'usa-glass-date-reel') {
                 defaultValue: start,
                 minuteStep: kit.numIn(this.getAttribute('minute-step'), 1, 30, 5),
                 hourCycle: hc === '12' ? 12 : hc === '24' ? 24 : undefined,
-                locale: this.getAttribute('locale') || undefined,
+                locale: localeOf(this.getAttribute('locale')),
                 min: this.getAttribute('min') || undefined,
                 max: this.getAttribute('max') || undefined,
                 intro: this.getAttribute('intro') !== 'false',
