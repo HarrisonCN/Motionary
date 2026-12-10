@@ -389,21 +389,21 @@ el.animate(intent.keyframes, intent.options);
 コンポーネント数と成果物のサイズに上限はありません。[`size-budget.json`](./size-budget.json) は過去の参考値を残し、CI は実測サイズを報告します。参考値を超えても CI は失敗しません（[サイズポリシー](./docs/size-policy.md)）。
 
 <!-- size-table:start -->
-17.32.0 ビルドでの実測値（minify ＋ gzip、`scripts/size.mjs --report` で生成）：
+17.33.0 ビルドでの実測値（minify ＋ gzip、`scripts/size.mjs --report` で生成）：
 
 | インポートするもの | gzip | 参考値 |
 |---|---:|---:|
 | `motionary/core`（`createMotion`） | 2.53 KB | 10.00 KB |
 | `import ScrollAnimate from 'motionary'`（デフォルトインスタンス） | 5.49 KB | 6.00 KB |
-| `motionary` のすべて | 8.89 KB | 9.75 KB |
-| `dist/index.umd.js`（CDN） | 9.03 KB | 9.75 KB |
+| `motionary` のすべて | 9.31 KB | 9.75 KB |
+| `dist/index.umd.js`（CDN） | 9.45 KB | 9.75 KB |
 | `parallax()` のみ | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 プリセット） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（ランタイムのコア） | 5.43 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.21 KB | 79.00 KB |
-| `motionary/components`（全要素 ＋ CSS） | 97.09 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN、すべて） | 120.81 KB | 115.75 KB |
+| `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.52 KB | 79.00 KB |
+| `motionary/components`（全要素 ＋ CSS） | 97.34 KB | 93.75 KB |
+| `dist/components.umd.js`（CDN、すべて） | 121.13 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 既定ではスクロールリスナーを使わず（IntersectionObserver を使用）、アニメーションはコンポジタ上で動くプロパティ（`transform`、`opacity`、`filter`、`clip-path`）だけを使います。
