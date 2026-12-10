@@ -1,5 +1,3 @@
-import { defineElement, type UsaElement } from '../base';
-import { defineMoName } from './mo-name';
 import { injectLg } from './lg/kit';
 import type { Demo } from './lg/demos/types';
 import { actionBasic, actionReset, buttonClear, buttonCorners, buttonLink, buttonProps, buttonPull, buttonScrim, buttonTinted } from './lg/demos/buttons';
@@ -88,39 +86,23 @@ export const GLASS_DEMOS: Record<string, () => Demo> = {
   'date-reel-basic': /*#__PURE__*/ element(defineGlassDateReel, 'usa-glass-date-reel'),
 };
 
-/**
- * One demo of Liquid Glass UI's documentation, exactly as the docs show it: `<mo-glass-demo name="menu-sides">`.
- * Names: button-clear, button-props, button-tinted, button-link, button-scrim, button-corners, button-pull,
- * action-button-basic, action-button-reset, sweep-basic, sweep-options, tabs-basic, tabs-icons, tabs-vertical,
- * badge-basic, badge-colors, badge-palette, badge-product, badge-dock, badge-tint, badge-inline,
- * slide-to-confirm-compact, slide-to-confirm-mirror, card-basic, card-widgets, range-slider, range-slider-colors,
- * switch, switch-colors, checkbox, checkbox-colors, select-basic, button-group-basic, button-group-split,
- * button-group-vertical, dropdown-menu-basic, dropdown-menu-stretch, dropdown-menu-group, popover-basic, menu-basic,
- * menu-sides, menu-options, search-basic, input-basic, dialog-basic, dialog-stack, dialog-alert, dialog-inline,
- * accordion-basic, accordion-tiles, toast-basic, toast-types, toast-custom, date-reel-basic. The element adds no box
- * of its own: put it where the demo should stand (the docs centre it on a light stage).
- */
-export type UsaGlassDemoElement = UsaElement;
+export type GlassDemo = Demo;
 
-export function defineGlassDemo(tag = 'usa-glass-demo'): CustomElementConstructor | undefined {
-  const ctor = defineElement(tag, (Base) => class GlassDemo extends Base {
-    static get observedAttributes(): string[] {
-      return ['name'];
-    }
-    mount(): void {
-      injectLg();
-      const make = GLASS_DEMOS[this.str('name', 'button-clear')];
-      if (!make) return;
-      const d = make();
-      d.el.setAttribute('data-mo-lg', '');
-      this.append(d.el);
-      d.start?.();
-      this.onCleanup(() => {
-        d.destroy();
-        d.el.remove();
-      });
-    }
-  });
-  defineMoName(tag, ctor);
-  return ctor;
+/**
+ * Puts one demo of Liquid Glass UI's documentation in `host`, exactly as the docs show it (`menu-sides`; the names are
+ * the keys of GLASS_DEMOS). It adds no box of its own: put it where the demo should stand (the docs centre it on a
+ * light stage). Returns what takes it away again, or null for a name that is not a demo.
+ */
+export function mountGlassDemo(host: Element, name: string): (() => void) | null {
+  const make = GLASS_DEMOS[name];
+  if (!make) return null;
+  injectLg();
+  const d = make();
+  d.el.setAttribute('data-mo-lg', '');
+  host.append(d.el);
+  d.start?.();
+  return () => {
+    d.destroy();
+    d.el.remove();
+  };
 }
