@@ -8,7 +8,7 @@
 // Plain WebGL2, no dependencies. It was written on three.js (WebGPURenderer on its WebGL
 // backend, the shader as a TSL node graph), and this draws the same pixels: FRAGMENT is the GLSL
 // three made of that graph, statement for statement, with its variables given names.
-import { raf as nextFrame } from '../../../base'
+import { caf, raf as nextFrame } from '../../../base'
 import { HANDED_ON, LIGHT, stepSpring, type Spring } from '../engine'
 import type { LensState } from './physics'
 import { glassTokens, hexToRgb, type GlassThemeName, type GlassTokens } from './tokens'
@@ -371,6 +371,9 @@ function setVec3(u: Vec3, hex: string) {
 }
 
 async function createRuntime() {
+  // (Which renderer this is: the one the page holds is let go only by itself.)
+  const mine = {}
+  made = mine
   const glCanvas = document.createElement('canvas')
   const context = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
   if (!context) throw new Error('WebGL2 is not available')
@@ -449,6 +452,14 @@ async function createRuntime() {
   }
 
   const views = new Set<View>()
+  // (Motionary: the renderer is shared by every control on the page and lives only while one is
+  // there. What it hangs on the page goes through `on`, so the last control to leave takes it away.)
+  const offs: Array<() => void> = []
+  const on = <K extends keyof PageEvents>(target: EventTarget, type: K, fn: (e: PageEvents[K]) => void, opts?: boolean | AddEventListenerOptions) => {
+    const listener = fn as unknown as EventListener
+    target.addEventListener(type, listener, opts)
+    offs.push(() => target.removeEventListener(type, listener, opts))
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
   // The loop runs only while a control moves, a view is dirty or the cursor light changes;
@@ -460,11 +471,11 @@ async function createRuntime() {
 
   // A lost context takes the program and every texture with it. When it comes back they are
   // made again and every view is drawn again; until then the canvases keep their last picture.
-  glCanvas.addEventListener('webglcontextlost', (e) => {
+  on(glCanvas, 'webglcontextlost', (e) => {
     e.preventDefault()
     alive = false
   })
-  glCanvas.addEventListener('webglcontextrestored', () => {
+  on(glCanvas, 'webglcontextrestored', () => {
     for (const v of views) {
       v.bgTex = v.fgTex = null
       v.dirty = true
@@ -491,13 +502,18 @@ async function createRuntime() {
     views.forEach((v) => (v.dirty = true))
     wake()
   }
-  new MutationObserver(themeChanged).observe(document.documentElement, {
+  const themes = [new MutationObserver(themeChanged), new MutationObserver(themeChanged)]
+  themes[0].observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme'],
     subtree: true,
   })
   // class="dark" is only watched on <html> (a subtree class watch would fire on every re-render).
-  new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  themes[1].observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  offs.push(() => {
+    themes.forEach((m) => m.disconnect())
+    io.disconnect()
+  })
 
   function resizeLayers(v: View, spec: GlassViewSpec) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -518,7 +534,8 @@ async function createRuntime() {
   // Cursor light, shared by every view. `mix` fades in on the first move and out when the
   // pointer leaves the window, so touch-only or idle pages keep the original fixed lighting.
   const pointer = { x: 0, y: 0, active: false, moved: false, mix: 0 }
-  window.addEventListener(
+  on(
+    window,
     'pointermove',
     (e) => {
       pointer.x = e.clientX
@@ -530,7 +547,8 @@ async function createRuntime() {
     { passive: true },
   )
   // Scrolling moves the controls under a still cursor.
-  window.addEventListener(
+  on(
+    window,
     'scroll',
     () => {
       pointer.moved = true
@@ -538,7 +556,7 @@ async function createRuntime() {
     },
     { passive: true, capture: true },
   )
-  document.documentElement.addEventListener('pointerleave', () => {
+  on(document.documentElement, 'pointerleave', () => {
     pointer.active = false
     pointer.moved = true
     wake()
@@ -546,14 +564,15 @@ async function createRuntime() {
   // A control answers a press by writing to the refs its `step` reads, and tells no one:
   // any press or release on the page starts the loop, which stops again if nothing moved.
   for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'pointerout'] as const) {
-    window.addEventListener(type, wake, { passive: true, capture: true })
+    on(window, type, wake, { passive: true, capture: true })
   }
 
   // Pointer light (LIGHT in engine.ts), as the kit's own engine does it: a held pointer (or
   // Space / Enter on the focused control) lights the glass where the press landed, and the light
   // stays at that point of the glass until it lets go. It follows nothing.
   const beam = { x: 0, y: 0, over: null as EventTarget | null, id: -1 }
-  window.addEventListener(
+  on(
+    window,
     'pointermove',
     (e) => {
       if (!LIGHT.on || e.pointerId !== beam.id) return
@@ -563,7 +582,8 @@ async function createRuntime() {
     },
     { passive: true, capture: true },
   )
-  window.addEventListener(
+  on(
+    window,
     'pointerdown',
     (e) => {
       if (!LIGHT.on || e.button !== 0 || HANDED_ON.has(e)) return
@@ -579,8 +599,8 @@ async function createRuntime() {
     beam.id = -1
     for (const v of views) v.light.press = false
   }
-  window.addEventListener('pointerup', lift, { passive: true, capture: true })
-  window.addEventListener('pointercancel', lift, { passive: true, capture: true })
+  on(window, 'pointerup', lift, { passive: true, capture: true })
+  on(window, 'pointercancel', lift, { passive: true, capture: true })
   const key = (e: KeyboardEvent) => {
     if (e.key !== ' ' && e.key !== 'Enter') return
     const down = e.type === 'keydown'
@@ -594,9 +614,10 @@ async function createRuntime() {
     }
     wake()
   }
-  window.addEventListener('keydown', key, true)
-  window.addEventListener('keyup', key, true)
-  window.addEventListener(
+  on(window, 'keydown', key, true)
+  on(window, 'keyup', key, true)
+  on(
+    window,
     'focusout',
     () => {
       for (const v of views) v.light.key = false
@@ -823,8 +844,32 @@ async function createRuntime() {
   }
   wake()
 
+  // (Motionary) When the last control has left, the renderer takes its listeners and observers off
+  // the page, lets its WebGL context go and stands down; the next control makes a new one.
+  let gone = false
+  let idle: ReturnType<typeof setTimeout> | undefined
+  const standDown = () => {
+    idle = undefined
+    if (gone || views.size) return
+    gone = true
+    if (raf) caf(raf)
+    raf = 0
+    for (const off of offs.splice(0)) off()
+    if (made === mine) {
+      runtime = null
+      made = null
+    }
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  const settle = () => {
+    clearTimeout(idle)
+    idle = views.size ? undefined : setTimeout(standDown, 0)
+  }
+  settle()
+
   return {
     async createView(canvas: HTMLCanvasElement, spec: () => GlassViewSpec): Promise<GlassViewHandle> {
+      if (gone) return getGlassRuntime().then((r) => r.createView(canvas, spec))
       const view: View = {
         canvas,
         ctx: canvas.getContext('2d', { willReadFrequently: false })!,
@@ -850,6 +895,7 @@ async function createRuntime() {
         renderMs: 0,
       }
       views.add(view)
+      settle()
       io.observe(canvas)
       resizeLayers(view, spec())
       wake()
@@ -861,6 +907,7 @@ async function createRuntime() {
         stats: () => ({ renders: view.renders, ms: view.renderMs }),
         dispose: () => {
           views.delete(view)
+          settle()
           io.unobserve(canvas)
           gl.deleteTexture(view.bgTex)
           gl.deleteTexture(view.fgTex)
@@ -871,6 +918,10 @@ async function createRuntime() {
 }
 
 let runtime: ReturnType<typeof createRuntime> | null = null
+let made: object | null = null
+
+/** The events the renderer listens to on the page (window, <html>, its canvas). */
+type PageEvents = WindowEventMap & HTMLElementEventMap & { webglcontextlost: Event; webglcontextrestored: Event }
 
 /** Lazily creates the shared renderer (client only). */
 export function getGlassRuntime() {

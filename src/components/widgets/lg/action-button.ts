@@ -10,6 +10,7 @@
 // `resetAfter` (ms) splits it off again after a success. `sweep` turns the whole page on a success (glass-sweep.ts).
 // Sizes, timings, classes and markup are the original's. MIT — https://github.com/bilalgursen/liquid-glass
 
+import { caf, raf as nextFrame } from '../../base'
 import { glassLayer, type GlassMaterial } from './layer'
 import { sweepFrom, sweepPage, type SweepFrom, type SWEEP } from './glass-sweep'
 import { css, h, s, tw } from './dom'
@@ -136,7 +137,15 @@ export function glassActionButton(o: GlassActionButtonOptions): GlassActionButto
   const layer = glassLayer(el, { material, tint: o.tint, droplet: 'apart' })
 
   // The label's width springs to fit the new text (the sizer holds it, unclipped).
-  const ro = new ResizeObserver(() => (labelBox.style.width = `${sizer.offsetWidth}px`))
+  // (Motionary: written on the next frame, not inside the observer: the width it writes resizes
+  // what is observed, and a browser that measures again within the same frame reports a loop.)
+  let fit = 0
+  const ro = new ResizeObserver(() => {
+    if (!fit) fit = nextFrame(() => {
+      fit = 0
+      labelBox.style.width = `${sizer.offsetWidth}px`
+    })
+  })
   ro.observe(sizer)
 
   const text = (n?: string | Node) => (n === undefined ? '' : typeof n === 'string' ? n : (n.textContent ?? ''))
@@ -230,6 +239,7 @@ export function glassActionButton(o: GlassActionButtonOptions): GlassActionButto
       alive = false
       clearTimeout(resetTimer)
       ro.disconnect()
+      caf(fit)
       el.removeEventListener('click', run)
       layer?.destroy()
     },

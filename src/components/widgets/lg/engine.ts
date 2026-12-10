@@ -16,7 +16,7 @@
 // COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
 
-import { raf as nextFrame } from '../../base'
+import { caf, raf as nextFrame } from '../../base'
 
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
@@ -1603,6 +1603,9 @@ void main() {
 }
 `
 
+/** The events the engine listens to on the page (window, <html>, a media query, its canvas). */
+type PageEvents = WindowEventMap & HTMLElementEventMap & MediaQueryListEventMap & { webglcontextlost: Event }
+
 function createEngine(): GlassEngine | null {
   const glCanvas = document.createElement('canvas')
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
@@ -1877,6 +1880,14 @@ function createEngine(): GlassEngine | null {
   const views = new Set<GlassView>()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   let dead = false
+  // (Motionary: the engine is shared by every glass on the page and lives only while one is there.
+  // Everything it hangs on the page goes through `on`, so the last glass to leave takes it all away.)
+  const offs: Array<() => void> = []
+  const on = <K extends keyof PageEvents>(target: EventTarget, type: K, fn: (e: PageEvents[K]) => void, opts?: boolean | AddEventListenerOptions) => {
+    const listener = fn as unknown as EventListener
+    target.addEventListener(type, listener, opts)
+    offs.push(() => target.removeEventListener(type, listener, opts))
+  }
 
   // Colour resolving: paint any CSS colour into a 1×1 canvas and read it back.
   const probeCanvas = document.createElement('canvas')
@@ -2893,7 +2904,8 @@ function createEngine(): GlassEngine | null {
     wake()
   }
 
-  window.addEventListener(
+  on(
+    window,
     'pointermove',
     (e) => {
       if (e.pointerType !== 'mouse') return
@@ -2905,14 +2917,15 @@ function createEngine(): GlassEngine | null {
     },
     { passive: true },
   )
-  document.documentElement.addEventListener('pointerleave', () => {
+  on(document.documentElement, 'pointerleave', () => {
     pointer.active = false
     pointer.moved = true
     wake()
   })
   // Pull (PULL): a press holds the innermost glass under it that asks to be pulled, and it is
   // followed over the whole window until it lets go.
-  window.addEventListener(
+  on(
+    window,
     'pointerdown',
     (e) => {
       if (!PULL.on || e.button !== 0 || reduced.matches || !(e.target instanceof Node) || HANDED_ON.has(e)) return
@@ -2942,7 +2955,8 @@ function createEngine(): GlassEngine | null {
     },
     { passive: true, capture: true },
   )
-  window.addEventListener(
+  on(
+    window,
     'pointermove',
     (e) => {
       for (const p of pulls.values()) {
@@ -2961,15 +2975,16 @@ function createEngine(): GlassEngine | null {
       wake()
     }
   }
-  window.addEventListener('pointerup', unhold, { passive: true, capture: true })
-  window.addEventListener('pointercancel', unhold, { passive: true, capture: true })
+  on(window, 'pointerup', unhold, { passive: true, capture: true })
+  on(window, 'pointercancel', unhold, { passive: true, capture: true })
   // Pointer light (LIGHT): where the lighting pointer is, what it is over and whether it is held.
   // Which glass that lights is decided when each glass is drawn, so every change asks for a frame.
   const lightMoved = () => {
     pointer.moved = true
     wake()
   }
-  window.addEventListener(
+  on(
+    window,
     'pointermove',
     (e) => {
       // Only the held pointer counts (a lens may come under it): one that moves over the page without pressing asks for nothing.
@@ -2981,7 +2996,8 @@ function createEngine(): GlassEngine | null {
     },
     { passive: true, capture: true },
   )
-  window.addEventListener(
+  on(
+    window,
     'pointerdown',
     (e) => {
       if (!LIGHT.on || e.button !== 0 || HANDED_ON.has(e)) return
@@ -2999,11 +3015,12 @@ function createEngine(): GlassEngine | null {
     for (const s of lights.values()) s.press = false
     lightMoved()
   }
-  window.addEventListener('pointerup', lift, { passive: true, capture: true })
-  window.addEventListener('pointercancel', lift, { passive: true, capture: true })
+  on(window, 'pointerup', lift, { passive: true, capture: true })
+  on(window, 'pointercancel', lift, { passive: true, capture: true })
   // A button's flash (GLOW): a press lights the innermost button under it where it lands, and
   // holds it until that pointer lets go; Space or Enter lights the focused button's centre.
-  window.addEventListener(
+  on(
+    window,
     'pointerdown',
     (e) => {
       if (e.button !== 0 || HANDED_ON.has(e) || !(e.target instanceof Node)) return
@@ -3033,8 +3050,8 @@ function createEngine(): GlassEngine | null {
       wake()
     }
   }
-  window.addEventListener('pointerup', unflash, { passive: true, capture: true })
-  window.addEventListener('pointercancel', unflash, { passive: true, capture: true })
+  on(window, 'pointerup', unflash, { passive: true, capture: true })
+  on(window, 'pointercancel', unflash, { passive: true, capture: true })
   const flashKey = (e: KeyboardEvent) => {
     if (e.key !== ' ' && e.key !== 'Enter') return
     const down = e.type === 'keydown'
@@ -3069,9 +3086,10 @@ function createEngine(): GlassEngine | null {
     }
     wake()
   }
-  window.addEventListener('keydown', flashKey, true)
-  window.addEventListener('keyup', flashKey, true)
-  window.addEventListener(
+  on(window, 'keydown', flashKey, true)
+  on(window, 'keyup', flashKey, true)
+  on(
+    window,
     'focusout',
     () => {
       for (const f of flashes.values()) f.key = false
@@ -3095,9 +3113,10 @@ function createEngine(): GlassEngine | null {
     }
     wake()
   }
-  window.addEventListener('keydown', key, true)
-  window.addEventListener('keyup', key, true)
-  window.addEventListener(
+  on(window, 'keydown', key, true)
+  on(window, 'keyup', key, true)
+  on(
+    window,
     'focusout',
     () => {
       for (const s of lights.values()) s.key = false
@@ -3106,15 +3125,17 @@ function createEngine(): GlassEngine | null {
     true,
   )
   // Theme switches (class="dark", data-theme, color-scheme) re-read every colour.
-  new MutationObserver(invalidateAll).observe(document.documentElement, {
+  const themes = [new MutationObserver(invalidateAll), new MutationObserver(invalidateAll)]
+  themes[0].observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['class', 'data-theme', 'style'],
   })
-  new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
+  themes[1].observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
+  offs.push(() => themes.forEach((m) => m.disconnect()))
+  on(window.matchMedia('(prefers-color-scheme: dark)'), 'change', invalidateAll)
   // A radial bend scales with the viewport.
-  window.addEventListener('resize', invalidateAll, { passive: true })
-  glCanvas.addEventListener('webglcontextlost', () => {
+  on(window, 'resize', invalidateAll, { passive: true })
+  on(glCanvas, 'webglcontextlost', () => {
     dead = true
     for (const v of views) {
       v.lost()
@@ -3129,17 +3150,44 @@ function createEngine(): GlassEngine | null {
     }
     pulls.clear()
     startCoast()
-    engine = undefined
+    if (engine === api) engine = undefined
   })
 
-  return {
+  // (Motionary) When the last glass has left and nothing it set moving still moves, the engine
+  // takes its listeners and observers off the page, lets its WebGL context go and stands down; the
+  // next glass makes a new one. A glass that still holds this one is handed on to that one.
+  let gone = false
+  let idle: ReturnType<typeof setTimeout> | undefined
+  const standDown = () => {
+    idle = undefined
+    if (gone || views.size) return
+    if (drivers.size || coasting || pulls.size) {
+      idle = setTimeout(standDown, 100)
+      return
+    }
+    gone = dead = true
+    if (raf) caf(raf)
+    raf = 0
+    for (const off of offs.splice(0)) off()
+    if (engine === api) engine = undefined
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  const settle = () => {
+    clearTimeout(idle)
+    idle = views.size ? undefined : setTimeout(standDown, 0)
+  }
+  const api: GlassEngine = {
     add: (v) => {
+      if (gone) return void getGlassEngine()?.add(v)
       views.add(v)
+      settle()
       meltsChanged = true
       wake()
     },
     remove: (v) => {
+      if (gone) return void engine?.remove(v)
       views.delete(v)
+      settle()
       lights.delete(v)
       flashes.delete(v)
       // The glass that melted into it lets go.
@@ -3170,14 +3218,16 @@ function createEngine(): GlassEngine | null {
       gl.deleteTexture(p.back.tex)
       gl.deleteTexture(p.front.tex)
     },
-    wake,
+    wake: () => (gone ? engine?.wake() : wake()),
     light: (v, how) => {
+      if (gone) return void engine?.light(v, how)
       // (Not asked whether it takes presses: a button that has just finished its action takes none, and is the one this is for.)
       if (v.button === true || how?.press) flash(v, undefined, undefined, undefined, how?.on, how?.press === true && v.button !== true, how?.brief)
       else flash(v, undefined, undefined, how?.on ?? hostOf(v) ?? undefined, undefined, false, how?.brief)
     },
-    lit: (v) => (flashes.get(v)?.glow.x ?? 0) > 0.004 || (lights.get(v)?.glow.x ?? 0) > 0.004,
+    lit: (v) => (gone ? (engine?.lit(v) ?? false) : (flashes.get(v)?.glow.x ?? 0) > 0.004 || (lights.get(v)?.glow.x ?? 0) > 0.004),
     drive: (step) => {
+      if (gone) return getGlassEngine()?.drive(step) ?? (() => {})
       drivers.add(step)
       if (dead) startCoast()
       else wake()
@@ -3185,6 +3235,9 @@ function createEngine(): GlassEngine | null {
     },
     resolveColor,
   }
+  // A page that never shows a glass after asking for the engine lets it go too.
+  settle()
+  return api
 }
 
 let engine: GlassEngine | null | undefined
