@@ -222,7 +222,8 @@ describe('17.33 liquid glass kit: elements', () => {
       for (const el of els) {
         expect(el.localName, c.id).toBe(`mo-${c.id}`);
         const own = Array.from(el.children).filter((n) => !n.hasAttribute('data-lg-kept'));
-        expect(own.length, c.id).toBeGreaterThan(0);
+        // (The page's toaster draws its toasts in a region of its own, so without a demo it holds nothing.)
+        if (c.id !== 'glass-toaster' || el.hasAttribute('demo')) expect(own.length, c.id).toBeGreaterThan(0);
         built.set(el, own);
         for (const kept of el.querySelectorAll('[data-lg-kept]')) expect((kept as HTMLElement).hidden, c.id).toBe(true);
       }

@@ -263,7 +263,7 @@ export function glassInputError({ hideAfter = INPUT_ERROR.hideAfter, onShownChan
     p.leaving = true
     const { leave } = INPUT_ERROR
     const coming = p.arrival
-    if (coming && coming.playState !== 'finished') coming.commitStyles()
+    if (coming && coming.playState !== 'finished') coming.commitStyles?.()
     coming?.cancel()
     p.out = reduced()
       ? p.node.animate([{ opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' })
