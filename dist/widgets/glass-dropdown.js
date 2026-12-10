@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { g as glassMenu, f as fillMenu } from '../chunks/glass-menu-CCdOj26E.js';
-import { B as injectLg, D as tuck, R as glassIcon, E as oneOf, F as keptElements, I as ownClass } from '../chunks/kit-DhbKGQ1j.js';
+import { g as glassMenu, f as fillMenu } from '../chunks/glass-menu-VJkegEIO.js';
+import { B as injectLg, D as tuck, R as glassIcon, E as oneOf, F as keptElements, I as ownClass } from '../chunks/kit-CSMalWas.js';
 
 function defineGlassDropdown(tag = 'usa-glass-dropdown') {
     const ctor = defineElement(tag, (Base) => class GlassDropdown extends Base {

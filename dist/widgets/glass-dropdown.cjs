@@ -3,8 +3,8 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var widgets_glassMenu = require('../chunks/glass-menu-CepUiRw0.cjs');
-var kit = require('../chunks/kit-DLrdJTF_.cjs');
+var widgets_glassMenu = require('../chunks/glass-menu-Dyokys8w.cjs');
+var kit = require('../chunks/kit-C_3DI3OU.cjs');
 
 function defineGlassDropdown(tag = 'usa-glass-dropdown') {
     const ctor = base.defineElement(tag, (Base) => class GlassDropdown extends Base {

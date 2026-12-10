@@ -1,10 +1,10 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { a as sweepPage, s as sweepFrom, g as glassActionButton } from '../chunks/action-button-8hhV-w4J.js';
-import { g as glassButton } from '../chunks/button-52DsbrXW.js';
-import { B as injectLg, D as tuck, J as keepText, E as oneOf, I as ownClass, y as hugeicon, N as numIn, h, t as tw, z as demoGrid } from '../chunks/kit-DhbKGQ1j.js';
-import { g as glassTabs } from '../chunks/tabs-BRQTVWKj.js';
+import { a as sweepPage, s as sweepFrom, g as glassActionButton } from '../chunks/action-button-BNd_7hhT.js';
+import { g as glassButton } from '../chunks/button-CzOSZDDg.js';
+import { B as injectLg, D as tuck, J as keepText, E as oneOf, I as ownClass, y as hugeicon, N as numIn, h, t as tw, z as demoGrid } from '../chunks/kit-CSMalWas.js';
+import { g as glassTabs } from '../chunks/tabs-Br8te935.js';
 
 /** Sets of four, each read from the back of the band to its front; `null` is the kit's own palette. */
 const SETS = [

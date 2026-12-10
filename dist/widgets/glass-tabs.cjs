@@ -4,8 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var glassKit33 = require('../chunks/glass-kit-33-C9mm2MTn.cjs');
-var tabs = require('../chunks/tabs-gd6xvHPt.cjs');
-var kit = require('../chunks/kit-DLrdJTF_.cjs');
+var tabs = require('../chunks/tabs-DNt4jVp0.cjs');
+var kit = require('../chunks/kit-C_3DI3OU.cjs');
 
 function defineGlassTabs(tag = 'usa-glass-tabs') {
     const ctor = base.defineElement(tag, (Base) => class GlassTabs extends Base {

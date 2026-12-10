@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { g as glassActionButton } from '../chunks/action-button-8hhV-w4J.js';
-import { B as injectLg, J as keepText, K as iconOf, D as tuck, E as oneOf, I as ownClass, N as numIn } from '../chunks/kit-DhbKGQ1j.js';
+import { g as glassActionButton } from '../chunks/action-button-BNd_7hhT.js';
+import { B as injectLg, J as keepText, K as iconOf, D as tuck, E as oneOf, I as ownClass, N as numIn } from '../chunks/kit-CSMalWas.js';
 
 function defineGlassActionButton(tag = 'usa-glass-action-button') {
     const ctor = defineElement(tag, (Base) => class GlassActionButton extends Base {

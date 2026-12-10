@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_glassSlider = require('../chunks/glass-slider-BytYwM4E.cjs');
+var widgets_glassSlider = require('../chunks/glass-slider-YQIoluUO.cjs');
 
 
 

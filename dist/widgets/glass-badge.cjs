@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_glassBadge = require('../chunks/glass-badge-BrV4IPjF.cjs');
+var widgets_glassBadge = require('../chunks/glass-badge-MqE-MgQh.cjs');
 
 
 

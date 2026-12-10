@@ -2,8 +2,8 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var card = require('../chunks/card-vfBeCfe5.cjs');
-var kit = require('../chunks/kit-DLrdJTF_.cjs');
+var card = require('../chunks/card-Cw7e7qof.cjs');
+var kit = require('../chunks/kit-C_3DI3OU.cjs');
 
 function defineGlassCard(tag = 'usa-glass-card') {
     const ctor = base.defineElement(tag, (Base) => class GlassCard extends Base {

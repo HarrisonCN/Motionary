@@ -2,8 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { d as parseOptions } from '../chunks/glass-kit-33-COicQgps.js';
-import { g as glassTabs } from '../chunks/tabs-BRQTVWKj.js';
-import { B as injectLg, D as tuck, F as keptElements, I as ownClass, E as oneOf, R as glassIcon } from '../chunks/kit-DhbKGQ1j.js';
+import { g as glassTabs } from '../chunks/tabs-Br8te935.js';
+import { B as injectLg, D as tuck, F as keptElements, I as ownClass, E as oneOf, R as glassIcon } from '../chunks/kit-CSMalWas.js';
 
 function defineGlassTabs(tag = 'usa-glass-tabs') {
     const ctor = defineElement(tag, (Base) => class GlassTabs extends Base {

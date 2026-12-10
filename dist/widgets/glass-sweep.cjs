@@ -3,10 +3,10 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var actionButton = require('../chunks/action-button-WMmn8Nja.cjs');
-var button = require('../chunks/button-B37vVG94.cjs');
-var kit = require('../chunks/kit-DLrdJTF_.cjs');
-var tabs = require('../chunks/tabs-gd6xvHPt.cjs');
+var actionButton = require('../chunks/action-button-1udXblzI.cjs');
+var button = require('../chunks/button-kG77zm7m.cjs');
+var kit = require('../chunks/kit-C_3DI3OU.cjs');
+var tabs = require('../chunks/tabs-DNt4jVp0.cjs');
 
 /** Sets of four, each read from the back of the band to its front; `null` is the kit's own palette. */
 const SETS = [
