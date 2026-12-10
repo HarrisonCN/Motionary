@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Showcase: the library rests when nobody is there (`showcase/rest.js`). It follows the shared breath's state: after 45 s without input the live card previews slow to half speed, after 3 minutes (or in a hidden tab) they slow almost to a stop and a quiet note says the page is resting, and any input wakes them back up to speed over about a second. The previews are slowed with the workbench's time warp, so no component is touched. Reduced motion changes nothing. No library change.
 - Showcase: `showcase/life.html`, the "Life & breath" (生命与呼吸) exhibition for 18.0. Seven live chapters driven by `motionary/runtime/breath`: the breath curve against a 17 sine, a still life that changes only volume, depth and light, one breath at a time with `breath.focus()`, a press on `spring.alive` with its measured scale curve, seeded arrival variance, rest and sleep, and a 17 ↔ 18 era switch with the token table. No library change.
 
 - Showcase: the library home (`showcase/library.html`) now breathes. Beside the title sits a field of contour rings driven by `motionary/runtime/breath`, with a live tick scale and readout and a link into the exhibition. Only one thing breathes at a time: the field while it is in view, the logo mark after you scroll past it, and nothing while the workbench is open. Reduced motion draws one still frame. No library change.
