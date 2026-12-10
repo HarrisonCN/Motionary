@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -170,7 +170,7 @@ export function defineHeartMonitor(tag = 'usa-heart-monitor'): CustomElementCons
       const loop = () => {
         if (raf || !visible) return;
         if (this.reduced) return still();
-        raf = requestAnimationFrame(frame);
+        raf = nextFrame(frame, this);
       };
       const set = (v: number) => {
         const n = clampBpm(v);
@@ -212,7 +212,7 @@ export function defineHeartMonitor(tag = 'usa-heart-monitor'): CustomElementCons
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         root.remove();
         this._api = null;
       });

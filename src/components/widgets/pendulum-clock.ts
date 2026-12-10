@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -177,7 +177,7 @@ export function definePendulumClock(tag = 'usa-pendulum-clock'): CustomElementCo
       };
       const loop = () => {
         if (raf || !visible || wound <= 0 || this.reduced) return;
-        raf = requestAnimationFrame(frame);
+        raf = nextFrame(frame, this);
       };
       // the hands and the strikes go on in a background tab, where frames stop
       timer = window.setInterval(() => {
@@ -218,7 +218,7 @@ export function definePendulumClock(tag = 'usa-pendulum-clock'): CustomElementCo
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         clearInterval(timer);
         strikeTimers.forEach(clearTimeout);
         root.remove();

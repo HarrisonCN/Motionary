@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -136,16 +136,16 @@ export function defineBreathGuide(tag = 'usa-breath-guide'): CustomElementConstr
         }
       };
       const loop = () => {
-        raf = requestAnimationFrame(() => {
+        raf = nextFrame(() => {
           raf = 0;
           if (!running()) return;
           show(performance.now());
           if (running()) loop();
-        });
+        }, this);
       };
       const finish = () => {
         started = null;
-        cancelAnimationFrame(raf);
+        caf(raf);
         clearInterval(timer);
         raf = 0;
         phase = '';
@@ -192,7 +192,7 @@ export function defineBreathGuide(tag = 'usa-breath-guide'): CustomElementConstr
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         clearInterval(timer);
         root.remove();
         this._api = null;

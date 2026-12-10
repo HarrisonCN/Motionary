@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -150,7 +150,7 @@ export function defineAquarium(tag = 'usa-aquarium'): CustomElementConstructor |
       };
       const loop = () => {
         if (raf || !visible || this.reduced) return;
-        raf = requestAnimationFrame(frame);
+        raf = nextFrame(frame, this);
       };
       const feed = (k: number) => {
         if (disabled) return;
@@ -213,7 +213,7 @@ export function defineAquarium(tag = 'usa-aquarium'): CustomElementConstructor |
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         root.remove();
         this._api = null;
       });

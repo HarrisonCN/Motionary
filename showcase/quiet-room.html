@@ -150,8 +150,11 @@
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
     import { defineWidgets } from '../dist/components/widgets.js';
-    import { getBreath } from '../dist/runtime/breath.js';
-    // 18: one breath for the whole page; the switch below turns it back to 17 (each widget keeps its own lap)
+    import { use } from '../dist/runtime.js';
+    import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
+    // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
+    // the switch below turns it back to 17 (each widget keeps its own lap)
+    use(breathModule);
     const breath = getBreath();
     defineMoAliases();
     defineWidgets('17.34');

@@ -6,7 +6,6 @@
  * Docs: docs/quiet-room-17-34.md, demo showcase/quiet-room.html.
  */
 import { registry } from '../../runtime/registry';
-import { alignDelay, breathCurve, breathPhase, BREATH_DEFAULTS } from '../../runtime/breath';
 import { motionEra } from '../core/era';
 import { parseNote, noteFreq } from './bench-kit-31';
 
@@ -18,6 +17,31 @@ const mod = (n: number, m: number): number => ((n % m) + m) % m;
 const TAU = Math.PI * 2;
 
 /* ---------------------------------------------------------------- the page breath */
+
+/*
+ * The breath maths of `motionary/runtime/breath` (17.33), repeated here because components may only import the core
+ * (docs/architecture.md): one breath of 5.5 s, 40 % in. test/quiet-room-17-34.test.ts checks that both give the same
+ * numbers, so a change to the runtime fails the test until this copy follows.
+ */
+export const QUIET_BREATH = /*#__PURE__*/ Object.freeze({ period: 5500, inhale: 0.4, restDepth: 0.5 });
+/** The breath curve at phase `p` (0–1), as `breathCurve` of the runtime. */
+export function quietBreathCurve(p: number, inhale: number = QUIET_BREATH.inhale): number {
+  const q = mod(fin(p, 0), 1);
+  const i = clamp(fin(inhale, QUIET_BREATH.inhale), 0.2, 0.6);
+  if (q < i) return (1 - Math.cos((Math.PI * q) / i)) / 2;
+  return (1 + Math.cos(Math.PI * Math.pow((q - i) / (1 - i), 0.75))) / 2;
+}
+/** Phase (0 ≤ p < 1) at `ms` on a clock that started at phase 0, as `breathPhase` of the runtime. */
+export const quietBreathPhase = (ms: number, period: number = QUIET_BREATH.period): number => {
+  const T = Math.max(1, fin(period, QUIET_BREATH.period));
+  return mod(fin(ms, 0), T) / T;
+};
+/** Negative delay that lines a CSS loop up with the breath, as `alignDelay` of the runtime. */
+export const quietAlignDelay = (nowMs: number, period: number = QUIET_BREATH.period, multiple = 1): number => {
+  const len = Math.max(1, fin(period, QUIET_BREATH.period) * (fin(multiple, 1) > 0 ? fin(multiple, 1) : 1));
+  const d = -mod(fin(nowMs, 0), len);
+  return d === 0 ? 0 : d;
+};
 
 /**
  * Where an idle loop takes its rhythm from:
@@ -51,7 +75,7 @@ export function quietBreathMode(pref: unknown, reduced: boolean, era: '17' | '18
 }
 
 /** The page's breath depth from `<html data-mo-breath>`: 1 awake, 0.5 resting, 0 asleep or still. */
-export const breathDepthOf = (state: unknown): number => (state === 'rest' ? BREATH_DEFAULTS.restDepth : state === 'sleep' || state === 'still' ? 0 : 1);
+export const breathDepthOf = (state: unknown): number => (state === 'rest' ? QUIET_BREATH.restDepth : state === 'sleep' || state === 'still' ? 0 : 1);
 
 /**
  * The breath at `nowMs` for a widget whose own lap is `lapMs`: `value` 0 (empty) → 1 (full) and `depth` 0–1.
@@ -67,7 +91,7 @@ export function quietBreathAt(mode: QuietBreath, nowMs: number, lapMs: number, p
       return { value: s.value, depth: s.depth };
     }
   }
-  return { value: breathCurve(breathPhase(nowMs, BREATH_DEFAULTS.period)), depth: breathDepthOf(pageState) };
+  return { value: quietBreathCurve(quietBreathPhase(nowMs, QUIET_BREATH.period)), depth: breathDepthOf(pageState) };
 }
 
 interface QuietHost {
@@ -93,8 +117,8 @@ export function linkQuietBreath(host: QuietHost, el: HTMLElement, lapMs: number,
     const st = el.style;
     if (mode === 'shared' && b) b.align(el, multiple);
     else if (mode === 'era') {
-      st.setProperty('--mo-breath-period', `${Math.round(BREATH_DEFAULTS.period * multiple)}ms`);
-      st.setProperty('--mo-breath-delay', `${Math.round(alignDelay(performance.now(), BREATH_DEFAULTS.period, multiple))}ms`);
+      st.setProperty('--mo-breath-period', `${Math.round(QUIET_BREATH.period * multiple)}ms`);
+      st.setProperty('--mo-breath-delay', `${Math.round(quietAlignDelay(performance.now(), QUIET_BREATH.period, multiple))}ms`);
     } else {
       st.setProperty('--mo-breath-period', `${Math.round(lapMs * multiple)}ms`);
       st.setProperty('--mo-breath-delay', '0ms');
@@ -373,7 +397,7 @@ export interface TeaKind {
 }
 
 /** The teas a cup knows: water temperature and steeping time from common brewing guides. */
-export const TEAS: Record<string, TeaKind> = Object.freeze({
+export const TEAS: Record<string, TeaKind> = /*#__PURE__*/ Object.freeze({
   green: { name: 'Green', temp: 80, steep: 120, color: '#a9b545' },
   white: { name: 'White', temp: 85, steep: 240, color: '#e0c47c' },
   oolong: { name: 'Oolong', temp: 90, steep: 180, color: '#b8792d' },
@@ -472,7 +496,7 @@ export function fishStep(f: Fish, dtMs: number, rnd: () => number, food?: { x: n
 /** Days in a synodic month (new moon to new moon). */
 export const SYNODIC = 29.530588853;
 /** A new moon: 2000-01-06 18:14 UTC. */
-const NEW_MOON_2000 = Date.UTC(2000, 0, 6, 18, 14);
+const NEW_MOON_2000 = /*#__PURE__*/ Date.UTC(2000, 0, 6, 18, 14);
 const DAY = 86400000;
 
 /** The moon's age in days (0 new → ~14.8 full → ~29.5) at a time (ms or a Date). */

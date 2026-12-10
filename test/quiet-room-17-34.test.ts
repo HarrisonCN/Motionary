@@ -7,9 +7,10 @@ import {
   parseBreathPattern, guideAt, ecgAt, beatMs, heartAlarm, soilAfter, soilWord, leafDroop, parseChimes, chimeStep,
   crossedTubes, parseLight, lightOn, lightWords, TEAS, teaTemp, steamLevel, steepShade, sipWord, parseClockTime,
   clockAngles, strikeCount, pendulumAngle, fishStep, SYNODIC, moonAge, moonLit, moonPhaseName, nextMoon, moonShadePath,
-  spinDecay, rpmOf, flickSpeed, angleFrom, type Fish, type LavaBlob,
+  spinDecay, rpmOf, flickSpeed, angleFrom, QUIET_BREATH, quietBreathCurve, quietBreathPhase, quietAlignDelay,
+  type Fish, type LavaBlob,
 } from '../src/components/widgets/quiet-kit-34';
-import { getBreath } from '../src/runtime/breath';
+import { getBreath, breathCurve, breathPhase, alignDelay, BREATH_DEFAULTS } from '../src/runtime/breath';
 import { registry } from '../src/runtime/registry';
 import { components as cat } from '../showcase/catalog/quiet-room.js';
 import { COLLECTIONS } from '../showcase/home-collections.js';
@@ -61,6 +62,22 @@ afterEach(() => {
 });
 
 describe('17.34 quiet room helpers', () => {
+  it('the copy of the breath maths gives the same numbers as motionary/runtime/breath', () => {
+    // components may not import the runtime (docs/architecture.md), so quiet-kit-34 keeps its own copy
+    expect(QUIET_BREATH.period).toBe(BREATH_DEFAULTS.period);
+    expect(QUIET_BREATH.inhale).toBe(BREATH_DEFAULTS.inhale);
+    expect(QUIET_BREATH.restDepth).toBe(BREATH_DEFAULTS.restDepth);
+    for (let p = -0.5; p <= 1.5; p += 0.0625) {
+      expect(quietBreathCurve(p)).toBeCloseTo(breathCurve(p), 12);
+      expect(quietBreathCurve(p, 0.25)).toBeCloseTo(breathCurve(p, 0.25), 12);
+    }
+    for (const ms of [-7000, -1, 0, 1, 2200, 5499, 5500, 123456.7]) {
+      expect(quietBreathPhase(ms)).toBeCloseTo(breathPhase(ms), 12);
+      expect(quietBreathPhase(ms, 3000)).toBeCloseTo(breathPhase(ms, 3000), 12);
+      expect(quietAlignDelay(ms)).toBeCloseTo(alignDelay(ms), 9);
+      expect(quietAlignDelay(ms, 5500, 2)).toBeCloseTo(alignDelay(ms, 5500, 2), 9);
+    }
+  });
   it('the page breath: which rhythm a widget follows, its depth and its value', () => {
     // reduced motion always stands still; `own` always keeps its lap; a running page breath wins next
     expect(quietBreathMode('auto', true, '18', true)).toBe('still');
@@ -143,7 +160,8 @@ describe('17.34 quiet room helpers', () => {
     expect(parseBreathPattern('CALM')).toEqual([5.5, 0, 5.5, 0]);
     expect(parseBreathPattern('4 6')).toEqual([4, 0, 6, 0]);
     expect(parseBreathPattern('3,2,5')).toEqual([3, 2, 5, 0]);
-    expect(parseBreathPattern('0 30 4 -1')).toEqual([1, 20, 4, 0]);
+    expect(parseBreathPattern('0 30 0 25')).toEqual([1, 20, 1, 20]);
+    expect(parseBreathPattern('4-7-8')).toEqual([4, 7, 8, 0]);
     expect(parseBreathPattern('x')).toEqual([4, 4, 4, 4]);
     const box = [4, 4, 4, 4];
     expect(guideAt(0, box, 4)).toEqual({ round: 1, phase: 'in', left: 4, progress: 0, size: 0 });
@@ -585,7 +603,7 @@ describe('17.34 quiet room', () => {
 
   it('houseplant dries out, says when it is thirsty, and takes water', () => {
     fakeClock();
-    const el = mount<any>('<mo-houseplant moisture="0.4" dry-hours="1" speed="60" name="Fern"></mo-houseplant>');
+    const el = mount<any>('<mo-houseplant moisture="0.41" dry-hours="1" speed="60" name="Fern"></mo-houseplant>');
     const thirsty = events(el, 'thirsty');
     const waters = events(el, 'water');
     const meter = el.querySelector('[role="meter"]') as HTMLElement;
@@ -593,26 +611,26 @@ describe('17.34 quiet room', () => {
     const note = el.querySelector('.usa-quiet-note') as HTMLElement;
     const root = el.querySelector('.usa-plant') as HTMLElement;
     expect(meter.getAttribute('aria-label')).toBe('Fern soil moisture');
-    expect(meter.getAttribute('aria-valuenow')).toBe('40');
+    expect(meter.getAttribute('aria-valuenow')).toBe('41');
     expect(btn.getAttribute('aria-label')).toBe('Water the fern');
     expect(note.textContent).toBe('Happy');
     expect(el.querySelectorAll('.usa-plant-leaf').length).toBe(7);
-    // a full pot dries in a minute here, so 0.4 turns thirsty after about four seconds
+    // a full pot dries in a minute here (1/60 a second), so 0.41 drops below 0.35 between the third and fourth second
     vi.advanceTimersByTime(3000);
     expect(thirsty).toEqual([]);
     vi.advanceTimersByTime(1000);
     expect(thirsty.length).toBe(1);
-    expect(thirsty[0].moisture).toBeCloseTo(0.333, 2);
+    expect(thirsty[0].moisture).toBeCloseTo(0.3433, 3);
     expect(el.state).toBe('thirsty');
     expect(note.textContent).toBe('Thirsty');
     expect(root.hasAttribute('data-thirsty')).toBe(true);
     expect(Number(root.style.getPropertyValue('--droop'))).toBeGreaterThan(0);
     press(btn);
-    expect(waters).toEqual([{ moisture: 0.68 }]);
+    expect(waters).toEqual([{ moisture: 0.69 }]);
     expect(note.textContent).toBe('Happy');
     expect(root.hasAttribute('data-thirsty')).toBe(false);
     el.water(0.5);
-    expect(waters.at(-1).moisture).toBe(1.18);
+    expect(waters.at(-1).moisture).toBe(1.19);
     expect(root.hasAttribute('data-soggy')).toBe(true);
     expect(note.textContent).toBe('Soggy, let it drain');
     expect((el.querySelector('output') as HTMLElement).textContent).toBe('Fern watered, too much: soggy');

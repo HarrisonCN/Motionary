@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -120,7 +120,7 @@ export function defineWindChime(tag = 'usa-wind-chime'): CustomElementConstructo
       };
       const loop = () => {
         if (raf || !visible || this.reduced) return;
-        raf = requestAnimationFrame(frame);
+        raf = nextFrame(frame, this);
       };
       this._api = { ring: (i) => strike(Math.round(i), 40, 'key') };
       loop();
@@ -178,7 +178,7 @@ export function defineWindChime(tag = 'usa-wind-chime'): CustomElementConstructo
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         root.remove();
         this._api = null;
       });

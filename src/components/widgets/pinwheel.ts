@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -134,7 +134,7 @@ export function definePinwheel(tag = 'usa-pinwheel'): CustomElementConstructor |
           rest();
           return;
         }
-        raf = requestAnimationFrame(frame);
+        raf = nextFrame(frame, this);
       };
       const spin = (v: number) => {
         if (disabled || !Number.isFinite(v)) return;
@@ -228,7 +228,7 @@ export function definePinwheel(tag = 'usa-pinwheel'): CustomElementConstructor |
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         root.remove();
         this._api = null;
       });

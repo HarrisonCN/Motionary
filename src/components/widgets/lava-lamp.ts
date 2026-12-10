@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as nextFrame, caf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -124,7 +124,7 @@ export function defineLavaLamp(tag = 'usa-lava-lamp'): CustomElementConstructor 
         if (raf || !visible || this.reduced) return;
         // switched off and fully settled: stop until something changes
         if (!on && blobs.every((b) => b.heat < 0.02 && Math.abs(b.vy) < 0.001)) return;
-        raf = requestAnimationFrame(frame);
+        raf = nextFrame(frame, this);
       };
       const set = (next: boolean) => {
         if (next === on) return;
@@ -148,7 +148,7 @@ export function defineLavaLamp(tag = 'usa-lava-lamp'): CustomElementConstructor 
       });
 
       this.onCleanup(() => {
-        cancelAnimationFrame(raf);
+        caf(raf);
         root.remove();
         this._api = null;
       });

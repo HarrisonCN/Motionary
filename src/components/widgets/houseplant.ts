@@ -7,7 +7,7 @@ import css from './quiet-kit-34.css?raw';
 
 /**
  * A potted plant that needs you now and then. The soil dries out over `dry-hours` (sped up by `speed`, so a demo can
- * dry in a minute); below a third the leaves start to hang and turn dull, and when it is dry they go limp. Water it
+ * dry in a minute); below 0.35 the leaves start to hang and turn dull, and when it is dry they go limp. Water it
  * and drops fall, the soil darkens and the leaves lift back; too much and the pot says it is soggy and drains slowly.
  * The leaves sway gently on the page breath on an 18 page and their own lap otherwise. A meter under the pot shows the
  * moisture to everyone, and a change of state (thirsty, dry, watered) is announced once. Under reduced motion nothing
@@ -16,7 +16,7 @@ import css from './quiet-kit-34.css?raw';
  * Attributes: `moisture` (0–1.4 at the start, 0.7), `dry-hours` (hours for a wet pot to dry, 72), `speed` (1),
  * `leaves` (3–9, 7), `name` (what the plant is called, Plant), `breath` (`auto`, `page` or `own`), `disabled`,
  * `haptics`. Colours `--usa-houseplant-leaf`, `--usa-houseplant-pot`.
- * Events: `usa:water` ({ moisture }), `usa:thirsty` ({ moisture }) when it first drops below a third.
+ * Events: `usa:water` ({ moisture }), `usa:thirsty` ({ moisture }) when it first drops below 0.35.
  * Properties: `moisture`, `state` (dry, thirsty, moist, wet or soggy). Methods: `water(amount?)`.
  */
 export interface UsaHouseplantElement extends UsaElement {
