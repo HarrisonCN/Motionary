@@ -172,3 +172,31 @@ html.wb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .lib-stage, .lib-stage iframe, .wb-frame, .wb-frame iframe, .lib-toast, .wb-stage { transition: none; }
 }
+
+/* ---------------- 18.0 · alive (the hero breathes) ---------------- */
+.lib-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 30vw, 400px); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(24px, 5vw, 80px); max-width: none; }
+.lib-hero > h1 { grid-column: 1; grid-row: 2; }
+.lib-hero > p { grid-column: 1; grid-row: 3; }
+.lib-alive { grid-column: 2; grid-row: 1 / span 4; margin: 0; display: grid; gap: 14px; align-self: center; }
+.lib-alive-field { display: block; width: 100%; aspect-ratio: 1; opacity: 0; transition: opacity 1.2s var(--ease-out); touch-action: pan-y; }
+.lib-alive.is-live .lib-alive-field { opacity: 1; }
+.lib-alive-cap { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 10px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); }
+.lib-alive-k { color: var(--text); font-weight: 600; letter-spacing: 0.01em; }
+.lib-alive-read { font: 500 0.74rem var(--mono); font-variant-numeric: tabular-nums; text-align: end; min-width: 11ch; }
+.lib-alive-scale { grid-column: 1 / -1; width: 100%; height: 12px; overflow: visible; }
+.lib-alive-scale line { stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke 0.35s var(--ease-out); }
+.lib-alive-scale line.on { stroke: var(--cobalt); }
+[data-theme="dark"] .lib-alive-scale line.on { stroke: var(--ice); }
+.lib-alive-link { grid-column: 1 / -1; justify-self: start; color: var(--cobalt); font-weight: 600; text-decoration: none; }
+.lib-alive-link:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+[data-theme="dark"] .lib-alive-link { color: var(--ice); }
+.lib-mark svg { transform-origin: 50% 50%; }
+@media (max-width: 860px) {
+  .lib-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .lib-hero > h1, .lib-hero > p { grid-row: auto; }
+  .lib-alive { grid-column: 1; grid-row: auto; margin-top: 28px; }
+  .lib-alive-field { aspect-ratio: 16 / 9; max-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-alive-field, .lib-alive-scale line { transition: none; }
+}
