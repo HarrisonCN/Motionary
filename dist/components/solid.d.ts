@@ -2840,12 +2840,17 @@ interface LegacyAttributes {
         'video-scrub'?: string | boolean | number;
     };
     'usa-glass-accordion': {
+        backdrop?: string | boolean | number;
+        bounce?: string | boolean | number;
+        collapsible?: string | boolean | number;
+        controls?: string | boolean | number;
+        label?: string | boolean | number;
         multiple?: string | boolean | number;
         tempo?: string | boolean | number;
         variant?: string | boolean | number;
     };
     'usa-glass-action-button': {
-        color?: string | boolean | number;
+        colors?: string | boolean | number;
         disabled?: string | boolean | number;
         duration?: string | boolean | number;
         'error-label'?: string | boolean | number;
@@ -2854,26 +2859,28 @@ interface LegacyAttributes {
         icon?: string | boolean | number;
         label?: string | boolean | number;
         material?: string | boolean | number;
-        palette?: string | boolean | number;
         'pending-label'?: string | boolean | number;
         'reset-after'?: string | boolean | number;
         size?: string | boolean | number;
         'success-label'?: string | boolean | number;
         sweep?: string | boolean | number;
+        tint?: string | boolean | number;
     };
     'usa-glass-badge': {
         color?: string | boolean | number;
         'dot-color'?: string | boolean | number;
+        ink?: string | boolean | number;
         speed?: string | boolean | number;
         text?: string | boolean | number;
         tint?: string | boolean | number;
-        width?: string | boolean | number;
     };
     'usa-glass-button': {
         color?: string | boolean | number;
         disabled?: string | boolean | number;
+        href?: string | boolean | number;
         icon?: string | boolean | number;
         'icon-position'?: string | boolean | number;
+        ink?: string | boolean | number;
         label?: string | boolean | number;
         material?: string | boolean | number;
         pull?: string | boolean | number;
@@ -2884,33 +2891,36 @@ interface LegacyAttributes {
     };
     'usa-glass-button-group': {
         color?: string | boolean | number;
+        demo?: string | boolean | number;
+        disabled?: string | boolean | number;
         label?: string | boolean | number;
+        loop?: string | boolean | number;
         material?: string | boolean | number;
         orientation?: string | boolean | number;
-        reveal?: string | boolean | number;
         size?: string | boolean | number;
     };
     'usa-glass-card': {
         blur?: string | boolean | number;
         color?: string | boolean | number;
+        live?: string | boolean | number;
         material?: string | boolean | number;
         padding?: string | boolean | number;
         radius?: string | boolean | number;
-        strength?: string | boolean | number;
         tint?: string | boolean | number;
     };
     'usa-glass-checkbox': {
         color?: string | boolean | number;
         description?: string | boolean | number;
         disabled?: string | boolean | number;
-        indeterminate?: string | boolean | number;
         label?: string | boolean | number;
         name?: string | boolean | number;
         shape?: string | boolean | number;
         size?: string | boolean | number;
-        value?: string | boolean | number;
+        swell?: string | boolean | number;
+        theme?: string | boolean | number;
     };
     'usa-glass-date-reel': {
+        disabled?: string | boolean | number;
         'hour-cycle'?: string | boolean | number;
         intro?: string | boolean | number;
         label?: string | boolean | number;
@@ -2921,36 +2931,41 @@ interface LegacyAttributes {
         mode?: string | boolean | number;
         name?: string | boolean | number;
         quick?: string | boolean | number;
+        readonly?: string | boolean | number;
     };
     'usa-glass-dialog': {
-        close?: string | boolean | number;
-        description?: string | boolean | number;
+        actions?: string | boolean | number;
+        destructive?: string | boolean | number;
+        'dialog-icon'?: string | boolean | number;
+        dim?: string | boolean | number;
+        field?: string | boolean | number;
         heading?: string | boolean | number;
         icon?: string | boolean | number;
         label?: string | boolean | number;
-        material?: string | boolean | number;
+        primary?: string | boolean | number;
         shortcut?: string | boolean | number;
-        size?: string | boolean | number;
-        tempo?: string | boolean | number;
+        stack?: string | boolean | number;
         text?: string | boolean | number;
+        trigger?: string | boolean | number;
         variant?: string | boolean | number;
         width?: string | boolean | number;
     };
     'usa-glass-dropdown': {
+        align?: string | boolean | number;
+        chevron?: string | boolean | number;
         from?: string | boolean | number;
         icon?: string | boolean | number;
         label?: string | boolean | number;
-        material?: string | boolean | number;
         offset?: string | boolean | number;
         over?: string | boolean | number;
-        size?: string | boolean | number;
         tempo?: string | boolean | number;
     };
     'usa-glass-input': {
         autocomplete?: string | boolean | number;
         button?: string | boolean | number;
-        'button-icon'?: string | boolean | number;
+        clearable?: string | boolean | number;
         disabled?: string | boolean | number;
+        'done-label'?: string | boolean | number;
         'hide-after'?: string | boolean | number;
         'invalid-message'?: string | boolean | number;
         label?: string | boolean | number;
@@ -2962,6 +2977,7 @@ interface LegacyAttributes {
         placeholder?: string | boolean | number;
         required?: string | boolean | number;
         size?: string | boolean | number;
+        'start-icon'?: string | boolean | number;
         type?: string | boolean | number;
     };
     'usa-glass-menu': {
@@ -2969,30 +2985,34 @@ interface LegacyAttributes {
         icon?: string | boolean | number;
         'icon-only'?: string | boolean | number;
         label?: string | boolean | number;
-        material?: string | boolean | number;
         offset?: string | boolean | number;
         side?: string | boolean | number;
-        size?: string | boolean | number;
         tempo?: string | boolean | number;
         trigger?: string | boolean | number;
     };
     'usa-glass-popover': {
-        close?: string | boolean | number;
+        description?: string | boolean | number;
         from?: string | boolean | number;
         heading?: string | boolean | number;
         icon?: string | boolean | number;
+        icons?: string | boolean | number;
         label?: string | boolean | number;
-        material?: string | boolean | number;
-        size?: string | boolean | number;
+        options?: string | boolean | number;
+        over?: string | boolean | number;
+        'show-choice'?: string | boolean | number;
         tempo?: string | boolean | number;
+        variant?: string | boolean | number;
         width?: string | boolean | number;
     };
     'usa-glass-search': {
+        arrive?: string | boolean | number;
+        empty?: string | boolean | number;
         label?: string | boolean | number;
         'layers-after'?: string | boolean | number;
         limit?: string | boolean | number;
         name?: string | boolean | number;
         placeholder?: string | boolean | number;
+        tempo?: string | boolean | number;
         width?: string | boolean | number;
     };
     'usa-glass-select': {
@@ -3001,13 +3021,12 @@ interface LegacyAttributes {
         name?: string | boolean | number;
         options?: string | boolean | number;
         placeholder?: string | boolean | number;
-        side?: string | boolean | number;
-        size?: string | boolean | number;
         tempo?: string | boolean | number;
         width?: string | boolean | number;
     };
     'usa-glass-slide-confirm': {
         color?: string | boolean | number;
+        demo?: string | boolean | number;
         disabled?: string | boolean | number;
         duration?: string | boolean | number;
         'error-label'?: string | boolean | number;
@@ -3026,20 +3045,25 @@ interface LegacyAttributes {
     };
     'usa-glass-slider': {
         color?: string | boolean | number;
-        disabled?: string | boolean | number;
+        dispersion?: string | boolean | number;
         'end-icon'?: string | boolean | number;
         label?: string | boolean | number;
+        'lens-scale'?: string | boolean | number;
+        magnification?: string | boolean | number;
         max?: string | boolean | number;
         min?: string | boolean | number;
         name?: string | boolean | number;
+        refraction?: string | boolean | number;
+        'rest-frost'?: string | boolean | number;
         'show-value'?: string | boolean | number;
         size?: string | boolean | number;
         'start-icon'?: string | boolean | number;
         step?: string | boolean | number;
+        theme?: string | boolean | number;
     };
     'usa-glass-sweep': {
-        color?: string | boolean | number;
         colors?: string | boolean | number;
+        demo?: string | boolean | number;
         disabled?: string | boolean | number;
         duration?: string | boolean | number;
         from?: string | boolean | number;
@@ -3053,13 +3077,18 @@ interface LegacyAttributes {
         color?: string | boolean | number;
         description?: string | boolean | number;
         disabled?: string | boolean | number;
+        'knob-bounce'?: string | boolean | number;
         label?: string | boolean | number;
+        'label-side'?: string | boolean | number;
+        'lens-scale'?: string | boolean | number;
         name?: string | boolean | number;
+        refraction?: string | boolean | number;
         size?: string | boolean | number;
-        value?: string | boolean | number;
+        theme?: string | boolean | number;
     };
     'usa-glass-tabs': {
         disabled?: string | boolean | number;
+        highlight?: string | boolean | number;
         icons?: string | boolean | number;
         label?: string | boolean | number;
         name?: string | boolean | number;
@@ -3069,12 +3098,18 @@ interface LegacyAttributes {
         value?: string | boolean | number;
     };
     'usa-glass-toaster': {
-        duration?: string | boolean | number;
-        gap?: string | boolean | number;
-        hotkey?: string | boolean | number;
+        align?: string | boolean | number;
+        'clear-label'?: string | boolean | number;
+        demo?: string | boolean | number;
+        expanded?: string | boolean | number;
+        gather?: string | boolean | number;
         label?: string | boolean | number;
+        'less-label'?: string | boolean | number;
         'max-visible'?: string | boolean | number;
+        offset?: string | boolean | number;
         position?: string | boolean | number;
+        side?: string | boolean | number;
+        title?: string | boolean | number;
     };
     'usa-glitch': {
         intensity?: string | boolean | number;
