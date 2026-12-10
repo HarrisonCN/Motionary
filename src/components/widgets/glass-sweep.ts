@@ -1,298 +1,220 @@
-import { defineElement, prefersReducedMotion, raf, type UsaElement } from '../base';
+import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
-import { make } from './moments';
 import { tick } from './micro-kit-16';
-import { clamp, numIn, oneOf, sweepColors, sweepEase, sweepPolygon, type SweepFrom } from './glass-kit-33';
-import { glassIcon, glassify, keepText, labelSlot, pressLight, refractionOk, sheen, tuck } from './glass-engine-33';
-import css from './glass-33.css?raw';
+import { glassActionButton, type GlassActionButtonHandle } from './lg/action-button';
+import { glassButton, type GlassButtonHandle } from './lg/button';
+import { h, tw } from './lg/dom';
+import { sweepFrom, sweepPage, type SweepFrom } from './lg/glass-sweep';
+import { glassTabs, type GlassTabsHandle } from './lg/tabs';
+import { hugeicon } from './lg/hugeicons';
+import { demoGrid, injectLg, keepText, numIn, oneOf, ownClass, tuck } from './lg/kit';
 
-export interface SweepOptions {
-  /** What the page waits on; when it rejects the page is released and nothing turns. */
-  work: Promise<unknown>;
-  /** Changes the page; runs inside the view transition. */
-  change: () => unknown;
-  from?: SweepFrom;
-  /** Four colours, back to front (deep, vivid, light, pale). */
-  colors?: string[] | null;
-  /** A named palette when `colors` is not given: kit · green · ocean · sunset · candy · mono. */
-  palette?: string;
-  /** Where the lean and a `center` ring start (viewport px). */
-  at?: { x: number; y: number };
-  /** An element that stays above the wave (the pressed control). */
-  keep?: Element | null;
-  /** Wave length in ms (default 1100). */
-  duration?: number;
-}
-
-let active = false;
-
-/** `{ at, keep, from }` for a pressed control: the lean and the ring start under it. */
-export function sweepFrom(control: Element, from: SweepFrom = 'top'): { at: { x: number; y: number }; keep: Element; from: SweepFrom } {
-  const r = control.getBoundingClientRect();
-  return { at: { x: r.left + r.width / 2, y: r.top + r.height / 2 }, keep: control, from };
-}
-
-/** A full-screen pinch map toward (cx, cy): the page is drawn in around that point. */
-function pinchUrl(w: number, h: number, cx: number, cy: number): string {
-  const k = 0.25;
-  const W = Math.max(2, Math.round(w * k));
-  const H = Math.max(2, Math.round(h * k));
-  try {
-    const c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
-    const ctx = c.getContext('2d');
-    if (!ctx) return '';
-    const img = ctx.createImageData(W, H);
-    const R = Math.hypot(w, h) * 0.6;
-    for (let j = 0; j < H; j++)
-      for (let i = 0; i < W; i++) {
-        const x = i / k - cx;
-        const y = j / k - cy;
-        const d = Math.hypot(x, y) || 1;
-        const f = Math.sin(clamp(d / R, 0, 1) * Math.PI) * 0.9; // strongest in a ring, nothing at the centre or far away
-        const o = (j * W + i) * 4;
-        img.data[o] = 128 + (x / d) * f * 127;
-        img.data[o + 1] = 128 + (y / d) * f * 127;
-        img.data[o + 2] = 128;
-        img.data[o + 3] = 255;
-      }
-    ctx.putImageData(img, 0, 0);
-    return c.toDataURL('image/png');
-  } catch {
-    return '';
-  }
-}
-
-/** The lean: the page is drawn in toward `at` with a soft ring while the work runs. Returns a release function. */
-function lean(at: { x: number; y: number }): () => Promise<void> {
-  const w = window.innerWidth || 1024;
-  const h = window.innerHeight || 768;
-  const layer = make('div', 'usa-lg-lean');
-  layer.setAttribute('aria-hidden', 'true');
-  layer.style.setProperty('--x', `${at.x}px`);
-  layer.style.setProperty('--y', `${at.y}px`);
-  let filterEl: SVGElement | null = null;
-  if (refractionOk()) {
-    const url = pinchUrl(w, h, at.x, at.y);
-    if (url) {
-      const NS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('width', '0');
-      svg.setAttribute('height', '0');
-      svg.style.position = 'absolute';
-      svg.innerHTML = `<filter id="usa-lg-lean-f" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"><feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" from="0" to="-46" dur="0.9s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/></feDisplacementMap></filter>`;
-      document.body.append(svg);
-      filterEl = svg;
-      layer.style.backdropFilter = 'url(#usa-lg-lean-f)';
-    }
-  }
-  const ring = make('span', 'usa-lg-lean-ring');
-  layer.append(ring);
-  document.body.append(layer);
-  return () =>
-    new Promise<void>((done) => {
-      const a = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
-      const end = () => {
-        layer.remove();
-        filterEl?.remove();
-        done();
-      };
-      a.onfinish = end;
-      setTimeout(end, 400);
-    });
-}
+export { sweepFrom, sweepPage, type SweepFrom, type SweepOptions } from './lg/glass-sweep';
 
 /**
- * Turn the page behind a wave of colour. While `work` runs the page leans in toward `at`; when it settles `change()`
- * runs inside a view transition and the new page is uncovered behind a travelling wave front that throws light and
- * particles ahead of it, in four colours from deep to pale. Returns `false` (and does not call `change`) when nothing can
- * play: reduced motion, no view transitions, a hidden page, or another sweep on screen — then change the page yourself
- * (`work.then(change)`). A press, a key or a scroll ends the turn at once.
- */
-export function sweepPage(o: SweepOptions): boolean {
-  if (typeof document === 'undefined' || active || prefersReducedMotion() || document.hidden || typeof (document as any).startViewTransition !== 'function') return false;
-  active = true;
-  const w = window.innerWidth || 1024;
-  const h = window.innerHeight || 768;
-  const at = o.at || { x: w / 2, y: h / 2 };
-  const from = o.from || 'top';
-  const colors = o.colors && o.colors.length >= 4 ? (o.colors.slice(0, 4) as [string, string, string, string]) : sweepColors(o.palette, null);
-  const release = lean(at);
-  const keep = o.keep as HTMLElement | null | undefined;
-  if (keep instanceof HTMLElement) keep.inert = true;
-  const finish = () => {
-    active = false;
-    if (keep instanceof HTMLElement) keep.inert = false;
-  };
-  o.work.then(
-    async () => {
-      await release();
-      play();
-    },
-    async () => {
-      await release();
-      finish();
-    },
-  );
-  const play = () => {
-    const style = document.createElement('style');
-    style.textContent =
-      '::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:1}::view-transition-old(root){z-index:0}' +
-      '::view-transition-group(usa-lg-sweep),::view-transition-old(usa-lg-sweep),::view-transition-new(usa-lg-sweep){animation:none}::view-transition-group(usa-lg-sweep){z-index:3}';
-    document.head.append(style);
-    const canvas = make('canvas', 'usa-lg-sweep-sky') as HTMLCanvasElement;
-    canvas.setAttribute('aria-hidden', 'true');
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    const ctx = canvas.getContext('2d');
-    const dur = o.duration || 1100;
-    let vt: any;
-    try {
-      vt = (document as any).startViewTransition(() => {
-        document.body.append(canvas);
-        return Promise.resolve(o.change()).catch(() => undefined);
-      });
-    } catch {
-      style.remove();
-      finish();
-      return;
-    }
-    const cleanup = () => {
-      style.remove();
-      canvas.remove();
-      off();
-      finish();
-    };
-    let anim: Animation | null = null;
-    const stop = () => {
-      try {
-        anim?.finish();
-      } catch {
-        /* done */
-      }
-    };
-    const off = () => ['pointerdown', 'keydown', 'wheel'].forEach((t) => window.removeEventListener(t, stop, true));
-    ['pointerdown', 'keydown', 'wheel'].forEach((t) => window.addEventListener(t, stop, true));
-    vt.ready
-      .then(() => {
-        const steps = 18;
-        const frames: Keyframe[] = [];
-        for (let i = 0; i <= steps; i++) frames.push({ clipPath: sweepPolygon(from, sweepEase(i / steps), w, h, at.x, at.y, 20), offset: i / steps });
-        anim = document.documentElement.animate(frames, { duration: dur, easing: 'linear', fill: 'both', pseudoElement: '::view-transition-new(root)' } as any);
-        // the light along the front, drawn on a canvas that stays above both pages
-        const t0 = performance.now();
-        const parts: { x: number; y: number; vx: number; vy: number; life: number; c: string }[] = [];
-        const draw = (now: number) => {
-          if (!ctx) return;
-          const t = clamp((now - t0) / dur, 0, 1);
-          const p = sweepEase(t);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, w, h);
-          const line = frontLine(from, p, w, h, at);
-          const fade = Math.sin(Math.PI * Math.min(1, t * 1.05));
-          // deep trails, pale rides ahead
-          const bands: [string, number, number][] = [
-            [colors[0], -70, 90],
-            [colors[1], -30, 60],
-            [colors[2], 6, 34],
-            [colors[3], 30, 18],
-          ];
-          for (const [c, off, width] of bands) {
-            ctx.save();
-            ctx.globalAlpha = 0.75 * fade;
-            ctx.strokeStyle = c;
-            ctx.lineWidth = width;
-            ctx.lineCap = 'round';
-            (ctx as any).filter = `blur(${Math.round(width / 3)}px)`;
-            ctx.beginPath();
-            line.forEach(([x, y, nx, ny], i) => (i ? ctx.lineTo(x + nx * off, y + ny * off) : ctx.moveTo(x + nx * off, y + ny * off)));
-            ctx.stroke();
-            ctx.restore();
-          }
-          // particles thrown ahead of the front
-          if (t < 0.9)
-            for (let k = 0; k < 3; k++) {
-              const [x, y, nx, ny] = line[Math.floor(Math.random() * line.length)];
-              parts.push({ x, y, vx: nx * (80 + Math.random() * 160) + (Math.random() - 0.5) * 40, vy: ny * (80 + Math.random() * 160) + (Math.random() - 0.5) * 40, life: 1, c: colors[2 + (k % 2)] });
-            }
-          ctx.globalAlpha = 1;
-          for (let i = parts.length - 1; i >= 0; i--) {
-            const q = parts[i];
-            q.x += q.vx / 60;
-            q.y += q.vy / 60;
-            q.life -= 0.03;
-            if (q.life <= 0) {
-              parts.splice(i, 1);
-              continue;
-            }
-            ctx.globalAlpha = q.life * fade;
-            ctx.fillStyle = q.c;
-            ctx.beginPath();
-            ctx.arc(q.x, q.y, 1.5 + q.life * 1.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          if (t < 1 && anim && anim.playState !== 'finished') raf(draw);
-        };
-        raf(draw);
-      })
-      .catch(() => undefined);
-    vt.finished.then(cleanup, cleanup);
-  };
-  return true;
-}
-
-/** Points of the wave front with their forward normal (the direction the wave travels). */
-function frontLine(from: SweepFrom, p: number, w: number, h: number, at: { x: number; y: number }): [number, number, number, number][] {
-  const out: [number, number, number, number][] = [];
-  const n = 28;
-  if (from === 'center') {
-    const reach = Math.hypot(Math.max(at.x, w - at.x), Math.max(at.y, h - at.y)) * 1.15;
-    for (let i = 0; i <= n * 2; i++) {
-      const a = (i / (n * 2)) * Math.PI * 2;
-      const r = reach * p * (1 + 0.05 * Math.sin(a * 5 + p * 9) * (1 - p));
-      out.push([at.x + Math.cos(a) * r, at.y + Math.sin(a) * r, Math.cos(a), Math.sin(a)]);
-    }
-    return out;
-  }
-  const vertical = from === 'top' || from === 'bottom';
-  const span = vertical ? h : w;
-  const across = vertical ? w : h;
-  const amp = span * 0.06 * Math.sin(Math.PI * p);
-  const front = -span * 0.08 + p * span * 1.16;
-  for (let i = 0; i <= n; i++) {
-    const u = i / n;
-    const d = front + amp * Math.sin(u * Math.PI * 2 + p * 6);
-    const a = u * across;
-    if (from === 'top') out.push([a, d, 0, 1]);
-    else if (from === 'bottom') out.push([a, h - d, 0, -1]);
-    else if (from === 'left') out.push([d, a, 1, 0]);
-    else out.push([w - d, a, -1, 0]);
-  }
-  return out;
-}
-
-/**
- * A glass button that turns the page behind a wave (`sweepPage()`): press it and the page leans in for `duration` ms,
- * then `usa:change` fires inside the view transition (change the page there) and the wave uncovers the result. Without
- * view transitions or under reduced motion `usa:change` still fires, with no wave.
+ * Liquid Glass UI's page sweep (MIT, github.com/bilalgursen/liquid-glass): a band of colour that turns the whole page.
+ * While the work runs the page leans in towards the button; when it is done the new page is uncovered behind the band,
+ * which bends and blurs the page as it passes and leaves its colour on the edges. It comes from a side of the screen, or
+ * opens as a ring from under the button (`from="center"`). Where nothing can play (reduced motion, no WebGL, no view
+ * transitions) the page just turns.
  *
- * Attributes: `label` (else the text), `from` (top | bottom | left | right | center | button — a ring from the control),
- * `palette` (kit | green | ocean | sunset | candy | mono), `colors` (four colours, back to front), `duration` (lean time
- * in ms; 600), `icon`, `size` (sm | md | lg | xl), `material` (clear | tinted), `color`, `disabled`.
- * Events: `usa:sweep` ({ waved }) when it starts, `usa:change` ({ waved }) when the page should change. Property
- * `work` (a function returning the Promise to wait on, instead of `duration`). Method `sweep()`.
+ * With no label it shows the docs' first demo: a payment (`Pay now`, a GlassActionButton with `sweep`) that turns green
+ * and opens a green ring over the screen. `demo="options"` is the docs' second: choose where the band comes from and
+ * its four colours, then play it, with the call as it stands written under it.
+ *
+ * Attributes: `label` (a plain glass button that plays the sweep), `from` (top | bottom | left | right | center),
+ * `palette` (kit | green | ocean | sunset | candy | mono), `colors` (four hex colours, back to front, comma separated),
+ * `duration` (the work in ms when there is no `work`; 300), `icon` (a Hugeicons name), `size` (sm | md | lg | xl),
+ * `material` (clear | tinted), `disabled`, `demo` (pay | options). Events: `usa:sweep` ({ waved }) when it starts,
+ * `usa:change` ({ waved }) when the page should change. Property `work` (a function returning the Promise to wait on).
+ * Method `sweep()`.
  */
 export interface UsaGlassSweepElement extends UsaElement {
   work: (() => Promise<unknown>) | null;
   sweep(): boolean;
 }
 
+/** Sets of four, each read from the back of the band to its front; `null` is the kit's own palette. */
+const SETS: { name: string; colors: string[] | null }[] = [
+  { name: 'Kit', colors: null },
+  { name: 'Green', colors: ['#0d4d1e', '#3fae2a', '#86d44a', '#e4f5dc'] },
+  { name: 'Ocean', colors: ['#18c8ff', '#2f6bff', '#5b3dff', '#19e0c4'] },
+  { name: 'Sunset', colors: ['#ffc233', '#ff7a2f', '#ff3d6e', '#b45cff'] },
+  { name: 'Candy', colors: ['#ff5ac8', '#ffc233', '#30d5ff', '#8a5cff'] },
+  { name: 'Mono', colors: ['#f0f0f5', '#b9bcc8', '#f0f0f5', '#8f93a3'] },
+];
+/** What the four fields show while the kit's palette is on: its own colours, near enough. */
+const KIT = ['#35d6f2', '#2f7dff', '#5a4bff', '#9a4dff'];
+/** The pay demo's wave, as its button turns: deep, vivid, light, pale. */
+const GREEN = ['#009646', '#35ba00', '#8ceb5a', '#c4ff78'];
+const same = (a: string[] | null, b: string[] | null) => (a && b ? a.join() === b.join() : a === b);
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+const FROMS = ['top', 'bottom', 'left', 'right', 'center'] as const;
+
+type Built = { el: HTMLElement; destroy: () => void };
+
+/** The docs' first demo: a payment whose button lands its success and opens a green ring over the screen. */
+function pay(host: HTMLElement & { emit(type: string, detail?: unknown): void }): Built {
+  let paid = false;
+  const amount = h('p', { class: 'flex h-10 items-end text-4xl font-semibold tracking-tight text-neutral-900 tabular-nums dark:text-white' }, '$48.00');
+  const foot = h('p', { class: 'h-10 text-sm text-neutral-600 dark:text-neutral-400' });
+  const icon = hugeicon('arrowup02');
+  icon?.querySelectorAll('[stroke-width]').forEach((p) => p.setAttribute('stroke-width', '2'));
+  let button: GlassActionButtonHandle;
+  const back = h(
+    'button',
+    { type: 'button', class: 'cursor-pointer underline underline-offset-4 hover:text-neutral-900 dark:hover:text-white' },
+    'Back to the order',
+  );
+  const show = () => {
+    amount.textContent = paid ? 'Paid' : '$48.00';
+    if (paid) foot.replaceChildren(back);
+    else foot.replaceChildren('Two tickets, Friday at 20:00');
+  };
+  back.addEventListener('click', () => {
+    paid = false;
+    show();
+    button.reset();
+  });
+  button = glassActionButton({
+    label: 'Pay now',
+    size: 'lg',
+    material: 'tinted',
+    className: tw(
+      'bg-neutral-900 text-white transition-colors duration-300 data-[state=success]:bg-[#30d158] data-[state=success]:text-neutral-950 dark:bg-white dark:text-neutral-900 dark:data-[state=success]:bg-[#30d158] dark:data-[state=success]:text-neutral-950',
+    ),
+    pendingLabel: 'Paying',
+    successLabel: 'Paid',
+    onAction: () => {
+      host.emit('sweep', { waved: true });
+      return wait(600);
+    },
+    icon,
+    sweep: {
+      from: 'center',
+      colors: GREEN,
+      change: () => {
+        paid = true;
+        show();
+        host.emit('change', { waved: true });
+      },
+    },
+  });
+  show();
+  // (As tall above the button as below it, so the button stays in the middle of the grid.)
+  const el = h('div', { 'data-mo-lg': '', class: 'relative isolate flex h-[22rem] w-full max-w-xl flex-col items-center justify-center gap-6 text-center' }, demoGrid(13, 7), amount, button.el, foot);
+  return { el, destroy: () => button.destroy() };
+}
+
+/** The docs' second demo: where the band comes from and its colours, then play it. */
+function options(host: HTMLElement & { emit(type: string, detail?: unknown): void }): Built {
+  let from: SweepFrom = 'top';
+  let colors: string[] | null = SETS[2].colors;
+  let turned = false;
+  let turning = false;
+  const tabs: GlassTabsHandle = glassTabs({
+    ariaLabel: 'Where the wave comes from',
+    size: 'sm',
+    value: from,
+    onValueChange: (v) => {
+      from = v as SweepFrom;
+      paint();
+    },
+    options: [
+      { value: 'top', label: 'Top' },
+      { value: 'bottom', label: 'Bottom' },
+      { value: 'left', label: 'Left' },
+      { value: 'right', label: 'Right' },
+      { value: 'center', label: 'Button' },
+    ],
+  });
+  const ON = tw('bg-neutral-900 text-white dark:bg-white dark:text-neutral-900');
+  const OFF = tw('bg-black/[0.05] text-neutral-600 hover:text-neutral-900 dark:bg-white/[0.08] dark:text-neutral-400 dark:hover:text-white');
+  const BASE = tw('h-7 rounded-full px-3 text-xs font-medium transition-colors');
+  const sets = SETS.map((set) => {
+    const b = h('button', { type: 'button' }, set.name) as HTMLButtonElement;
+    b.addEventListener('click', () => {
+      colors = set.colors;
+      paint();
+    });
+    return { set, b };
+  });
+  const swatches = h('div', { class: 'flex h-9 items-center gap-2' });
+  const fields = [0, 1, 2, 3].map((i) => {
+    const input = h('input', {
+      type: 'color',
+      'aria-label': `Colour ${i + 1}`,
+      class:
+        'size-9 cursor-pointer rounded-full border-0 bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0',
+    }) as HTMLInputElement;
+    input.addEventListener('input', () => {
+      colors = (colors ?? KIT).map((was, j) => (j === i ? input.value : was));
+      paint();
+    });
+    swatches.append(input);
+    return input;
+  });
+  const page = h('p', { class: 'text-sm font-medium' }, 'Page one');
+  const code = h('code', { class: 'max-w-full font-mono text-xs break-words text-neutral-600 dark:text-neutral-400' });
+  let play: GlassButtonHandle;
+  const paint = () => {
+    for (const { set, b } of sets) {
+      const on = same(colors, set.colors);
+      b.setAttribute('aria-pressed', String(on));
+      b.className = `${BASE} ${on ? ON : OFF}`;
+    }
+    (colors ?? KIT).forEach((c, i) => (fields[i].value = c));
+    page.textContent = turned ? 'Page two' : 'Page one';
+    play?.setLabel(turned ? 'Play it back' : 'Play');
+    code.textContent = `sweepPage({ ...sweepFrom(button, '${from}'), colors: ${colors ? `['${colors.join("', '")}']` : 'null'}, work, change })`;
+  };
+  play = glassButton({
+    size: 'lg',
+    label: 'Play',
+    onPress: (e) => {
+      if (turning) return;
+      turning = true;
+      const work = wait(300);
+      const change = () => {
+        turning = false;
+        turned = !turned;
+        paint();
+        host.emit('change', { waved: true });
+      };
+      const waved = sweepPage({ ...sweepFrom(e.currentTarget as Element, from), colors, work, change });
+      host.emit('sweep', { waved });
+      if (!waved) work.then(change);
+    },
+  });
+  paint();
+  // Three rows, the outer two as tall as each other: the button stays in the middle of the grid.
+  const el = h(
+    'div',
+    { 'data-mo-lg': '', class: 'relative isolate grid h-[27rem] w-full max-w-xl grid-rows-[1fr_auto_1fr] justify-items-center text-neutral-900 dark:text-white' },
+    demoGrid(13, 9),
+    h(
+      'div',
+      { class: 'flex flex-col items-center justify-end gap-3 pb-6' },
+      tabs.el,
+      h('div', { role: 'group', 'aria-label': 'Colours', class: 'flex max-w-[13rem] flex-wrap justify-center gap-1 sm:max-w-none' }, ...sets.map((s) => s.b)),
+      swatches,
+    ),
+    play.el,
+    h('div', { class: 'flex flex-col items-center gap-3 px-4 pt-6 text-center' }, page, code),
+  );
+  return {
+    el,
+    destroy: () => {
+      tabs.destroy();
+      play.destroy();
+    },
+  };
+}
+
 export function defineGlassSweep(tag = 'usa-glass-sweep'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class GlassSweep extends Base {
     static get observedAttributes(): string[] {
-      return ['label', 'from', 'palette', 'colors', 'duration', 'icon', 'size', 'material', 'color', 'disabled'];
+      return ['label', 'from', 'palette', 'colors', 'duration', 'icon', 'size', 'material', 'disabled', 'demo'];
     }
     work: (() => Promise<unknown>) | null = null;
     private _go: (() => boolean) | null = null;
@@ -300,48 +222,55 @@ export function defineGlassSweep(tag = 'usa-glass-sweep'): CustomElementConstruc
       return this._go ? this._go() : false;
     }
     mount(): void {
+      injectLg();
       this.onCleanup(tuck(this));
-      const text = this.str('label', keepText(this)) || 'Play';
-      const size = oneOf(this.getAttribute('size'), ['sm', 'md', 'lg', 'xl'] as const, 'md');
-      const material = oneOf(this.getAttribute('material'), ['clear', 'tinted'] as const, 'clear');
-      const btn = make('button', 'usa-lg usa-lg-glass usa-lg-btn') as HTMLButtonElement;
-      btn.type = 'button';
-      btn.dataset.size = size;
-      btn.dataset.material = material;
-      const color = this.getAttribute('color');
-      if (color) btn.style.setProperty('--lg-color', color);
-      if (this.flag('disabled')) btn.disabled = true;
-      const face = make('span', 'usa-lg-face');
-      const ic = glassIcon(this.getAttribute('icon'), 18);
-      if (ic) face.append(ic);
-      face.append(labelSlot(text));
-      btn.append(face);
-      this.append(btn);
-      const glass = material === 'clear' ? glassify(btn, { strength: 14 }) : null;
-      sheen(btn, (t, ty, fn) => this.listen(t, ty, fn));
-      const go = (): boolean => {
-        if (btn.disabled) return false;
-        tick(this, 8);
-        const raw = (this.getAttribute('from') || 'top').toLowerCase();
-        const from: SweepFrom = raw === 'button' ? 'center' : (oneOf(raw, ['top', 'bottom', 'left', 'right', 'center'] as const, 'top') as SweepFrom);
-        const d = numIn(this.getAttribute('duration'), 0, 30000, 600);
-        const work = this.work ? Promise.resolve().then(() => this.work!()) : new Promise((ok) => setTimeout(ok, d));
-        const list = (this.getAttribute('colors') || '').split(/[\s,]+/).filter(Boolean);
-        const waved = sweepPage({ ...sweepFrom(btn, from), work, change: () => this.emit('change', { waved: true }), colors: list.length >= 4 ? list : null, palette: this.getAttribute('palette') || 'kit' });
-        this.emit('sweep', { waved });
-        if (!waved) work.then(() => this.emit('change', { waved: false }), () => undefined);
-        return waved;
-      };
-      this._go = go;
-      this.listen(btn, 'pointerdown', (e: PointerEvent) => pressLight(btn, e));
-      this.listen(btn, 'click', () => go());
+      const text = this.str('label', keepText(this));
+      const demo = oneOf(this.getAttribute('demo'), ['pay', 'options', 'none'] as const, text ? 'none' : 'pay');
+      let built: Built;
+      if (demo === 'pay') built = pay(this);
+      else if (demo === 'options') built = options(this);
+      else {
+        let turning = false;
+        const go = (): boolean => {
+          if (turning || this.flag('disabled')) return false;
+          turning = true;
+          tick(this, 8);
+          const from = oneOf(this.getAttribute('from'), FROMS, 'top');
+          const list = (this.getAttribute('colors') || '').split(/[\s,]+/).filter(Boolean);
+          const named = SETS.find((s) => s.name.toLowerCase() === (this.getAttribute('palette') || '').toLowerCase());
+          const colors = list.length >= 4 ? list.slice(0, 4) : (named?.colors ?? null);
+          const d = numIn(this.getAttribute('duration'), 0, 30000, 300);
+          const work = this.work ? Promise.resolve().then(() => this.work!()) : wait(d);
+          const change = () => {
+            turning = false;
+            this.emit('change', { waved });
+          };
+          const waved = sweepPage({ ...sweepFrom(button.el, from), colors, work, change });
+          this.emit('sweep', { waved });
+          if (!waved) work.then(change, () => (turning = false));
+          else work.catch(() => (turning = false));
+          return waved;
+        };
+        const button = glassButton({
+          label: text,
+          size: oneOf(this.getAttribute('size'), ['sm', 'md', 'lg', 'xl'] as const, 'lg'),
+          material: oneOf(this.getAttribute('material'), ['clear', 'tinted'] as const, 'clear'),
+          icon: hugeicon(this.getAttribute('icon')),
+          disabled: this.flag('disabled'),
+          className: ownClass(this),
+          onPress: () => void go(),
+        });
+        this._go = go;
+        built = { el: button.el, destroy: () => button.destroy() };
+      }
+      this.append(built.el);
       this.onCleanup(() => {
-        glass?.dispose();
-        btn.remove();
+        built.destroy();
+        built.el.remove();
         this._go = null;
       });
     }
-  }, { id: 'glass-33', text: css });
+  });
   defineMoName(tag, ctor);
   return ctor;
 }
