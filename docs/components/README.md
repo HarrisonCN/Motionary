@@ -1,4 +1,4 @@
-# Motionary components (519)
+# Motionary components (520)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -31,6 +31,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-cart-badge>`](usa-cart-badge.md) — Cart badge
 - [`<mo-cart-drawer>`](usa-cart-drawer.md) — Cart drawer
 - [`<mo-cassette-tape>`](usa-cassette-tape.md) — Cassette tape
+- [`<mo-celebrate>`](usa-celebrate.md) — Celebrate
 - [`<mo-center-bars>`](usa-center-bars.md) — Center bars
 - [`<mo-chapter-nav>`](usa-chapter-nav.md) — Chapter nav
 - [`<mo-chat-composer>`](usa-chat-composer.md) — AI chat composer

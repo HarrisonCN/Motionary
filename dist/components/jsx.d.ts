@@ -369,6 +369,16 @@ interface LegacyAttributes {
         side?: string | boolean | number;
         text?: string | boolean | number;
     };
+    'usa-celebrate': {
+        'button-label'?: string | boolean | number;
+        colors?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        levels?: string | boolean | number;
+        steps?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-center-bars': {
         duration?: string | boolean | number;
         label?: string | boolean | number;
@@ -3971,6 +3981,11 @@ interface LegacyEvents {
         'usa:pause': CustomEvent<any>;
         'usa:play': CustomEvent<any>;
         'usa:rewind': CustomEvent<any>;
+    };
+    'usa-celebrate': {
+        'usa:celebrate': CustomEvent<any>;
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
     };
     'usa-center-bars': {};
     'usa-chapter-nav': {

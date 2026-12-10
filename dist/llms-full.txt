@@ -1303,6 +1303,20 @@ A cassette whose reels trade tape as it plays: the full reel turns slowly, the b
 <mo-cassette-tape duration="90" text="周末混音" play-label="播放" rewind-label="倒带"></mo-cassette-tape>
 ```
 
+### <mo-celebrate> (legacy <usa-celebrate>) — Celebrate
+
+A Celebrate button with an intensity row: each step you fill turns a grey dot into a piece of confetti with a little pop, and the word at the right names the level, Subtle to Maximum. Celebrate throws confetti up from the button, a few pieces at the low end and a storm further up; the top steps also rain it over the whole screen. The newest piece breathes slowly. Drag, tap or use the arrow keys.
+
+- Import: `import { defineCelebrate } from 'motionary/components/widgets'; defineCelebrate();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `steps`, `label`, `button-label`, `levels`, `colors`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`, `usa:celebrate`
+- Methods: `celebrate()`
+
+```html
+<mo-celebrate value="4" levels="轻轻|开心|派对|狂欢|拉满" label="强度" button-label="庆祝"></mo-celebrate>
+```
+
 ### <mo-center-bars> (legacy <usa-center-bars>) — Center bars
 
 Five bars grow and shrink from the middle line in a wave.

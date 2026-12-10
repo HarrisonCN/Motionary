@@ -1587,6 +1587,19 @@
  },
  {
   "kind": "widget",
+  "name": "celebrate",
+  "entry": "motionary/widgets/celebrate",
+  "src": "src/entries/widgets/celebrate.ts",
+  "tag": "usa-celebrate",
+  "define": "defineCelebrate",
+  "types": [
+   "UsaCelebrateElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/celebrate"
+ },
+ {
+  "kind": "widget",
   "name": "calculator",
   "entry": "motionary/widgets/calculator",
   "src": "src/entries/widgets/calculator.ts",

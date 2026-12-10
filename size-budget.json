@@ -2337,6 +2337,11 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/celebrate' (per-entry, fixed)",
+    "import": "import { defineCelebrate } from 'pkg/widgets/celebrate'; console.log(defineCelebrate);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/luminous-switch' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/luminous-switch';",
     "limit": 5120

@@ -43,8 +43,9 @@ import * as spatialMaterial from './spatial-material.js';
 import * as shapeStudio from './shape-studio.js';
 import * as workbench from './workbench.js';
 import * as everydayMachines from './everyday-machines.js';
+import * as celebrate from './celebrate.js';
 
-export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys, retroGadgets, spatialMaterial, shapeStudio, workbench, everydayMachines];
+export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys, retroGadgets, spatialMaterial, shapeStudio, workbench, everydayMachines, celebrate];
 
 /** item id → (stage, lib, T) => void: live-demo wiring contributed by the extensions. */
 export const WIRES = Object.assign({}, ...EXTENSIONS.map((e) => e.wire || {}));

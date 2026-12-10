@@ -1,6 +1,6 @@
 # Motionary 17.33.0
 
-> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 519 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
+> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 520 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
 Install: `npm i motionary` · CDN: https://unpkg.com/motionary@17/dist/components.umd.js (+ https://unpkg.com/motionary@17/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
@@ -85,6 +85,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-cart-badge>` (legacy `<usa-cart-badge>`; motionary/components/widgets): Adding pops the count badge and shakes the bag; the count is read out politely.
 - `<mo-cart-drawer>` (legacy `<usa-cart-drawer>`; motionary/components/widgets): 7.3: a cart button with a count badge and a drawer that slides in from the side — lines slide in (or bump their quantity), removed lines collapse, the badge bum
 - `<mo-cassette-tape>` (legacy `<usa-cassette-tape>`; motionary/components/widgets): A cassette whose reels trade tape as it plays: the full reel turns slowly, the bare one fast, and they swap sizes over the run. Play, pause and rewind; with `fo
+- `<mo-celebrate>` (legacy `<usa-celebrate>`; motionary/components/widgets): A Celebrate button with an intensity row: each step you fill turns a grey dot into a piece of confetti with a little pop, and the word at the right names the le
 - `<mo-center-bars>` (legacy `<usa-center-bars>`; motionary/components/widgets): Five bars grow and shrink from the middle line in a wave.
 - `<mo-chapter-nav>` (legacy `<usa-chapter-nav>`; motionary/components/widgets): 9.1: chapter navigation for long-form stories — one entry per chapter with a reading-progress bar that fills as you scroll, the current chapter highlighted, cli
 - `<mo-chat-composer>` (legacy `<usa-chat-composer>`; motionary/components/widgets): 7.8: an AI chat input that grows with its text; Enter sends, the send button pops when there is text and morphs into Stop while busy, with a thinking glow runni

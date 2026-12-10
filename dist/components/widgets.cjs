@@ -251,6 +251,7 @@ var widgets_ticTacToe = require('../widgets/tic-tac-toe.cjs');
 var widgets_pegBoard = require('../widgets/peg-board.cjs');
 var widgets_drumPad = require('../widgets/drum-pad.cjs');
 var widgets_musicBox = require('../widgets/music-box.cjs');
+var widgets_celebrate = require('../chunks/celebrate-Cm_0ndPv.cjs');
 var widgets_gradientEditor = require('../widgets/gradient-editor.cjs');
 var widgets_toneCurve = require('../widgets/tone-curve.cjs');
 var widgets_audioMixer = require('../widgets/audio-mixer.cjs');
@@ -923,6 +924,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
+    '17.33': { 'usa-celebrate': widgets_celebrate.defineCelebrate },
     '17.32': { 'usa-calculator': widgets_calculator.defineCalculator, 'usa-ticket-dispenser': widgets_ticketDispenser.defineTicketDispenser, 'usa-scoreboard': widgets_scoreboard.defineScoreboard, 'usa-stopwatch': widgets_stopwatch.defineStopwatch, 'usa-elevator-panel': widgets_elevatorPanel.defineElevatorPanel, 'usa-vending-machine': widgets_vendingMachine.defineVendingMachine, 'usa-traffic-light': widgets_trafficLight.defineTrafficLight, 'usa-thermostat': widgets_thermostat.defineThermostat, 'usa-tic-tac-toe': widgets_ticTacToe.defineTicTacToe, 'usa-peg-board': widgets_pegBoard.definePegBoard, 'usa-drum-pad': widgets_drumPad.defineDrumPad, 'usa-music-box': widgets_musicBox.defineMusicBox },
     '17.31': { 'usa-piano-keys': widgets_pianoKeys.definePianoKeys, 'usa-abacus': widgets_abacus.defineAbacus, 'usa-combination-lock': widgets_combinationLock.defineCombinationLock, 'usa-balance-scale': widgets_balanceScale.defineBalanceScale, 'usa-gear-train': widgets_gearTrain.defineGearTrain, 'usa-dip-switch': widgets_dipSwitch.defineDipSwitch, 'usa-sliding-puzzle': widgets_slidingPuzzle.defineSlidingPuzzle, 'usa-protractor': widgets_protractor.defineProtractor, 'usa-zipper': widgets_zipper.defineZipper, 'usa-bookshelf': widgets_bookshelf.defineBookshelf, 'usa-chess-clock': widgets_chessClock.defineChessClock, 'usa-spirit-level': widgets_spiritLevel.defineSpiritLevel },
     '17.28': { 'usa-squircle': widgets_squircle.defineSquircle, 'usa-gradient-editor': widgets_gradientEditor.defineGradientEditor, 'usa-tone-curve': widgets_toneCurve.defineToneCurve, 'usa-audio-mixer': widgets_audioMixer.defineAudioMixer, 'usa-contact-sheet': widgets_contactSheet.defineContactSheet, 'usa-storyboard': widgets_storyboard.defineStoryboard },
@@ -1291,6 +1293,22 @@ exports.defineTicTacToe = widgets_ticTacToe.defineTicTacToe;
 exports.definePegBoard = widgets_pegBoard.definePegBoard;
 exports.defineDrumPad = widgets_drumPad.defineDrumPad;
 exports.defineMusicBox = widgets_musicBox.defineMusicBox;
+exports.CELEBRATE_LEVELS = widgets_celebrate.DEFAULT_LEVELS;
+exports.CONFETTI_COLORS = widgets_celebrate.CONFETTI_COLORS;
+exports.celebrateBurstPlan = widgets_celebrate.burstPlan;
+exports.celebrateColors = widgets_celebrate.parseColors;
+exports.celebrateDotLook = widgets_celebrate.dotLook;
+exports.celebrateLaunchPiece = widgets_celebrate.launchPiece;
+exports.celebrateLevelFor = widgets_celebrate.levelFor;
+exports.celebrateLevels = widgets_celebrate.parseLevels;
+exports.celebratePieceAlpha = widgets_celebrate.pieceAlpha;
+exports.celebratePieceDone = widgets_celebrate.pieceDone;
+exports.celebrateRainPiece = widgets_celebrate.rainPiece;
+exports.celebrateSeeded = widgets_celebrate.seeded;
+exports.celebrateStepPiece = widgets_celebrate.stepPiece;
+exports.celebrateSteps = widgets_celebrate.clampSteps;
+exports.celebrateValue = widgets_celebrate.clampValue;
+exports.defineCelebrate = widgets_celebrate.defineCelebrate;
 exports.defineGradientEditor = widgets_gradientEditor.defineGradientEditor;
 exports.defineToneCurve = widgets_toneCurve.defineToneCurve;
 exports.defineAudioMixer = widgets_audioMixer.defineAudioMixer;

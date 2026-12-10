@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Releases: a merge to `main` that raises the version in `package.json` now tags that commit and publishes its GitHub Release, with the version's CHANGELOG section as the notes (`.github/workflows/auto-release.yml`, `scripts/auto-release.mjs`). npm publishing is unchanged: `publish.yml` still runs only when dispatched by hand. Versions merged earlier can be released one at a time by dispatching the workflow with the version. `release.yml` can now also be called by another workflow, since a release created with `GITHUB_TOKEN` fires no `release` event. Docs: `docs/release-gate.md#automatic-tags-and-releases`.
-
 ## [17.33.0] - 2026-12-07 — Life & breath (preview)
 
 - Announces 18.0 "Life & breath" (生命与呼吸): resting interfaces breathe slowly and together, motion settles like something with weight, and the page rests when nobody is there. Everything in 17.33 is opt-in; no default changes. Guide: `docs/life-and-breath.md`; what 18.0 changes and how to keep 17: `docs/deprecations-v18.md`, `docs/migrating-to-v18.md`. 18.0 removes nothing.
@@ -18,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `staggerChildren({ variance, seed })`: vary each gap by up to ±variance (0–0.5) and each duration by up to ±variance / 2, deterministically and without changing the order. Default 0 (the exact stagger), 0.12 on a page with `data-mo-era="18"`.
 - CLI: `motionary doctor --v18` lists code that 18.0 changes (default motion tokens, loaders without `duration`, `staggerChildren()` without `variance`); `motionary migrate --to 18 [--write]` keeps the 17 feel by adding `data-mo-era="17"` to `<html>` in `.html` pages (`.bak` first) and lists the rest as manual work. `DEPRECATIONS_V18` is exported from the CLI module.
 - Design spec: new chapter "Life & breath · 生命与呼吸" (`docs/design-spec.md`); roadmap rows for 17.33 and 18.0.
+- 17.33 celebrate: a new widget `<mo-celebrate>` (`motionary/widgets/celebrate`, `defineWidgets('17.33')`), a Celebrate button with a confetti intensity row, rebuilt from a clip shared by 观默 (@guanmo_ai) on X on 2026-12-10. Filled dots turn into confetti with a spring pop, the newest one breathes on the 18 rhythm (5.5 s), and the throw grows from a few pieces to a burst that also rains over the whole screen at the top steps; pieces are drawn on one shared canvas over the page. Keyboard slider, reduced motion (a sprinkle that fades in place), events `usa:input` / `usa:change` `{ value, level }` and `usa:celebrate` `{ value, level, pieces }`. Demo `showcase/celebrate.html`, notes in `docs/celebrate.md`.
+- Releases: a merge to `main` that raises the version in `package.json` now tags that commit and publishes its GitHub Release, with the version's CHANGELOG section as the notes (`.github/workflows/auto-release.yml`, `scripts/auto-release.mjs`). npm publishing is unchanged: `publish.yml` still runs only when dispatched by hand. Versions merged earlier can be released one at a time by dispatching the workflow with the version. `release.yml` can now also be called by another workflow, since a release created with `GITHUB_TOKEN` fires no `release` event. Docs: `docs/release-gate.md#automatic-tags-and-releases`.
 
 ## [17.32.0] - 2026-12-06 — Everyday machines
 
