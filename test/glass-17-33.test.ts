@@ -503,7 +503,7 @@ describe('17.33 liquid glass kit: catalog, demo page and docs', () => {
     expect(doc).toContain('bilalgursen');
     expect(doc).toContain('mountGlassDemo');
     for (const t of TAGS) expect(doc, t).toContain(`<mo-${t}>`);
-    expect(read('CHANGELOG.md')).toContain('17.33 liquid glass kit');
+    expect(read('CHANGELOG.md')).toContain('Liquid glass kit: 21 new widgets');
     expect(read('skills/motionary/SKILL.md')).toContain('glassToast');
   });
 
