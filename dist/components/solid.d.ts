@@ -2019,6 +2019,16 @@ interface LegacyAttributes {
         side?: string | boolean | number;
         text?: string | boolean | number;
     };
+    'usa-celebrate': {
+        'button-label'?: string | boolean | number;
+        colors?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        levels?: string | boolean | number;
+        steps?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-center-bars': {
         duration?: string | boolean | number;
         label?: string | boolean | number;

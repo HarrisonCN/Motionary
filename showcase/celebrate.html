@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>庆祝彩纸 Celebrate · Motionary</title>
+  <meta name="description" content="Motionary 17.33：带强度条的庆祝按钮。圆点一格格变成彩纸，按下后喷出彩纸，拉满时铺满全屏。复刻自观默（@guanmo_ai）在 𝕏 上分享的视频。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:Inter,'SF Pro Text',system-ui,sans-serif; color:#121316; background:#F8F9FB; --cobalt:#2456E8; --ice:#7CC4FF; --line:#e4e6ec; --mute:#5f636d}
+    body {margin:0}
+    main,nav.top,footer {width:min(1040px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.9rem}
+    a {color:var(--cobalt); text-underline-offset:.25em}
+    h1,h2,p {margin:0}
+    .intro {padding:clamp(40px,7vw,80px) 0 8px}
+    h1 {font-size:clamp(34px,6vw,64px); font-weight:600; letter-spacing:-.035em; line-height:1.05}
+    h2 {font-size:1rem; font-weight:600; margin:48px 0 14px; letter-spacing:-.01em}
+    p {max-width:44em; line-height:1.65; color:var(--mute)}
+    .intro p {margin-top:16px}
+    .hero {display:grid; place-items:center; min-height:min(62vh,520px); margin-top:28px; border-radius:28px; background:#fff; border:1px solid var(--line);
+      background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:32px 32px; background-position:-1px -1px}
+    .hero > div {display:grid; gap:18px; justify-items:center; padding:24px}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,'SF Mono',Menlo,monospace; font-variant-numeric:tabular-nums; color:var(--mute); text-align:center}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; padding:22px; border-radius:22px; background:#fff; border:1px solid var(--line); min-width:0}
+    article .stage {display:flex; justify-content:center; padding:12px 0}
+    article > p {font-size:.85rem}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .row button:hover {border-color:var(--cobalt); color:var(--cobalt)}
+    button:focus-visible,a:focus-visible {outline:2px solid var(--cobalt); outline-offset:4px}
+    .credit {display:grid; gap:6px; margin-top:12px; padding:14px 16px; border-radius:16px; background:#fff; border:1px dashed #cfd3dc; font-size:.84rem; color:var(--mute)}
+    .credit b {font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8a8e98}
+    .credit .who {display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+    .credit .who strong {color:#121316}
+    .credit time {font:11px ui-monospace,monospace; color:#8a8e98}
+    pre {margin:0; padding:16px; border-radius:16px; background:#050608; color:#e8ebf2; font:12.5px/1.6 ui-monospace,'SF Mono',Menlo,monospace; overflow-x:auto}
+    footer {margin-top:56px; margin-bottom:40px; font-size:.8rem; color:#8a8e98}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="guanmo-more.html">观默 UI Moments</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>庆祝彩纸</h1>
+      <p>拖动上面那排小圆点调强度：每填一格，圆点就“啵”地变成一片彩纸，右边的词跟着变。按“庆祝”从按钮喷出彩纸，低档只有几片，越往上越多，最后几档会从屏幕顶端撒满全屏。最新那片彩纸按 18 的节奏慢慢呼吸（5.5 秒一次）。方向键、Home / End 也能调。</p>
+    </header>
+
+    <section class="hero" aria-label="演示">
+      <div>
+        <mo-celebrate id="main" value="4" label="强度" button-label="庆祝" levels="轻轻|开心|派对|狂欢|拉满"></mo-celebrate>
+        <output class="log" data-log="main">拖到最右边再按一次试试</output>
+      </div>
+    </section>
+
+    <aside class="credit">
+      <b>灵感来源</b>
+      <span class="who"><strong>观默</strong> <a href="https://x.com/guanmo_ai/status/2130897799508029538" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a> <time datetime="2026-12-10">2026-12-10</time></span>
+      <span class="who"><strong>ozkan</strong> <a href="https://x.com/ozkanhancioglu/status/2127458134600147288" target="_blank" rel="noopener noreferrer">帖子引用的原视频</a></span>
+      <span>看视频后原创实现：没有用原作的代码、素材或文字。彩纸画在一张盖在页面上的 canvas 上，不挡点击。</span>
+    </aside>
+
+    <h2>更多用法</h2>
+    <section class="grid" aria-label="更多用法">
+      <article>
+        <div class="stage"><mo-celebrate id="cobalt" value="10" colors="#7CC4FF #5AA2F8 #3C7CEE #2456E8 #1A3FB4" levels="Subtle|Cheerful|Party|Wild|Maximum"></mo-celebrate></div>
+        <p>冰蓝到钴蓝的单色彩纸：<code>colors</code> 换掉调色板，<code>levels</code> 换掉档位词。</p>
+      </article>
+      <article>
+        <div class="stage"><mo-celebrate id="short" value="3" steps="8" label="力度" button-label="撒花" levels="一点|一把|一桶"></mo-celebrate></div>
+        <p>只有 8 格的短条：<code>steps="8"</code>。</p>
+        <div class="row"><button type="button" data-set="1">调到 1</button><button type="button" data-set="8">调到 8</button><button type="button" data-fire>用代码喷一次</button></div>
+      </article>
+    </section>
+
+    <h2>代码</h2>
+    <pre><code>&lt;mo-celebrate value="4" levels="轻轻|开心|派对|狂欢|拉满"&gt;&lt;/mo-celebrate&gt;
+&lt;script type="module"&gt;
+  import { defineCelebrate } from 'motionary/widgets/celebrate';
+  defineCelebrate();
+  document.querySelector('mo-celebrate')
+    .addEventListener('usa:celebrate', (e) =&gt; console.log(e.detail)); // { value, level, pieces }
+&lt;/script&gt;</code></pre>
+  </main>
+  <footer>Motionary · 原创实现，不包含第三方代码、字体或素材。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/celebrate.md">docs/celebrate.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.33');
+
+    const out = document.querySelector('[data-log="main"]');
+    const main = document.getElementById('main');
+    main.addEventListener('usa:change', (e) => { out.textContent = `强度 ${e.detail.value} / 20 · ${e.detail.level}`; });
+    main.addEventListener('usa:celebrate', (e) => { out.textContent = `${e.detail.level}：${e.detail.pieces} 片彩纸`; });
+    const short = document.getElementById('short');
+    document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => { short.value = Number(b.dataset.set); }));
+    document.querySelector('[data-fire]').addEventListener('click', () => short.celebrate());
+  </script>
+</body>
+</html>
