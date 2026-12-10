@@ -3092,6 +3092,148 @@
       "usa:input": [
         "{level, value}"
       ]
+    },
+    "usa-glass-accordion": {
+      "usa:toggle": [
+        "{index, open}"
+      ]
+    },
+    "usa-glass-action-button": {
+      "usa:action": [
+        "(none)"
+      ],
+      "usa:error": [
+        "{error}"
+      ],
+      "usa:reset": [
+        "(none)"
+      ],
+      "usa:success": [
+        "(none)"
+      ]
+    },
+    "usa-glass-button": {
+      "usa:press": [
+        "{label}"
+      ]
+    },
+    "usa-glass-button-group": {
+      "usa:select": [
+        "{label, value}"
+      ]
+    },
+    "usa-glass-checkbox": {
+      "usa:change": [
+        "{checked}"
+      ]
+    },
+    "usa-glass-date-reel": {
+      "usa:change": [
+        "{date, value}"
+      ],
+      "usa:input": [
+        "{value}"
+      ]
+    },
+    "usa-glass-dialog": {
+      "usa:close": [
+        "{value}"
+      ],
+      "usa:open": [
+        "(none)"
+      ]
+    },
+    "usa-glass-input": {
+      "usa:input": [
+        "{value}"
+      ],
+      "usa:invalid": [
+        "{message, value}"
+      ],
+      "usa:submit": [
+        "{value}"
+      ]
+    },
+    "usa-glass-popover": {
+      "usa:close": [
+        "{reason, value}"
+      ],
+      "usa:open": [
+        "(none)"
+      ]
+    },
+    "usa-glass-search": {
+      "usa:input": [
+        "{query}"
+      ],
+      "usa:layer": [
+        "{layer}"
+      ],
+      "usa:select": [
+        "{label, layer, value}"
+      ]
+    },
+    "usa-glass-select": {
+      "usa:change": [
+        "{label, value}"
+      ],
+      "usa:close": [
+        "(none)"
+      ],
+      "usa:open": [
+        "(none)"
+      ]
+    },
+    "usa-glass-slide-confirm": {
+      "usa:confirm": [
+        "(none)"
+      ],
+      "usa:error": [
+        "{error}"
+      ],
+      "usa:input": [
+        "{progress}"
+      ],
+      "usa:reset": [
+        "(none)"
+      ],
+      "usa:success": [
+        "(none)"
+      ]
+    },
+    "usa-glass-slider": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:input": [
+        "{value}"
+      ]
+    },
+    "usa-glass-sweep": {
+      "usa:change": [
+        "{waved}"
+      ],
+      "usa:sweep": [
+        "{waved}"
+      ]
+    },
+    "usa-glass-switch": {
+      "usa:change": [
+        "{checked}"
+      ]
+    },
+    "usa-glass-tabs": {
+      "usa:change": [
+        "{index, value}"
+      ]
+    },
+    "usa-glass-toaster": {
+      "usa:dismiss": [
+        "{id, reason}"
+      ],
+      "usa:show": [
+        "{id}"
+      ]
     }
   }
 }

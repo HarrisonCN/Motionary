@@ -1600,6 +1600,279 @@
  },
  {
   "kind": "widget",
+  "name": "glass-button",
+  "entry": "motionary/widgets/glass-button",
+  "src": "src/entries/widgets/glass-button.ts",
+  "tag": "usa-glass-button",
+  "define": "defineGlassButton",
+  "types": [
+   "UsaGlassButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-button"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-action-button",
+  "entry": "motionary/widgets/glass-action-button",
+  "src": "src/entries/widgets/glass-action-button.ts",
+  "tag": "usa-glass-action-button",
+  "define": "defineGlassActionButton",
+  "types": [
+   "UsaGlassActionButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-action-button"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-sweep",
+  "entry": "motionary/widgets/glass-sweep",
+  "src": "src/entries/widgets/glass-sweep.ts",
+  "tag": "usa-glass-sweep",
+  "define": "defineGlassSweep",
+  "types": [
+   "UsaGlassSweepElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-sweep"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-tabs",
+  "entry": "motionary/widgets/glass-tabs",
+  "src": "src/entries/widgets/glass-tabs.ts",
+  "tag": "usa-glass-tabs",
+  "define": "defineGlassTabs",
+  "types": [
+   "UsaGlassTabsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-tabs"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-badge",
+  "entry": "motionary/widgets/glass-badge",
+  "src": "src/entries/widgets/glass-badge.ts",
+  "tag": "usa-glass-badge",
+  "define": "defineGlassBadge",
+  "types": [
+   "UsaGlassBadgeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-badge"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-slide-confirm",
+  "entry": "motionary/widgets/glass-slide-confirm",
+  "src": "src/entries/widgets/glass-slide-confirm.ts",
+  "tag": "usa-glass-slide-confirm",
+  "define": "defineGlassSlideConfirm",
+  "types": [
+   "UsaGlassSlideConfirmElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-slide-confirm"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-card",
+  "entry": "motionary/widgets/glass-card",
+  "src": "src/entries/widgets/glass-card.ts",
+  "tag": "usa-glass-card",
+  "define": "defineGlassCard",
+  "types": [
+   "UsaGlassCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-card"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-slider",
+  "entry": "motionary/widgets/glass-slider",
+  "src": "src/entries/widgets/glass-slider.ts",
+  "tag": "usa-glass-slider",
+  "define": "defineGlassSlider",
+  "types": [
+   "UsaGlassSliderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-slider"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-switch",
+  "entry": "motionary/widgets/glass-switch",
+  "src": "src/entries/widgets/glass-switch.ts",
+  "tag": "usa-glass-switch",
+  "define": "defineGlassSwitch",
+  "types": [
+   "UsaGlassSwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-checkbox",
+  "entry": "motionary/widgets/glass-checkbox",
+  "src": "src/entries/widgets/glass-checkbox.ts",
+  "tag": "usa-glass-checkbox",
+  "define": "defineGlassCheckbox",
+  "types": [
+   "UsaGlassCheckboxElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-checkbox"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-select",
+  "entry": "motionary/widgets/glass-select",
+  "src": "src/entries/widgets/glass-select.ts",
+  "tag": "usa-glass-select",
+  "define": "defineGlassSelect",
+  "types": [
+   "UsaGlassSelectElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-select"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-button-group",
+  "entry": "motionary/widgets/glass-button-group",
+  "src": "src/entries/widgets/glass-button-group.ts",
+  "tag": "usa-glass-button-group",
+  "define": "defineGlassButtonGroup",
+  "types": [
+   "UsaGlassButtonGroupElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-button-group"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-dropdown",
+  "entry": "motionary/widgets/glass-dropdown",
+  "src": "src/entries/widgets/glass-dropdown.ts",
+  "tag": "usa-glass-dropdown",
+  "define": "defineGlassDropdown",
+  "types": [
+   "UsaGlassDropdownElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-dropdown"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-popover",
+  "entry": "motionary/widgets/glass-popover",
+  "src": "src/entries/widgets/glass-popover.ts",
+  "tag": "usa-glass-popover",
+  "define": "defineGlassPopover",
+  "types": [
+   "UsaGlassPopoverElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-popover"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-menu",
+  "entry": "motionary/widgets/glass-menu",
+  "src": "src/entries/widgets/glass-menu.ts",
+  "tag": "usa-glass-menu",
+  "define": "defineGlassMenu",
+  "types": [
+   "UsaGlassMenuElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-menu"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-search",
+  "entry": "motionary/widgets/glass-search",
+  "src": "src/entries/widgets/glass-search.ts",
+  "tag": "usa-glass-search",
+  "define": "defineGlassSearch",
+  "types": [
+   "UsaGlassSearchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-search"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-input",
+  "entry": "motionary/widgets/glass-input",
+  "src": "src/entries/widgets/glass-input.ts",
+  "tag": "usa-glass-input",
+  "define": "defineGlassInput",
+  "types": [
+   "UsaGlassInputElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-input"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-dialog",
+  "entry": "motionary/widgets/glass-dialog",
+  "src": "src/entries/widgets/glass-dialog.ts",
+  "tag": "usa-glass-dialog",
+  "define": "defineGlassDialog",
+  "types": [
+   "UsaGlassDialogElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-dialog"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-accordion",
+  "entry": "motionary/widgets/glass-accordion",
+  "src": "src/entries/widgets/glass-accordion.ts",
+  "tag": "usa-glass-accordion",
+  "define": "defineGlassAccordion",
+  "types": [
+   "UsaGlassAccordionElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-accordion"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-toaster",
+  "entry": "motionary/widgets/glass-toaster",
+  "src": "src/entries/widgets/glass-toaster.ts",
+  "tag": "usa-glass-toaster",
+  "define": "defineGlassToaster",
+  "types": [
+   "UsaGlassToasterElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-toaster"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-date-reel",
+  "entry": "motionary/widgets/glass-date-reel",
+  "src": "src/entries/widgets/glass-date-reel.ts",
+  "tag": "usa-glass-date-reel",
+  "define": "defineGlassDateReel",
+  "types": [
+   "UsaGlassDateReelElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-date-reel"
+ },
+ {
+  "kind": "widget",
   "name": "calculator",
   "entry": "motionary/widgets/calculator",
   "src": "src/entries/widgets/calculator.ts",

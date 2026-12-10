@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>液态玻璃组件 Liquid Glass kit · Motionary</title>
+  <meta name="description" content="Motionary 17.33：21 个液态玻璃组件，按钮、滑动确认、滑杆、开关、下拉选择、菜单、弹出层、搜索、输入框、对话框、折叠面板、消息提示和日期滚轮。参照 Liquid Glass 文档站的演示，用自己的代码重写。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:Inter,'SF Pro Text',system-ui,sans-serif; color:#121316; background:#F8F9FB; --cobalt:#2456E8; --ice:#7CC4FF; --line:#e4e6ec; --mute:#5f636d}
+    body {margin:0}
+    body.night {background:#0b1530; color:#eef2fb; --line:#24304f; --mute:#a9b4cc}
+    main,nav.top,footer {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.9rem}
+    a {color:var(--cobalt); text-underline-offset:.25em}
+    body.night a {color:var(--ice)}
+    h1,h2,h3,p {margin:0}
+    .intro {padding:clamp(40px,7vw,80px) 0 8px}
+    h1 {font-size:clamp(34px,6vw,64px); font-weight:600; letter-spacing:-.035em; line-height:1.05}
+    h2 {font-size:1rem; font-weight:600; margin:48px 0 14px; letter-spacing:-.01em}
+    h3 {font-size:.95rem; font-weight:600; letter-spacing:-.01em}
+    p {max-width:46em; line-height:1.65; color:var(--mute)}
+    .intro p {margin-top:16px}
+    /* the backdrop the glass bends: stripes, a few soft shapes and some words */
+    .backdrop {position:relative; overflow:hidden; border-radius:24px; isolation:isolate;
+      background:
+        radial-gradient(circle at 18% 30%, #7CC4FF 0 13%, transparent 13.5%),
+        radial-gradient(circle at 82% 70%, #2456E8 0 16%, transparent 16.5%),
+        repeating-linear-gradient(115deg, #dfe8fb 0 14px, #f4f7fd 14px 28px);
+    }
+    .backdrop::before {content:attr(data-words); position:absolute; inset:0; z-index:-1; display:grid; place-items:center; font-size:clamp(40px,7vw,84px); font-weight:700; letter-spacing:-.04em; color:#2456e833; white-space:nowrap; pointer-events:none}
+    body.night .backdrop {background:
+        radial-gradient(circle at 18% 30%, #7CC4FF 0 13%, transparent 13.5%),
+        radial-gradient(circle at 82% 70%, #2456E8 0 16%, transparent 16.5%),
+        repeating-linear-gradient(115deg, #13224a 0 14px, #0e1a3a 14px 28px)}
+    .hero {display:grid; place-items:center; min-height:min(56vh,460px); margin-top:28px}
+    .hero > div {display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:center; padding:24px}
+    output.log {display:block; min-height:1.4em; margin-top:10px; font:12px ui-monospace,'SF Mono',Menlo,monospace; font-variant-numeric:tabular-nums; color:var(--mute); text-align:center}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:start; gap:12px; padding:14px 14px 18px; border-radius:22px; background:#fff; border:1px solid var(--line); min-width:0}
+    body.night article {background:#101d40}
+    article.wide {grid-column:1/-1}
+    article .stage {display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center; min-height:190px; padding:28px 16px}
+    article .stage.tall {min-height:300px}
+    article > h3, article > p {padding-inline:6px}
+    article > p {font-size:.85rem}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:#121316; font:inherit; font-size:.85rem; cursor:pointer}
+    .row button:hover {border-color:var(--cobalt); color:var(--cobalt)}
+    button:focus-visible,a:focus-visible {outline:2px solid var(--cobalt); outline-offset:4px}
+    .note {font-size:.85rem; margin-top:10px}
+    .credit {display:grid; gap:6px; margin-top:14px; padding:14px 16px; border-radius:16px; background:#fff; border:1px dashed #cfd3dc; font-size:.84rem; color:var(--mute)}
+    body.night .credit {background:#101d40}
+    .credit b {font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#8a8e98}
+    .credit .who {display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+    .credit .who strong {color:inherit}
+    .credit time {font:11px ui-monospace,monospace; color:#8a8e98}
+    pre {margin:0; padding:16px; border-radius:16px; background:#050608; color:#e8ebf2; font:12.5px/1.6 ui-monospace,'SF Mono',Menlo,monospace; overflow-x:auto}
+    footer {margin-top:56px; margin-bottom:40px; font-size:.8rem; color:#8a8e98}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>液态玻璃组件</h1>
+      <p>21 个玻璃做的界面部件：按钮、滑动确认、滑杆、开关、复选框、下拉选择、按钮组、下拉菜单、弹出层、菜单、搜索、输入框、对话框、折叠面板、消息提示和日期滚轮。在 Chrome / Edge 里，透明玻璃会真的折射它后面的条纹和文字；其他浏览器改为磨砂玻璃。按下、拖动、悬停都有弹簧手感，键盘也能操作全部组件。</p>
+    </header>
+
+    <section class="backdrop hero" data-words="Liquid Glass" aria-label="演示">
+      <div>
+        <mo-glass-button id="hello" label="Play" icon="play"></mo-glass-button>
+        <mo-glass-button material="tinted" label="Continue" icon="arrow" icon-position="end"></mo-glass-button>
+        <mo-glass-action-button id="deploy" label="发布" pending-label="发布中" success-label="已发布" error-label="重试" reset-after="2200"></mo-glass-action-button>
+        <mo-glass-badge text="New"></mo-glass-badge>
+      </div>
+    </section>
+    <output class="log" data-log="main">按一下按钮，看玻璃怎样被压扁、亮起又弹回</output>
+
+    <aside class="credit">
+      <b>灵感来源</b>
+      <span class="who"><strong>Liquid Glass</strong> <a href="https://liquidglass.onemorethink.dev/docs" target="_blank" rel="noopener noreferrer">liquidglass.onemorethink.dev 的文档演示</a> <time datetime="2026-12-10">2026-12-10</time></span>
+      <span>原作是 bilalgursen 的 React 组件集，MIT 许可。这里参照演示的效果用 Motionary 自己的代码重写成 Web Components，没有复制原作的代码、素材或文字。</span>
+    </aside>
+
+    <h2>按钮</h2>
+    <section class="grid" aria-label="按钮">
+      <article>
+        <div class="stage backdrop" data-words="Glass"><mo-glass-button label="Clear" icon="sparkle"></mo-glass-button><mo-glass-button material="tinted" color="#2456e8" label="Tinted"></mo-glass-button><mo-glass-button size="sm" icon="plus" label="Add"></mo-glass-button></div>
+        <h3>玻璃按钮 <code>&lt;mo-glass-button&gt;</code></h3>
+        <p>透明、有色、大小四档。按住时朝指针倾斜，松开弹回。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Async"><mo-glass-action-button label="保存" success-label="已保存" reset-after="2000"></mo-glass-action-button><mo-glass-action-button label="同步" error-label="失败了" fail reset-after="2000"></mo-glass-action-button></div>
+        <h3>动作按钮 <code>&lt;mo-glass-action-button&gt;</code></h3>
+        <p>箭头是一滴挂在旁边的玻璃，按下融进按钮、转圈，然后打勾（右边那个演示失败时的抖动）。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Sweep"><mo-glass-sweep id="sweep" label="换成夜间" from="button" palette="ocean" icon="moon"></mo-glass-sweep></div>
+        <h3>玻璃翻页 <code>&lt;mo-glass-sweep&gt;</code></h3>
+        <p>页面先朝按钮收拢，再被一道彩色波浪翻成夜间模式（Chrome / Edge / Safari 18）。再按一次换回来。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Tools"><mo-glass-button-group label="编辑" reveal><button data-icon="type">文字</button><button data-icon="crop">裁剪</button><button data-icon="copy">复制</button><hr><button data-icon="share">分享</button></mo-glass-button-group><mo-glass-button-group orientation="vertical" label="缩放"><button data-icon="zoomin" data-icon-only>放大</button><button data-icon="zoomout" data-icon-only>缩小</button></mo-glass-button-group></div>
+        <h3>按钮组 <code>&lt;mo-glass-button-group&gt;</code></h3>
+        <p>一块玻璃里放一排按钮；<code>reveal</code> 时悬停才滑出名称。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Badge"><mo-glass-badge text="New"></mo-glass-badge><mo-glass-badge text="Beta" speed="0.7" width="76"></mo-glass-badge><mo-glass-badge text="Live" dot-color="#2456e8"></mo-glass-badge></div>
+        <h3>流动徽章 <code>&lt;mo-glass-badge&gt;</code></h3>
+        <p>文字在玻璃里循环流过，经过边缘时被弯折。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Slide"><mo-glass-slide-confirm id="pay" label="滑动付款" pending-label="处理中" success-label="已付款" reset-after="2400"></mo-glass-slide-confirm><mo-glass-slide-confirm size="sm" mirror label="向左滑动解锁" success-label="已解锁" reset-after="2000"></mo-glass-slide-confirm></div>
+        <h3>滑动确认 <code>&lt;mo-glass-slide-confirm&gt;</code></h3>
+        <p>拖到头确认，中途松手弹回；闲置时每 5.5 秒轻推一下。按住空格也行。</p>
+      </article>
+    </section>
+
+    <h2>表单</h2>
+    <section class="grid" aria-label="表单">
+      <article>
+        <div class="stage backdrop" data-words="Tabs"><mo-glass-tabs options="all:全部|photos:照片|videos:视频" value="all"></mo-glass-tabs><mo-glass-tabs options="grid:Grid|list:List|rows:Rows" icons="grid|list|rows" value="list" size="sm"></mo-glass-tabs></div>
+        <h3>分段标签 <code>&lt;mo-glass-tabs&gt;</code></h3>
+        <p>玻璃透镜在选项间滑动、途中拉长，可以直接拖它。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Slider" style="flex-direction:column"><mo-glass-slider label="亮度" value="60" start-icon="moon" end-icon="sun" style="width:min(100%,280px)"></mo-glass-slider><mo-glass-slider label="音量" value="30" size="lg" start-icon="mute" end-icon="volume" show-value style="width:min(100%,280px)"></mo-glass-slider></div>
+        <h3>滑杆 <code>&lt;mo-glass-slider&gt;</code></h3>
+        <p>按住滑块，它张开成放大镜；两端图标可点。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Switch" style="flex-direction:column;align-items:stretch"><mo-glass-switch label="Wi-Fi" checked></mo-glass-switch><mo-glass-switch label="蓝牙" description="附近的设备可以找到你"></mo-glass-switch><mo-glass-switch label="大号" size="lg" color="#2456e8" checked></mo-glass-switch></div>
+        <h3>开关 <code>&lt;mo-glass-switch&gt;</code></h3>
+        <p>旋钮是一颗玻璃珠，经过时膨胀成透镜。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Check" style="flex-direction:column;align-items:flex-start"><mo-glass-checkbox label="接收更新邮件" checked></mo-glass-checkbox><mo-glass-checkbox label="全部选中" indeterminate></mo-glass-checkbox><mo-glass-checkbox label="圆形" shape="circle"></mo-glass-checkbox></div>
+        <h3>复选框 <code>&lt;mo-glass-checkbox&gt;</code></h3>
+        <p>勾选时玻璃小盖鼓起、填色、画出对勾。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Select"><mo-glass-select label="配送方式" value="standard"><option value="standard" data-description="3 到 5 天" data-icon="clock">标准</option><option value="express" data-description="明天送到" data-icon="send">加急</option><option value="pickup" data-icon="location">到店自取</option><option value="drone" disabled>无人机（暂不可用）</option></mo-glass-select></div>
+        <h3>下拉选择 <code>&lt;mo-glass-select&gt;</code></h3>
+        <p>一滴玻璃从框里沿细颈拉出，断开后膨胀成列表。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Input" style="flex-direction:column"><mo-glass-input type="email" placeholder="you@example.com" button="订阅" required missing-message="先填邮箱" invalid-message="邮箱格式不对"></mo-glass-input><mo-glass-input placeholder="搜索文件" button-icon="search"></mo-glass-input></div>
+        <h3>输入框 <code>&lt;mo-glass-input&gt;</code></h3>
+        <p>空着点“订阅”看看：输入框一抖，下面冒出提示。</p>
+      </article>
+      <article>
+        <div class="stage backdrop tall" data-words="Search"><mo-glass-search placeholder="搜索" layers-after="1500"><optgroup label="应用" data-icon="grid"><option value="notes" data-description="笔记">Notes</option><option value="music" data-description="音乐">Music</option><option value="maps" data-description="地图">Maps</option></optgroup><optgroup label="文件" data-icon="folder"><option value="plan">Plan.pdf</option><option value="notes-q4">Notes Q4.key</option></optgroup><optgroup label="联系人" data-icon="user"><option value="mia">Mia Chen</option><option value="noah">Noah Park</option></optgroup><optgroup label="设置" data-icon="settings"><option value="display">显示</option><option value="sound">声音</option></optgroup></mo-glass-search></div>
+        <h3>搜索 <code>&lt;mo-glass-search&gt;</code></h3>
+        <p>打字时最佳匹配淡淡补在后面（Tab 采纳）；停一下，分组变成玻璃水滴落下。</p>
+      </article>
+      <article>
+        <div class="stage backdrop tall" data-words="Reel"><mo-glass-date-reel label="发送时间" value="2026-12-10T09:30"></mo-glass-date-reel></div>
+        <h3>日期滚轮 <code>&lt;mo-glass-date-reel&gt;</code></h3>
+        <p>像拧表冠一样甩动，中间的玻璃透镜放大选中项。</p>
+      </article>
+    </section>
+
+    <h2>浮层</h2>
+    <section class="grid" aria-label="浮层">
+      <article>
+        <div class="stage backdrop" data-words="Menu"><mo-glass-dropdown label="选项"><button value="edit" data-icon="edit" data-shortcut="Mod+E">编辑</button><button value="copy" data-icon="copy" data-shortcut="Mod+D">复制一份</button><button value="share" data-icon="share">分享</button><hr><button value="delete" data-icon="trash" data-destructive>删除</button></mo-glass-dropdown><mo-glass-dropdown label="排序" over="edge" icon="list"><p>排序方式</p><div data-radio="sort"><button value="name" data-checked>名称</button><button value="date">日期</button><button value="size">大小</button></div><hr><button data-check data-checked value="folders">文件夹在前</button></mo-glass-dropdown></div>
+        <h3>下拉菜单 <code>&lt;mo-glass-dropdown&gt;</code></h3>
+        <p>按钮本身长成菜单；支持快捷键、单选、勾选。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="More"><mo-glass-menu label="更多" icon-only><button value="flag" data-icon="flag">标记</button><button value="archive" data-icon="archive">归档</button><details><summary data-icon="folder">移动到</summary><button value="inbox">收件箱</button><button value="work">工作</button><button value="later">稍后</button></details><hr><button value="delete" data-icon="trash" data-destructive>删除</button></mo-glass-menu></div>
+        <h3>菜单 <code>&lt;mo-glass-menu&gt;</code></h3>
+        <p>子菜单从侧边“倒”出来，方向键可进出。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Popover"><mo-glass-popover label="分享" icon="share" heading="分享这一页"><p>拿到链接的人都能查看。</p><div class="row"><button data-close value="copy">复制链接</button></div></mo-glass-popover></div>
+        <h3>弹出层 <code>&lt;mo-glass-popover&gt;</code></h3>
+        <p>按钮的字飘散，玻璃原地长成面板，关闭时缩回去。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Dialog"><mo-glass-dialog label="删除文件" icon="trash" variant="alert" heading="删除这个文件？" text="删除后无法恢复。"><div class="row"><button data-close value="cancel">取消</button><button data-close value="delete">删除</button></div></mo-glass-dialog><mo-glass-dialog variant="inline" label="快速笔记" description="⌘K 也能打开" icon="edit" shortcut="Mod+K" heading="快速笔记"><p>对话框从这张小卡片里长出来。</p></mo-glass-dialog></div>
+        <h3>对话框 <code>&lt;mo-glass-dialog&gt;</code></h3>
+        <p>从打开它的控件里长出来，背景变暗变模糊。<code>alert</code> 必须作答。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Toast"><div class="row"><button type="button" data-toast="plain">普通</button><button type="button" data-toast="success">成功</button><button type="button" data-toast="error">出错</button><button type="button" data-toast="promise">进行中 → 完成</button></div></div>
+        <mo-glass-toaster position="bottom-right"></mo-glass-toaster>
+        <h3>消息提示 <code>&lt;mo-glass-toaster&gt;</code></h3>
+        <p>多点几次：提示叠成一摞，鼠标移上去展开并暂停计时，可以横向滑掉。</p>
+      </article>
+      <article>
+        <div class="stage backdrop" data-words="Card"><mo-glass-card style="max-width:260px"><h3>每周摘要</h3><p style="color:inherit;opacity:.8">三篇新文章在等你。</p></mo-glass-card></div>
+        <h3>玻璃卡片 <code>&lt;mo-glass-card&gt;</code></h3>
+        <p>任何内容都可以放上去，边缘的光跟着指针走。</p>
+      </article>
+      <article class="wide">
+        <div class="stage backdrop" data-words="Accordion" style="align-items:flex-start"><mo-glass-accordion style="width:min(100%,320px)"><details open><summary data-icon="info">这是什么？</summary><p>每个问题一块玻璃。</p></details><details><summary data-icon="settings">怎么用？</summary><p>写普通的 details 就行。</p></details><details><summary data-icon="heart">要钱吗？</summary><p>不要，开源。</p></details></mo-glass-accordion><mo-glass-accordion variant="pills"><details><summary>配送</summary><p>3 到 5 天送到。</p></details><details><summary>退货</summary><p>30 天内免费退。</p></details><details><summary>保修</summary><p>两年。</p></details></mo-glass-accordion></div>
+        <h3>折叠面板 <code>&lt;mo-glass-accordion&gt;</code></h3>
+        <p>列表、方块、胶囊三种样式；展开时稍微冲过再回弹。</p>
+      </article>
+    </section>
+
+    <h2>代码</h2>
+    <pre><code>&lt;mo-glass-select label="配送方式"&gt;
+  &lt;option value="standard" data-description="3 到 5 天"&gt;标准&lt;/option&gt;
+  &lt;option value="express"&gt;加急&lt;/option&gt;
+&lt;/mo-glass-select&gt;
+&lt;mo-glass-toaster&gt;&lt;/mo-glass-toaster&gt;
+&lt;script type="module"&gt;
+  import { defineWidgets, glassToast } from 'motionary/components/widgets';
+  defineWidgets('17.33');
+  glassToast.success('已保存', { description: '刚刚' });
+&lt;/script&gt;</code></pre>
+  </main>
+  <footer>Motionary · 原创实现，不包含第三方代码、字体或素材。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/liquid-glass-kit.md" rel="noopener noreferrer">docs/liquid-glass-kit.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets, glassToast } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.33');
+
+    const out = document.querySelector('[data-log="main"]');
+    const say = (t) => { out.textContent = t; };
+    document.addEventListener('usa:press', (e) => say(`按下：${e.detail.label}`));
+    document.addEventListener('usa:success', (e) => say(`${e.target.localName}：完成`));
+    document.addEventListener('usa:select', (e) => say(`选了：${e.detail.label || e.detail.value}`));
+    document.addEventListener('usa:change', (e) => { if (e.detail && 'value' in e.detail) say(`${e.target.localName} → ${e.detail.label || e.detail.value}`); });
+    document.getElementById('sweep').addEventListener('usa:change', (e) => {
+      const night = document.body.classList.toggle('night');
+      e.target.setAttribute('label', night ? '换回白天' : '换成夜间');
+      e.target.setAttribute('icon', night ? 'sun' : 'moon');
+    });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    document.querySelectorAll('[data-toast]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.toast;
+      if (k === 'plain') glassToast('已复制链接');
+      else if (k === 'success') glassToast.success('已保存', { description: '所有更改都已同步' });
+      else if (k === 'error') glassToast.error('上传失败', { description: '网络断了', action: { label: '重试', onClick: () => glassToast('正在重试') } });
+      else glassToast.promise(wait(1600), { loading: '正在导出…', success: '导出完成', error: '导出失败' });
+    }));
+  </script>
+</body>
+</html>

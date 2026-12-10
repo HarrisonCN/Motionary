@@ -1,7 +1,7 @@
 {
   "name": "motionary",
   "version": "17.32.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 520 animated Web Components (91 core, 429 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 541 animated Web Components (91 core, 450 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3308,6 +3308,216 @@
       "require": {
         "types": "./dist/widgets/celebrate.d.cts",
         "default": "./dist/widgets/celebrate.cjs"
+      }
+    },
+    "./widgets/glass-button": {
+      "import": {
+        "types": "./dist/widgets/glass-button.d.ts",
+        "default": "./dist/widgets/glass-button.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-button.d.cts",
+        "default": "./dist/widgets/glass-button.cjs"
+      }
+    },
+    "./widgets/glass-action-button": {
+      "import": {
+        "types": "./dist/widgets/glass-action-button.d.ts",
+        "default": "./dist/widgets/glass-action-button.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-action-button.d.cts",
+        "default": "./dist/widgets/glass-action-button.cjs"
+      }
+    },
+    "./widgets/glass-sweep": {
+      "import": {
+        "types": "./dist/widgets/glass-sweep.d.ts",
+        "default": "./dist/widgets/glass-sweep.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-sweep.d.cts",
+        "default": "./dist/widgets/glass-sweep.cjs"
+      }
+    },
+    "./widgets/glass-tabs": {
+      "import": {
+        "types": "./dist/widgets/glass-tabs.d.ts",
+        "default": "./dist/widgets/glass-tabs.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-tabs.d.cts",
+        "default": "./dist/widgets/glass-tabs.cjs"
+      }
+    },
+    "./widgets/glass-badge": {
+      "import": {
+        "types": "./dist/widgets/glass-badge.d.ts",
+        "default": "./dist/widgets/glass-badge.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-badge.d.cts",
+        "default": "./dist/widgets/glass-badge.cjs"
+      }
+    },
+    "./widgets/glass-slide-confirm": {
+      "import": {
+        "types": "./dist/widgets/glass-slide-confirm.d.ts",
+        "default": "./dist/widgets/glass-slide-confirm.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-slide-confirm.d.cts",
+        "default": "./dist/widgets/glass-slide-confirm.cjs"
+      }
+    },
+    "./widgets/glass-card": {
+      "import": {
+        "types": "./dist/widgets/glass-card.d.ts",
+        "default": "./dist/widgets/glass-card.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-card.d.cts",
+        "default": "./dist/widgets/glass-card.cjs"
+      }
+    },
+    "./widgets/glass-slider": {
+      "import": {
+        "types": "./dist/widgets/glass-slider.d.ts",
+        "default": "./dist/widgets/glass-slider.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-slider.d.cts",
+        "default": "./dist/widgets/glass-slider.cjs"
+      }
+    },
+    "./widgets/glass-switch": {
+      "import": {
+        "types": "./dist/widgets/glass-switch.d.ts",
+        "default": "./dist/widgets/glass-switch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-switch.d.cts",
+        "default": "./dist/widgets/glass-switch.cjs"
+      }
+    },
+    "./widgets/glass-checkbox": {
+      "import": {
+        "types": "./dist/widgets/glass-checkbox.d.ts",
+        "default": "./dist/widgets/glass-checkbox.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-checkbox.d.cts",
+        "default": "./dist/widgets/glass-checkbox.cjs"
+      }
+    },
+    "./widgets/glass-select": {
+      "import": {
+        "types": "./dist/widgets/glass-select.d.ts",
+        "default": "./dist/widgets/glass-select.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-select.d.cts",
+        "default": "./dist/widgets/glass-select.cjs"
+      }
+    },
+    "./widgets/glass-button-group": {
+      "import": {
+        "types": "./dist/widgets/glass-button-group.d.ts",
+        "default": "./dist/widgets/glass-button-group.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-button-group.d.cts",
+        "default": "./dist/widgets/glass-button-group.cjs"
+      }
+    },
+    "./widgets/glass-dropdown": {
+      "import": {
+        "types": "./dist/widgets/glass-dropdown.d.ts",
+        "default": "./dist/widgets/glass-dropdown.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-dropdown.d.cts",
+        "default": "./dist/widgets/glass-dropdown.cjs"
+      }
+    },
+    "./widgets/glass-popover": {
+      "import": {
+        "types": "./dist/widgets/glass-popover.d.ts",
+        "default": "./dist/widgets/glass-popover.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-popover.d.cts",
+        "default": "./dist/widgets/glass-popover.cjs"
+      }
+    },
+    "./widgets/glass-menu": {
+      "import": {
+        "types": "./dist/widgets/glass-menu.d.ts",
+        "default": "./dist/widgets/glass-menu.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-menu.d.cts",
+        "default": "./dist/widgets/glass-menu.cjs"
+      }
+    },
+    "./widgets/glass-search": {
+      "import": {
+        "types": "./dist/widgets/glass-search.d.ts",
+        "default": "./dist/widgets/glass-search.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-search.d.cts",
+        "default": "./dist/widgets/glass-search.cjs"
+      }
+    },
+    "./widgets/glass-input": {
+      "import": {
+        "types": "./dist/widgets/glass-input.d.ts",
+        "default": "./dist/widgets/glass-input.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-input.d.cts",
+        "default": "./dist/widgets/glass-input.cjs"
+      }
+    },
+    "./widgets/glass-dialog": {
+      "import": {
+        "types": "./dist/widgets/glass-dialog.d.ts",
+        "default": "./dist/widgets/glass-dialog.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-dialog.d.cts",
+        "default": "./dist/widgets/glass-dialog.cjs"
+      }
+    },
+    "./widgets/glass-accordion": {
+      "import": {
+        "types": "./dist/widgets/glass-accordion.d.ts",
+        "default": "./dist/widgets/glass-accordion.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-accordion.d.cts",
+        "default": "./dist/widgets/glass-accordion.cjs"
+      }
+    },
+    "./widgets/glass-toaster": {
+      "import": {
+        "types": "./dist/widgets/glass-toaster.d.ts",
+        "default": "./dist/widgets/glass-toaster.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-toaster.d.cts",
+        "default": "./dist/widgets/glass-toaster.cjs"
+      }
+    },
+    "./widgets/glass-date-reel": {
+      "import": {
+        "types": "./dist/widgets/glass-date-reel.d.ts",
+        "default": "./dist/widgets/glass-date-reel.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-date-reel.d.cts",
+        "default": "./dist/widgets/glass-date-reel.cjs"
       }
     },
     "./widgets/calculator": {

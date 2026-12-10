@@ -1,0 +1,460 @@
+import { defineElement, type UsaElement } from '../base';
+import { defineMoName } from './mo-name';
+import { make, uniqueId } from './moments';
+import { hostSprings, tick } from './micro-kit-16';
+import { clamp, clampReel, daysInMonth, flickLanding, formatReel, numIn, oneOf, parseReel, rubber, snapMinute, type ReelParts } from './glass-kit-33';
+import { glassify, type GlassHandle } from './glass-engine-33';
+import css from './glass-33.css?raw';
+
+type Col = 'month' | 'day' | 'year' | 'hour' | 'minute' | 'ampm';
+
+interface Wheel {
+  col: Col;
+  el: HTMLElement;
+  values: number[];
+  labels: string[];
+  index: number;
+  setList(values: number[], labels: string[]): void;
+  go(i: number, how: 'spring' | 'jump' | 'intro'): void;
+  stop(): void;
+}
+
+const ROW = 36;
+const TURN = 20;
+
+/** Column order for the locale's dates (month · day · year, day · month · year, …). */
+function dateOrder(locale: string | undefined): Col[] {
+  try {
+    const parts = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' }).formatToParts(new Date(2026, 0, 23));
+    const o = parts.map((p) => p.type).filter((t): t is 'month' | 'day' | 'year' => t === 'month' || t === 'day' || t === 'year');
+    if (o.length === 3) return o;
+  } catch {
+    /* no Intl */
+  }
+  return ['month', 'day', 'year'];
+}
+
+function uses12h(locale: string | undefined): boolean {
+  try {
+    const hc = (new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions() as { hourCycle?: string }).hourCycle;
+    return hc === 'h12' || hc === 'h11';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A glass date reel: drums of months, days, years, hours and minutes that you spin like a watch crown. Each row turns
+ * 20° away as it leaves the middle, a glass lens across the middle magnifies the choice, a flick keeps spinning and
+ * lands on a row, and pulling past an end stretches. Quick picks under the drums ("In an hour", "Tomorrow, 9:00",
+ * "Monday, 9:00") turn them for you. On first view the drums spin in to the value.
+ *
+ * Attributes: `label` (Send at), `value` (`2026-12-10T09:30`; now), `mode` (datetime | date | time), `min`, `max`,
+ * `minute-step` (1 | 5 | 10 | 15 | 30; 5), `hour-cycle` (12 | 24; from the locale), `locale`, `quick` (`hour|tomorrow|
+ * monday`, `none`), `name` (hidden input), `intro` (`false`: no spin-in). Events `usa:input` ({ value }),
+ * `usa:change` ({ value, date }). Property `value`.
+ */
+export interface UsaGlassDateReelElement extends UsaElement {
+  value: string;
+}
+
+export function defineGlassDateReel(tag = 'usa-glass-date-reel'): CustomElementConstructor | undefined {
+  // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change
+  const ctor = defineElement(tag, (Base) => class GlassDateReel extends Base {
+    static get observedAttributes(): string[] {
+      return ['label', 'mode', 'min', 'max', 'minute-step', 'hour-cycle', 'locale', 'quick', 'name', 'intro'];
+    }
+    private _v: string | null = null;
+    private _set: ((p: ReelParts) => void) | null = null;
+    get value(): string {
+      return this._v ?? this.str('value', '');
+    }
+    set value(v: string) {
+      const p = parseReel(String(v));
+      if (p && this._set) this._set(p);
+      else this._v = String(v);
+    }
+    mount(): void {
+      const id = uniqueId('usa-lg-reel');
+      const mode = oneOf(this.getAttribute('mode'), ['datetime', 'date', 'time'] as const, 'datetime');
+      const locale = this.getAttribute('locale') || undefined;
+      const step = numIn(this.getAttribute('minute-step'), 1, 30, 5);
+      const hc = this.getAttribute('hour-cycle');
+      const twelve = hc === '12' ? true : hc === '24' ? false : uses12h(locale);
+      const min = parseReel(this.getAttribute('min'));
+      const max = parseReel(this.getAttribute('max'));
+      const now = new Date();
+      let parts: ReelParts =
+        parseReel(this.value) || { year: now.getFullYear(), month: now.getMonth(), day: now.getDate(), hour: now.getHours(), minute: now.getMinutes() };
+      parts.minute = snapMinute(parts.minute, step);
+      parts = clampReel(parts, min, max);
+      const y0 = min ? min.year : Math.min(1926, parts.year);
+      const y1 = max ? max.year : Math.max(2046, parts.year);
+
+      const root = make('div', 'usa-lg usa-lg-glass usa-lg-reel');
+      const label = this.str('label', 'Send at');
+      const head = make('div', 'usa-lg-reel-head');
+      const title = make('span', 'usa-lg-reel-label', label);
+      title.id = `${id}-l`;
+      const read = make('output', 'usa-lg-reel-read');
+      head.append(title, read);
+      const drums = make('div', 'usa-lg-reel-drums');
+      drums.setAttribute('role', 'group');
+      drums.setAttribute('aria-labelledby', title.id);
+      const lens = make('div', 'usa-lg-glass usa-lg-reel-lens');
+      lens.setAttribute('aria-hidden', 'true');
+      drums.append(lens);
+      root.append(head, drums);
+      let input: HTMLInputElement | null = null;
+      if (this.getAttribute('name')) {
+        input = make('input') as HTMLInputElement;
+        input.type = 'hidden';
+        input.name = this.getAttribute('name')!;
+        root.append(input);
+      }
+
+      const monthFmt = (() => {
+        try {
+          return new Intl.DateTimeFormat(locale, { month: 'short' });
+        } catch {
+          return null;
+        }
+      })();
+      const monthName = (m: number) => (monthFmt ? monthFmt.format(new Date(2026, m, 1)) : String(m + 1));
+      const names: Record<Col, string> = { month: 'Month', day: 'Day', year: 'Year', hour: 'Hour', minute: 'Minute', ampm: 'AM or PM' };
+      const range = (a: number, b: number, s = 1) => {
+        const out: number[] = [];
+        for (let v = a; v <= b; v += s) out.push(v);
+        return out;
+      };
+      const pad = (n: number) => String(n).padStart(2, '0');
+
+      const cols: Col[] = [];
+      if (mode !== 'time') cols.push(...dateOrder(locale));
+      if (mode !== 'date') cols.push('hour', 'minute', ...(twelve ? (['ampm'] as Col[]) : []));
+
+      const glasses: GlassHandle[] = [glassify(root, { strength: 18 })];
+      const wheels: Wheel[] = [];
+      let settleT = 0;
+
+      const listFor = (c: Col): [number[], string[]] => {
+        if (c === 'month') return [range(0, 11), range(0, 11).map(monthName)];
+        if (c === 'day') {
+          const v = range(1, daysInMonth(parts.year, parts.month));
+          return [v, v.map(String)];
+        }
+        if (c === 'year') {
+          const v = range(y0, y1);
+          return [v, v.map(String)];
+        }
+        if (c === 'hour') {
+          const v = twelve ? range(1, 12) : range(0, 23);
+          return [v, v.map((h) => (twelve ? String(h) : pad(h)))];
+        }
+        if (c === 'minute') {
+          const v = range(0, 59, step);
+          return [v, v.map(pad)];
+        }
+        return [[0, 1], ['AM', 'PM']];
+      };
+      const valueOf = (c: Col): number => {
+        if (c === 'month') return parts.month;
+        if (c === 'day') return parts.day;
+        if (c === 'year') return parts.year;
+        if (c === 'hour') return twelve ? ((parts.hour + 11) % 12) + 1 : parts.hour;
+        if (c === 'minute') return parts.minute;
+        return parts.hour >= 12 ? 1 : 0;
+      };
+
+      const commit = (final: boolean) => {
+        const v = formatReel(parts, mode);
+        this._v = v;
+        if (input) input.value = v;
+        const d = new Date(parts.year, parts.month, parts.day, parts.hour, parts.minute);
+        try {
+          read.textContent = new Intl.DateTimeFormat(locale, mode === 'date' ? { dateStyle: 'medium' } : mode === 'time' ? { timeStyle: 'short' } : { dateStyle: 'medium', timeStyle: 'short' }).format(d);
+        } catch {
+          read.textContent = v;
+        }
+        this.emit('input', { value: v });
+        clearTimeout(settleT);
+        if (final) settleT = window.setTimeout(() => this.emit('change', { value: v, date: d }), 120);
+      };
+
+      const apply = (c: Col, v: number) => {
+        if (c === 'month') parts.month = v;
+        else if (c === 'day') parts.day = v;
+        else if (c === 'year') parts.year = v;
+        else if (c === 'hour') parts.hour = twelve ? (v % 12) + (parts.hour >= 12 ? 12 : 0) : v;
+        else if (c === 'minute') parts.minute = v;
+        else parts.hour = (parts.hour % 12) + (v ? 12 : 0);
+        if (c === 'month' || c === 'year') {
+          const dim = daysInMonth(parts.year, parts.month);
+          if (parts.day > dim) parts.day = dim;
+          const dw = wheels.find((w) => w.col === 'day');
+          if (dw) {
+            const [vals, labs] = listFor('day');
+            dw.setList(vals, labs);
+            dw.go(vals.indexOf(parts.day), 'spring');
+          }
+        }
+        const before = formatReel(parts, 'datetime');
+        parts = clampReel(parts, min, max);
+        if (formatReel(parts, 'datetime') !== before) sync('spring');
+      };
+
+      const makeWheel = (c: Col): Wheel => {
+        const el = make('div', 'usa-lg-reel-drum');
+        el.dataset.col = c;
+        el.setAttribute('role', 'spinbutton');
+        el.setAttribute('aria-label', names[c]);
+        el.tabIndex = 0;
+        const rail = make('div', 'usa-lg-reel-rail');
+        el.append(rail);
+        drums.append(el);
+        let rows: HTMLElement[] = [];
+        const w: Wheel = {
+          col: c,
+          el,
+          values: [],
+          labels: [],
+          index: 0,
+          setList(values, labels) {
+            w.values = values;
+            w.labels = labels;
+            rail.textContent = '';
+            rows = labels.map((t) => rail.appendChild(make('span', 'usa-lg-reel-row', t)));
+            el.setAttribute('aria-valuemin', String(values[0]));
+            el.setAttribute('aria-valuemax', String(values[values.length - 1]));
+            el.style.setProperty('--chars', String(Math.max(...labels.map((l) => l.length))));
+            paint(sp.get('p'));
+          },
+          go(i, how) {
+            const k = clamp(Math.round(i), 0, w.values.length - 1);
+            w.index = k;
+            el.setAttribute('aria-valuenow', String(w.values[k]));
+            el.setAttribute('aria-valuetext', w.labels[k]);
+            if (how === 'jump') sp.jump({ p: k });
+            else if (how === 'intro') {
+              sp.jump({ p: k + (c === 'year' ? -8 : 6) });
+              sp.set({ p: k }, { spring: { duration: 900, bounce: 0.15 } });
+            } else sp.set({ p: k }, { spring: 'snappy' });
+          },
+          stop() {
+            sp.stop();
+          },
+        };
+        const paint = (p: number) => {
+          const n = rows.length;
+          for (let k = 0; k < n; k++) {
+            const d = k - p;
+            const r = rows[k];
+            if (Math.abs(d) > 3.4) {
+              if (!r.hidden) r.hidden = true;
+              continue;
+            }
+            r.hidden = false;
+            r.style.transform = `translateY(${(d * ROW).toFixed(2)}px) rotateX(${(-d * TURN).toFixed(2)}deg)`;
+            r.style.opacity = (1 - Math.min(1, Math.abs(d) * 0.28)).toFixed(3);
+            r.toggleAttribute('data-on', Math.abs(d) < 0.5);
+          }
+        };
+        const sp = hostSprings(el, { p: 0 }, (v) => paint(v.p), {
+          onRest: () => {
+            const k = clamp(Math.round(sp.get('p')), 0, w.values.length - 1);
+            if (Math.abs(sp.get('p') - k) > 0.01) sp.set({ p: k }, { spring: 'settle' });
+          },
+        });
+        const choose = (k: number, how: 'spring' | 'jump' = 'spring', final = true) => {
+          const kk = clamp(Math.round(k), 0, w.values.length - 1);
+          const changed = kk !== w.index;
+          w.go(kk, how);
+          if (changed) {
+            tick(this, 3);
+            apply(c, w.values[kk]);
+          }
+          commit(final);
+        };
+        // drag and flick
+        let drag: { id: number; y0: number; p0: number; t: number; y: number; v: number } | null = null;
+        this.listen(el, 'pointerdown', (e: PointerEvent) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          drag = { id: e.pointerId, y0: e.clientY, p0: sp.get('p'), t: performance.now(), y: e.clientY, v: 0 };
+          try {
+            el.setPointerCapture(e.pointerId);
+          } catch {
+            /* synthetic */
+          }
+          el.focus({ preventScroll: true });
+          e.preventDefault();
+        });
+        this.listen(el, 'pointermove', (e: PointerEvent) => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const now = performance.now();
+          const dt = Math.max(1, now - drag.t);
+          drag.v = 0.8 * ((drag.y - e.clientY) / ROW / dt) * 1000 + 0.2 * drag.v;
+          drag.t = now;
+          drag.y = e.clientY;
+          let p = drag.p0 + (drag.y0 - e.clientY) / ROW;
+          const last = w.values.length - 1;
+          if (p < 0) p = -rubber(-p * ROW, ROW * 3) / ROW;
+          else if (p > last) p = last + rubber((p - last) * ROW, ROW * 3) / ROW;
+          sp.jump({ p });
+          const k = clamp(Math.round(p), 0, last);
+          if (k !== w.index) {
+            w.index = k;
+            el.setAttribute('aria-valuenow', String(w.values[k]));
+            el.setAttribute('aria-valuetext', w.labels[k]);
+            tick(this, 2);
+            apply(c, w.values[k]);
+            commit(false);
+          }
+        });
+        const up = (e: PointerEvent) => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const v = performance.now() - drag.t > 80 ? 0 : drag.v;
+          drag = null;
+          const land = flickLanding(sp.get('p'), v, 1);
+          choose(land);
+        };
+        this.listen(el, 'pointerup', up);
+        this.listen(el, 'pointercancel', up);
+        let wheelAcc = 0;
+        let wheelT = 0;
+        this.listen(el, 'wheel', (e: WheelEvent) => {
+          e.preventDefault();
+          wheelAcc += e.deltaMode === 1 ? e.deltaY * ROW : e.deltaY;
+          clearTimeout(wheelT);
+          const steps = Math.trunc(wheelAcc / ROW);
+          if (steps) {
+            wheelAcc -= steps * ROW;
+            choose(w.index + steps, 'spring', false);
+          }
+          wheelT = window.setTimeout(() => commit(true), 160);
+        });
+        let typed = '';
+        let typedT = 0;
+        this.listen(el, 'keydown', (e: KeyboardEvent) => {
+          const k = e.key;
+          const n = w.values.length - 1;
+          const to = k === 'ArrowUp' ? w.index - 1 : k === 'ArrowDown' ? w.index + 1 : k === 'PageUp' ? w.index - 5 : k === 'PageDown' ? w.index + 5 : k === 'Home' ? 0 : k === 'End' ? n : null;
+          if (to !== null) {
+            e.preventDefault();
+            choose(to);
+            return;
+          }
+          if (k.length === 1 && /[0-9a-z]/i.test(k) && !e.metaKey && !e.ctrlKey) {
+            const now = Date.now();
+            typed = now - typedT > 900 ? k : typed + k;
+            typedT = now;
+            const t = typed.toLowerCase();
+            let j = w.labels.findIndex((l) => l.toLowerCase().startsWith(t));
+            if (j < 0 && /^\d+$/.test(t)) j = w.values.findIndex((v) => String(v) === String(+t));
+            if (j < 0 && c === 'minute' && /^\d+$/.test(t)) j = w.values.indexOf(snapMinute(+t, step));
+            if (j >= 0) {
+              e.preventDefault();
+              choose(j);
+            }
+          }
+        });
+        this.onCleanup(() => {
+          clearTimeout(wheelT);
+          sp.stop();
+        });
+        return w;
+      };
+
+      for (const c of cols) {
+        const w = makeWheel(c);
+        const [vals, labs] = listFor(c);
+        w.setList(vals, labs);
+        wheels.push(w);
+      }
+      const sync = (how: 'spring' | 'jump' | 'intro') => {
+        for (const w of wheels) {
+          if (w.col === 'day') {
+            const [vals, labs] = listFor('day');
+            if (vals.length !== w.values.length) w.setList(vals, labs);
+          }
+          w.go(w.values.indexOf(valueOf(w.col)), how);
+        }
+      };
+      this._set = (p) => {
+        parts = clampReel({ ...p, minute: snapMinute(p.minute, step) }, min, max);
+        sync('spring');
+        commit(true);
+      };
+
+      // quick picks
+      const quick = this.getAttribute('quick');
+      if (quick !== 'none' && mode !== 'date') {
+        const row = make('div', 'usa-lg-reel-quick');
+        const timeFmt = (h: number, m: number) => {
+          try {
+            return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', hourCycle: twelve ? 'h12' : 'h23' }).format(new Date(2026, 0, 1, h, m));
+          } catch {
+            return `${h}:${pad(m)}`;
+          }
+        };
+        const picks: { key: string; label: string; at: () => Date }[] = [
+          { key: 'hour', label: 'In an hour', at: () => new Date(Date.now() + 3600e3) },
+          {
+            key: 'tomorrow',
+            label: `Tomorrow, ${timeFmt(9, 0)}`,
+            at: () => {
+              const d = new Date();
+              d.setDate(d.getDate() + 1);
+              d.setHours(9, 0, 0, 0);
+              return d;
+            },
+          },
+          {
+            key: 'monday',
+            label: `Monday, ${timeFmt(9, 0)}`,
+            at: () => {
+              const d = new Date();
+              d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
+              d.setHours(9, 0, 0, 0);
+              return d;
+            },
+          },
+        ];
+        const want = (quick || 'hour|tomorrow|monday').split('|').map((s) => s.trim());
+        for (const p of picks.filter((x) => want.includes(x.key))) {
+          const b = make('button', 'usa-lg-glass usa-lg-reel-pick', p.label) as HTMLButtonElement;
+          b.type = 'button';
+          this.listen(b, 'click', () => {
+            const d = p.at();
+            tick(this, 6);
+            this._set?.({ year: d.getFullYear(), month: d.getMonth(), day: d.getDate(), hour: d.getHours(), minute: Math.ceil(d.getMinutes() / step) * step >= 60 ? 60 - step : Math.ceil(d.getMinutes() / step) * step });
+          });
+          row.append(b);
+          glasses.push(glassify(b, { strength: 10 }));
+        }
+        root.append(row);
+      }
+      this.append(root);
+      glasses.push(glassify(lens, { strength: 12, dispersion: 0.12 }));
+      const intro = this.getAttribute('intro') !== 'false' && !this.reduced;
+      sync('jump');
+      commit(false);
+      if (intro) {
+        let done = false;
+        this.inView((visible) => {
+          if (!visible || done) return;
+          done = true;
+          wheels.forEach((w, i) => window.setTimeout(() => w.go(w.index, 'intro'), i * 70));
+        });
+      }
+      this.onCleanup(() => {
+        clearTimeout(settleT);
+        wheels.forEach((w) => w.stop());
+        glasses.forEach((g) => g.dispose());
+        root.remove();
+        this._set = null;
+      });
+    }
+  }, { id: 'glass-33', text: css });
+  defineMoName(tag, ctor);
+  return ctor;
+}

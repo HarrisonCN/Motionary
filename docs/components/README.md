@@ -1,4 +1,4 @@
-# Motionary components (520)
+# Motionary components (541)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -101,6 +101,26 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-gesture-sticker>`](usa-gesture-sticker.md) — Multi-touch sticker
 - [`<mo-gl-model>`](usa-gl-model.md) — Compressed 3D model (Draco / KTX2) · Requires: motionary/runtime/gl + motionary/runtime/format-gltf + motionary/runtime/gltf-decoders + draco3d + basis_transcoder.js
 - [`<mo-gl-scene>`](usa-gl-scene.md) — 3D scene (glTF / OBJ) · Requires: motionary/runtime/gl + motionary/runtime/format-gltf + motionary/runtime/format-obj + motionary/runtime/gltf-anim
+- [`<mo-glass-accordion>`](usa-glass-accordion.md) — Glass accordion
+- [`<mo-glass-action-button>`](usa-glass-action-button.md) — Glass action button
+- [`<mo-glass-badge>`](usa-glass-badge.md) — Glass badge
+- [`<mo-glass-button>`](usa-glass-button.md) — Glass button
+- [`<mo-glass-button-group>`](usa-glass-button-group.md) — Glass button group
+- [`<mo-glass-checkbox>`](usa-glass-checkbox.md) — Glass checkbox
+- [`<mo-glass-date-reel>`](usa-glass-date-reel.md) — Glass date reel
+- [`<mo-glass-dialog>`](usa-glass-dialog.md) — Glass dialog
+- [`<mo-glass-dropdown>`](usa-glass-dropdown.md) — Glass dropdown
+- [`<mo-glass-input>`](usa-glass-input.md) — Glass input
+- [`<mo-glass-menu>`](usa-glass-menu.md) — Glass menu
+- [`<mo-glass-popover>`](usa-glass-popover.md) — Glass popover
+- [`<mo-glass-search>`](usa-glass-search.md) — Glass search
+- [`<mo-glass-select>`](usa-glass-select.md) — Glass select
+- [`<mo-glass-slide-confirm>`](usa-glass-slide-confirm.md) — Glass slide to confirm
+- [`<mo-glass-slider>`](usa-glass-slider.md) — Glass slider
+- [`<mo-glass-sweep>`](usa-glass-sweep.md) — Glass sweep
+- [`<mo-glass-switch>`](usa-glass-switch.md) — Glass switch
+- [`<mo-glass-tabs>`](usa-glass-tabs.md) — Glass tabs
+- [`<mo-glass-toaster>`](usa-glass-toaster.md) — Glass toaster
 - [`<mo-globe>`](usa-globe.md) — Spinning globe
 - [`<mo-glucose-sparkline>`](usa-glucose-sparkline.md) — Glucose sparkline
 - [`<mo-gpu-particles>`](usa-gpu-particles.md) — GPU particle canvas
@@ -513,6 +533,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-cube-gallery>`](usa-cube-gallery.md) — Cube gallery
 - [`<mo-expand-cards>`](usa-expand-cards.md) — Expanding cards
 - [`<mo-fan-carousel>`](usa-fan-carousel.md) — Fan carousel
+- [`<mo-glass-card>`](usa-glass-card.md) — Glass card
 - [`<mo-hover-reveal-list>`](usa-hover-reveal-list.md) — Hover reveal list
 - [`<mo-morph-card>`](usa-morph-card.md) — Morphing card
 - [`<mo-stack-slider>`](usa-stack-slider.md) — Stack slider
