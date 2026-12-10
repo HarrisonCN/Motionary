@@ -274,6 +274,7 @@ import { defineGlassDialog, type UsaGlassDialogElement } from './glass-dialog';
 import { defineGlassAccordion, type UsaGlassAccordionElement } from './glass-accordion';
 import { defineGlassToaster, type UsaGlassToasterElement } from './glass-toaster';
 import { defineGlassDateReel, type UsaGlassDateReelElement } from './glass-date-reel';
+import { defineGlassDemo, type UsaGlassDemoElement } from './glass-demo';
 import { defineGradientEditor, type UsaGradientEditorElement } from './gradient-editor';
 import { defineToneCurve, type UsaToneCurveElement } from './tone-curve';
 import { defineAudioMixer, type UsaAudioMixerElement } from './audio-mixer';
@@ -720,6 +721,8 @@ export { defineGlassDialog, type UsaGlassDialogElement };
 export { defineGlassAccordion, type UsaGlassAccordionElement };
 export { defineGlassToaster, type UsaGlassToasterElement };
 export { defineGlassDateReel, type UsaGlassDateReelElement };
+export { defineGlassDemo, type UsaGlassDemoElement };
+export { GLASS_DEMOS } from './glass-demo';
 export { glassToast, type GlassToastFn, type GlassToastOptions, type GlassToastType } from './glass-toaster';
 export { sweepPage, sweepFrom, type SweepOptions as GlassSweepOptions } from './glass-sweep';
 export { glassify, createPop as createGlassPop, setGlassTempo, GLASS_ICONS, type GlassHandle, type GlassOpts, type Pop as GlassPop, type PopOpts as GlassPopOptions, type Tempo as GlassTempo } from './glass-engine-33';
@@ -1045,7 +1048,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
-  '17.33': { 'usa-celebrate': defineCelebrate, 'usa-glass-button': defineGlassButton, 'usa-glass-action-button': defineGlassActionButton, 'usa-glass-sweep': defineGlassSweep, 'usa-glass-tabs': defineGlassTabs, 'usa-glass-badge': defineGlassBadge, 'usa-glass-slide-confirm': defineGlassSlideConfirm, 'usa-glass-card': defineGlassCard, 'usa-glass-slider': defineGlassSlider, 'usa-glass-switch': defineGlassSwitch, 'usa-glass-checkbox': defineGlassCheckbox, 'usa-glass-select': defineGlassSelect, 'usa-glass-button-group': defineGlassButtonGroup, 'usa-glass-dropdown': defineGlassDropdown, 'usa-glass-popover': defineGlassPopover, 'usa-glass-menu': defineGlassMenu, 'usa-glass-search': defineGlassSearch, 'usa-glass-input': defineGlassInput, 'usa-glass-dialog': defineGlassDialog, 'usa-glass-accordion': defineGlassAccordion, 'usa-glass-toaster': defineGlassToaster, 'usa-glass-date-reel': defineGlassDateReel },
+  '17.33': { 'usa-celebrate': defineCelebrate, 'usa-glass-button': defineGlassButton, 'usa-glass-action-button': defineGlassActionButton, 'usa-glass-sweep': defineGlassSweep, 'usa-glass-tabs': defineGlassTabs, 'usa-glass-badge': defineGlassBadge, 'usa-glass-slide-confirm': defineGlassSlideConfirm, 'usa-glass-card': defineGlassCard, 'usa-glass-slider': defineGlassSlider, 'usa-glass-switch': defineGlassSwitch, 'usa-glass-checkbox': defineGlassCheckbox, 'usa-glass-select': defineGlassSelect, 'usa-glass-button-group': defineGlassButtonGroup, 'usa-glass-dropdown': defineGlassDropdown, 'usa-glass-popover': defineGlassPopover, 'usa-glass-menu': defineGlassMenu, 'usa-glass-search': defineGlassSearch, 'usa-glass-input': defineGlassInput, 'usa-glass-dialog': defineGlassDialog, 'usa-glass-accordion': defineGlassAccordion, 'usa-glass-toaster': defineGlassToaster, 'usa-glass-date-reel': defineGlassDateReel, 'usa-glass-demo': defineGlassDemo },
   '17.32': { 'usa-calculator': defineCalculator, 'usa-ticket-dispenser': defineTicketDispenser, 'usa-scoreboard': defineScoreboard, 'usa-stopwatch': defineStopwatch, 'usa-elevator-panel': defineElevatorPanel, 'usa-vending-machine': defineVendingMachine, 'usa-traffic-light': defineTrafficLight, 'usa-thermostat': defineThermostat, 'usa-tic-tac-toe': defineTicTacToe, 'usa-peg-board': definePegBoard, 'usa-drum-pad': defineDrumPad, 'usa-music-box': defineMusicBox },
   '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
   '17.28': { 'usa-squircle': defineSquircle, 'usa-gradient-editor': defineGradientEditor, 'usa-tone-curve': defineToneCurve, 'usa-audio-mixer': defineAudioMixer, 'usa-contact-sheet': defineContactSheet, 'usa-storyboard': defineStoryboard },
@@ -1591,6 +1594,8 @@ declare global {
     'mo-glass-toaster': UsaGlassToasterElement;
     'usa-glass-date-reel': UsaGlassDateReelElement;
     'mo-glass-date-reel': UsaGlassDateReelElement;
+    'usa-glass-demo': UsaGlassDemoElement;
+    'mo-glass-demo': UsaGlassDemoElement;
     'usa-squircle': UsaSquircleElement;
     'mo-squircle': UsaSquircleElement;
     'usa-gradient-editor': UsaGradientEditorElement;

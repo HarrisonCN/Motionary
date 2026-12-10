@@ -98,7 +98,7 @@ export type GlassButtonGroupOptions = {
   className?: string
   label?: string
   /** A GlassMenu around the group: the item with `menu` opens it, and the group is its anchor, so the list swells out of its body. */
-  menu?: Omit<GlassMenuOptions, 'trigger' | 'anchorHost' | 'kind'>
+  menu?: Omit<GlassMenuOptions, 'trigger' | 'anchorHost'>
 }
 
 export type GlassButtonGroupHandle = {
@@ -224,7 +224,7 @@ function body(o: GlassButtonGroupOptions, cleanups: (() => void)[], nested: bool
   }
   // The glass layer must be the host's first child.
   if (o.menu && opener) {
-    const m = glassMenu({ ...o.menu, kind: 'menu', trigger: opener, anchorHost: el })
+    const m = glassMenu({ kind: 'menu', ...o.menu, trigger: opener, anchorHost: el })
     cleanups.push(popupAnchor(m.popup, el), () => m.destroy())
     // (The menu's list goes beside the group, once the group is in its row.)
     mounts.push(() => el.parentNode && !m.content.parentNode && el.after(m.content))
