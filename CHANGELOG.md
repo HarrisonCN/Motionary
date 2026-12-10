@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Showcase: `showcase/life.html`, the "Life & breath" (生命与呼吸) exhibition for 18.0. Seven live chapters driven by `motionary/runtime/breath`: the breath curve against a 17 sine, a still life that changes only volume, depth and light, one breath at a time with `breath.focus()`, a press on `spring.alive` with its measured scale curve, seeded arrival variance, rest and sleep, and a 17 ↔ 18 era switch with the token table. No library change.
 
+- Showcase: the library home (`showcase/library.html`) now breathes. Beside the title sits a field of contour rings driven by `motionary/runtime/breath`, with a live tick scale and readout and a link into the exhibition. Only one thing breathes at a time: the field while it is in view, the logo mark after you scroll past it, and nothing while the workbench is open. Reduced motion draws one still frame. No library change.
+
 ## [17.33.0] - 2026-12-07 — Life & breath (preview)
 
 - Announces 18.0 "Life & breath" (生命与呼吸): resting interfaces breathe slowly and together, motion settles like something with weight, and the page rests when nobody is there. Everything in 17.33 is opt-in; no default changes. Guide: `docs/life-and-breath.md`; what 18.0 changes and how to keep 17: `docs/deprecations-v18.md`, `docs/migrating-to-v18.md`. 18.0 removes nothing.
