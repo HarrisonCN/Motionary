@@ -366,7 +366,11 @@ describe('17.34 quiet room', () => {
     expect(page).toContain("defineWidgets('17.34')");
     // the page runs the shared breath and previews 18
     expect(page).toContain('<html lang="zh-CN" data-mo-era="18">');
-    expect(page).toContain("import { getBreath } from '../dist/runtime/breath.js'");
+    // the breath needs the runtime core: use(breath) before getBreath(), or the page script throws
+    expect(page).toContain("import { use } from '../dist/runtime.js'");
+    expect(page).toContain("import { breath as breathModule, getBreath } from '../dist/runtime/breath.js'");
+    expect(page.indexOf('use(breathModule);')).toBeGreaterThan(0);
+    expect(page.indexOf('use(breathModule);')).toBeLessThan(page.indexOf('getBreath();'));
     expect(page).toContain('<script type="module" src="./code-drawer.js" data-auto></script>');
     expect(page.match(/<output class="log"/g)?.length).toBe(12);
     for (const f of ['README.md', 'README_zh.md', 'README_ja.md']) expect(read(f), f).toContain('showcase/quiet-room.html');
