@@ -16,6 +16,7 @@ Release: builds on 17.33.0 (#238); the first widget set that follows the 18.0 pa
 - Pure helpers exported from `motionary/widgets` for tests and other UIs: `parseLight`, `lightOn`, `lightWords`, `guideAt`, `parseBreathPattern`, `ecgAt`, `heartBeatMs`, `heartAlarm`, `teaTemp`, `steepShade`, `moonAge`, `moonLit`, `moonPhaseName`, `nextMoon`, `clockAngles`, `strikeCount`, `soilAfter`, `lavaStep`, `fishStep`, `spinDecay` and more (see `docs/quiet-room-17-34.md`).
 - Demo `showcase/quiet-room.html` (with an 18 / 17 rhythm switch), Store cards, docs `docs/quiet-room-17-34.md`, per-entry size budgets, unit and browser tests.
 - Showcase: `showcase/life.html`, the "Life & breath" (生命与呼吸) exhibition for 18.0. Seven live chapters driven by `motionary/runtime/breath`: the breath curve against a 17 sine, a still life that changes only volume, depth and light, one breath at a time with `breath.focus()`, a press on `spring.alive` with its measured scale curve, seeded arrival variance, rest and sleep, and a 17 ↔ 18 era switch with the token table. No library change.
+- Showcase: the library home (`showcase/library.html`) now breathes. Beside the title sits a field of contour rings driven by `motionary/runtime/breath`, with a live tick scale and readout and a link into the exhibition. Only one thing breathes at a time: the field while it is in view, the logo mark after you scroll past it, and nothing while the workbench is open. Reduced motion draws one still frame. No library change.
 
 ## [17.33.0] - 2026-12-07 — Life & breath (preview)
 
