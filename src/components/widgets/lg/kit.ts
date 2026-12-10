@@ -3,6 +3,7 @@
 
 import { injectGlassCss } from './layer'
 import { h, s } from './dom'
+import { hugeicon } from './hugeicons'
 import lgCss from './lg.css?raw'
 
 let done = false
@@ -119,10 +120,10 @@ export const GLASS_ICONS: Record<string, string> = {
   pencil: 'M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5zM13.5 7l3 3',
 }
 
-/** An icon by name, or null. */
+/** An icon by name, or null: one of the kit's own, else a Hugeicons icon the docs demos use (`notification-01`). */
 export function glassIcon(name: string | null | undefined): SVGElement | null {
   const d = name ? GLASS_ICONS[name.trim().toLowerCase()] : undefined
-  if (!d) return null
+  if (!d) return hugeicon(name)
   return s(
     'svg',
     { viewBox: '0 0 24 24', width: '24', height: '24', fill: 'none', 'aria-hidden': 'true' },

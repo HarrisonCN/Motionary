@@ -1,67 +1,26 @@
 import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
-import { make } from './moments';
-import { tick } from './micro-kit-16';
-import { numIn, oneOf, stackLook, swipeDismiss } from './glass-kit-33';
-import { glassify, glassIcon, spinner, SOFT_OUT, SPRING_OUT, type GlassHandle } from './glass-engine-33';
-import css from './glass-33.css?raw';
+import { numIn, oneOf } from './glass-kit-33';
+import { createToaster, glassToaster, toast as pageToaster, type GlassToasterHandle, type GlassToastRender, type ToastData, type ToastOptions, type Toaster } from './lg/toast';
+import { glassButton } from './lg/button';
+import { h } from './lg/dom';
+import { hugeicon } from './lg/hugeicons';
+import { demoGrid, injectLg, ownClass, tuck } from './lg/kit';
 
 export type GlassToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
+export type GlassToastOptions = ToastOptions;
 
-export interface GlassToastOptions {
-  /** Give the same id again to update a toast in place. */
-  id?: string;
-  type?: GlassToastType;
-  title?: string;
-  description?: string;
-  /** ms before it leaves; 0 or Infinity keeps it (a loading toast stays until updated). */
-  duration?: number;
-  action?: { label: string; onClick?: () => void };
-  icon?: string;
-}
+export type GlassToastFn = Toaster;
 
-interface Entry extends GlassToastOptions {
-  id: string;
-  type: GlassToastType;
-  title: string;
-  created: number;
-}
-
-interface ToasterApi {
-  add(e: Entry): void;
-  remove(id: string): void;
-}
-
-const TOASTERS: ToasterApi[] = [];
-let seq = 0;
-const ICON: Record<GlassToastType, string> = { default: 'bell', success: 'success', info: 'info', warning: 'warning', error: 'error', loading: '' };
-
-function target(): ToasterApi | null {
-  if (TOASTERS.length) return TOASTERS[TOASTERS.length - 1];
-  if (typeof document === 'undefined' || !customElements.get('usa-glass-toaster')) return null;
-  document.body.append(document.createElement('usa-glass-toaster'));
-  return TOASTERS[TOASTERS.length - 1] || null;
-}
-
-function show(input: string | GlassToastOptions, type?: GlassToastType, extra?: GlassToastOptions): string {
-  const o: GlassToastOptions = typeof input === 'string' ? { ...extra, title: input } : { ...input };
-  if (type) o.type = type;
-  const e: Entry = { ...o, id: o.id || `toast-${++seq}`, type: o.type || 'default', title: o.title || '', created: Date.now() };
-  target()?.add(e);
-  return e.id;
-}
-
-export interface GlassToastFn {
-  (input: string | GlassToastOptions, options?: GlassToastOptions): string;
-  success(title: string, options?: GlassToastOptions): string;
-  info(title: string, options?: GlassToastOptions): string;
-  warning(title: string, options?: GlassToastOptions): string;
-  error(title: string, options?: GlassToastOptions): string;
-  loading(title: string, options?: GlassToastOptions): string;
-  /** A loading toast that turns into success or error when the promise settles; returns the promise. */
-  promise<T>(p: Promise<T> | (() => Promise<T>), msg: { loading: string; success: string | ((v: T) => string); error: string | ((e: unknown) => string) }, options?: GlassToastOptions): Promise<T>;
-  update(id: string, options: GlassToastOptions): string;
-  dismiss(id?: string): void;
+/** Puts a toaster on the page for the page's own queue, when there is none. */
+function ensureToaster(): void {
+  if (typeof document === 'undefined') return;
+  if (document.querySelector('[data-mo-page-toaster]')) return;
+  const tag = customElements.get('usa-glass-toaster') ? 'usa-glass-toaster' : customElements.get('mo-glass-toaster') ? 'mo-glass-toaster' : null;
+  if (!tag) return;
+  const el = document.createElement(tag);
+  el.setAttribute('data-mo-page-toaster', '');
+  document.body.append(el);
 }
 
 /**
@@ -69,277 +28,173 @@ export interface GlassToastFn {
  * `glassToast('Saved')`, `glassToast.success('Sent', { description })`, `glassToast.promise(save(), { loading, success,
  * error })`, `glassToast.update(id, {...})`, `glassToast.dismiss(id)`.
  */
-export const glassToast: GlassToastFn = /*#__PURE__*/ Object.assign((input: string | GlassToastOptions, options?: GlassToastOptions) => show(input, undefined, options), {
-  success: (t: string, o?: GlassToastOptions) => show(t, 'success', o),
-  info: (t: string, o?: GlassToastOptions) => show(t, 'info', o),
-  warning: (t: string, o?: GlassToastOptions) => show(t, 'warning', o),
-  error: (t: string, o?: GlassToastOptions) => show(t, 'error', o),
-  loading: (t: string, o?: GlassToastOptions) => show(t, 'loading', o),
-  promise<T>(p: Promise<T> | (() => Promise<T>), msg: { loading: string; success: string | ((v: T) => string); error: string | ((e: unknown) => string) }, o?: GlassToastOptions): Promise<T> {
-    const id = show(msg.loading, 'loading', o);
-    const pr = typeof p === 'function' ? p() : p;
-    pr.then(
-      (v) => show({ ...o, id, title: typeof msg.success === 'function' ? msg.success(v) : msg.success }, 'success'),
-      (e) => show({ ...o, id, title: typeof msg.error === 'function' ? msg.error(e) : msg.error }, 'error'),
-    );
-    return pr;
-  },
-  update: (id: string, o: GlassToastOptions) => show({ ...o, id }),
-  dismiss(id?: string) {
-    for (const t of TOASTERS) {
-      if (id) t.remove(id);
-      else t.remove('*');
-    }
-  },
-});
+export const glassToast: GlassToastFn = /*#__PURE__*/ Object.assign((...a: Parameters<Toaster>) => (ensureToaster(), pageToaster(...a)), {
+  success: (...a: Parameters<Toaster['success']>) => (ensureToaster(), pageToaster.success(...a)),
+  error: (...a: Parameters<Toaster['error']>) => (ensureToaster(), pageToaster.error(...a)),
+  info: (...a: Parameters<Toaster['info']>) => (ensureToaster(), pageToaster.info(...a)),
+  warning: (...a: Parameters<Toaster['warning']>) => (ensureToaster(), pageToaster.warning(...a)),
+  loading: (...a: Parameters<Toaster['loading']>) => (ensureToaster(), pageToaster.loading(...a)),
+  promise: ((...a: Parameters<Toaster['promise']>) => (ensureToaster(), pageToaster.promise(...a))) as Toaster['promise'],
+  update: pageToaster.update,
+  dismiss: pageToaster.dismiss,
+  toasts: pageToaster.toasts,
+  subscribe: pageToaster.subscribe,
+}) as GlassToastFn;
 
 /**
- * The glass toaster: where glass toasts appear. New toasts slide in at the edge; older ones step back, each 10 px
- * further and a little smaller, at most `max-visible` (3) in view; hovering or focusing the stack fans it out into a
- * list. A toast leaves after `duration` (5 s; paused while you are reading), when swiped toward the edge, or with its
- * ×. As each toast lands, a soft ring spreads from it. F6 moves focus to the toasts and back.
+ * Liquid Glass UI's GlassToaster (MIT, github.com/bilalgursen/liquid-glass): news that arrives on the page. The page
+ * leans in towards the place the toast is about to stand, the toast comes up out of it, and a ripple runs out as the
+ * page lets go. Toasts pile up behind the newest one; press the pile and it opens into a list under a header of two
+ * glass buttons (Show less, and a cross that opens into Clear). Each toast is swiped away, closed from its corner, or
+ * leaves by itself. F6 moves focus to the toasts.
  *
- * Attributes: `position` (bottom-right | bottom-center | bottom-left | top-right | top-center | top-left),
- * `max-visible`, `duration`, `gap` (10), `label` (Notifications), `hotkey` (F6). Events `usa:show` ({ id }),
- * `usa:dismiss` ({ id, reason }). Use `glassToast(...)` to show one, or the element's `toast` property (the same
- * function), which works with the per-element entry: `toaster.toast.success('Saved')`.
+ * It shows the page's own queue (`glassToast()`), unless it has a `demo`: `basic` (a Notify button), `types` (a
+ * button for each type and a promise) or `custom` (messages from people, with their initials) bring the docs demo
+ * and a queue of their own.
+ *
+ * Attributes: `side` (top | bottom), `align` (start | center | end), `position` (`top-right` and the like, read
+ * as `side` and `align`), `max-visible` (3), `title` (the open list's name), `label` (the region's name), `expanded`,
+ * `gather` ("false" leaves the page still), `offset` (16), `less-label`, `clear-label`, `demo`. Property `toast` (its
+ * queue). Events `usa:show` ({ id }) and `usa:dismiss` ({ id }).
  */
 export interface UsaGlassToasterElement extends UsaElement {
-  /** `glassToast`: `toast('Saved')`, `toast.success(...)`, `toast.promise(...)`, `toast.dismiss(id)`. */
-  readonly toast: GlassToastFn;
+  readonly toast: Toaster;
 }
+
+const NEWS = [
+  { title: 'Event created', description: 'Friday, June 12 at 10:00', action: 'Undo' },
+  { title: 'Message sent', description: 'To the whole design team', action: 'Undo' },
+  { title: 'Hollis joined the board', description: 'They can edit the launch plan', action: 'Open' },
+  { title: 'Invoice sent', description: 'Inès Moreau · $240.00', action: 'View' },
+];
+const MESSAGES = [
+  { title: 'Hollis Grant', description: 'Can you review the draft before noon?', data: { initials: 'HG', color: '#2563eb' } },
+  { title: 'Inès Moreau', description: 'The invoice went out this morning.', data: { initials: 'IM', color: '#db2777' } },
+  { title: 'Tomás Rey', description: 'Lunch at one? The usual place.', data: { initials: 'TR', color: '#059669' } },
+];
 
 export function defineGlassToaster(tag = 'usa-glass-toaster'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class GlassToaster extends Base {
     static get observedAttributes(): string[] {
-      return ['position', 'max-visible', 'duration', 'gap', 'label', 'hotkey'];
+      return ['side', 'align', 'position', 'max-visible', 'title', 'label', 'expanded', 'gather', 'offset', 'less-label', 'clear-label', 'demo'];
     }
-    get toast(): GlassToastFn {
-      return glassToast;
+    private _q: Toaster = pageToaster;
+    get toast(): Toaster {
+      return this._q;
     }
     mount(): void {
-      const pos = oneOf(this.getAttribute('position'), ['bottom-right', 'bottom-center', 'bottom-left', 'top-right', 'top-center', 'top-left'] as const, 'bottom-right');
-      const top = pos.startsWith('top');
-      const maxVisible = numIn(this.getAttribute('max-visible'), 1, 10, 3);
-      const life = numIn(this.getAttribute('duration'), 0, 600000, 5000);
-      const gap = numIn(this.getAttribute('gap'), 0, 40, 10);
-      const hotkey = this.str('hotkey', 'F6');
-      const label = this.str('label', 'Notifications');
-      const region = make('section', 'usa-lg usa-lg-toaster');
-      region.dataset.position = pos;
-      region.setAttribute('aria-label', `${label} (${hotkey})`);
-      region.tabIndex = -1;
-      const list = make('ol', 'usa-lg-toast-list');
-      list.setAttribute('aria-live', 'polite');
-      region.append(list);
-      this.append(region);
-      const toasts: { e: Entry; el: HTMLElement; glass: GlassHandle; left: number; started: number; timer: number; h: number }[] = [];
-      let expanded = false;
-      let paused = false;
-      const layout = () => {
-        let off = 0;
-        const n = toasts.length;
-        for (let i = n - 1, depth = 0; i >= 0; i--, depth++) {
-          const t = toasts[i];
-          const look = stackLook(depth, maxVisible, expanded, gap);
-          const y = expanded ? off : look.y;
-          t.el.style.setProperty('--y', `${top ? y : -y}px`);
-          t.el.style.setProperty('--s', String(look.scale));
-          t.el.style.setProperty('--o', String(look.opacity));
-          t.el.style.zIndex = String(1000 - depth);
-          t.el.toggleAttribute('data-behind', depth >= maxVisible && !expanded);
-          t.el.setAttribute('aria-hidden', String(depth >= maxVisible && !expanded));
-          if (!expanded && depth > 0) t.el.style.setProperty('--fit', `${toasts[n - 1].h}px`);
-          else t.el.style.removeProperty('--fit');
-          off += t.h + gap;
-        }
-        region.style.setProperty('--stack-h', `${expanded ? Math.max(0, off - gap) : toasts.length ? toasts[n - 1].h + gap * Math.min(n - 1, maxVisible - 1) : 0}px`);
-      };
-      const arm = (t: (typeof toasts)[number]) => {
-        clearTimeout(t.timer);
-        const d = t.e.type === 'loading' ? 0 : t.e.duration ?? life;
-        if (!d || !Number.isFinite(d) || paused) return;
-        t.started = Date.now();
-        t.timer = window.setTimeout(() => remove(t.e.id, 'timeout'), t.left);
-      };
-      const pauseAll = (p: boolean) => {
-        if (p === paused) return;
-        paused = p;
-        for (const t of toasts) {
-          if (p) {
-            clearTimeout(t.timer);
-            if (t.started) t.left = Math.max(400, t.left - (Date.now() - t.started));
-            t.started = 0;
-          } else arm(t);
-        }
-      };
-      const fill = (el: HTMLElement, e: Entry) => {
-        el.textContent = '';
-        el.dataset.type = e.type;
-        el.setAttribute('role', e.type === 'error' || e.type === 'warning' ? 'alert' : 'status');
-        const lead = make('span', 'usa-lg-toast-icon');
-        if (e.type === 'loading') lead.append(spinner());
-        else {
-          const ic = glassIcon(e.icon || ICON[e.type], 18);
-          if (ic) lead.append(ic);
-        }
-        const text = make('div', 'usa-lg-toast-text');
-        text.append(make('span', 'usa-lg-toast-title', e.title));
-        if (e.description) text.append(make('span', 'usa-lg-toast-desc', e.description));
-        el.append(lead, text);
-        if (e.action) {
-          const a = make('button', 'usa-lg-toast-action', e.action.label) as HTMLButtonElement;
-          a.type = 'button';
-          a.addEventListener('click', () => {
-            e.action?.onClick?.();
-            remove(e.id, 'action');
-          });
-          el.append(a);
-        }
-        const x = make('button', 'usa-lg-toast-x') as HTMLButtonElement;
-        x.type = 'button';
-        x.setAttribute('aria-label', 'Dismiss');
-        x.append(glassIcon('x', 12)!);
-        x.addEventListener('click', () => remove(e.id, 'close'));
-        el.append(x);
-      };
-      const ring = (el: HTMLElement) => {
-        if (this.reduced) return;
-        const r = make('span', 'usa-lg-toast-ring');
-        r.setAttribute('aria-hidden', 'true');
-        el.append(r);
-        const a = r.animate([{ transform: 'scale(.6)', opacity: 0.5 }, { transform: 'scale(1)', opacity: 0 }], { duration: 700, easing: SOFT_OUT });
-        a.onfinish = () => r.remove();
-      };
-      const add = (e: Entry) => {
-        const had = toasts.find((t) => t.e.id === e.id);
-        if (had) {
-          had.e = { ...had.e, ...e };
-          fill(had.el, had.e);
-          had.h = had.el.offsetHeight || had.h;
-          had.left = had.e.duration ?? life;
-          arm(had);
-          layout();
-          if (e.type === 'success') tick(this, 8);
-          return;
-        }
-        const el = make('li', 'usa-lg-glass usa-lg-toast');
-        fill(el, e);
-        list.append(el);
-        const t = { e, el, glass: glassify(el, { strength: 18, dispersion: 0.1 }), left: e.duration ?? life, started: 0, timer: 0, h: el.offsetHeight || 64 };
-        toasts.push(t);
-        layout();
-        if (!this.reduced) el.animate([{ translate: `0 ${top ? -24 : 24}px`, scale: '.9', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }], { duration: 520, easing: SPRING_OUT });
-        ring(el);
-        swipe(t);
-        arm(t);
-        tick(this, 6);
-        this.emit('show', { id: e.id });
-      };
-      const remove = (id: string, reason = 'dismiss') => {
-        const list_ = id === '*' ? toasts.slice() : toasts.filter((t) => t.e.id === id);
-        for (const t of list_) {
-          clearTimeout(t.timer);
-          toasts.splice(toasts.indexOf(t), 1);
-          const done = () => {
-            t.glass.dispose();
-            t.el.remove();
+      injectLg();
+      this.onCleanup(tuck(this));
+      const demo = oneOf(this.getAttribute('demo'), ['', 'basic', 'types', 'custom'] as const, '');
+      const pos = this.getAttribute('position');
+      let side = oneOf(this.getAttribute('side'), ['top', 'bottom'] as const, demo === 'types' || demo === 'custom' ? 'bottom' : 'top');
+      let align = oneOf(this.getAttribute('align'), ['start', 'center', 'end'] as const, demo === 'custom' ? 'center' : 'end');
+      if (pos && !this.hasAttribute('side')) side = pos.startsWith('bottom') ? 'bottom' : 'top';
+      if (pos && !this.hasAttribute('align')) align = /left$/.test(pos) ? 'start' : /center$/.test(pos) ? 'center' : 'end';
+      const q = (this._q = demo ? createToaster(demo === 'custom' ? { duration: 8000 } : {}) : pageToaster);
+      let render: GlassToastRender | undefined;
+      if (demo === 'custom')
+        render = (t: ToastData, parts) => {
+          const sender = t.data as { initials: string; color: string };
+          return {
+            icon: h('span', { 'aria-hidden': 'true', class: 'grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold text-white', style: { background: sender.color } }, sender.initials),
+            children: [h('div', { class: 'flex min-w-0 flex-1 flex-col gap-0.5' }, parts.title(), parts.description()), ...[parts.action()].filter((n): n is HTMLElement => !!n)],
           };
-          if (this.reduced || typeof t.el.animate !== 'function') done();
-          else {
-            const dx = t.el.dataset.swiped ? t.el.dataset.swiped : '0px';
-            const a = t.el.animate([{ translate: '0 0', scale: '1', opacity: 1 }, { translate: `${dx} 0`, scale: '.92', opacity: 0 }], { duration: 220, easing: SOFT_OUT, fill: 'forwards' });
-            a.onfinish = done;
-          }
-          this.emit('dismiss', { id: t.e.id, reason });
-        }
-        if (!toasts.length) {
-          expanded = false;
-          paused = false;
-          region.removeAttribute('data-expanded');
-        }
-        layout();
-      };
-      const swipe = (t: (typeof toasts)[number]) => {
-        let s: { id: number; x0: number; t0: number } | null = null;
-        const dir = pos.endsWith('left') ? -1 : 1;
-        t.el.addEventListener('pointerdown', (e: PointerEvent) => {
-          if ((e.target as Element).closest('button')) return;
-          s = { id: e.pointerId, x0: e.clientX, t0: performance.now() };
-          try {
-            t.el.setPointerCapture(e.pointerId);
-          } catch {
-            /* synthetic */
-          }
-        });
-        t.el.addEventListener('pointermove', (e: PointerEvent) => {
-          if (!s || e.pointerId !== s.id) return;
-          const dx = e.clientX - s.x0;
-          const along = dx * dir > 0 ? dx : dx * 0.2;
-          t.el.style.setProperty('--dx', `${along}px`);
-        });
-        const up = (e: PointerEvent) => {
-          if (!s || e.pointerId !== s.id) return;
-          const dx = e.clientX - s.x0;
-          const v = dx / Math.max(1, performance.now() - s.t0);
-          s = null;
-          if (dx * dir > 0 && swipeDismiss(dx, v, t.el.offsetWidth)) {
-            t.el.dataset.swiped = `${dir * (t.el.offsetWidth + 40)}px`;
-            remove(t.e.id, 'swipe');
-          } else t.el.style.removeProperty('--dx');
         };
-        t.el.addEventListener('pointerup', up);
-        t.el.addEventListener('pointercancel', up);
+      const t: GlassToasterHandle = glassToaster({
+        toaster: q,
+        side,
+        align,
+        maxVisible: numIn(this.getAttribute('max-visible'), 1, 20, 3),
+        expanded: this.flag('expanded'),
+        gather: this.getAttribute('gather') !== 'false',
+        offset: numIn(this.getAttribute('offset'), 0, 200, 16),
+        title: this.getAttribute('title') ?? (demo === 'basic' ? 'Notifications' : undefined),
+        label: this.getAttribute('label') ?? (demo === 'custom' ? 'Messages' : undefined),
+        labels: { less: this.getAttribute('less-label') ?? undefined, clear: this.getAttribute('clear-label') ?? undefined },
+        className: demo ? '' : ownClass(this),
+        render,
+      });
+      let seen = new Set(q.toasts().map((x) => x.id));
+      this.onCleanup(
+        q.subscribe(() => {
+          const now = new Set(q.toasts().map((x) => x.id));
+          for (const id of now) if (!seen.has(id)) this.emit('show', { id });
+          for (const id of seen) if (!now.has(id)) this.emit('dismiss', { id });
+          seen = now;
+        }),
+      );
+      this.onCleanup(() => t.destroy());
+      if (!demo) return;
+
+      // The docs demo: the button (or buttons) on the fine grid.
+      const stage = h('div', { 'data-mo-lg': '', class: `relative isolate flex h-[22rem] w-full max-w-xl items-center justify-center ${demo === 'custom' ? 'flex-col gap-4' : ''}` }, demoGrid(13, 7));
+      const own = ownClass(this);
+      if (own) stage.className += ` ${own}`;
+      const buttons: ReturnType<typeof glassButton>[] = [];
+      const button = (label: string, run: () => void, icon?: string) => {
+        const b = glassButton({ label, size: icon ? 'lg' : 'md', icon: icon ? hugeicon(icon) : null, iconPosition: 'start' });
+        b.el.addEventListener('click', run);
+        buttons.push(b);
+        return b.el;
       };
-      const setExpanded = (v: boolean) => {
-        expanded = v && toasts.length > 0;
-        region.toggleAttribute('data-expanded', expanded);
-        for (const t of toasts) t.h = t.el.offsetHeight || t.h;
-        layout();
-        pauseAll(v);
-      };
-      this.listen(region, 'pointerenter', () => setExpanded(true));
-      this.listen(region, 'pointerleave', () => !region.contains(document.activeElement) && setExpanded(false));
-      this.listen(region, 'focusin', () => setExpanded(true));
-      this.listen(region, 'focusout', (e: FocusEvent) => {
-        if (!e.relatedTarget || !region.contains(e.relatedTarget as Node)) setExpanded(false);
-      });
-      let back: HTMLElement | null = null;
-      this.listen(document, 'keydown', (e: KeyboardEvent) => {
-        if (e.key !== hotkey || !toasts.length) return;
-        e.preventDefault();
-        if (region.contains(document.activeElement)) {
-          back?.focus?.();
-          back = null;
-        } else {
-          back = document.activeElement as HTMLElement | null;
-          const b = toasts[toasts.length - 1].el.querySelector<HTMLElement>('button');
-          (b || region).focus();
-        }
-      });
-      this.listen(region, 'keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          const el = (document.activeElement as Element | null)?.closest('.usa-lg-toast');
-          const t = toasts.find((x) => x.el === el);
-          if (t) remove(t.e.id, 'escape');
-          back?.focus?.();
-          back = null;
-        }
-      });
-      this.listen(document, 'visibilitychange', () => pauseAll(document.hidden || expanded));
-      const api: ToasterApi = { add, remove };
-      TOASTERS.push(api);
+      if (demo === 'basic') {
+        let count = 0;
+        stage.append(
+          button(
+            'Notify',
+            () => {
+              const news = NEWS[count++ % NEWS.length];
+              q(news.title, { description: news.description, action: { label: news.action } });
+            },
+            'notification01',
+          ),
+        );
+      } else if (demo === 'types') {
+        let uploads = 0;
+        const upload = () => new Promise<void>((resolve, reject) => setTimeout(++uploads % 2 ? resolve : () => reject(new Error('Network error')), 2000));
+        const send = () => {
+          q.promise(upload, {
+            loading: 'Uploading photos…',
+            success: { title: 'Photos uploaded', description: '12 photos added to Summer trip' },
+            error: { title: 'Upload failed', description: 'Check your connection and try again.', action: { label: 'Retry', onAction: send } },
+          });
+        };
+        stage.append(
+          h(
+            'div',
+            { class: 'flex max-w-sm flex-wrap justify-center gap-3' },
+            button('Success', () => q.success('Changes saved')),
+            button('Info', () => q.info('A new version is ready', { description: 'Reload the page to use it.' })),
+            button('Warning', () => q.warning('Storage is almost full')),
+            button('Error', () => q.error('Changes not saved', { description: 'You are offline. Reconnect, then try again.' })),
+            button('Promise', send),
+          ),
+        );
+      } else {
+        let count = 0;
+        const replied = h('p', { 'aria-live': 'polite', class: 'h-5 text-sm text-neutral-500 dark:text-neutral-400' });
+        stage.append(
+          button(
+            'New message',
+            () => {
+              const message = MESSAGES[count++ % MESSAGES.length];
+              q({ ...message, action: { label: 'Reply', onAction: () => void (replied.textContent = `Replying to ${message.title}`) } });
+            },
+            'mail01',
+          ),
+          replied,
+        );
+      }
+      this.append(stage);
       this.onCleanup(() => {
-        TOASTERS.splice(TOASTERS.indexOf(api), 1);
-        for (const t of toasts) {
-          clearTimeout(t.timer);
-          t.glass.dispose();
-        }
-        toasts.length = 0;
-        region.remove();
+        // The toasts leave with the demo.
+        q.dismiss();
+        buttons.forEach((b) => b.destroy());
+        stage.remove();
       });
     }
-  }, { id: 'glass-33', text: css });
+  });
   defineMoName(tag, ctor);
   return ctor;
 }

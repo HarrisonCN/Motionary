@@ -39,6 +39,7 @@
 // and bends what really lies behind it. COPY VERBATIM.
 // MIT — https://github.com/bilalgursen/liquid-glass
 
+import { h, tw } from './dom'
 import { drawAround, drawDom } from './dom-snapshot'
 import {
   BUD,
@@ -1172,5 +1173,78 @@ export function glassLayer(
       destroy()
       canvas.remove()
     },
+  }
+}
+
+/**
+ * How a button changes between its icon and its word (GlassReveal): 320 ms that begin as gently
+ * as they end, as the buttons of a notification centre do. (An ease-out of the same length is
+ * four fifths over in its first 120 ms, and reads as a snap.) Put it on whatever else of the
+ * button changes with it: its padding.
+ */
+export const GLASS_REVEAL = 'duration-[320ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none'
+
+export type GlassRevealHandle = { el: HTMLSpanElement; set(shown: boolean): void; destroy(): void }
+
+/**
+ * An icon that opens into its word, and back (GlassReveal). The button grows or shrinks to what it
+ * shows (the word is measured) and its far edge cuts the word; nothing slides.
+ * - `keep`: the icon stays where it is and the word comes in beside it, out of nothing.
+ *   `--glass-open: 1` on anything around it keeps the word shown whatever `shown` says.
+ * - Otherwise the word takes the icon's place: the two lie one over the other at the button's
+ *   leading edge and fade through each other.
+ */
+export function glassReveal(word: string | Node, icon: Node | null, shown: boolean, keep = false): GlassRevealHandle {
+  let wide: { word: number; icon: number } | undefined
+  const text = h('span', { class: keep ? 'block w-max ps-[var(--glass-gap,0.5em)] whitespace-nowrap' : 'block w-max whitespace-nowrap' }, word)
+  let root: HTMLSpanElement
+  let mark: HTMLSpanElement | null = null
+  let paint: () => void
+  if (keep) {
+    const slot = h('span', { class: `block overflow-hidden [interpolate-size:numeric-only] transition-[width,opacity] ${GLASS_REVEAL}` }, text)
+    root = h('span', { class: 'inline-flex items-center' }, icon, slot)
+    paint = () => {
+      const open = `max(var(--glass-open, 0), ${shown ? 1 : 0})`
+      slot.setAttribute('aria-hidden', String(!shown))
+      slot.style.width = wide ? `calc(${wide.word}px * ${open})` : ''
+      slot.style.maxWidth = wide ? '' : `calc(999px * ${open})`
+      slot.style.opacity = open
+    }
+  } else {
+    const fade = `col-start-1 row-start-1 transition-opacity ${GLASS_REVEAL}`
+    const wordBox = h('span', { class: `block ${fade}` }, text)
+    mark = h('span', { class: `flex w-max items-center justify-self-start ${fade}` }, icon)
+    root = h('span', { class: `relative grid items-center overflow-hidden [interpolate-size:numeric-only] transition-[width] ${GLASS_REVEAL}` }, wordBox, mark)
+    paint = () => {
+      root.style.width = wide ? `${shown ? wide.word : wide.icon}px` : ''
+      wordBox.setAttribute('aria-hidden', String(!shown))
+      // (Until it is measured, a word that is not shown takes no room.)
+      wordBox.classList.toggle(tw('w-0'), !wide && !shown)
+      wordBox.style.opacity = shown ? '1' : '0'
+      mark!.setAttribute('aria-hidden', String(shown))
+      mark!.style.opacity = shown ? '0' : '1'
+    }
+  }
+  // (The style's width, not the box on screen: a pressed button is scaled.)
+  const measure = () => {
+    const w = parseFloat(getComputedStyle(text).width)
+    const i = mark ? parseFloat(getComputedStyle(mark).width) : 0
+    if (w > 0 && (i > 0 || !mark) && !(wide && wide.word === w && wide.icon === i)) {
+      wide = { word: w, icon: i }
+      paint()
+    }
+  }
+  const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
+  watch?.observe(text)
+  if (mark) watch?.observe(mark)
+  paint()
+  return {
+    el: root,
+    set(next) {
+      if (next === shown) return
+      shown = next
+      paint()
+    },
+    destroy: () => watch?.disconnect(),
   }
 }
