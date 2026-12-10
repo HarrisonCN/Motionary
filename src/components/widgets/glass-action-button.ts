@@ -5,6 +5,7 @@ import { tick } from './micro-kit-16';
 import { numIn, oneOf, type SweepFrom } from './glass-kit-33';
 import { checkMark, glassIcon, glassify, keepText, labelSlot, pressLight, sheen, spinner, SPRING_OUT, swapLabel, tempoOf, tuck } from './glass-engine-33';
 import { sweepFrom, sweepPage } from './glass-sweep';
+import { liquidTrace } from './glass-liquid-33';
 import css from './glass-33.css?raw';
 
 /**
@@ -77,6 +78,8 @@ export function defineGlassActionButton(tag = 'usa-glass-action-button'): Custom
       this.append(root);
       const glass = material === 'clear' ? glassify(btn, { strength: 14 }) : null;
       sheen(btn, (t, ty, fn) => this.listen(t, ty, fn));
+      // the droplet hangs on a neck of liquid glass and melts into the body when pressed
+      const liquid = liquidTrace(root, () => [btn, drop], () => 20, { look: () => drop });
 
       const ms = () => (tempoOf(this) === 'quick' ? 250 : 400);
       /** Swap the label and let the glass take its new width on a spring. */
@@ -86,6 +89,7 @@ export function defineGlassActionButton(tag = 'usa-glass-action-button'): Custom
         live.textContent = t;
         const w1 = btn.offsetWidth;
         if (w0 && w1 && w0 !== w1 && !this.reduced) btn.animate([{ width: `${w0}px` }, { width: `${w1}px` }], { duration: 460, easing: SPRING_OUT });
+        liquid.kick(700);
       };
       const setState = (s: 'idle' | 'pending' | 'success' | 'error') => {
         this._state = s;
@@ -150,6 +154,7 @@ export function defineGlassActionButton(tag = 'usa-glass-action-button'): Custom
       });
       this.onCleanup(() => {
         clearTimeout(timer);
+        liquid.dispose();
         glass?.dispose();
         root.remove();
         this._run = null;

@@ -66,7 +66,7 @@
   <main id="top">
     <header class="intro">
       <h1>液态玻璃组件</h1>
-      <p>21 个玻璃做的界面部件：按钮、滑动确认、滑杆、开关、复选框、下拉选择、按钮组、下拉菜单、弹出层、菜单、搜索、输入框、对话框、折叠面板、消息提示和日期滚轮。在 Chrome / Edge 里，透明玻璃会真的折射它后面的条纹和文字；其他浏览器改为磨砂玻璃。按下、拖动、悬停都有弹簧手感，键盘也能操作全部组件。</p>
+      <p>21 个玻璃做的界面部件：按钮、滑动确认、滑杆、开关、复选框、下拉选择、按钮组、下拉菜单、弹出层、菜单、搜索、输入框、对话框、折叠面板、消息提示和日期滚轮。靠近的玻璃会像液体一样融在一起：长出连接、拉细、断开。在 Chrome / Edge 里，透明玻璃还会真的折射它后面的内容；其他浏览器改为磨砂玻璃。按下、拖动、悬停都有弹簧手感，键盘也能操作全部组件。</p>
     </header>
 
     <section class="backdrop hero" aria-label="演示">
@@ -90,7 +90,7 @@
       <article>
         <div class="stage backdrop"><mo-glass-button label="Clear" icon="sparkle"></mo-glass-button><mo-glass-button material="tinted" color="#2456e8" label="Tinted"></mo-glass-button><mo-glass-button size="sm" icon="plus" label="Add"></mo-glass-button></div>
         <h3>玻璃按钮 <code>&lt;mo-glass-button&gt;</code></h3>
-        <p>透明、有色、大小四档。按住时朝指针倾斜，松开弹回。</p>
+        <p>透明、有色、大小四档。按住一个按钮往旁边拖，它会被拉长，靠近邻居时两块玻璃像水滴一样融成一体，松开又断开弹回。</p>
       </article>
       <article>
         <div class="stage backdrop"><mo-glass-action-button label="保存" success-label="已保存" reset-after="2000"></mo-glass-action-button><mo-glass-action-button label="同步" error-label="失败了" fail reset-after="2000"></mo-glass-action-button></div>
@@ -144,12 +144,12 @@
       <article>
         <div class="stage backdrop"><mo-glass-select label="配送方式" value="standard"><option value="standard" data-description="3 到 5 天" data-icon="clock">标准</option><option value="express" data-description="明天送到" data-icon="send">加急</option><option value="pickup" data-icon="location">到店自取</option><option value="drone" disabled>无人机（暂不可用）</option></mo-glass-select></div>
         <h3>下拉选择 <code>&lt;mo-glass-select&gt;</code></h3>
-        <p>一滴玻璃从框里沿细颈拉出，断开后膨胀成列表。</p>
+        <p>列表和按钮是同一块液态玻璃：从按钮里涌出，中间的细颈越拉越细，最后断开，两边各自弹一下。</p>
       </article>
       <article>
         <div class="stage backdrop" style="flex-direction:column"><mo-glass-input type="email" placeholder="you@example.com" button="订阅" required missing-message="先填邮箱" invalid-message="邮箱格式不对"></mo-glass-input><mo-glass-input placeholder="搜索文件" button-icon="search"></mo-glass-input></div>
         <h3>输入框 <code>&lt;mo-glass-input&gt;</code></h3>
-        <p>空着点“订阅”看看：输入框一抖，下面冒出提示。</p>
+        <p>打字后，清除按钮像水滴一样从框的末端拉出、断开，删光文字它又融回去。空着点“订阅”看看：输入框一抖，下面冒出提示。</p>
       </article>
       <article>
         <div class="stage backdrop tall"><mo-glass-search placeholder="搜索" layers-after="1500"><optgroup label="应用" data-icon="grid"><option value="notes" data-description="笔记">Notes</option><option value="music" data-description="音乐">Music</option><option value="maps" data-description="地图">Maps</option></optgroup><optgroup label="文件" data-icon="folder"><option value="plan">Plan.pdf</option><option value="notes-q4">Notes Q4.key</option></optgroup><optgroup label="联系人" data-icon="user"><option value="mia">Mia Chen</option><option value="noah">Noah Park</option></optgroup><optgroup label="设置" data-icon="settings"><option value="display">显示</option><option value="sound">声音</option></optgroup></mo-glass-search></div>

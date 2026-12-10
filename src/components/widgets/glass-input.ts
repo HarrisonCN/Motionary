@@ -4,6 +4,7 @@ import { make, uniqueId } from './moments';
 import { tick } from './micro-kit-16';
 import { numIn, oneOf } from './glass-kit-33';
 import { glassify, glassIcon, labelSlot, type GlassHandle } from './glass-engine-33';
+import { liquidTrace } from './glass-liquid-33';
 import css from './glass-33.css?raw';
 
 /**
@@ -98,6 +99,8 @@ export function defineGlassInput(tag = 'usa-glass-input'): CustomElementConstruc
       this.append(root);
       const glasses: GlassHandle[] = [glassify(field, { strength: 14 }), glassify(clear, { strength: 6, dispersion: 0.14 }), glassify(pill, { strength: 10 })];
       if (btn) glasses.push(glassify(btn, { strength: 14 }));
+      // the clear button pinches off the field's end as a droplet while there is text
+      const liquid = liquidTrace(row, () => [field, clear], () => 16, { mark: root, look: () => field });
       const sync = () => root.toggleAttribute('data-filled', !!input.value);
       sync();
       let hideT = 0;
@@ -169,6 +172,7 @@ export function defineGlassInput(tag = 'usa-glass-input'): CustomElementConstruc
       if (btn) this.listen(btn, 'click', submit);
       this.onCleanup(() => {
         clearTimeout(hideT);
+        liquid.dispose();
         glasses.forEach((g) => g.dispose());
         this._pending = input.value;
         this._input = null;

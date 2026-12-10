@@ -1,7 +1,7 @@
 import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
-import { fraction, hostSprings, tick, valueAt } from './micro-kit-16';
+import { fraction, hostSprings, stretch, tick, valueAt } from './micro-kit-16';
 import { clamp, numIn, oneOf, rubber } from './glass-kit-33';
 import { glassify, glassIcon } from './glass-engine-33';
 import css from './glass-33.css?raw';
@@ -92,11 +92,15 @@ export function defineGlassSlider(tag = 'usa-glass-slider'): CustomElementConstr
       this.append(root);
       const glass = glassify(thumb, { strength: 14, dispersion: 0.1 });
 
+      let group: { velocity(n: string): number } | null = null;
       const sp = hostSprings(thumb, { f: fraction(this.value, min, max), lens: 0, over: 0 }, (v) => {
         root.style.setProperty('--f', clamp(v.f, 0, 1).toFixed(4));
+        // the lens stretches along its run, as a drop does
+        root.style.setProperty('--st', stretch((group ? group.velocity('f') : 0) * (root.offsetWidth || 280), 0.28, 2600).toFixed(3));
         root.style.setProperty('--lens', v.lens.toFixed(3));
         root.style.setProperty('--over', v.over.toFixed(2));
       });
+      group = sp;
       const show = (v: number) => {
         thumb.setAttribute('aria-valuenow', String(v));
         out.textContent = String(v);

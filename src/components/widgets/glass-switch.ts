@@ -65,10 +65,14 @@ export function defineGlassSwitch(tag = 'usa-glass-switch'): CustomElementConstr
       this.append(root);
       const glass = glassify(knob, { strength: 12, dispersion: 0.12 });
       let on = this.checked;
+      let group: { velocity(n: string): number } | null = null;
       const sp = hostSprings(knob, { p: on ? 1 : 0, lens: 0 }, (v) => {
         root.style.setProperty('--p', clamp(v.p, -0.2, 1.2).toFixed(4));
+        // the bead stretches along its run, as a drop does
+        root.style.setProperty('--st', Math.min(0.3, Math.abs(group ? group.velocity('p') : 0) * 0.045).toFixed(3));
         root.style.setProperty('--lens', clamp(v.lens, 0, 1.2).toFixed(3));
       });
+      group = sp;
       const paint = () => {
         btn.setAttribute('aria-checked', String(on));
         root.toggleAttribute('data-on', on);

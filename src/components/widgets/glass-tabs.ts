@@ -1,7 +1,7 @@
 import { defineElement, raf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make, uniqueId } from './moments';
-import { hostSprings, tick } from './micro-kit-16';
+import { hostSprings, stretch, tick } from './micro-kit-16';
 import { clamp, oneOf, parseOptions, type GlassOption } from './glass-kit-33';
 import { glassIcon, glassify, keptElements, tuck } from './glass-engine-33';
 import css from './glass-33.css?raw';
@@ -102,13 +102,19 @@ export function defineGlassTabs(tag = 'usa-glass-tabs'): CustomElementConstructo
       const glass = glassify(lens, { strength: 16, bezel: 14, dispersion: 0.14 });
 
       // the lens: position, size and how "liquid" it is (0 = settled pill, 1 = clear travelling lens)
+      let group: { velocity(n: string): number } | null = null;
       const s = hostSprings(lens, { p: 0, l: 0, q: 0 }, (v) => {
         const k = 1 + v.q * 0.14;
+        // liquid in flight: the lens stretches along its travel and thins across it, more the faster it goes
+        const st = stretch(group ? group.velocity('p') : 0, 0.26, 2600);
+        const along = (k * (1 + st)).toFixed(3);
+        const across = (k * (1 - st * 0.45)).toFixed(3);
         lens.style.setProperty('--lens-q', v.q.toFixed(3));
-        if (vertical) lens.style.transform = `translateY(${v.p.toFixed(2)}px) scale(${k.toFixed(3)})`;
-        else lens.style.transform = `translateX(${v.p.toFixed(2)}px) scale(${k.toFixed(3)})`;
+        if (vertical) lens.style.transform = `translateY(${v.p.toFixed(2)}px) scale(${across}, ${along})`;
+        else lens.style.transform = `translateX(${v.p.toFixed(2)}px) scale(${along}, ${across})`;
         lens.style[vertical ? 'height' : 'width'] = `${Math.max(8, v.l).toFixed(2)}px`;
       }, { onRest: () => root.removeAttribute('data-travel') });
+      group = s;
       const box = (b: HTMLElement) => (vertical ? { p: b.offsetTop, l: b.offsetHeight } : { p: b.offsetLeft, l: b.offsetWidth });
       const indexOf = (v: string) => Math.max(0, opts.findIndex((o) => o.value === v));
       const paint = () => {

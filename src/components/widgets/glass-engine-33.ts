@@ -12,7 +12,9 @@
  * - `glassIcon()` draws the family's small stroke icons.
  */
 import { caf, prefersReducedMotion, raf } from '../base';
+import { createSpringGroup, type SpringGroup } from '../physics/spring-solver';
 import { clamp, lensKey, lensPixels, placePanel, stepIndex, typeahead, type Align, type Side } from './glass-kit-33';
+import { blobOf, liquidLayer, liquidOk, loopsPath, lookOf, type LiquidBlob, type LiquidLayer } from './glass-liquid-33';
 
 const SVG = 'http://www.w3.org/2000/svg';
 let uid = 0;
@@ -277,6 +279,9 @@ export function createPop(o: PopOpts): Pop {
   let anim: Animation | null = null;
   let neck: HTMLElement | null = null;
   let offs: (() => void)[] = [];
+  // liquid: the panel's glass and its control's are one body while it opens and closes
+  let lq: { layer: LiquidLayer; s: SpringGroup | null; opening: boolean; joined: boolean; t0: number; d: number } | null = null;
+  let fade: Animation | null = null;
   panel.hidden = true;
   if (topLayer(panel)) panel.setAttribute('popover', 'manual');
   panel.classList.add('usa-lg-pop');
@@ -388,10 +393,144 @@ export function createPop(o: PopOpts): Pop {
     a1.onfinish = () => n.remove();
   };
 
+
+  /* ---- liquid: the panel is a body of glass that swells out of its control and the neck between them snaps ---- */
+
+  const smooth = (a: number, b: number, x: number) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  /** Where the body starts (and goes back to): a bud inside the control (neck) or the control's own outline. */
+  const startBlob = (a: LiquidBlob, p: LiquidBlob, side: Side): LiquidBlob => {
+    if (o.mode !== 'neck') return { ...a };
+    const vertical = side === 'top' || side === 'bottom';
+    const w = vertical ? Math.min(a.w, p.w) * 0.55 : a.h * 0.9;
+    const h = vertical ? a.h * 0.8 : Math.min(a.h, p.h) * 0.8;
+    return { x: a.x + (a.w - w) / 2, y: a.y + (a.h - h) / 2, w, h, r: Math.min(w, h) / 2 };
+  };
+  const edges = (b: LiquidBlob) => ({ l: b.x, t: b.y, r: b.x + b.w, b: b.y + b.h });
+
+  const liquidStart = () => {
+    if (lq) return;
+    const host = panel.parentElement || document.body;
+    const layer = liquidLayer(host, { fixed: true, shadow: true });
+    panel.before(layer.el);
+    lq = { layer, s: null, opening: true, joined: true, t0: 0, d: 1 };
+    layer.show(true);
+  };
+  const liquidEnd = () => {
+    if (!lq) return;
+    lq.s?.stop();
+    lq.layer.dispose();
+    lq = null;
+    panel.removeAttribute('data-liquid');
+    panel.style.clipPath = '';
+    trigger.removeAttribute('data-lg-morph');
+  };
+
+  const runLiquid = (opening: boolean, dOpen: number, dClose: number) => {
+    if (!lq) return;
+    const L = lq;
+    const g = place();
+    const pr = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 22;
+    if (!panel.hasAttribute('data-liquid')) {
+      L.layer.look(lookOf(panel));
+      panel.setAttribute('data-liquid', '');
+    }
+    L.layer.el.style.visibility = '';
+    const A = blobOf(anchorOf());
+    const P: LiquidBlob = { x: g.x, y: g.y, w: g.w, h: g.h, r: pr };
+    const S = startBlob(A, P, g.side);
+    const from = edges(S);
+    const to = edges(P);
+    const vertical = g.side === 'top' || g.side === 'bottom';
+    // the edge that runs ahead and the one that follows
+    const lead = g.side === 'bottom' ? 'b' : g.side === 'top' ? 't' : g.side === 'right' ? 'r' : 'l';
+    const trail = ({ b: 't', t: 'b', r: 'l', l: 'r' } as const)[lead];
+    const center = o.mode === 'center';
+    const kMax = o.mode === 'neck' ? 2 * (o.gap ?? 12) + 34 : center ? 22 : 2 * (o.gap ?? 12) + 18;
+    if (center) trigger.toggleAttribute('data-lg-morph', opening);
+    L.opening = opening;
+    L.t0 = performance.now();
+    L.d = opening ? dOpen : dClose;
+    const frame = (v: Record<string, number>) => {
+      const body: LiquidBlob = { x: v.l, y: v.t, w: v.r - v.l, h: v.b - v.t, r: 0 };
+      // how far the body has come out, by the edge that follows
+      const span = to[trail] - from[trail];
+      const prog = Math.abs(span) > 0.5 ? clamp((v[trail] - from[trail]) / span, -0.2, 1.3) : clamp(vertical ? (body.h - S.h) / Math.max(1, P.h - S.h) : (body.w - S.w) / Math.max(1, P.w - S.w), -0.2, 1.3);
+      body.r = Math.min(S.r + (P.r - S.r) * clamp(prog, 0, 1), body.w / 2, body.h / 2);
+      // the neck holds while the body pulls away, then thins and snaps; closing, it forms again at once
+      const el = (performance.now() - L.t0) / L.d;
+      const k = L.opening ? kMax * (1 - smooth(0.6, 0.92, el)) : kMax * smooth(0, 0.35, el);
+      const out = L.layer.draw([A, body], k, center ? [] : [A]);
+      if (!out) return;
+      panel.style.clipPath = `path("${loopsPath(out.loops, g.x, g.y)}")`;
+      const joined = out.loops.length < 2;
+      if (L.joined && !joined && L.opening) {
+        // the neck snaps: both halves take the jolt
+        const ax = vertical ? 'scaleY' : 'scaleX';
+        trigger.animate([{ transform: 'none' }, { transform: `${ax}(1.06)` }, { transform: 'none' }], { duration: 380, easing: SOFT_OUT });
+        L.s?.impulse({ [lead]: lead === 'b' || lead === 'r' ? 260 : -260 });
+      }
+      L.joined = joined;
+    };
+    const rest = () => {
+      if (!lq || lq !== L) return;
+      if (L.opening) {
+        // settled: the panel's own glass takes over
+        panel.removeAttribute('data-liquid');
+        panel.style.clipPath = '';
+        L.layer.el.style.visibility = 'hidden';
+      } else {
+        liquidEnd();
+        hide();
+      }
+    };
+    if (!L.s) {
+      L.s = createSpringGroup(from, { owner: panel, onUpdate: frame, onRest: rest, always: true, precision: 0.05 });
+      L.joined = true;
+    }
+    const s = L.s;
+    if (opening) {
+      const leadSpring = { duration: dOpen * 0.9, bounce: 0.3 };
+      const trailSpring = { duration: dOpen, bounce: 0.12 };
+      const crossSpring = { duration: dOpen * 1.05, bounce: 0.24 };
+      const cross = vertical ? ['l', 'r'] : ['t', 'b'];
+      s.set({ [lead]: to[lead] }, { spring: center ? crossSpring : leadSpring });
+      s.set({ [trail]: to[trail] }, { spring: center ? crossSpring : trailSpring });
+      s.set({ [cross[0]]: to[cross[0] as 'l'], [cross[1]]: to[cross[1] as 'r'] }, { spring: crossSpring });
+    } else {
+      if (!s.animating) s.jump(to);
+      const back = edges(startBlob(blobOf(anchorOf()), P, g.side));
+      s.set(back, { spring: { duration: dClose * 1.1, bounce: 0.04 } });
+      L.joined = true;
+    }
+  };
+
   const items = () => Array.from(panel.querySelectorAll<HTMLElement>('[role="option"],[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"],[data-glass-item]'));
 
   const run = (opening: boolean) => {
     const [dOpen, dClose] = o.durations || durations(o.tempo ? o.tempo() : 'default');
+    if (lq && dOpen) {
+      runLiquid(opening, dOpen, dClose);
+      if (opening) {
+        fade?.cancel();
+        fade = null;
+        items().forEach((it, i) => {
+          it.style.setProperty('--glass-i', String(i));
+          it.animate([{ opacity: 0, transform: 'translateY(-4px)', filter: 'blur(2px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], {
+            duration: dOpen * 0.6,
+            delay: dOpen * 0.3 + Math.min(240, i * 30),
+            easing: SOFT_OUT,
+            fill: 'backwards',
+          });
+        });
+      } else {
+        fade?.cancel();
+        fade = panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: Math.min(150, dClose * 0.4), easing: 'ease-out', fill: 'forwards' });
+      }
+      return;
+    }
     const g = place();
     const from = startClip(g);
     const pr = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 22;
@@ -442,6 +581,9 @@ export function createPop(o: PopOpts): Pop {
   const hide = () => {
     anim?.cancel();
     anim = null;
+    liquidEnd();
+    fade?.cancel();
+    fade = null;
     panel.removeAttribute('data-ending');
     panel.removeAttribute('data-open');
     if (topLayer(panel)) {
@@ -484,6 +626,9 @@ export function createPop(o: PopOpts): Pop {
     open() {
       if (open) return;
       open = true;
+      // the liquid surface goes into the top layer first, so the panel's content lies over it
+      const [dOpen] = o.durations || durations(o.tempo ? o.tempo() : 'default');
+      if (dOpen && !anim && liquidOk()) liquidStart();
       panel.hidden = false;
       if (topLayer(panel)) {
         try {
@@ -529,6 +674,8 @@ export function createPop(o: PopOpts): Pop {
       offs.splice(0).forEach((f) => f());
       anim?.cancel();
       neck?.remove();
+      liquidEnd();
+      fade?.cancel();
       open = false;
     },
   };

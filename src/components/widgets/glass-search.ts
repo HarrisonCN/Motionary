@@ -4,6 +4,7 @@ import { make, uniqueId } from './moments';
 import { tick } from './micro-kit-16';
 import { clamp, completion, numIn, searchLayers, type SearchItem } from './glass-kit-33';
 import { glassIcon, glassify, keptElements, tuck, type GlassHandle } from './glass-engine-33';
+import { liquidTrace } from './glass-liquid-33';
 import css from './glass-33.css?raw';
 
 interface Layer {
@@ -126,6 +127,8 @@ export function defineGlassSearch(tag = 'usa-glass-search'): CustomElementConstr
       status.setAttribute('role', 'status');
       root.append(field, drops, results, status);
       this.append(root);
+      // the layers bud off the field as drops, and run back into it
+      const liquid = liquidTrace(root, () => [field, ...dropEls], () => 10, { look: () => field });
       const glasses: GlassHandle[] = [glassify(field, { strength: 16 }), glassify(results, { strength: 20, dispersion: 0.1 }), ...dropEls.map((d) => glassify(d, { strength: 10, dispersion: 0.14 }))];
 
       let only: string | null = null;
@@ -300,6 +303,7 @@ export function defineGlassSearch(tag = 'usa-glass-search'): CustomElementConstr
       render();
       this.onCleanup(() => {
         clearTimeout(idle);
+        liquid.dispose();
         glasses.forEach((g) => g.dispose());
         this._pending = input.value;
         this._input = null;

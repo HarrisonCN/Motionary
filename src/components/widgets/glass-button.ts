@@ -4,6 +4,7 @@ import { make } from './moments';
 import { hostSprings, tick } from './micro-kit-16';
 import { numIn, oneOf, pull } from './glass-kit-33';
 import { glassIcon, glassify, keepText, labelSlot, pressLight, sheen, spinner, swapLabel, tempoOf, tuck } from './glass-engine-33';
+import { blobOf, liquidLayer, liquidOk, lookOf, type LiquidLayer } from './glass-liquid-33';
 import css from './glass-33.css?raw';
 
 /**
@@ -86,10 +87,45 @@ export function defineGlassButton(tag = 'usa-glass-button'): CustomElementConstr
         label.hidden = !t;
       };
 
-      // the lean toward the pointer and the squash, on one spring group
+      // two buttons that come near each other melt into one body: while one is held, liquid joins it to its neighbours
+      let melt: { layer: LiquidLayer; near: HTMLElement[] } | null = null;
+      const meltDraw = () => {
+        if (!melt) return;
+        const blobs = [btn, ...melt.near].map((e) => blobOf(e));
+        melt.layer.show(!!melt.layer.draw(blobs, 12, blobs));
+      };
+      const meltEnd = () => {
+        melt?.layer.dispose();
+        melt = null;
+      };
+      const meltStart = () => {
+        meltEnd();
+        if (!liquidOk()) return;
+        const r = btn.getBoundingClientRect();
+        const near = Array.from(document.querySelectorAll<HTMLElement>('.usa-lg-btn')).filter((o) => {
+          if (o === btn || (o as HTMLButtonElement).disabled) return false;
+          const q = o.getBoundingClientRect();
+          const gx = Math.max(q.left - r.right, r.left - q.right, 0);
+          const gy = Math.max(q.top - r.bottom, r.top - q.bottom, 0);
+          return q.width > 0 && Math.max(gx, gy) < 22;
+        });
+        if (!near.length) return;
+        const layer = liquidLayer(document.body, { fixed: true, top: false });
+        layer.look(lookOf(btn));
+        melt = { layer, near };
+      };
+
+      // the lean toward the pointer and the squash, on one spring group; pulled, the glass stretches along the pull
       const s = hostSprings(btn, { x: 0, y: 0, k: 1 }, (v) => {
-        btn.style.transform = `translate(${v.x.toFixed(2)}px, ${v.y.toFixed(2)}px) scale(${v.k.toFixed(4)})`;
-      });
+        const ax = Math.abs(v.x);
+        const ay = Math.abs(v.y);
+        const sx = v.k * (1 + ax * 0.009 - ay * 0.004);
+        const sy = v.k * (1 + ay * 0.012 - ax * 0.005);
+        btn.style.transform = `translate(${v.x.toFixed(2)}px, ${v.y.toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        meltDraw();
+      }, { onRest: () => {
+        if (!held) meltEnd();
+      } });
       const canPull = this.getAttribute('pull') !== 'false' && !this.reduced;
       let held: { id: number; ox: number; oy: number } | null = null;
       this.listen(btn, 'pointerdown', (e: PointerEvent) => {
@@ -98,6 +134,7 @@ export function defineGlassButton(tag = 'usa-glass-button'): CustomElementConstr
         // wide buttons lean from their centre, small ones from where the press landed
         held = r.width > 72 ? { id: e.pointerId, ox: r.left + r.width / 2, oy: r.top + r.height / 2 } : { id: e.pointerId, ox: e.clientX, oy: e.clientY };
         pressLight(btn, e);
+        if (canPull) meltStart();
         s.set({ k: 0.955 }, { spring: 'press' });
         try {
           btn.setPointerCapture(e.pointerId);
@@ -146,6 +183,7 @@ export function defineGlassButton(tag = 'usa-glass-button'): CustomElementConstr
       this.listen(btn, 'click', fire);
       this.onCleanup(() => {
         s.stop();
+        meltEnd();
         glass?.dispose();
         btn.remove();
         this._press = null;

@@ -240,7 +240,7 @@
   background:color-mix(in srgb, var(--lg-ink) 10%, transparent); box-shadow:inset 0 1px 1px color-mix(in srgb, var(--lg-ink) 8%, transparent)}
 .usa-lg-slider-fill {position:absolute; left:0; top:0; bottom:0; width:calc(var(--f, 0) * 100%); border-radius:inherit; background:var(--lg-accent)}
 .usa-lg-slider-thumb {position:absolute; top:50%; left:calc(var(--f, 0) * 100%); width:calc(var(--kh) * 1.55); height:var(--kh); border-radius:999px;
-  translate:calc(-50% + var(--over, 0) * 1px) -50%; scale:calc(1 + var(--lens, 0) * .32) calc(1 + var(--lens, 0) * .32);
+  translate:calc(-50% + var(--over, 0) * 1px) -50%; scale:calc((1 + var(--lens, 0) * .32) * (1 + var(--st, 0))) calc((1 + var(--lens, 0) * .32) * (1 - var(--st, 0) * .45));
   --lg-tint:calc(1.4 - var(--lens, 0) * 1.1); --lg-t:calc(1.4 - var(--lens, 0) * 1.1); cursor:grab; touch-action:none}
 .usa-lg-slider[data-held] .usa-lg-slider-thumb {cursor:grabbing}
 
@@ -258,7 +258,7 @@
 .usa-lg-switch[data-size="lg"] .usa-lg-switch-track {--s:36px}
 .usa-lg-switch-fill {position:absolute; inset:0; border-radius:inherit; background:var(--lg-accent); opacity:clamp(0, var(--p, 0), 1)}
 .usa-lg-switch-knob {position:absolute; top:2px; left:2px; width:calc(var(--s) - 4px); height:calc(var(--s) - 4px); border-radius:999px;
-  translate:calc(var(--p, 0) * (var(--w) - var(--s))) 0; scale:calc(1 + var(--lens, 0) * .55) calc(1 + var(--lens, 0) * .4);
+  translate:calc(var(--p, 0) * (var(--w) - var(--s))) 0; scale:calc((1 + var(--lens, 0) * .55) * (1 + var(--st, 0))) calc((1 + var(--lens, 0) * .4) * (1 - var(--st, 0) * .45));
   --lg-tint:calc(1.6 - var(--lens, 0) * 1.3); --lg-t:calc(1.6 - var(--lens, 0) * 1.3)}
 .usa-lg-check-box {--s:22px; position:relative; display:grid; place-items:center; flex:none; width:var(--s); height:var(--s); padding:0; border-radius:calc(var(--s) * .3);
   cursor:inherit; scale:var(--k, 1); --lg-tint:1.1; color:#fff}
@@ -510,3 +510,31 @@
   .usa-lg-spin {animation:none; border-right-color:currentColor; opacity:.6}
   .usa-lg-check path {stroke-dashoffset:0}
 }
+
+/* ------------------------------------------------------------------ liquid --------------------------------------- */
+/* Glass that melts: a surface traced from the smooth union of bodies (glass-liquid-33.ts). Its outline is a path, so
+   the glass under it is the page's own backdrop; the SVG over it draws the rim (and, over the page, the shadow). */
+.usa-lg-liquid {position:absolute; inset:auto; left:0; top:0; z-index:0; display:none; margin:0; padding:0; border:0; background:none;
+  overflow:visible; pointer-events:none; color:inherit}
+.usa-lg-liquid[data-on] {display:block}
+.usa-lg-liquid[data-place="fixed"] {position:fixed}
+.usa-lg-liquid-glass {position:absolute; inset:0; clip-path:path("M0 0Z")}
+.usa-lg-liquid-svg {position:absolute; left:0; top:0; overflow:visible}
+/* a panel whose glass is liquid while it opens and closes: the surface under it draws the glass */
+.usa-lg-pop[data-liquid] {background:transparent !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:none !important}
+.usa-lg-pop[data-liquid]::before, .usa-lg-pop[data-liquid]::after {opacity:0}
+/* a control that becomes its panel: its label goes as the glass leaves it */
+[data-lg-morph] > * {opacity:0; filter:blur(3px); transition:opacity .2s, filter .2s}
+/* action button: the droplet hangs on a neck of liquid, and melts in when pressed */
+.usa-lg-act[data-liquid] .usa-lg-act-bridge {display:none}
+.usa-lg-act[data-liquid] > :is(.usa-lg-act-btn, .usa-lg-act-drop) {z-index:1}
+.usa-lg-act[data-liquid][data-state="idle"] .usa-lg-act-drop {animation:none}
+/* text field: the clear button pinches off the field's end while there is text, and melts back as it goes */
+.usa-lg-input[data-liquid] .usa-lg-input-row {position:relative}
+.usa-lg-input[data-liquid] .usa-lg-input-row > * {z-index:1}
+.usa-lg-input[data-liquid] .usa-lg-input-field {transition:margin-right .55s var(--lg-spring), box-shadow .2s}
+.usa-lg-input[data-liquid][data-filled] .usa-lg-input-field {margin-right:34px}
+.usa-lg-input[data-liquid] .usa-lg-input-clear {right:6px; transition:right .55s var(--lg-spring), opacity .25s, scale .45s var(--lg-spring)}
+.usa-lg-input[data-liquid][data-filled] .usa-lg-input-clear {right:-32px}
+/* search: the layers bud off the field as drops */
+.usa-lg-search[data-liquid] > :is(.usa-lg-search-field, .usa-lg-search-drops) {position:relative; z-index:1}
