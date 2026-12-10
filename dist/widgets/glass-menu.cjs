@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_glassMenu = require('../chunks/glass-menu-D40mmgyu.cjs');
+var widgets_glassMenu = require('../chunks/glass-menu-CepUiRw0.cjs');
 
 
 

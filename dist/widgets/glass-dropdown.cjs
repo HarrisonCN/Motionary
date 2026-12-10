@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var widgets_glassMenu = require('../chunks/glass-menu-D40mmgyu.cjs');
+var widgets_glassMenu = require('../chunks/glass-menu-CepUiRw0.cjs');
 var kit = require('../chunks/kit-DLrdJTF_.cjs');
 
 function defineGlassDropdown(tag = 'usa-glass-dropdown') {
@@ -47,7 +47,7 @@ function defineGlassDropdown(tag = 'usa-glass-dropdown') {
             });
             this.append(m.trigger);
             m.trigger.after(m.content);
-            const mo = new MutationObserver(() => this.emit(m.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+            const mo = new MutationObserver(() => (m.trigger.getAttribute('aria-expanded') === 'true' ? this.emit('open') : this.emit('close')));
             mo.observe(m.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
             this._m = m;
             this.onCleanup(() => {

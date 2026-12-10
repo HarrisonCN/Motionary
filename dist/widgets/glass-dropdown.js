@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { g as glassMenu, f as fillMenu } from '../chunks/glass-menu-CL29asTD.js';
+import { g as glassMenu, f as fillMenu } from '../chunks/glass-menu-CCdOj26E.js';
 import { B as injectLg, D as tuck, R as glassIcon, E as oneOf, F as keptElements, I as ownClass } from '../chunks/kit-DhbKGQ1j.js';
 
 function defineGlassDropdown(tag = 'usa-glass-dropdown') {
@@ -45,7 +45,7 @@ function defineGlassDropdown(tag = 'usa-glass-dropdown') {
             });
             this.append(m.trigger);
             m.trigger.after(m.content);
-            const mo = new MutationObserver(() => this.emit(m.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+            const mo = new MutationObserver(() => (m.trigger.getAttribute('aria-expanded') === 'true' ? this.emit('open') : this.emit('close')));
             mo.observe(m.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
             this._m = m;
             this.onCleanup(() => {

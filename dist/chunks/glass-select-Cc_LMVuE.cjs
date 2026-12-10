@@ -1,10 +1,12 @@
-import { f as defineElement } from './base-CyfWSCZg.js';
-import { d as defineMoName } from './mo-name-BW3k-KHu.js';
-import { t as tick } from './micro-kit-16-CRhlGtE0.js';
-import { d as parseOptions } from './glass-kit-33-COicQgps.js';
-import { h, a as s, B as injectLg, D as tuck, I as ownClass, E as oneOf, F as keptElements } from './kit-DhbKGQ1j.js';
-import { l as layer, r as roving, c as control, u as uid } from './headless-BZK5s4aI.js';
-import { g as glassPopup, p as popupAnchor, b as popupSurface } from './popup-BL9Jgcnw.js';
+'use strict';
+
+var base = require('./base-Gf7P220y.cjs');
+var moName = require('./mo-name-CzrokCbG.cjs');
+var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
+var glassKit33 = require('./glass-kit-33-C9mm2MTn.cjs');
+var kit = require('./kit-DLrdJTF_.cjs');
+var headless = require('./headless-DnAUj626.cjs');
+var popup = require('./popup-CzYZXFEe.cjs');
 
 // GlassSelect (glass-select.tsx) for plain DOM: a select whose list is one body of liquid glass
 // with its trigger. It swells out of the whole button, holds on by a neck that thins and snaps,
@@ -12,12 +14,12 @@ import { g as glassPopup, p as popupAnchor, b as popupSurface } from './popup-BL
 // behaviour UI SDK gives it there is headless.ts here. MIT — https://github.com/bilalgursen/liquid-glass
 const textOf = (label) => (typeof label === 'string' ? label : (label.textContent ?? ''));
 function glassSelect({ label, options, value = null, onValueChange, placeholder, disabled, name, tempo, className = '' }) {
-    const popup = glassPopup({ matchWidth: true, tempo });
-    const id = uid('glass-select');
+    const popup$1 = popup.glassPopup({ matchWidth: true, tempo });
+    const id = headless.uid('glass-select');
     let current = value;
-    const labelEl = h('div', { id: `${id}-label`, class: 'text-sm font-medium text-neutral-900 dark:text-white' }, label);
-    const valueEl = h('span', { id: `${id}-value` });
-    const trigger = h('button', {
+    const labelEl = kit.h('div', { id: `${id}-label`, class: 'text-sm font-medium text-neutral-900 dark:text-white' }, label);
+    const valueEl = kit.h('span', { id: `${id}-value` });
+    const trigger = kit.h('button', {
         type: 'button',
         role: 'combobox',
         'aria-haspopup': 'listbox',
@@ -26,11 +28,11 @@ function glassSelect({ label, options, value = null, onValueChange, placeholder,
         'aria-labelledby': `${id}-label ${id}-value`,
         'data-glass-host': '',
         class: 'flex h-12 w-full cursor-pointer items-center justify-between rounded-full border border-black/10 bg-white/60 pr-4 pl-5 text-[15px] font-medium text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
-    }, valueEl, s('svg', { 'aria-hidden': 'true', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'size-4 shrink-0 opacity-60' }, s('path', { d: 'm6 9 6 6 6-6' })));
+    }, valueEl, kit.s('svg', { 'aria-hidden': 'true', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'size-4 shrink-0 opacity-60' }, kit.s('path', { d: 'm6 9 6 6 6-6' })));
     if (disabled)
         trigger.disabled = true;
-    const list = h('div', { id: `${id}-list`, role: 'listbox', tabindex: '-1', 'aria-labelledby': `${id}-label`, class: 'max-h-72 overflow-y-auto rounded-[18px] outline-none' });
-    const items = options.map((o, i) => h('div', {
+    const list = kit.h('div', { id: `${id}-list`, role: 'listbox', tabindex: '-1', 'aria-labelledby': `${id}-label`, class: 'max-h-72 overflow-y-auto rounded-[18px] outline-none' });
+    const items = options.map((o, i) => kit.h('div', {
         role: 'option',
         id: `${id}-o${i}`,
         tabindex: '-1',
@@ -41,14 +43,14 @@ function glassSelect({ label, options, value = null, onValueChange, placeholder,
         class: 'relative flex h-10 cursor-pointer items-center rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12',
     }, o.label));
     list.append(...items);
-    const content = h('div', {
+    const content = kit.h('div', {
         'data-glass-popup': '',
         'data-glass-skip': '',
         'data-mo-lg': '',
         class: 'rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
     }, list);
-    const input = name ? h('input', { type: 'hidden', name }) : null;
-    const el = h('div', { class: `flex w-64 flex-col gap-2 ${className}`, 'data-mo-lg': '' }, labelEl, trigger, content, input);
+    const input = name ? kit.h('input', { type: 'hidden', name }) : null;
+    const el = kit.h('div', { class: `flex w-64 flex-col gap-2 ${className}`, 'data-mo-lg': '' }, labelEl, trigger, content, input);
     const paint = () => {
         const chosen = options.find((o) => o.value === current);
         valueEl.replaceChildren(chosen ? (typeof chosen.label === 'string' ? chosen.label : chosen.label.cloneNode(true)) : (placeholder ?? ''));
@@ -62,9 +64,9 @@ function glassSelect({ label, options, value = null, onValueChange, placeholder,
             input.value = current ?? '';
     };
     paint();
-    const offAnchor = popupAnchor(popup, trigger);
-    const offSurface = popupSurface(popup, content);
-    const pop = layer(content, {
+    const offAnchor = popup.popupAnchor(popup$1, trigger);
+    const offSurface = popup.popupSurface(popup$1, content);
+    const pop = headless.layer(content, {
         anchor: () => trigger,
         placement: () => ({ side: 'bottom', align: 'start', sideOffset: 12 }),
         inside: () => [trigger],
@@ -75,7 +77,7 @@ function glassSelect({ label, options, value = null, onValueChange, placeholder,
                 trigger.focus({ preventScroll: true });
         },
     });
-    const nav = roving(list, {
+    const nav = headless.roving(list, {
         items: () => items,
         pick(item) {
             set(item.getAttribute('data-value'), true);
@@ -99,7 +101,7 @@ function glassSelect({ label, options, value = null, onValueChange, placeholder,
         else
             nav.highlight(null);
     };
-    const offControl = control(trigger, (open, reason) => (open ? show(reason === 'key' ? 'ArrowDown' : undefined) : pop.hide('trigger')), () => pop.open, (key) => (pop.open ? null : show(key)));
+    const offControl = headless.control(trigger, (open, reason) => (open ? show(reason === 'key' ? 'ArrowDown' : undefined) : pop.hide('trigger')), () => pop.open, (key) => (pop.open ? null : show(key)));
     function set(next, notify = false) {
         if (next === current)
             return;
@@ -127,9 +129,9 @@ function glassSelect({ label, options, value = null, onValueChange, placeholder,
 
 /** Options from `<option>` children (value, text, `disabled`, `data-icon`, `data-description`), else from an attribute. */
 function readOptions(host, attr) {
-    const kids = keptElements(host, 'option');
+    const kids = kit.keptElements(host, 'option');
     if (!kids.length)
-        return parseOptions(attr);
+        return glassKit33.parseOptions(attr);
     return kids.slice(0, 64).map((o) => {
         const label = (o.textContent || '').trim() || o.getAttribute('value') || '';
         const value = o.getAttribute('value') ?? label;
@@ -145,7 +147,7 @@ function readOptions(host, attr) {
 }
 function defineGlassSelect(tag = 'usa-glass-select') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change
-    const ctor = defineElement(tag, (Base) => class GlassSelect extends Base {
+    const ctor = base.defineElement(tag, (Base) => class GlassSelect extends Base {
         constructor() {
             super(...arguments);
             this._v = null;
@@ -168,11 +170,11 @@ function defineGlassSelect(tag = 'usa-glass-select') {
             this._s?.close();
         }
         mount() {
-            injectLg();
-            this.onCleanup(tuck(this));
+            kit.injectLg();
+            this.onCleanup(kit.tuck(this));
             let opts = readOptions(this, this.getAttribute('options'));
             if (!opts.length)
-                opts = parseOptions('admin:Admin|editor:Editor|viewer:Viewer');
+                opts = glassKit33.parseOptions('admin:Admin|editor:Editor|viewer:Viewer');
             const start = this.value;
             const s = glassSelect({
                 label: this.str('label', 'Role'),
@@ -181,18 +183,18 @@ function defineGlassSelect(tag = 'usa-glass-select') {
                 placeholder: this.str('placeholder', 'Pick one'),
                 disabled: this.flag('disabled'),
                 name: this.getAttribute('name') || undefined,
-                tempo: this.getAttribute('tempo') ? oneOf(this.getAttribute('tempo'), ['default', 'quick'], 'default') : undefined,
-                className: ownClass(this),
+                tempo: this.getAttribute('tempo') ? kit.oneOf(this.getAttribute('tempo'), ['default', 'quick'], 'default') : undefined,
+                className: kit.ownClass(this),
                 onValueChange: (v) => {
                     this._v = v;
-                    tick(this, 6);
+                    microKit16.tick(this, 6);
                     this.emit('change', { value: v, label: opts.find((o) => o.value === v)?.label ?? '' });
                 },
             });
             const width = this.getAttribute('width');
             if (width)
                 s.el.style.width = width;
-            const mo = new MutationObserver(() => this.emit(s.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+            const mo = new MutationObserver(() => (s.trigger.getAttribute('aria-expanded') === 'true' ? this.emit('open') : this.emit('close')));
             mo.observe(s.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
             this._s = s;
             this.append(s.el);
@@ -204,9 +206,10 @@ function defineGlassSelect(tag = 'usa-glass-select') {
             });
         }
     });
-    defineMoName(tag, ctor);
+    moName.defineMoName(tag, ctor);
     return ctor;
 }
 
-export { defineGlassSelect as d, glassSelect as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-select-WxDl0s2V.js.map
+exports.defineGlassSelect = defineGlassSelect;
+exports.glassSelect = glassSelect;
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-select-Cc_LMVuE.cjs.map

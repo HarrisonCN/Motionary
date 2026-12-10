@@ -444,7 +444,7 @@ function defineGlassMenu(tag = 'usa-glass-menu') {
                     onCheckedChange: (value, checked) => this.emit('select', { value, label: value, checked }),
                     onRadioChange: (group, value) => this.emit('select', { value, label: value, group }),
                 });
-                const mo = new MutationObserver(() => this.emit(m.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+                const mo = new MutationObserver(() => (m.trigger.getAttribute('aria-expanded') === 'true' ? this.emit('open') : this.emit('close')));
                 mo.observe(m.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
                 const destroy = m.destroy;
                 m.destroy = () => {
@@ -476,4 +476,4 @@ function defineGlassMenu(tag = 'usa-glass-menu') {
 }
 
 export { defineGlassMenu as d, fillMenu as f, glassMenu as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-menu-CL29asTD.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-menu-CCdOj26E.js.map

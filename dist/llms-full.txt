@@ -3135,7 +3135,7 @@ A glass dropdown menu where the button itself becomes the menu: the glass grows 
 - Import: `import { defineGlassDropdown } from 'motionary/components/widgets'; defineGlassDropdown();`
 - CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
 - Attributes: `label`, `icon`, `chevron`, `over`, `from`, `align`, `offset`, `tempo`
-- Events: `usa:select`
+- Events: `usa:select`, `usa:open`, `usa:close`
 - Methods: `close()`
 
 ```html
@@ -3163,7 +3163,7 @@ A glass menu from a button, built from plain markup: items with icons and shortc
 - Import: `import { defineGlassMenu } from 'motionary/components/widgets'; defineGlassMenu();`
 - CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
 - Attributes: `label`, `icon`, `icon-only`, `side`, `align`, `offset`, `trigger`, `tempo`
-- Events: `usa:select`
+- Events: `usa:select`, `usa:open`, `usa:close`
 - Methods: `openFrom()`, `close()`
 
 ```html
@@ -3204,7 +3204,7 @@ A glass select: opening it, a drop of glass stretches out of the field on a thin
 - Import: `import { defineGlassSelect } from 'motionary/components/widgets'; defineGlassSelect();`
 - CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
 - Attributes: `options`, `label`, `placeholder`, `name`, `width`, `tempo`, `disabled`
-- Events: `usa:change`
+- Events: `usa:change`, `usa:open`, `usa:close`
 - Methods: `open()`, `close()`
 
 ```html
