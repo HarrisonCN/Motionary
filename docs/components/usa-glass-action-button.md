@@ -9,8 +9,8 @@ A glass button for one async action: the arrow floats beside it as a droplet on 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassActionButton } from 'motionary/components/widgets'` then `defineGlassActionButton();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `label`, `pending-label`, `success-label`, `error-label`, `reset-after`, `icon`, `material`, `color`, `size`, `sweep`, `from`, `palette`, `duration`, `fail`, `disabled`
-- **Events:** `usa:reset`, `usa:action`, `usa:success`, `usa:error`
+- **Attributes:** `label`, `pending-label`, `success-label`, `error-label`, `reset-after`, `icon`, `material`, `size`, `tint`, `sweep`, `from`, `colors`, `duration`, `fail`, `disabled`
+- **Events:** `usa:reset`, `usa:action`, `usa:error`, `usa:success`
 - **Slots:** —
 - **Methods:** `run()`, `reset()`
 - **Source:** [src/components/widgets/glass-action-button.ts](../../src/components/widgets/glass-action-button.ts)

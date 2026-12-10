@@ -9,7 +9,7 @@ A glass checkbox: when ticked the glass cap swells and fills with colour while t
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassCheckbox } from 'motionary/components/widgets'` then `defineGlassCheckbox();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `label`, `description`, `shape`, `size`, `color`, `name`, `value`, `disabled`, `indeterminate`
+- **Attributes:** `label`, `description`, `shape`, `size`, `color`, `theme`, `name`, `swell`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —
 - **Methods:** —

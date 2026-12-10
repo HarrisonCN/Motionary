@@ -9,8 +9,8 @@ Glass search: the rest of the best match is written faintly after what you type 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassSearch } from 'motionary/components/widgets'` then `defineGlassSearch();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `placeholder`, `label`, `layers-after`, `limit`, `width`, `name`
-- **Events:** `usa:layer`, `usa:select`, `usa:input`
+- **Attributes:** `placeholder`, `label`, `layers-after`, `limit`, `width`, `name`, `arrive`, `tempo`, `empty`
+- **Events:** `usa:input`, `usa:layer`, `usa:select`
 - **Slots:** —
 - **Methods:** —
 - **Source:** [src/components/widgets/glass-search.ts](../../src/components/widgets/glass-search.ts)

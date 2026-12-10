@@ -9,10 +9,10 @@ A glass button that turns the page behind a wave of colour: while the work runs 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassSweep } from 'motionary/components/widgets'` then `defineGlassSweep();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `label`, `from`, `palette`, `colors`, `duration`, `icon`, `size`, `material`, `color`, `disabled`
+- **Attributes:** `label`, `from`, `palette`, `colors`, `duration`, `icon`, `size`, `material`, `disabled`, `demo`
 - **Events:** `usa:change`, `usa:sweep`
 - **Slots:** —
-- **Methods:** `sweep()`
+- **Methods:** —
 - **Source:** [src/components/widgets/glass-sweep.ts](../../src/components/widgets/glass-sweep.ts)
 
 ## Minimal example

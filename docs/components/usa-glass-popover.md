@@ -9,7 +9,7 @@ A glass popover: the button's letters drift out and its glass grows in place int
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassPopover } from 'motionary/components/widgets'` then `defineGlassPopover();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `label`, `icon`, `heading`, `from`, `close`, `width`, `size`, `material`, `tempo`
+- **Attributes:** `label`, `icon`, `heading`, `description`, `options`, `icons`, `variant`, `show-choice`, `from`, `over`, `width`, `tempo`
 - **Events:** `usa:open`, `usa:close`
 - **Slots:** —
 - **Methods:** `show()`, `hide()`

@@ -1,3 +1,4 @@
+/*! Liquid Glass UI (c) 2026 Bilal Abdullah Gürşen, MIT, github.com/bilalgursen/liquid-glass. Hugeicons (c) 2025 Hugeicons, MIT. */
 // Shared pieces of the Liquid Glass custom elements: the kit's stylesheet, the host's own children,
 // attribute parsing and a few icons. The glass itself is the original's (engine.ts, layer.ts).
 

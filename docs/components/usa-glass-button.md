@@ -9,7 +9,7 @@ A liquid glass button. Clear glass bends the page behind it (Chromium) or frosts
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassButton } from 'motionary/components/widgets'` then `defineGlassButton();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `label`, `material`, `size`, `icon`, `icon-position`, `tint`, `color`, `pull`, `tempo`, `type`, `disabled`
+- **Attributes:** `label`, `material`, `size`, `icon`, `icon-position`, `tint`, `color`, `ink`, `pull`, `tempo`, `type`, `disabled`, `href`
 - **Events:** `usa:press`
 - **Slots:** —
 - **Methods:** `press()`, `setLabel()`

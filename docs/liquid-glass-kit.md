@@ -12,26 +12,40 @@ Twenty-one glass interface parts, added after 17.32 (they ship in the next relea
 |---|---|---|
 | Liquid Glass docs — https://liquidglass.onemorethink.dev/docs | 2026-12-10 | Live demos of a React + Tailwind + WebGL glass kit by bilalgursen (MIT): buttons, an action button, a page sweep, tabs, a badge, slide to confirm, a card, a slider, a switch, a checkbox, a select, a button group, a dropdown, a popover, a menu, search, an input, a dialog, an accordion, toasts and a date reel. |
 
-The kit is MIT licensed, which allows reuse with its notice. Motionary does not use it: every part here is an original
-implementation as dependency-free Web Components, made from watching the demos' behaviour. No code, art or wording was
-copied, and nothing from React, Tailwind or WebGL is needed.
-原作是 MIT 许可（允许带版权声明复用）。这里没有用原作代码：每个部件都是看演示后用 Motionary 自己的代码写的 Web Components，不依赖 React、Tailwind 或 WebGL。
+The kit is MIT licensed (© 2026 Bilal Abdullah Gürşen). These parts are ported from its source, so they look and
+move as the original does: the same WebGL glass (one shared context draws every pane), the same springs, sizes and
+Tailwind classes (kept in `lg/lg.css`, every class behind the `mo:` prefix), rewritten as plain DOM without React.
+The icons the demos use are Hugeicons free icons (MIT). Both notices are at the [end of this page](#licenses--许可) and in
+[`src/components/widgets/lg/LICENSE`](../src/components/widgets/lg/LICENSE).
+原作是 MIT 许可（© 2026 Bilal Abdullah Gürşen）。这些部件从原作源码移植，外观和动效与原作一致：同样的 WebGL 玻璃、弹簧、尺寸和
+Tailwind 类名（在 `lg/lg.css`，全部加 `mo:` 前缀），去掉 React，改写成普通 DOM。演示用的图标是 Hugeicons 免费图标（MIT）。
+两份许可声明都在 `src/components/widgets/lg/LICENSE`。
+
+## Every docs demo · 文档里的全部演示
+
+All 54 demos from the docs pages are here, built from the original demos. `GLASS_DEMOS` names them (the docs file
+names without `glass-`, such as `button-clear`, `range-slider`, `menu-sides`, `toast-custom`), and `mountGlassDemo`
+puts one into any element and gives back a function that removes it. The demo page
+[`showcase/glass.html`](../showcase/glass.html) is laid out as the docs are, one page per part.
+文档 54 个演示全部搬入。`mountGlassDemo(元素, 名字)` 把任一演示放进页面，返回的函数把它移除。
+
+```js
+import { defineWidgets, mountGlassDemo } from 'motionary/components/widgets';
+defineWidgets('17.33');
+const off = mountGlassDemo(document.querySelector('#stage'), 'button-clear');
+```
 
 ## How the glass works · 玻璃怎么做的
 
-- **One material** (`glass-engine-33.ts`, `glass-33.css`): a pane with a rim light, a sheen that follows the pointer,
-  and a press light where the finger lands. In Chromium clear glass really bends what is behind it: an SVG displacement
-  map (built for each pane's size and corner, `glassify()`) goes into `backdrop-filter` along with a small blur and
-  saturation. Other browsers get frosted glass with a stronger blur. `material` picks `clear`, `frosted` or `tinted`.
-- **Springs, not timelines**: presses squash and lean the glass, knobs and lenses follow springs (`hostSprings`), and
-  everything settles with a small overshoot. Pops (select, menu, dropdown, popover) live in the top layer and grow out
-  of the control that opened them: a drop on a thin neck (`neck`), poured to the side (`pour`), or the button itself
-  growing (`center`, `edge`).
-- **Breathing**: the slide-to-confirm thumb nudges once per breath (5.5 s) on the 18 rhythm.
+- **The original glass** (`lg/engine.ts`): a GLSL lens with tinted glass, a 1 px rim and a frosted resting state. One
+  WebGL2 context draws every pane and copies each into its own canvas, so a page full of glass never runs out of
+  contexts. The loop runs only while something moves. Without WebGL2 the panes fall back to frosted CSS glass.
+- **Liquid**: drops melt into the glass they leave on a gooey bridge (`lg/engine.ts`), the page leans in where a
+  toast lands (`lg/glass-gather.ts`), and the action button's sweep turns the page behind a colour wave.
 - **Keyboard and screen readers**: every part is a real control (`button`, `role="slider"`, `switch`, `checkbox`,
   `combobox` + `listbox`, `menu`, `dialog`, `toolbar`), with arrow keys, Home / End, typeahead and Escape where they
   belong. Forms get hidden inputs through `name`.
-- **Reduced motion**: no lean, no lens swell, no spins or waves; values still change at once.
+- **Reduced motion**: no springs or waves; values still change at once.
 
 ## The parts · 部件
 
@@ -79,3 +93,5 @@ Every attribute is listed on the element's page in [docs/components](./component
 The parts follow the kit looks (`--mo-kit-ink`, `--mo-kit-paper`, `--mo-kit-accent`); `--usa-glass-ink`,
 `--usa-glass-paper` and `--usa-glass-accent` override them for the glass parts alone, and `color` sets one part's
 accent. The defaults keep to the [design spec](./design-spec.md)'s cobalt accent.
+
+## Licenses · 许可

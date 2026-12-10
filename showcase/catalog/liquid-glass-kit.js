@@ -1,12 +1,12 @@
 import { C } from './make.js';
 
 /**
- * 17.33: the Liquid Glass kit, rebuilt as Motionary elements from the demos on the Liquid Glass docs site
- * (liquidglass.onemorethink.dev, by bilalgursen, MIT). Each part is an original implementation made from the demos'
- * behaviour: no code, art or wording was copied from the kit.
+ * 17.33: the Liquid Glass kit as Motionary elements, ported from Liquid Glass UI (liquidglass.onemorethink.dev,
+ * github.com/bilalgursen/liquid-glass, © 2026 Bilal Abdullah Gürşen, MIT). The notice is in
+ * src/components/widgets/lg/LICENSE.
  */
 const SITE = [
-  { author: 'bilalgursen', handle: 'bilalgursen', site: 'liquidglass.onemorethink.dev', url: 'https://liquidglass.onemorethink.dev/docs', date: '2026-12-10', note: { en: 'The Liquid Glass docs: 21 glass parts (buttons, forms, menus, dialogs, toasts, a date reel) shown as live demos. MIT licensed; rebuilt here with our own code.', zh: 'Liquid Glass 文档站：21 个玻璃部件（按钮、表单、菜单、对话框、提示、日期滚轮）的在线演示。MIT 许可，这里用自己的代码重写。' } },
+  { author: 'bilalgursen', handle: 'bilalgursen', site: 'liquidglass.onemorethink.dev', url: 'https://liquidglass.onemorethink.dev/docs', date: '2026-12-10', note: { en: 'The Liquid Glass docs: 21 glass parts (buttons, forms, menus, dialogs, toasts, a date reel) shown as live demos. MIT licensed; ported here from its source, all 54 demos included.', zh: 'Liquid Glass 文档站：21 个玻璃部件（按钮、表单、菜单、对话框、提示、日期滚轮）的在线演示。MIT 许可，这里从原作源码移植，54 个演示全部搬入。' } },
 ];
 const x = () => ({ entry: 'widgets', since: '17.33', inspiration: SITE });
 const T = (...t) => ['ui', 'glass', 'liquid-glass', ...t, '17.33'];

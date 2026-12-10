@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { defineWidgets, WIDGETS, glassToast } from '../src/components/widgets';
+import { defineWidgets, WIDGETS, glassToast, GLASS_DEMOS, mountGlassDemo } from '../src/components/widgets';
 import {
   clamp, clampReel, completion, flickLanding, formatReel, lensSample, matchScore, matchesShortcut, numIn, oneOf,
   parseOptions, parseReel, placePanel, pull, rubber, searchLayers, shortcutLabel, snapMinute, stackLook, stepIndex,
@@ -477,13 +477,17 @@ describe('17.33 liquid glass kit: catalog, demo page and docs', () => {
       expect(read(`docs/components/usa-${c.id}.md`)).toContain(`mo-${c.id}`);
     }
     const page = read('showcase/glass.html');
-    for (const t of TAGS) expect(page, t).toContain(`<mo-${t}`);
+    expect(page).toContain('mountGlassDemo');
+    const shown = [...page.matchAll(/"demo":"([a-z0-9-]+)"/g)].map((m) => m[1]);
+    expect(new Set(shown)).toEqual(new Set(Object.keys(GLASS_DEMOS)));
     expect(page).toContain("defineWidgets('17.33')");
     expect(page).toContain('https://liquidglass.onemorethink.dev/docs');
     for (const a of page.match(/<a href="https:[^>]*>/g) || []) expect(a).toContain('rel="noopener noreferrer"');
     const doc = read('docs/liquid-glass-kit.md');
     expect(doc).toContain('https://liquidglass.onemorethink.dev/docs');
     expect(doc).toContain('MIT');
+    expect(doc).toContain('bilalgursen');
+    expect(doc).toContain('mountGlassDemo');
     for (const t of TAGS) expect(doc, t).toContain(`<mo-${t}>`);
     expect(read('CHANGELOG.md')).toContain('17.33 liquid glass kit');
     expect(read('skills/motionary/SKILL.md')).toContain('glassToast');
@@ -494,5 +498,36 @@ describe('17.33 liquid glass kit: catalog, demo page and docs', () => {
     const names = [...page.matchAll(/(?:data-icon|icon|start-icon|end-icon|button-icon)="([a-z]+)"/g)].map((m) => m[1]);
     const lists = [...page.matchAll(/icons="([a-z|]+)"/g)].flatMap((m) => m[1].split('|'));
     for (const n of [...names, ...lists]) expect(GLASS_ICONS[n], n).toBeTruthy();
+  });
+});
+
+describe('17.33 liquid glass kit: the docs demos', () => {
+  beforeEach(() => {
+    installComponentMocks({ reducedMotion: true });
+    defineWidgets('17.33');
+  });
+
+  it('has every demo from the Liquid Glass docs', () => {
+    expect(Object.keys(GLASS_DEMOS)).toHaveLength(54);
+    for (const n of ['button-clear', 'range-slider', 'switch', 'checkbox', 'menu-sides', 'toast-custom', 'date-reel-basic']) expect(GLASS_DEMOS[n], n).toBeTypeOf('function');
+  });
+
+  it('an unknown demo mounts nothing', () => {
+    const host = document.createElement('div');
+    expect(mountGlassDemo(host, 'no-such-demo')).toBeNull();
+    expect(host.childElementCount).toBe(0);
+  });
+
+  it('every demo mounts into its host and cleans up', () => {
+    for (const name of Object.keys(GLASS_DEMOS)) {
+      const host = document.createElement('div');
+      document.body.append(host);
+      const off = mountGlassDemo(host, name);
+      expect(off, name).toBeTypeOf('function');
+      expect(host.childElementCount, name).toBeGreaterThan(0);
+      off!();
+      expect(host.childElementCount, name).toBe(0);
+      host.remove();
+    }
   });
 });

@@ -9,7 +9,7 @@ A small glass badge whose word flows through it in a loop, bent by the rim as ea
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassBadge } from 'motionary/components/widgets'` then `defineGlassBadge();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `text`, `dot-color`, `speed`, `tint`, `color`, `width`
+- **Attributes:** `text`, `dot-color`, `speed`, `tint`, `color`, `ink`
 - **Events:** —
 - **Slots:** —
 - **Methods:** —

@@ -9,8 +9,8 @@ A glass menu from a button, built from plain markup: items with icons and shortc
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassMenu } from 'motionary/components/widgets'` then `defineGlassMenu();`
 - **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
-- **Attributes:** `label`, `icon`, `icon-only`, `side`, `align`, `offset`, `material`, `size`, `trigger`, `tempo`
-- **Events:** —
+- **Attributes:** `label`, `icon`, `icon-only`, `side`, `align`, `offset`, `trigger`, `tempo`
+- **Events:** `usa:select`
 - **Slots:** —
 - **Methods:** `openFrom()`, `close()`
 - **Source:** [src/components/widgets/glass-menu.ts](../../src/components/widgets/glass-menu.ts)

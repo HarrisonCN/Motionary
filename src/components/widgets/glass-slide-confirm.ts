@@ -71,7 +71,7 @@ export function defineGlassSlideConfirm(tag = 'usa-glass-slide-confirm'): Custom
           if (this.action) return this.action();
           if (alarm) return undefined;
           await wait(duration);
-          if (this.flag('fail')) throw new Error('Could not confirm');
+          if (this.flag('fail')) throw new Error('[motionary] glass-slide-confirm: could not confirm (fail is set)');
           return undefined;
         },
         onConfirmError: (error) => this.emit('error', { error }),
