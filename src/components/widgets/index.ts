@@ -252,6 +252,7 @@ import { defineTicTacToe, type UsaTicTacToeElement } from './tic-tac-toe';
 import { definePegBoard, type UsaPegBoardElement } from './peg-board';
 import { defineDrumPad, type UsaDrumPadElement } from './drum-pad';
 import { defineMusicBox, type UsaMusicBoxElement } from './music-box';
+import { defineCelebrate, type UsaCelebrateElement } from './celebrate';
 import { defineGradientEditor, type UsaGradientEditorElement } from './gradient-editor';
 import { defineToneCurve, type UsaToneCurveElement } from './tone-curve';
 import { defineAudioMixer, type UsaAudioMixerElement } from './audio-mixer';
@@ -676,6 +677,8 @@ export { defineTicTacToe, type UsaTicTacToeElement };
 export { definePegBoard, type UsaPegBoardElement };
 export { defineDrumPad, type UsaDrumPadElement };
 export { defineMusicBox, type UsaMusicBoxElement };
+export { defineCelebrate, type UsaCelebrateElement };
+export { type Piece as CelebratePiece, type PieceShape as CelebratePieceShape, CONFETTI_COLORS, DEFAULT_LEVELS as CELEBRATE_LEVELS, seeded as celebrateSeeded, parseLevels as celebrateLevels, parseColors as celebrateColors, clampSteps as celebrateSteps, clampValue as celebrateValue, levelFor as celebrateLevelFor, dotLook as celebrateDotLook, burstPlan as celebrateBurstPlan, launchPiece as celebrateLaunchPiece, rainPiece as celebrateRainPiece, stepPiece as celebrateStepPiece, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone } from './celebrate-kit-33';
 export { type CalcState, calcInit, calcFormat, calcKey, calcStep, calcRun, ticketLabel, queueAhead, scoreDigits, parseScorePoints, scoreLead, stopwatchFace, lapMarks, parseFloors, nextStop, type VendItem, parseItems, vendCheck, changeCoins, money, parseTimes, lightPhase, thermoAngle, thermoValue, thermoDrift, thermoMode, tempIn, tttWinner, tttTurn, tttBest, pegEncode, pegDecode, pegLine, PAD_KEYS, padKey, drumVoice, parsePads, pinsEncode, pinsDecode, stepMs, pinsAt } from './machine-kit-32';
 export { noteName, parseNote, noteFreq, isBlack, keyLayout, KEY_ROW, rodBeads, beadTouch, abacusDigits, abacusValue, wheelStep, wheelDrag, lockMatch, parseWeights, beamTilt, panSums, parseTeeth, gearRatios, gearRadius, gearPath, gearPhase, bitsOf, valueOfBits, bitText, solvedBoard, isSolved as puzzleSolved, canSlide, slide as slideTile, arrowTile, shuffleBoard, seeded as benchSeeded, tilesHome, protractorAngle, snapAngle, angleKind, zipperGap, zipperSettle, hashText, spineLook, spineLean, clockFace, parseControl, bubbleAt, isLevel, deviceTilt } from './bench-kit-31';
 export { defineGradientEditor, type UsaGradientEditorElement };
@@ -995,6 +998,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '17.33': { 'usa-celebrate': defineCelebrate },
   '17.32': { 'usa-calculator': defineCalculator, 'usa-ticket-dispenser': defineTicketDispenser, 'usa-scoreboard': defineScoreboard, 'usa-stopwatch': defineStopwatch, 'usa-elevator-panel': defineElevatorPanel, 'usa-vending-machine': defineVendingMachine, 'usa-traffic-light': defineTrafficLight, 'usa-thermostat': defineThermostat, 'usa-tic-tac-toe': defineTicTacToe, 'usa-peg-board': definePegBoard, 'usa-drum-pad': defineDrumPad, 'usa-music-box': defineMusicBox },
   '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
   '17.28': { 'usa-squircle': defineSquircle, 'usa-gradient-editor': defineGradientEditor, 'usa-tone-curve': defineToneCurve, 'usa-audio-mixer': defineAudioMixer, 'usa-contact-sheet': defineContactSheet, 'usa-storyboard': defineStoryboard },
@@ -1496,6 +1500,8 @@ declare global {
     'mo-drum-pad': UsaDrumPadElement;
     'usa-music-box': UsaMusicBoxElement;
     'mo-music-box': UsaMusicBoxElement;
+    'usa-celebrate': UsaCelebrateElement;
+    'mo-celebrate': UsaCelebrateElement;
     'usa-squircle': UsaSquircleElement;
     'mo-squircle': UsaSquircleElement;
     'usa-gradient-editor': UsaGradientEditorElement;

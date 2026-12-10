@@ -3081,6 +3081,17 @@
       "usa:vend": [
         "{change, code, coins, name, price}"
       ]
+    },
+    "usa-celebrate": {
+      "usa:celebrate": [
+        "{level, pieces, value}"
+      ],
+      "usa:change": [
+        "{level, value}"
+      ],
+      "usa:input": [
+        "{level, value}"
+      ]
     }
   }
 }

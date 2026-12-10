@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 17.33 celebrate: a new widget `<mo-celebrate>` (`motionary/widgets/celebrate`, `defineWidgets('17.33')`), a Celebrate button with a confetti intensity row, rebuilt from a clip shared by 观默 (@guanmo_ai) on X on 2026-12-10. Filled dots turn into confetti with a spring pop, the newest one breathes on the 18 rhythm (5.5 s), and the throw grows from a few pieces to a burst that also rains over the whole screen at the top steps; pieces are drawn on one shared canvas over the page. Keyboard slider, reduced motion (a sprinkle that fades in place), events `usa:input` / `usa:change` `{ value, level }` and `usa:celebrate` `{ value, level, pieces }`. Demo `showcase/celebrate.html`, notes in `docs/celebrate.md`.
 - Releases: a merge to `main` that raises the version in `package.json` now tags that commit and publishes its GitHub Release, with the version's CHANGELOG section as the notes (`.github/workflows/auto-release.yml`, `scripts/auto-release.mjs`). npm publishing is unchanged: `publish.yml` still runs only when dispatched by hand. Versions merged earlier can be released one at a time by dispatching the workflow with the version. `release.yml` can now also be called by another workflow, since a release created with `GITHUB_TOKEN` fires no `release` event. Docs: `docs/release-gate.md#automatic-tags-and-releases`.
 
 ## [17.32.0] - 2026-12-06 — Everyday machines
