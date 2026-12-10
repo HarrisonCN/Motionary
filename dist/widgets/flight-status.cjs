@@ -26,4 +26,4 @@ function defineFlightStatus(tag = 'usa-flight-status') {
 }
 
 exports.defineFlightStatus = defineFlightStatus;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/flight-status.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/flight-status.cjs.map

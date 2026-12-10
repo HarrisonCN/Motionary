@@ -5,4 +5,4 @@ var widgets_fanCarousel = require('../chunks/fan-carousel-Bkguvknm.cjs');
 
 
 exports.defineFanCarousel = widgets_fanCarousel.defineFanCarousel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/fan-carousel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/fan-carousel.cjs.map

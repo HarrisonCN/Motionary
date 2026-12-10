@@ -6,6 +6,8 @@
 
 import type { AnimateOptions, ScrollAnimateInstance } from './types';
 import { createScrollAnimate, hasDOM, prepareElement, stopAnimation, supportsObserver } from './core';
+import { motionEra } from './components/core/era';
+import { organicDelay, organicJitter } from './components/core/organic';
 
 export interface StaggerOptions extends AnimateOptions {
   /** Delay between consecutive children in ms (default: 80) */
@@ -17,6 +19,16 @@ export interface StaggerOptions extends AnimateOptions {
    * (default: false)
    */
   observeChildren?: boolean;
+  /**
+   * 17.33 ("Life & breath"): vary each gap by up to ±`variance` (0–0.5) and each duration by up to ±`variance / 2`,
+   * deterministically, so a row arrives like something alive rather than a metronome. Order never changes.
+   * Default 0 (the exact stagger) — or 0.12 when the page opts into the 18 era (`<html data-mo-era="18">`);
+   * 18.0 makes 0.12 the default, and `variance: 0` keeps the exact stagger.
+   * Applies to the children revealed together; children added later (`observeChildren`) keep the engine's stagger.
+   */
+  variance?: number;
+  /** 17.33: seed for `variance` (same seed → same rhythm; default 1). */
+  seed?: number;
 }
 
 let fallback: ScrollAnimateInstance | null = null;
@@ -35,7 +47,8 @@ export function staggerChildren(
 ): () => void {
   if (!container || !hasDOM() || !supportsObserver()) return () => undefined; // leave content visible
   const sa = instance || fallback || (fallback = createScrollAnimate());
-  const { stagger = 80, delay = 0, threshold = 0.1, rootMargin = '0px', observeChildren = false, ...rest } = options;
+  const { stagger = 80, delay = 0, threshold = 0.1, rootMargin = '0px', observeChildren = false, variance, seed = 1, ...rest } = options;
+  const v = Math.min(0.5, Math.max(0, typeof variance === 'number' && isFinite(variance) ? variance : motionEra() === '18' ? 0.12 : 0));
 
   let items = Array.from(container.children);
   let revealed = false;
@@ -48,7 +61,10 @@ export function staggerChildren(
       revealed = true;
       io.disconnect();
       items.forEach((child, i) => {
-        if (child.parentNode === container) sa.animate(child, { ...rest, delay: delay + i * stagger });
+        if (child.parentNode !== container) return;
+        if (!v) return void sa.animate(child, { ...rest, delay: delay + i * stagger });
+        const d = typeof rest.duration === 'number' ? { duration: Math.round(rest.duration * (1 + organicJitter(i + 101, v / 2, seed))) } : {};
+        sa.animate(child, { ...rest, ...d, delay: organicDelay(i, stagger, delay, v, seed) });
       });
       items = [];
     },

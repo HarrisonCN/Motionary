@@ -15,4 +15,4 @@ function registerCrtPower() {
 exports.effect = effect;
 exports.register = registerCrtPower;
 exports.registerCrtPower = registerCrtPower;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/crt-power.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/crt-power.cjs.map

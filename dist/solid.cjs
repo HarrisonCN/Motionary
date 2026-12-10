@@ -2,7 +2,7 @@
 
 var solidJs = require('solid-js');
 var core = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-CZAiLcZw.cjs');
+var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
 
 /**
  * motionary - Solid integration
@@ -89,4 +89,4 @@ function useScrollAnimate(options = {}) {
 exports.scrollAnimate = scrollAnimate;
 exports.scrollStagger = scrollStagger;
 exports.useScrollAnimate = useScrollAnimate;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/solid.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/solid.cjs.map

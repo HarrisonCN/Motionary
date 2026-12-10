@@ -15,4 +15,4 @@ function registerArchiveBox() {
 exports.effect = effect;
 exports.register = registerArchiveBox;
 exports.registerArchiveBox = registerArchiveBox;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/archive-box.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/archive-box.cjs.map

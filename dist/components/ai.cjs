@@ -475,4 +475,4 @@ exports.motionSnippet = motionSnippet;
 exports.specOf = specOf;
 exports.suggestMotion = suggestMotion;
 exports.validateMotionSpec = validateMotionSpec;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/ai.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/ai.cjs.map

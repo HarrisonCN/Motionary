@@ -76,6 +76,24 @@ on white), `--ink` / `--ink-ink` for the one solid button per view.
 - `prefers-reduced-motion` turns motion into a fade or an instant change, always.
   开启“减少动态效果”时，动效一律收成淡入或直接到位。
 
+## Life & breath · 生命与呼吸 (18.0, preview in 17.33)
+
+The direction for 18.0: a resting interface feels alive and waiting. Full guide: [life-and-breath.md](./life-and-breath.md).
+18.0 的方向：静止的界面像一个在等你的活物。完整说明见 [life-and-breath.md](./life-and-breath.md)。
+
+- One breath for the page (5.5 s, 40 % in, 60 % out), shared by every idle loop: `motionary/runtime/breath`.
+  整页一个呼吸，所有空闲循环共用。
+- At rest only volume, depth and light change (surfaces 0.6 %, small marks 1.5 %, light ±3 %, shadow ±8 %), never position.
+  静止时只变体积、纵深和光，不挪位置。
+- One thing breathes at a time; the rest is still until it is used.
+  同一时间只有一个东西在呼吸。
+- A press anticipates and settles on `spring.alive` (about 3 % overshoot); rows arrive with a small, seeded variance.
+  按下先蓄力，落在约 3% 回弹上；一排进场带一点确定的错落。
+- After 45 s idle the breath gets shallower, after 3 minutes it sleeps; any input wakes it. Reduced motion: still.
+  闲置 45 秒变浅，3 分钟睡着，任何输入唤醒；减少动态时完全静止。
+- Colour stays as above. Preview on a page with `<html data-mo-era="18">`; `data-mo-era="17"` keeps 17.
+  色彩不变。`data-mo-era="18"` 预览，`data-mo-era="17"` 保持 17。
+
 ## Building one · 怎么做一件
 
 1. Start from a real object: a vernier caliper, a watch bezel, a mixing-desk fader, a sheet of glass. Decide what it is

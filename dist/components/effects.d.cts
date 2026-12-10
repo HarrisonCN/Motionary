@@ -273,6 +273,7 @@ declare const MICRO_FX: EffectDefinition[];
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
+
 interface SpringToken {
     stiffness: number;
     damping: number;

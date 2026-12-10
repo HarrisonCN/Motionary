@@ -797,6 +797,16 @@
     "limit": 3584
   },
   {
+    "name": "import 'motionary/runtime/breath' (fixed 3.5 KB incl. the core parts it uses)",
+    "import": "export * from 'pkg/runtime/breath';",
+    "limit": 3584
+  },
+  {
+    "name": "dist/runtime/breath.iife.js (CDN module, fixed 2.5 KB)",
+    "file": "dist/runtime/breath.iife.js",
+    "limit": 2560
+  },
+  {
     "name": "import 'motionary/runtime/drag-snap' (fixed 4.0 KB incl. the core parts it uses)",
     "import": "export * from 'pkg/runtime/drag-snap';",
     "limit": 4096

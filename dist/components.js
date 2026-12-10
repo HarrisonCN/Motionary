@@ -41,12 +41,13 @@ export { V as VARIANTS, s as setVariant } from './chunks/variants-Dftjr4Oh.js';
 import { k as canDefine } from './chunks/base-CyfWSCZg.js';
 export { l as MOTION_SCALE, M as MOTION_SENSITIVITY_LEVELS, q as activeAnimations, u as adaptKeyframes, e as animateWithMotion, v as animationBudget, c as configureComponents, w as getMotionIntensity, g as getMotionSensitivity, m as motionScale, o as onFrame, p as prefersReducedMotion, x as schedulerStats, y as setAnimationBudget, z as setFrameBudget, A as withoutDeprecations } from './chunks/base-CyfWSCZg.js';
 import { defineMoAliases } from './components/mo.js';
-export { MOTION_TOKENS, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, resolveDurationToken, resolveEasingToken, resolveTokenAliases, validateDesignTokens } from './components/tokens.js';
+export { MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionEraTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, resolveDurationToken, resolveEasingToken, resolveTokenAliases, setMotionEra, validateDesignTokens } from './components/tokens.js';
 export { ALL_TAGS, LIVE_REGION_IDS, MOTION_SENSITIVITY, SENSITIVITY_CSS, STATIC_ALTERNATIVES, announce, auditMotionA11y, baselineReport, liveRegion, motionAllowed, restoreMotionSensitivity, setMotionSensitivity, staticAlternative, warnBaseline } from './components/a11y.js';
 export { autoDegrade, loadCategoryStyles, loadedStyles, onDemandStyles } from './components/perf.js';
 export { BRIDGE_PROTOCOL_VERSION, applyNativeSettings, connectNativeShell, detectNativeHost, isTrustedMessage, parseNativeSettings, postToNative } from './components/bridge.js';
 export { C as COMPONENT_CATEGORIES } from './chunks/index-tags-CfIDDCLe.js';
 export { B as BUILTIN_EFFECTS } from './chunks/builtins-DS_t58ho.js';
+export { D as DEFAULT_MOTION_ERA, M as MOTION_ERA_ATTR, m as motionEra, p as parseMotionEra } from './chunks/era-CNFlirMw.js';
 export { EFFECT_KINDS, EFFECT_TRIGGERS, bindEffect, getEffect, hasEffect, listEffects, playEffect, registerEffect, registerEffects } from './chunks/registry-Cpusfm3q.js';
 export { J as JOINING_SCRIPT, g as graphemes, s as splitOrder, a as splitText, b as splitTimeline, w as splitWords } from './chunks/split-BuAVrwT-.js';
 export { M as MICRO_BEHAVIORS, a as MICRO_FEEDBACK, b as applyMicro, f as feedback, m as micro, c as microOf, d as microTransform, p as parseMicro, r as readFeel, e as readSpeed } from './chunks/micro-Cyx7zFOA.js';
@@ -112,4 +113,4 @@ function defineComponents(categories) {
 }
 
 export { adoptVariants, defineBackgroundComponents, defineCardComponents, defineClickComponents, defineComponents, defineDepthComponents, defineFeedbackComponents, defineFxComponents, defineGestureComponents, defineInteractionComponents, defineLayoutComponents, definePacksComponents, definePageComponents, definePhysicsComponents, defineRevealComponents, defineSvgComponents, defineTextComponents, defineTimelineComponents, defineTransitionComponents, defineUiComponents, defineWebglComponents };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components.js.map

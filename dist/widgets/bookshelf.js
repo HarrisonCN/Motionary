@@ -150,4 +150,4 @@ function defineBookshelf(tag = 'usa-bookshelf') {
 }
 
 export { defineBookshelf };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/bookshelf.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/bookshelf.js.map

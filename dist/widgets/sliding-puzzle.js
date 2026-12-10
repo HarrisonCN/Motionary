@@ -179,4 +179,4 @@ function defineSlidingPuzzle(tag = 'usa-sliding-puzzle') {
 }
 
 export { defineSlidingPuzzle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/sliding-puzzle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/sliding-puzzle.js.map

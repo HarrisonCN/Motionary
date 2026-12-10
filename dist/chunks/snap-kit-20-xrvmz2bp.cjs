@@ -270,4 +270,4 @@ exports.slotAtPoint = slotAtPoint;
 exports.slotStep = slotStep;
 exports.stepDecimals = stepDecimals;
 exports.swingImpulse = swingImpulse;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/snap-kit-20-xrvmz2bp.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/snap-kit-20-xrvmz2bp.cjs.map

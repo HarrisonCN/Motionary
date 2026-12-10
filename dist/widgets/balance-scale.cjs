@@ -210,4 +210,4 @@ function defineBalanceScale(tag = 'usa-balance-scale') {
 }
 
 exports.defineBalanceScale = defineBalanceScale;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/balance-scale.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/balance-scale.cjs.map

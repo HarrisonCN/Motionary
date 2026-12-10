@@ -18,7 +18,7 @@ Live gallery: <https://harrisoncn.github.io/Motionary/showcase/components.html>
 | **Core components** | **91** | Elements registered by `motionary/components` (`defineComponents()`, CDN `components.umd.js`), imported by category (`motionary/components/<category>`). |
 | Widgets | 450 | Elements with their own entry point `motionary/widgets/<name>`. 447 of them are also in the no-build `widgets.umd.js`; 3 (`<usa-dotlottie>`, `<usa-gl-model>`, `<usa-snap-carousel>`) load only from their own ES module entry. |
 | Effects | 221 | Effects with their own entry point `motionary/effects/<name>` (not elements, not in the counts above). |
-| Runtime modules | 21 + core | `motionary/runtime/<module>`; plus 3 official runtimes as optional peer dependencies. |
+| Runtime modules | 22 + core | `motionary/runtime/<module>`; plus 3 official runtimes as optional peer dependencies. |
 
 Core + widgets = all public components (91 + 450 = 541). "Core" is about how an element is registered, not about its quality or stability: every public component is held to the same contract.
 <!-- counting:end -->

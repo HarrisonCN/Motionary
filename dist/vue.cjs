@@ -1,7 +1,7 @@
 'use strict';
 
 var core = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-CZAiLcZw.cjs');
+var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
 
 /**
  * motionary - Vue 3 Integration
@@ -58,4 +58,4 @@ function createVueComposables(Vue) {
 }
 
 exports.createVueComposables = createVueComposables;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/vue.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/vue.cjs.map

@@ -76,4 +76,4 @@ function defineAlignSwitch(tag = 'usa-align-switch') {
 
 exports.ALIGNMENTS = ALIGNMENTS;
 exports.defineAlignSwitch = defineAlignSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/align-switch-pFl3Yz1B.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/align-switch-pFl3Yz1B.cjs.map

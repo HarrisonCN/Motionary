@@ -6,7 +6,7 @@ parsing or physics.
 
 | Tier | Modules | For |
 |---|---|---|
-| **basic** | `motionary/runtime` (ticker, tween, timeline), `scroll`, `text`, `format-css` (CSS / WAAPI keyframes), `format-motion` | scroll-linked scenes, text splitting, keyframes, tweens |
+| **basic** | `motionary/runtime` (ticker, tween, timeline), `scroll`, `text`, `format-css` (CSS / WAAPI keyframes), `format-motion`, `breath` (one shared page breath, 17.33) | scroll-linked scenes, text splitting, keyframes, tweens |
 | **standard** | `smooth`, `drag-snap`, `format-svg`, `format-sprite`, `format-gif`, `format-apng`, `format-webp`, `vector` (Lottie / dotLottie), `lottie-state`; official runtime: Rive | smooth scrolling, gestures, SVG morphing, sprites and animated images, Lottie |
 | **advanced** | `gl` (WebGL2), `format-gltf`, `format-obj`, `gltf-anim`, `gltf-decoders` (Draco / KTX2), `physics`, `format-scene`; official runtimes: Draco decoder, Basis transcoder | 3D scenes and models, GPU effects, physics |
 

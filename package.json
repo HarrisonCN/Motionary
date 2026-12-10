@@ -1,6 +1,6 @@
 {
   "name": "motionary",
-  "version": "17.32.0",
+  "version": "17.33.0",
   "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 541 animated Web Components (91 core, 450 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -2078,6 +2078,16 @@
       "require": {
         "types": "./dist/runtime/gltf-decoders.d.cts",
         "default": "./dist/runtime/gltf-decoders.cjs"
+      }
+    },
+    "./runtime/breath": {
+      "import": {
+        "types": "./dist/runtime/breath.d.ts",
+        "default": "./dist/runtime/breath.js"
+      },
+      "require": {
+        "types": "./dist/runtime/breath.d.cts",
+        "default": "./dist/runtime/breath.cjs"
       }
     },
     "./widgets/carousel": {

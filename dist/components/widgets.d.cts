@@ -9560,6 +9560,7 @@ declare function defineRive(tag?: string): CustomElementConstructor | undefined;
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
+
 interface SpringToken {
     stiffness: number;
     damping: number;
