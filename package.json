@@ -3300,6 +3300,16 @@
         "default": "./dist/widgets/title-sequence.cjs"
       }
     },
+    "./widgets/celebrate": {
+      "import": {
+        "types": "./dist/widgets/celebrate.d.ts",
+        "default": "./dist/widgets/celebrate.js"
+      },
+      "require": {
+        "types": "./dist/widgets/celebrate.d.cts",
+        "default": "./dist/widgets/celebrate.cjs"
+      }
+    },
     "./widgets/calculator": {
       "import": {
         "types": "./dist/widgets/calculator.d.ts",
