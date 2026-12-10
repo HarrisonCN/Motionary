@@ -1,19 +1,21 @@
 import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
-import { make, uniqueId } from './moments';
-import { numIn, oneOf } from './glass-kit-33';
-import { glassIcon, glassify, keptElements, labelSlot, tuck } from './glass-engine-33';
-import { fillMenu, menuController, type MenuController } from './glass-menu';
-import css from './glass-33.css?raw';
+import { tick } from './micro-kit-16';
+import { fillMenu } from './glass-menu';
+import { glassMenu, type GlassMenuHandle } from './lg/menu';
+import { glassIcon, injectLg, keptElements, oneOf, ownClass, tuck } from './lg/kit';
 
 /**
- * A glass dropdown menu. The button itself becomes the menu: the glass grows out of the button's own shape — over it
- * (`over="center"`, the default) or from the edge that faces the list (`over="edge"`) — rising from the bottom or
- * dropping from the top (`from`). Rows are the same plain markup as the glass menu: buttons with `data-icon`,
- * `data-shortcut`, `data-destructive`, `disabled`; check rows; `<hr>`; submenus.
+ * A glass dropdown menu: Liquid Glass UI's GlassDropdownMenu (MIT, github.com/bilalgursen/liquid-glass). Without `over`
+ * the list swells out of the whole button, a neck stretches between them and snaps, and the actions arrive one by one;
+ * with `over` the button itself unfolds into the list, over its centre (`over="center"`) or from its edge (`"edge"`),
+ * and its label comes back letter by letter when it folds up again. Rows are the same plain markup as the glass menu
+ * (see `fillMenu`).
  *
- * Attributes: `label` (Options), `icon`, `over` (center | edge), `from` (bottom | top), `offset` (12), `size`,
- * `material`, `tempo`. Event `usa:select` ({ value, label }).
+ * Attributes: `label` (Options), `icon` (before the label), `chevron` (a chevron after it), `over` (center | edge),
+ * `from` (top | bottom: the way the unfolding list comes in), `align` (start | center | end; center), `offset`,
+ * `tempo` (default | quick). Classes on the element go on the button. Event `usa:select` ({ value, label, checked?,
+ * group? }); `usa:open`, `usa:close`. Method `close()`.
  */
 export interface UsaGlassDropdownElement extends UsaElement {
   close(): void;
@@ -22,63 +24,52 @@ export interface UsaGlassDropdownElement extends UsaElement {
 export function defineGlassDropdown(tag = 'usa-glass-dropdown'): CustomElementConstructor | undefined {
   const ctor = defineElement(tag, (Base) => class GlassDropdown extends Base {
     static get observedAttributes(): string[] {
-      return ['label', 'icon', 'over', 'from', 'offset', 'size', 'material', 'tempo'];
+      return ['label', 'icon', 'chevron', 'over', 'from', 'align', 'offset', 'tempo'];
     }
-    private _ctl: MenuController | null = null;
+    private _m: GlassMenuHandle | null = null;
     close(): void {
-      this._ctl?.close();
+      this._m?.close();
     }
     mount(): void {
+      injectLg();
       this.onCleanup(tuck(this));
-      const id = uniqueId('usa-lg-dd');
       const label = this.str('label', 'Options');
-      const root = make('div', 'usa-lg usa-lg-menu-root');
-      const btn = make('button', 'usa-lg-glass usa-lg-btn usa-lg-menu-btn') as HTMLButtonElement;
-      btn.type = 'button';
-      btn.dataset.size = oneOf(this.getAttribute('size'), ['sm', 'md', 'lg'] as const, 'md');
-      btn.dataset.material = oneOf(this.getAttribute('material'), ['clear', 'frosted', 'tinted'] as const, 'clear');
-      btn.setAttribute('aria-haspopup', 'menu');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.setAttribute('aria-controls', id);
-      const face = make('span', 'usa-lg-face');
-      const ic = glassIcon(this.getAttribute('icon'), 18);
-      if (ic) face.append(ic);
-      face.append(labelSlot(label));
-      const chev = glassIcon('chevron', 14);
-      if (chev) face.appendChild(make('span', 'usa-lg-select-chev')).append(chev);
-      btn.append(face);
-      const panel = make('div', 'usa-lg-glass usa-lg-panel usa-lg-menu');
-      panel.id = id;
-      panel.setAttribute('role', 'menu');
-      panel.setAttribute('aria-label', label);
-      const subs = fillMenu(panel, keptElements(this), id);
-      root.append(btn, panel);
-      this.append(root);
-      const glass = glassify(btn, { strength: 14 });
-      const over = oneOf(this.getAttribute('over'), ['center', 'edge'] as const, 'center');
-      const from = oneOf(this.getAttribute('from'), ['bottom', 'top'] as const, 'bottom');
-      const ctl = menuController(this as any, root, panel, subs, {
-        mode: over,
-        side: from === 'top' ? 'top' : 'bottom',
-        align: 'center',
-        gap: numIn(this.getAttribute('offset'), 0, 64, 12),
+      const icon = glassIcon(this.getAttribute('icon'));
+      const chevron = this.hasAttribute('chevron') ? glassIcon('chevron-down') : null;
+      chevron?.setAttribute('class', 'mo:opacity-60');
+      const overAttr = this.getAttribute('over');
+      const offset = this.getAttribute('offset');
+      const tempo = this.getAttribute('tempo');
+      const m = glassMenu({
+        kind: 'dropdown',
+        label: [...(icon ? [icon] : []), label, ...(chevron ? [chevron] : [])],
+        triggerClass: ownClass(this),
+        nodes: fillMenu(keptElements(this)),
+        over: overAttr === null ? undefined : oneOf(overAttr, ['center', 'edge'] as const, 'center'),
+        from: oneOf(this.getAttribute('from'), ['top', 'bottom'] as const, 'top'),
+        align: oneOf(this.getAttribute('align'), ['start', 'center', 'end'] as const, 'center'),
+        sideOffset: offset === null || offset === '' || isNaN(Number(offset)) ? undefined : Number(offset),
+        tempo: tempo ? oneOf(tempo, ['default', 'quick'] as const, 'default') : undefined,
+        onSelect: (value, text) => {
+          tick(this, 6);
+          this.emit('select', { value, label: text });
+        },
+        onCheckedChange: (value, checked) => this.emit('select', { value, label: value, checked }),
+        onRadioChange: (group, value) => this.emit('select', { value, label: value, group }),
       });
-      this._ctl = ctl;
-      this.listen(btn, 'click', () => ctl.openFrom(btn));
-      this.listen(btn, 'keydown', (e: KeyboardEvent) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (!ctl.isOpen()) ctl.openFrom(btn);
-        }
-      });
+      this.append(m.trigger);
+      m.trigger.after(m.content);
+      const mo = new MutationObserver(() => this.emit(m.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+      mo.observe(m.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
+      this._m = m;
       this.onCleanup(() => {
-        ctl.dispose();
-        glass.dispose();
-        root.remove();
-        this._ctl = null;
+        mo.disconnect();
+        m.destroy();
+        m.trigger.remove();
+        this._m = null;
       });
     }
-  }, { id: 'glass-33', text: css });
+  });
   defineMoName(tag, ctor);
   return ctor;
 }

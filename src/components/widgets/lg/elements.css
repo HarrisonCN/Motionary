@@ -1,0 +1,4 @@
+/* The custom elements themselves add no box: the glass host inside them is the button, the card, the field. */
+usa-glass-button,usa-glass-action-button,usa-glass-badge,usa-glass-card,usa-glass-tabs,usa-glass-slide-confirm,usa-glass-slider,usa-glass-switch,usa-glass-checkbox,usa-glass-select,usa-glass-button-group,usa-glass-dropdown,usa-glass-popover,usa-glass-menu,usa-glass-search,usa-glass-input,usa-glass-dialog,usa-glass-accordion,usa-glass-toaster,usa-glass-date-reel,usa-glass-sweep{display:contents}
+/* An icon-only button is square (the original's `w-12 !px-0`). */
+.usa-lg-square{padding-inline:0!important;aspect-ratio:1}
