@@ -403,7 +403,7 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.21 KB | 79.00 KB |
 | `motionary/components`（全要素 ＋ CSS） | 97.09 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN、すべて） | 120.80 KB | 115.75 KB |
+| `dist/components.umd.js`（CDN、すべて） | 120.81 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 既定ではスクロールリスナーを使わず（IntersectionObserver を使用）、アニメーションはコンポジタ上で動くプロパティ（`transform`、`opacity`、`filter`、`clip-path`）だけを使います。
