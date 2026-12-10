@@ -107,6 +107,8 @@ export const GLASS_ICONS: Record<string, string> = {
   folder: 'M3.5 6.5h6l2 2h9v10h-17z',
   tag: 'M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5zM8 8h.01',
   mail: 'M3.5 6h17v12h-17zM4 6.5l8 6 8-6',
+  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8',
+  zap: 'M13 3 5 13.5h6.5L11 21l8-10.5h-6.5z',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
   grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
   list: 'M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01',
@@ -135,3 +137,21 @@ export function iconOf(host: Element, attr = 'icon'): Element | null {
 
 /** A visually hidden text for screen readers. */
 export const srOnly = (text: string) => h('span', { class: 'sr-only' }, text)
+
+/**
+ * The docs demos' fine grid on the page's own colour, centred on what sits on it: plain DOM, every
+ * cell draws its own top and left line, fainter towards the edge (as in the kit's demos).
+ */
+export function demoGrid(cols: number, rows: number): HTMLElement {
+  const fade = (col: number, row: number) => {
+    const distance = Math.hypot((col - (cols - 1) / 2) / (cols / 2), (row - (rows - 1) / 2) / (rows / 2))
+    return Math.min(1, Math.max(0, (1 - distance) / 0.45))
+  }
+  const grid = h('div', { 'aria-hidden': 'true', class: 'absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2' })
+  grid.style.gridTemplateColumns = `repeat(${cols},40px)`
+  for (let i = 0; i < cols * rows; i++)
+    grid.append(
+      h('span', { class: 'relative size-10', style: { opacity: fade(i % cols, Math.floor(i / cols)) } }, h('span', { class: 'absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10' }), h('span', { class: 'absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10' })),
+    )
+  return grid
+}
