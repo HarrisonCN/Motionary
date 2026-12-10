@@ -1,41 +1,39 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { k as css, H as keepChildren, o as oneOf, D as numIn, g as glassify, B as sheen } from '../chunks/glass-33-DDpMW5gB.js';
+import { g as glassCard } from '../chunks/card-D_FBBd62.js';
+import { B as injectLg, U as keepChildren, I as ownClass, N as numIn, E as oneOf } from '../chunks/kit-DhbKGQ1j.js';
 
 function defineGlassCard(tag = 'usa-glass-card') {
     const ctor = defineElement(tag, (Base) => class GlassCard extends Base {
         static get observedAttributes() {
-            return ['material', 'tint', 'blur', 'radius', 'padding', 'strength', 'color'];
+            return ['material', 'tint', 'blur', 'live', 'color', 'radius', 'padding'];
         }
         mount() {
-            const kids = keepChildren(this);
-            const pane = make('div', 'usa-lg usa-lg-glass usa-lg-card');
-            pane.dataset.material = oneOf(this.getAttribute('material'), ['clear', 'frosted', 'tinted'], 'clear');
-            pane.style.setProperty('--lg-tint', String(numIn(this.getAttribute('tint'), 0, 1, 0.62)));
-            pane.style.setProperty('--lg-blur', `${numIn(this.getAttribute('blur'), 0, 40, 3)}px`);
-            pane.style.setProperty('--lg-radius', `${numIn(this.getAttribute('radius'), 0, 80, 28)}px`);
-            pane.style.setProperty('--lg-pad', `${numIn(this.getAttribute('padding'), 0, 80, 20)}px`);
+            injectLg();
+            const kids = keepChildren(this).filter((n) => n.parentNode === this);
+            const c = glassCard({
+                material: oneOf(this.getAttribute('material'), ['clear', 'tinted'], 'clear'),
+                tint: this.hasAttribute('tint') ? numIn(this.getAttribute('tint'), 0, 1, 0.85) : undefined,
+                blur: numIn(this.getAttribute('blur'), 0, 60, 3),
+                live: this.flag('live'),
+                className: ownClass(this),
+            });
             const color = this.getAttribute('color');
             if (color)
-                pane.style.setProperty('--lg-color', color);
-            const body = make('div', 'usa-lg-card-body');
-            body.append(...kids);
-            pane.append(body);
-            this.append(pane);
-            const glass = glassify(pane, { strength: numIn(this.getAttribute('strength'), 0, 40, 18), dispersion: 0.1 });
-            sheen(pane, (t, type, fn) => this.listen(t, type, fn));
-            const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => glass.refresh()) : null;
-            ro?.observe(pane);
+                c.el.style.backgroundColor = color;
+            if (this.hasAttribute('radius'))
+                c.el.style.borderRadius = `${numIn(this.getAttribute('radius'), 0, 200, 28)}px`;
+            if (this.hasAttribute('padding'))
+                c.el.style.padding = `${numIn(this.getAttribute('padding'), 0, 200, 20)}px`;
+            c.el.append(...kids);
+            this.append(c.el);
             this.onCleanup(() => {
-                ro?.disconnect();
-                glass.dispose();
-                // give the children back before the pane goes, so a later mount finds them
+                c.destroy();
                 this.append(...kids);
-                pane.remove();
+                c.el.remove();
             });
         }
-    }, { id: 'glass-33', text: css });
+    });
     defineMoName(tag, ctor);
     return ctor;
 }

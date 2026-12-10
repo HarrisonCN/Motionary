@@ -5482,17 +5482,19 @@ interface UsaCelebrateElement extends UsaElement {
 declare function defineCelebrate(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A liquid glass button. Clear glass bends the page behind it (Chromium) or frosts it (elsewhere); tinted glass takes a
- * colour. A press squashes the glass, lights it where the finger lands and lets the body lean toward the pointer (up to
- * 10 px) before it springs home. Give it an `action` that returns a Promise and it shows a spinner, ignores presses and
- * tells screen readers it is busy until the Promise settles. A new `label` swaps letter by letter.
+ * A liquid glass button: Liquid Glass UI's GlassButton (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL2
+ * engine. It swells under the pointer and grows when pressed; hold it and drag away and it comes after the pointer a
+ * little way, stretched like gel, then swings back. Clear glass bends the page behind it; tinted glass takes its colour
+ * from the button's own background (`color`, or a class of yours). A label or an icon that changes comes in out of a
+ * blur, letter by letter for plain text. Without WebGL2 it keeps a frosted CSS look.
  *
  * Attributes: `label` (else the element's text), `material` (clear | tinted), `size` (sm 32 · md 40 · lg 48 · xl 64 px),
- * `icon` (a glass icon name: play, arrow, check, plus, search, more, bell, share, trash …), `icon-position` (start | end),
- * `tint` (clear glass whiteness, 0–1; 0.6), `color` (tinted glass colour), `pull` (`false` turns the lean off), `tempo`
- * (default | quick label swaps), `type` (button | submit | reset), `disabled`, `haptics`.
- * Events: `usa:press` ({ label }) on every press that is not busy. Property `action` (a function; a returned Promise keeps
- * it busy). Methods: `press()`, `setLabel(text)`.
+ * `icon` (a name: play, arrow, arrow-left, plus, check, search, more … or a child `<svg slot="icon">`), `icon-position`
+ * (start | end; end), `tint` (clear glass cover, 0–1; 0.6), `color` (tinted glass colour, any CSS colour), `ink` (text
+ * colour), `pull` (`false` keeps it in place), `tempo` (default | quick), `href` (a link), `type`, `disabled`.
+ * Classes on the element go on the glass host, as `className` does in the original.
+ * Events: `usa:press` ({ label }). Property `action` (a function; a returned Promise keeps it pending). Methods:
+ * `press()`, `setLabel(text)`.
  */
 interface UsaGlassButtonElement extends UsaElement {
     action: (() => unknown) | null;
@@ -5503,15 +5505,17 @@ interface UsaGlassButtonElement extends UsaElement {
 declare function defineGlassButton(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass button for one async action. At rest its arrow floats beside it as a droplet, held on by a thin neck of glass.
- * Press it and the droplet melts into the body, a spinner turns while the work runs, then a check draws and the glass
- * swells and settles (success) — or the droplet splits off again, the body shakes and the error label shows until the
- * next press. With `sweep` the page leans in while the work runs and a colour wave crosses it when it lands.
+ * A glass button for one async action: Liquid Glass UI's GlassActionButton (MIT, github.com/bilalgursen/liquid-glass).
+ * Its arrow is a separate glass droplet. Press it and the droplet melts into the body and stays merged while the action
+ * runs (a spinner) and after it succeeds (a check draws itself in and the glass swells). If the action fails the
+ * droplet splits off again and `error-label` shows until the next press. With `sweep` a colour wave turns the whole
+ * page on a success.
  *
  * Attributes: `label` (else the text), `pending-label`, `success-label`, `error-label`, `reset-after` (ms; 0 keeps the
- * result), `icon` (arrow), `material` (tinted | clear; tinted), `color` (#2456e8), `size` (sm | md | lg), `sweep`, `from`
- * (top | bottom | left | right | center), `palette` (kit | green | ocean | sunset | candy | mono), `duration` (the demo
- * work in ms when there is no `action`; 1400), `fail` (the demo work fails), `disabled`, `haptics`.
+ * result), `icon` (a name or a child `<svg slot="icon">`; the arrow), `material` (clear | tinted; clear), `size`
+ * (sm | md | lg), `tint` (0–1), `sweep`, `from` (top | bottom | left | right | center), `colors` (four hex colours,
+ * comma separated), `duration` (the demo work in ms when there is no `action`; 1400), `fail` (the demo work fails),
+ * `disabled`. Classes on the element go on the glass host.
  * Events: `usa:action` (the work starts), `usa:success`, `usa:error` ({ error }), `usa:reset`.
  * Property `action` (returns a Promise). Methods `run()`, `reset()`. Property `state` (idle | pending | success | error).
  */
@@ -5522,6 +5526,359 @@ interface UsaGlassActionButtonElement extends UsaElement {
     reset(): void;
 }
 declare function defineGlassActionButton(tag?: string): CustomElementConstructor | undefined;
+
+type WaveType = 'vertical' | 'horizontal' | 'center';
+type RGB = [number, number, number];
+interface Palette {
+    colors: RGB[];
+    /** The fringe riding ahead of the front. */
+    ahead: RGB;
+    /** The fringe trailing behind it. */
+    behind: RGB;
+}
+interface WaveStyle {
+    type: WaveType;
+    anticipation: number;
+    travel: number;
+    launchGap: number;
+    linger: number;
+    rimFade: number;
+    returnSpeed: number;
+    /** The front's travel curve, as CSS cubic-bezier(easeX1, easeY1, easeX2,
+        easeY2). Left out, it is (0.22, 1, 0.36, 1). */
+    easeX1?: number;
+    easeY1?: number;
+    easeX2?: number;
+    easeY2?: number;
+    pull: number;
+    inhale: number;
+    gatherGlow: number;
+    gatherDots: number;
+    amplitude: number;
+    lensWidth: number;
+    aberration: number;
+    swell: number;
+    blur: number;
+    blurAhead: number;
+    blurBehind: number;
+    lead: number;
+    tail: number;
+    strength: number;
+    rimWidth: number;
+    rimUnevenness: number;
+    rimStrength: number;
+    rimSoftness: number;
+    cornerRadius: number;
+    rimPulse: number;
+    hairlineWidth: number;
+    hairlineOpacity: number;
+    hairlineWhite: number;
+    hairlineLinger: number;
+    hairlineFade: number;
+    orientation: number;
+    particleCount: number;
+    particleSize: number;
+    particleReach: number;
+    particleFlight: number;
+    particleGap: number;
+    particleLife: number;
+    particleSpread: number;
+    palette: Palette;
+}
+
+/**
+ * The turn. Times in ms: `gather` is how long the page takes to lean in while the work runs (and
+ * the least the work is given), `snap` how long the rest of the way takes once it is done (the
+ * whole way: less from where the lean already is), `release` how long the page takes to let go
+ * (the old page, that is: what is left of the lean goes with it once the band has crossed),
+ * `run` how long the band travels, `ramp` how long it takes to come up to strength. `hold` is how
+ * far in the page leans while it waits and `strike` how far in the blow takes it once the work is
+ * done (1 is as far as a slide pulls the page at most; up to 2 is further in), `sink` how far what
+ * was pressed goes in with the page once its sweep has begun (0: it is left as it is, the page
+ * leaning in around it; 1: it shrinks towards the point as the page beside it does; a slide's pull
+ * before the sweep is never touched), `beat` how long the blow waits once the work is done (ms; 0:
+ * it lands at once): what was pressed shows its success in that time, its swell and its light, and
+ * the blow lands as the light fades (the page takes that much longer to lean in, so it never stands
+ * still), and `peek` how far
+ * along its travel the band waits. The blow lands as the band leaves: a crest runs out of the
+ * slide through the old page, `ripple` strong (0: none; 1: a toast's own) and `rippleRun` ms to
+ * the end of the lean's field. The band: `tight` is how narrow it is (higher is narrower), `curve` how far its ends
+ * trail its middle (a share of the screen's height), `alpha` its strength at the crest,
+ * `brightness` its colour on a light page and `dim` on a dark one, `swell` the highlights on the
+ * crest. `palette` is a + b × cos(2π(c × t + d)), a triplet each. `from` is where the band comes
+ * from: a side of the screen, or `center`, a ring that opens from the place that was pressed.
+ * `colors` is four colours of your own (hex) in place of the palette; `null` keeps the palette. A
+ * band given colours is a front with a wake (`wake`), and reads them from the back of the wake to
+ * its front: deep, vivid, light, pale. `edge` is how far in from the edges of the screen the band leaves its colour
+ * where it has passed (CSS px; 0: it leaves none). `tones` is how far the colours run across the
+ * band's own width and along it (round a ring), so that it shows several of them at once
+ * (0: the band is the colour of where it is on the screen, as glimm's is). `soft` is how wide the
+ * old page runs into the new one under a band from a side, in half-widths of the band either side
+ * of its crest (0: the old page is cut along the crest; glimm's own dissolve is 1.2), and `dusk`
+ * how much the rest of the page darkens while it leans in, least at the point (0 to 1; glimm's is
+ * 0.09). `wake` turns a band with `colors`
+ * into a front with a wake, and is how long the wake is (CSS px; 0: that band is a crest too, as
+ * above, its four colours run into one another); the palette's band is a crest whatever it is.
+ * `line` is how thick the pale line at the front is (CSS px) and `dots` how many specks of
+ * light the wake carries (0 to 1). With a wake, `tones` is how uneven its length is, and `linger`
+ * how long the colour stays on an edge: until the front is that many screens past it.
+ * While the slide is pulled (`pullPage`): `drag` is how far in the page has leaned by the end of
+ * the track (0 to 1; 0: it waits for the slide to end), `dragCurve` how the lean follows the thumb
+ * (1: with it, higher: late, lower: early) and `dragHaze` how soft the ring around the point is
+ * by then (0 to 1). `warm` is how long after `pullPage` is called what the lean and the sweep make
+ * the first time is made ahead (ms; 0: as they are first needed, in the middle of the first pull).
+ * `look` is what crosses the screen once the page has been struck: `wave`. (`band` is the band
+ * that plays where there is no WebGL2, which all of the numbers above about a band belong to; it
+ * is not offered as a look, and is kept only for a turn that is drawn as glimm's own, such as a
+ * theme switch.) `wave` is the wave's own numbers, over the defaults of
+ * its type (a ring for `center`, a front for a side; see glass-wave-model.ts), and `letGo` how long
+ * the page takes to let go of its lean as the wave leaves (ms).
+ */
+type SweepFrom$1 = 'top' | 'bottom' | 'left' | 'right' | 'center';
+/** What crosses the screen once the page has been struck: the wave. `band` is the band that plays where there is no WebGL2, not a look to choose. */
+type SweepLook = 'wave' | 'band';
+/** Any of the wave's own numbers (`glass-wave-model.ts`), over the defaults of its type. Lengths are in points: they grow with the screen. */
+type SweepWave = Partial<Omit<WaveStyle, 'type' | 'palette' | 'cornerRadius'>>;
+declare const SWEEP: {
+    look: SweepLook;
+    wave: SweepWave;
+    letGo: number;
+    from: SweepFrom$1;
+    colors: readonly string[] | null;
+    edge: number;
+    tones: number;
+    soft: number;
+    dusk: number;
+    wake: number;
+    line: number;
+    dots: number;
+    linger: number;
+    drag: number;
+    dragCurve: number;
+    dragHaze: number;
+    warm: number;
+    gather: number;
+    hold: number;
+    strike: number;
+    sink: number;
+    beat: number;
+    snap: number;
+    ripple: number;
+    rippleRun: number;
+    release: number;
+    run: number;
+    ramp: number;
+    peek: number;
+    tight: number;
+    curve: number;
+    alpha: number;
+    brightness: number;
+    dim: number;
+    swell: number;
+    palette: {
+        a: number[];
+        b: number[];
+        c: number[];
+        d: number[];
+    };
+};
+type SweepOptions = {
+    /** What the page leans in towards: a point of the viewport, CSS px. */
+    at: {
+        x: number;
+        y: number;
+    };
+    /** The element that was pressed: it is left as it is while the page leans in around it. */
+    keep?: Element;
+    /**
+     * What a ring (`from: 'center'`) comes out from under: the band is drawn around it, not over
+     * it, and it stays in front until the ring has left it behind. Default: `keep`. `null`: nothing
+     * is kept clear of the ring, and it crosses what was pressed as it crosses the page. That is for
+     * glass the page shows through: kept clear, it would be a hole of the page's colour in the band.
+     */
+    under?: Element | null;
+    /** How far the lean reaches, as `leanPage` takes it (CSS px; default: the shorter side of the screen). */
+    span?: number;
+    /** A line of the viewport the lean does not reach above (CSS px from its top), as `leanPage` takes it: what runs by itself up there is left alone. */
+    above?: number;
+    /** Where the band comes from: a side of the screen, or `center`, a ring that opens from `at`. Default: `SWEEP.from`. */
+    from?: SweepFrom$1;
+    /**
+     * Four colours of your own (hex), from the back of the band's wake to its front (deep, vivid,
+     * light, pale); `null` is the kit's palette. Default: `SWEEP.colors`.
+     */
+    colors?: readonly string[] | null;
+    /**
+   * Numbers of `SWEEP` for this turn alone: a turn that is not the app's usual one (a quick one,
+   * a palette of its own) without touching `SWEEP`. `from` and `colors` above win over it.
+   */
+    tune?: Partial<typeof SWEEP>;
+    /**
+     * What the page waits on. It leans in for as long as this takes (`SWEEP.gather` ms at the
+     * least, so that the lean is seen however soon the work is done), and the band leaves when it settles.
+     */
+    work: Promise<unknown>;
+    /** Turns the page. It runs inside the view transition, so what it returns is waited for (200 ms at most). */
+    change: () => unknown;
+};
+/**
+ * Turns the page behind a band. `false` when nothing plays (reduced motion, no WebGL, no view
+ * transitions, a hidden page, or a sweep already on the screen): `change` is not called then.
+ */
+declare function sweepPage({ at: point, keep, under, span, above, tune, work, change, ...own }: SweepOptions): boolean;
+/**
+ * What a sweep from a control is given: the point the page leans in towards, what is left as it
+ * is, and how far the lean reaches. The page leans in towards where the band comes from, so that
+ * the bend and the light are one thing: for a band from a side, the place on that side of the
+ * screen in line with the control (the band's middle, the first of it to come, is in line with it
+ * too); for a ring, the control's middle, or the far end of a slide's track, where the slide
+ * ended. A ring comes out from under the control itself, or from under a slide's thumb: its track
+ * has drawn in around the thumb by then, and a band kept clear of where the track was would show
+ * its shape. What is left as it is, is the control, or the box around it marked
+ * `data-sweep-keep`: glass reaches past its host (a held thumb's shadow falls under the track),
+ * and the picture of the page, which lies over everything, would cut it off at the host's edge.
+ * The lean stays under anything above the control that is marked `data-sweep-above` (a band from
+ * the top is leaned towards from under it, and a ring's reach stops short of it): what runs by
+ * itself up there (a marquee) would stand still in a picture, and have it taken again and again.
+ * `from` is where the band will come from, when it is not `SWEEP.from`.
+ */
+declare function sweepFrom(control: Element, from?: SweepFrom$1): Pick<SweepOptions, 'at' | 'keep' | 'under' | 'span' | 'above' | 'from'>;
+
+/**
+ * Liquid Glass UI's page sweep (MIT, github.com/bilalgursen/liquid-glass): a band of colour that turns the whole page.
+ * While the work runs the page leans in towards the button; when it is done the new page is uncovered behind the band,
+ * which bends and blurs the page as it passes and leaves its colour on the edges. It comes from a side of the screen, or
+ * opens as a ring from under the button (`from="center"`). Where nothing can play (reduced motion, no WebGL, no view
+ * transitions) the page just turns.
+ *
+ * With no label it shows the docs' first demo: a payment (`Pay now`, a GlassActionButton with `sweep`) that turns green
+ * and opens a green ring over the screen. `demo="options"` is the docs' second: choose where the band comes from and
+ * its four colours, then play it, with the call as it stands written under it.
+ *
+ * Attributes: `label` (a plain glass button that plays the sweep), `from` (top | bottom | left | right | center),
+ * `palette` (kit | green | ocean | sunset | candy | mono), `colors` (four hex colours, back to front, comma separated),
+ * `duration` (the work in ms when there is no `work`; 300), `icon` (a Hugeicons name), `size` (sm | md | lg | xl),
+ * `material` (clear | tinted), `disabled`, `demo` (pay | options). Events: `usa:sweep` ({ waved }) when it starts,
+ * `usa:change` ({ waved }) when the page should change. Property `work` (a function returning the Promise to wait on).
+ * Method `sweep()`.
+ */
+interface UsaGlassSweepElement extends UsaElement {
+    work: (() => Promise<unknown>) | null;
+    sweep(): boolean;
+}
+declare function defineGlassSweep(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A segmented control whose selection slides as a liquid glass lens: Liquid Glass UI's GlassTabs (MIT,
+ * github.com/bilalgursen/liquid-glass). When the selection changes the lens leaves the old pill, swells into clear glass
+ * that bends and magnifies the options it passes, then settles into the flat pill again. Press and hold opens the glass
+ * where the press lands; drag it and let go to select. It is a radio group: one tab stop, arrows move the selection.
+ *
+ * Attributes: `options` (`value:Label|…`; or `<option value="…" data-icon="…">Label</option>` children), `icons`
+ * (icon names, `|`-separated, in option order), `value`, `size` (sm | md | lg), `orientation` (horizontal | vertical),
+ * `label` (the group's accessible name), `name` (submits with a form), `highlight` (classes of the selected pill, its
+ * colour is the lens colour; `bg-white dark:bg-neutral-700`), `disabled`. Classes on the element go on the group.
+ * Events: `usa:change` ({ value, index }). Property `value`.
+ */
+interface UsaGlassTabsElement extends UsaElement {
+    value: string;
+}
+declare function defineGlassTabs(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A small tinted glass drop with its word flowing through it: Liquid Glass UI's GlassBadge (MIT,
+ * github.com/bilalgursen/liquid-glass). The text is drawn beneath the glass, so the rim bends each letter as it passes,
+ * and what sits behind the badge shows through, softly blurred. Hovering the badge's positioned parent (a card it sits
+ * on) speeds the flow up. Reduced motion: still, centred text. Without WebGL2 a CSS marquee runs instead.
+ *
+ * Attributes: `text` (else the element's text; one short word reads best), `dot-color` (the dot between repeats;
+ * the text colour), `speed` (loops per second; 0.4), `tint` (0–1; 0.82), `color` (the badge's colour; #3291FF), `ink`
+ * (text colour). Classes on the element go on the badge, as `className` does in the original (`absolute -top-2
+ * -right-2`, `w-20`, `bg-emerald-500` …).
+ */
+type UsaGlassBadgeElement = UsaElement;
+declare function defineGlassBadge(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Liquid Glass UI's GlassSlideToConfirm (MIT, github.com/bilalgursen/liquid-glass): a slide-to-confirm track whose
+ * thumb is a liquid glass lens. Drag the thumb to the end to run one deliberate action; let go early and it springs
+ * back. While held the glass clears, bends the fill and the label it passes, stretches with its speed, and the track
+ * swells around it like a membrane; the fill trails it on a bridge that thins as they pull apart. At the end the track
+ * draws in to a ring around the thumb with a spinner, then the glass takes the fill's colour and the chevron bends into
+ * a check. It is a slider: arrows move a tenth, Home returns, End confirms, holding Space or Enter glides it there.
+ *
+ * Attributes: `label` (else the text), `pending-label`, `success-label`, `error-label`, `threshold` (0.5–1; 0.9),
+ * `reset-after` (ms; 0 stays confirmed), `hint` (`false`: no nudge), `shimmer` (`false`: plain label), `icon` (a
+ * Hugeicons name, or a child with `slot="icon"`), `size` (sm | md | lg | xl), `fill` (`false`: a bare track), `color`
+ * (the fill's colour), `mirror` (the held thumb's rim mirrors the page around it), `duration` (demo work in ms when
+ * there is no `action`; 1400), `fail`, `disabled`, `demo` (compact | alarm: the docs demos; with no label the compact
+ * one). Events: `usa:confirm` (the work starts), `usa:success`, `usa:error` ({ error }), `usa:reset`. Property
+ * `action`; method `reset()`.
+ */
+interface UsaGlassSlideConfirmElement extends UsaElement {
+    action: (() => unknown) | null;
+    reset(): void;
+}
+declare function defineGlassSlideConfirm(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A card made of liquid glass: Liquid Glass UI's GlassCard (MIT, github.com/bilalgursen/liquid-glass). Your content
+ * sits on it; its face frosts and tints whatever lies behind the card, so the text stays readable, and its rim pulls the
+ * backdrop towards the centre. It stays still under the pointer: a card holds content, it is not a button.
+ *
+ * Attributes: `material` (clear | tinted; clear), `tint` (clear glass cover 0–1; 0.85 light, 0.62 dark), `blur` (frost
+ * in px; 3), `live` (repaint the backdrop every frame, for something that moves behind the card), `color` (tinted
+ * glass colour), `radius` (px; 28), `padding` (px). Classes on the element go on the card, as `className` does in the
+ * original (`w-64 p-5`, `rounded-3xl` …).
+ */
+type UsaGlassCardElement = UsaElement;
+declare function defineGlassCard(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass slider: Liquid Glass UI's RangeSlider (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * At rest the thumb is a flat white pill; held, it turns into a clear glass lens that swells, bends and magnifies the
+ * track beneath it, and stretches with the speed it is dragged at. Click the track to jump; arrow keys, Page Up / Down.
+ *
+ * Attributes: `label` (Volume), `value` (50), `min` (0), `max` (100), `step` (1), `size` (sm 8 · md 12 · lg 18 · xl 26
+ * px track), `color` (fill: hex, rgb() or a name; the kit's blue), `start-icon` / `end-icon` (sun, moon, plus, minus,
+ * check, close, search, arrow-right, chevron-down, settings, bell, volume, sparkle), `show-value` (`false` hides it),
+ * `theme` (light | dark), `name` (submits the value), `rest-frost` (1 = white pill, 0 = clear glass at rest),
+ * `lens-scale` (0.57–1), `refraction` (37), `dispersion` (0.12), `magnification` (0). Classes go on the slider's box.
+ * Events: `usa:input` ({ value }) while moving, `usa:change` ({ value }). Property `value`.
+ */
+interface UsaGlassSliderElement extends UsaElement {
+    value: number;
+}
+declare function defineGlassSlider(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass switch: Liquid Glass UI's Switch (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * The knob is a white pill on an iOS-proportioned track; as it crosses the track (and while it is held) it swells into
+ * a clear glass lens that bends the fill beneath it, then settles with a small overshoot. Drag it, flick it, or tap.
+ *
+ * Attributes: `checked`, `label` (else the text; `Notifications`), `description`, `size` (sm 22 · md 28 · lg 36 px),
+ * `color` (on colour: hex, rgb() or a name; the kit's blue), `label-side` (left | right), `theme` (light | dark; else the
+ * page), `name` (submits while on), `lens-scale` (1.55), `refraction` (26), `knob-bounce` (0.3), `disabled`.
+ * Event `usa:change` ({ checked }). Property `checked`.
+ */
+interface UsaGlassSwitchElement extends UsaElement {
+    checked: boolean;
+}
+declare function defineGlassSwitch(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass checkbox: Liquid Glass UI's Checkbox (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * A glass cap sits over a recessed box; ticked, the box fills with colour and the check draws itself in beneath the
+ * glass, which bends it. The cap swells while pressed. `shape="circle"` makes a round one.
+ *
+ * Attributes: `checked`, `label` (else the text; `Remember this device`), `description`, `shape` (rounded | circle),
+ * `size` (sm 18 · md 22 · lg 28 px), `color` (hex, rgb() or a name; the kit's blue), `theme` (light | dark), `name`
+ * (submits while checked), `swell` (1.18), `disabled`. Event `usa:change` ({ checked }). Property `checked`.
+ */
+interface UsaGlassCheckboxElement extends UsaElement {
+    checked: boolean;
+}
+declare function defineGlassCheckbox(tag?: string): CustomElementConstructor | undefined;
 
 interface GlassOption {
     value: string;
@@ -5605,167 +5962,15 @@ declare function sweepColors(palette: string | null | undefined, colors: string 
  */
 declare function sweepPolygon(from: SweepFrom, t: number, w: number, h: number, cx?: number, cy?: number, points?: number): string;
 
-interface SweepOptions {
-    /** What the page waits on; when it rejects the page is released and nothing turns. */
-    work: Promise<unknown>;
-    /** Changes the page; runs inside the view transition. */
-    change: () => unknown;
-    from?: SweepFrom;
-    /** Four colours, back to front (deep, vivid, light, pale). */
-    colors?: string[] | null;
-    /** A named palette when `colors` is not given: kit · green · ocean · sunset · candy · mono. */
-    palette?: string;
-    /** Where the lean and a `center` ring start (viewport px). */
-    at?: {
-        x: number;
-        y: number;
-    };
-    /** An element that stays above the wave (the pressed control). */
-    keep?: Element | null;
-    /** Wave length in ms (default 1100). */
-    duration?: number;
-}
-/** `{ at, keep, from }` for a pressed control: the lean and the ring start under it. */
-declare function sweepFrom(control: Element, from?: SweepFrom): {
-    at: {
-        x: number;
-        y: number;
-    };
-    keep: Element;
-    from: SweepFrom;
-};
 /**
- * Turn the page behind a wave of colour. While `work` runs the page leans in toward `at`; when it settles `change()`
- * runs inside a view transition and the new page is uncovered behind a travelling wave front that throws light and
- * particles ahead of it, in four colours from deep to pale. Returns `false` (and does not call `change`) when nothing can
- * play: reduced motion, no view transitions, a hidden page, or another sweep on screen — then change the page yourself
- * (`work.then(change)`). A press, a key or a scroll ends the turn at once.
- */
-declare function sweepPage(o: SweepOptions): boolean;
-/**
- * A glass button that turns the page behind a wave (`sweepPage()`): press it and the page leans in for `duration` ms,
- * then `usa:change` fires inside the view transition (change the page there) and the wave uncovers the result. Without
- * view transitions or under reduced motion `usa:change` still fires, with no wave.
+ * A select whose list is one body of liquid glass with its field: Liquid Glass UI's GlassSelect (MIT,
+ * github.com/bilalgursen/liquid-glass). Opening it, the list swells out of the whole field, holds on by a neck that thins
+ * and snaps, and closing plays the same motion backwards. Arrows move, typing jumps, Enter picks, Escape closes.
  *
- * Attributes: `label` (else the text), `from` (top | bottom | left | right | center | button — a ring from the control),
- * `palette` (kit | green | ocean | sunset | candy | mono), `colors` (four colours, back to front), `duration` (lean time
- * in ms; 600), `icon`, `size` (sm | md | lg | xl), `material` (clear | tinted), `color`, `disabled`.
- * Events: `usa:sweep` ({ waved }) when it starts, `usa:change` ({ waved }) when the page should change. Property
- * `work` (a function returning the Promise to wait on, instead of `duration`). Method `sweep()`.
- */
-interface UsaGlassSweepElement extends UsaElement {
-    work: (() => Promise<unknown>) | null;
-    sweep(): boolean;
-}
-declare function defineGlassSweep(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A segmented control whose selection travels as a glass lens. Between two segments the lens is clear and a little
- * larger, bending the labels it passes over; when it lands it settles into a solid pill. Press and hold anywhere on the
- * control and the lens opens where the press lands and follows the finger; let go to pick the nearest segment. It is a
- * radio group: arrows move the selection (Up / Down when vertical), Home / End jump to the ends.
- *
- * Attributes: `options` (`value:Label|…`; or `<option value="…" data-icon="…">Label</option>` children), `icons`
- * (glass icon names, `|`-separated, in option order), `value`, `size` (sm 28 · md 36 · lg 48 px), `orientation`
- * (horizontal | vertical), `label` (the group's accessible name), `name` (a hidden input for forms), `disabled`.
- * Events: `usa:change` ({ value, index }). Property `value`.
- */
-interface UsaGlassTabsElement extends UsaElement {
-    value: string;
-}
-declare function defineGlassTabs(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A small glass badge with its word flowing through it: the text runs in a loop under a lens, and the rim bends each
- * letter as it enters and leaves. Hovering the badge's parent (a card it sits on) speeds the flow up. Screen readers hear
- * the word once; under reduced motion it stands still in the middle.
- *
- * Attributes: `text` (else the element's text; one short word reads best), `dot-color` (the dot between repeats;
- * currentColor), `speed` (loops per second; 0.4), `tint` (glass whiteness 0–1; 0.82), `color` (text colour), `width`
- * (px; 64).
- */
-type UsaGlassBadgeElement = UsaElement;
-declare function defineGlassBadge(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * Slide to confirm, in glass. Drag the glass thumb to the end of the track: let go early and it springs back, reach the
- * threshold and it confirms — a spinner while the work runs, then a check and the success label. The track fills behind
- * the thumb, the label shimmers, and at rest the thumb nudges once per breath (5.5 s) as a hint. `mirror` slides from
- * the right. It is a slider: arrows move a tenth, Page keys a quarter, Home resets, End confirms, and holding Space or
- * Enter glides the thumb to the end.
- *
- * Attributes: `label` (else the text), `pending-label`, `success-label`, `error-label`, `threshold` (0.5–1; 0.9),
- * `reset-after` (ms; 0), `hint` (`false` turns the nudge off), `shimmer` (`false` turns it off), `icon` (arrow), `size`
- * (sm 40 · md 48 · lg 56 · xl 96 px), `fill` (`false`: no fill), `color` (fill colour; #2456e8), `mirror`, `duration`
- * (demo work in ms when there is no `action`; 900), `fail`, `disabled`, `haptics`.
- * Events: `usa:input` ({ progress }), `usa:confirm` (the work starts), `usa:success`, `usa:error` ({ error }), `usa:reset`.
- * Property `action`; methods `confirm()`, `reset()`.
- */
-interface UsaGlassSlideConfirmElement extends UsaElement {
-    action: (() => unknown) | null;
-    confirm(): Promise<boolean>;
-    reset(): void;
-}
-declare function defineGlassSlideConfirm(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A glass card: whatever you put inside sits on a pane of glass that bends what is behind it, with a light that
- * follows the pointer across the rim. `material` is `clear` (refracts; the default), `frosted` (more blur) or `tinted`
- * (a coloured pane, `color`). `tint` is how much white the pane holds (0–1; 0.62), `blur` the frost in px (3), `radius`
- * the corner (28), `padding` the inset (20), `strength` how far the rim bends (0–40; 18).
- */
-type UsaGlassCardElement = UsaElement;
-declare function defineGlassCard(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A glass slider. The track fills in one colour; the thumb is a small glass pill that, while you hold it, opens into a
- * lens that magnifies the fill under it, and drags past an end stretch it a little. Icons at either end (`start-icon`,
- * `end-icon`, e.g. moon and sun) can be pressed to step down or up.
- *
- * Attributes: `label`, `value` (40), `min` (0), `max` (100), `step` (1), `size` (sm 8 · md 12 · lg 18 · xl 26 px track),
- * `color` (#2456e8), `start-icon`, `end-icon`, `show-value`, `name` (a hidden input for forms), `disabled`, `haptics`.
- * Events: `usa:input` ({ value }) while moving, `usa:change` ({ value }) when let go. Property `value`.
- */
-interface UsaGlassSliderElement extends UsaElement {
-    value: number;
-}
-declare function defineGlassSlider(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A glass switch. The knob is a glass bead: as it crosses the track it swells into a lens (1.55×) that bends the fill
- * beneath it, then settles at the far end with a small overshoot. Drag it, or press anywhere on the row.
- *
- * Attributes: `checked`, `label` (else the text), `description`, `size` (sm 22 · md 28 · lg 36 px), `color` (on colour;
- * #34c759), `name` / `value` (a hidden checkbox for forms), `disabled`, `haptics`. Event `usa:change` ({ checked }).
- * Property `checked`.
- */
-interface UsaGlassSwitchElement extends UsaElement {
-    checked: boolean;
-}
-declare function defineGlassSwitch(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A glass checkbox. The box is a glass cap; when ticked it swells (1.18×) and fills with colour while the check draws
- * itself in, then settles. `shape="circle"` makes a round one (for lists of choices). `indeterminate` shows a bar.
- *
- * Attributes: `checked`, `indeterminate`, `label` (else the text), `description`, `shape` (rounded | circle), `size`
- * (sm 18 · md 22 · lg 28 px), `color` (#2456e8), `name` / `value`, `disabled`, `haptics`. Event `usa:change`
- * ({ checked }). Property `checked`.
- */
-interface UsaGlassCheckboxElement extends UsaElement {
-    checked: boolean;
-}
-declare function defineGlassCheckbox(tag?: string): CustomElementConstructor | undefined;
-
-/**
- * A glass select. The field is a glass pill; opening it, a drop of glass stretches out of the field on a thin neck,
- * pinches off and swells into the list (the neck is the hand-off). Arrows move, typing jumps, Enter picks, Escape
- * closes; on the closed field, arrows and letters change the choice in place.
- *
- * Options: `<option value="express" data-description="Tomorrow">Express</option>` children (`disabled` greys one out),
- * or `options="standard:Standard|express:Express|!pickup:Pickup"`. Attributes: `label`, `placeholder`, `value`, `name`,
- * `size` (sm 40 · md 48 · lg 56 px), `side` (bottom | top), `width` (CSS length; 16rem), `tempo`, `disabled`.
- * Event `usa:change` ({ value, label }). Property `value`.
+ * Options: `<option value="express">Express</option>` children (`disabled` greys one out), or
+ * `options="standard:Standard|express:Express|!pickup:Pickup"`. Attributes: `label`, `placeholder`, `value`, `name`
+ * (submits with a form), `width` (CSS length; 16rem), `tempo` (default | quick), `disabled`. Classes on the element go
+ * on its root. Event `usa:change` ({ value, label }); `usa:open`, `usa:close`. Property `value`; `open()`, `close()`.
  */
 interface UsaGlassSelectElement extends UsaElement {
     value: string;
@@ -5775,26 +5980,40 @@ interface UsaGlassSelectElement extends UsaElement {
 declare function defineGlassSelect(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass button group: one pane of glass holding several buttons, like a toolbar or a map's zoom control. Buttons are
- * plain `<button>` children with `data-icon`; `<hr>` draws a thin divider. With `reveal`, the buttons show only their
- * icons and a button's label slides out of the glass when it is hovered or focused (320 ms). `data-menu="#id"` on a
- * button opens a glass menu (with `trigger="none"`) from that button. Arrow keys move between the buttons.
+ * Liquid Glass UI's GlassButtonGroup (MIT, github.com/bilalgursen/liquid-glass): related actions in one body of liquid
+ * glass. The buttons share a single lens: point at any of them and the whole body swells, press one and it grows.
+ * Groups in a group keep some actions together and some apart. An icon with `data-reveal` shows its word beside it under
+ * the pointer or the keyboard's focus, and the body grows with it. One tab stop for the whole toolbar; the arrow keys,
+ * Home and End move between its items.
  *
- * Attributes: `label` (the toolbar's name), `orientation` (horizontal | vertical), `size` (sm | md | lg), `material`
- * (clear | frosted | tinted), `reveal`, `color`. Event `usa:select` ({ value, label }); the original buttons' own
- * click handlers still run.
+ * With no children it shows the docs' first demo (a message's actions over the fine grid, with a menu under the three
+ * dots); `demo="split"` and `demo="vertical"` show the other two (a split button, text and the three sizes; a map's zoom
+ * control).
+ *
+ * Children: `<button>` items (`data-icon` a Hugeicons name, `data-reveal` the word that comes in beside the icon,
+ * `aria-label`, `disabled`, `value`, `data-menu="#id"` opens that glass menu), `<hr>` separators, `<span>` text that is
+ * not a button, and `<div>` inner groups (`data-material`, `class` for their colour, e.g. `bg-blue-600 text-white`). A
+ * `<menu>` in an inner group makes it a GlassMenu: its button with `data-menu` (no value) opens it and the list swells
+ * out of the group's body; the menu's children are written as in `<usa-glass-menu>`.
+ *
+ * Attributes: `label`, `orientation` (horizontal | vertical), `size` (sm | md | lg), `material` (tinted | clear),
+ * `color` (a CSS colour for tinted glass), `disabled`, `loop` (`false`: the arrow keys stop at the ends), `demo`
+ * (basic | split | vertical). Event `usa:select` ({ value, label }); the original buttons' own click handlers still run.
  */
 type UsaGlassButtonGroupElement = UsaElement;
 declare function defineGlassButtonGroup(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass dropdown menu. The button itself becomes the menu: the glass grows out of the button's own shape — over it
- * (`over="center"`, the default) or from the edge that faces the list (`over="edge"`) — rising from the bottom or
- * dropping from the top (`from`). Rows are the same plain markup as the glass menu: buttons with `data-icon`,
- * `data-shortcut`, `data-destructive`, `disabled`; check rows; `<hr>`; submenus.
+ * A glass dropdown menu: Liquid Glass UI's GlassDropdownMenu (MIT, github.com/bilalgursen/liquid-glass). Without `over`
+ * the list swells out of the whole button, a neck stretches between them and snaps, and the actions arrive one by one;
+ * with `over` the button itself unfolds into the list, over its centre (`over="center"`) or from its edge (`"edge"`),
+ * and its label comes back letter by letter when it folds up again. Rows are the same plain markup as the glass menu
+ * (see `fillMenu`).
  *
- * Attributes: `label` (Options), `icon`, `over` (center | edge), `from` (bottom | top), `offset` (12), `size`,
- * `material`, `tempo`. Event `usa:select` ({ value, label }).
+ * Attributes: `label` (Options), `icon` (before the label), `chevron` (a chevron after it), `over` (center | edge),
+ * `from` (top | bottom: the way the unfolding list comes in), `align` (start | center | end; center), `offset`,
+ * `tempo` (default | quick). Classes on the element go on the button. Event `usa:select` ({ value, label, checked?,
+ * group? }); `usa:open`, `usa:close`. Method `close()`.
  */
 interface UsaGlassDropdownElement extends UsaElement {
     close(): void;
@@ -5802,14 +6021,18 @@ interface UsaGlassDropdownElement extends UsaElement {
 declare function defineGlassDropdown(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass popover. The button's letters drift out and its glass grows, in place, into a pane that holds your content
- * (rising from the button with `from="bottom"`, dropping with `from="top"`). Anything inside with `data-close` closes it
- * (its `value` comes with the event); a close button sits in the corner (`close="quiet"`, `"solid"` or `"none"`).
- * Escape, a press outside or Tab away close it too, and it shrinks back into the button.
+ * A glass popover: Liquid Glass UI's GlassPopover (MIT, github.com/bilalgursen/liquid-glass). The button lets go of
+ * its label and its glass grows, right where it is, into a small card (around the button, or from its edge with
+ * `over="edge"`), thrown a little way by its own weight and coming up into place (`from="top"`: down from above). Closing,
+ * the content fades first, the card slides back into the button and the label comes back letter by letter. Escape, a
+ * press outside or focus leaving close it too.
  *
- * Attributes: `label` (the button's text), `icon`, `heading`, `from` (bottom | top), `close` (quiet | solid | none),
- * `width` (CSS length; 18rem), `size`, `material`, `tempo`. Events `usa:open`, `usa:close` ({ reason, value }).
- * Methods `show()`, `hide()`.
+ * Content: `heading` (an `h2`), `description`, then the element's own children, then `options`
+ * (`1h:In an hour|tomorrow:Tomorrow morning`, icons from `icons`, `|`-separated) as buttons that close it. Anything
+ * inside with `data-close` closes it too (its `value` comes with the event). Attributes: `label` (the button's text),
+ * `icon`, `from` (bottom | top), `over` (center | edge), `variant` (quiet | solid: the option buttons), `show-choice`
+ * (the button then reads the option picked), `width` (CSS length; 18rem), `tempo` (default | quick). Classes on the
+ * element go on the button. Events `usa:open`, `usa:close` ({ reason, value }). Methods `show()`, `hide()`.
  */
 interface UsaGlassPopoverElement extends UsaElement {
     show(): void;
@@ -5817,106 +6040,86 @@ interface UsaGlassPopoverElement extends UsaElement {
 }
 declare function defineGlassPopover(tag?: string): CustomElementConstructor | undefined;
 
-interface GlassOpts {
-    /** Displacement in px at the rim (default 18). */
-    strength?: number;
-    /** Width of the bent rim in px (default: 40 % of the short side, 6–36). */
-    bezel?: number;
-    /** Colour split at the rim, 0–0.4 (default 0.08). */
-    dispersion?: number;
-    /** Corner radius in px; default: the element's computed radius. */
-    radius?: number;
-}
-interface GlassHandle {
-    readonly refracts: boolean;
-    /** Re-read the size and radius now. */
-    refresh(): void;
-    set(opts: GlassOpts): void;
-    dispose(): void;
-}
-/**
- * Make `el` refracting glass. Its CSS (class `usa-lg-glass`) gives the frost, tint and rim; this adds the bend. The
- * filter follows the element's layout size (transforms do not rebuild it, so a spring that scales the glass is free).
- */
-declare function glassify(el: HTMLElement, opts?: GlassOpts): GlassHandle;
-type Tempo = 'default' | 'quick';
-/** The page-wide tempo of glass openings (a component's own `tempo` wins). */
-declare function setGlassTempo(t: Tempo): void;
-type PopMode = 'neck' | 'pour' | 'center' | 'edge';
-interface PopOpts {
-    trigger: HTMLElement;
-    panel: HTMLElement;
-    /** Where the motion starts from (default: the trigger). */
-    anchor?: () => HTMLElement;
-    mode: PopMode;
-    side?: Side;
-    align?: Align;
-    gap?: number;
-    tempo?: () => Tempo;
-    matchWidth?: boolean;
-    /** Close on an outside press / focus leaving (default true). */
-    light?: boolean;
-    /** Other elements that count as inside (a submenu). */
-    inside?: () => Element[];
-    onOpen?: () => void;
-    onClose?: (reason: string) => void;
-    /** Called while closing finishes (the panel is hidden). */
-    onHidden?: () => void;
-    durations?: [number, number];
-}
-interface Pop {
-    readonly isOpen: boolean;
-    open(): void;
-    close(reason?: string, focusBack?: boolean): void;
-    toggle(): void;
-    place(): void;
-    dispose(): void;
-}
-/**
- * A panel that grows out of its control. The panel is shown in the top layer where the browser has one (popover API),
- * else fixed; it is placed beside the control (flipping when there is no room) or over it (`center`).
- */
-declare function createPop(o: PopOpts): Pop;
-/** Stroke icons on a 24 grid (Motionary's own drawings). */
-declare const GLASS_ICONS: Record<string, string>;
+type MenuNode = {
+    kind: 'item';
+    label: (Node | string)[];
+    value?: string;
+    destructive?: boolean;
+    disabled?: boolean;
+    shortcut?: string;
+    shortcutText?: string;
+    href?: string;
+} | {
+    kind: 'checkbox';
+    label: (Node | string)[];
+    value?: string;
+    checked?: boolean;
+    disabled?: boolean;
+} | {
+    kind: 'radio';
+    name: string;
+    value?: string;
+    items: {
+        label: (Node | string)[];
+        value: string;
+        disabled?: boolean;
+    }[];
+} | {
+    kind: 'group';
+    label?: string;
+    children: MenuNode[];
+} | {
+    kind: 'label';
+    text: string;
+} | {
+    kind: 'separator';
+} | {
+    kind: 'sub';
+    label: (Node | string)[];
+    children: MenuNode[];
+};
 
-interface SubMenu {
-    item: HTMLElement;
-    panel: HTMLElement;
-}
 /**
  * Menu rows from plain markup: `<button>` (or `<a href>`) items with `value`, `data-icon`, `data-shortcut="Mod+S"`,
  * `data-destructive`, `disabled`; `<button data-check data-checked>` check items; a `<div data-radio="name">` of
- * buttons for one choice (`data-checked` marks it); `<p>` or `[data-label]` headings; `<hr>` lines; and
- * `<details><summary>Move to</summary>…</details>` for a submenu. Returns the submenus it made.
+ * buttons for one choice (`data-checked` marks it); `<p>` or `[data-label]` headings; `<hr>` lines;
+ * `<details><summary>Move to</summary>…</details>` for a submenu; and `<div data-group="Label">…</div>` for a labelled
+ * group.
  */
-declare function fillMenu(panel: HTMLElement, sources: Element[], id: string, depth?: number): SubMenu[];
+declare function fillMenu(sources: Element[]): MenuNode[];
 /**
- * A glass menu. The glass pours out of its button along the side you choose and the rows arrive one after another;
- * a row with a submenu pours a second pane beside it. Rows are plain markup (see `fillMenu`): actions, check rows,
+ * A glass menu: Liquid Glass UI's GlassMenu (MIT, github.com/bilalgursen/liquid-glass). The button's own glass grows
+ * into the menu wherever it lies (below, above or beside the button) and shrinks back into it when it closes; a row
+ * with a submenu opens a card of the same glass beside it. Rows are plain markup (see `fillMenu`): actions, check rows,
  * one-of-many groups, headings, lines, shortcuts and submenus. Keyboard: arrows, Home / End, type-ahead, → into a
  * submenu, ← back, Escape closes.
  *
- * Attributes: `label` (the button's text; More), `icon` (more), `icon-only`, `side` (bottom | top | left | right),
- * `align` (start | center | end; start), `offset` (8), `material` (clear | frosted | tinted for the button), `size`,
- * `trigger="none"` (no button of its own; open it with `openFrom(el)` — a glass button group does this), `tempo`.
- * Event `usa:select` ({ value, label, checked?, group? }); `usa:open`, `usa:close`. Methods `openFrom(el)`, `close()`.
+ * Attributes: `label` (the button's text; More), `icon` (more), `icon-only` (a round button with the icon alone),
+ * `side` (bottom | top | left | right), `align` (start | center | end; start), `offset` (8), `trigger="none"` (no
+ * button of its own; open it with `openFrom(el)` — a glass button group does this), `tempo` (default | quick).
+ * Classes on the element go on the button. Event `usa:select` ({ value, label, checked?, group? }); `usa:open`,
+ * `usa:close`. Methods `openFrom(el)`, `close()`.
  */
 interface UsaGlassMenuElement extends UsaElement {
-    openFrom(trigger: HTMLElement): void;
+    openFrom(trigger: HTMLElement, anchor?: HTMLElement): void;
     close(): void;
 }
 declare function defineGlassMenu(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * Glass search. A glass field with the rest of the best match written in faintly after what you type (Tab or → takes
- * it). Results grow out under the field, grouped by layer. Leave the field resting for a moment (`layers-after`, 2 s)
- * and up to four glass droplets fall out of it, one per layer — press one to search only that layer.
+ * Glass search: Liquid Glass UI's GlassSearch (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * A field that looks in several layers at once and opens into its results, one body of liquid glass throughout. Left
+ * empty under focus or the pointer for `layers-after` ms, its layers bud off its end as droplets (up to four, as many as
+ * leave room to type); typing melts them back in, the best match completes the text (Tab or → takes it) and the field
+ * grows down into the results on a heavy spring, the layers that answered lined up as chips. Press a droplet or a chip
+ * to look in that layer alone (Backspace in the empty field lets it go); Enter runs the highlighted result and the
+ * field empties. A placeholder too long for the field flows through it.
  *
  * Content: `<optgroup label="Apps" data-icon="grid"><option value="notes" data-description="…">Notes</option></optgroup>`
- * children (or bare `<option>`s). Attributes: `placeholder` (Search), `label`, `layers-after` (ms; 2000; 0 never),
- * `limit` (8), `width` (20rem), `name`. Events `usa:input` ({ query }), `usa:select` ({ value, label, layer }),
- * `usa:layer` ({ layer }). Property `value` (the text).
+ * children (or bare `<option>`s); none gives the kit's demo layers. Attributes: `placeholder` (Search), `label`,
+ * `layers-after` (ms; 2000), `limit` (50), `width` (CSS length; 20rem), `name`, `arrive`, `tempo` (default | quick),
+ * `empty` (No results). Events `usa:input` ({ query }), `usa:select` ({ value, label, layer }), `usa:layer`
+ * ({ layer }). Property `value` (the text).
  */
 interface UsaGlassSearchElement extends UsaElement {
     value: string;
@@ -5924,14 +6127,17 @@ interface UsaGlassSearchElement extends UsaElement {
 declare function defineGlassSearch(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass text field. A frosted field with an optional button joined to it (`button="Subscribe"`). Once there is text,
- * a small glass droplet to clear it appears at the end. Submitting checks the field: when it is not valid it gives a
- * short 2 px shake and a glass pill under it says what is wrong (`missing-message`, `invalid-message`), fading after
- * `hide-after` ms (2000; 0 keeps it).
+ * A glass text field: Liquid Glass UI's GlassInput and GlassInputError (MIT, github.com/bilalgursen/liquid-glass),
+ * drawn by its WebGL renderer. Clear glass with a frosted face; once there is text, a droplet of the same glass pulls
+ * off its end to clear it (`clearable="false"` leaves it out). Submitting a value that fails its check shakes the field
+ * (the label and message with it) and a red pill rises in under it, then goes up and out after `hide-after` ms. With
+ * `button`, a tinted glass button in Apple's system blue sits beside it (under it on a phone, moving down out of the
+ * pill's way), as in the kit's demo.
  *
  * Attributes: `label`, `placeholder`, `type` (text | email | url | tel | search | password | number), `value`, `name`,
- * `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `button`, `button-icon`, `missing-message`
- * (Fill this in.), `invalid-message` (Check this.), `hide-after`, `size` (sm | md | lg), `disabled`.
+ * `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `start-icon`, `clearable`, `button`, `done-label`
+ * (the button's text after a submit; Subscribed), `missing-message` (Fill this in.), `invalid-message` (Check this.),
+ * `hide-after` (2000; 0 keeps it), `size` (sm | md | lg), `disabled`. Classes on the element go on the glass.
  * Events `usa:input` ({ value }), `usa:submit` ({ value }), `usa:invalid` ({ value, message }). Property `value`;
  * method `check()` (validates and shows the pill; returns true when valid).
  */
@@ -5942,65 +6148,114 @@ interface UsaGlassInputElement extends UsaElement {
 declare function defineGlassInput(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass dialog. It grows out of the control that opened it — the button, or with `variant="inline"` a small glass
- * card that becomes the dialog — while the page behind dims (0.3) and blurs; closing it shrinks it back in 150 ms.
- * `variant="alert"` is for a question that needs an answer: it does not close on a press outside, and its first
- * action is the safe one. Buttons inside with `data-close` close it, and their `value` comes back.
+ * A glass dialog: Liquid Glass UI's GlassDialog (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * A pane of glass rises in the middle of the screen, a little past its size, then settles, while the page dims and
+ * waits behind it; closing lets it sink back, faster than it came. Laid out as Apple's alerts are: the title and the
+ * message lead, the answers are capsules side by side (three stack, the main one on top, Cancel at the bottom).
+ * `variant="alert"` makes it an alert dialog: a press outside does not close it and focus starts on Cancel.
+ * `variant="inline"` keeps it and its dim inside the positioned box around the element (an app preview).
  *
- * Attributes: `label` (the button's text, or the card's title with `inline`), `description` (the card's second line),
- * `icon`, `heading`, `text` (a line under the heading), `variant` (default | alert | inline), `shortcut` (e.g.
- * `Mod+K`: opens it from anywhere), `close` (`none`: no corner button), `width` (28rem), `size`, `material`, `tempo`.
- * Events `usa:open`, `usa:close` ({ value }). Methods `show()`, `hide(value?)`.
+ * Content: the element's children go in the pane between the message and the answers (a child with `data-close`
+ * closes it, reporting its `value`). Attributes: `label` (the button's text; Spring launch), `icon` (the button's;
+ * pencil), `heading` (Rename Board), `text` (the message), `dialog-icon` (an icon over the title), `field` (a field
+ * in the pane, named so; its text becomes the button's on Save), `actions` (`cancel:Cancel|save:Save`, Cancel first),
+ * `primary` (the value of the main answer; the last), `destructive` (the value of an answer in red words), `stack`,
+ * `variant` (default | alert | inline), `trigger` (none: no button), `shortcut` (`Mod+K` opens it from anywhere),
+ * `dim` (0.3), `width`. Events `usa:open`, `usa:close` ({ value }). Methods `show()`, `hide(value?)`; `ask()` resolves
+ * with the value it closed with.
  */
 interface UsaGlassDialogElement extends UsaElement {
     show(): void;
     hide(value?: string): void;
+    ask(): Promise<string | undefined>;
 }
 declare function defineGlassDialog(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass accordion, from plain `<details>` children (the `<summary>` is the heading; `open` starts one open; a
- * `data-icon` on the summary adds an icon). Three looks: `list` (one glass card with rows; the default), `tiles`
- * (each section its own glass tile, 10 px apart, 18 px corners) and `pills` (the headings are a row of glass pills;
- * pressing one grows it into a card underneath, up to 400 px wide, in 0.45 s). Opening springs a little past its height
- * and settles. Only one section is open at a time unless `multiple` (pills are always one at a time).
+ * Liquid Glass UI's GlassAccordion (MIT, github.com/bilalgursen/liquid-glass), from plain `<details>` children: the
+ * `<summary>` is the label, the rest the content, `open` starts it open, `data-value` names it.
  *
- * Attributes: `variant` (list | tiles | pills), `multiple`, `tempo`. Event `usa:toggle` ({ index, open }).
+ * Two looks. `pills` (the default): a column of glass pills, each as wide as its label; pressing one grows it into a
+ * card with its text while the others make room, the arrows beside the list step from card to card and the cross, or
+ * Escape, hands the card back to its pill. `tiles`: one block of tiles; the open tile steps away from the block, its
+ * corners round and its height springs open a little past its size while the answer clears from a blur.
+ *
+ * Attributes: `variant` (pills | tiles; `list` reads as tiles), `multiple`, `collapsible` ("false" keeps one open),
+ * `bounce` ("false" settles without going past), `tempo` (quick), `label` (the pills list's accessible name),
+ * `controls` ("false" leaves out the up, down and close buttons), `backdrop` (grid | none: the docs demo's grid
+ * behind it; grid by default). With no `<details>`, it shows the docs demo. Classes on the element go on the
+ * accordion. Event `usa:toggle` ({ index, open, value }).
  */
 type UsaGlassAccordionElement = UsaElement;
 declare function defineGlassAccordion(tag?: string): CustomElementConstructor | undefined;
 
-type GlassToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
-interface GlassToastOptions {
+type ToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
+type ToastContent = string | Node;
+type ToastDetails = {
+    reason: string;
+    event?: Event;
+    canceled: boolean;
+    cancel(): void;
+};
+type ToastOptions = {
     /** Give the same id again to update a toast in place. */
     id?: string;
-    type?: GlassToastType;
-    title?: string;
-    description?: string;
-    /** ms before it leaves; 0 or Infinity keeps it (a loading toast stays until updated). */
+    type?: ToastType;
+    title?: ToastContent;
+    description?: ToastContent;
+    /** ms before it leaves by itself (5000 by default; a loading toast stays). `Infinity` keeps it. */
     duration?: number;
+    /** How a screen reader hears it: an error interrupts (assertive), the rest wait for a pause. */
+    priority?: 'polite' | 'assertive';
+    /** A button on the toast (Undo). A Promise from `onAction` keeps the toast and the button pending until it settles. */
     action?: {
-        label: string;
-        onClick?: () => void;
+        label: ToastContent;
+        onAction?: (event: Event) => unknown;
+        href?: string;
+        dismiss?: boolean;
     };
-    icon?: string;
-}
-interface GlassToastFn {
-    (input: string | GlassToastOptions, options?: GlassToastOptions): string;
-    success(title: string, options?: GlassToastOptions): string;
-    info(title: string, options?: GlassToastOptions): string;
-    warning(title: string, options?: GlassToastOptions): string;
-    error(title: string, options?: GlassToastOptions): string;
-    loading(title: string, options?: GlassToastOptions): string;
-    /** A loading toast that turns into success or error when the promise settles; returns the promise. */
-    promise<T>(p: Promise<T> | (() => Promise<T>), msg: {
-        loading: string;
-        success: string | ((v: T) => string);
-        error: string | ((e: unknown) => string);
-    }, options?: GlassToastOptions): Promise<T>;
-    update(id: string, options: GlassToastOptions): string;
+    /** A plain button that closes the toast (Dismiss); its `onCancel` runs first. */
+    cancel?: {
+        label: ToastContent;
+        onCancel?: (event: Event) => unknown;
+    };
+    /** `false`: no swipe, no Escape. */
+    dismissible?: boolean;
+    /** Anything of yours, for a toast you render yourself. */
+    data?: unknown;
+    onDismiss?: (details: ToastDetails) => void;
+};
+type ToastData = ToastOptions & {
+    id: string;
+    type: ToastType;
+    duration: number;
+    priority: 'polite' | 'assertive';
+    version: number;
+    order: number;
+};
+type Message = ToastContent | ToastOptions;
+type Promised<T> = Message | ((value: T) => Message);
+interface Toaster {
+    (message: Message, options?: ToastOptions): string;
+    success(message: Message, options?: ToastOptions): string;
+    error(message: Message, options?: ToastOptions): string;
+    info(message: Message, options?: ToastOptions): string;
+    warning(message: Message, options?: ToastOptions): string;
+    loading(message: Message, options?: ToastOptions): string;
+    promise<T>(promise: Promise<T> | (() => Promise<T>), messages: {
+        loading: Message;
+        success?: Promised<T>;
+        error?: Promised<unknown>;
+    }, options?: ToastOptions): string;
+    update(id: string, options: Message): boolean;
     dismiss(id?: string): void;
+    toasts(): readonly ToastData[];
+    subscribe(listener: () => void): () => void;
 }
+
+type GlassToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
+type GlassToastOptions = ToastOptions;
+type GlassToastFn = Toaster;
 /**
  * Show a glass toast in the page's glass toaster (one is added to the page when there is none):
  * `glassToast('Saved')`, `glassToast.success('Sent', { description })`, `glassToast.promise(save(), { loading, success,
@@ -6008,32 +6263,40 @@ interface GlassToastFn {
  */
 declare const glassToast: GlassToastFn;
 /**
- * The glass toaster: where glass toasts appear. New toasts slide in at the edge; older ones step back, each 10 px
- * further and a little smaller, at most `max-visible` (3) in view; hovering or focusing the stack fans it out into a
- * list. A toast leaves after `duration` (5 s; paused while you are reading), when swiped toward the edge, or with its
- * ×. As each toast lands, a soft ring spreads from it. F6 moves focus to the toasts and back.
+ * Liquid Glass UI's GlassToaster (MIT, github.com/bilalgursen/liquid-glass): news that arrives on the page. The page
+ * leans in towards the place the toast is about to stand, the toast comes up out of it, and a ripple runs out as the
+ * page lets go. Toasts pile up behind the newest one; press the pile and it opens into a list under a header of two
+ * glass buttons (Show less, and a cross that opens into Clear). Each toast is swiped away, closed from its corner, or
+ * leaves by itself. F6 moves focus to the toasts.
  *
- * Attributes: `position` (bottom-right | bottom-center | bottom-left | top-right | top-center | top-left),
- * `max-visible`, `duration`, `gap` (10), `label` (Notifications), `hotkey` (F6). Events `usa:show` ({ id }),
- * `usa:dismiss` ({ id, reason }). Use `glassToast(...)` to show one, or the element's `toast` property (the same
- * function), which works with the per-element entry: `toaster.toast.success('Saved')`.
+ * It shows the page's own queue (`glassToast()`), unless it has a `demo`: `basic` (a Notify button), `types` (a
+ * button for each type and a promise) or `custom` (messages from people, with their initials) bring the docs demo
+ * and a queue of their own.
+ *
+ * Attributes: `side` (top | bottom), `align` (start | center | end), `position` (`top-right` and the like, read
+ * as `side` and `align`), `max-visible` (3), `title` (the open list's name), `label` (the region's name), `expanded`,
+ * `gather` ("false" leaves the page still), `offset` (16), `less-label`, `clear-label`, `demo`. Property `toast` (its
+ * queue). Events `usa:show` ({ id }) and `usa:dismiss` ({ id }).
  */
 interface UsaGlassToasterElement extends UsaElement {
-    /** `glassToast`: `toast('Saved')`, `toast.success(...)`, `toast.promise(...)`, `toast.dismiss(id)`. */
-    readonly toast: GlassToastFn;
+    readonly toast: Toaster;
 }
 declare function defineGlassToaster(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A glass date reel: drums of months, days, years, hours and minutes that you spin like a watch crown. Each row turns
- * 20° away as it leaves the middle, a glass lens across the middle magnifies the choice, a flick keeps spinning and
- * lands on a row, and pulling past an end stretches. Quick picks under the drums ("In an hour", "Tomorrow, 9:00",
- * "Monday, 9:00") turn them for you. On first view the drums spin in to the value.
+ * Liquid Glass UI's GlassDateReel (MIT, github.com/bilalgursen/liquid-glass): a date and time picker of wheels that
+ * turn through one band across them. Flick a reel and it glides on and lands on an entry; drag the year past its end
+ * and it stretches back; a tap above or below the band turns that entry in; the wheel turns it too. The month, the
+ * day, the hour and the minute go round; the year and AM/PM end. Each reel is a spinbutton: the arrow keys step it,
+ * typed digits fill it. The reels turn in, one after another, the first time the picker is seen.
  *
- * Attributes: `label` (Send at), `value` (`2026-12-10T09:30`; now), `mode` (datetime | date | time), `min`, `max`,
- * `minute-step` (1 | 5 | 10 | 15 | 30; 5), `hour-cycle` (12 | 24; from the locale), `locale`, `quick` (`hour|tomorrow|
- * monday`, `none`), `name` (hidden input), `intro` (`false`: no spin-in). Events `usa:input` ({ value }),
- * `usa:change` ({ value, date }). Property `value`.
+ * As in the docs demo, three glass buttons under the reels ("In an hour", "Tomorrow, 9:00", "Monday, 9:00") set the
+ * value and the reels turn to it, and a line under them reads the value out once a reel has come to rest.
+ *
+ * Attributes: `label` (Send at), `value` (`2026-12-10T09:30`; tomorrow at 9:00), `mode` (datetime | date | time),
+ * `min`, `max`, `minute-step` (1 | 5 | 10 | 15 | 30; 5), `hour-cycle` (12 | 24; from the locale), `locale`, `quick`
+ * (`none` leaves out the buttons and the line), `name` (submits the ISO value), `intro` (`false`: no turning in),
+ * `disabled`, `readonly`. Event `usa:change` ({ value }). Property `value`.
  */
 interface UsaGlassDateReelElement extends UsaElement {
     value: string;
@@ -10351,6 +10614,89 @@ interface ToyFace {
 }
 declare function toyFace(className?: string): ToyFace;
 
+type Demo = {
+    el: HTMLElement;
+    start?: () => void;
+    destroy: () => void;
+};
+
+/**
+ * Every demo of Liquid Glass UI's documentation (liquidglass.onemorethink.dev/docs), by the name of its file
+ * there without the `glass-` prefix. The demos are the originals (MIT, github.com/bilalgursen/liquid-glass),
+ * rebuilt with this kit's plain-DOM ports: the same classes, copy and behaviour.
+ */
+declare const GLASS_DEMOS: Record<string, () => Demo>;
+type GlassDemo = Demo;
+/**
+ * Puts one demo of Liquid Glass UI's documentation in `host`, exactly as the docs show it (`menu-sides`; the names are
+ * the keys of GLASS_DEMOS). It adds no box of its own: put it where the demo should stand (the docs centre it on a
+ * light stage). Returns what takes it away again, or null for a name that is not a demo.
+ */
+declare function mountGlassDemo(host: Element, name: string): (() => void) | null;
+
+interface GlassOpts {
+    /** Displacement in px at the rim (default 18). */
+    strength?: number;
+    /** Width of the bent rim in px (default: 40 % of the short side, 6–36). */
+    bezel?: number;
+    /** Colour split at the rim, 0–0.4 (default 0.08). */
+    dispersion?: number;
+    /** Corner radius in px; default: the element's computed radius. */
+    radius?: number;
+}
+interface GlassHandle {
+    readonly refracts: boolean;
+    /** Re-read the size and radius now. */
+    refresh(): void;
+    set(opts: GlassOpts): void;
+    dispose(): void;
+}
+/**
+ * Make `el` refracting glass. Its CSS (class `usa-lg-glass`) gives the frost, tint and rim; this adds the bend. The
+ * filter follows the element's layout size (transforms do not rebuild it, so a spring that scales the glass is free).
+ */
+declare function glassify(el: HTMLElement, opts?: GlassOpts): GlassHandle;
+type Tempo = 'default' | 'quick';
+/** The page-wide tempo of glass openings (a component's own `tempo` wins). */
+declare function setGlassTempo(t: Tempo): void;
+type PopMode = 'neck' | 'pour' | 'center' | 'edge';
+interface PopOpts {
+    trigger: HTMLElement;
+    panel: HTMLElement;
+    /** Where the motion starts from (default: the trigger). */
+    anchor?: () => HTMLElement;
+    mode: PopMode;
+    side?: Side;
+    align?: Align;
+    gap?: number;
+    tempo?: () => Tempo;
+    matchWidth?: boolean;
+    /** Close on an outside press / focus leaving (default true). */
+    light?: boolean;
+    /** Other elements that count as inside (a submenu). */
+    inside?: () => Element[];
+    onOpen?: () => void;
+    onClose?: (reason: string) => void;
+    /** Called while closing finishes (the panel is hidden). */
+    onHidden?: () => void;
+    durations?: [number, number];
+}
+interface Pop {
+    readonly isOpen: boolean;
+    open(): void;
+    close(reason?: string, focusBack?: boolean): void;
+    toggle(): void;
+    place(): void;
+    dispose(): void;
+}
+/**
+ * A panel that grows out of its control. The panel is shown in the top layer where the browser has one (popover API),
+ * else fixed; it is placed beside the control (flipping when there is no room) or over it (`center`).
+ */
+declare function createPop(o: PopOpts): Pop;
+/** Stroke icons on a 24 grid (Motionary's own drawings). */
+declare const GLASS_ICONS: Record<string, string>;
+
 /**
  * `<mo-celebrate>`: pure helpers for the intensity row, the level words and the confetti physics. Nothing here touches
  * the DOM, so the maths is testable on its own. Original implementation after a celebrate-intensity control shared on X
@@ -12041,5 +12387,5 @@ declare global {
     }
 }
 
-export { ALIGNMENTS, ARM_END, ARM_REST, ARM_START, ASCII_RAMP, ASCII_SCENES, BACKDROP_PRESETS, CAROUSEL_EFFECTS, DEFAULT_LEVELS as CELEBRATE_LEVELS, CONFETTI_COLORS, CUE_KINDS, DIAL_DIGITS, DIAL_GAP, DIAL_STOP, DIE_FACES, DITHER_COLORS, DITHER_SHAPES, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, GLASS_ICONS, GLOW_COLORS, GLOW_STATES, GRADIENT_KINDS, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, JOB_STATES, KEY_ROW, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOTTIE_ICONS, MATERIALS, MENU_EFFECTS, MODAL_EFFECTS, NAV_INDICATORS, ORB_STATES, PAD_KEYS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PEEK_EDGES, PEEL_CORNERS, PHYSICS_PRESETS, PIP_CORNERS, POST_PASSES, PRESENCE_STATES, PRINT_TAIL_ROWS, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SCATTER_MAX_COLUMNS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SHOT_MOVES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWEEP_PALETTES, SWITCH_VARIANTS, TAB_INDICATORS, TEAR_DISTANCE, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, TONE_PRESETS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, abacusDigits, abacusValue, adaptiveRadius, addTags, adoptLooks, alignDigits, angleKind, angleTo, applyLook, arcDash, armAngle, armProgress, arrowTile, asciiFrame, asciiRows, audible, backgroundCss, badgeProgress, badgeText, bayerAt, bayerMatrix, beadTouch, beamPath, beamTilt, beatIn, beatMs, bellBadge, bellSwing, seeded$1 as benchSeeded, bitText, bitsOf, blinkGap, bodyAtRest, bpmAt, bubbleAt, bubbleDrift, burstPoints, cairn, calcFormat, calcInit, calcKey, calcRun, calcStep, canSlide, cartTotal, burstPlan as celebrateBurstPlan, parseColors as celebrateColors, dotLook as celebrateDotLook, launchPiece as celebrateLaunchPiece, levelFor as celebrateLevelFor, parseLevels as celebrateLevels, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone, rainPiece as celebrateRainPiece, seeded$2 as celebrateSeeded, stepPiece as celebrateStepPiece, clampSteps as celebrateSteps, clampValue as celebrateValue, cellMark, chainPath, changeCoins, changedSpan, charFor, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, clipPeaks, clipTime, clipWindow, clockDigits, clockFace, clockLabel, clockTime, clusterAtRest, clusterSeed, clusterStep, coast, codeChars, coinRotation, coinSide, colorAt, luminance$1 as colorLuminance, compactCount, compareKeys, composeTables, copyText, cornerParams, cornerPoint, cornerStep, counterText, coverRadius, crackPhase, cradleClicks, cradleLift, cradleSwing, createPop as createGlassPop, cruise, curvePath, curveTable, dampedAt, dayNumber, dayText, dbText, dbToFader, dbToGain, deadZone, defineAbacus, defineActivityWall, defineAddToCart, defineAiStream, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineAsciiPrint, defineAudioMixer, defineBadgeWall, defineBalanceScale, defineBarChart, defineBarRace, defineBellToggle, defineBento, defineBezierLab, defineBgGenerator, defineBloomToggle, defineBookshelf, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineCalculator, defineCalendarStrip, defineCarousel, defineCartBadge, defineCartDrawer, defineCassetteTape, defineCelebrate, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChessClock, defineChipInput, defineCircularText, defineClipTrimmer, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombinationLock, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContactSheet, defineContentsIsland, defineContextMenu, defineContextualToolbar, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiceRoll, defineDiffViewer, defineDipSwitch, defineDisclosure, defineDitherGradient, defineDock, defineDominoRow, defineDonutChart, defineDotPlot, defineDownloadButton, defineDownloadMenu, defineDrumPad, defineEclipseToggle, defineEdgeGlow, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineElasticString, defineElevatorPanel, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlashlightTabs, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFlipCoin, defineFloatBubbles, defineFluidOrb, defineFluidType, defineFollowEyes, defineFormStepper, defineFortuneCookie, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGearTrain, defineGenArt, defineGenerationQueue, defineGestureSticker, defineGlScene, defineGlassAccordion, defineGlassActionButton, defineGlassBadge, defineGlassButton, defineGlassButtonGroup, defineGlassCard, defineGlassCheckbox, defineGlassDateReel, defineGlassDialog, defineGlassDropdown, defineGlassInput, defineGlassMenu, defineGlassPopover, defineGlassSearch, defineGlassSelect, defineGlassSlideConfirm, defineGlassSlider, defineGlassSweep, defineGlassSwitch, defineGlassTabs, defineGlassToaster, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGradientEditor, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHourglass, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInkSwitch, defineInlineEdit, defineInstallButton, defineIridescentSurface, defineIrisDiaphragm, defineJellyButton, defineJellyCube, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLabelMaker, defineLeaderboard, defineLeafTabs, defineLensStack, defineLetterSwap, defineLightbox, defineLineChart, defineLiquidGlass, defineLiquidLens, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticCluster, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMergeDrops, defineMessageList, defineMeteors, defineMeterCountdown, defineMetronome, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineMochiJump, defineModal, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicBox, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNewtonCradle, defineNixieTube, defineNodeCanvas, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, definePaperPlane, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePebbleRating, definePeekBuddy, definePeelCard, definePegBoard, definePerfMonitor, definePhysicsPlayground, definePianoKeys, definePinchStage, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePolaroidPrint, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProductStage, defineProgressRing, defineProgressTabs, definePropPanel, defineProtractor, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRadioTuner, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRockerSwitch, defineRotaryDial, defineRouteSparkline, defineRouteTransition, defineRubberStamp, defineSandRake, defineScatterField, defineScene, defineScoreboard, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineScrubWave, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlidingPuzzle, defineSlopeChart, defineSmoothScroll, defineSnowGlobe, defineSoftbodyPanel, defineSortableList, defineSparkline, defineSpatialCard, defineSpiritLevel, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquircle, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStopwatch, defineStories, defineStoryboard, defineStrengthMeter, defineStretchDots, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTalkBuddy, defineTapeMeasure, defineTearPad, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThermostat, defineThreeDotBounce, defineTicTacToe, defineTicketDispenser, defineTideProgress, defineTileRelay, defineTileToss, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineToneCurve, defineTour, defineTrafficLight, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineTristateCheck, defineTurntable, defineTwinTitle, defineUploadProgress, defineValidationSummary, defineVendingMachine, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZipper, defineZoomLens, defineZoomSlider, describeComponent, detentAt, detentRotation, developLook, deviceTilt, dialAngle, dialDelta, dialGroups, dialHole, dialPick, dialPulses, dialRest, dialReturn, dialTravel, dialTurn, dieRoll, dieTarget, dieValue, diffLines, digitsOf, ditherPick, dividerPath, dominoDelay, dominoLean, dominoRest, donutArcs, dotGrow, dropFall, dropIndex$1 as dropIndex, dropPull, dropStretch, dropsMerge, drumVoice, edgeKey, edgeNumber, ejectAt, elasticPath, envelope, exportComponent, faderToDb, fanPose, fillLabel, fillText, filmStops, filterEmoji, flakeStart, flakeStep, flapSteps, flip, formatBytes, formatDistance, formatTime, frameValues, fresnel, fromOklab, frontIndex, funnelRows, fuzzyMatch, gainToDb, ganttSpan, gearPath, gearPhase, gearRadius, gearRatios, fillMenu as glassFillMenu, formatReel as glassFormatReel, lensSample as glassLensSample, matchScore as glassMatchScore, parseOptions as glassOptions, parseReel as glassParseReel, placePanel as glassPlace, searchLayers as glassSearchLayers, stackLook as glassStackLook, swipeDismiss as glassSwipeDismiss, glassToast, glassify, globeFloor, globeShake, glowLook, grabWeights, gradientAt, gradientCss, gridMove, gridReorder, gridSlot, gridStep, grooveAlpha, groupState, hash01, hashText, haversine, headRest, heatLevel, hexRgb, hexToHsv, hour12, hourglassFlip, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, inlineParts, invertRect, isBlack, isEmail, isLevel, isTap, islandShape, jellyLeash, jellyStretch, jellyTransform, jsonPath, jumpHeight, keyLabels, keyLayout, labelAt, labelCut, labelFeed, labelText, lapMarks, leafTurn, lensOffset, lensSample$1 as lensSample, letterDelay, levelFollow, levelFor$1 as levelFor, lidAt, lightPhase, linePath, linesHeight, linkSize, loadRiveRuntime, lockMatch, lookAt, lookInfo, lookNames, lookRule, lookTokens, looksCss, loupeSpot, luminance, magnetPull, makesCycle, markPoints, matchNames, matchSuggestions, matchesKeys, materialOf, measure, mentionQuery, mergedRadius, meteorAt, meterStep, mixColor, mixMaterial, mixRgb, mixTables, mochiCharge, mochiHop, money, monotoneCurve, monthGrid, moveItem, nearestIndex, nestedRadius, nextLine, nextStation, nextStop, niceTicks, nixieCells, nixieRoll, normalizePoints, noteFreq, noteName, numbers, openSet, orbMotion, orbNoise, orbitAngle, outlinePoints, padFall, padKey, padTear, pageAfter, pageWindow, panGains, panSums, panText, parseChannels, parseChips, parseColorList, parseControl, parseCorner, parseCorners, parseDay, parseDialOptions, parseFloors, parseGlowState, parseGraph, parseHex, parseISODate, parseItems, parseLRC, parseLines, parseMarkers, parseNote, parseOptions$1 as parseOptions, parsePads, parsePeaks, parsePlans, parsePoints, parseProps, parseRamp, parseReactions, parseRgb, parseScorePoints, parseScrub, parseSeries, parseShots, parseSide, parseSnaps, parseStations, parseStops, parseTags, parseTargets, parseTeeth, parseTimes, parseWeights, passwordScore, passwordStrength, peakStep, peekEdge, peekTransform, peelCorner, peelDrag, peelShapes, pegDecode, pegEncode, pegLine, pencilLoop, pendulumAngle, pendulumAtRest, pendulumStep, percentLabel, percentText, petalPose, pilePose, pinchDelta, pinsAt, pinsDecode, pinsEncode, pipCorner, pixelLuma, placeMenu, planeFlight, platterSpeed, platterStep, pluckBend, pointsText, precisionGain, pressParent, pressureAt, printHead, printState, project, protractorAngle, provideRiveRuntime, isSolved as puzzleSolved, queueAhead, dropIndex as queueDropIndex, moveItem$1 as queueMove, queueSummary, raceRanks, radialSpots, rakeAngle, rankRows, ratingAt, ratingSummary, readProgress, reelRadius, reelSpin, relativeChange, relayOrder, repelOffset, replyCount, revealPieces, ringDash, ringRadius, ringStep, rippleAt, riseProgress, rodBeads, rovingIndex, rowDiffers, rubberBand, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, safeMediaUrl, sagAt, sandLevels, sanitizeCode, scatterColumns, scatterTilt, sceneLuma, scoreDigits, scoreLead, scratchRate, scrollForThumb, searchIcons, sectionAt, sectionInView, seeded, setGlassTempo, settleStep, settledText, shareUrl, sheetRest, shiftFor, shockKick, shotAt, shotMove, shotStart, shuffleBoard, shuffleOrder, signedNumbers, slideFocus, slideOutcome, slide as slideTile, slosh, slotAt, slotAtPoint, slotStep, smoothPath, snapAngle, snapGrid, solvedBoard, sortKey, sortStops, sparkPoints, spineLean, spineLook, splashes, splitChips, splitTime, spreadLabels, squarify, squash, squirclePath, stackLayout, stackPose, stackToast, stampPress, stampSpot, stampTilt, starFill, stepDecimals, stepMs, stepRating, stepTime, stopsText, stopwatchFace, streamWords, stringFreq, stringPath, stringSwing, stripClips, strokeWidth, sweepColors, sweepFrom, sweepPage, sweepPolygon, swell, swingImpulse, swingPath, swingStep, swipeOpen, tagSize, tapeClock, tapeLength, tapeMarks, tapeRetract, tempIn, tempoName, thermoAngle, thermoDrift, thermoMode, thermoValue, thinFilm, thumbMetrics, tickLift, ticketLabel, tideLevel, tilesHome, timeParts, timecode, tinePoints, toHex, toOklab, toolbarSpot, tossRest, tossStart, tossStep, totalDuration, tourPlace, toyFace, trackOffset, trimRange, tttBest, tttTurn, tttWinner, tunerSignal, tunerSnap, tunnelPose, turnAngle, tween, twinShift, typedCount, valueOfBits, velocityAmount, vendCheck, viewOverflow, viewToContent, viewportHeight, virtualWindow, waffleCells, watchViewport, waveBars, wavePath, wavePeaks, weekStartOf, weightAt, wheelAngle, wheelDrag, wheelIndex, wheelStep, wheelTilt, wire, wrapIndex, wrapOffset, zipperGap, zipperSettle, zoomAbout, zoomAt, zoomText };
-export type { AiStreamState, Alignment, AsciiScene, BellNotice, BillingPeriod, BreadcrumbItem, CalcState, CartItem, Piece as CelebratePiece, PieceShape as CelebratePieceShape, ChatMessage, Body$1 as ClusterBody, CoinSide, CornerParams, Corners, CurvePoint, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, Flake, ForceBody, FormChoice, FormIssue, FrameMark, GlassHandle, GlassOption, GlassOpts, Pop as GlassPop, PopOpts as GlassPopOptions, ReelParts as GlassReelParts, SearchItem as GlassSearchItem, SweepOptions as GlassSweepOptions, Tempo as GlassTempo, GlassToastFn, GlassToastOptions, GlassToastType, GlobeMarker, GlowState, GradientKind, Stop as GradientStop, GraphEdge, GraphNode, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, JobState, LeaderRow, LookFamily, LookInfo, LookPalette, MicroButtonState, MixChannel, OrbState, PaletteCommand, PeekEdge, PeelCorner, PerfStats, PipCorner, PlanOption, PlaneState, PresenceState, PropSpec, QueueJob, RadarTarget, SearchProvider, SearchResult, Rgb as ShapeRgb, ShareTarget, Frame as SheetFrame, Shot, ShotMove, SortDirection, Pt as SpatialPoint, View as SpatialView, SpringToastOptions, StackToastOptions, Station, StickerState, Inline as StreamInline, Material$1 as SurfaceMaterial, TossTile, ToyFace, UsaAbacusElement, UsaActivityWallElement, UsaAddToCartElement, UsaAiStreamElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaAsciiPrintElement, UsaAudioMixerElement, UsaBadgeWallElement, UsaBalanceScaleElement, UsaBarChartElement, UsaBarRaceElement, UsaBellToggleElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBloomToggleElement, UsaBookshelfElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaCalculatorElement, UsaCalendarStripElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCassetteTapeElement, UsaCelebrateElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChessClockElement, UsaChipInputElement, UsaCircularTextElement, UsaClipTrimmerElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaCombinationLockElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContactSheetElement, UsaContentsIslandElement, UsaContextMenuElement, UsaContextualToolbarElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiceRollElement, UsaDiffViewerElement, UsaDipSwitchElement, UsaDisclosureElement, UsaDitherGradientElement, UsaDockElement, UsaDominoRowElement, UsaDonutChartElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaDrumPadElement, UsaEclipseToggleElement, UsaEdgeGlowElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaElasticStringElement, UsaElevatorPanelElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlashlightTabsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFlipCoinElement, UsaFloatBubblesElement, UsaFluidOrbElement, UsaFluidTypeElement, UsaFollowEyesElement, UsaFormStepperElement, UsaFortuneCookieElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGearTrainElement, UsaGenArtElement, UsaGenerationQueueElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlassAccordionElement, UsaGlassActionButtonElement, UsaGlassBadgeElement, UsaGlassButtonElement, UsaGlassButtonGroupElement, UsaGlassCardElement, UsaGlassCheckboxElement, UsaGlassDateReelElement, UsaGlassDialogElement, UsaGlassDropdownElement, UsaGlassInputElement, UsaGlassMenuElement, UsaGlassPopoverElement, UsaGlassSearchElement, UsaGlassSelectElement, UsaGlassSlideConfirmElement, UsaGlassSliderElement, UsaGlassSweepElement, UsaGlassSwitchElement, UsaGlassTabsElement, UsaGlassToasterElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGradientEditorElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHourglassElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInkSwitchElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIridescentSurfaceElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJellyCubeElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLabelMakerElement, UsaLeaderboardElement, UsaLeafTabsElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightboxElement, UsaLineChartElement, UsaLiquidGlassElement, UsaLiquidLensElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticClusterElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMergeDropsElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMetronomeElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaMochiJumpElement, UsaModalElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicBoxElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNewtonCradleElement, UsaNixieTubeElement, UsaNodeCanvasElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaPaperPlaneElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPebbleRatingElement, UsaPeekBuddyElement, UsaPeelCardElement, UsaPegBoardElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPianoKeysElement, UsaPinchStageElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPolaroidPrintElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProductStageElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaProtractorElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRadioTunerElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRockerSwitchElement, UsaRotaryDialElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaRubberStampElement, UsaSandRakeElement, UsaScatterFieldElement, UsaSceneElement, UsaScoreboardElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaScrubWaveElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlidingPuzzleElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSnowGlobeElement, UsaSoftbodyPanelElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSpiritLevelElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquircleElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStopwatchElement, UsaStoriesElement, UsaStoryboardElement, UsaStrengthMeterElement, UsaStretchDotsElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTalkBuddyElement, UsaTapeMeasureElement, UsaTearPadElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThermostatElement, UsaThreeDotBounceElement, UsaTicTacToeElement, UsaTicketDispenserElement, UsaTideProgressElement, UsaTileRelayElement, UsaTileTossElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaToneCurveElement, UsaTourElement, UsaTrafficLightElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaTristateCheckElement, UsaTurntableElement, UsaTwinTitleElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVendingMachineElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZipperElement, UsaZoomLensElement, UsaZoomSliderElement, VelocityMode, VendItem, WallBadge };
+export { ALIGNMENTS, ARM_END, ARM_REST, ARM_START, ASCII_RAMP, ASCII_SCENES, BACKDROP_PRESETS, CAROUSEL_EFFECTS, DEFAULT_LEVELS as CELEBRATE_LEVELS, CONFETTI_COLORS, CUE_KINDS, DIAL_DIGITS, DIAL_GAP, DIAL_STOP, DIE_FACES, DITHER_COLORS, DITHER_SHAPES, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, GLASS_DEMOS, GLASS_ICONS, GLOW_COLORS, GLOW_STATES, GRADIENT_KINDS, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, JOB_STATES, KEY_ROW, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOTTIE_ICONS, MATERIALS, MENU_EFFECTS, MODAL_EFFECTS, NAV_INDICATORS, ORB_STATES, PAD_KEYS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PEEK_EDGES, PEEL_CORNERS, PHYSICS_PRESETS, PIP_CORNERS, POST_PASSES, PRESENCE_STATES, PRINT_TAIL_ROWS, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SCATTER_MAX_COLUMNS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SHOT_MOVES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWEEP_PALETTES, SWITCH_VARIANTS, TAB_INDICATORS, TEAR_DISTANCE, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, TONE_PRESETS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, abacusDigits, abacusValue, adaptiveRadius, addTags, adoptLooks, alignDigits, angleKind, angleTo, applyLook, arcDash, armAngle, armProgress, arrowTile, asciiFrame, asciiRows, audible, backgroundCss, badgeProgress, badgeText, bayerAt, bayerMatrix, beadTouch, beamPath, beamTilt, beatIn, beatMs, bellBadge, bellSwing, seeded$1 as benchSeeded, bitText, bitsOf, blinkGap, bodyAtRest, bpmAt, bubbleAt, bubbleDrift, burstPoints, cairn, calcFormat, calcInit, calcKey, calcRun, calcStep, canSlide, cartTotal, burstPlan as celebrateBurstPlan, parseColors as celebrateColors, dotLook as celebrateDotLook, launchPiece as celebrateLaunchPiece, levelFor as celebrateLevelFor, parseLevels as celebrateLevels, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone, rainPiece as celebrateRainPiece, seeded$2 as celebrateSeeded, stepPiece as celebrateStepPiece, clampSteps as celebrateSteps, clampValue as celebrateValue, cellMark, chainPath, changeCoins, changedSpan, charFor, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, clipPeaks, clipTime, clipWindow, clockDigits, clockFace, clockLabel, clockTime, clusterAtRest, clusterSeed, clusterStep, coast, codeChars, coinRotation, coinSide, colorAt, luminance$1 as colorLuminance, compactCount, compareKeys, composeTables, copyText, cornerParams, cornerPoint, cornerStep, counterText, coverRadius, crackPhase, cradleClicks, cradleLift, cradleSwing, createPop as createGlassPop, cruise, curvePath, curveTable, dampedAt, dayNumber, dayText, dbText, dbToFader, dbToGain, deadZone, defineAbacus, defineActivityWall, defineAddToCart, defineAiStream, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineAsciiPrint, defineAudioMixer, defineBadgeWall, defineBalanceScale, defineBarChart, defineBarRace, defineBellToggle, defineBento, defineBezierLab, defineBgGenerator, defineBloomToggle, defineBookshelf, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineCalculator, defineCalendarStrip, defineCarousel, defineCartBadge, defineCartDrawer, defineCassetteTape, defineCelebrate, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChessClock, defineChipInput, defineCircularText, defineClipTrimmer, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombinationLock, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContactSheet, defineContentsIsland, defineContextMenu, defineContextualToolbar, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiceRoll, defineDiffViewer, defineDipSwitch, defineDisclosure, defineDitherGradient, defineDock, defineDominoRow, defineDonutChart, defineDotPlot, defineDownloadButton, defineDownloadMenu, defineDrumPad, defineEclipseToggle, defineEdgeGlow, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineElasticString, defineElevatorPanel, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlashlightTabs, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFlipCoin, defineFloatBubbles, defineFluidOrb, defineFluidType, defineFollowEyes, defineFormStepper, defineFortuneCookie, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGearTrain, defineGenArt, defineGenerationQueue, defineGestureSticker, defineGlScene, defineGlassAccordion, defineGlassActionButton, defineGlassBadge, defineGlassButton, defineGlassButtonGroup, defineGlassCard, defineGlassCheckbox, defineGlassDateReel, defineGlassDialog, defineGlassDropdown, defineGlassInput, defineGlassMenu, defineGlassPopover, defineGlassSearch, defineGlassSelect, defineGlassSlideConfirm, defineGlassSlider, defineGlassSweep, defineGlassSwitch, defineGlassTabs, defineGlassToaster, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGradientEditor, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHourglass, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInkSwitch, defineInlineEdit, defineInstallButton, defineIridescentSurface, defineIrisDiaphragm, defineJellyButton, defineJellyCube, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLabelMaker, defineLeaderboard, defineLeafTabs, defineLensStack, defineLetterSwap, defineLightbox, defineLineChart, defineLiquidGlass, defineLiquidLens, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticCluster, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMergeDrops, defineMessageList, defineMeteors, defineMeterCountdown, defineMetronome, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineMochiJump, defineModal, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicBox, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNewtonCradle, defineNixieTube, defineNodeCanvas, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, definePaperPlane, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePebbleRating, definePeekBuddy, definePeelCard, definePegBoard, definePerfMonitor, definePhysicsPlayground, definePianoKeys, definePinchStage, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePolaroidPrint, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProductStage, defineProgressRing, defineProgressTabs, definePropPanel, defineProtractor, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRadioTuner, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRockerSwitch, defineRotaryDial, defineRouteSparkline, defineRouteTransition, defineRubberStamp, defineSandRake, defineScatterField, defineScene, defineScoreboard, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineScrubWave, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlidingPuzzle, defineSlopeChart, defineSmoothScroll, defineSnowGlobe, defineSoftbodyPanel, defineSortableList, defineSparkline, defineSpatialCard, defineSpiritLevel, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquircle, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStopwatch, defineStories, defineStoryboard, defineStrengthMeter, defineStretchDots, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTalkBuddy, defineTapeMeasure, defineTearPad, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThermostat, defineThreeDotBounce, defineTicTacToe, defineTicketDispenser, defineTideProgress, defineTileRelay, defineTileToss, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineToneCurve, defineTour, defineTrafficLight, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineTristateCheck, defineTurntable, defineTwinTitle, defineUploadProgress, defineValidationSummary, defineVendingMachine, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZipper, defineZoomLens, defineZoomSlider, describeComponent, detentAt, detentRotation, developLook, deviceTilt, dialAngle, dialDelta, dialGroups, dialHole, dialPick, dialPulses, dialRest, dialReturn, dialTravel, dialTurn, dieRoll, dieTarget, dieValue, diffLines, digitsOf, ditherPick, dividerPath, dominoDelay, dominoLean, dominoRest, donutArcs, dotGrow, dropFall, dropIndex$1 as dropIndex, dropPull, dropStretch, dropsMerge, drumVoice, edgeKey, edgeNumber, ejectAt, elasticPath, envelope, exportComponent, faderToDb, fanPose, fillLabel, fillText, filmStops, filterEmoji, flakeStart, flakeStep, flapSteps, flip, formatBytes, formatDistance, formatTime, frameValues, fresnel, fromOklab, frontIndex, funnelRows, fuzzyMatch, gainToDb, ganttSpan, gearPath, gearPhase, gearRadius, gearRatios, fillMenu as glassFillMenu, formatReel as glassFormatReel, lensSample as glassLensSample, matchScore as glassMatchScore, parseOptions as glassOptions, parseReel as glassParseReel, placePanel as glassPlace, searchLayers as glassSearchLayers, stackLook as glassStackLook, swipeDismiss as glassSwipeDismiss, glassToast, glassify, globeFloor, globeShake, glowLook, grabWeights, gradientAt, gradientCss, gridMove, gridReorder, gridSlot, gridStep, grooveAlpha, groupState, hash01, hashText, haversine, headRest, heatLevel, hexRgb, hexToHsv, hour12, hourglassFlip, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, inlineParts, invertRect, isBlack, isEmail, isLevel, isTap, islandShape, jellyLeash, jellyStretch, jellyTransform, jsonPath, jumpHeight, keyLabels, keyLayout, labelAt, labelCut, labelFeed, labelText, lapMarks, leafTurn, lensOffset, lensSample$1 as lensSample, letterDelay, levelFollow, levelFor$1 as levelFor, lidAt, lightPhase, linePath, linesHeight, linkSize, loadRiveRuntime, lockMatch, lookAt, lookInfo, lookNames, lookRule, lookTokens, looksCss, loupeSpot, luminance, magnetPull, makesCycle, markPoints, matchNames, matchSuggestions, matchesKeys, materialOf, measure, mentionQuery, mergedRadius, meteorAt, meterStep, mixColor, mixMaterial, mixRgb, mixTables, mochiCharge, mochiHop, money, monotoneCurve, monthGrid, mountGlassDemo, moveItem, nearestIndex, nestedRadius, nextLine, nextStation, nextStop, niceTicks, nixieCells, nixieRoll, normalizePoints, noteFreq, noteName, numbers, openSet, orbMotion, orbNoise, orbitAngle, outlinePoints, padFall, padKey, padTear, pageAfter, pageWindow, panGains, panSums, panText, parseChannels, parseChips, parseColorList, parseControl, parseCorner, parseCorners, parseDay, parseDialOptions, parseFloors, parseGlowState, parseGraph, parseHex, parseISODate, parseItems, parseLRC, parseLines, parseMarkers, parseNote, parseOptions$1 as parseOptions, parsePads, parsePeaks, parsePlans, parsePoints, parseProps, parseRamp, parseReactions, parseRgb, parseScorePoints, parseScrub, parseSeries, parseShots, parseSide, parseSnaps, parseStations, parseStops, parseTags, parseTargets, parseTeeth, parseTimes, parseWeights, passwordScore, passwordStrength, peakStep, peekEdge, peekTransform, peelCorner, peelDrag, peelShapes, pegDecode, pegEncode, pegLine, pencilLoop, pendulumAngle, pendulumAtRest, pendulumStep, percentLabel, percentText, petalPose, pilePose, pinchDelta, pinsAt, pinsDecode, pinsEncode, pipCorner, pixelLuma, placeMenu, planeFlight, platterSpeed, platterStep, pluckBend, pointsText, precisionGain, pressParent, pressureAt, printHead, printState, project, protractorAngle, provideRiveRuntime, isSolved as puzzleSolved, queueAhead, dropIndex as queueDropIndex, moveItem$1 as queueMove, queueSummary, raceRanks, radialSpots, rakeAngle, rankRows, ratingAt, ratingSummary, readProgress, reelRadius, reelSpin, relativeChange, relayOrder, repelOffset, replyCount, revealPieces, ringDash, ringRadius, ringStep, rippleAt, riseProgress, rodBeads, rovingIndex, rowDiffers, rubberBand, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, safeMediaUrl, sagAt, sandLevels, sanitizeCode, scatterColumns, scatterTilt, sceneLuma, scoreDigits, scoreLead, scratchRate, scrollForThumb, searchIcons, sectionAt, sectionInView, seeded, setGlassTempo, settleStep, settledText, shareUrl, sheetRest, shiftFor, shockKick, shotAt, shotMove, shotStart, shuffleBoard, shuffleOrder, signedNumbers, slideFocus, slideOutcome, slide as slideTile, slosh, slotAt, slotAtPoint, slotStep, smoothPath, snapAngle, snapGrid, solvedBoard, sortKey, sortStops, sparkPoints, spineLean, spineLook, splashes, splitChips, splitTime, spreadLabels, squarify, squash, squirclePath, stackLayout, stackPose, stackToast, stampPress, stampSpot, stampTilt, starFill, stepDecimals, stepMs, stepRating, stepTime, stopsText, stopwatchFace, streamWords, stringFreq, stringPath, stringSwing, stripClips, strokeWidth, sweepColors, sweepFrom, sweepPage, sweepPolygon, swell, swingImpulse, swingPath, swingStep, swipeOpen, tagSize, tapeClock, tapeLength, tapeMarks, tapeRetract, tempIn, tempoName, thermoAngle, thermoDrift, thermoMode, thermoValue, thinFilm, thumbMetrics, tickLift, ticketLabel, tideLevel, tilesHome, timeParts, timecode, tinePoints, toHex, toOklab, toolbarSpot, tossRest, tossStart, tossStep, totalDuration, tourPlace, toyFace, trackOffset, trimRange, tttBest, tttTurn, tttWinner, tunerSignal, tunerSnap, tunnelPose, turnAngle, tween, twinShift, typedCount, valueOfBits, velocityAmount, vendCheck, viewOverflow, viewToContent, viewportHeight, virtualWindow, waffleCells, watchViewport, waveBars, wavePath, wavePeaks, weekStartOf, weightAt, wheelAngle, wheelDrag, wheelIndex, wheelStep, wheelTilt, wire, wrapIndex, wrapOffset, zipperGap, zipperSettle, zoomAbout, zoomAt, zoomText };
+export type { AiStreamState, Alignment, AsciiScene, BellNotice, BillingPeriod, BreadcrumbItem, CalcState, CartItem, Piece as CelebratePiece, PieceShape as CelebratePieceShape, ChatMessage, Body$1 as ClusterBody, CoinSide, CornerParams, Corners, CurvePoint, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, Flake, ForceBody, FormChoice, FormIssue, FrameMark, GlassDemo, GlassHandle, GlassOption, GlassOpts, Pop as GlassPop, PopOpts as GlassPopOptions, ReelParts as GlassReelParts, SearchItem as GlassSearchItem, SweepOptions as GlassSweepOptions, Tempo as GlassTempo, GlassToastFn, GlassToastOptions, GlassToastType, GlobeMarker, GlowState, GradientKind, Stop as GradientStop, GraphEdge, GraphNode, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, JobState, LeaderRow, LookFamily, LookInfo, LookPalette, MicroButtonState, MixChannel, OrbState, PaletteCommand, PeekEdge, PeelCorner, PerfStats, PipCorner, PlanOption, PlaneState, PresenceState, PropSpec, QueueJob, RadarTarget, SearchProvider, SearchResult, Rgb as ShapeRgb, ShareTarget, Frame as SheetFrame, Shot, ShotMove, SortDirection, Pt as SpatialPoint, View as SpatialView, SpringToastOptions, StackToastOptions, Station, StickerState, Inline as StreamInline, Material$1 as SurfaceMaterial, TossTile, ToyFace, UsaAbacusElement, UsaActivityWallElement, UsaAddToCartElement, UsaAiStreamElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaAsciiPrintElement, UsaAudioMixerElement, UsaBadgeWallElement, UsaBalanceScaleElement, UsaBarChartElement, UsaBarRaceElement, UsaBellToggleElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBloomToggleElement, UsaBookshelfElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaCalculatorElement, UsaCalendarStripElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCassetteTapeElement, UsaCelebrateElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChessClockElement, UsaChipInputElement, UsaCircularTextElement, UsaClipTrimmerElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaCombinationLockElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContactSheetElement, UsaContentsIslandElement, UsaContextMenuElement, UsaContextualToolbarElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiceRollElement, UsaDiffViewerElement, UsaDipSwitchElement, UsaDisclosureElement, UsaDitherGradientElement, UsaDockElement, UsaDominoRowElement, UsaDonutChartElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaDrumPadElement, UsaEclipseToggleElement, UsaEdgeGlowElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaElasticStringElement, UsaElevatorPanelElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlashlightTabsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFlipCoinElement, UsaFloatBubblesElement, UsaFluidOrbElement, UsaFluidTypeElement, UsaFollowEyesElement, UsaFormStepperElement, UsaFortuneCookieElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGearTrainElement, UsaGenArtElement, UsaGenerationQueueElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlassAccordionElement, UsaGlassActionButtonElement, UsaGlassBadgeElement, UsaGlassButtonElement, UsaGlassButtonGroupElement, UsaGlassCardElement, UsaGlassCheckboxElement, UsaGlassDateReelElement, UsaGlassDialogElement, UsaGlassDropdownElement, UsaGlassInputElement, UsaGlassMenuElement, UsaGlassPopoverElement, UsaGlassSearchElement, UsaGlassSelectElement, UsaGlassSlideConfirmElement, UsaGlassSliderElement, UsaGlassSweepElement, UsaGlassSwitchElement, UsaGlassTabsElement, UsaGlassToasterElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGradientEditorElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHourglassElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInkSwitchElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIridescentSurfaceElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJellyCubeElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLabelMakerElement, UsaLeaderboardElement, UsaLeafTabsElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightboxElement, UsaLineChartElement, UsaLiquidGlassElement, UsaLiquidLensElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticClusterElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMergeDropsElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMetronomeElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaMochiJumpElement, UsaModalElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicBoxElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNewtonCradleElement, UsaNixieTubeElement, UsaNodeCanvasElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaPaperPlaneElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPebbleRatingElement, UsaPeekBuddyElement, UsaPeelCardElement, UsaPegBoardElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPianoKeysElement, UsaPinchStageElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPolaroidPrintElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProductStageElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaProtractorElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRadioTunerElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRockerSwitchElement, UsaRotaryDialElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaRubberStampElement, UsaSandRakeElement, UsaScatterFieldElement, UsaSceneElement, UsaScoreboardElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaScrubWaveElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlidingPuzzleElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSnowGlobeElement, UsaSoftbodyPanelElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSpiritLevelElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquircleElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStopwatchElement, UsaStoriesElement, UsaStoryboardElement, UsaStrengthMeterElement, UsaStretchDotsElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTalkBuddyElement, UsaTapeMeasureElement, UsaTearPadElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThermostatElement, UsaThreeDotBounceElement, UsaTicTacToeElement, UsaTicketDispenserElement, UsaTideProgressElement, UsaTileRelayElement, UsaTileTossElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaToneCurveElement, UsaTourElement, UsaTrafficLightElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaTristateCheckElement, UsaTurntableElement, UsaTwinTitleElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVendingMachineElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZipperElement, UsaZoomLensElement, UsaZoomSliderElement, VelocityMode, VendItem, WallBadge };
