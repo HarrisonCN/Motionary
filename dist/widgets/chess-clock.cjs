@@ -172,4 +172,4 @@ function defineChessClock(tag = 'usa-chess-clock') {
 }
 
 exports.defineChessClock = defineChessClock;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/chess-clock.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/chess-clock.cjs.map

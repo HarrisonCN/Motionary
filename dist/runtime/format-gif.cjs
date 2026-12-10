@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-V2Qpyc4V.cjs');
-var animImage = require('../chunks/anim-image-I98Xp4ne.cjs');
+var registry = require('../chunks/registry-Bi95ma16.cjs');
+var animImage = require('../chunks/anim-image-DqCrj6KK.cjs');
 
 /**
  * `motionary/runtime/format-gif` (10.4) — a complete GIF decoder written for
@@ -200,4 +200,4 @@ exports.decodeGif = decodeGif;
 exports.formatGif = formatGif;
 exports.loadGif = loadGif;
 exports.lzwDecode = lzwDecode;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/runtime/format-gif.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/runtime/format-gif.cjs.map

@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { M as css, J as tttTurn, I as tttBest, K as tttWinner } from '../chunks/machine-kit-32-cT7duBlx.js';
+import { J as tttTurn, I as tttBest, K as tttWinner } from '../chunks/machine-kit-32-DSiMb1KF.js';
+import { c as css } from '../chunks/machine-kit-32-iuzmq5xk.js';
 
 function defineTicTacToe(tag = 'usa-tic-tac-toe') {
     const ctor = defineElement(tag, (Base) => class TicTacToe extends Base {
@@ -191,4 +192,4 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
 }
 
 export { defineTicTacToe };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/tic-tac-toe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/tic-tac-toe.js.map

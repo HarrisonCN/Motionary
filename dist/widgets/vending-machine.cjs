@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 const ITEMS = 'Water:1.5|Cola:2|Juice:2.5|Crisps:1|Gum:0.5|Chocolate:2:0';
 function defineVendingMachine(tag = 'usa-vending-machine') {
@@ -20,7 +21,7 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
             return this._api?.credit() ?? 0;
         }
         get items() {
-            return this._api?.items() ?? machineKit32.parseItems(this.getAttribute('items') ?? ITEMS, this.num('cols', 3));
+            return this._api?.items() ?? machineKit32$1.parseItems(this.getAttribute('items') ?? ITEMS, this.num('cols', 3));
         }
         get tray() {
             return this._api?.tray() ?? [];
@@ -40,12 +41,12 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
         mount() {
             const disabled = this.flag('disabled');
             const cols = Math.min(6, Math.max(1, Math.round(this.num('cols', 3))));
-            const items = machineKit32.parseItems(this.getAttribute('items') ?? ITEMS, cols);
+            const items = machineKit32$1.parseItems(this.getAttribute('items') ?? ITEMS, cols);
             const coins = this.str('coins', '0.5 1 2').split(/[\s,|]+/).map(Number).filter((c) => c > 0 && Number.isFinite(c)).slice(0, 5);
             if (!coins.length)
                 coins.push(1);
             const sign = this.str('currency', '').slice(0, 3);
-            const cash = (n) => machineKit32.money(n, sign);
+            const cash = (n) => machineKit32$1.money(n, sign);
             let credit = 0;
             let code = '';
             const tray = [];
@@ -125,7 +126,7 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
                     const s = slots[i];
                     s.goods.style.setProperty('--stock', String(Math.min(it.stock, 5)));
                     s.b.toggleAttribute('data-empty', it.stock <= 0);
-                    s.b.toggleAttribute('data-afford', credit > 0 && machineKit32.vendCheck(credit, it) === 'ok');
+                    s.b.toggleAttribute('data-afford', credit > 0 && machineKit32$1.vendCheck(credit, it) === 'ok');
                     s.b.setAttribute('aria-label', `${it.code}, ${it.name}, ${cash(it.price)}, ${it.stock > 0 ? `${it.stock} left` : 'sold out'}`);
                 });
                 refundBtn.disabled = disabled || credit <= 0;
@@ -164,7 +165,7 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
                     return;
                 }
                 const it = items[i];
-                const verdict = machineKit32.vendCheck(credit, it);
+                const verdict = machineKit32$1.vendCheck(credit, it);
                 if (verdict !== 'ok') {
                     const need = Math.max(0, Math.round((it.price - credit) * 100) / 100);
                     say(verdict === 'empty' ? `${it.code} sold out` : `${it.name} ${cash(it.price)}: insert ${cash(need)} more`);
@@ -174,7 +175,7 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
                 }
                 it.stock -= 1;
                 const change = Math.round((credit - it.price) * 100) / 100;
-                const back = machineKit32.changeCoins(change, coins);
+                const back = machineKit32$1.changeCoins(change, coins);
                 credit = 0;
                 cup.push(...back);
                 tray.push(it.name);
@@ -209,7 +210,7 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
                 if (disabled || credit <= 0)
                     return;
                 const amount = credit;
-                const back = machineKit32.changeCoins(amount, coins);
+                const back = machineKit32$1.changeCoins(amount, coins);
                 credit = 0;
                 cup.push(...back);
                 say(`Returned ${cash(amount)}`);
@@ -255,4 +256,4 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
 }
 
 exports.defineVendingMachine = defineVendingMachine;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/vending-machine.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/vending-machine.cjs.map

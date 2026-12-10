@@ -71,4 +71,4 @@ function definePauseAll(tag = 'usa-pause-all') {
 }
 
 exports.definePauseAll = definePauseAll;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/pause-all.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/pause-all.cjs.map

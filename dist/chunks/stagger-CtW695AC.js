@@ -88,4 +88,4 @@ function staggerChildren(container, options = {}, instance) {
 }
 
 export { staggerChildren as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/stagger-CtW695AC.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/stagger-CtW695AC.js.map

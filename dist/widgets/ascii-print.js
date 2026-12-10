@@ -213,4 +213,4 @@ function defineAsciiPrint(tag = 'usa-ascii-print') {
 }
 
 export { defineAsciiPrint };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/ascii-print.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/ascii-print.js.map

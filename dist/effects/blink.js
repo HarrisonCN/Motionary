@@ -11,4 +11,4 @@ function registerBlink() {
 }
 
 export { effect, registerBlink as register, registerBlink };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/blink.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/blink.js.map

@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 const KEYS = ['C', '±', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '-', '1', '2', '3', '+', '0', '.', '⌫', '='];
 const SAY = { C: 'Clear', '±': 'Change sign', '%': 'Percent', '÷': 'Divide', '×': 'Times', '-': 'Minus', '+': 'Plus', '.': 'Point', '⌫': 'Delete', '=': 'Equals' };
@@ -34,8 +35,8 @@ function defineCalculator(tag = 'usa-calculator') {
         mount() {
             const disabled = this.flag('disabled');
             const sound = this.flag('sound');
-            const start = machineKit32.calcFormat(this.num('value', 0));
-            let s = { ...machineKit32.calcInit(), display: start === 'Error' ? '0' : start };
+            const start = machineKit32$1.calcFormat(this.num('value', 0));
+            let s = { ...machineKit32$1.calcInit(), display: start === 'Error' ? '0' : start };
             let expr = '';
             const root = moments.make('div', 'usa-machine usa-calc');
             root.setAttribute('role', 'group');
@@ -86,11 +87,11 @@ function defineCalculator(tag = 'usa-calculator') {
             const press = (raw) => {
                 if (disabled)
                     return;
-                const k = machineKit32.calcKey(raw);
+                const k = machineKit32$1.calcKey(raw);
                 if (!k)
                     return;
                 const before = s;
-                s = machineKit32.calcStep(s, k);
+                s = machineKit32$1.calcStep(s, k);
                 if (/[÷×+\-]/.test(k))
                     expr = before.op && !before.fresh ? `${expr} ${before.display} ${k}` : before.op ? expr.replace(/.$/, k) : `${before.display} ${k}`;
                 if (k === 'C')
@@ -121,7 +122,7 @@ function defineCalculator(tag = 'usa-calculator') {
                     return;
                 if (e.key === ' ')
                     return;
-                const k = machineKit32.calcKey(e.key);
+                const k = machineKit32$1.calcKey(e.key);
                 if (!k)
                     return;
                 e.preventDefault();
@@ -138,4 +139,4 @@ function defineCalculator(tag = 'usa-calculator') {
 }
 
 exports.defineCalculator = defineCalculator;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/calculator.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/calculator.cjs.map

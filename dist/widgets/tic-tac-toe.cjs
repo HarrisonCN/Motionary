@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineTicTacToe(tag = 'usa-tic-tac-toe') {
     const ctor = base.defineElement(tag, (Base) => class TicTacToe extends Base {
@@ -19,7 +20,7 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
             return this._api?.board() ?? Array(9).fill('');
         }
         get turn() {
-            return machineKit32.tttTurn(this.board);
+            return machineKit32$1.tttTurn(this.board);
         }
         get winner() {
             return this._api?.winner() ?? '';
@@ -84,14 +85,14 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
                     b.setAttribute('aria-disabled', String(!!v || !!over));
                     b.tabIndex = i === focus ? 0 : -1;
                 });
-                const t = machineKit32.tttTurn(board);
+                const t = machineKit32$1.tttTurn(board);
                 status.textContent = over === 'draw' ? 'Draw' : over ? `${big(over)} wins` : computer && t === computer ? `${big(t)} is thinking` : `${big(t)} to move`;
                 root.dataset.turn = over ? '' : t;
                 score.textContent = `X ${tally.x} · O ${tally.o} · Draw ${tally.draw}`;
             };
             draw();
             const finish = () => {
-                const w = machineKit32.tttWinner(board);
+                const w = machineKit32$1.tttWinner(board);
                 if (!w)
                     return false;
                 over = w.winner;
@@ -102,7 +103,7 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
                 return true;
             };
             const place = (i, by) => {
-                const player = machineKit32.tttTurn(board);
+                const player = machineKit32$1.tttTurn(board);
                 board = board.slice();
                 board[i] = player;
                 microKit16.tick(this, 8);
@@ -112,12 +113,12 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
             };
             const computerMove = () => {
                 clearTimeout(timer);
-                if (!computer || over || machineKit32.tttTurn(board) !== computer)
+                if (!computer || over || machineKit32$1.tttTurn(board) !== computer)
                     return;
                 timer = window.setTimeout(() => {
-                    if (over || machineKit32.tttTurn(board) !== computer)
+                    if (over || machineKit32$1.tttTurn(board) !== computer)
                         return;
-                    const i = machineKit32.tttBest(board, computer);
+                    const i = machineKit32$1.tttBest(board, computer);
                     if (i >= 0)
                         place(i, 'computer');
                 }, think);
@@ -125,7 +126,7 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
             const play = (i) => {
                 if (disabled || over || !Number.isInteger(i) || i < 0 || i > 8 || board[i])
                     return;
-                if (computer && machineKit32.tttTurn(board) === computer)
+                if (computer && machineKit32$1.tttTurn(board) === computer)
                     return;
                 place(i, 'person');
                 computerMove();
@@ -193,4 +194,4 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
 }
 
 exports.defineTicTacToe = defineTicTacToe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/tic-tac-toe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/tic-tac-toe.cjs.map

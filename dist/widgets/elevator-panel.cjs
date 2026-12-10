@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineElevatorPanel(tag = 'usa-elevator-panel') {
     const ctor = base.defineElement(tag, (Base) => class ElevatorPanel extends Base {
@@ -50,7 +51,7 @@ function defineElevatorPanel(tag = 'usa-elevator-panel') {
         mount() {
             const disabled = this.flag('disabled');
             const sound = this.flag('sound');
-            const floors = machineKit32.parseFloors(this.getAttribute('floors') ?? 'B1 1 2 3 4 5');
+            const floors = machineKit32$1.parseFloors(this.getAttribute('floors') ?? 'B1 1 2 3 4 5');
             const travel = Math.max(50, this.num('travel-ms', 900));
             const doorMs = Math.max(200, this.num('door-ms', 1600));
             const startAt = floors.indexOf(this.str('floor', floors.includes('1') ? '1' : floors[0]));
@@ -133,7 +134,7 @@ function defineElevatorPanel(tag = 'usa-elevator-panel') {
                 timer = window.setTimeout(fn, ms);
             };
             const step = () => {
-                const ns = machineKit32.nextStop(at, dir, requests);
+                const ns = machineKit32$1.nextStop(at, dir, requests);
                 if (!ns) {
                     dir = 0;
                     moving = false;
@@ -224,4 +225,4 @@ function defineElevatorPanel(tag = 'usa-elevator-panel') {
 }
 
 exports.defineElevatorPanel = defineElevatorPanel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/elevator-panel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/elevator-panel.cjs.map

@@ -11,4 +11,4 @@ function registerKineticDots() {
 }
 
 export { effect, registerKineticDots as register, registerKineticDots };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/kinetic-dots.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/kinetic-dots.js.map

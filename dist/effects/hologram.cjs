@@ -15,4 +15,4 @@ function registerHologram() {
 exports.effect = effect;
 exports.register = registerHologram;
 exports.registerHologram = registerHologram;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/hologram.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/hologram.cjs.map

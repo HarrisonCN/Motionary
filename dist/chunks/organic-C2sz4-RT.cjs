@@ -35,4 +35,4 @@ function organicDelay(i, step, base = 0, variance = 0, seed = 1) {
 
 exports.organicDelay = organicDelay;
 exports.organicJitter = organicJitter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/organic-C2sz4-RT.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/organic-C2sz4-RT.cjs.map

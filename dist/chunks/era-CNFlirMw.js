@@ -22,4 +22,4 @@ function motionEra(root) {
 }
 
 export { DEFAULT_MOTION_ERA as D, MOTION_ERA_ATTR as M, motionEra as m, parseMotionEra as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/era-CNFlirMw.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/era-CNFlirMw.js.map

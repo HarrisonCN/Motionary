@@ -251,4 +251,4 @@ function defineSpringTags(tag = 'usa-spring-tags') {
 }
 
 exports.defineSpringTags = defineSpringTags;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/spring-tags.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/spring-tags.cjs.map

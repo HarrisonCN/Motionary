@@ -11,4 +11,4 @@ function registerLinkChain() {
 }
 
 export { effect, registerLinkChain as register, registerLinkChain };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/link-chain.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/link-chain.js.map

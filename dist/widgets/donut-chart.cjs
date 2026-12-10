@@ -5,4 +5,4 @@ var widgets_donutChart = require('../chunks/donut-chart-Cw_sLg5F.cjs');
 
 
 exports.defineDonutChart = widgets_donutChart.defineDonutChart;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/donut-chart.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/donut-chart.cjs.map

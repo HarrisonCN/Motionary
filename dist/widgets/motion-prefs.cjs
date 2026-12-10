@@ -70,4 +70,4 @@ function defineMotionPrefs(tag = 'usa-motion-prefs') {
 }
 
 exports.defineMotionPrefs = defineMotionPrefs;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/motion-prefs.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/motion-prefs.cjs.map

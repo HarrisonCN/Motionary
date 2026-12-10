@@ -79,4 +79,4 @@ function defineHaloSlider(tag = 'usa-halo-slider') {
 }
 
 export { defineHaloSlider };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/halo-slider.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/halo-slider.js.map

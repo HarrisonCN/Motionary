@@ -90,4 +90,4 @@ function defineConnectBeam(tag = 'usa-connect-beam') {
 
 exports.beamPath = beamPath;
 exports.defineConnectBeam = defineConnectBeam;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/connect-beam-CVaOuWVY.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/connect-beam-CVaOuWVY.cjs.map

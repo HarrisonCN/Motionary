@@ -15,4 +15,4 @@ function registerFluid() {
 exports.effect = effect;
 exports.register = registerFluid;
 exports.registerFluid = registerFluid;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/fluid.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/fluid.cjs.map

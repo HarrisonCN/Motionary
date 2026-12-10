@@ -1,2 +1,2 @@
 export { a as defineModal } from '../chunks/sheet-BqhlbKsy.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/modal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/modal.js.map

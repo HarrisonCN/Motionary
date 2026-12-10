@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineThermostat(tag = 'usa-thermostat') {
     const ctor = base.defineElement(tag, (Base) => class Thermostat extends Base {
@@ -46,7 +47,7 @@ function defineThermostat(tag = 'usa-thermostat') {
             let target = snap(this.num('value', 21));
             let room = this.num('room', 18);
             let unit = this.str('unit', 'C').toUpperCase() === 'F' ? 'F' : 'C';
-            let mode = machineKit32.thermoMode(room, target);
+            let mode = machineKit32$1.thermoMode(room, target);
             let drift = 0;
             let last = performance.now();
             const root = moments.make('div', 'usa-machine usa-thermo');
@@ -82,16 +83,16 @@ function defineThermostat(tag = 'usa-thermostat') {
             foot.append(roomEl, unitBtn, status);
             root.append(dial, foot);
             this.append(root);
-            const deg = (c) => `${machineKit32.tempIn(c, unit)}°${unit}`;
+            const deg = (c) => `${machineKit32$1.tempIn(c, unit)}°${unit}`;
             const words = { heat: 'heating', cool: 'cooling', idle: 'holding' };
             let spokenMode = '';
             const draw = () => {
-                const a = machineKit32.thermoAngle(target, min, max);
+                const a = machineKit32$1.thermoAngle(target, min, max);
                 dial.style.setProperty('--a', `${a}deg`);
                 dial.dataset.mode = mode;
                 dial.setAttribute('aria-valuenow', String(target));
                 dial.setAttribute('aria-valuetext', `${deg(target)}, room ${deg(room)}, ${words[mode]}`);
-                big.textContent = `${machineKit32.tempIn(target, unit)}°`;
+                big.textContent = `${machineKit32$1.tempIn(target, unit)}°`;
                 modeEl.textContent = mode === 'heat' ? 'Heating' : mode === 'cool' ? 'Cooling' : 'Holding';
                 unitBtn.textContent = unit === 'C' ? '°C → °F' : '°F → °C';
                 unitBtn.setAttribute('aria-label', unit === 'C' ? 'Show Fahrenheit' : 'Show Celsius');
@@ -104,7 +105,7 @@ function defineThermostat(tag = 'usa-thermostat') {
                 }
             };
             const updateMode = () => {
-                const m = machineKit32.thermoMode(room, target);
+                const m = machineKit32$1.thermoMode(room, target);
                 if (m !== mode) {
                     mode = m;
                     this.emit('mode', { mode, room: Math.round(room * 10) / 10 });
@@ -115,7 +116,7 @@ function defineThermostat(tag = 'usa-thermostat') {
                 last = performance.now();
                 drift = window.setInterval(() => {
                     const t = performance.now();
-                    const next = machineKit32.thermoDrift(room, target, t - last, rate);
+                    const next = machineKit32$1.thermoDrift(room, target, t - last, rate);
                     last = t;
                     if (next === room)
                         return;
@@ -149,7 +150,7 @@ function defineThermostat(tag = 'usa-thermostat') {
             let dragging = false;
             const fromPointer = (e) => {
                 const r = dial.getBoundingClientRect();
-                return machineKit32.thermoValue(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2), min, max, step);
+                return machineKit32$1.thermoValue(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2), min, max, step);
             };
             this.listen(dial, 'pointerdown', (e) => {
                 if (disabled || e.button > 0)
@@ -201,4 +202,4 @@ function defineThermostat(tag = 'usa-thermostat') {
 }
 
 exports.defineThermostat = defineThermostat;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/thermostat.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/thermostat.cjs.map

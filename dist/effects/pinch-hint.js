@@ -11,4 +11,4 @@ function registerPinchHint() {
 }
 
 export { effect, registerPinchHint as register, registerPinchHint };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/pinch-hint.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/pinch-hint.js.map
