@@ -59,7 +59,7 @@ export function defineGlassDropdown(tag = 'usa-glass-dropdown'): CustomElementCo
       });
       this.append(m.trigger);
       m.trigger.after(m.content);
-      const mo = new MutationObserver(() => this.emit(m.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+      const mo = new MutationObserver(() => (m.trigger.getAttribute('aria-expanded') === 'true' ? this.emit('open') : this.emit('close')));
       mo.observe(m.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
       this._m = m;
       this.onCleanup(() => {

@@ -80,7 +80,7 @@ export function defineGlassSelect(tag = 'usa-glass-select'): CustomElementConstr
       });
       const width = this.getAttribute('width');
       if (width) s.el.style.width = width;
-      const mo = new MutationObserver(() => this.emit(s.trigger.getAttribute('aria-expanded') === 'true' ? 'open' : 'close'));
+      const mo = new MutationObserver(() => (s.trigger.getAttribute('aria-expanded') === 'true' ? this.emit('open') : this.emit('close')));
       mo.observe(s.trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
       this._s = s;
       this.append(s.el);

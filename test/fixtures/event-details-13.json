@@ -3095,7 +3095,7 @@
     },
     "usa-glass-accordion": {
       "usa:toggle": [
-        "{index, open}"
+        "{index, open, value}"
       ]
     },
     "usa-glass-action-button": {
@@ -3129,9 +3129,6 @@
     },
     "usa-glass-date-reel": {
       "usa:change": [
-        "{date, value}"
-      ],
-      "usa:input": [
         "{value}"
       ]
     },
@@ -3143,6 +3140,19 @@
         "(none)"
       ]
     },
+    "usa-glass-dropdown": {
+      "usa:close": [
+        "(none)"
+      ],
+      "usa:open": [
+        "(none)"
+      ],
+      "usa:select": [
+        "{checked, label, value}",
+        "{group, label, value}",
+        "{label, value}"
+      ]
+    },
     "usa-glass-input": {
       "usa:input": [
         "{value}"
@@ -3152,6 +3162,19 @@
       ],
       "usa:submit": [
         "{value}"
+      ]
+    },
+    "usa-glass-menu": {
+      "usa:close": [
+        "(none)"
+      ],
+      "usa:open": [
+        "(none)"
+      ],
+      "usa:select": [
+        "{checked, label, value}",
+        "{group, label, value}",
+        "{label, value}"
       ]
     },
     "usa-glass-popover": {
@@ -3191,9 +3214,6 @@
       "usa:error": [
         "{error}"
       ],
-      "usa:input": [
-        "{progress}"
-      ],
       "usa:reset": [
         "(none)"
       ],
@@ -3229,7 +3249,7 @@
     },
     "usa-glass-toaster": {
       "usa:dismiss": [
-        "{id, reason}"
+        "{id}"
       ],
       "usa:show": [
         "{id}"

@@ -97,7 +97,7 @@
     @media (prefers-reduced-motion: reduce) {nav.side, .ghost {transition: none}}
   </style>
 </head>
-<body>
+<body data-mo-smooth="off">
   <header class="top">
     <button id="menu-btn" class="ghost" type="button" aria-label="Components" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="brand" href="./">Motionary <span>Liquid Glass</span> <small>17.33</small></a>
@@ -106,7 +106,7 @@
       <button id="theme" class="ghost" type="button" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
   </header>
-  <div class="shell">
+  <div class="shell" data-mo-rise="off">
     <nav class="side" id="side" aria-label="Components"><p>Components</p><ul id="list"></ul></nav>
     <article id="content" aria-live="polite"></article>
   </div>
@@ -194,5 +194,7 @@
       e.currentTarget.setAttribute('aria-expanded', String(open));
     };
   </script>
+  <!-- the showcase's shared spring for <details>; native scrolling kept (data-mo-smooth="off"), as on the original docs -->
+  <script type="module" src="./damped.js"></script>
 </body>
 </html>
