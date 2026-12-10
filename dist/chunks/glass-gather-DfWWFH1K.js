@@ -541,4 +541,4 @@ function leanPage(point, options = {}) {
 }
 
 export { GATHER as G, canGather as c, gatherPage as g, leanPage as l };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/glass-gather-DfWWFH1K.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-gather-DfWWFH1K.js.map

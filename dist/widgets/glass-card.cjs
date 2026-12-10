@@ -41,4 +41,4 @@ function defineGlassCard(tag = 'usa-glass-card') {
 }
 
 exports.defineGlassCard = defineGlassCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/glass-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/glass-card.cjs.map
