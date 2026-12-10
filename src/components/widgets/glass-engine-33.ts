@@ -11,7 +11,7 @@
  * - `rovingList()` is the keyboard for menus and lists: arrows, Home / End, type-ahead, Enter / Space.
  * - `glassIcon()` draws the family's small stroke icons.
  */
-import { prefersReducedMotion } from '../base';
+import { caf, prefersReducedMotion, raf } from '../base';
 import { clamp, lensKey, lensPixels, placePanel, stepIndex, typeahead, type Align, type Side } from './glass-kit-33';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -60,7 +60,7 @@ function defs(): SVGSVGElement {
   return s;
 }
 
-const maps = new Map<string, string>();
+const maps = /*#__PURE__*/ new Map<string, string>();
 /** The lens map of a size as a data URL (cached; at most 256 px on the long side). */
 function lensUrl(w: number, h: number, r: number, bezel: number): string {
   const key = lensKey(w, h, r, bezel);
@@ -128,9 +128,9 @@ export function glassify(el: HTMLElement, opts: GlassOpts = {}): GlassHandle {
   let w = 0;
   let h = 0;
   let r = -1;
-  let raf = 0;
+  let frame = 0;
   const build = () => {
-    raf = 0;
+    frame = 0;
     const nw = Math.round(el.offsetWidth);
     const nh = Math.round(el.offsetHeight);
     if (!nw || !nh) return;
@@ -159,7 +159,7 @@ export function glassify(el: HTMLElement, opts: GlassOpts = {}): GlassHandle {
     el.style.setProperty('--lg-filter', `url(#${id})`);
   };
   const schedule = () => {
-    if (!raf) raf = requestAnimationFrame(build);
+    if (!frame) frame = raf(build, el);
   };
   const ro = new ResizeObserver(schedule);
   ro.observe(el);
@@ -174,7 +174,7 @@ export function glassify(el: HTMLElement, opts: GlassOpts = {}): GlassHandle {
     },
     dispose() {
       ro.disconnect();
-      if (raf) cancelAnimationFrame(raf);
+      if (frame) caf(frame);
       filter.remove();
       el.style.removeProperty('--lg-filter');
       el.removeAttribute('data-lg');
@@ -751,7 +751,7 @@ export function labelSlot(text: string, cls = 'usa-lg-label'): HTMLSpanElement {
 
 /* ------------------------------------------------------------- children ------------------------------------------ */
 
-const KIDS = new WeakMap<Element, Node[]>();
+const KIDS = /*#__PURE__*/ new WeakMap<Element, Node[]>();
 /** The host's own child nodes, taken once (later mounts reuse them; the component moves them where it needs them). */
 export function keepChildren(host: Element): Node[] {
   let k = KIDS.get(host);

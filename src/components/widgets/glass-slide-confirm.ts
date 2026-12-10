@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { caf, defineElement, raf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { hostSprings, tick } from './micro-kit-16';
@@ -208,14 +208,14 @@ export function defineGlassSlideConfirm(tag = 'usa-glass-slide-confirm'): Custom
             if (x >= r) {
               glide = null;
               void confirm();
-            } else glide = requestAnimationFrame(step);
+            } else glide = raf(step, root);
           };
-          glide = requestAnimationFrame(step);
+          glide = raf(step, root);
         }
       });
       this.listen(root, 'keyup', (e: KeyboardEvent) => {
         if ((e.key === ' ' || e.key === 'Enter') && glide !== null) {
-          cancelAnimationFrame(glide);
+          caf(glide);
           glide = null;
           if (state === 'idle' || state === 'drag') s.set({ x: 0 }, { spring: 'release' });
         }
@@ -231,7 +231,7 @@ export function defineGlassSlideConfirm(tag = 'usa-glass-slide-confirm'): Custom
       }
       this.onCleanup(() => {
         clearTimeout(timer);
-        if (glide !== null) cancelAnimationFrame(glide);
+        if (glide !== null) caf(glide);
         s.stop();
         glass.dispose();
         root.remove();

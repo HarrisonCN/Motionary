@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { numIn } from './glass-kit-33';
@@ -56,7 +56,7 @@ export function defineGlassBadge(tag = 'usa-glass-badge'): CustomElementConstruc
         return;
       }
       let anim: Animation | null = null;
-      requestAnimationFrame(() => {
+      raf(() => {
         const first = track.firstElementChild as HTMLElement | null;
         const w = first ? first.offsetWidth : 40;
         const speed = numIn(this.getAttribute('speed'), 0.05, 4, 0.4);

@@ -69,7 +69,7 @@ export interface GlassToastFn {
  * `glassToast('Saved')`, `glassToast.success('Sent', { description })`, `glassToast.promise(save(), { loading, success,
  * error })`, `glassToast.update(id, {...})`, `glassToast.dismiss(id)`.
  */
-export const glassToast: GlassToastFn = Object.assign((input: string | GlassToastOptions, options?: GlassToastOptions) => show(input, undefined, options), {
+export const glassToast: GlassToastFn = /*#__PURE__*/ Object.assign((input: string | GlassToastOptions, options?: GlassToastOptions) => show(input, undefined, options), {
   success: (t: string, o?: GlassToastOptions) => show(t, 'success', o),
   info: (t: string, o?: GlassToastOptions) => show(t, 'info', o),
   warning: (t: string, o?: GlassToastOptions) => show(t, 'warning', o),

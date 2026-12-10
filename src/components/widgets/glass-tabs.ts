@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make, uniqueId } from './moments';
 import { hostSprings, tick } from './micro-kit-16';
@@ -148,7 +148,7 @@ export function defineGlassTabs(tag = 'usa-glass-tabs'): CustomElementConstructo
       };
       this._select = select;
       paint();
-      requestAnimationFrame(() => moveTo(indexOf(this._value), true));
+      raf(() => moveTo(indexOf(this._value), true), this);
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(() => {
           if (!root.hasAttribute('data-drag')) moveTo(indexOf(this._value), true);

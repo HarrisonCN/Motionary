@@ -1,4 +1,4 @@
-import { defineElement, prefersReducedMotion, type UsaElement } from '../base';
+import { defineElement, prefersReducedMotion, raf, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { tick } from './micro-kit-16';
@@ -233,9 +233,9 @@ export function sweepPage(o: SweepOptions): boolean {
             ctx.arc(q.x, q.y, 1.5 + q.life * 1.5, 0, Math.PI * 2);
             ctx.fill();
           }
-          if (t < 1 && anim && anim.playState !== 'finished') requestAnimationFrame(draw);
+          if (t < 1 && anim && anim.playState !== 'finished') raf(draw);
         };
-        requestAnimationFrame(draw);
+        raf(draw);
       })
       .catch(() => undefined);
     vt.finished.then(cleanup, cleanup);
