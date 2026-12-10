@@ -15,4 +15,4 @@ function registerToggleKnob() {
 exports.effect = effect;
 exports.register = registerToggleKnob;
 exports.registerToggleKnob = registerToggleKnob;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/toggle-knob.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/toggle-knob.cjs.map

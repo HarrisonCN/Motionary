@@ -5,4 +5,4 @@ var widgets_meteors = require('../chunks/meteors-_SZe1vD2.cjs');
 
 
 exports.defineMeteors = widgets_meteors.defineMeteors;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/meteors.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/meteors.cjs.map

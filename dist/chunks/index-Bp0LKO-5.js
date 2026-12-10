@@ -434,4 +434,4 @@ function timeline(entries, options = {}) {
 }
 
 export { MOTION_ENGINE_VERSION as M, animate as a, cubicBezier as b, control as c, spring as d, stagger as e, timeline as f, group as g, parallel as p, sequence as s, toEasingFn as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/chunks/index-Bp0LKO-5.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/index-Bp0LKO-5.js.map

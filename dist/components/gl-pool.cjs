@@ -354,4 +354,4 @@ exports.glPoolStats = glPoolStats;
 exports.glSupport = glSupport;
 exports.installGLPool = installGLPool;
 exports.uninstallGLPool = uninstallGLPool;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/gl-pool.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/gl-pool.cjs.map

@@ -15,4 +15,4 @@ function registerBreathe() {
 exports.effect = effect;
 exports.register = registerBreathe;
 exports.registerBreathe = registerBreathe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/breathe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/breathe.cjs.map

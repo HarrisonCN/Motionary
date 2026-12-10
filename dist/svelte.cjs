@@ -1,7 +1,7 @@
 'use strict';
 
 var core = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-CZAiLcZw.cjs');
+var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
 
 /**
  * motionary - Svelte integration
@@ -62,4 +62,4 @@ function scrollStagger(node, options = {}) {
 
 exports.scrollAnimate = scrollAnimate;
 exports.scrollStagger = scrollStagger;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/svelte.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/svelte.cjs.map

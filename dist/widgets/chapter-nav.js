@@ -78,4 +78,4 @@ function defineChapterNav(tag = 'usa-chapter-nav') {
 }
 
 export { defineChapterNav };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/chapter-nav.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/chapter-nav.js.map

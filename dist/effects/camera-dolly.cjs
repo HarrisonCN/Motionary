@@ -15,4 +15,4 @@ function registerCameraDolly() {
 exports.effect = effect;
 exports.register = registerCameraDolly;
 exports.registerCameraDolly = registerCameraDolly;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/camera-dolly.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/camera-dolly.cjs.map

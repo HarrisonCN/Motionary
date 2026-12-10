@@ -1080,6 +1080,29 @@ function defineTypewriter(tag = 'usa-typewriter') {
 }
 
 /**
+ * 17.33 (18.0 preparation, "Life & breath"): the motion era of a page.
+ *
+ * `<html data-mo-era="18">` previews the 18.0 defaults in 17.x (motion tokens, organic stagger, the shared breath);
+ * `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0. Without the
+ * attribute the page gets the package's own default: `'17'` in 17.x, `'18'` from 18.0.
+ * Reading the attribute is all this module does: no `window` access at import, SSR-safe.
+ */
+/** The attribute that sets the era (on `<html>`, or on any root passed to `motionEra()`). */
+const MOTION_ERA_ATTR = 'data-mo-era';
+/** The era a page gets without the attribute (17.x: `'17'`; 18.0 flips it to `'18'`). */
+const DEFAULT_MOTION_ERA = '17';
+/** `'17'` / `'18'` from a raw attribute value; anything else is the default era. */
+function parseMotionEra(v) {
+    const s = String(v ?? '').trim();
+    return s === '17' || s === '18' ? s : DEFAULT_MOTION_ERA;
+}
+/** The era of `root` (default `<html>`); the default era without a DOM. */
+function motionEra(root) {
+    const el = root || (typeof document !== 'undefined' ? document.documentElement : null);
+    return parseMotionEra(el?.getAttribute?.(MOTION_ERA_ATTR));
+}
+
+/**
  * Motion design tokens 2.0 (10.6): the W3C Design Tokens Community Group
  * format (DTCG, stable 2025.10) — import with alias resolution and
  * validation, export in the stable or the earlier draft shape.
@@ -1268,7 +1291,7 @@ function exportDesignTokens(tokens = getMotionTokens(), o = {}) {
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
-/** The default motion scale (Material / Fluent-inspired). */
+/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
 const MOTION_TOKENS = {
     duration: { instant: 0, fast: 150, normal: 300, slow: 600, slower: 900, slowest: 1400 },
     easing: {
@@ -1286,6 +1309,39 @@ const MOTION_TOKENS = {
         bouncy: { stiffness: 260, damping: 12, mass: 1 },
         wobbly: { stiffness: 180, damping: 8, mass: 1 },
         stiff: { stiffness: 500, damping: 40, mass: 1 },
+    },
+};
+/**
+ * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
+ * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
+ */
+const MOTION_TOKENS_17 = /*#__PURE__*/ clone(MOTION_TOKENS);
+/**
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
+ * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
+ * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
+ */
+const MOTION_TOKENS_18 = {
+    duration: { instant: 0, fast: 180, normal: 360, slow: 720, slower: 1100, slowest: 2200, breath: 5500 },
+    easing: {
+        linear: 'linear',
+        standard: 'cubic-bezier(0.3, 0.2, 0.1, 1)',
+        emphasized: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        decelerate: 'cubic-bezier(0, 0, 0, 1)',
+        accelerate: 'cubic-bezier(0.3, 0, 1, 1)',
+        spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        bounce: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        inhale: 'cubic-bezier(0.45, 0, 0.55, 1)',
+        exhale: 'cubic-bezier(0.3, 0.2, 0.1, 1)',
+    },
+    spring: {
+        gentle: { stiffness: 120, damping: 14, mass: 1 },
+        snappy: { stiffness: 300, damping: 30, mass: 1 },
+        bouncy: { stiffness: 260, damping: 12, mass: 1 },
+        wobbly: { stiffness: 180, damping: 8, mass: 1 },
+        stiff: { stiffness: 500, damping: 40, mass: 1 },
+        alive: { stiffness: 140, damping: 18, mass: 1 },
     },
 };
 let active = /*#__PURE__*/ clone(MOTION_TOKENS);
@@ -1461,6 +1517,28 @@ function resolveEasingToken(v, fallback) {
     if (!v)
         return fallback;
     return active.easing[v] ?? v;
+}
+/** The token scale of an era: `'17'` → `MOTION_TOKENS_17`, `'18'` → `MOTION_TOKENS_18` (a copy). */
+function motionEraTokens(era) {
+    return clone(parseMotionEra(era) === '18' ? MOTION_TOKENS_18 : MOTION_TOKENS_17);
+}
+/**
+ * Set the motion era on `root` (default `<html>`): writes `data-mo-era`, applies that era's tokens as CSS custom
+ * properties and makes them the active set for `motionToken()`. Returns an undo function.
+ * In 17.x `setMotionEra('18')` previews 18.0; after 18.0 `setMotionEra('17')` pins the old feel.
+ */
+function setMotionEra(era, root, prefix = '--usa') {
+    const el = root || (typeof document !== 'undefined' ? document.documentElement : null);
+    const prevAttr = el ? el.getAttribute(MOTION_ERA_ATTR) : null;
+    const e = parseMotionEra(era);
+    if (el)
+        el.setAttribute(MOTION_ERA_ATTR, e);
+    const undoTokens = applyMotionTokens(motionEraTokens(e), el || undefined, prefix);
+    return () => {
+        undoTokens();
+        if (el)
+            prevAttr === null ? el.removeAttribute(MOTION_ERA_ATTR) : el.setAttribute(MOTION_ERA_ATTR, prevAttr);
+    };
 }
 
 /** 4.1: whether `scrub()` can use native ScrollTimeline / ViewTimeline here. */
@@ -12213,6 +12291,7 @@ exports.CARD_EFFECTS = CARD_EFFECTS;
 exports.CLICK_EFFECTS = CLICK_EFFECTS;
 exports.COMPONENT_CATEGORIES = COMPONENT_CATEGORIES;
 exports.CURSOR_MODES = CURSOR_MODES;
+exports.DEFAULT_MOTION_ERA = DEFAULT_MOTION_ERA;
 exports.EFFECT_KINDS = EFFECT_KINDS;
 exports.EFFECT_TRIGGERS = EFFECT_TRIGGERS;
 exports.GL_FALLBACKS = GL_FALLBACKS;
@@ -12224,10 +12303,13 @@ exports.MICRO_FEEDBACK = MICRO_FEEDBACK;
 exports.MICRO_FEELS = MICRO_FEELS;
 exports.MICRO_SPRINGS = MICRO_SPRINGS;
 exports.MORPH_ICONS = MORPH_ICONS;
+exports.MOTION_ERA_ATTR = MOTION_ERA_ATTR;
 exports.MOTION_SCALE = MOTION_SCALE;
 exports.MOTION_SENSITIVITY = MOTION_SENSITIVITY;
 exports.MOTION_SENSITIVITY_LEVELS = MOTION_SENSITIVITY_LEVELS;
 exports.MOTION_TOKENS = MOTION_TOKENS;
+exports.MOTION_TOKENS_17 = MOTION_TOKENS_17;
+exports.MOTION_TOKENS_18 = MOTION_TOKENS_18;
 exports.PACKS = PACKS;
 exports.PACK_PRIMITIVES = PACK_PRIMITIVES;
 exports.PAGE_EFFECTS = PAGE_EFFECTS;
@@ -12416,6 +12498,8 @@ exports.microTransform = microTransform;
 exports.morphPath = morphPath;
 exports.morphTo = morphTo;
 exports.motionAllowed = motionAllowed;
+exports.motionEra = motionEra;
+exports.motionEraTokens = motionEraTokens;
 exports.motionScale = motionScale;
 exports.motionToken = motionToken;
 exports.motionTokensToCss = motionTokensToCss;
@@ -12429,6 +12513,7 @@ exports.pageTransition = pageTransition;
 exports.parseDuration = parseDuration;
 exports.parseEasing = parseEasing;
 exports.parseMicro = parseMicro;
+exports.parseMotionEra = parseMotionEra;
 exports.parseNativeSettings = parseNativeSettings;
 exports.pathsCompatible = pathsCompatible;
 exports.pinchScale = pinchScale;
@@ -12458,6 +12543,7 @@ exports.scrambleFrame = scrambleFrame;
 exports.scrollToTarget = scrollToTarget;
 exports.setAnimationBudget = setAnimationBudget;
 exports.setFrameBudget = setFrameBudget;
+exports.setMotionEra = setMotionEra;
 exports.setMotionIntensity = setMotionIntensity;
 exports.setMotionLevel = setMotionLevel;
 exports.setMotionSensitivity = setMotionSensitivity;
@@ -12496,4 +12582,4 @@ exports.viewTransition = viewTransition;
 exports.warnBaseline = warnBaseline;
 exports.watchPowerSaver = watchPowerSaver;
 exports.withoutDeprecations = withoutDeprecations;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/lite.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/lite.cjs.map

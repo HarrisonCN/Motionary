@@ -44,7 +44,8 @@ version, and read the CHANGELOG before upgrading:
 
 - `latest` follows the newest 17.x minor. The previous major's last minor gets an `-lts` dist-tag when a major ships:
   **`v16-lts` = the last 16.x release**, with security and severe fixes at least until 18.0 ships (`v15-lts` and
-  `v14-lts` were set the same way). No 18.0 is planned.
+  `v14-lts` were set the same way). 18.0 ("Life & breath") is announced in 17.33 ([deprecations-v18.md](./deprecations-v18.md)):
+  it removes nothing, and when it ships the last 17.x becomes `v17-lts` the same way.
 - `npx motionary@v16-lts …` keeps the commands 17.0 removed (`doctor --v15`, `migrate --to 15`).
 - Lite (`motionary/components/lite`) stays ≤ 70 KB gzip with zero runtime dependencies on every line.
 - Tag reference: [versions.md](./versions.md).

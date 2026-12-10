@@ -104,4 +104,4 @@ exports.PAPER_FX = PAPER_FX;
 exports.paperRandom = paperRandom;
 exports.registerPaperPack = registerPaperPack;
 exports.roughLine = roughLine;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/fx-paper.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/fx-paper.cjs.map

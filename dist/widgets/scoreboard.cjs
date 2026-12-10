@@ -178,4 +178,4 @@ function defineScoreboard(tag = 'usa-scoreboard') {
 }
 
 exports.defineScoreboard = defineScoreboard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/widgets/scoreboard.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/scoreboard.cjs.map

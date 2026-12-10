@@ -11,4 +11,4 @@ function registerParticleText() {
 }
 
 export { effect, registerParticleText as register, registerParticleText };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/particle-text.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/particle-text.js.map

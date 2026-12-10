@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var core$1 = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-CZAiLcZw.cjs');
+var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
 var core = require('./chunks/core-DzmHwVvE.cjs');
 var presets = require('./chunks/presets-DxTE78sH.cjs');
 
@@ -144,4 +144,4 @@ exports.resolvePreset = presets.resolvePreset;
 exports.reversePreset = presets.reversePreset;
 exports.default = ScrollAnimate;
 exports.parallax = parallax;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/index.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/index.cjs.map

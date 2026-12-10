@@ -1,7 +1,7 @@
 'use strict';
 
 var core = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-CZAiLcZw.cjs');
+var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
 
 /**
  * motionary - React Integration
@@ -64,4 +64,4 @@ function createReactHooks(React) {
 
 exports.createReactHooks = createReactHooks;
 exports.withLatestCallbacks = withLatestCallbacks;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/react.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/react.cjs.map

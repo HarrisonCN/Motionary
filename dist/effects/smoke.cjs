@@ -15,4 +15,4 @@ function registerSmoke() {
 exports.effect = effect;
 exports.register = registerSmoke;
 exports.registerSmoke = registerSmoke;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/effects/smoke.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/smoke.cjs.map

@@ -167,6 +167,11 @@ timeline().to('.card', 'fade-up', { duration: 'slow', easing: 'spring' }); // to
 | `easing` | `linear` · `standard` · `emphasized` · `decelerate` · `accelerate` · `spring` · `bounce` |
 | `spring` (stiffness / damping / mass) | `gentle` 120/14/1 · `snappy` 300/30/1 · `bouncy` 260/12/1 · `wobbly` 180/8/1 · `stiff` 500/40/1 |
 
+17.33: this is the 17 scale (`MOTION_TOKENS_17`). The 18 scale ("Life & breath", the default from 18.0) is
+`MOTION_TOKENS_18` — longer durations, `duration.breath` 5500, `easing.standard` = the exhale curve, `easing.inhale` /
+`exhale`, `spring.alive` 140/18/1; for Motion Tokens 2.0 `MOTION_TOKENS_2_18` / `motionTokenSetForEra('18')`.
+Preview a page with `setMotionEra('18')` ([deprecations-v18.md](./deprecations-v18.md#motion-tokens)).
+
 Prebuilt files: [`docs/motion-tokens.css`](./motion-tokens.css) and [`docs/motion.tokens.json`](./motion.tokens.json) (DTCG; `$type: duration | cubicBezier | spring`).
 
 ### API
@@ -174,6 +179,8 @@ Prebuilt files: [`docs/motion-tokens.css`](./motion-tokens.css) and [`docs/motio
 | Function | |
 |---|---|
 | `MOTION_TOKENS` | The default scale. |
+| `MOTION_TOKENS_17` · `MOTION_TOKENS_18` · `motionEraTokens(era)` | 17.33: the 17 and 18 scales by name. |
+| `setMotionEra(era, root?, prefix?)` · `motionEra(root?)` · `parseMotionEra(v)` | 17.33: set / read `<html data-mo-era>`; `setMotionEra` also applies that era's tokens. Returns undo. |
 | `applyMotionTokens(partial?, root?, prefix?)` | Merge over the defaults, write `--usa-*` vars on `root` (default `<html>`), make it the active scale. Returns undo. |
 | `importMotionTokens(json, base?)` | DTCG (`$value`/`$type`), Tokens Studio (`value`/`type`), Style Dictionary (`value`, nested). Reads leaves under any `duration` / `easing` / `spring` group (any depth) and typed leaves (`duration`, `cubicBezier`, `transition`, `spring`). |
 | `motionTokensToCss(tokens?, selector?, prefix?)` · `motionTokensToVars()` · `motionTokensToJSON()` | Export. |

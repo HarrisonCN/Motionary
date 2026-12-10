@@ -1,5 +1,6 @@
-import { MOTION_TOKENS, resolveTokenAliases, parseDuration, parseEasing, applyMotionTokens } from './tokens.js';
+import { MOTION_TOKENS, MOTION_TOKENS_18, resolveTokenAliases, parseDuration, parseEasing, applyMotionTokens } from './tokens.js';
 export { validateDesignTokens } from './tokens.js';
+import { p as parseMotionEra } from '../chunks/era-CNFlirMw.js';
 
 /**
  * Motion Tokens 2.0 (14.1) — the token set: durations, easing curves, springs, spatial distances and motion
@@ -39,6 +40,30 @@ const MOTION_TOKENS_2 = {
         compact: { duration: { fast: 120, normal: 240, slow: 480, slower: 720, slowest: 1120 }, distance: { xs: 2, sm: 4, md: 8, lg: 16, xl: 32 } },
     },
 };
+/**
+ * 17.33: the 18 token set ("Life & breath") — the 18 scale, enter and transition on the exhale, emphasis on the
+ * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set from 18.0; opt-in before
+ * (`motionTokenSetForEra('18')`). `MOTION_TOKENS_2` stays the 17 set through 18.x.
+ */
+const MOTION_TOKENS_2_18 = {
+    duration: { ...MOTION_TOKENS_18.duration },
+    easing: { ...MOTION_TOKENS_18.easing },
+    spring: /*#__PURE__*/ Object.fromEntries(Object.entries(MOTION_TOKENS_18.spring).map(([k, v]) => [k, { ...v }])),
+    distance: { none: 0, xs: 4, sm: 8, md: 16, lg: 32, xl: 64 },
+    semantic: {
+        enter: { default: { duration: '{duration.normal}', easing: '{easing.exhale}', distance: '{distance.md}' } },
+        exit: { default: { duration: '{duration.fast}', easing: '{easing.accelerate}', distance: '{distance.sm}' } },
+        emphasis: { default: { duration: '{duration.normal}', easing: '{easing.emphasized}', distance: '{distance.xs}', spring: '{spring.alive}' } },
+        transition: { default: { duration: '{duration.normal}', easing: '{easing.exhale}' } },
+    },
+    modes: {
+        compact: { duration: { fast: 144, normal: 288, slow: 576, slower: 880, slowest: 1760 }, distance: { xs: 2, sm: 4, md: 8, lg: 16, xl: 32 } },
+    },
+};
+/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
+function motionTokenSetForEra(era) {
+    return cloneSet(parseMotionEra(era) === '18' ? MOTION_TOKENS_2_18 : MOTION_TOKENS_2);
+}
 const cloneSem = (s) => Object.fromEntries(keys(s || {}).map((k) => [k, Object.fromEntries(keys(s[k] || {}).map((n) => [n, { ...s[k][n] }]))]));
 function cloneOv(o) {
     const out = {};
@@ -845,5 +870,5 @@ function motionTokensFromFigma(json, o = {}) {
     return out;
 }
 
-export { GENTLE_MOTION_MODE, MOTION_TOKENS_2, MOTION_TOKENS_VERSION, REDUCED_MOTION_MODE, SEMANTIC_KINDS, applyMotionTokenSet, defineMotionTokens, gentleMotionOverrides, isCssEasing, kebab, motionKeyframes, motionOptions, motionTokenSetFromDTCG, motionTokenSetToCss, motionTokenSetToDTCG, motionTokenSetVars, motionTokensFromFigma, motionTokensToFigma, prefersReducedMotion, reducedMotionOverrides, resolveMotionToken, resolveSemantic, toSceneTokens, tokenRefPath, validateMotionTokens, withMode, withSceneTokens };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.32.0/dist/components/motion-tokens.js.map
+export { GENTLE_MOTION_MODE, MOTION_TOKENS_2, MOTION_TOKENS_2_18, MOTION_TOKENS_VERSION, REDUCED_MOTION_MODE, SEMANTIC_KINDS, applyMotionTokenSet, defineMotionTokens, gentleMotionOverrides, isCssEasing, kebab, motionKeyframes, motionOptions, motionTokenSetForEra, motionTokenSetFromDTCG, motionTokenSetToCss, motionTokenSetToDTCG, motionTokenSetVars, motionTokensFromFigma, motionTokensToFigma, prefersReducedMotion, reducedMotionOverrides, resolveMotionToken, resolveSemantic, toSceneTokens, tokenRefPath, validateMotionTokens, withMode, withSceneTokens };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/motion-tokens.js.map
