@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN" data-mo-era="18">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生命与呼吸 · Motionary 18</title>
+  <meta name="description" content="Motionary 18 的设计方向“生命与呼吸”：整页共用一口气，静止时只变体积、纵深和光，一次只有一处在呼吸，按下先蓄力，进场带一点确定的错落，闲置会睡。每一节都用 motionary/runtime/breath 实时驱动。">
+  <style>
+    :root {
+      --black: #050608; --white: #ffffff; --cool: #f8f9fb;
+      --ice: #7cc4ff; --cobalt: #2456e8;
+      --ink: #0b0d10; --ink-2: #4a525c; --ink-3: #8a929c; --rule: #e3e6ea;
+      --on-black: #eef2f6; --on-black-2: #8d97a3; --rule-black: #1a1e24;
+      --sans: "Inter", "SF Pro Text", "SF Pro Display", system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --wide: min(1180px, calc(100% - 48px));
+      --shadow: 0 1px 2px rgb(11 13 16 / 6%), 0 18px 40px -18px rgb(36 86 232 / 14%);
+      --b: 0; /* live breath value 0..1, written once per frame */
+      --d: 1; /* live breath depth 0..1 */
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--white); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; border-radius: 6px; }
+    h1, h2, h3, p { margin: 0; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    .wrap { width: var(--wide); margin-inline: auto; }
+
+    /* ── top bar ───────────────────────────────────────────── */
+    .bar { position: absolute; inset: 0 0 auto; z-index: 3; color: var(--on-black); }
+    .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 13px; }
+    .bar a { text-decoration: none; opacity: .82; }
+    .bar a:hover { opacity: 1; }
+    .bar nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    .brand { font-weight: 600; letter-spacing: -.01em; opacity: 1 !important; }
+
+    /* ── hero ──────────────────────────────────────────────── */
+    .hero { position: relative; min-height: max(640px, 100svh); background: var(--black); color: var(--on-black); overflow: hidden; display: grid; }
+    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hero .wrap { position: relative; z-index: 2; display: grid; grid-template-rows: 1fr auto; padding: 120px 0 36px; }
+    .hero-copy { align-self: center; max-width: 620px; text-shadow: 0 0 24px rgb(5 6 8 / 70%); }
+    .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ice); }
+    .hero h1 { margin-top: 22px; font-weight: 600; font-size: clamp(54px, 9.2vw, 128px); line-height: .98; letter-spacing: -.055em; }
+    .hero h1 span { display: block; color: var(--on-black-2); }
+    .hero .lede { margin-top: 28px; max-width: 30em; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; color: #b7c0cb; }
+    .hero-foot { display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 36px; align-items: end; border-top: 1px solid var(--rule-black); padding-top: 18px; }
+    .read { display: grid; gap: 6px; }
+    .read b { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--on-black-2); }
+    .read span { font: 400 15px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--on-black); min-width: 6ch; }
+    .read .live { color: var(--ice); }
+    .hero-foot .hint { justify-self: end; font-size: 12px; color: var(--on-black-2); }
+
+    /* ── sections ──────────────────────────────────────────── */
+    section.chapter { padding: clamp(88px, 12vw, 168px) 0; border-top: 1px solid var(--rule); }
+    section.chapter.cool { background: var(--cool); }
+    section.chapter.dark { background: var(--black); color: var(--on-black); border-top-color: var(--rule-black); }
+    .head { display: grid; grid-template-columns: 120px 1fr; gap: 24px; margin-bottom: clamp(40px, 6vw, 72px); }
+    .num { font: 500 12px/1.9 var(--mono); color: var(--ink-3); letter-spacing: .08em; }
+    .dark .num { color: var(--on-black-2); }
+    .head h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.04em; max-width: 14em; }
+    .head p { margin-top: 20px; max-width: 38em; font-size: 17px; line-height: 1.75; color: var(--ink-2); }
+    .dark .head p { color: #a9b3bf; }
+    .head p code, .note code { font: 13.5px var(--mono); background: rgb(11 13 16 / 5%); padding: .1em .35em; border-radius: 5px; }
+    .dark .head p code { background: rgb(255 255 255 / 7%); }
+    .note { margin-top: 26px; font-size: 13.5px; line-height: 1.7; color: var(--ink-3); max-width: 60em; }
+    .dark .note { color: var(--on-black-2); }
+
+    /* chips (one control style for the whole page) */
+    .chips { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(11 13 16 / 5%); }
+    .dark .chips { background: rgb(255 255 255 / 6%); }
+    .chips button, .btn { font: 500 13px/1 var(--sans); padding: 9px 15px; border-radius: 999px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+    .chips button[aria-pressed="true"] { background: var(--white); box-shadow: 0 1px 2px rgb(11 13 16 / 12%); }
+    .dark .chips button[aria-pressed="true"] { background: #1b2028; box-shadow: none; }
+    .btn { background: var(--ink); color: var(--white); padding: 11px 18px; }
+    .dark .btn { background: var(--on-black); color: var(--black); }
+    .tools { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 28px; font-size: 13px; color: var(--ink-2); }
+    .dark .tools { color: var(--on-black-2); }
+
+    /* ── 01 curve ──────────────────────────────────────────── */
+    .curve { width: 100%; height: auto; display: block; overflow: visible; }
+    .curve .axis { stroke: var(--rule); }
+    .curve .tick { stroke: #c9ced5; }
+    .curve .tick.major { stroke: #9aa2ac; }
+    .curve .old { fill: none; stroke: #b8bfc8; stroke-width: 1.5; stroke-dasharray: 3 5; }
+    .curve .now { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .curve .zone { fill: rgb(124 196 255 / 13%); }
+    .curve text { font: 11px var(--mono); fill: var(--ink-3); }
+    .curve .cursor { stroke: var(--cobalt); stroke-width: 1; }
+    .curve .dot { fill: var(--cobalt); }
+    .legend { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 22px; font-size: 13px; color: var(--ink-2); }
+    .legend i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 8px; border-top: 2px solid var(--ink); }
+    .legend i.old { border-top: 1.5px dashed #b8bfc8; }
+    .legend i.acc { border-top-color: var(--cobalt); }
+
+    /* ── 02 still life ─────────────────────────────────────── */
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .plinth { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; background: var(--white); border: 1px solid var(--rule); display: grid; place-items: center; overflow: hidden; }
+    .plinth figcaption { position: absolute; inset: auto 22px 20px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+    .plinth figcaption .mono { color: var(--ink-3); font-size: 12px; }
+    .obj { will-change: transform; }
+    /* glass slab: refracts the stripes behind it */
+    .stripes { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #eef1f5 0 10px, #ffffff 10px 20px); }
+    .glass { position: relative; width: 46%; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden;
+      background: repeating-linear-gradient(90deg, #e6ebf1 0 12px, #fbfcfe 12px 24px);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 90%), inset 0 -40px 60px -40px rgb(124 196 255 / 35%), 0 1px 2px rgb(11 13 16 / 8%), 0 calc(20px + 6px * var(--sh, 0)) 46px -20px rgb(36 86 232 / calc(18% + 4% * var(--sh, 0))); }
+    .glass::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(255 255 255 / 85%) 0 22%, transparent 46%), linear-gradient(90deg, rgb(124 196 255 / 18%), transparent 8% 92%, rgb(255 180 160 / 10%)); }
+    .glass::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / calc(var(--li, 0) * 1%)); }
+    /* paper */
+    .paper { width: 58%; aspect-ratio: 1 / 1.3; background: #fdfdfc; border-radius: 4px; padding: 9% 10%;
+      box-shadow: 0 1px 1px rgb(11 13 16 / 6%), 0 calc(14px + 6px * var(--sh, 0)) 34px -16px rgb(11 13 16 / calc(16% + 3% * var(--sh, 0))); display: grid; align-content: start; gap: 9%; }
+    .paper i { display: block; height: 6px; border-radius: 3px; background: #e7e9ec; }
+    .paper i:first-child { width: 56%; height: 9px; background: var(--ink); opacity: .82; }
+    .paper i:nth-child(3) { width: 84%; } .paper i:nth-child(5) { width: 62%; }
+    /* dial */
+    .dial { width: 64%; aspect-ratio: 1; }
+    .dial .ring { fill: #fbfcfd; stroke: var(--rule); }
+    .dial line { stroke: #b4bbc4; stroke-width: 1; }
+    .dial line.m { stroke: var(--ink); stroke-width: 1.4; }
+    .dial .hand { stroke: var(--cobalt); stroke-width: 2; stroke-linecap: round; }
+    .dial .hub { fill: var(--ink); }
+    .dial text { font: 9px var(--mono); fill: var(--ink-3); }
+
+    /* ── 03 one at a time ──────────────────────────────────── */
+    .field { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+    .cell { position: relative; aspect-ratio: 1; border-radius: 22px; border: 1px solid var(--rule-black); background: #0b0d11; color: var(--on-black-2); display: grid; place-items: center; cursor: pointer; padding: 0; font: inherit; }
+    .cell .pip { width: 34%; aspect-ratio: 1; border-radius: 50%; background: #1d232c; transition: background .6s var(--exhale); }
+    .cell[data-on] .pip { background: radial-gradient(circle at 50% 45%, var(--ice), var(--cobalt) 70%); }
+    .cell span { position: absolute; left: 14px; bottom: 12px; font: 10.5px var(--mono); letter-spacing: .06em; }
+    .cell[data-on] span { color: var(--ice); }
+    .cell:focus-visible { outline-color: var(--ice); }
+
+    /* ── 04 press ──────────────────────────────────────────── */
+    .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .bay { border-radius: 28px; background: var(--white); border: 1px solid var(--rule); padding: 28px; display: grid; gap: 26px; }
+    .bay header { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+    .bay header b { font-weight: 600; color: var(--ink); font-size: 15px; }
+    .pad { justify-self: center; width: 132px; height: 132px; border-radius: 36px; border: 0; cursor: pointer; background: var(--ink); color: var(--white); font: 600 15px var(--sans); box-shadow: 0 2px 3px rgb(11 13 16 / 18%), 0 26px 40px -24px rgb(36 86 232 / 45%); touch-action: manipulation; will-change: transform; }
+    .bay.alive .pad { background: var(--cobalt); }
+    .trace { width: 100%; height: 96px; display: block; }
+    .trace path { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+    .bay.alive .trace path { stroke: var(--cobalt); }
+    .trace .base { stroke: var(--rule); stroke-dasharray: 2 4; }
+    .trace text { font: 10px var(--mono); fill: var(--ink-3); }
+
+    /* ── 05 arrival ────────────────────────────────────────── */
+    .rows { display: grid; gap: 10px; }
+    .row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 18px; background: var(--white); border: 1px solid var(--rule); }
+    .row .av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(140deg, #e8edf3, #f8fafc); border: 1px solid var(--rule); }
+    .row .t { display: grid; gap: 8px; }
+    .row .t i { display: block; height: 8px; border-radius: 4px; background: #e9ecf0; }
+    .row .t i:first-child { width: 38%; background: #c9cfd6; }
+    .row .mono { font-size: 12px; color: var(--ink-3); }
+    .row.in { animation: arrive var(--dur, 720ms) var(--exhale) both; animation-delay: var(--delay, 0ms); }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+    .slider { display: inline-flex; gap: 12px; align-items: center; }
+    .slider input { accent-color: var(--cobalt); width: 160px; }
+
+    /* ── 06 rest ───────────────────────────────────────────── */
+    .rest { display: grid; gap: 22px; }
+    .track { position: relative; height: 72px; border-radius: 20px; background: #0b0d11; border: 1px solid var(--rule-black); overflow: hidden; }
+    .track .seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: flex-end; padding: 0 16px 12px; font: 11px var(--mono); letter-spacing: .06em; color: var(--on-black-2); border-right: 1px solid var(--rule-black); }
+    .track .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgb(36 86 232 / 30%), rgb(124 196 255 / 18%)); }
+    .track .head-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ice); }
+    .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .state { border-radius: 20px; border: 1px solid var(--rule-black); padding: 22px; display: grid; gap: 10px; }
+    .state b { font-size: 15px; font-weight: 600; }
+    .state p { font-size: 13.5px; line-height: 1.65; color: var(--on-black-2); }
+    .state[data-on] { border-color: rgb(124 196 255 / 55%); }
+    .state[data-on] b { color: var(--ice); }
+    .lung { width: 120px; height: 120px; justify-self: center; }
+
+    /* ── 07 eras ───────────────────────────────────────────── */
+    table.eras { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .eras th, .eras td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .eras th { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+    .eras td.mono { font-size: 13px; }
+    .eras td.diff { color: var(--cobalt); }
+    pre.code { margin: 34px 0 0; padding: 26px 28px; border-radius: 22px; background: var(--black); color: #d8e0ea; font: 13px/1.75 var(--mono); overflow: auto; }
+    pre.code .c { color: #6d7783; }
+    pre.code .k { color: var(--ice); }
+
+    footer { padding: 56px 0 72px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+
+    /* 18 rhythm; 17 swaps these through data-mo-era */
+    :root { --exhale: cubic-bezier(.3, .2, .1, 1); }
+    html[data-mo-era="17"] { --exhale: cubic-bezier(.2, 0, 0, 1); }
+
+    @media (max-width: 900px) {
+      .head { grid-template-columns: 1fr; gap: 10px; }
+      .trio, .duo, .states { grid-template-columns: 1fr; }
+      .plinth { aspect-ratio: 5 / 4; }
+      .field { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero-foot { grid-template-columns: repeat(2, auto); }
+      .hero-foot .hint { grid-column: 1 / -1; justify-self: start; }
+      .bar nav a:not(.keep) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .row.in { animation: fade .2s linear both; animation-delay: 0ms; }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+      .cell .pip { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="./">Motionary</a>
+      <nav aria-label="页面导航">
+        <a href="#curve">一口气</a><a href="#still">静物</a><a href="#one">一次一处</a><a href="#press">按下</a><a href="#arrive">进场</a><a href="#rest">睡着</a><a class="keep" href="#era">17 ↔ 18</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Motionary 18 · Life &amp; breath</p>
+          <h1 id="hero-title">静止，<span>也活着。</span></h1>
+          <p class="lede">停下来的界面不该是死的。18 让整页共用一口慢慢的气：吸 40%，呼 60%，一次 5.5 秒。你看到的每一圈线，都在读同一个 <span class="mono">motionary/runtime/breath</span>。</p>
+        </div>
+        <div class="hero-foot" aria-live="off">
+          <div class="read"><b>Phase</b><span class="mono live" id="r-phase">0.000</span></div>
+          <div class="read"><b>Breath</b><span class="mono" id="r-dir">—</span></div>
+          <div class="read"><b>Depth</b><span class="mono" id="r-depth">1.00</span></div>
+          <div class="read"><b>State</b><span class="mono" id="r-state">wake</span></div>
+          <p class="hint">移动指针，线会被轻轻牵动；停手 45 秒它变浅，3 分钟睡着。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="curve" aria-labelledby="t-curve">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">01</span>
+          <div>
+            <h2 id="t-curve">一口气，不是一条正弦。</h2>
+            <p>17 的空闲循环大多是对称的正弦：吸和呼一样长，像节拍器。真的呼吸不是这样：吸气是一段柔和的上升，呼气先松得快，再拖一个长长的尾巴。18 把这口气写成 <code>breathCurve()</code>，全页只算一次，所有循环一起读。</p>
+          </div>
+        </div>
+        <svg class="curve" id="curve-svg" viewBox="0 0 1180 300" role="img" aria-label="两次呼吸的曲线：18 的呼吸曲线和 17 的对称正弦对比，蓝点是此刻的位置"></svg>
+        <div class="legend">
+          <span><i></i>18 · <span class="mono">breathCurve(p, 0.4)</span></span>
+          <span><i class="old"></i>17 · 对称正弦</span>
+          <span><i class="acc"></i>此刻，和英雄区读的是同一个值</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter cool" id="still" aria-labelledby="t-still">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">02</span>
+          <div>
+            <h2 id="t-still">只变体积、纵深和光，从不挪位置。</h2>
+            <p>静止的东西呼吸时，表面只胀 0.6%，小记号 1.5%，光 ±3%，影子 ±8%。小到你说不出哪里在动，却能感觉它不是一张截图。看不出来？打开“放大 ×10”。</p>
+          </div>
+        </div>
+        <div class="trio">
+          <figure class="plinth" style="margin:0">
+            <div class="stripes" aria-hidden="true"></div>
+            <div class="glass obj" id="o-glass" aria-hidden="true"></div>
+            <figcaption><span>玻璃 · 表面</span><span class="mono" id="v-glass">±0.00%</span></figcaption>
+          </figure>
+          <figure class="plinth" style="margin:0">
+            <div class="paper obj" id="o-paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <figcaption><span>纸 · 影子</span><span class="mono" id="v-paper">±0.0%</span></figcaption>
+          </figure>
+          <figure class="plinth" style="margin:0">
+            <svg class="dial obj" id="o-dial" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+            <figcaption><span>仪表 · 记号</span><span class="mono" id="v-dial">±0.00%</span></figcaption>
+          </figure>
+        </div>
+        <div class="tools">
+          <div class="chips" role="group" aria-label="幅度">
+            <button type="button" data-amp="1" aria-pressed="true">真实幅度</button>
+            <button type="button" data-amp="10" aria-pressed="false">放大 ×10</button>
+          </div>
+          <span>位置始终不变：三件东西只用 <span class="mono">scale</span> 和光影。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter dark" id="one" aria-labelledby="t-one">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">03</span>
+          <div>
+            <h2 id="t-one">一次只有一处在呼吸。</h2>
+            <p>一屏十二个状态灯一起闪，眼睛不知道看哪。18 里同一时间只有一个东西在呼吸：你正看着、正碰着的那个，用 <code>breath.focus(el)</code> 交给它，别的都安静等着。指针移过去、或者用 Tab 走过去试试。</p>
+          </div>
+        </div>
+        <div class="field" id="cells" role="group" aria-label="十二个状态灯，聚焦的那个在呼吸"></div>
+        <div class="tools"><span class="mono" id="one-read">正在呼吸：1 / 12</span></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="press" aria-labelledby="t-press">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">04</span>
+          <div>
+            <h2 id="t-press">按下之前，先吸一口气。</h2>
+            <p>17 的按下是一段缓动：压下去，弹回来，干净但像开关。18 先蓄一点力，松手后落在 <code>spring.alive</code> 上（刚度 140，阻尼 18），多走约 3% 再回来，像一个有重量的东西。两个都按一下，下面画的是各自真实的缩放曲线。</p>
+          </div>
+        </div>
+        <div class="duo">
+          <div class="bay" data-kind="17">
+            <header><b>17 · standard</b><span class="mono">cubic-bezier(.2, 0, 0, 1)</span></header>
+            <button type="button" class="pad" id="pad17">按下</button>
+            <svg class="trace" viewBox="0 0 520 96" preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="0" x2="520" y1="20" y2="20"/><path d=""/><text x="0" y="12">scale 1.00</text></svg>
+          </div>
+          <div class="bay alive" data-kind="18">
+            <header><b>18 · alive</b><span class="mono">spring 140 / 18 / 1</span></header>
+            <button type="button" class="pad" id="pad18">按下</button>
+            <svg class="trace" viewBox="0 0 520 96" preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="0" x2="520" y1="20" y2="20"/><path d=""/><text x="0" y="12">scale 1.00</text></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter cool" id="arrive" aria-labelledby="t-arrive">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">05</span>
+          <div>
+            <h2 id="t-arrive">一排进场，带一点错落。</h2>
+            <p>整整齐齐按 60 毫秒一个出场，像打印机。18 给每个间隔和时长一点确定的错落：同一个种子，每次都一样；换一个种子，就换一种“性格”。0 就是 17 的样子。</p>
+          </div>
+        </div>
+        <div class="rows" id="rows" aria-label="示例列表"></div>
+        <div class="tools">
+          <button type="button" class="btn" id="replay">再来一次</button>
+          <label class="slider">错落 <input id="variance" type="range" min="0" max="0.3" step="0.01" value="0.12"><span class="mono" id="v-var">0.12</span></label>
+          <label class="slider">种子 <input id="seed" type="range" min="1" max="9" step="1" value="1"><span class="mono" id="v-seed">1</span></label>
+        </div>
+        <p class="note">用的就是库里的 <code>organicJitter(i, v, seed)</code>：第 k 个间隔 = 60ms × (1 + jitter)，时长再加 ±v/2。和 <code>staggerChildren({ variance, seed })</code> 是同一套算法。</p>
+      </div>
+    </section>
+
+    <section class="chapter dark" id="rest" aria-labelledby="t-rest">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">06</span>
+          <div>
+            <h2 id="t-rest">没人看的时候，它会睡着。</h2>
+            <p>一直在动的页面很吵，也费眼。闲置 45 秒，呼吸变浅一半；3 分钟，完全睡着，什么都不再动。任何一次移动、按键或滚动，它用一口柔和的吸气醒过来。切到后台标签页时直接睡。</p>
+          </div>
+        </div>
+        <div class="rest">
+          <div class="track" id="track" aria-hidden="true">
+            <div class="fill" id="t-fill"></div>
+            <div class="seg" style="left:0;width:25%">醒着 0–45s</div>
+            <div class="seg" style="left:25%;width:75%">变浅 45s–3m</div>
+            <div class="head-mark" id="t-head"></div>
+          </div>
+          <div class="states">
+            <div class="state" data-s="wake"><b>醒着 · wake</b><p>完整的一口气，depth 1。</p></div>
+            <div class="state" data-s="rest"><b>变浅 · rest</b><p>depth 降到 0.5，动得更少，但还在。</p></div>
+            <div class="state" data-s="sleep"><b>睡着 · sleep</b><p>depth 0，一切静止，等你回来。</p></div>
+          </div>
+        </div>
+        <div class="tools">
+          <div class="chips" role="group" aria-label="时间">
+            <button type="button" data-speed="1" aria-pressed="true">真实时间</button>
+            <button type="button" data-speed="30" aria-pressed="false">演示：快 30 倍</button>
+          </div>
+          <span class="mono" id="idle-read">闲置 0.0s</span>
+        </div>
+        <p class="note">演示模式只是把 <code>restAfter</code> 和 <code>sleepAfter</code> 改短（<code>breath.configure()</code>）。开启“减少动态效果”时，整页一开始就是 still：没有呼吸，只有内容。</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="era" aria-labelledby="t-era">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">07</span>
+          <div>
+            <h2 id="t-era">一个属性，回到 17 或者先用 18。</h2>
+            <p>18.0 会把这些变成默认值，但不删任何东西：每个 17 的名字都还在。在 18 之前，<code>&lt;html data-mo-era="18"&gt;</code> 先试；18 之后，<code>data-mo-era="17"</code> 一行保持原样。这页现在就能切：切到 17，第 05 节的进场和第 03 节状态灯的过渡会换回 17 的缓动。</p>
+          </div>
+        </div>
+        <div class="tools" style="margin-top:0;margin-bottom:26px">
+          <div class="chips" role="group" aria-label="动效时代">
+            <button type="button" data-era="17" aria-pressed="false">17</button>
+            <button type="button" data-era="18" aria-pressed="true">18</button>
+          </div>
+          <span class="mono" id="era-read">data-mo-era="18"</span>
+        </div>
+        <table class="eras" id="eras"><thead><tr><th>Token</th><th>17</th><th>18</th></tr></thead><tbody></tbody></table>
+        <pre class="code"><span class="c">// 整页一口气</span>
+<span class="k">import</span> { use } <span class="k">from</span> 'motionary/runtime';
+<span class="k">import</span> { breath, getBreath } <span class="k">from</span> 'motionary/runtime/breath';
+<span class="k">import</span> { setMotionEra } <span class="k">from</span> 'motionary/components/tokens';
+
+use(breath);
+setMotionEra('18');                       <span class="c">// 先用 18 的节奏</span>
+<span class="k">const</span> b = getBreath();
+b.subscribe(({ value, depth }) =&gt; {        <span class="c">// 每帧一次，全页共用</span>
+  el.style.scale = 1 + 0.006 * value * depth;
+});
+b.focus(el);                               <span class="c">// 一次只有它在呼吸</span></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Motionary · 生命与呼吸 · 18.0 设计方向，17.33 起可预览。<a href="../docs/life-and-breath.md">完整说明</a> · <a href="../docs/design-spec.md">设计规范</a></span>
+      <span class="mono">period 5500 ms · inhale 40% · rest 45 s · sleep 180 s</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { use } from '../dist/runtime.js';
+    import { breath, getBreath, breathCurve, breathScale, organicJitter, BREATH_DEFAULTS } from '../dist/runtime/breath.js';
+    import { MOTION_TOKENS_17, MOTION_TOKENS_18, setMotionEra, motionEra } from '../dist/components/tokens.js';
+
+    use(breath);
+    const b = getBreath();
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const visible = new Map();
+    const io = new IntersectionObserver((es) => es.forEach((e) => visible.set(e.target, e.isIntersecting)), { rootMargin: '120px' });
+    const watch = (el) => { visible.set(el, false); io.observe(el); return () => visible.get(el); };
+
+    /* ── hero: a field of breathing contours ─────────────────────────── */
+    const cv = $('#field');
+    const ctx = cv.getContext('2d');
+    const heroOn = watch($('.hero'));
+    let W = 0, H = 0, DPR = 1;
+    const RINGS = 34, PTS = 160;
+    const shape = Array.from({ length: RINGS }, (_, i) => Array.from({ length: 6 }, (_, k) => organicJitter(i * 7 + k, 1, 18)));
+    const ptr = { x: 0.68, y: 0.52, tx: 0.68, ty: 0.52 };
+    const size = () => {
+      DPR = Math.min(2, devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    };
+    size(); addEventListener('resize', size);
+    $('.hero').addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); ptr.tx = (e.clientX - r.left) / r.width; ptr.ty = (e.clientY - r.top) / r.height; });
+    $('.hero').addEventListener('pointerleave', () => { ptr.tx = 0.68; ptr.ty = 0.52; });
+
+    function drawHero(s, dt) {
+      // exponential damping toward the pointer, so a fast flick never jumps
+      const k = 1 - Math.exp(-dt / 420);
+      ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const wide = W > 900;
+      const cx = W * (wide ? 0.7 : 0.5), cy = H * (wide ? 0.5 : 0.36);
+      const base = Math.min(W, H) * (wide ? 0.44 : 0.48);
+      const lean = { x: (ptr.x - 0.68) * 26, y: (ptr.y - 0.52) * 26 };
+      // the core: light-emitting, so it lives on black
+      const core = base * 0.11 * (1 + 0.05 * s.value * s.depth);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, core * 3.2);
+      g.addColorStop(0, `rgba(124,196,255,${0.5 + 0.14 * s.value * s.depth})`);
+      g.addColorStop(0.32, 'rgba(36,86,232,0.22)');
+      g.addColorStop(1, 'rgba(36,86,232,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, core * 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 1;
+      for (let i = 0; i < RINGS; i++) {
+        const t = i / (RINGS - 1);
+        // each ring breathes a little later than the one inside it: the breath travels outward
+        const lag = (s.phase - t * 0.16 + 1) % 1;
+        const v = breathCurve(lag, BREATH_DEFAULTS.inhale) * s.depth;
+        const r = base * (0.16 + t * 0.84) * (1 + 0.022 * v * (0.4 + t));
+        const a = (1 - t) ** 1.6 * 0.62 + 0.05;
+        ctx.strokeStyle = i % 5 === 0 ? `rgba(238,242,246,${a * (0.9 + 0.1 * v)})` : `rgba(124,196,255,${a * (0.55 + 0.12 * v)})`;
+        ctx.beginPath();
+        const sh = shape[i];
+        for (let p = 0; p <= PTS; p++) {
+          const th = (p / PTS) * Math.PI * 2;
+          const wob = 1 + 0.018 * (sh[0] * Math.cos(2 * th + sh[1] * 3) + sh[2] * Math.sin(3 * th + sh[3] * 3) + 0.5 * sh[4] * Math.cos(5 * th + sh[5]));
+          const rr = r * wob;
+          const x = cx + Math.cos(th) * rr + lean.x * t, y = cy + Math.sin(th) * rr * 0.94 + lean.y * t;
+          p ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+    const rPhase = $('#r-phase'), rDir = $('#r-dir'), rDepth = $('#r-depth'), rState = $('#r-state');
+    const STATE = { wake: 'wake · 醒着', rest: 'rest · 变浅', sleep: 'sleep · 睡着', still: 'still · 静止' };
+    let lastRead = 0;
+    function readouts(s, now) {
+      if (now - lastRead < 80) return;
+      lastRead = now;
+      rPhase.textContent = s.phase.toFixed(3);
+      rDir.textContent = s.state === 'still' || s.state === 'sleep' ? '—' : s.phase < BREATH_DEFAULTS.inhale ? 'inhale · 吸' : 'exhale · 呼';
+      rDepth.textContent = s.depth.toFixed(2);
+      rState.textContent = STATE[s.state] || s.state;
+    }
+
+    /* ── 01 curve ─────────────────────────────────────────────────────── */
+    const C = $('#curve-svg');
+    const CW = 1180, CH = 300, L = 40, R = 20, T = 30, B = 50, PW = CW - L - R, PH = CH - T - B;
+    const cx2 = (u) => L + (u / 2) * PW, cy2 = (v) => T + (1 - v) * PH;
+    svg('rect', { class: 'zone', x: cx2(0), y: T, width: cx2(BREATH_DEFAULTS.inhale) - cx2(0), height: PH }, C);
+    svg('rect', { class: 'zone', x: cx2(1), y: T, width: cx2(1 + BREATH_DEFAULTS.inhale) - cx2(1), height: PH }, C);
+    svg('line', { class: 'axis', x1: L, x2: CW - R, y1: cy2(0), y2: cy2(0) }, C);
+    for (let i = 0; i <= 40; i++) {
+      const x = cx2(i / 20), major = i % 5 === 0;
+      // both ends of the scale fade, so the eye lands in the middle
+      const edge = Math.min(i, 40 - i) / 6;
+      svg('line', { class: 'tick' + (major ? ' major' : ''), x1: x, x2: x, y1: cy2(0), y2: cy2(0) + (major ? 10 : 5), opacity: Math.min(1, 0.25 + edge) }, C);
+    }
+    for (const [u, label] of [[0, '0 s'], [BREATH_DEFAULTS.inhale, '吸 40%'], [1, '5.5 s'], [1 + BREATH_DEFAULTS.inhale, '吸 40%'], [2, '11 s']])
+      svg('text', { x: cx2(u), y: CH - 16, 'text-anchor': u === 0 ? 'start' : u === 2 ? 'end' : 'middle' }, C).textContent = label;
+    const path = (fn) => { let d = ''; for (let i = 0; i <= 480; i++) { const u = (i / 480) * 2; d += (i ? 'L' : 'M') + cx2(u).toFixed(1) + ' ' + cy2(fn(u % 1)).toFixed(1); } return d; };
+    svg('path', { class: 'old', d: path((p) => 0.5 - 0.5 * Math.cos(p * Math.PI * 2)) }, C);
+    svg('path', { class: 'now', d: path((p) => breathCurve(p, BREATH_DEFAULTS.inhale)) }, C);
+    const cur = svg('line', { class: 'cursor', y1: T, y2: cy2(0) }, C);
+    const dot = svg('circle', { class: 'dot', r: 5 }, C);
+    const curveOn = watch(C);
+    function drawCurve(s) {
+      const u = s.phase + (Math.floor(performance.now() / BREATH_DEFAULTS.period) % 2);
+      const x = cx2(u);
+      cur.setAttribute('x1', x); cur.setAttribute('x2', x);
+      dot.setAttribute('cx', x); dot.setAttribute('cy', cy2(breathCurve(s.phase, BREATH_DEFAULTS.inhale)));
+      dot.setAttribute('opacity', 0.35 + 0.65 * s.depth);
+    }
+
+    /* ── 02 still life ───────────────────────────────────────────────── */
+    const dial = $('#o-dial');
+    svg('circle', { class: 'ring', r: 100 }, dial);
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2 - Math.PI / 2, m = i % 5 === 0, r1 = m ? 80 : 86;
+      svg('line', { class: m ? 'm' : '', x1: Math.cos(a) * r1, y1: Math.sin(a) * r1, x2: Math.cos(a) * 94, y2: Math.sin(a) * 94 }, dial);
+    }
+    const marks = svg('g', {}, dial);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 - Math.PI / 2; svg('text', { x: Math.cos(a) * 66, y: Math.sin(a) * 66 + 3, 'text-anchor': 'middle' }, marks).textContent = String(i * 5).padStart(2, '0'); }
+    svg('line', { class: 'hand', x1: 0, y1: 12, x2: 0, y2: -74, transform: 'rotate(38)' }, dial);
+    svg('circle', { class: 'hub', r: 4 }, dial);
+    let amp = 1;
+    $$('#still [data-amp]').forEach((btn) => btn.addEventListener('click', () => {
+      amp = +btn.dataset.amp;
+      $$('#still [data-amp]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+    }));
+    const glass = $('#o-glass'), paper = $('#o-paper'), vGlass = $('#v-glass'), vPaper = $('#v-paper'), vDial = $('#v-dial');
+    const stillOn = watch($('#still'));
+    function drawStill(s) {
+      const w = (s.value * 2 - 1) * s.depth; // -1..1 around rest
+      const surf = breathScale(s.value, s.depth, 0.006 * amp);
+      glass.style.transform = `scale(${surf})`;
+      glass.style.setProperty('--li', (3 * amp * w).toFixed(2));
+      glass.style.setProperty('--sh', (amp * w * 0.8).toFixed(3));
+      paper.style.transform = `scale(${breathScale(s.value, s.depth, 0.006 * amp)})`;
+      paper.style.setProperty('--sh', (amp * w).toFixed(3));
+      marks.setAttribute('transform', `scale(${breathScale(s.value, s.depth, 0.015 * amp)})`);
+      vGlass.textContent = `+${((surf - 1) * 100).toFixed(2)}%`;
+      vPaper.textContent = `${w >= 0 ? '+' : '−'}${Math.abs(8 * amp * w).toFixed(1)}%`;
+      vDial.textContent = `+${((breathScale(s.value, s.depth, 0.015 * amp) - 1) * 100).toFixed(2)}%`;
+    }
+
+    /* ── 03 one at a time ────────────────────────────────────────────── */
+    const NAMES = ['同步', '在线', '录音', '上传', '下载', '待机', '充电', '定位', '直播', '备份', '会议', '提醒'];
+    const cellsEl = $('#cells');
+    const cells = NAMES.map((n, i) => {
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = 'cell'; c.setAttribute('aria-label', `${n}状态灯`);
+      c.innerHTML = `<div class="pip"></div><span>${String(i + 1).padStart(2, '0')} ${n}</span>`;
+      const give = () => { b.focus(c); b.wake(); };
+      c.addEventListener('pointerenter', give); c.addEventListener('focus', give); c.addEventListener('click', give);
+      cellsEl.appendChild(c);
+      return c;
+    });
+    b.focus(cells[4]);
+    const oneOn = watch(cellsEl), oneRead = $('#one-read');
+    function drawCells(s) {
+      let n = 0;
+      for (const c of cells) {
+        const on = b.breathes(c);
+        if (on) { n++; c.dataset.on = ''; } else delete c.dataset.on;
+        const pip = c.firstElementChild;
+        pip.style.transform = on ? `scale(${1 + 0.1 * s.value * s.depth})` : '';
+        pip.style.opacity = on ? String(0.7 + 0.3 * s.value * s.depth) : '';
+      }
+      oneRead.textContent = `正在呼吸：${n} / ${cells.length}`;
+    }
+
+    /* ── 04 press ────────────────────────────────────────────────────── */
+    const bezier = (x1, y1, x2, y2) => (x) => {
+      // solve x(t) = x by Newton, then return y(t)
+      let t = x;
+      for (let i = 0; i < 8; i++) {
+        const cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x;
+        const d = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t;
+        if (Math.abs(d) < 1e-6) break;
+        t = Math.min(1, Math.max(0, t - cx / d));
+      }
+      return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3;
+    };
+    function pressRig(pad, kind) {
+      const trace = pad.parentElement.querySelector('.trace path');
+      let scale = 1, vel = 0, target = 1, mode = 'idle', t0 = 0, from = 1, dur = 0, samples = [], start = 0, raf = 0;
+      const ease17 = bezier(0.2, 0, 0, 1);
+      const sp = MOTION_TOKENS_18.spring.alive;
+      const set = () => { pad.style.transform = `scale(${scale})`; };
+      const plot = () => {
+        if (!samples.length) return;
+        const span = Math.max(900, samples[samples.length - 1][0]);
+        let d = '';
+        samples.forEach(([t, v], i) => { d += (i ? 'L' : 'M') + ((t / span) * 520).toFixed(1) + ' ' + (20 + (1 - v) * 900).toFixed(1); });
+        trace.setAttribute('d', d);
+      };
+      const step = (now) => {
+        const dt = Math.min(0.032, (now - (step.last || now)) / 1000); step.last = now;
+        if (reduced.matches) {
+          // reduced motion: straight to the end state, no travel
+          scale = mode === 'antic' ? 1 : target; vel = 0; mode = 'idle';
+        } else if (kind === '17') {
+          const k = Math.min(1, (now - t0) / dur);
+          scale = from + (target - from) * ease17(k);
+          if (k >= 1) mode = 'idle';
+        } else {
+          if (mode === 'antic' && now - t0 > 70) { mode = 'spring'; target = 1; }
+          const f = -sp.stiffness * (scale - target) - sp.damping * vel;
+          vel += (f / sp.mass) * dt; scale += vel * dt;
+          if (mode === 'spring' && Math.abs(vel) < 0.002 && Math.abs(scale - target) < 0.0005) { scale = target; vel = 0; mode = 'idle'; }
+        }
+        set();
+        samples.push([now - start, scale]);
+        plot();
+        if (mode !== 'idle' || (kind === '18' && Math.abs(vel) > 0.002)) raf = requestAnimationFrame(step);
+        else { step.last = 0; raf = 0; }
+      };
+      const go = () => { if (!raf) { step.last = 0; raf = requestAnimationFrame(step); } };
+      const down = () => {
+        start = performance.now(); samples = [];
+        if (kind === '17') { from = scale; target = 0.94; t0 = start; dur = MOTION_TOKENS_17.duration.fast; mode = 'tween'; }
+        else { target = 0.94; mode = 'press'; }
+        go();
+      };
+      const up = () => {
+        if (kind === '17') { from = scale; target = 1; t0 = performance.now(); dur = MOTION_TOKENS_17.duration.normal; mode = 'tween'; }
+        else { target = 0.925; mode = 'antic'; t0 = performance.now(); } // a last small squeeze, then let go
+        go();
+      };
+      pad.addEventListener('pointerdown', (e) => { pad.setPointerCapture?.(e.pointerId); down(); });
+      pad.addEventListener('pointerup', up);
+      pad.addEventListener('pointercancel', up);
+      pad.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
+      pad.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up(); });
+    }
+    pressRig($('#pad17'), '17');
+    pressRig($('#pad18'), '18');
+
+    /* ── 05 arrival ──────────────────────────────────────────────────── */
+    const rowsEl = $('#rows');
+    const row = () => { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<div class="av"></div><div class="t"><i></i><i></i></div><span class="mono"></span>'; return r; };
+    const rows = Array.from({ length: 7 }, () => rowsEl.appendChild(row()));
+    const vIn = $('#variance'), sIn = $('#seed');
+    function arrive() {
+      const v = +vIn.value, seed = +sIn.value, step = 60, base = 720;
+      $('#v-var').textContent = v.toFixed(2); $('#v-seed').textContent = String(seed);
+      let at = 0;
+      rows.forEach((r, i) => {
+        if (i) at += step * (1 + organicJitter(i, v, seed));
+        const dur = base * (1 + organicJitter(i + 101, v / 2, seed));
+        r.classList.remove('in'); void r.offsetWidth;
+        r.style.setProperty('--delay', `${Math.round(at)}ms`);
+        r.style.setProperty('--dur', `${Math.round(dur)}ms`);
+        r.lastElementChild.textContent = `+${Math.round(at)} ms`;
+        r.classList.add('in');
+      });
+    }
+    $('#replay').addEventListener('click', arrive);
+    vIn.addEventListener('input', arrive); sIn.addEventListener('input', arrive);
+    const arriveIo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { arrive(); arriveIo.disconnect(); } }, { threshold: 0.3 });
+    arriveIo.observe(rowsEl);
+
+    /* ── 06 rest ─────────────────────────────────────────────────────── */
+    let lastInput = performance.now(), speed = 1;
+    for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']) addEventListener(ev, () => { lastInput = performance.now(); }, { passive: true, capture: true });
+    $$('#rest [data-speed]').forEach((btn) => btn.addEventListener('click', () => {
+      speed = +btn.dataset.speed;
+      b.configure({ restAfter: BREATH_DEFAULTS.restAfter / speed, sleepAfter: BREATH_DEFAULTS.sleepAfter / speed });
+      $$('#rest [data-speed]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+    }));
+    const fill = $('#t-fill'), headMark = $('#t-head'), idleRead = $('#idle-read'), states = $$('#rest .state');
+    function drawRest(s, now) {
+      const idle = now - lastInput;
+      const sleepAt = BREATH_DEFAULTS.sleepAfter / speed, restAt = BREATH_DEFAULTS.restAfter / speed;
+      // the track is drawn on a 0..sleep scale, with wake taking the first quarter
+      const x = idle < restAt ? (idle / restAt) * 25 : Math.min(100, 25 + ((idle - restAt) / (sleepAt - restAt)) * 75);
+      fill.style.width = `${x}%`; headMark.style.left = `calc(${x}% - 1px)`;
+      idleRead.textContent = `闲置 ${(idle / 1000).toFixed(1)}s${speed > 1 ? `（相当于 ${((idle * speed) / 1000).toFixed(0)}s）` : ''} · ${STATE[s.state]}`;
+      for (const st of states) st.toggleAttribute('data-on', st.dataset.s === s.state || (s.state === 'still' && st.dataset.s === 'sleep'));
+    }
+
+    /* ── 07 eras ─────────────────────────────────────────────────────── */
+    const tbody = $('#eras tbody');
+    const rowsOf = (g) => Object.keys(MOTION_TOKENS_18[g]).filter((k) => g !== 'easing' || !['linear', 'decelerate', 'accelerate', 'spring', 'bounce'].includes(k));
+    const fmt = (g, v) => v === undefined ? '—' : g === 'duration' ? `${v} ms` : g === 'spring' ? `${v.stiffness} / ${v.damping} / ${v.mass}` : v.replace('cubic-bezier', 'bezier');
+    for (const g of ['duration', 'easing', 'spring']) {
+      for (const k of rowsOf(g)) {
+        const a = MOTION_TOKENS_17[g][k], c = MOTION_TOKENS_18[g][k];
+        if (g === 'spring' && a && JSON.stringify(a) === JSON.stringify(c)) continue;
+        const tr = document.createElement('tr');
+        const diff = JSON.stringify(a) !== JSON.stringify(c);
+        tr.innerHTML = `<td class="mono">${g}.${k}</td><td class="mono">${fmt(g, a)}</td><td class="mono${diff ? ' diff' : ''}">${fmt(g, c)}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+    let undoEra = setMotionEra('18');
+    $$('#era [data-era]').forEach((btn) => btn.addEventListener('click', () => {
+      undoEra();
+      undoEra = setMotionEra(btn.dataset.era);
+      $('#era-read').textContent = `data-mo-era="${motionEra()}"`;
+      $$('#era [data-era]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+    }));
+
+    /* ── one loop for the whole page ─────────────────────────────────── */
+    let prev = performance.now();
+    const still = { phase: 0, value: 0, depth: 0, state: 'still' };
+    const frame = (s) => {
+      const now = performance.now(), dt = Math.min(64, now - prev); prev = now;
+      const live = reduced.matches ? still : s;
+      document.documentElement.style.setProperty('--b', live.value.toFixed(4));
+      if (heroOn()) drawHero(live, dt);
+      readouts(live, now);
+      if (curveOn()) drawCurve(live);
+      if (stillOn()) drawStill(live);
+      if (oneOn()) drawCells(live);
+      drawRest(live, now);
+    };
+    b.subscribe(frame);
+    // first paint before the first frame arrives
+    frame(b.sample());
+  </script>
+</body>
+</html>
