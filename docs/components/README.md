@@ -1,4 +1,4 @@
-# Motionary components (520)
+# Motionary components (532)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -10,6 +10,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
 - [`<mo-align-switch>`](usa-align-switch.md) — Align switch
 - [`<mo-announcement-bar>`](usa-announcement-bar.md) — Announcement bar
+- [`<mo-aquarium>`](usa-aquarium.md) — Aquarium
 - [`<mo-audio-mixer>`](usa-audio-mixer.md) — Audio mixer
 - [`<mo-avatar-stack>`](usa-avatar-stack.md) — Avatar stack
 - [`<mo-badge>`](usa-badge.md) — Badge
@@ -23,10 +24,12 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-bottom-sheet>`](usa-bottom-sheet.md) — Bottom sheet
 - [`<mo-bounce-button>`](usa-bounce-button.md) — Bounce button
 - [`<mo-breadcrumbs>`](usa-breadcrumbs.md) — Breadcrumbs (animated, collapsing)
+- [`<mo-breath-guide>`](usa-breath-guide.md) — Breathing guide
 - [`<mo-breath-orb>`](usa-breath-orb.md) — Breath orb
 - [`<mo-bulge-volume>`](usa-bulge-volume.md) — Bulge volume
 - [`<mo-calculator>`](usa-calculator.md) — Calculator
 - [`<mo-calendar-strip>`](usa-calendar-strip.md) — Calendar strip
+- [`<mo-candle>`](usa-candle.md) — Candle
 - [`<mo-carousel>`](usa-carousel.md) — Carousel / slider
 - [`<mo-cart-badge>`](usa-cart-badge.md) — Cart badge
 - [`<mo-cart-drawer>`](usa-cart-drawer.md) — Cart drawer
@@ -109,11 +112,13 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-gyro-card>`](usa-gyro-card.md) — Gyro 3D card
 - [`<mo-halo-segmented>`](usa-halo-segmented.md) — Halo segmented control
 - [`<mo-halo-slider>`](usa-halo-slider.md) — Halo range slider
+- [`<mo-heart-monitor>`](usa-heart-monitor.md) — Heart monitor
 - [`<mo-helpful-vote>`](usa-helpful-vote.md) — Was this helpful?
 - [`<mo-hero-video>`](usa-hero-video.md) — Hero video
 - [`<mo-hold-action>`](usa-hold-action.md) — Hold action
 - [`<mo-hotspots>`](usa-hotspots.md) — Image hotspots
 - [`<mo-hourglass>`](usa-hourglass.md) — Hourglass timer
+- [`<mo-houseplant>`](usa-houseplant.md) — Houseplant
 - [`<mo-hover-card>`](usa-hover-card.md) — Hover card
 - [`<mo-hud-panel>`](usa-hud-panel.md) — HUD panel
 - [`<mo-hue-orbit>`](usa-hue-orbit.md) — Hue orbit
@@ -129,8 +134,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
 - [`<mo-kpi>`](usa-kpi.md) — KPI card
 - [`<mo-label-maker>`](usa-label-maker.md) — Label maker
+- [`<mo-lava-lamp>`](usa-lava-lamp.md) — Lava lamp
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
+- [`<mo-lighthouse>`](usa-lighthouse.md) — Lighthouse
 - [`<mo-liquid-lens>`](usa-liquid-lens.md) — Liquid lens
 - [`<mo-liquid-nav>`](usa-liquid-nav.md) — Liquid nav
 - [`<mo-location-card>`](usa-location-card.md) — Location card
@@ -154,6 +161,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-micro-stepper>`](usa-micro-stepper.md) — Micro stepper
 - [`<mo-micro-switch>`](usa-micro-switch.md) — Micro switch
 - [`<mo-mochi-jump>`](usa-mochi-jump.md) — Mochi jump
+- [`<mo-moon-phase>`](usa-moon-phase.md) — Moon phase
 - [`<mo-motion>`](usa-motion.md) — Motion DSL
 - [`<mo-motion-inspector>`](usa-motion-inspector.md) — Motion inspector
 - [`<mo-motion-prefs>`](usa-motion-prefs.md) — Motion preference panel
@@ -187,10 +195,12 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-peek-buddy>`](usa-peek-buddy.md) — Peek buddy
 - [`<mo-peel-card>`](usa-peel-card.md) — Peel card
 - [`<mo-peg-board>`](usa-peg-board.md) — Peg board
+- [`<mo-pendulum-clock>`](usa-pendulum-clock.md) — Pendulum clock
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
 - [`<mo-piano-keys>`](usa-piano-keys.md) — Piano keys
 - [`<mo-pinch-stage>`](usa-pinch-stage.md) — Pinch stage
+- [`<mo-pinwheel>`](usa-pinwheel.md) — Pinwheel
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
 - [`<mo-plugin-store>`](usa-plugin-store.md) — Plugin marketplace
@@ -284,6 +294,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-tada-button>`](usa-tada-button.md) — Tada button
 - [`<mo-talk-buddy>`](usa-talk-buddy.md) — Talk buddy
 - [`<mo-tape-measure>`](usa-tape-measure.md) — Tape measure
+- [`<mo-tea-cup>`](usa-tea-cup.md) — Cup of tea
 - [`<mo-tear-pad>`](usa-tear-pad.md) — Tear-off pad
 - [`<mo-terminal>`](usa-terminal.md) — Terminal window
 - [`<mo-text-reveal>`](usa-text-reveal.md) — Text reveal
@@ -316,6 +327,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-vital-wave>`](usa-vital-wave.md) — Vital dot wave
 - [`<mo-voice-button>`](usa-voice-button.md) — Voice button
 - [`<mo-wifi-signal>`](usa-wifi-signal.md) — Wi-Fi signal
+- [`<mo-wind-chime>`](usa-wind-chime.md) — Wind chime
 - [`<mo-worker-canvas>`](usa-worker-canvas.md) — Worker canvas
 - [`<mo-workout-player>`](usa-workout-player.md) — Workout player
 - [`<mo-xp-bar>`](usa-xp-bar.md) — XP bar

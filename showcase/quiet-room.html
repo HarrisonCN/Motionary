@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-mo-era="18">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安静的房间 · Motionary</title>
+  <meta name="description" content="Motionary 17.34：放在页面上的十二样安静的东西：蜡烛、熔岩灯、呼吸引导、心率监护仪、盆栽、风铃、灯塔、一杯茶、摆钟、鱼缸、月相和风车，空闲动画跟着 18 的页面呼吸。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#eceae6}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d2cb; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .era {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px}
+    .era button {padding:8px 16px; border-radius:999px; border:1px solid #cfcac2; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .era button[aria-pressed="true"] {background:#1d2126; color:#fff; border-color:#1d2126}
+    .dot {width:14px; height:14px; border-radius:50%; background:#8a9bb8; animation:breathe var(--mo-breath-period, 4s) var(--mo-breath-delay, 0s) ease-in-out infinite}
+    @keyframes breathe {0%, 100% {transform:scale(.8); opacity:.6} 40% {transform:scale(1.15); opacity:1}}
+    @media (prefers-reduced-motion: reduce) {.dot {animation:none}}
+    .era output {font-size:.85rem; color:#4d555f}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f7f4; border:1px solid #dcd8d0; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#efede8; border:1px dashed #cbc5bb; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="everyday-machines.html">日常机器（17.32）</a> · <a href="workbench.html">工作台（17.31）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>安静的房间</h1>
+      <p>这一版做了十二样可以安静地放在页面上的东西：蜡烛、熔岩灯、呼吸引导、心率监护仪、盆栽、风铃、灯塔、一杯茶、摆钟、鱼缸、月相和风车。每一样都是真能用的控件，背后有自己的物理或算法：茶按牛顿冷却定律变凉，灯塔按海图上的灯质闪光，月相按朔望月推算，风铃管越长音越低。</p>
+      <p class="note">它们空闲时的动画（火苗、热气、水草、海面、微风）都接到了 18.0 的整页呼吸上：页面开着 <code>motionary/runtime/breath</code> 或标了 <code>data-mo-era="18"</code> 时，大家按同一口 5.5 秒的气起伏；不开时各自保持 17 的节奏，默认行为不变。要准时的东西（摆锤、灯塔的闪光、心跳、呼吸引导的秒数）始终按自己的时间走，只有它们周围的氛围跟着呼吸。全部是 Motionary 的原创实现，没有参考其他库或网站。开启“减少动态效果”后不再有循环动画，只保留状态变化。</p>
+      <div class="era">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span role="group" aria-label="页面呼吸">
+          <button type="button" id="era18" aria-pressed="true">18：共用一口气</button>
+          <button type="button" id="era17" aria-pressed="false">17：各自的节奏</button>
+        </span>
+        <output id="era-note">现在：整页共用 5.5 秒的呼吸</output>
+      </div>
+    </header>
+
+    <h2 id="warm">光与暖</h2>
+    <section class="grid" aria-label="光与暖">
+      <article>
+        <div class="stage"><mo-candle id="candle" burn="20" label="蜡烛"></mo-candle></div>
+        <p>蜡烛：点一下吹灭，会冒出一缕烟；再点一下点亮。蜡按真实时间烧短（这里 20 分钟烧完），烧完自己熄灭。鼠标或手指快速从火苗旁边划过，就是一阵风，火苗会往反方向偏，然后慢慢回正。</p>
+        <output class="log" data-log="candle"></output>
+        <span class="how"><b>怎么做的</b>剩余的蜡 = 原来的高度 − 已燃烧时间 ÷ 总燃烧时间；火苗的偏角取指针在水平方向的速度，乘以 −12 再限制在 ±24° 之内（风往右吹，火苗往左倒）。火光的跳动是一段 CSS 动画，周期和起点来自页面呼吸。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-lava-lamp id="lava" speed="3" label="熔岩灯"></mo-lava-lamp></div>
+        <p>熔岩灯：打开后要等一会儿，底部的蜡被灯泡加热，慢慢鼓起、脱离、上浮；升到顶部会冷却，再慢慢沉下去。蜡团碰在一起会融合，分开时会拉断。关掉以后蜡会慢慢沉回底部。</p>
+        <output class="log" data-log="lava"></output>
+        <span class="how"><b>怎么做的</b>每团蜡记着位置、大小、温度和速度：在底部吸热、在顶部散热，越大的团变温越慢；比水热就往上浮，冷了就下沉，水的阻力让它一直很慢。融合效果是 SVG 的模糊加对比度滤镜（goo）。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-tea-cup id="tea" tea="green" speed="20" label="茶"></mo-tea-cup></div>
+        <p>一杯茶：先选茶，再按“倒水”，水温按这种茶的常见冲泡温度（绿茶 80 °C，红茶 95 °C）；茶色会慢慢泡出来，泡好了会告诉你。之后茶会朝室温变凉，热气越来越少，读数告诉你是太烫、正好还是凉了。这里时间加快了 20 倍。</p>
+        <output class="log" data-log="tea"></output>
+        <span class="how"><b>怎么做的</b>温度按牛顿冷却定律算：T = 室温 + (初温 − 室温) × e^(−k·t)，k 取 0.038 每分钟；热气浓度在 45 °C 以下为 0、85 °C 以上为满；茶色 = 1 − e^(−3t/冲泡时间)，到时间时约 95%。</span>
+      </article>
+    </section>
+
+    <h2 id="breath">呼吸与心跳</h2>
+    <section class="grid" aria-label="呼吸与心跳">
+      <article>
+        <div class="stage"><mo-breath-guide id="guide" pattern="box" rounds="3" label="呼吸引导"></mo-breath-guide></div>
+        <p>呼吸引导：选方块呼吸（吸 4、停 4、呼 4、停 4）、4-7-8 或 5.5 秒的平静呼吸，按“Start”。吸气时圆盘慢慢充满，屏息时停住，呼气时变空；中间倒数秒数，外圈显示这一步走了多少，每一步都会读出来，闭着眼也能跟。</p>
+        <output class="log" data-log="guide"></output>
+        <span class="how"><b>怎么做的</b>从开始到现在的时间对一轮的总长取余，就知道在第几轮、哪一步、还剩几秒；圆盘大小在吸气和呼气时走一段余弦缓动。没开始时圆盘跟着页面呼吸起伏，“平静”这一档和页面呼吸一样是 5.5 秒。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-heart-monitor id="heart" bpm="72" low="50" high="120" label="心率"></mo-heart-monitor></div>
+        <p>心率监护仪：绿色波形按设定的心率扫过屏幕，前面留一小段空白擦掉上一轮。选中数字后用方向键改心率（Page Up/Down 一次 10），或者点 − 和 +；低于 50 或高于 120 会变红并闪 LOW / HIGH，读屏会报警。加 <code>sound</code> 每跳一下都会嘀一声。</p>
+        <output class="log" data-log="heart"></output>
+        <span class="how"><b>怎么做的</b>一次心跳的波形由五个高斯峰叠起来：P 波、Q、R 尖峰、S 和 T 波；每个像素按它对应的时刻算出在一拍里的位置。心跳按自己的时间走，基线的缓慢起伏取页面呼吸的值，就像呼吸会让真的心电图轻轻漂移。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-houseplant id="plant" moisture="0.45" speed="3000" name="绿萝"></mo-houseplant></div>
+        <p>盆栽：土会慢慢变干（这里加快了 3000 倍，一分多钟就渴了），湿度低于三分之一时叶子开始耷拉、颜色发暗，干透了就垂下来；按“Water”浇水，水滴落下，土变深，叶子挺回来。浇太多会提示积水，多出来的水会慢慢排掉。</p>
+        <output class="log" data-log="plant"></output>
+        <span class="how"><b>怎么做的</b>湿度从 1 降到 0 用 dry-hours 小时；超过 1 的部分按四倍速度先排掉。叶子的下垂程度 = (0.35 − 湿度) ÷ 0.3，限制在 0 到 1；叶子绕各自的叶柄转动，整株随页面呼吸轻轻摇。</span>
+      </article>
+    </section>
+
+    <h2 id="sound">声音与风</h2>
+    <section class="grid" aria-label="声音与风">
+      <article class="wide">
+        <div class="stage block"><mo-wind-chime id="chime" notes="C5 D5 E5 G5 A5 C6" wind="0.4" sound label="风铃"></mo-wind-chime></div>
+        <p>风铃：用鼠标或手指从管子上划过，经过的每根都会响、会摆，划得再快也不会漏；也可以点单根，或者 Tab 进去用方向键选、回车敲。这里加了 <code>wind</code>，风会跟着页面呼吸一阵阵地起伏，偶尔把一根管子吹响。</p>
+        <output class="log" data-log="chime"></output>
+        <span class="how"><b>怎么做的</b>两次指针位置之间经过了哪些管子的中心，就敲哪几根；每根管子是一个带阻尼的摆。管长按 1/√频率 计算（自由振动的金属管就是这样），铃声是一个正弦波加一个三倍频的轻泛音。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-pinwheel id="pin" blades="4" label="风车"></mo-pinwheel></div>
+        <p>风车：拖着转一圈再松手，或者一甩，它会带着这股劲继续转，再被空气阻力慢慢拖停；按住“Blow”会越转越快。选中风车后按住空格也能吹。没人碰的时候，一阵微风让它随页面呼吸轻轻摆。</p>
+        <output class="log" data-log="pin"></output>
+        <span class="how"><b>怎么做的</b>松手时的转速取最后 100 毫秒里转过的角度；之后每帧乘以 e^(−阻力×时间)，慢到每秒 4° 以下就停。转数 = 每秒度数 ÷ 6。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-pendulum-clock id="clock" run="20" sound label="挂钟"></mo-pendulum-clock></div>
+        <p>摆钟：显示你现在的时间，摆锤一秒一摆，和秒针同步；整点按小时数敲，半点敲一下（加了 <code>sound</code> 能听到）。上一次弦能走 20 分钟，发条越松摆幅越小，松完就停，之后会慢，直到重新上弦。</p>
+        <output class="log" data-log="clock"></output>
+        <span class="how"><b>怎么做的</b>钟面时间只在发条有劲时前进，所以停过的钟会慢；摆角 = 摆幅 × sin(π × 毫秒 ÷ 1000)，和钟面的秒对齐。摆锤保持自己的节奏，只有墙上的暖光跟着页面呼吸。</span>
+      </article>
+    </section>
+
+    <h2 id="far">远处的东西</h2>
+    <section class="grid" aria-label="远处的东西">
+      <article>
+        <div class="stage"><mo-lighthouse id="house" light="Fl(2) W 10s" label="灯塔"></mo-lighthouse></div>
+        <p>灯塔：按海图上的“灯质”闪光。Fl(2) W 10s 是每 10 秒闪两次白光；Oc(2) R 8s 是红光大部分时间亮着，每 8 秒暗两下；Iso 是亮暗一样长；LFl 是长闪；Q 是每秒一闪的快闪。下面会用文字写出来。</p>
+        <output class="log" data-log="house"></output>
+        <span class="how"><b>怎么做的</b>把灯质拆成一串“亮、暗”的毫秒数，周期加起来正好等于标注的秒数；每一刻对周期取余，看落在亮还是暗里。灯光必须按自己的节奏才认得出来，所以只有海面跟着页面呼吸。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-moon-phase id="moon" label="月亮"></mo-moon-phase></div>
+        <p>月相：显示今晚的月亮：月相名称、亮了百分之几、月龄，以及下一次满月和新月。在月亮上左右拖动，或者选中后按方向键（一天）、Page Up/Down（一周）、Home（回到今天），可以看任意一天。</p>
+        <output class="log" data-log="moon"></output>
+        <span class="how"><b>怎么做的</b>月龄 = (现在 − 2000 年 1 月 6 日 18:14 UTC 那次新月) 对 29.530589 天取余；亮的比例 = (1 − cos(2π × 月龄 ÷ 朔望月)) ÷ 2。明暗交界线是一条半椭圆，宽度随月相变化。用的是平均朔望月，误差在一天左右。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-aquarium id="aqua" fish="6" label="鱼缸"></mo-aquarium></div>
+        <p>鱼缸：鱼会自己游，也会避开玻璃。按“Feed”撒下的鱼食会慢慢下沉，每条鱼都去追离自己最近的那片，追到就吃掉；点一下鱼缸（或按“Tap the glass”），附近的鱼会吓得游开，过一会儿又平静下来。</p>
+        <output class="log" data-log="aqua"></output>
+        <span class="how"><b>怎么做的</b>每条鱼每帧做三件事：随机改一点游的方向、有鱼食就转向最近的一片、离敲击点三分之一缸宽以内就往外冲；再加一个离玻璃越近越强的推力，并把速度限制在巡游、觅食和受惊三档里。水草和光纹随页面呼吸摆动。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 17.34 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/quiet-room-17-34.md">docs/quiet-room-17-34.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    import { getBreath } from '../dist/runtime/breath.js';
+    // 18: one breath for the whole page; the switch below turns it back to 17 (each widget keeps its own lap)
+    const breath = getBreath();
+    defineMoAliases();
+    defineWidgets('17.34');
+
+    const html = document.documentElement;
+    const dot = document.getElementById('dot');
+    const b18 = document.getElementById('era18');
+    const b17 = document.getElementById('era17');
+    const note = document.getElementById('era-note');
+    const setEra = (era) => {
+      // sync first, then the attribute: the widgets relink when data-mo-era changes
+      breath.configure({ sync: era === '18' });
+      if (era === '18') html.setAttribute('data-mo-era', '18');
+      else html.removeAttribute('data-mo-era');
+      b18.setAttribute('aria-pressed', String(era === '18'));
+      b17.setAttribute('aria-pressed', String(era === '17'));
+      if (era === '18') breath.align(dot);
+      else (dot.style.setProperty('--mo-breath-period', '4000ms'), dot.style.setProperty('--mo-breath-delay', '0ms'));
+      note.textContent = era === '18' ? '现在：整页共用 5.5 秒的呼吸' : '现在：每个组件按自己的节奏';
+    };
+    b18.addEventListener('click', () => setEra('18'));
+    b17.addEventListener('click', () => setEra('17'));
+    setEra('18');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#candle', 'light', () => log('candle', '点亮了'));
+    on('#candle', 'out', (d) => log('candle', d.reason === 'burnt' ? '烧完了' : '吹灭了'));
+    on('#lava', 'power', (d) => log('lava', d.on ? '打开，开始加热' : '关掉了'));
+    on('#lava', 'warm', () => log('lava', '热好了，蜡开始流动'));
+    on('#tea', 'pour', (d) => log('tea', `倒了 ${d.temp} °C 的水`));
+    on('#tea', 'steeped', (d) => log('tea', `泡好了（${d.seconds} 秒）`));
+    on('#tea', 'sip', (d) => log('tea', `喝了一口：${d.temp} °C，${{ scalding: '太烫', hot: '有点烫', 'just right': '正好', warm: '温的', cold: '凉了' }[d.word]}`));
+    on('#tea', 'cool', () => log('tea', '茶凉了'));
+    on('#guide', 'phase', (d) => log('guide', `第 ${d.round} 轮：${{ in: '吸气', hold: '屏息', out: '呼气', rest: '停' }[d.phase]} ${d.seconds} 秒`));
+    on('#guide', 'done', (d) => log('guide', `完成 ${d.rounds} 轮`));
+    on('#heart', 'change', (d) => log('heart', `心率 ${d.bpm}`));
+    on('#heart', 'alarm', (d) => log('heart', d.state ? `报警：${d.state === 'low' ? '过低' : '过高'}（${d.bpm}）` : `恢复正常（${d.bpm}）`));
+    on('#plant', 'water', (d) => log('plant', `浇了水，湿度 ${Math.round(d.moisture * 100)}%`));
+    on('#plant', 'thirsty', () => log('plant', '渴了'));
+    on('#chime', 'ring', (d) => log('chime', `${d.by === 'wind' ? '风吹响了' : '敲响了'} ${d.note}`));
+    on('#pin', 'spin', (d) => log('pin', `转起来了，${d.rpm} 转/分`));
+    on('#pin', 'stop', () => log('pin', '停了'));
+    on('#clock', 'wind', (d) => log('clock', `上了弦，${Math.round(d.wound * 100)}%`));
+    on('#clock', 'strike', (d) => log('clock', d.minute === 0 ? `敲了 ${d.count} 下` : '半点敲一下'));
+    on('#clock', 'stop', () => log('clock', '发条松完，停了'));
+    on('#house', 'change', (d) => log('house', `${d.code}：${d.words}`));
+    on('#moon', 'change', (d) => log('moon', `${d.date.slice(0, 10)}：亮了 ${Math.round(d.lit * 100)}%`));
+    on('#aqua', 'feed', (d) => log('aqua', `撒了 ${d.flakes} 片鱼食`));
+    on('#aqua', 'eat', (d) => log('aqua', d.left ? `吃掉一片，还剩 ${d.left} 片` : '全吃光了'));
+    on('#aqua', 'tap', () => log('aqua', '敲了一下玻璃'));
+  </script>
+</body>
+</html>

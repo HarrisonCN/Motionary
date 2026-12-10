@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "17.33.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 520 animated Web Components (91 core, 429 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "17.34.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 532 animated Web Components (91 core, 441 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3308,6 +3308,126 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/candle": {
+      "import": {
+        "types": "./dist/widgets/candle.d.ts",
+        "default": "./dist/widgets/candle.js"
+      },
+      "require": {
+        "types": "./dist/widgets/candle.d.cts",
+        "default": "./dist/widgets/candle.cjs"
+      }
+    },
+    "./widgets/lava-lamp": {
+      "import": {
+        "types": "./dist/widgets/lava-lamp.d.ts",
+        "default": "./dist/widgets/lava-lamp.js"
+      },
+      "require": {
+        "types": "./dist/widgets/lava-lamp.d.cts",
+        "default": "./dist/widgets/lava-lamp.cjs"
+      }
+    },
+    "./widgets/breath-guide": {
+      "import": {
+        "types": "./dist/widgets/breath-guide.d.ts",
+        "default": "./dist/widgets/breath-guide.js"
+      },
+      "require": {
+        "types": "./dist/widgets/breath-guide.d.cts",
+        "default": "./dist/widgets/breath-guide.cjs"
+      }
+    },
+    "./widgets/heart-monitor": {
+      "import": {
+        "types": "./dist/widgets/heart-monitor.d.ts",
+        "default": "./dist/widgets/heart-monitor.js"
+      },
+      "require": {
+        "types": "./dist/widgets/heart-monitor.d.cts",
+        "default": "./dist/widgets/heart-monitor.cjs"
+      }
+    },
+    "./widgets/houseplant": {
+      "import": {
+        "types": "./dist/widgets/houseplant.d.ts",
+        "default": "./dist/widgets/houseplant.js"
+      },
+      "require": {
+        "types": "./dist/widgets/houseplant.d.cts",
+        "default": "./dist/widgets/houseplant.cjs"
+      }
+    },
+    "./widgets/wind-chime": {
+      "import": {
+        "types": "./dist/widgets/wind-chime.d.ts",
+        "default": "./dist/widgets/wind-chime.js"
+      },
+      "require": {
+        "types": "./dist/widgets/wind-chime.d.cts",
+        "default": "./dist/widgets/wind-chime.cjs"
+      }
+    },
+    "./widgets/lighthouse": {
+      "import": {
+        "types": "./dist/widgets/lighthouse.d.ts",
+        "default": "./dist/widgets/lighthouse.js"
+      },
+      "require": {
+        "types": "./dist/widgets/lighthouse.d.cts",
+        "default": "./dist/widgets/lighthouse.cjs"
+      }
+    },
+    "./widgets/tea-cup": {
+      "import": {
+        "types": "./dist/widgets/tea-cup.d.ts",
+        "default": "./dist/widgets/tea-cup.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tea-cup.d.cts",
+        "default": "./dist/widgets/tea-cup.cjs"
+      }
+    },
+    "./widgets/pendulum-clock": {
+      "import": {
+        "types": "./dist/widgets/pendulum-clock.d.ts",
+        "default": "./dist/widgets/pendulum-clock.js"
+      },
+      "require": {
+        "types": "./dist/widgets/pendulum-clock.d.cts",
+        "default": "./dist/widgets/pendulum-clock.cjs"
+      }
+    },
+    "./widgets/aquarium": {
+      "import": {
+        "types": "./dist/widgets/aquarium.d.ts",
+        "default": "./dist/widgets/aquarium.js"
+      },
+      "require": {
+        "types": "./dist/widgets/aquarium.d.cts",
+        "default": "./dist/widgets/aquarium.cjs"
+      }
+    },
+    "./widgets/moon-phase": {
+      "import": {
+        "types": "./dist/widgets/moon-phase.d.ts",
+        "default": "./dist/widgets/moon-phase.js"
+      },
+      "require": {
+        "types": "./dist/widgets/moon-phase.d.cts",
+        "default": "./dist/widgets/moon-phase.cjs"
+      }
+    },
+    "./widgets/pinwheel": {
+      "import": {
+        "types": "./dist/widgets/pinwheel.d.ts",
+        "default": "./dist/widgets/pinwheel.js"
+      },
+      "require": {
+        "types": "./dist/widgets/pinwheel.d.cts",
+        "default": "./dist/widgets/pinwheel.cjs"
       }
     },
     "./widgets/celebrate": {

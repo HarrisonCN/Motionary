@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [17.34.0] - 2026-12-10 — A quiet room
+
+Release: builds on 17.33.0 (#238); the first widget set that follows the 18.0 page breath, while every default stays 17.
+
+- 17.34 a quiet room: twelve calm widgets, each a working control, registered with `defineWidgets('17.34')` and one entry each (`motionary/widgets/<name>`): `<mo-candle>` (light it, blow it out with a click or a draft from the pointer, the wax burns down over `burn` minutes), `<mo-lava-lamp>` (warm blobs rise, cool and sink, seeded), `<mo-breath-guide>` (box, 4-7-8, slow breathing or your own pattern, with spoken phases for screen readers), `<mo-heart-monitor>` (a live ECG trace you set from 20 to 250 bpm, with an optional beep and an alarm outside the safe range), `<mo-houseplant>` (soil dries over `dry-hours` hours, the leaves droop, water it), `<mo-wind-chime>` (tubes tuned to `notes`, rung by a sweep of the pointer, the keyboard or the breeze), `<mo-lighthouse>` (real light characteristics such as `Fl(2) W 10s`, `Oc(2) R 8s`, `Iso G 4s`, read aloud in words), `<mo-tea-cup>` (five teas with their own water and steeping times, cools by Newton's law, says when it is ready to sip), `<mo-pendulum-clock>` (runs while wound, strikes the hour), `<mo-aquarium>` (fish that school, chase flakes and scatter from a tap), `<mo-moon-phase>` (the moon for any date, with the age, the lit share and the next full and new moon) and `<mo-pinwheel>` (flick it or hold Blow; it slows on air drag).
+- Page breath: every idle loop in the set follows the shared `motionary/runtime/breath` when the page runs it, breathes on the same 5.5 s clock on a page with `data-mo-era="18"`, and keeps its own lap otherwise. The `breath` attribute (`auto` / `page` / `own`) picks by hand, rest halves the depth, sleep holds, reduced motion stands still.
+- Pure helpers exported from `motionary/widgets` for tests and other UIs: `parseLight`, `lightOn`, `lightWords`, `guideAt`, `parseBreathPattern`, `ecgAt`, `heartBeatMs`, `heartAlarm`, `teaTemp`, `steepShade`, `moonAge`, `moonLit`, `moonPhaseName`, `nextMoon`, `clockAngles`, `strikeCount`, `soilAfter`, `lavaStep`, `fishStep`, `spinDecay` and more (see `docs/quiet-room-17-34.md`).
+- Demo `showcase/quiet-room.html` (with an 18 / 17 rhythm switch), Store cards, docs `docs/quiet-room-17-34.md`, per-entry size budgets, unit and browser tests.
+
 ## [17.33.0] - 2026-12-07 — Life & breath (preview)
 
 - Announces 18.0 "Life & breath" (生命与呼吸): resting interfaces breathe slowly and together, motion settles like something with weight, and the page rests when nobody is there. Everything in 17.33 is opt-in; no default changes. Guide: `docs/life-and-breath.md`; what 18.0 changes and how to keep 17: `docs/deprecations-v18.md`, `docs/migrating-to-v18.md`. 18.0 removes nothing.
