@@ -399,7 +399,7 @@ el.animate(intent.keyframes, intent.options);
 | `dist/index.umd.js`（CDN） | 9.45 KB | 9.75 KB |
 | `parallax()` のみ | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 プリセット） | 4.69 KB | 5.25 KB |
-| `motionary/runtime`（ランタイムのコア） | 5.43 KB | 5.50 KB |
+| `motionary/runtime`（ランタイムのコア） | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.52 KB | 79.00 KB |
 | `motionary/components`（全要素 ＋ CSS） | 97.34 KB | 93.75 KB |

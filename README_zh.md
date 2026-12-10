@@ -486,7 +486,7 @@ el.animate(intent.keyframes, intent.options);
 | `dist/index.umd.js`（CDN） | 9.45 KB | 9.75 KB |
 | 仅 `parallax()` | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 个预设） | 4.69 KB | 5.25 KB |
-| `motionary/runtime`（运行时核心） | 5.43 KB | 5.50 KB |
+| `motionary/runtime`（运行时核心） | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite`（全部元素，CSS 按需） | 80.52 KB | 79.00 KB |
 | `motionary/components`（全部元素 + CSS） | 97.34 KB | 93.75 KB |
