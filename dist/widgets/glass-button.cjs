@@ -5,6 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var button = require('../chunks/button-kG77zm7m.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
+var breath = require('../chunks/breath-DoYKyw8t.cjs');
 
 function defineGlassButton(tag = 'usa-glass-button') {
     const ctor = base.defineElement(tag, (Base) => class GlassButton extends Base {
@@ -32,6 +33,7 @@ function defineGlassButton(tag = 'usa-glass-button') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const icon = kit.iconOf(this);
             const text = this.str('label', kit.keepText(this));
             this.onCleanup(kit.tuck(this));

@@ -336,6 +336,8 @@ export const toJsx = (html) =>
 
 export const CODE_TABS = [
   { id: 'html', en: 'HTML (no build)', zh: 'HTML（免构建）' },
+  // 17.33: a whole project with a build step (npm + Vite): install, entry module, page, dev server, build
+  { id: 'build', en: 'npm + build (Vite)', zh: 'npm + 构建（Vite）' },
   { id: 'esm', en: 'ES module', zh: 'ES 模块' },
   { id: 'react', en: 'React', zh: 'React' },
   { id: 'vue', en: 'Vue', zh: 'Vue' },
@@ -350,6 +352,7 @@ export function componentSnippets(item) {
     const body = item.usage.split('\n').slice(2).join('\n');
     return {
       html: `<script src="${cdn}"></script>\n<script>\n  // every helper is on window.UsaComponents\n  const { ${item.fn} } = UsaComponents;\n</script>`,
+      build: buildSnippet(item.usage, ''),
       esm: item.usage,
       react: `${item.usage.split('\n')[0]}\n\n// call it from an event handler or effect:\nasync function onOpen() {\n${indent(body, 2)}\n}`,
       vue: `<script setup>\n${item.usage}\n</script>`,
@@ -384,11 +387,38 @@ export function componentSnippets(item) {
   const scripts = six ? `<script src="${cdn}"></script>\n<!-- 6.x widgets + effect packs -->\n<script src="${cdn.replace('components.umd.js', 'widgets.umd.js')}"></script>` : `<script src="${cdn}"></script>`;
   return {
     html: pq ? `<!-- ${pq.badge} — ${pq.install} -->\n${pq.cdn}\n\n${markup}` : `<!-- registers every element under its <mo-*> name (and the legacy <usa-*> name) and every effect -->\n${scripts}\n\n${markup}`,
+    build: buildSnippet(`${pqEsm}${moImp}${pre}import { ${item.define} } from '${sub}';\n\n${moCall}${preCall}${item.define}(); // registers <${moName(item.tag)}>`, html, pq),
     esm: `${pqEsm}${moImp}${pre}import { ${item.define} } from '${sub}';\n\n${moCall}${preCall}${item.define}(); // registers <${moName(item.tag)}>\n\n/* then use it in your HTML:\n${html}\n*/`,
     react: `${pqEsm}${moImp}${pre}import { ${item.define} } from '${sub}';\n\n${moCall}${preCall}${item.define}();\n\nexport function Demo() {\n  return (\n    <>\n${indent(toJsx(markup), 6)}\n    </>\n  );\n}`,
     vue: `<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: (t) => t.startsWith('mo-') || t.startsWith('usa-') } } }) -->\n<script setup>\n${pqEsm}${moImp}${pre}import { ${item.define} } from '${sub}';\n${moCall}${preCall}${item.define}();\n</script>\n\n<template>\n${indent(html, 2)}\n</template>`,
     desktop: desktopSnippet(item, sub),
   };
+}
+
+/**
+ * 17.33: the "npm + build" tab, a whole project with a bundler (Vite here; webpack, Rollup or esbuild take the same
+ * entry): install, the entry module, the page, then the dev server and the production build into dist/.
+ */
+export function buildSnippet(entry, markup, pq) {
+  const page = markup
+    ? `<!doctype html>\n<html>\n  <body>\n${indent(markup, 4)}\n    <script type="module" src="/src/main.js"></script>\n  </body>\n</html>`
+    : `<!doctype html>\n<html>\n  <body>\n    <script type="module" src="/src/main.js"></script>\n  </body>\n</html>`;
+  return [
+    '# 1. install (Node 18+)',
+    'npm install motionary',
+    'npm install --save-dev vite',
+    ...(pq && pq.install && !/^npm (i|install) motionary$/.test(pq.install.trim()) ? [`# prerequisites (${pq.badge}): ${pq.install}`] : []),
+    '',
+    '# 2. src/main.js',
+    entry.trim(),
+    '',
+    '# 3. index.html',
+    page,
+    '',
+    '# 4. run and build',
+    'npx vite         # dev server with hot reload',
+    'npx vite build   # production bundle in dist/, only the parts you import',
+  ].join('\n');
 }
 
 function desktopSnippet(item, sub) {

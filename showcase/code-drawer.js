@@ -113,7 +113,7 @@ function withExtras(snips, item, extras) {
   const other = extras.filter((x) => subOf(x) !== sub);
   const imports = [`import { ${[item.define, ...same.map((x) => x.define)].join(', ')} } from '${sub}';`, ...other.map((x) => `import { ${x.define} } from '${subOf(x)}';`)].join('\n');
   const out = { ...snips };
-  for (const key of ['esm', 'react', 'vue', 'desktop']) {
+  for (const key of ['build', 'esm', 'react', 'vue', 'desktop']) {
     if (!out[key]) continue;
     const lines = out[key].replace(`import { ${item.define} } from '${sub}';`, imports).split('\n');
     const at = lines.findIndex((l) => l.trimStart().startsWith(`${item.define}();`));

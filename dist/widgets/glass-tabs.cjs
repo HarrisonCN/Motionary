@@ -6,6 +6,7 @@ var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var glassKit33 = require('../chunks/glass-kit-33-C9mm2MTn.cjs');
 var tabs = require('../chunks/tabs-DNt4jVp0.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
+var breath = require('../chunks/breath-DoYKyw8t.cjs');
 
 function defineGlassTabs(tag = 'usa-glass-tabs') {
     const ctor = base.defineElement(tag, (Base) => class GlassTabs extends Base {
@@ -37,6 +38,7 @@ function defineGlassTabs(tag = 'usa-glass-tabs') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             this.onCleanup(kit.tuck(this));
             let opts = glassKit33.parseOptions(this.getAttribute('options'));
             if (!opts.length)
