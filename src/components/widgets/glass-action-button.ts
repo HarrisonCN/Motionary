@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { tick } from './micro-kit-16';
 import { glassActionButton, type GlassActionButtonHandle, type GlassActionState } from './lg/action-button';
 import { iconOf, injectLg, keepText, numIn, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 import type { SweepFrom } from './lg/glass-sweep';
 
 /**
@@ -55,6 +56,7 @@ export function defineGlassActionButton(tag = 'usa-glass-action-button'): Custom
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const text = this.str('label', keepText(this)) || 'Continue';
       const icon = iconOf(this);
       this.onCleanup(tuck(this));

@@ -4,6 +4,7 @@ import { tick } from './micro-kit-16';
 import { parseOptions, type GlassOption } from './glass-kit-33';
 import { glassTabs, type GlassTabsHandle } from './lg/tabs';
 import { glassIcon, injectLg, keptElements, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A segmented control whose selection slides as a liquid glass lens: Liquid Glass UI's GlassTabs (MIT,
@@ -48,6 +49,7 @@ export function defineGlassTabs(tag = 'usa-glass-tabs'): CustomElementConstructo
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       this.onCleanup(tuck(this));
       let opts: GlassOption[] = parseOptions(this.getAttribute('options'));
       if (!opts.length)

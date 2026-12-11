@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { tick } from './micro-kit-16';
 import { glassAccordion, type GlassAccordionHandle, type GlassAccordionItem } from './lg/accordion';
 import { demoGrid, injectLg, keptElements, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 import { h } from './lg/dom';
 
 /**
@@ -44,6 +45,7 @@ export function defineGlassAccordion(tag = 'usa-glass-accordion'): CustomElement
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       this.onCleanup(tuck(this));
       const raw = this.getAttribute('variant');
       const variant = raw === 'list' ? 'tiles' : oneOf(raw, ['pills', 'tiles'] as const, 'pills');
