@@ -253,6 +253,20 @@ import { definePegBoard, type UsaPegBoardElement } from './peg-board';
 import { defineDrumPad, type UsaDrumPadElement } from './drum-pad';
 import { defineMusicBox, type UsaMusicBoxElement } from './music-box';
 import { defineCelebrate, type UsaCelebrateElement } from './celebrate';
+import { defineDropControl, type UsaDropControlElement } from './drop-control';
+import { defineCableConnect, type UsaCableConnectElement } from './cable-connect';
+import { defineWarmMoment, type UsaWarmMomentElement } from './warm-moment';
+import { defineFluffMascot, type UsaFluffMascotElement } from './fluff-mascot';
+import { defineJellySwitch, type UsaJellySwitchElement } from './jelly-switch';
+import { defineTickGauge, type UsaTickGaugeElement } from './tick-gauge';
+import { definePeelButton, type UsaPeelButtonElement } from './peel-button';
+import { defineRefractBar, type UsaRefractBarElement } from './refract-bar';
+import { defineGlanceCard, type UsaGlanceCardElement } from './glance-card';
+import { defineFlowEdge, type UsaFlowEdgeElement } from './flow-edge';
+import { defineRibbonPlayer, type UsaRibbonPlayerElement } from './ribbon-player';
+import { defineDownloadGlow, type UsaDownloadGlowElement } from './download-glow';
+import { defineBunnyState, type UsaBunnyStateElement } from './bunny-state';
+import { definePawRefresh, type UsaPawRefreshElement } from './paw-refresh';
 import { defineGlassButton, type UsaGlassButtonElement } from './glass-button';
 import { defineGlassActionButton, type UsaGlassActionButtonElement } from './glass-action-button';
 import { defineGlassSweep, type UsaGlassSweepElement } from './glass-sweep';
@@ -708,6 +722,28 @@ export { definePegBoard, type UsaPegBoardElement };
 export { defineDrumPad, type UsaDrumPadElement };
 export { defineMusicBox, type UsaMusicBoxElement };
 export { defineCelebrate, type UsaCelebrateElement };
+export { defineDropControl, type UsaDropControlElement };
+export { defineCableConnect, type UsaCableConnectElement };
+export { cablePath } from './cable-connect';
+export { defineWarmMoment, type UsaWarmMomentElement };
+export { WARM_MOMENTS, warmName } from './warm-moment';
+export { defineFluffMascot, type UsaFluffMascotElement };
+export { FLUFF_MOODS, type FluffMood, fluffMood, furStrokes } from './fluff-mascot';
+export { defineJellySwitch, type UsaJellySwitchElement };
+export { defineTickGauge, type UsaTickGaugeElement };
+export { definePeelButton, type UsaPeelButtonElement };
+export { defineRefractBar, type UsaRefractBarElement };
+export { parseTabs as refractTabs } from './refract-bar';
+export { defineGlanceCard, type UsaGlanceCardElement };
+export { GLANCE_CARDS, glanceName, glanceInfo } from './glance-card';
+export { defineFlowEdge, type UsaFlowEdgeElement };
+export { defineRibbonPlayer, type UsaRibbonPlayerElement };
+export { formatClock as playerClock } from './ribbon-player';
+export { defineDownloadGlow, type UsaDownloadGlowElement };
+export { downloadEase } from './download-glow';
+export { defineBunnyState, type UsaBunnyStateElement };
+export { BUNNY_STATES, type BunnyState, bunnyState } from './bunny-state';
+export { definePawRefresh, type UsaPawRefreshElement };
 export { defineGlassButton, type UsaGlassButtonElement };
 export { defineGlassActionButton, type UsaGlassActionButtonElement };
 export { defineGlassSweep, type UsaGlassSweepElement };
@@ -1071,7 +1107,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
-  '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy },
+  '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy, 'usa-drop-control': defineDropControl, 'usa-cable-connect': defineCableConnect, 'usa-warm-moment': defineWarmMoment, 'usa-fluff-mascot': defineFluffMascot, 'usa-jelly-switch': defineJellySwitch, 'usa-tick-gauge': defineTickGauge, 'usa-peel-button': definePeelButton, 'usa-refract-bar': defineRefractBar, 'usa-glance-card': defineGlanceCard, 'usa-flow-edge': defineFlowEdge, 'usa-ribbon-player': defineRibbonPlayer, 'usa-download-glow': defineDownloadGlow, 'usa-bunny-state': defineBunnyState, 'usa-paw-refresh': definePawRefresh },
   '17.33': { 'usa-celebrate': defineCelebrate, 'usa-glass-button': defineGlassButton, 'usa-glass-action-button': defineGlassActionButton, 'usa-glass-sweep': defineGlassSweep, 'usa-glass-tabs': defineGlassTabs, 'usa-glass-badge': defineGlassBadge, 'usa-glass-slide-confirm': defineGlassSlideConfirm, 'usa-glass-card': defineGlassCard, 'usa-glass-slider': defineGlassSlider, 'usa-glass-switch': defineGlassSwitch, 'usa-glass-checkbox': defineGlassCheckbox, 'usa-glass-select': defineGlassSelect, 'usa-glass-button-group': defineGlassButtonGroup, 'usa-glass-dropdown': defineGlassDropdown, 'usa-glass-popover': defineGlassPopover, 'usa-glass-menu': defineGlassMenu, 'usa-glass-search': defineGlassSearch, 'usa-glass-input': defineGlassInput, 'usa-glass-dialog': defineGlassDialog, 'usa-glass-accordion': defineGlassAccordion, 'usa-glass-toaster': defineGlassToaster, 'usa-glass-date-reel': defineGlassDateReel },
   '17.32': { 'usa-calculator': defineCalculator, 'usa-ticket-dispenser': defineTicketDispenser, 'usa-scoreboard': defineScoreboard, 'usa-stopwatch': defineStopwatch, 'usa-elevator-panel': defineElevatorPanel, 'usa-vending-machine': defineVendingMachine, 'usa-traffic-light': defineTrafficLight, 'usa-thermostat': defineThermostat, 'usa-tic-tac-toe': defineTicTacToe, 'usa-peg-board': definePegBoard, 'usa-drum-pad': defineDrumPad, 'usa-music-box': defineMusicBox },
   '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
@@ -1576,6 +1612,34 @@ declare global {
     'mo-music-box': UsaMusicBoxElement;
     'usa-celebrate': UsaCelebrateElement;
     'mo-celebrate': UsaCelebrateElement;
+    'usa-drop-control': UsaDropControlElement;
+    'mo-drop-control': UsaDropControlElement;
+    'usa-cable-connect': UsaCableConnectElement;
+    'mo-cable-connect': UsaCableConnectElement;
+    'usa-warm-moment': UsaWarmMomentElement;
+    'mo-warm-moment': UsaWarmMomentElement;
+    'usa-fluff-mascot': UsaFluffMascotElement;
+    'mo-fluff-mascot': UsaFluffMascotElement;
+    'usa-jelly-switch': UsaJellySwitchElement;
+    'mo-jelly-switch': UsaJellySwitchElement;
+    'usa-tick-gauge': UsaTickGaugeElement;
+    'mo-tick-gauge': UsaTickGaugeElement;
+    'usa-peel-button': UsaPeelButtonElement;
+    'mo-peel-button': UsaPeelButtonElement;
+    'usa-refract-bar': UsaRefractBarElement;
+    'mo-refract-bar': UsaRefractBarElement;
+    'usa-glance-card': UsaGlanceCardElement;
+    'mo-glance-card': UsaGlanceCardElement;
+    'usa-flow-edge': UsaFlowEdgeElement;
+    'mo-flow-edge': UsaFlowEdgeElement;
+    'usa-ribbon-player': UsaRibbonPlayerElement;
+    'mo-ribbon-player': UsaRibbonPlayerElement;
+    'usa-download-glow': UsaDownloadGlowElement;
+    'mo-download-glow': UsaDownloadGlowElement;
+    'usa-bunny-state': UsaBunnyStateElement;
+    'mo-bunny-state': UsaBunnyStateElement;
+    'usa-paw-refresh': UsaPawRefreshElement;
+    'mo-paw-refresh': UsaPawRefreshElement;
     'usa-glass-button': UsaGlassButtonElement;
     'mo-glass-button': UsaGlassButtonElement;
     'usa-glass-action-button': UsaGlassActionButtonElement;

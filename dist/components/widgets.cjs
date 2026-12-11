@@ -252,6 +252,20 @@ var widgets_pegBoard = require('../widgets/peg-board.cjs');
 var widgets_drumPad = require('../widgets/drum-pad.cjs');
 var widgets_musicBox = require('../widgets/music-box.cjs');
 var widgets_celebrate = require('../chunks/celebrate-Cm_0ndPv.cjs');
+var widgets_dropControl = require('../widgets/drop-control.cjs');
+var widgets_cableConnect = require('../chunks/cable-connect-CAkJLruy.cjs');
+var widgets_warmMoment = require('../chunks/warm-moment-jmGvS2Ip.cjs');
+var widgets_fluffMascot = require('../chunks/fluff-mascot-C_jgfXmM.cjs');
+var widgets_jellySwitch = require('../widgets/jelly-switch.cjs');
+var widgets_tickGauge = require('../widgets/tick-gauge.cjs');
+var widgets_peelButton = require('../widgets/peel-button.cjs');
+var widgets_refractBar = require('../chunks/refract-bar-Dik7d_Pg.cjs');
+var widgets_glanceCard = require('../chunks/glance-card-BAKl9FvM.cjs');
+var widgets_flowEdge = require('../widgets/flow-edge.cjs');
+var widgets_ribbonPlayer = require('../chunks/ribbon-player-ZKG5040a.cjs');
+var widgets_downloadGlow = require('../chunks/download-glow-7YSw0s2u.cjs');
+var widgets_bunnyState = require('../chunks/bunny-state-CJEFVPlI.cjs');
+var widgets_pawRefresh = require('../widgets/paw-refresh.cjs');
 var widgets_glassButton = require('../widgets/glass-button.cjs');
 var widgets_glassActionButton = require('../widgets/glass-action-button.cjs');
 var widgets_glassSweep = require('../widgets/glass-sweep.cjs');
@@ -3079,7 +3093,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
-    '18.0': { 'usa-line-loop': widgets_lineLoop.defineLineLoop, 'usa-light-loader': widgets_lightLoader.defineLightLoader, 'usa-pixel-status': widgets_pixelStatus.definePixelStatus, 'usa-agent-run': widgets_agentRun.defineAgentRun, 'usa-dot-matrix-gen': widgets_dotMatrixGen.defineDotMatrixGen, 'usa-agent-desk': widgets_agentDesk.defineAgentDesk, 'usa-moment-tile': widgets_momentGrid.defineMomentTile, 'usa-moment-grid': widgets_momentGrid.defineMomentGrid, 'usa-light-study': widgets_lightStudy.defineLightStudy },
+    '18.0': { 'usa-line-loop': widgets_lineLoop.defineLineLoop, 'usa-light-loader': widgets_lightLoader.defineLightLoader, 'usa-pixel-status': widgets_pixelStatus.definePixelStatus, 'usa-agent-run': widgets_agentRun.defineAgentRun, 'usa-dot-matrix-gen': widgets_dotMatrixGen.defineDotMatrixGen, 'usa-agent-desk': widgets_agentDesk.defineAgentDesk, 'usa-moment-tile': widgets_momentGrid.defineMomentTile, 'usa-moment-grid': widgets_momentGrid.defineMomentGrid, 'usa-light-study': widgets_lightStudy.defineLightStudy, 'usa-drop-control': widgets_dropControl.defineDropControl, 'usa-cable-connect': widgets_cableConnect.defineCableConnect, 'usa-warm-moment': widgets_warmMoment.defineWarmMoment, 'usa-fluff-mascot': widgets_fluffMascot.defineFluffMascot, 'usa-jelly-switch': widgets_jellySwitch.defineJellySwitch, 'usa-tick-gauge': widgets_tickGauge.defineTickGauge, 'usa-peel-button': widgets_peelButton.definePeelButton, 'usa-refract-bar': widgets_refractBar.defineRefractBar, 'usa-glance-card': widgets_glanceCard.defineGlanceCard, 'usa-flow-edge': widgets_flowEdge.defineFlowEdge, 'usa-ribbon-player': widgets_ribbonPlayer.defineRibbonPlayer, 'usa-download-glow': widgets_downloadGlow.defineDownloadGlow, 'usa-bunny-state': widgets_bunnyState.defineBunnyState, 'usa-paw-refresh': widgets_pawRefresh.definePawRefresh },
     '17.33': { 'usa-celebrate': widgets_celebrate.defineCelebrate, 'usa-glass-button': widgets_glassButton.defineGlassButton, 'usa-glass-action-button': widgets_glassActionButton.defineGlassActionButton, 'usa-glass-sweep': widgets_glassSweep.defineGlassSweep, 'usa-glass-tabs': widgets_glassTabs.defineGlassTabs, 'usa-glass-badge': widgets_glassBadge.defineGlassBadge, 'usa-glass-slide-confirm': widgets_glassSlideConfirm.defineGlassSlideConfirm, 'usa-glass-card': widgets_glassCard.defineGlassCard, 'usa-glass-slider': widgets_glassSlider.defineGlassSlider, 'usa-glass-switch': widgets_glassSwitch.defineGlassSwitch, 'usa-glass-checkbox': widgets_glassCheckbox.defineGlassCheckbox, 'usa-glass-select': widgets_glassSelect.defineGlassSelect, 'usa-glass-button-group': widgets_glassButtonGroup.defineGlassButtonGroup, 'usa-glass-dropdown': widgets_glassDropdown.defineGlassDropdown, 'usa-glass-popover': widgets_glassPopover.defineGlassPopover, 'usa-glass-menu': widgets_glassMenu.defineGlassMenu, 'usa-glass-search': widgets_glassSearch.defineGlassSearch, 'usa-glass-input': widgets_glassInput.defineGlassInput, 'usa-glass-dialog': widgets_glassDialog.defineGlassDialog, 'usa-glass-accordion': widgets_glassAccordion.defineGlassAccordion, 'usa-glass-toaster': widgets_glassToaster.defineGlassToaster, 'usa-glass-date-reel': widgets_glassDateReel.defineGlassDateReel },
     '17.32': { 'usa-calculator': widgets_calculator.defineCalculator, 'usa-ticket-dispenser': widgets_ticketDispenser.defineTicketDispenser, 'usa-scoreboard': widgets_scoreboard.defineScoreboard, 'usa-stopwatch': widgets_stopwatch.defineStopwatch, 'usa-elevator-panel': widgets_elevatorPanel.defineElevatorPanel, 'usa-vending-machine': widgets_vendingMachine.defineVendingMachine, 'usa-traffic-light': widgets_trafficLight.defineTrafficLight, 'usa-thermostat': widgets_thermostat.defineThermostat, 'usa-tic-tac-toe': widgets_ticTacToe.defineTicTacToe, 'usa-peg-board': widgets_pegBoard.definePegBoard, 'usa-drum-pad': widgets_drumPad.defineDrumPad, 'usa-music-box': widgets_musicBox.defineMusicBox },
     '17.31': { 'usa-piano-keys': widgets_pianoKeys.definePianoKeys, 'usa-abacus': widgets_abacus.defineAbacus, 'usa-combination-lock': widgets_combinationLock.defineCombinationLock, 'usa-balance-scale': widgets_balanceScale.defineBalanceScale, 'usa-gear-train': widgets_gearTrain.defineGearTrain, 'usa-dip-switch': widgets_dipSwitch.defineDipSwitch, 'usa-sliding-puzzle': widgets_slidingPuzzle.defineSlidingPuzzle, 'usa-protractor': widgets_protractor.defineProtractor, 'usa-zipper': widgets_zipper.defineZipper, 'usa-bookshelf': widgets_bookshelf.defineBookshelf, 'usa-chess-clock': widgets_chessClock.defineChessClock, 'usa-spirit-level': widgets_spiritLevel.defineSpiritLevel },
@@ -3465,6 +3479,34 @@ exports.celebrateStepPiece = widgets_celebrate.stepPiece;
 exports.celebrateSteps = widgets_celebrate.clampSteps;
 exports.celebrateValue = widgets_celebrate.clampValue;
 exports.defineCelebrate = widgets_celebrate.defineCelebrate;
+exports.defineDropControl = widgets_dropControl.defineDropControl;
+exports.cablePath = widgets_cableConnect.cablePath;
+exports.defineCableConnect = widgets_cableConnect.defineCableConnect;
+exports.WARM_MOMENTS = widgets_warmMoment.WARM_MOMENTS;
+exports.defineWarmMoment = widgets_warmMoment.defineWarmMoment;
+exports.warmName = widgets_warmMoment.warmName;
+exports.FLUFF_MOODS = widgets_fluffMascot.FLUFF_MOODS;
+exports.defineFluffMascot = widgets_fluffMascot.defineFluffMascot;
+exports.fluffMood = widgets_fluffMascot.fluffMood;
+exports.furStrokes = widgets_fluffMascot.furStrokes;
+exports.defineJellySwitch = widgets_jellySwitch.defineJellySwitch;
+exports.defineTickGauge = widgets_tickGauge.defineTickGauge;
+exports.definePeelButton = widgets_peelButton.definePeelButton;
+exports.defineRefractBar = widgets_refractBar.defineRefractBar;
+exports.refractTabs = widgets_refractBar.parseTabs;
+exports.GLANCE_CARDS = widgets_glanceCard.GLANCE_CARDS;
+exports.defineGlanceCard = widgets_glanceCard.defineGlanceCard;
+exports.glanceInfo = widgets_glanceCard.glanceInfo;
+exports.glanceName = widgets_glanceCard.glanceName;
+exports.defineFlowEdge = widgets_flowEdge.defineFlowEdge;
+exports.defineRibbonPlayer = widgets_ribbonPlayer.defineRibbonPlayer;
+exports.playerClock = widgets_ribbonPlayer.formatClock;
+exports.defineDownloadGlow = widgets_downloadGlow.defineDownloadGlow;
+exports.downloadEase = widgets_downloadGlow.downloadEase;
+exports.BUNNY_STATES = widgets_bunnyState.BUNNY_STATES;
+exports.bunnyState = widgets_bunnyState.bunnyState;
+exports.defineBunnyState = widgets_bunnyState.defineBunnyState;
+exports.definePawRefresh = widgets_pawRefresh.definePawRefresh;
 exports.defineGlassButton = widgets_glassButton.defineGlassButton;
 exports.defineGlassActionButton = widgets_glassActionButton.defineGlassActionButton;
 exports.defineGlassSweep = widgets_glassSweep.defineGlassSweep;

@@ -1,0 +1,15 @@
+.usa-tg { --tg-accent: #ff7a3d; --tg-dim: rgba(128, 128, 140, .22); display: inline-flex; flex-direction: column; align-items: center; gap: 18px; padding: 22px 22px 18px; border-radius: 28px; background: var(--tg-bg, #141416); color: var(--tg-ink, #f4f1ec); font: 500 13px/1.2 system-ui, sans-serif; }
+.usa-tg-dial { position: relative; width: 220px; height: 190px; }
+.usa-tg-dial > i { position: absolute; left: 50%; top: 110px; width: 3px; height: 14px; margin: -7px 0 0 -1.5px; border-radius: 2px; background: var(--tg-dim); transform: rotate(var(--a)) translateY(-94px); transition: background .2s, height .2s; }
+.usa-tg-dial > i[data-on] { background: var(--tg-accent); box-shadow: 0 0 8px color-mix(in srgb, var(--tg-accent) 60%, transparent); }
+.usa-tg-dial > i[data-head] { height: 20px; background: #fff; }
+.usa-tg-mid { position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.usa-tg-label, .usa-tg-unit { opacity: .6; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
+.usa-tg-num { font: 700 46px/1 ui-rounded, system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.usa-tg-bars { display: flex; align-items: flex-end; gap: 10px; height: 92px; }
+.usa-tg-bar { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.usa-tg-bar > b { width: 14px; height: calc(8px + var(--h) * 62px); border-radius: 999px; background: var(--tg-dim); transform-origin: bottom; transform: scaleY(.12); transition: transform .7s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 60ms), background .3s; }
+.usa-tg-bar[data-now] > b { background: var(--tg-accent); }
+.usa-tg-bar > small { font-size: 10px; opacity: .55; }
+.usa-tg[data-done] .usa-tg-bar > b { transform: scaleY(1); }
+@media (prefers-reduced-motion: reduce) { .usa-tg-bar > b, .usa-tg-dial > i { transition: none; } }

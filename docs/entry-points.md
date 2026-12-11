@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (459)
+## Widgets (473)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -147,6 +147,20 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-moment-tile>` | `motionary/widgets/moment-tile` | `defineMomentTile()` |
 | `<usa-moment-grid>` | `motionary/widgets/moment-grid` | `defineMomentGrid()` |
 | `<usa-light-study>` | `motionary/widgets/light-study` | `defineLightStudy()` |
+| `<usa-drop-control>` | `motionary/widgets/drop-control` | `defineDropControl()` |
+| `<usa-cable-connect>` | `motionary/widgets/cable-connect` | `defineCableConnect()` |
+| `<usa-warm-moment>` | `motionary/widgets/warm-moment` | `defineWarmMoment()` |
+| `<usa-fluff-mascot>` | `motionary/widgets/fluff-mascot` | `defineFluffMascot()` |
+| `<usa-jelly-switch>` | `motionary/widgets/jelly-switch` | `defineJellySwitch()` |
+| `<usa-tick-gauge>` | `motionary/widgets/tick-gauge` | `defineTickGauge()` |
+| `<usa-peel-button>` | `motionary/widgets/peel-button` | `definePeelButton()` |
+| `<usa-refract-bar>` | `motionary/widgets/refract-bar` | `defineRefractBar()` |
+| `<usa-glance-card>` | `motionary/widgets/glance-card` | `defineGlanceCard()` |
+| `<usa-flow-edge>` | `motionary/widgets/flow-edge` | `defineFlowEdge()` |
+| `<usa-ribbon-player>` | `motionary/widgets/ribbon-player` | `defineRibbonPlayer()` |
+| `<usa-download-glow>` | `motionary/widgets/download-glow` | `defineDownloadGlow()` |
+| `<usa-bunny-state>` | `motionary/widgets/bunny-state` | `defineBunnyState()` |
+| `<usa-paw-refresh>` | `motionary/widgets/paw-refresh` | `definePawRefresh()` |
 | `<usa-celebrate>` | `motionary/widgets/celebrate` | `defineCelebrate()` |
 | `<usa-glass-button>` | `motionary/widgets/glass-button` | `defineGlassButton()` |
 | `<usa-glass-action-button>` | `motionary/widgets/glass-action-button` | `defineGlassActionButton()` |

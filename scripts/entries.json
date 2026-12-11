@@ -1706,6 +1706,188 @@
  },
  {
   "kind": "widget",
+  "name": "drop-control",
+  "entry": "motionary/widgets/drop-control",
+  "src": "src/entries/widgets/drop-control.ts",
+  "tag": "usa-drop-control",
+  "define": "defineDropControl",
+  "types": [
+   "UsaDropControlElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/drop-control"
+ },
+ {
+  "kind": "widget",
+  "name": "cable-connect",
+  "entry": "motionary/widgets/cable-connect",
+  "src": "src/entries/widgets/cable-connect.ts",
+  "tag": "usa-cable-connect",
+  "define": "defineCableConnect",
+  "types": [
+   "UsaCableConnectElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/cable-connect"
+ },
+ {
+  "kind": "widget",
+  "name": "warm-moment",
+  "entry": "motionary/widgets/warm-moment",
+  "src": "src/entries/widgets/warm-moment.ts",
+  "tag": "usa-warm-moment",
+  "define": "defineWarmMoment",
+  "types": [
+   "UsaWarmMomentElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/warm-moment"
+ },
+ {
+  "kind": "widget",
+  "name": "fluff-mascot",
+  "entry": "motionary/widgets/fluff-mascot",
+  "src": "src/entries/widgets/fluff-mascot.ts",
+  "tag": "usa-fluff-mascot",
+  "define": "defineFluffMascot",
+  "types": [
+   "UsaFluffMascotElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fluff-mascot"
+ },
+ {
+  "kind": "widget",
+  "name": "jelly-switch",
+  "entry": "motionary/widgets/jelly-switch",
+  "src": "src/entries/widgets/jelly-switch.ts",
+  "tag": "usa-jelly-switch",
+  "define": "defineJellySwitch",
+  "types": [
+   "UsaJellySwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/jelly-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "tick-gauge",
+  "entry": "motionary/widgets/tick-gauge",
+  "src": "src/entries/widgets/tick-gauge.ts",
+  "tag": "usa-tick-gauge",
+  "define": "defineTickGauge",
+  "types": [
+   "UsaTickGaugeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tick-gauge"
+ },
+ {
+  "kind": "widget",
+  "name": "peel-button",
+  "entry": "motionary/widgets/peel-button",
+  "src": "src/entries/widgets/peel-button.ts",
+  "tag": "usa-peel-button",
+  "define": "definePeelButton",
+  "types": [
+   "UsaPeelButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/peel-button"
+ },
+ {
+  "kind": "widget",
+  "name": "refract-bar",
+  "entry": "motionary/widgets/refract-bar",
+  "src": "src/entries/widgets/refract-bar.ts",
+  "tag": "usa-refract-bar",
+  "define": "defineRefractBar",
+  "types": [
+   "UsaRefractBarElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/refract-bar"
+ },
+ {
+  "kind": "widget",
+  "name": "glance-card",
+  "entry": "motionary/widgets/glance-card",
+  "src": "src/entries/widgets/glance-card.ts",
+  "tag": "usa-glance-card",
+  "define": "defineGlanceCard",
+  "types": [
+   "UsaGlanceCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glance-card"
+ },
+ {
+  "kind": "widget",
+  "name": "flow-edge",
+  "entry": "motionary/widgets/flow-edge",
+  "src": "src/entries/widgets/flow-edge.ts",
+  "tag": "usa-flow-edge",
+  "define": "defineFlowEdge",
+  "types": [
+   "UsaFlowEdgeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/flow-edge"
+ },
+ {
+  "kind": "widget",
+  "name": "ribbon-player",
+  "entry": "motionary/widgets/ribbon-player",
+  "src": "src/entries/widgets/ribbon-player.ts",
+  "tag": "usa-ribbon-player",
+  "define": "defineRibbonPlayer",
+  "types": [
+   "UsaRibbonPlayerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/ribbon-player"
+ },
+ {
+  "kind": "widget",
+  "name": "download-glow",
+  "entry": "motionary/widgets/download-glow",
+  "src": "src/entries/widgets/download-glow.ts",
+  "tag": "usa-download-glow",
+  "define": "defineDownloadGlow",
+  "types": [
+   "UsaDownloadGlowElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/download-glow"
+ },
+ {
+  "kind": "widget",
+  "name": "bunny-state",
+  "entry": "motionary/widgets/bunny-state",
+  "src": "src/entries/widgets/bunny-state.ts",
+  "tag": "usa-bunny-state",
+  "define": "defineBunnyState",
+  "types": [
+   "UsaBunnyStateElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bunny-state"
+ },
+ {
+  "kind": "widget",
+  "name": "paw-refresh",
+  "entry": "motionary/widgets/paw-refresh",
+  "src": "src/entries/widgets/paw-refresh.ts",
+  "tag": "usa-paw-refresh",
+  "define": "definePawRefresh",
+  "types": [
+   "UsaPawRefreshElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/paw-refresh"
+ },
+ {
+  "kind": "widget",
   "name": "celebrate",
   "entry": "motionary/widgets/celebrate",
   "src": "src/entries/widgets/celebrate.ts",

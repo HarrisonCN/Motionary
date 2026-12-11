@@ -1,7 +1,7 @@
 {
   "name": "motionary",
   "version": "17.33.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 550 animated Web Components (91 core, 459 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 564 animated Web Components (91 core, 473 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3398,6 +3398,146 @@
       "require": {
         "types": "./dist/widgets/light-study.d.cts",
         "default": "./dist/widgets/light-study.cjs"
+      }
+    },
+    "./widgets/drop-control": {
+      "import": {
+        "types": "./dist/widgets/drop-control.d.ts",
+        "default": "./dist/widgets/drop-control.js"
+      },
+      "require": {
+        "types": "./dist/widgets/drop-control.d.cts",
+        "default": "./dist/widgets/drop-control.cjs"
+      }
+    },
+    "./widgets/cable-connect": {
+      "import": {
+        "types": "./dist/widgets/cable-connect.d.ts",
+        "default": "./dist/widgets/cable-connect.js"
+      },
+      "require": {
+        "types": "./dist/widgets/cable-connect.d.cts",
+        "default": "./dist/widgets/cable-connect.cjs"
+      }
+    },
+    "./widgets/warm-moment": {
+      "import": {
+        "types": "./dist/widgets/warm-moment.d.ts",
+        "default": "./dist/widgets/warm-moment.js"
+      },
+      "require": {
+        "types": "./dist/widgets/warm-moment.d.cts",
+        "default": "./dist/widgets/warm-moment.cjs"
+      }
+    },
+    "./widgets/fluff-mascot": {
+      "import": {
+        "types": "./dist/widgets/fluff-mascot.d.ts",
+        "default": "./dist/widgets/fluff-mascot.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fluff-mascot.d.cts",
+        "default": "./dist/widgets/fluff-mascot.cjs"
+      }
+    },
+    "./widgets/jelly-switch": {
+      "import": {
+        "types": "./dist/widgets/jelly-switch.d.ts",
+        "default": "./dist/widgets/jelly-switch.js"
+      },
+      "require": {
+        "types": "./dist/widgets/jelly-switch.d.cts",
+        "default": "./dist/widgets/jelly-switch.cjs"
+      }
+    },
+    "./widgets/tick-gauge": {
+      "import": {
+        "types": "./dist/widgets/tick-gauge.d.ts",
+        "default": "./dist/widgets/tick-gauge.js"
+      },
+      "require": {
+        "types": "./dist/widgets/tick-gauge.d.cts",
+        "default": "./dist/widgets/tick-gauge.cjs"
+      }
+    },
+    "./widgets/peel-button": {
+      "import": {
+        "types": "./dist/widgets/peel-button.d.ts",
+        "default": "./dist/widgets/peel-button.js"
+      },
+      "require": {
+        "types": "./dist/widgets/peel-button.d.cts",
+        "default": "./dist/widgets/peel-button.cjs"
+      }
+    },
+    "./widgets/refract-bar": {
+      "import": {
+        "types": "./dist/widgets/refract-bar.d.ts",
+        "default": "./dist/widgets/refract-bar.js"
+      },
+      "require": {
+        "types": "./dist/widgets/refract-bar.d.cts",
+        "default": "./dist/widgets/refract-bar.cjs"
+      }
+    },
+    "./widgets/glance-card": {
+      "import": {
+        "types": "./dist/widgets/glance-card.d.ts",
+        "default": "./dist/widgets/glance-card.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glance-card.d.cts",
+        "default": "./dist/widgets/glance-card.cjs"
+      }
+    },
+    "./widgets/flow-edge": {
+      "import": {
+        "types": "./dist/widgets/flow-edge.d.ts",
+        "default": "./dist/widgets/flow-edge.js"
+      },
+      "require": {
+        "types": "./dist/widgets/flow-edge.d.cts",
+        "default": "./dist/widgets/flow-edge.cjs"
+      }
+    },
+    "./widgets/ribbon-player": {
+      "import": {
+        "types": "./dist/widgets/ribbon-player.d.ts",
+        "default": "./dist/widgets/ribbon-player.js"
+      },
+      "require": {
+        "types": "./dist/widgets/ribbon-player.d.cts",
+        "default": "./dist/widgets/ribbon-player.cjs"
+      }
+    },
+    "./widgets/download-glow": {
+      "import": {
+        "types": "./dist/widgets/download-glow.d.ts",
+        "default": "./dist/widgets/download-glow.js"
+      },
+      "require": {
+        "types": "./dist/widgets/download-glow.d.cts",
+        "default": "./dist/widgets/download-glow.cjs"
+      }
+    },
+    "./widgets/bunny-state": {
+      "import": {
+        "types": "./dist/widgets/bunny-state.d.ts",
+        "default": "./dist/widgets/bunny-state.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bunny-state.d.cts",
+        "default": "./dist/widgets/bunny-state.cjs"
+      }
+    },
+    "./widgets/paw-refresh": {
+      "import": {
+        "types": "./dist/widgets/paw-refresh.d.ts",
+        "default": "./dist/widgets/paw-refresh.js"
+      },
+      "require": {
+        "types": "./dist/widgets/paw-refresh.d.cts",
+        "default": "./dist/widgets/paw-refresh.cjs"
       }
     },
     "./widgets/celebrate": {

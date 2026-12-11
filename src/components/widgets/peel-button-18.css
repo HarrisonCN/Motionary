@@ -1,0 +1,22 @@
+.usa-pb { --pp: 0; display: inline-block; position: relative; font: 600 16px/1 system-ui, sans-serif; }
+.usa-pb-btn { all: unset; position: relative; display: inline-block; cursor: pointer; border-radius: 16px; -webkit-tap-highlight-color: transparent; }
+.usa-pb-btn:focus-visible { outline: 2px solid var(--pb-accent, #2f6bff); outline-offset: 4px; }
+.usa-pb-face { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 16px; background: var(--pb-bg, linear-gradient(180deg, #3b7bff, #2458e8)); color: #fff; box-shadow: 0 10px 24px -10px rgba(36, 88, 232, .7), inset 0 1px 0 rgba(255, 255, 255, .35); transition: transform .2s, filter .3s; filter: saturate(calc(.55 + var(--pp) * .45)) brightness(calc(.92 + var(--pp) * .08)); }
+.usa-pb-btn:active .usa-pb-face { transform: scale(.97); }
+.usa-pb-ic { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 3px; box-sizing: border-box; position: relative; }
+.usa-pb-ic::after { content: ''; position: absolute; left: 2px; right: 2px; top: -2px; height: 5px; border: 2px solid currentColor; border-top: 0; border-radius: 0 0 2px 2px; }
+.usa-pb[data-saved] .usa-pb-ic { border-color: transparent; }
+.usa-pb[data-saved] .usa-pb-ic::after { left: 3px; top: 1px; width: 5px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 0; transform: rotate(45deg); }
+/* The film: a clear sheet with a sheen. It is clipped away from its top right corner while a curled flap grows from it. */
+.usa-pb-film { position: absolute; inset: -3px; border-radius: 18px; touch-action: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .14) 40%, rgba(255, 255, 255, .32) 62%, rgba(255, 255, 255, .1));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 1px 2px rgba(0, 0, 0, .08);
+  backdrop-filter: blur(.6px);
+  clip-path: polygon(0 0, calc(100% - 22px - var(--pp) * 140%) 0, 100% calc(22px + var(--pp) * 340%), 100% 100%, 0 100%);
+  opacity: calc(1 - var(--pp) * var(--pp)); }
+.usa-pb-shine { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 45%, transparent 60%); background-size: 260% 100%; animation: usa-pb-shine 5.5s ease-in-out infinite; }
+.usa-pb-corner { position: absolute; top: 0; right: 0; width: calc(26px + var(--pp) * 120%); aspect-ratio: 1; transform-origin: 100% 0; transform: translate(calc(var(--pp) * -60%), calc(var(--pp) * 30%)) rotate(calc(var(--pp) * -24deg));
+  background: linear-gradient(225deg, transparent 49%, rgba(255, 255, 255, .95) 50%, rgba(226, 232, 245, .9) 70%, rgba(190, 200, 222, .85)); filter: drop-shadow(-3px 4px 4px rgba(0, 0, 0, .18)); border-radius: 0 0 0 30%; cursor: grab; }
+.usa-pb[data-peeled] .usa-pb-film { pointer-events: none; }
+@keyframes usa-pb-shine { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+@media (prefers-reduced-motion: reduce) { .usa-pb-shine { animation: none; } .usa-pb-corner { transform: none; } .usa-pb-film { clip-path: none; opacity: calc(1 - var(--pp)); } }

@@ -3296,6 +3296,90 @@
       "usa:change": [
         "{state}"
       ]
+    },
+    "usa-bunny-state": {
+      "usa:change": [
+        "{state}"
+      ]
+    },
+    "usa-cable-connect": {
+      "usa:change": [
+        "{connected}"
+      ]
+    },
+    "usa-download-glow": {
+      "usa:done": [
+        "{file}"
+      ],
+      "usa:open": [
+        "{file}"
+      ],
+      "usa:progress": [
+        "{percent}"
+      ]
+    },
+    "usa-drop-control": {
+      "usa:change": [
+        "{max, value}"
+      ]
+    },
+    "usa-fluff-mascot": {
+      "usa:mood": [
+        "{mood}"
+      ]
+    },
+    "usa-jelly-switch": {
+      "usa:change": [
+        "{checked}"
+      ]
+    },
+    "usa-paw-refresh": {
+      "usa:done": [
+        "{}"
+      ],
+      "usa:refresh": [
+        "{}"
+      ]
+    },
+    "usa-peel-button": {
+      "usa:peel": [
+        "{}"
+      ],
+      "usa:press": [
+        "{label}"
+      ]
+    },
+    "usa-refract-bar": {
+      "usa:change": [
+        "{index, label}"
+      ]
+    },
+    "usa-ribbon-player": {
+      "usa:ended": [
+        "{}"
+      ],
+      "usa:pause": [
+        "{time}"
+      ],
+      "usa:play": [
+        "{time}"
+      ],
+      "usa:seek": [
+        "{time}"
+      ],
+      "usa:skip": [
+        "{direction}"
+      ]
+    },
+    "usa-tick-gauge": {
+      "usa:settle": [
+        "{value}"
+      ]
+    },
+    "usa-warm-moment": {
+      "usa:change": [
+        "{name, on}"
+      ]
     }
   }
 }

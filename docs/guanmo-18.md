@@ -25,6 +25,20 @@ tiles moves together. Under reduced motion the loops stand still, toggles snap a
 | https://x.com/guanmo_ai/status/2129155066925850709 | 2026-12-05 | `<mo-moment-tile>`, `<mo-moment-grid set="light">` | The light "36 interactions" wall. |
 | https://x.com/guanmo_ai/status/2128702081917751416, https://x.com/guanmo_ai/status/2128463722331177437 | 2026-12-04, 2026-12-03 | `<mo-moment-tile>`, `<mo-moment-grid set="dark">` | The dark "36 interactions" wall with a soft glow. |
 | https://x.com/guanmo_ai/status/2129120337367642416 | 2026-12-05 | `<mo-light-study>` | Five studies of light in motion: capsules, toolbar, route, scan-type, waveform. |
+| https://x.com/guanmo_ai/status/2130514020985602087 | 2026-12-09 | `<mo-drop-control>` | A glass that fills one drop at a time; press to add a drop, full empties it; optional `sound`. |
+| https://x.com/guanmo_ai/status/2130483318890090613 | 2026-12-09 | `<mo-cable-connect>` | Drag a plug on a hanging cable into its socket (or Space); connected glows. |
+| https://x.com/guanmo_ai/status/2130452616408612902 | 2026-12-09 | `<mo-warm-moment>` | Eight warm lights (`WARM_MOMENTS`): lamp, candle, sunrise, kettle, window, firefly, bulb, fire; press to switch. |
+| https://x.com/guanmo_ai/status/2130243236702904529 | 2026-12-08 | `<mo-fluff-mascot>` | A furry mascot with five moods (`FLUFF_MOODS`); `react('happy')` after a right answer. |
+| https://x.com/guanmo_ai/status/2130212534192128022 | 2026-12-08 | `<mo-jelly-switch>` | A switch whose knob stretches while it slides and wobbles when it lands. |
+| https://x.com/guanmo_ai/status/2130105831379116212 | 2026-12-08 | `<mo-tick-gauge>` | A ring of ticks that lights up, a counting number and a row of rising bars. |
+| https://x.com/guanmo_ai/status/2130090480344191283 | 2026-12-08 | `<mo-peel-button>` | A button with a protective film: drag the corner to peel it, then press. |
+| https://x.com/guanmo_ai/status/2129977059137237222 | 2026-12-07 | `<mo-refract-bar>` | A glass tab bar where a drop stretches and flows to the chosen tab. |
+| https://x.com/guanmo_ai/status/2129864239968116824 | 2026-12-07 | `<mo-glance-card>` | 20 watch glance cards (`GLANCE_CARDS`), black and orange, a number and a small moving chart each. |
+| https://x.com/guanmo_ai/status/2129428115331989640 | 2026-12-06 | `<mo-flow-edge>` | A flowing rainbow edge around any content while work is running; `idle` stops it. |
+| https://x.com/guanmo_ai/status/2129138960614215973 | 2026-12-05 | `<mo-ribbon-player>` | A glass player over a slowly flowing ribbon; a player UI only, it plays no audio. |
+| https://x.com/guanmo_ai/status/2129085861199286280 | 2026-12-05 | `<mo-download-glow>` | A download card: the percent counts up while a comet runs the bar, then Open. |
+| https://x.com/guanmo_ai/status/2128776573021196763 | 2026-12-04 | `<mo-bunny-state>` | A bunny for loading, failed, empty and success (`BUNNY_STATES`). |
+| https://x.com/guanmo_ai/status/2127766164717678971 | 2026-12-01 | `<mo-paw-refresh>` | Pull to refresh with a pink cat paw that reaches down and taps twice. |
 
 ## API
 
@@ -39,7 +53,21 @@ tiles moves together. Under reduced motion the loops stand still, toggles snap a
 | `<mo-moment-tile>` | `name`, `theme`, `pressed`, `label`, `size` (120), `bare`, `haptics` | `usa:press` `{ name }`, `usa:change` `{ name, pressed, count }`; properties `pressed`, `count` |
 | `<mo-moment-grid>` | `set` (light · dark), `columns` (6), `haptics` | — |
 | `<mo-light-study>` | `name`, `text`, `caption` | `usa:change` `{ tool }` (toolbar) |
+| `<mo-drop-control>` | `value`, `max` (8), `label`, `unit`, `sound`, `haptics` | `usa:change` `{ value, max }` |
+| `<mo-cable-connect>` | `connected`, `label`, `idle-label`, `sound`, `haptics` | `usa:change` `{ connected }` |
+| `<mo-warm-moment>` | `name`, `off`, `label`, `size`, `haptics` | `usa:change` `{ name, on }` |
+| `<mo-fluff-mascot>` | `mood`, `size`, `label` | `usa:mood` `{ mood }`; `react(mood, ms?)` |
+| `<mo-jelly-switch>` | `checked`, `disabled`, `label`, `haptics` | `usa:change` `{ checked }` |
+| `<mo-tick-gauge>` | `value`, `max`, `label`, `unit`, `bars`, `days`, `sound`, `duration` | `usa:settle` `{ value }` |
+| `<mo-peel-button>` | `label`, `done-label`, `peeled`, `haptics` | `usa:peel` `{}`, `usa:press` `{ label }`; `reset()` |
+| `<mo-refract-bar>` | `tabs` (`Label:icon\|…`), `value`, `haptics` | `usa:change` `{ index, label }` |
+| `<mo-glance-card>` | `name`, `value`, `label`, `unit`, `progress`, `size` | — |
+| `<mo-flow-edge>` | `idle`, `radius`, `width`, `glow`, `colors` | — (wraps its children) |
+| `<mo-ribbon-player>` | `track`, `artist`, `duration`, `time`, `playing` | `usa:play`, `usa:pause`, `usa:seek`, `usa:skip`, `usa:ended` |
+| `<mo-download-glow>` | `file`, `size`, `duration`, `autoplay`, `label`, `done-label`, `haptics` | `usa:progress` `{ percent }`, `usa:done` `{ file }`, `usa:open` `{ file }`; `start()`, `reset()` |
+| `<mo-bunny-state>` | `state`, `label`, `size` | `usa:change` `{ state }` |
+| `<mo-paw-refresh>` | `threshold`, `duration`, `label`, `haptics` | `usa:refresh` `{}` (cancelable), `usa:done` `{}`; `refresh()`, `done()` |
 
 The pure helpers behind them are exported from `motionary/components/widgets`: `lineLoopSvg`, `loopPeriod`,
-`loopDelay`, `lightLoaderWires`, `pixelFrame`, `agentStages`, `agentStageAt`, `matrixFrame`, `momentInfo`, `drawMoment`
-and friends, so the timing and geometry can be reused or tested without a DOM.
+`loopDelay`, `lightLoaderWires`, `pixelFrame`, `agentStages`, `agentStageAt`, `matrixFrame`, `momentInfo`, `drawMoment`,
+`cablePath`, `furStrokes`, `refractTabs`, `glanceInfo`, `playerClock`, `downloadEase` and friends, so the timing and geometry can be reused or tested without a DOM.
