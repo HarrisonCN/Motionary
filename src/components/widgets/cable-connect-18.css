@@ -1,0 +1,18 @@
+.usa-cc { --cc-on: #36d48a; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; font: 500 14px/1.2 system-ui, sans-serif; }
+.usa-cc-stage { position: relative; width: min(100%, 320px); aspect-ratio: 300 / 140; }
+.usa-cc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.usa-cc-cord { fill: none; stroke: var(--cc-cord, #2b2b30); stroke-width: 7; stroke-linecap: round; }
+.usa-cc-glow { fill: none; stroke: var(--cc-on); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 14; opacity: 0; transition: opacity .3s; animation: usa-cc-flow 1.2s linear infinite; }
+.usa-cc[data-on] .usa-cc-glow { opacity: .9; }
+.usa-cc-base { position: absolute; left: 0; top: 50%; width: 9%; height: 30%; translate: 0 -50%; border-radius: 6px; background: linear-gradient(180deg, #3a3a40, #222226); }
+.usa-cc-socket { position: absolute; left: 87.3%; top: 42.8%; width: 13%; height: 32%; translate: 0 -50%; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; background: linear-gradient(180deg, #f6f6f8, #dcdce2); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .06), 0 6px 14px -8px rgba(0, 0, 0, .4); transition: box-shadow .3s; }
+.usa-cc-socket i { width: 4px; height: 12px; border-radius: 2px; background: #222; }
+.usa-cc[data-near] .usa-cc-socket, .usa-cc[data-on] .usa-cc-socket { box-shadow: inset 0 0 0 2px var(--cc-on), 0 0 22px -2px var(--cc-on); }
+.usa-cc-plug { all: unset; position: absolute; width: 34px; height: 26px; translate: -100% -50%; cursor: grab; touch-action: none; border-radius: 8px 4px 4px 8px; background: linear-gradient(180deg, #43434a, #26262b); box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .5); -webkit-tap-highlight-color: transparent; }
+.usa-cc-plug:active { cursor: grabbing; }
+.usa-cc-plug:focus-visible { outline: 2px solid var(--cc-on); outline-offset: 3px; }
+.usa-cc-pins { position: absolute; right: -9px; top: 50%; width: 9px; height: 14px; translate: 0 -50%; background: linear-gradient(#c9c9d0, #c9c9d0) top / 100% 4px no-repeat, linear-gradient(#c9c9d0, #c9c9d0) bottom / 100% 4px no-repeat; }
+.usa-cc-status { opacity: .7; transition: color .3s, opacity .3s; }
+.usa-cc[data-on] .usa-cc-status { color: var(--cc-on); opacity: 1; }
+@keyframes usa-cc-flow { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) { .usa-cc-glow { animation: none; } }

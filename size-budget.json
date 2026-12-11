@@ -862,6 +862,76 @@
     "limit": 9216
   },
   {
+    "name": "import 'motionary/widgets/drop-control' (per-entry, fixed)",
+    "import": "import { defineDropControl } from 'pkg/widgets/drop-control'; console.log(defineDropControl);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/cable-connect' (per-entry, fixed)",
+    "import": "import { defineCableConnect } from 'pkg/widgets/cable-connect'; console.log(defineCableConnect);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/warm-moment' (per-entry, fixed)",
+    "import": "import { defineWarmMoment } from 'pkg/widgets/warm-moment'; console.log(defineWarmMoment);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/fluff-mascot' (per-entry, fixed)",
+    "import": "import { defineFluffMascot } from 'pkg/widgets/fluff-mascot'; console.log(defineFluffMascot);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/jelly-switch' (per-entry, fixed)",
+    "import": "import { defineJellySwitch } from 'pkg/widgets/jelly-switch'; console.log(defineJellySwitch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tick-gauge' (per-entry, fixed)",
+    "import": "import { defineTickGauge } from 'pkg/widgets/tick-gauge'; console.log(defineTickGauge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/peel-button' (per-entry, fixed)",
+    "import": "import { definePeelButton } from 'pkg/widgets/peel-button'; console.log(definePeelButton);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/refract-bar' (per-entry, fixed)",
+    "import": "import { defineRefractBar } from 'pkg/widgets/refract-bar'; console.log(defineRefractBar);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glance-card' (per-entry, fixed)",
+    "import": "import { defineGlanceCard } from 'pkg/widgets/glance-card'; console.log(defineGlanceCard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/flow-edge' (per-entry, fixed)",
+    "import": "import { defineFlowEdge } from 'pkg/widgets/flow-edge'; console.log(defineFlowEdge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/ribbon-player' (per-entry, fixed)",
+    "import": "import { defineRibbonPlayer } from 'pkg/widgets/ribbon-player'; console.log(defineRibbonPlayer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/download-glow' (per-entry, fixed)",
+    "import": "import { defineDownloadGlow } from 'pkg/widgets/download-glow'; console.log(defineDownloadGlow);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/bunny-state' (per-entry, fixed)",
+    "import": "import { defineBunnyState } from 'pkg/widgets/bunny-state'; console.log(defineBunnyState);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/paw-refresh' (per-entry, fixed)",
+    "import": "import { definePawRefresh } from 'pkg/widgets/paw-refresh'; console.log(definePawRefresh);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/line-loop' (per-entry, fixed)",
     "import": "import { defineLineLoop } from 'pkg/widgets/line-loop'; console.log(defineLineLoop);",
     "limit": 0

@@ -1,0 +1,20 @@
+.usa-wm { all: unset; --wm-size: 150px; --wm-warm: #ffb256; position: relative; display: inline-grid; place-items: center; width: var(--wm-size); aspect-ratio: 1; box-sizing: border-box; border-radius: 26%; cursor: pointer; overflow: hidden; color: #f1e3d0; background: radial-gradient(130% 100% at 50% 0%, #2b2420, #17130f 70%); box-shadow: inset 0 0 0 1px rgba(255, 220, 180, .08); font: 500 12px/1 system-ui, sans-serif; -webkit-tap-highlight-color: transparent; transition: transform .2s; }
+.usa-wm:active { transform: scale(.97); }
+.usa-wm:focus-visible { outline: 2px solid var(--wm-warm); outline-offset: 3px; }
+.usa-wm svg { position: relative; width: 62%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.usa-wm .lit { stroke: var(--wm-warm); fill: color-mix(in srgb, var(--wm-warm) 55%, transparent); filter: drop-shadow(0 0 3px var(--wm-warm)); transition: fill .6s, stroke .6s, filter .6s; }
+.usa-wm-glow { position: absolute; left: calc(var(--gx) - var(--gr)); top: calc(var(--gy) - var(--gr)); width: calc(var(--gr) * 2); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--wm-warm) 60%, transparent), transparent); filter: blur(4px); animation: usa-wm-breathe 5.5s ease-in-out var(--bd, 0ms) infinite; transition: opacity .7s; }
+.usa-wm-cap { position: absolute; bottom: 10%; opacity: .6; }
+.usa-wm .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: usa-wm-flicker 1.1s ease-in-out infinite alternate; }
+.usa-wm .steam { fill: none; stroke-dasharray: 3 3; animation: usa-wm-steam 2.75s linear infinite; }
+.usa-wm .fly { animation: usa-wm-fly 5.5s ease-in-out var(--bd, 0ms) infinite; }
+.usa-wm .f2 { animation-delay: calc(var(--bd, 0ms) - 1.8s); }
+.usa-wm .f3 { animation-delay: calc(var(--bd, 0ms) - 3.6s); }
+.usa-wm[data-off] .usa-wm-glow { opacity: 0; }
+.usa-wm[data-off] .lit { fill: transparent; stroke: currentColor; filter: none; animation-play-state: paused; }
+.usa-wm[data-still] *, .usa-wm[data-still] .usa-wm-glow { animation: none !important; }
+@keyframes usa-wm-breathe { 0%, 100% { transform: scale(.9); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes usa-wm-flicker { 0% { transform: scale(1, 1) rotate(-2deg); } 100% { transform: scale(.94, 1.08) rotate(2deg); } }
+@keyframes usa-wm-steam { to { stroke-dashoffset: -12; } }
+@keyframes usa-wm-fly { 0%, 100% { transform: translate(0, 0); opacity: .5; } 50% { transform: translate(3px, -4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .usa-wm *, .usa-wm .usa-wm-glow { animation: none !important; } }
