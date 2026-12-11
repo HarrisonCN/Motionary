@@ -1164,6 +1164,19 @@ Each measure as a bar against a target line over poor / fair / good bands; met t
 <mo-bullet-chart values="82,54,96" targets="75,70,90" labels="Revenue,Profit,Satisfaction" max="100"></mo-bullet-chart>
 ```
 
+### <mo-bunny-state> (legacy <usa-bunny-state>) — Bunny State
+
+A grey line-art bunny for the in-between states: it hops while loading, droops under a rain cloud when something failed, looks around when empty and jumps when done.
+
+- Import: `import { defineBunnyState } from 'motionary/components/widgets'; defineBunnyState();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `state`, `label`, `size`
+- Events: `usa:change`
+
+```html
+<mo-bunny-state state="loading"></mo-bunny-state>
+```
+
 ### <mo-button> (legacy <usa-button>) — Button deformation
 
 Spring-driven button click deformation: squash & stretch, elastic border-radius wobble, gooey liquid droplets, and a dent toward the pressed point. Combine them with deform="squash wobble".
@@ -1180,6 +1193,19 @@ Spring-driven button click deformation: squash & stretch, elastic border-radius 
 </usa-button>
 <usa-button deform="gooey"><button>Gooey</button></usa-button>
 <usa-button deform="dent"><button>Dent</button></usa-button>
+```
+
+### <mo-cable-connect> (legacy <usa-cable-connect>) — Cable Connect
+
+A plug on a soft sagging cable: drag it into the socket and it clicks in and lights up; pull it out the same way. Enter or Space works too.
+
+- Import: `import { defineCableConnect } from 'motionary/components/widgets'; defineCableConnect();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `connected`, `label`, `idle-label`, `sound`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-cable-connect sound></mo-cable-connect>
 ```
 
 ### <mo-calculator> (legacy <usa-calculator>) — Calculator
@@ -2284,6 +2310,20 @@ A button that fills with progress, reads it out in tens and ends on a drawn tick
 <mo-download-button duration="2400"></mo-download-button>
 ```
 
+### <mo-download-glow> (legacy <usa-download-glow>) — Download Glow
+
+A dark glass download card: a counter from 0% and a comet running along the track while the rim catches its light; at 100% the button turns to Open.
+
+- Import: `import { defineDownloadGlow } from 'motionary/components/widgets'; defineDownloadGlow();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `file`, `size`, `duration`, `autoplay`, `label`, `done-label`, `haptics`
+- Events: `usa:progress`, `usa:done`, `usa:open`
+- Methods: `start()`, `reset()`
+
+```html
+<mo-download-glow file="Glass Hours.mp4" size="248 MB"></mo-download-glow>
+```
+
 ### <mo-download-menu> (legacy <usa-download-menu>) — Download menu
 
 Choose a download format. Escape closes the picker and returns focus.
@@ -2339,6 +2379,19 @@ A side panel that springs in, drags / swipes closed, traps the page behind a bac
 ```html
 <button onclick="nav.open = true">Menu</button>
 <usa-drawer id="nav" side="left" label="Navigation">…</usa-drawer>
+```
+
+### <mo-drop-control> (legacy <usa-drop-control>) — One Drop
+
+A round glass of water as a button: press it and one drop falls, splashes and the level rises a step; full, it drains. For water, habits or any small count.
+
+- Import: `import { defineDropControl } from 'motionary/components/widgets'; defineDropControl();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `unit`, `sound`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-drop-control value="3" max="8"></mo-drop-control>
 ```
 
 ### <mo-drum-pad> (legacy <usa-drum-pad>) — Drum pad
@@ -2743,6 +2796,32 @@ Soap bubbles with a little something inside each, bobbing and swaying. Tap one a
 <mo-float-bubbles items="🍓|🧁|⭐|🎈|🍙" label="泡泡" pop-label="戳破 {item}"></mo-float-bubbles>
 ```
 
+### <mo-flow-edge> (legacy <usa-flow-edge>) — Flow Edge
+
+Wrap any panel and a thin band of iridescent light runs round its edge with a soft bloom outside, the way an app shows that it is working there.
+
+- Import: `import { defineFlowEdge } from 'motionary/components/widgets'; defineFlowEdge();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `idle`, `radius`, `width`, `glow`, `colors`
+
+```html
+<mo-flow-edge><div style="padding:24px">First Cut</div></mo-flow-edge>
+```
+
+### <mo-fluff-mascot> (legacy <usa-fluff-mascot>) — Fluff Mascot
+
+A fluffy coral puff with dot eyes that breathes and blinks, and shows a mood: happy, sad, thinking or cheering. `react()` shows one for a moment; made for quiz cards.
+
+- Import: `import { defineFluffMascot } from 'motionary/components/widgets'; defineFluffMascot();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `mood`, `size`, `label`
+- Events: `usa:mood`
+- Methods: `react()`
+
+```html
+<mo-fluff-mascot mood="idle"></mo-fluff-mascot>
+```
+
 ### <mo-fluid-orb> (legacy <usa-fluid-orb>) — Fluid orb
 
 A liquid orb for a voice or AI assistant: calm when idle, rising with the voice while listening, swirling while thinking, pulsing while speaking. Feed it a live level and it follows like a meter. It is a real button, and the state is also written as text.
@@ -3072,6 +3151,18 @@ defineGlScene(); // registers <usa-gl-scene> — after the prerequisites
 
 ```html
 <usa-gl-scene src="/models/chair.glb" controls auto-rotate="20" label="Chair"></usa-gl-scene>
+```
+
+### <mo-glance-card> (legacy <usa-glance-card>) — Glance Card
+
+One of 20 black and orange watch glances: a label, one big number and a small moving figure, heart rate to moon phase.
+
+- Import: `import { defineGlanceCard } from 'motionary/components/widgets'; defineGlanceCard();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `name`, `value`, `label`, `unit`, `progress`, `size`
+
+```html
+<mo-glance-card name="heart"></mo-glance-card>
 ```
 
 ### <mo-glass-accordion> (legacy <usa-glass-accordion>) — Glass accordion
@@ -3962,6 +4053,19 @@ A block of jelly in a tray: drag it on a rubber leash and it stretches along the
 
 ```html
 <mo-jelly-cube label="Poke the jelly"></mo-jelly-cube>
+```
+
+### <mo-jelly-switch> (legacy <usa-jelly-switch>) — Jelly Switch
+
+A switch with a soft glossy knob that stretches as it travels, lands with a squash and settles in a few wobbles.
+
+- Import: `import { defineJellySwitch } from 'motionary/components/widgets'; defineJellySwitch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `checked`, `disabled`, `label`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-jelly-switch label="Wi-Fi" checked></mo-jelly-switch>
 ```
 
 ### <mo-json-viewer> (legacy <usa-json-viewer>) — JSON viewer
@@ -5451,6 +5555,20 @@ Things that ride an SVG path on scroll, in view, on hover or in a loop, turning 
 <usa-pause-all></usa-pause-all>
 ```
 
+### <mo-paw-refresh> (legacy <usa-paw-refresh>) — Paw Refresh
+
+Pull a list down and a soft pink 3D cat paw reaches in, toe beans spreading; let go past the line and it pats the list while it refreshes.
+
+- Import: `import { definePawRefresh } from 'motionary/components/widgets'; definePawRefresh();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `threshold`, `duration`, `label`, `haptics`
+- Events: `usa:done`, `usa:refresh`
+- Methods: `refresh()`, `done()`
+
+```html
+<mo-paw-refresh><ul><li>Item</li></ul></mo-paw-refresh>
+```
+
 ### <mo-pebble-rating> (legacy <usa-pebble-rating>) — Pebble rating
 
 A rating built as a cairn: the stones up to the level you pick drop onto the stack one after another and settle; a lower level lifts the top ones off. A slider.
@@ -5476,6 +5594,20 @@ A card with a little buddy hiding behind one edge: point at the card and it rise
 
 ```html
 <mo-peek-buddy edge="top" at="0.75"><p style="margin:0;padding:18px 20px">把指针移到这张卡片上</p></mo-peek-buddy>
+```
+
+### <mo-peel-button> (legacy <usa-peel-button>) — Peel Button
+
+A button still in its protective film: drag the lifted corner or press it and the film curls off; then it works as a normal button and says Saved.
+
+- Import: `import { definePeelButton } from 'motionary/components/widgets'; definePeelButton();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `done-label`, `peeled`, `haptics`
+- Events: `usa:peel`, `usa:press`
+- Methods: `reset()`
+
+```html
+<mo-peel-button label="Save"></mo-peel-button>
 ```
 
 ### <mo-peel-card> (legacy <usa-peel-card>) — Peel card
@@ -6122,6 +6254,19 @@ Long text clamped to a few lines that unfolds on a damped spring while the fade 
 <usa-red-envelope amount="88.88" from="Grandma" message="恭喜发财"></usa-red-envelope>
 ```
 
+### <mo-refract-bar> (legacy <usa-refract-bar>) — Refract Bar
+
+A floating frosted tab bar with a violet droplet that stretches toward the tab you pick, then pulls its tail in. Arrow keys work.
+
+- Import: `import { defineRefractBar } from 'motionary/components/widgets'; defineRefractBar();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `tabs`, `value`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-refract-bar></mo-refract-bar>
+```
+
 ### <mo-retro-button> (legacy <usa-retro-button>) — Retro buttons
 
 8.2: buttons in four eras with matching press motion — 8-bit pixel (stepped press), CRT phosphor (flicker), Y2K chrome pill (bounce) and Windows 95 bevel (sink).
@@ -6189,6 +6334,19 @@ Slide between supplied draft and final text, with accessible copies of both.
 
 ```html
 <mo-revision-reveal></mo-revision-reveal>
+```
+
+### <mo-ribbon-player> (legacy <usa-ribbon-player>) — Ribbon Player
+
+A frosted music player over a slow ribbon of colour: title, artist, a scrubber, play and skip. It plays no sound; it reports what the listener does.
+
+- Import: `import { defineRibbonPlayer } from 'motionary/components/widgets'; defineRibbonPlayer();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `track`, `artist`, `duration`, `time`, `playing`
+- Events: `usa:ended`, `usa:seek`, `usa:skip`
+
+```html
+<mo-ribbon-player track="Glass Hours" artist="Lumen"></mo-ribbon-player>
 ```
 
 ### <mo-ride-status> (legacy <usa-ride-status>) — Ride status
@@ -8175,6 +8333,19 @@ Noughts and crosses on a chalk grid, for two people or against the computer, whi
 <mo-tic-tac-toe computer="o"></mo-tic-tac-toe>
 ```
 
+### <mo-tick-gauge> (legacy <usa-tick-gauge>) — Tick Gauge
+
+A stats gauge: 48 ticks light one by one while the number counts up, then a week of capsule bars rises below. Soft clicks with `sound`.
+
+- Import: `import { defineTickGauge } from 'motionary/components/widgets'; defineTickGauge();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `unit`, `bars`, `days`, `sound`, `duration`
+- Events: `usa:settle`
+
+```html
+<mo-tick-gauge value="432" max="600" sound></mo-tick-gauge>
+```
+
 ### <mo-ticket-dispenser> (legacy <usa-ticket-dispenser>) — Ticket dispenser
 
 A take-a-number machine with its now-serving sign. Take a number and a paper ticket slides out of the slot, telling you how many are ahead; Call next moves the sign on with a chime. Numbers pad and wrap like a real roll.
@@ -8658,6 +8829,19 @@ A 10 × 10 grid where each square is one percent; squares pop in along a wave an
 
 ```html
 <mo-waffle-chart values="46,31,23" labels="Mobile,Desktop,Tablet"></mo-waffle-chart>
+```
+
+### <mo-warm-moment> (legacy <usa-warm-moment>) — Warm Moment
+
+Eight small cells of warm light, a lamp, a candle, a sunrise, a kettle, a window, fireflies, a bulb and a fire, each breathing; press one to put its light out.
+
+- Import: `import { defineWarmMoment } from 'motionary/components/widgets'; defineWarmMoment();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `name`, `off`, `label`, `size`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-warm-moment name="candle"></mo-warm-moment>
 ```
 
 ### <mo-water-ripple> (legacy <usa-water-ripple>) — Water ripple
