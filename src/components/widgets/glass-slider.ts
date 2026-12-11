@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { glassRangeSlider, type RangeSliderHandle } from './lg/slider';
 import { iconNames, type IconName } from './lg/controls/icon';
 import { injectLg, numIn, oneOf, ownClass } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A glass slider: Liquid Glass UI's RangeSlider (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
@@ -39,6 +40,7 @@ export function defineGlassSlider(tag = 'usa-glass-slider'): CustomElementConstr
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const min = this.num('min', 0);
       const max = Math.max(min + 1e-9, this.num('max', 100));
       const theme = this.getAttribute('theme');

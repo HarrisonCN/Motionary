@@ -2,6 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { glassBadge } from './lg/badge';
 import { injectLg, keepText, numIn, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A small tinted glass drop with its word flowing through it: Liquid Glass UI's GlassBadge (MIT,
@@ -23,6 +24,7 @@ export function defineGlassBadge(tag = 'usa-glass-badge'): CustomElementConstruc
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const text = this.str('text', keepText(this)) || 'New';
       this.onCleanup(tuck(this));
       const b = glassBadge({

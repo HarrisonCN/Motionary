@@ -1,6 +1,7 @@
 import { f as defineElement } from './base-CyfWSCZg.js';
 import { d as defineMoName } from './mo-name-BW3k-KHu.js';
 import { i as injectGlassCss, h, t as tw, b as getGlassEngine, d as surfaceColorOf, r as rgbCss, j as drawAround, e as drawDom, B as injectLg, J as keepText, D as tuck, I as ownClass, N as numIn } from './kit-CSMalWas.js';
+import { g as glassBreath } from './breath-D9aLfhqC.js';
 
 // GlassBadge, ported from Liquid Glass UI (glass-badge.tsx): a small tinted glass drop with text flowing through it
 // ("New ▪ New ▪ …"). The text is drawn beneath the glass, so the rim bends the letters as they pass; what sits behind
@@ -237,6 +238,7 @@ function defineGlassBadge(tag = 'usa-glass-badge') {
         }
         mount() {
             injectLg();
+            this.onCleanup(glassBreath(this));
             const text = this.str('text', keepText(this)) || 'New';
             this.onCleanup(tuck(this));
             const b = glassBadge({
@@ -265,4 +267,4 @@ function defineGlassBadge(tag = 'usa-glass-badge') {
 }
 
 export { defineGlassBadge as d, glassBadge as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-badge-CziliPdl.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-badge-DsbwLJ1x.js.map

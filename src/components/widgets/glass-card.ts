@@ -2,6 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { glassCard } from './lg/card';
 import { injectLg, keepChildren, numIn, oneOf, ownClass } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A card made of liquid glass: Liquid Glass UI's GlassCard (MIT, github.com/bilalgursen/liquid-glass). Your content
@@ -22,6 +23,7 @@ export function defineGlassCard(tag = 'usa-glass-card'): CustomElementConstructo
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const kids = keepChildren(this).filter((n) => n.parentNode === this);
       const c = glassCard({
         material: oneOf(this.getAttribute('material'), ['clear', 'tinted'] as const, 'clear'),

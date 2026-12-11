@@ -3,6 +3,7 @@ import { d as defineMoName } from './mo-name-BW3k-KHu.js';
 import { t as tick } from './micro-kit-16-CRhlGtE0.js';
 import { f as focusRing, H as HIDDEN_INPUT, g as glassCanvas, n as nextId, c as saturate, d as drawTrack, s as scaleOptics, a as sliderOptics, p as pressedLens, b as stepSpring, P as PRESS } from './view-4fU195sL.js';
 import { h, c as css, B as injectLg, J as keepText, D as tuck, N as numIn, E as oneOf } from './kit-CSMalWas.js';
+import { g as glassBreath } from './breath-D9aLfhqC.js';
 
 // Switch, ported from Liquid Glass UI (controls/Switch.tsx): an iOS-proportioned switch whose knob swells into a
 // clear glass lens while it crosses the track (and while it is held), drawn by the controls' WebGL renderer. Drag the
@@ -216,6 +217,7 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
         }
         mount() {
             injectLg();
+            this.onCleanup(glassBreath(this));
             const label = this.str('label', keepText(this)) || 'Notifications';
             this.onCleanup(tuck(this));
             const theme = this.getAttribute('theme');
@@ -252,4 +254,4 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
 }
 
 export { defineGlassSwitch as d, glassSwitch as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-switch-D4VQq4Z2.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-switch-vwwifvNd.js.map

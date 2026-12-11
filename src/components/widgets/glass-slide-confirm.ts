@@ -5,6 +5,7 @@ import { glassSlideToConfirm, type GlassSlideToConfirmHandle } from './lg/slide'
 import { h } from './lg/dom';
 import { hugeicon } from './lg/hugeicons';
 import { iconOf, injectLg, keepText, numIn, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * Liquid Glass UI's GlassSlideToConfirm (MIT, github.com/bilalgursen/liquid-glass): a slide-to-confirm track whose
@@ -42,6 +43,7 @@ export function defineGlassSlideConfirm(tag = 'usa-glass-slide-confirm'): Custom
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const iconChild = iconOf(this);
       this.onCleanup(tuck(this));
       const text = this.str('label', keepText(this));

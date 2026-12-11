@@ -94,4 +94,35 @@ The parts follow the kit looks (`--mo-kit-ink`, `--mo-kit-paper`, `--mo-kit-acce
 `--usa-glass-paper` and `--usa-glass-accent` override them for the glass parts alone, and `color` sets one part's
 accent. The defaults keep to the [design spec](./design-spec.md)'s cobalt accent.
 
+## Breathing glass (18.0 preview) · 会呼吸的玻璃（18.0 预览）
+
+A Motionary addition, not in the original kit, and off by default: without `data-mo-era="18"` on `<html>` and without
+`breath="page"` on a glass element, every part looks and moves exactly as the original does.
+
+On a page in the 18 era (`<html data-mo-era="18">`), the glass follows the "Life & breath" rules
+([life-and-breath.md](./life-and-breath.md)):
+
+- **One at a time:** of all the glass on the page, one part breathes: the one the page breath names with
+  `breath.focus(el)` (`motionary/runtime/breath`), else the first with `breath="page"`, else the first glass card.
+  `breath="off"` keeps a part out of it. `breath="page"` also works in the 17 era, for that one part.
+- **Only volume and light:** at rest the part swells by 0.6 % and catches about 3 % more light, on the page's breath
+  (5.5 s, 40 % inhale). With the breath runtime it lines up with `align()`; without it, with the same maths.
+- **Rest and sleep:** `<html data-mo-breath="rest">` halves the depth; `sleep` and `still` stop it.
+- **Reduced motion:** nothing breathes.
+
+It is a CSS animation on the element (`[data-mo-lg-breathe]`), so nothing runs per frame and the WebGL glass is not
+redrawn for it. Parts whose popup opens inside them (dialog, popover, select, dropdown, menu, search) and the toaster
+and sweep never breathe.
+
+在 `<html data-mo-era="18">` 的页面上，玻璃遵循“生命与呼吸”：同一时间只有一块玻璃呼吸（页面呼吸 `focus()` 指定的那块，
+否则第一个 `breath="page"`，否则第一张玻璃卡片），静止时只有体积和光变化（放大 0.6 %，光约 3 %），跟着页面的 5.5 秒呼吸；
+休息时减半，睡眠和减少动态效果时完全静止。不加这些属性时，与原版完全一样。
+
+```html
+<html data-mo-era="18">
+  <mo-glass-card>Breathes with the page</mo-glass-card>
+  <mo-glass-button breath="off" label="Never breathes"></mo-glass-button>
+</html>
+```
+
 ## Licenses · 许可

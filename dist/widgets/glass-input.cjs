@@ -7,6 +7,7 @@ var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var input = require('../chunks/input-CrJUeUTh.cjs');
 var button = require('../chunks/button-kG77zm7m.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
+var breath = require('../chunks/breath-DoYKyw8t.cjs');
 
 function defineGlassInput(tag = 'usa-glass-input') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change
@@ -36,6 +37,7 @@ function defineGlassInput(tag = 'usa-glass-input') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const id = moments.uniqueId('usa-lg-input');
             const disabled = this.flag('disabled');
             const size = kit.oneOf(this.getAttribute('size'), ['sm', 'md', 'lg'], 'md');

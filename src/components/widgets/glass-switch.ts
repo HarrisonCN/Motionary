@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { tick } from './micro-kit-16';
 import { glassSwitch, type SwitchHandle } from './lg/switch';
 import { injectLg, keepText, numIn, oneOf, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A glass switch: Liquid Glass UI's Switch (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
@@ -34,6 +35,7 @@ export function defineGlassSwitch(tag = 'usa-glass-switch'): CustomElementConstr
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const label = this.str('label', keepText(this)) || 'Notifications';
       this.onCleanup(tuck(this));
       const theme = this.getAttribute('theme');

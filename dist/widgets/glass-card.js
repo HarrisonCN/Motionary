@@ -2,6 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { g as glassCard } from '../chunks/card-BFg-4kHM.js';
 import { B as injectLg, U as keepChildren, I as ownClass, N as numIn, E as oneOf } from '../chunks/kit-CSMalWas.js';
+import { g as glassBreath } from '../chunks/breath-D9aLfhqC.js';
 
 function defineGlassCard(tag = 'usa-glass-card') {
     const ctor = defineElement(tag, (Base) => class GlassCard extends Base {
@@ -10,6 +11,7 @@ function defineGlassCard(tag = 'usa-glass-card') {
         }
         mount() {
             injectLg();
+            this.onCleanup(glassBreath(this));
             const kids = keepChildren(this).filter((n) => n.parentNode === this);
             const c = glassCard({
                 material: oneOf(this.getAttribute('material'), ['clear', 'tinted'], 'clear'),
