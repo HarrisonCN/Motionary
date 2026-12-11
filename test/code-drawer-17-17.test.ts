@@ -62,8 +62,9 @@ describe('17.17 code drawers', () => {
     expect(buttons.map((b) => b.textContent)).toEqual(CODE_TABS.map((t) => t.zh));
     d.el.open = true;
     d.el.dispatchEvent(new Event('toggle'));
-    buttons[2].click();
-    expect(buttons[2].getAttribute('aria-pressed')).toBe('true');
+    const react = buttons.find((b) => b.textContent === 'React')!;
+    react.click();
+    expect(react.getAttribute('aria-pressed')).toBe('true');
     expect(d.el.querySelector('pre')!.textContent).toContain('export function Demo()');
     const copy = d.el.querySelector<HTMLButtonElement>('.mo-code-copy')!;
     expect(copy.textContent).toBe('复制代码');
