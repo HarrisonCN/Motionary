@@ -274,6 +274,15 @@ import { defineGlassDialog, type UsaGlassDialogElement } from './glass-dialog';
 import { defineGlassAccordion, type UsaGlassAccordionElement } from './glass-accordion';
 import { defineGlassToaster, type UsaGlassToasterElement } from './glass-toaster';
 import { defineGlassDateReel, type UsaGlassDateReelElement } from './glass-date-reel';
+import { defineLineLoop, type UsaLineLoopElement } from './line-loop';
+import { defineLightLoader, type UsaLightLoaderElement } from './light-loader';
+import { definePixelStatus, type UsaPixelStatusElement } from './pixel-status';
+import { defineAgentRun, type UsaAgentRunElement } from './agent-run';
+import { defineDotMatrixGen, type UsaDotMatrixGenElement } from './dot-matrix-gen';
+import { defineAgentDesk, type UsaAgentDeskElement } from './agent-desk';
+import { defineMomentTile, type UsaMomentTileElement } from './moment-tile';
+import { defineMomentGrid, type UsaMomentGridElement } from './moment-tile';
+import { defineLightStudy, type UsaLightStudyElement } from './light-study';
 import { defineGradientEditor, type UsaGradientEditorElement } from './gradient-editor';
 import { defineToneCurve, type UsaToneCurveElement } from './tone-curve';
 import { defineAudioMixer, type UsaAudioMixerElement } from './audio-mixer';
@@ -726,6 +735,22 @@ export { sweepPage, sweepFrom, type SweepOptions as GlassSweepOptions } from './
 export { glassify, createPop as createGlassPop, setGlassTempo, GLASS_ICONS, type GlassHandle, type GlassOpts, type Pop as GlassPop, type PopOpts as GlassPopOptions, type Tempo as GlassTempo } from './glass-engine-33';
 export { fillMenu as glassFillMenu } from './glass-menu';
 export { SWEEP_PALETTES, sweepColors, sweepPolygon, parseOptions as glassOptions, placePanel as glassPlace, lensSample as glassLensSample, stackLook as glassStackLook, swipeDismiss as glassSwipeDismiss, parseReel as glassParseReel, formatReel as glassFormatReel, matchScore as glassMatchScore, searchLayers as glassSearchLayers, type GlassOption, type ReelParts as GlassReelParts, type SearchItem as GlassSearchItem } from './glass-kit-33';
+export { defineLineLoop, type UsaLineLoopElement };
+export { LINE_LOOPS, type LineLoopName, lineLoopName, lineLoopCaption, lineLoopMarkup, lineLoopSvg, LOOP_BREATH, loopPeriod, loopDelay } from './line-loops-18';
+export { defineLightLoader, type UsaLightLoaderElement };
+export { LIGHT_LOADERS, type LightLoaderName, lightLoaderName, lightLoaderCaption, lightLoaderWires, turn3 as lightTurn3, project as lightProject, lightAt, glowFor as lightGlowFor, LIGHT_TINTS, lightTint } from './light-loader-kit-18';
+export { definePixelStatus, type UsaPixelStatusElement };
+export { PIXEL_STATES, type PixelState, pixelState, pixelWord, pixelFrame } from './pixel-status-kit-18';
+export { defineAgentRun, type UsaAgentRunElement };
+export { type AgentStage, stageLoop, DEFAULT_STAGES as AGENT_STAGES, parseStages as agentStages, totalSeconds as agentTotalSeconds, stageAt as agentStageAt, formatSeconds as agentSeconds, GEN_STAGES, seeded as agentSeeded, MATRIX_SCENES, matrixScene, matrixFrame } from './agent-kit-18';
+export { defineDotMatrixGen, type UsaDotMatrixGenElement };
+export { defineAgentDesk, type UsaAgentDeskElement };
+export { parseDeskTasks, type AgentDeskTask } from './agent-desk';
+export { defineMomentTile, type UsaMomentTileElement };
+export { defineMomentGrid, type UsaMomentGridElement };
+export { MOMENT_TILES, MOMENT_LIGHT, MOMENT_DARK, momentName, momentInfo, drawMoment, type MomentState, type MomentKind } from './moment-tiles-kit-18';
+export { defineLightStudy, type UsaLightStudyElement };
+export { LIGHT_STUDIES, type LightStudyName } from './light-study';
 export { type Piece as CelebratePiece, type PieceShape as CelebratePieceShape, CONFETTI_COLORS, DEFAULT_LEVELS as CELEBRATE_LEVELS, seeded as celebrateSeeded, parseLevels as celebrateLevels, parseColors as celebrateColors, clampSteps as celebrateSteps, clampValue as celebrateValue, levelFor as celebrateLevelFor, dotLook as celebrateDotLook, burstPlan as celebrateBurstPlan, launchPiece as celebrateLaunchPiece, rainPiece as celebrateRainPiece, stepPiece as celebrateStepPiece, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone } from './celebrate-kit-33';
 export { type CalcState, calcInit, calcFormat, calcKey, calcStep, calcRun, ticketLabel, queueAhead, scoreDigits, parseScorePoints, scoreLead, stopwatchFace, lapMarks, parseFloors, nextStop, type VendItem, parseItems, vendCheck, changeCoins, money, parseTimes, lightPhase, thermoAngle, thermoValue, thermoDrift, thermoMode, tempIn, tttWinner, tttTurn, tttBest, pegEncode, pegDecode, pegLine, PAD_KEYS, padKey, drumVoice, parsePads, pinsEncode, pinsDecode, stepMs, pinsAt } from './machine-kit-32';
 export { noteName, parseNote, noteFreq, isBlack, keyLayout, KEY_ROW, rodBeads, beadTouch, abacusDigits, abacusValue, wheelStep, wheelDrag, lockMatch, parseWeights, beamTilt, panSums, parseTeeth, gearRatios, gearRadius, gearPath, gearPhase, bitsOf, valueOfBits, bitText, solvedBoard, isSolved as puzzleSolved, canSlide, slide as slideTile, arrowTile, shuffleBoard, seeded as benchSeeded, tilesHome, protractorAngle, snapAngle, angleKind, zipperGap, zipperSettle, hashText, spineLook, spineLean, clockFace, parseControl, bubbleAt, isLevel, deviceTilt } from './bench-kit-31';
@@ -1046,6 +1071,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy },
   '17.33': { 'usa-celebrate': defineCelebrate, 'usa-glass-button': defineGlassButton, 'usa-glass-action-button': defineGlassActionButton, 'usa-glass-sweep': defineGlassSweep, 'usa-glass-tabs': defineGlassTabs, 'usa-glass-badge': defineGlassBadge, 'usa-glass-slide-confirm': defineGlassSlideConfirm, 'usa-glass-card': defineGlassCard, 'usa-glass-slider': defineGlassSlider, 'usa-glass-switch': defineGlassSwitch, 'usa-glass-checkbox': defineGlassCheckbox, 'usa-glass-select': defineGlassSelect, 'usa-glass-button-group': defineGlassButtonGroup, 'usa-glass-dropdown': defineGlassDropdown, 'usa-glass-popover': defineGlassPopover, 'usa-glass-menu': defineGlassMenu, 'usa-glass-search': defineGlassSearch, 'usa-glass-input': defineGlassInput, 'usa-glass-dialog': defineGlassDialog, 'usa-glass-accordion': defineGlassAccordion, 'usa-glass-toaster': defineGlassToaster, 'usa-glass-date-reel': defineGlassDateReel },
   '17.32': { 'usa-calculator': defineCalculator, 'usa-ticket-dispenser': defineTicketDispenser, 'usa-scoreboard': defineScoreboard, 'usa-stopwatch': defineStopwatch, 'usa-elevator-panel': defineElevatorPanel, 'usa-vending-machine': defineVendingMachine, 'usa-traffic-light': defineTrafficLight, 'usa-thermostat': defineThermostat, 'usa-tic-tac-toe': defineTicTacToe, 'usa-peg-board': definePegBoard, 'usa-drum-pad': defineDrumPad, 'usa-music-box': defineMusicBox },
   '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
@@ -1592,6 +1618,24 @@ declare global {
     'mo-glass-toaster': UsaGlassToasterElement;
     'usa-glass-date-reel': UsaGlassDateReelElement;
     'mo-glass-date-reel': UsaGlassDateReelElement;
+    'usa-line-loop': UsaLineLoopElement;
+    'mo-line-loop': UsaLineLoopElement;
+    'usa-light-loader': UsaLightLoaderElement;
+    'mo-light-loader': UsaLightLoaderElement;
+    'usa-pixel-status': UsaPixelStatusElement;
+    'mo-pixel-status': UsaPixelStatusElement;
+    'usa-agent-run': UsaAgentRunElement;
+    'mo-agent-run': UsaAgentRunElement;
+    'usa-dot-matrix-gen': UsaDotMatrixGenElement;
+    'mo-dot-matrix-gen': UsaDotMatrixGenElement;
+    'usa-agent-desk': UsaAgentDeskElement;
+    'mo-agent-desk': UsaAgentDeskElement;
+    'usa-moment-tile': UsaMomentTileElement;
+    'mo-moment-tile': UsaMomentTileElement;
+    'usa-moment-grid': UsaMomentGridElement;
+    'mo-moment-grid': UsaMomentGridElement;
+    'usa-light-study': UsaLightStudyElement;
+    'mo-light-study': UsaLightStudyElement;
     'usa-squircle': UsaSquircleElement;
     'mo-squircle': UsaSquircleElement;
     'usa-gradient-editor': UsaGradientEditorElement;

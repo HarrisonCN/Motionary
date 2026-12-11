@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (450)
+## Widgets (459)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,15 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-line-loop>` | `motionary/widgets/line-loop` | `defineLineLoop()` |
+| `<usa-light-loader>` | `motionary/widgets/light-loader` | `defineLightLoader()` |
+| `<usa-pixel-status>` | `motionary/widgets/pixel-status` | `definePixelStatus()` |
+| `<usa-agent-run>` | `motionary/widgets/agent-run` | `defineAgentRun()` |
+| `<usa-dot-matrix-gen>` | `motionary/widgets/dot-matrix-gen` | `defineDotMatrixGen()` |
+| `<usa-agent-desk>` | `motionary/widgets/agent-desk` | `defineAgentDesk()` |
+| `<usa-moment-tile>` | `motionary/widgets/moment-tile` | `defineMomentTile()` |
+| `<usa-moment-grid>` | `motionary/widgets/moment-grid` | `defineMomentGrid()` |
+| `<usa-light-study>` | `motionary/widgets/light-study` | `defineLightStudy()` |
 | `<usa-celebrate>` | `motionary/widgets/celebrate` | `defineCelebrate()` |
 | `<usa-glass-button>` | `motionary/widgets/glass-button` | `defineGlassButton()` |
 | `<usa-glass-action-button>` | `motionary/widgets/glass-action-button` | `defineGlassActionButton()` |
