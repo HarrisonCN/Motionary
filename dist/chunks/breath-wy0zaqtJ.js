@@ -1,4 +1,4 @@
-import { a as registry } from './registry-SFDQ6chX.js';
+import { a as registry } from './registry-DCx1-p9v.js';
 import { m as motionEra } from './era-CNFlirMw.js';
 import { p as prefersReducedMotion } from './base-CyfWSCZg.js';
 
@@ -169,4 +169,4 @@ function glassBreath(host) {
 }
 
 export { glassBreath as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/breath-D9aLfhqC.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/breath-wy0zaqtJ.js.map

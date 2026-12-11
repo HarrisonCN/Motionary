@@ -484,14 +484,14 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/core`（`createMotion`） | 2.53 KB | 10.00 KB |
 | `import ScrollAnimate from 'motionary'`（默认实例） | 5.49 KB | 6.00 KB |
 | `motionary` 全部导出 | 9.31 KB | 9.75 KB |
-| `dist/index.umd.js`（CDN） | 9.42 KB | 9.75 KB |
+| `dist/index.umd.js`（CDN） | 9.45 KB | 9.75 KB |
 | 仅 `parallax()` | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 个预设） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（运行时核心） | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全部元素，CSS 按需） | 80.72 KB | 79.00 KB |
-| `motionary/components`（全部元素 + CSS） | 97.56 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN，全部） | 121.29 KB | 115.75 KB |
+| `motionary/components/lite`（全部元素，CSS 按需） | 80.78 KB | 79.00 KB |
+| `motionary/components`（全部元素 + CSS） | 97.63 KB | 93.75 KB |
+| `dist/components.umd.js`（CDN，全部） | 121.40 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 默认不注册滚动监听（改用 IntersectionObserver），动画只走合成层属性（`transform`、`opacity`、`filter`、`clip-path`）。

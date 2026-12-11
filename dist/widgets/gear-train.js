@@ -2,7 +2,7 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { B as parseTeeth, p as gearRatios, o as gearRadius, m as gearPath, n as gearPhase } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { B as parseTeeth, r as gearRatios, q as gearRadius, m as gearPath, o as gearPhase } from '../chunks/bench-kit-31-D7_8eG3h.js';
 import { c as css } from '../chunks/bench-kit-31-BHdXacFx.js';
 
 const NS = 'http://www.w3.org/2000/svg';

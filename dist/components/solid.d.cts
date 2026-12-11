@@ -1760,6 +1760,15 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         tone?: string | boolean | number;
     };
+    'usa-aquarium': {
+        breath?: string | boolean | number;
+        colors?: string | boolean | number;
+        disabled?: string | boolean | number;
+        fish?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        seed?: string | boolean | number;
+    };
     'usa-ascii-print': {
         cols?: string | boolean | number;
         duration?: string | boolean | number;
@@ -1928,6 +1937,14 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         max?: string | boolean | number;
     };
+    'usa-breath-guide': {
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        pattern?: string | boolean | number;
+        rounds?: string | boolean | number;
+    };
     'usa-breath-orb': {
         duration?: string | boolean | number;
         label?: string | boolean | number;
@@ -1992,6 +2009,15 @@ interface LegacyAttributes {
         start?: string | boolean | number;
         value?: string | boolean | number;
         'week-start'?: string | boolean | number;
+    };
+    'usa-candle': {
+        breath?: string | boolean | number;
+        burn?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        height?: string | boolean | number;
+        label?: string | boolean | number;
+        out?: string | boolean | number;
     };
     'usa-card': {
         color?: string | boolean | number;
@@ -3295,6 +3321,16 @@ interface LegacyAttributes {
         stroke?: string | boolean | number;
         text?: string | boolean | number;
     };
+    'usa-heart-monitor': {
+        bpm?: string | boolean | number;
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        high?: string | boolean | number;
+        label?: string | boolean | number;
+        low?: string | boolean | number;
+        sound?: string | boolean | number;
+    };
     'usa-heatmap': {
         colors?: string | boolean | number;
         label?: string | boolean | number;
@@ -3346,6 +3382,16 @@ interface LegacyAttributes {
         feel?: string | boolean | number;
         haptics?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-houseplant': {
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        'dry-hours'?: string | boolean | number;
+        haptics?: string | boolean | number;
+        leaves?: string | boolean | number;
+        moisture?: string | boolean | number;
+        name?: string | boolean | number;
+        speed?: string | boolean | number;
     };
     'usa-hover-card': {
         'close-delay'?: string | boolean | number;
@@ -3527,6 +3573,16 @@ interface LegacyAttributes {
         'print-label'?: string | boolean | number;
         text?: string | boolean | number;
     };
+    'usa-lava-lamp': {
+        blobs?: string | boolean | number;
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        off?: string | boolean | number;
+        seed?: string | boolean | number;
+        speed?: string | boolean | number;
+    };
     'usa-leaderboard': {
         label?: string | boolean | number;
         limit?: string | boolean | number;
@@ -3562,6 +3618,13 @@ interface LegacyAttributes {
     'usa-lightbox': {
         label?: string | boolean | number;
         loop?: string | boolean | number;
+    };
+    'usa-lighthouse': {
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        label?: string | boolean | number;
+        light?: string | boolean | number;
+        presets?: string | boolean | number;
     };
     'usa-like': {
         color?: string | boolean | number;
@@ -3919,6 +3982,13 @@ interface LegacyAttributes {
         size?: string | boolean | number;
         theme?: string | boolean | number;
     };
+    'usa-moon-phase': {
+        breath?: string | boolean | number;
+        date?: string | boolean | number;
+        disabled?: string | boolean | number;
+        label?: string | boolean | number;
+        locale?: string | boolean | number;
+    };
     'usa-morph': {
         duration?: string | boolean | number;
         interval?: string | boolean | number;
@@ -4250,6 +4320,16 @@ interface LegacyAttributes {
         rows?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-pendulum-clock': {
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        run?: string | boolean | number;
+        sound?: string | boolean | number;
+        time?: string | boolean | number;
+        wound?: string | boolean | number;
+    };
     'usa-perf-monitor': {
         corner?: string | boolean | number;
         warn?: string | boolean | number;
@@ -4281,6 +4361,15 @@ interface LegacyAttributes {
         max?: string | boolean | number;
         min?: string | boolean | number;
         preset?: string | boolean | number;
+    };
+    'usa-pinwheel': {
+        blades?: string | boolean | number;
+        breath?: string | boolean | number;
+        colors?: string | boolean | number;
+        disabled?: string | boolean | number;
+        friction?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
     };
     'usa-pixel-status': {
         bare?: string | boolean | number;
@@ -5478,6 +5567,15 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-tea-cup': {
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        room?: string | boolean | number;
+        speed?: string | boolean | number;
+        tea?: string | boolean | number;
+    };
     'usa-tear-pad': {
         'again-label'?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -5880,6 +5978,15 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         level?: string | boolean | number;
         searching?: string | boolean | number;
+    };
+    'usa-wind-chime': {
+        breath?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        notes?: string | boolean | number;
+        sound?: string | boolean | number;
+        wind?: string | boolean | number;
     };
     'usa-worker-canvas': {
         label?: string | boolean | number;

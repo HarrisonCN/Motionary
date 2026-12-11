@@ -111,4 +111,4 @@ function defineLightStudy(tag = 'usa-light-study') {
 
 exports.LIGHT_STUDIES = LIGHT_STUDIES;
 exports.defineLightStudy = defineLightStudy;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/light-study-Cu5zIJSX.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/light-study-Cu5zIJSX.cjs.map

@@ -4,7 +4,7 @@ var base = require('./base-Gf7P220y.cjs');
 var moName = require('./mo-name-CzrokCbG.cjs');
 var view = require('./view-D8wOgYAh.cjs');
 var kit = require('./kit-C_3DI3OU.cjs');
-var breath = require('./breath-DoYKyw8t.cjs');
+var breath = require('./breath-SXEE2Aa2.cjs');
 
 // The controls' icon set (controls/Icon.tsx of Liquid Glass UI): 24 × 24 stroke glyphs, as an SVG element. MIT —
 // https://github.com/bilalgursen/liquid-glass
@@ -332,4 +332,4 @@ function defineGlassSlider(tag = 'usa-glass-slider') {
 
 exports.defineGlassSlider = defineGlassSlider;
 exports.glassRangeSlider = glassRangeSlider;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-slider-yOfkMGJU.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/glass-slider-DMuJFwbs.cjs.map

@@ -2,7 +2,7 @@ import { f as defineElement } from './base-CyfWSCZg.js';
 import { d as defineMoName } from './mo-name-BW3k-KHu.js';
 import { s as scaleOptics, g as glassCanvas, H as HIDDEN_INPUT, P as PRESS, n as nextId, d as drawTrack, b as stepSpring, p as pressedLens, c as saturate, a as sliderOptics } from './view-4fU195sL.js';
 import { a as s, h, c as css, B as injectLg, N as numIn, E as oneOf, I as ownClass } from './kit-CSMalWas.js';
-import { g as glassBreath } from './breath-D9aLfhqC.js';
+import { g as glassBreath } from './breath-wy0zaqtJ.js';
 
 // The controls' icon set (controls/Icon.tsx of Liquid Glass UI): 24 × 24 stroke glyphs, as an SVG element. MIT —
 // https://github.com/bilalgursen/liquid-glass
@@ -329,4 +329,4 @@ function defineGlassSlider(tag = 'usa-glass-slider') {
 }
 
 export { defineGlassSlider as d, glassRangeSlider as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-slider-j6TQY8yL.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/glass-slider-55IB644q.js.map

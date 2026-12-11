@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { O as valueOfBits, h as bitsOf, g as bitText } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { O as valueOfBits, h as bitsOf, g as bitText } from '../chunks/bench-kit-31-D7_8eG3h.js';
 import { c as css } from '../chunks/bench-kit-31-BHdXacFx.js';
 
 function defineDipSwitch(tag = 'usa-dip-switch') {

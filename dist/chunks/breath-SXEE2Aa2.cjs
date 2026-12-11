@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('./registry-V2Qpyc4V.cjs');
+var registry = require('./registry-Bi95ma16.cjs');
 var era = require('./era-Blhe0LUY.cjs');
 var base = require('./base-Gf7P220y.cjs');
 
@@ -171,4 +171,4 @@ function glassBreath(host) {
 }
 
 exports.glassBreath = glassBreath;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/breath-DoYKyw8t.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/breath-SXEE2Aa2.cjs.map

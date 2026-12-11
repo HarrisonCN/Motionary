@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var button = require('../chunks/button-kG77zm7m.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
-var breath = require('../chunks/breath-DoYKyw8t.cjs');
+var breath = require('../chunks/breath-SXEE2Aa2.cjs');
 
 function defineGlassButton(tag = 'usa-glass-button') {
     const ctor = base.defineElement(tag, (Base) => class GlassButton extends Base {
@@ -78,4 +78,4 @@ function defineGlassButton(tag = 'usa-glass-button') {
 }
 
 exports.defineGlassButton = defineGlassButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/glass-button.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/glass-button.cjs.map

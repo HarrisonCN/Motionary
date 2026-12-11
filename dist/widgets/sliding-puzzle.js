@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { E as isSolved, s as seeded, J as solvedBoard, G as shuffleBoard, d as arrowTile, j as canSlide, N as tilesHome, H as slide } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { E as isSolved, s as seeded, J as solvedBoard, G as shuffleBoard, d as arrowTile, j as canSlide, N as tilesHome, H as slide } from '../chunks/bench-kit-31-D7_8eG3h.js';
 import { c as css } from '../chunks/bench-kit-31-BHdXacFx.js';
 
 function defineSlidingPuzzle(tag = 'usa-sliding-puzzle') {

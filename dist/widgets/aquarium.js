@@ -2,7 +2,7 @@ import { f as defineElement, b as caf, r as raf } from '../chunks/base-CyfWSCZg.
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { Q as css, F as quietSeeded, s as linkQuietBreath, g as fishStep } from '../chunks/quiet-kit-34-CA3gywzC.js';
+import { Q as css, F as quietSeeded, s as linkQuietBreath, g as fishStep } from '../chunks/quiet-kit-34-DHTQQ2pU.js';
 
 const COLOURS = ['#ff8a3c', '#ffd23c', '#4cc3ff', '#ff5d8f', '#9be15d', '#c49bff', '#ff6f4c', '#5de0c8', '#ffb3d1', '#f2f2f2'];
 function defineAquarium(tag = 'usa-aquarium') {

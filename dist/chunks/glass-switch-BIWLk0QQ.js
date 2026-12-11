@@ -1,11 +1,9 @@
-'use strict';
-
-var base = require('./base-Gf7P220y.cjs');
-var moName = require('./mo-name-CzrokCbG.cjs');
-var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
-var view = require('./view-D8wOgYAh.cjs');
-var kit = require('./kit-C_3DI3OU.cjs');
-var breath = require('./breath-DoYKyw8t.cjs');
+import { f as defineElement } from './base-CyfWSCZg.js';
+import { d as defineMoName } from './mo-name-BW3k-KHu.js';
+import { t as tick } from './micro-kit-16-CRhlGtE0.js';
+import { f as focusRing, H as HIDDEN_INPUT, g as glassCanvas, n as nextId, c as saturate, d as drawTrack, s as scaleOptics, a as sliderOptics, p as pressedLens, b as stepSpring, P as PRESS } from './view-4fU195sL.js';
+import { h, c as css, B as injectLg, J as keepText, D as tuck, N as numIn, E as oneOf } from './kit-CSMalWas.js';
+import { g as glassBreath } from './breath-wy0zaqtJ.js';
 
 // Switch, ported from Liquid Glass UI (controls/Switch.tsx): an iOS-proportioned switch whose knob swells into a
 // clear glass lens while it crosses the track (and while it is held), drawn by the controls' WebGL renderer. Drag the
@@ -20,7 +18,7 @@ const heights = { sm: 22, md: 28, lg: 36 };
 /** A flick: let go while the knob still moves at least `speed` px per ms (over the last `window` ms), and it goes the way it was flicked. */
 const FLICK = { speed: 0.11, window: 80 };
 function glassSwitch({ checked = false, onChange, label = 'Notifications', description, theme, color, size = 'md', labelSide = 'right', disabled = false, name, lensScale = 1.55, refraction = 26, knobBounce = 0.3, } = {}) {
-    const id = view.nextId('glass-switch');
+    const id = nextId('glass-switch');
     let on = checked;
     const unit = heights[size] / TRACK.h;
     const w = TRACK.w * unit;
@@ -35,15 +33,15 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
     // One pointer at a time (a second finger changes nothing), and where it has been lately: a flick toggles whatever the knob's place.
     let drag = null;
     let pointerToggled = false;
-    const canvas = kit.h('canvas', { 'aria-hidden': 'true', class: 'pointer-events-none absolute' });
-    kit.css(canvas, { left: -60 * unit, top: -50 * unit, width: (TRACK.w + MARGIN.x * 2) * unit, height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit });
-    const control = kit.h('button', { type: 'button', role: 'switch', id, 'data-mo-lg': '', class: `relative shrink-0 cursor-pointer touch-none rounded-full disabled:cursor-not-allowed disabled:opacity-40 ${view.focusRing}` }, canvas);
-    kit.css(control, { width: w, height: h0 });
+    const canvas = h('canvas', { 'aria-hidden': 'true', class: 'pointer-events-none absolute' });
+    css(canvas, { left: -60 * unit, top: -50 * unit, width: (TRACK.w + MARGIN.x * 2) * unit, height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit });
+    const control = h('button', { type: 'button', role: 'switch', id, 'data-mo-lg': '', class: `relative shrink-0 cursor-pointer touch-none rounded-full disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}` }, canvas);
+    css(control, { width: w, height: h0 });
     if (disabled)
         control.disabled = true;
-    const input = kit.h('input', { type: 'checkbox', 'aria-hidden': 'true', tabindex: '-1', ...(name ? { name, value: 'on' } : {}), ...(disabled ? { disabled: '' } : {}) });
-    input.style.cssText = view.HIDDEN_INPUT;
-    const view$1 = view.glassCanvas(canvas, () => ({
+    const input = h('input', { type: 'checkbox', 'aria-hidden': 'true', tabindex: '-1', ...(name ? { name, value: 'on' } : {}), ...(disabled ? { disabled: '' } : {}) });
+    input.style.cssText = HIDDEN_INPUT;
+    const view = glassCanvas(canvas, () => ({
         width: (TRACK.w + MARGIN.x * 2) * unit,
         height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
         unit,
@@ -58,13 +56,13 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
             }
             // The knob swells into the clear lens while it crosses the track, then settles.
             const travelling = s.dragPos === null && Math.abs(s.pos.x - target) > 0.08;
-            const a = s.dragPos !== null ? view.stepSpring(s.pos, target, 40, 1, dt) : view.stepSpring(s.pos, target, 15, 1 - knobBounce, dt);
-            const b = view.stepSpring(s.press, s.pressed || travelling ? 1 : 0, view.PRESS.omega, view.PRESS.zeta, dt);
+            const a = s.dragPos !== null ? stepSpring(s.pos, target, 40, 1, dt) : stepSpring(s.pos, target, 15, 1 - knobBounce, dt);
+            const b = stepSpring(s.press, s.pressed || travelling ? 1 : 0, PRESS.omega, PRESS.zeta, dt);
             return a || b;
         },
         draw(bg, _fg, tokens) {
             const s = sim;
-            view.drawTrack(bg, {
+            drawTrack(bg, {
                 x: MARGIN.x * unit,
                 y: (MARGIN.top + TRACK.h / 2) * unit,
                 length: w,
@@ -72,11 +70,11 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
                 fillEnd: (MARGIN.x + TRACK.w) * unit,
                 track: tokens.track,
                 accent: color ?? tokens.accent,
-                fillOpacity: view.saturate(s.pos.x),
+                fillOpacity: saturate(s.pos.x),
             });
             const k = (KNOB.h * lensScale) / 120;
-            const o = { ...view.scaleOptics(view.sliderOptics, k), refraction, cornerRadius: 999 };
-            const lens = view.pressedLens(s.press.x, KNOB, { w: KNOB.w * lensScale, h: KNOB.h * lensScale }, 1, o);
+            const o = { ...scaleOptics(sliderOptics, k), refraction, cornerRadius: 999 };
+            const lens = pressedLens(s.press.x, KNOB, { w: KNOB.w * lensScale, h: KNOB.h * lensScale }, 1, o);
             return {
                 ...lens,
                 x: MARGIN.x + PAD + KNOB.w / 2 + s.pos.x * travel,
@@ -95,7 +93,7 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
         control.toggleAttribute('data-checked', on);
         control.toggleAttribute('data-unchecked', !on);
         input.checked = on;
-        view$1.invalidate();
+        view.invalidate();
     };
     const setOn = (next, notify = true) => {
         if (next === on)
@@ -112,7 +110,7 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
         control.setPointerCapture(e.pointerId);
         sim.pressed = true;
         drag = { id: e.pointerId, startX: localX(e), startPos: on ? 1 : 0, moved: false, trail: [{ x: localX(e), t: e.timeStamp }] };
-        view$1.invalidate();
+        view.invalidate();
     };
     const onPointerMove = (e) => {
         const d = drag;
@@ -125,8 +123,8 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
         if (!d.moved && Math.abs(dx) < 3)
             return;
         d.moved = true;
-        sim.dragPos = view.saturate(d.startPos + dx / (travel * unit));
-        view$1.invalidate();
+        sim.dragPos = saturate(d.startPos + dx / (travel * unit));
+        view.invalidate();
     };
     const onPointerUp = (e) => {
         const d = drag;
@@ -135,7 +133,7 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
         drag = null;
         const s = sim;
         s.pressed = false;
-        view$1.invalidate();
+        view.invalidate();
         if (!d)
             return;
         // Taken by the browser (a scroll, a system gesture): nothing is toggled.
@@ -178,9 +176,9 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
     paint();
     let el;
     if (!label)
-        el = kit.h('span', { class: 'inline-flex', 'data-mo-lg': '', ...(theme ? { 'data-theme': theme } : {}) }, control, input);
+        el = h('span', { class: 'inline-flex', 'data-mo-lg': '', ...(theme ? { 'data-theme': theme } : {}) }, control, input);
     else
-        el = kit.h('div', { class: `inline-flex items-center gap-3 ${labelSide === 'left' ? 'flex-row-reverse' : ''}`, 'data-mo-lg': '', ...(theme ? { 'data-theme': theme } : {}) }, control, input, kit.h('label', { for: id, class: 'relative flex cursor-pointer flex-col select-none' }, kit.h('span', { class: 'text-[13px] font-medium text-neutral-900 dark:text-white' }, label), description ? kit.h('span', { class: 'text-[12px] text-neutral-500' }, description) : null));
+        el = h('div', { class: `inline-flex items-center gap-3 ${labelSide === 'left' ? 'flex-row-reverse' : ''}`, 'data-mo-lg': '', ...(theme ? { 'data-theme': theme } : {}) }, control, input, h('label', { for: id, class: 'relative flex cursor-pointer flex-col select-none' }, h('span', { class: 'text-[13px] font-medium text-neutral-900 dark:text-white' }, label), description ? h('span', { class: 'text-[12px] text-neutral-500' }, description) : null));
     return {
         el,
         control,
@@ -189,7 +187,7 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
         },
         set: (next) => setOn(next, false),
         destroy() {
-            view$1.dispose();
+            view.dispose();
             control.removeEventListener('pointerdown', onPointerDown);
             control.removeEventListener('pointermove', onPointerMove);
             control.removeEventListener('pointerup', onPointerUp);
@@ -201,7 +199,7 @@ function glassSwitch({ checked = false, onChange, label = 'Notifications', descr
 }
 
 function defineGlassSwitch(tag = 'usa-glass-switch') {
-    const ctor = base.defineElement(tag, (Base) => class GlassSwitch extends Base {
+    const ctor = defineElement(tag, (Base) => class GlassSwitch extends Base {
         constructor() {
             super(...arguments);
             this._on = null;
@@ -218,10 +216,10 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
             this._s?.set(!!v);
         }
         mount() {
-            kit.injectLg();
-            this.onCleanup(breath.glassBreath(this));
-            const label = this.str('label', kit.keepText(this)) || 'Notifications';
-            this.onCleanup(kit.tuck(this));
+            injectLg();
+            this.onCleanup(glassBreath(this));
+            const label = this.str('label', keepText(this)) || 'Notifications';
+            this.onCleanup(tuck(this));
             const theme = this.getAttribute('theme');
             const s = glassSwitch({
                 checked: this.checked,
@@ -229,16 +227,16 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
                 description: this.getAttribute('description') || undefined,
                 theme: theme === 'light' || theme === 'dark' ? theme : undefined,
                 color: this.getAttribute('color') || undefined,
-                size: kit.oneOf(this.getAttribute('size'), ['sm', 'md', 'lg'], 'md'),
+                size: oneOf(this.getAttribute('size'), ['sm', 'md', 'lg'], 'md'),
                 labelSide: this.getAttribute('label-side') === 'left' ? 'left' : 'right',
                 disabled: this.flag('disabled'),
                 name: this.getAttribute('name') || undefined,
-                lensScale: kit.numIn(this.getAttribute('lens-scale'), 1, 2.5, 1.55),
-                refraction: kit.numIn(this.getAttribute('refraction'), 0, 80, 26),
-                knobBounce: kit.numIn(this.getAttribute('knob-bounce'), 0, 0.95, 0.3),
+                lensScale: numIn(this.getAttribute('lens-scale'), 1, 2.5, 1.55),
+                refraction: numIn(this.getAttribute('refraction'), 0, 80, 26),
+                knobBounce: numIn(this.getAttribute('knob-bounce'), 0, 0.95, 0.3),
                 onChange: (checked) => {
                     this._on = checked;
-                    microKit16.tick(this, 6);
+                    tick(this, 6);
                     this.emit('change', { checked });
                 },
             });
@@ -251,10 +249,9 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
             });
         }
     });
-    moName.defineMoName(tag, ctor);
+    defineMoName(tag, ctor);
     return ctor;
 }
 
-exports.defineGlassSwitch = defineGlassSwitch;
-exports.glassSwitch = glassSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-switch-i7r41hn-.cjs.map
+export { defineGlassSwitch as d, glassSwitch as g };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/glass-switch-BIWLk0QQ.js.map

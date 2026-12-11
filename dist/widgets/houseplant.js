@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { Q as css, J as soilWord, R as qSvg, s as linkQuietBreath, I as soilAfter, o as leafDroop } from '../chunks/quiet-kit-34-CA3gywzC.js';
+import { Q as css, J as soilWord, R as qSvg, s as linkQuietBreath, I as soilAfter, o as leafDroop } from '../chunks/quiet-kit-34-DHTQQ2pU.js';
 
 function defineHouseplant(tag = 'usa-houseplant') {
     const ctor = defineElement(tag, (Base) => class Houseplant extends Base {

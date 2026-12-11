@@ -1739,4 +1739,4 @@ exports.glassPopup = glassPopup;
 exports.popupAnchor = popupAnchor;
 exports.popupSurface = popupSurface;
 exports.spellLabel = spellLabel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/popup-D22Oa8DP.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/popup-D22Oa8DP.cjs.map
