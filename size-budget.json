@@ -2342,6 +2342,111 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/glass-button' (per-entry, fixed)",
+    "import": "import { defineGlassButton } from 'pkg/widgets/glass-button'; console.log(defineGlassButton);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-action-button' (per-entry, fixed)",
+    "import": "import { defineGlassActionButton } from 'pkg/widgets/glass-action-button'; console.log(defineGlassActionButton);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-sweep' (per-entry, fixed)",
+    "import": "import { defineGlassSweep } from 'pkg/widgets/glass-sweep'; console.log(defineGlassSweep);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-tabs' (per-entry, fixed)",
+    "import": "import { defineGlassTabs } from 'pkg/widgets/glass-tabs'; console.log(defineGlassTabs);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-badge' (per-entry, fixed)",
+    "import": "import { defineGlassBadge } from 'pkg/widgets/glass-badge'; console.log(defineGlassBadge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-slide-confirm' (per-entry, fixed)",
+    "import": "import { defineGlassSlideConfirm } from 'pkg/widgets/glass-slide-confirm'; console.log(defineGlassSlideConfirm);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-card' (per-entry, fixed)",
+    "import": "import { defineGlassCard } from 'pkg/widgets/glass-card'; console.log(defineGlassCard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-slider' (per-entry, fixed)",
+    "import": "import { defineGlassSlider } from 'pkg/widgets/glass-slider'; console.log(defineGlassSlider);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-switch' (per-entry, fixed)",
+    "import": "import { defineGlassSwitch } from 'pkg/widgets/glass-switch'; console.log(defineGlassSwitch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-checkbox' (per-entry, fixed)",
+    "import": "import { defineGlassCheckbox } from 'pkg/widgets/glass-checkbox'; console.log(defineGlassCheckbox);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-select' (per-entry, fixed)",
+    "import": "import { defineGlassSelect } from 'pkg/widgets/glass-select'; console.log(defineGlassSelect);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-button-group' (per-entry, fixed)",
+    "import": "import { defineGlassButtonGroup } from 'pkg/widgets/glass-button-group'; console.log(defineGlassButtonGroup);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-dropdown' (per-entry, fixed)",
+    "import": "import { defineGlassDropdown } from 'pkg/widgets/glass-dropdown'; console.log(defineGlassDropdown);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-popover' (per-entry, fixed)",
+    "import": "import { defineGlassPopover } from 'pkg/widgets/glass-popover'; console.log(defineGlassPopover);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-menu' (per-entry, fixed)",
+    "import": "import { defineGlassMenu } from 'pkg/widgets/glass-menu'; console.log(defineGlassMenu);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-search' (per-entry, fixed)",
+    "import": "import { defineGlassSearch } from 'pkg/widgets/glass-search'; console.log(defineGlassSearch);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-input' (per-entry, fixed)",
+    "import": "import { defineGlassInput } from 'pkg/widgets/glass-input'; console.log(defineGlassInput);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-dialog' (per-entry, fixed)",
+    "import": "import { defineGlassDialog } from 'pkg/widgets/glass-dialog'; console.log(defineGlassDialog);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-accordion' (per-entry, fixed)",
+    "import": "import { defineGlassAccordion } from 'pkg/widgets/glass-accordion'; console.log(defineGlassAccordion);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-toaster' (per-entry, fixed)",
+    "import": "import { defineGlassToaster } from 'pkg/widgets/glass-toaster'; console.log(defineGlassToaster);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/glass-date-reel' (per-entry, fixed)",
+    "import": "import { defineGlassDateReel } from 'pkg/widgets/glass-date-reel'; console.log(defineGlassDateReel);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/luminous-switch' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/luminous-switch';",
     "limit": 5120

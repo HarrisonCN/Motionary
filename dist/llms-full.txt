@@ -3033,6 +3033,286 @@ defineGlScene(); // registers <usa-gl-scene> — after the prerequisites
 <usa-gl-scene src="/models/chair.glb" controls auto-rotate="20" label="Chair"></usa-gl-scene>
 ```
 
+### <mo-glass-accordion> (legacy <usa-glass-accordion>) — Glass accordion
+
+A glass accordion from plain `<details>`: one glass card with rows, separate glass tiles, or a row of pills that grow into a card. Opening springs a little past its height and settles.
+
+- Import: `import { defineGlassAccordion } from 'motionary/components/widgets'; defineGlassAccordion();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `variant`, `multiple`, `collapsible`, `bounce`, `tempo`, `label`, `controls`, `backdrop`
+- Events: `usa:toggle`
+
+```html
+<mo-glass-accordion><details open><summary>What is it?</summary><p>A pane of glass for each answer.</p></details><details><summary>Does it work offline?</summary><p>Yes.</p></details></mo-glass-accordion>
+```
+
+### <mo-glass-action-button> (legacy <usa-glass-action-button>) — Glass action button
+
+A glass button for one async action: the arrow floats beside it as a droplet on a thin neck of glass; pressing melts it in, a spinner runs, then a check draws and the glass swells (or the droplet splits off and the body shakes on error). `sweep` turns the page with a colour wave when it lands.
+
+- Import: `import { defineGlassActionButton } from 'motionary/components/widgets'; defineGlassActionButton();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `pending-label`, `success-label`, `error-label`, `reset-after`, `icon`, `material`, `size`, `tint`, `sweep`, `from`, `colors`, `duration`, `fail`, `disabled`
+- Events: `usa:reset`, `usa:action`, `usa:error`, `usa:success`
+- Methods: `run()`, `reset()`
+
+```html
+<mo-glass-action-button label="Deploy" pending-label="Deploying" success-label="Deployed" reset-after="2000"></mo-glass-action-button>
+```
+
+### <mo-glass-badge> (legacy <usa-glass-badge>) — Glass badge
+
+A small glass badge whose word flows through it in a loop, bent by the rim as each letter enters and leaves; hovering the card it sits on speeds it up.
+
+- Import: `import { defineGlassBadge } from 'motionary/components/widgets'; defineGlassBadge();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `text`, `dot-color`, `speed`, `tint`, `color`, `ink`
+
+```html
+<mo-glass-badge text="New"></mo-glass-badge>
+```
+
+### <mo-glass-button> (legacy <usa-glass-button>) — Glass button
+
+A liquid glass button. Clear glass bends the page behind it (Chromium) or frosts it; tinted glass takes a colour. A press squashes the glass, lights it where the finger lands and lets it lean toward the pointer before it springs home. Give it an async `action` and it shows a spinner until the work settles.
+
+- Import: `import { defineGlassButton } from 'motionary/components/widgets'; defineGlassButton();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `material`, `size`, `icon`, `icon-position`, `tint`, `color`, `ink`, `pull`, `tempo`, `type`, `disabled`, `href`
+- Events: `usa:press`
+- Methods: `press()`, `setLabel()`
+
+```html
+<mo-glass-button label="Play" icon="play"></mo-glass-button> <mo-glass-button material="tinted" label="Continue" icon="arrow" icon-position="end"></mo-glass-button>
+```
+
+### <mo-glass-button-group> (legacy <usa-glass-button-group>) — Glass button group
+
+One pane of glass holding several buttons, like a toolbar or a map zoom control. With `reveal`, a button's label slides out of the glass on hover or focus; `data-menu` opens a glass menu from a button.
+
+- Import: `import { defineGlassButtonGroup } from 'motionary/components/widgets'; defineGlassButtonGroup();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `orientation`, `size`, `material`, `color`, `disabled`, `loop`, `demo`
+- Events: `usa:select`
+
+```html
+<mo-glass-button-group label="Text" reveal><button data-icon="type">Text</button><button data-icon="crop">Crop</button><button data-icon="copy">Copy</button><hr><button data-icon="share">Share</button></mo-glass-button-group>
+```
+
+### <mo-glass-card> (legacy <usa-glass-card>) — Glass card
+
+A glass card: whatever you put inside sits on a pane that bends what is behind it, with a light that follows the pointer across the rim. Clear, frosted or tinted.
+
+- Import: `import { defineGlassCard } from 'motionary/components/widgets'; defineGlassCard();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `material`, `tint`, `blur`, `live`, `color`, `radius`, `padding`
+
+```html
+<mo-glass-card><h3>Weekly digest</h3><p>Three new stories are waiting.</p></mo-glass-card>
+```
+
+### <mo-glass-checkbox> (legacy <usa-glass-checkbox>) — Glass checkbox
+
+A glass checkbox: when ticked the glass cap swells and fills with colour while the check draws itself in. Rounded or circle; indeterminate shows a bar.
+
+- Import: `import { defineGlassCheckbox } from 'motionary/components/widgets'; defineGlassCheckbox();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `description`, `shape`, `size`, `color`, `theme`, `name`, `swell`, `disabled`
+- Events: `usa:change`
+
+```html
+<mo-glass-checkbox label="Email me updates" checked></mo-glass-checkbox>
+```
+
+### <mo-glass-date-reel> (legacy <usa-glass-date-reel>) — Glass date reel
+
+A glass date reel: drums of months, days, years, hours and minutes you spin like a watch crown, under a glass lens that magnifies the choice. Flick to spin, pull past an end to stretch, or use the quick picks.
+
+- Import: `import { defineGlassDateReel } from 'motionary/components/widgets'; defineGlassDateReel();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `mode`, `min`, `max`, `minute-step`, `hour-cycle`, `locale`, `quick`, `name`, `intro`, `disabled`, `readonly`
+- Events: `usa:change`
+
+```html
+<mo-glass-date-reel label="Send at" value="2026-12-10T09:30"></mo-glass-date-reel>
+```
+
+### <mo-glass-dialog> (legacy <usa-glass-dialog>) — Glass dialog
+
+A glass dialog that grows out of the control that opened it while the page dims and blurs, and shrinks back on close. `alert` waits for an answer; `inline` opens from a small glass card; `shortcut` opens it from anywhere.
+
+- Import: `import { defineGlassDialog } from 'motionary/components/widgets'; defineGlassDialog();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `icon`, `heading`, `text`, `dialog-icon`, `field`, `actions`, `primary`, `destructive`, `stack`, `variant`, `trigger`, `shortcut`, `dim`, `width`
+- Events: `usa:open`, `usa:close`
+- Methods: `show()`, `hide()`, `ask()`
+
+```html
+<mo-glass-dialog label="Delete file" variant="alert" heading="Delete this file?" text="You can't undo this."><button data-close value="cancel">Cancel</button><button data-close value="delete">Delete</button></mo-glass-dialog>
+```
+
+### <mo-glass-dropdown> (legacy <usa-glass-dropdown>) — Glass dropdown
+
+A glass dropdown menu where the button itself becomes the menu: the glass grows out of the button's own shape, over it or from the edge facing the list. Rows support icons, shortcuts, checks, radios, dividers and submenus.
+
+- Import: `import { defineGlassDropdown } from 'motionary/components/widgets'; defineGlassDropdown();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `icon`, `chevron`, `over`, `from`, `align`, `offset`, `tempo`
+- Events: `usa:select`, `usa:open`, `usa:close`
+- Methods: `close()`
+
+```html
+<mo-glass-dropdown label="Options"><button value="edit" data-icon="edit" data-shortcut="Mod+E">Edit</button><button value="share" data-icon="share">Share</button><hr><button value="delete" data-icon="trash" data-destructive>Delete</button></mo-glass-dropdown>
+```
+
+### <mo-glass-input> (legacy <usa-glass-input>) — Glass input
+
+A frosted glass text field with an optional joined button. A glass droplet clears the text; submitting an invalid value gives a short shake and a glass pill under the field says what is wrong.
+
+- Import: `import { defineGlassInput } from 'motionary/components/widgets'; defineGlassInput();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `placeholder`, `type`, `name`, `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `start-icon`, `clearable`, `button`, `done-label`, `missing-message`, `invalid-message`, `hide-after`, `size`, `disabled`
+- Events: `usa:input`, `usa:invalid`, `usa:submit`
+- Methods: `check()`
+
+```html
+<mo-glass-input type="email" placeholder="you@example.com" button="Subscribe" required></mo-glass-input>
+```
+
+### <mo-glass-menu> (legacy <usa-glass-menu>) — Glass menu
+
+A glass menu from a button, built from plain markup: items with icons and shortcuts, check items, radio groups, headings, dividers and submenus that pour out to the side. Full keyboard support.
+
+- Import: `import { defineGlassMenu } from 'motionary/components/widgets'; defineGlassMenu();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `icon`, `icon-only`, `side`, `align`, `offset`, `trigger`, `tempo`
+- Events: `usa:select`, `usa:open`, `usa:close`
+- Methods: `openFrom()`, `close()`
+
+```html
+<mo-glass-menu label="More" icon-only><button value="flag" data-icon="flag">Flag</button><details><summary data-icon="folder">Move to</summary><button value="inbox">Inbox</button><button value="archive">Archive</button></details><hr><button value="delete" data-icon="trash" data-destructive>Delete</button></mo-glass-menu>
+```
+
+### <mo-glass-popover> (legacy <usa-glass-popover>) — Glass popover
+
+A glass popover: the button's letters drift out and its glass grows in place into a pane holding your content, then shrinks back on close. Escape, a press outside or anything with `data-close` closes it.
+
+- Import: `import { defineGlassPopover } from 'motionary/components/widgets'; defineGlassPopover();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `icon`, `heading`, `description`, `options`, `icons`, `variant`, `show-choice`, `from`, `over`, `width`, `tempo`
+- Events: `usa:open`, `usa:close`
+- Methods: `show()`, `hide()`
+
+```html
+<mo-glass-popover label="Share" icon="share" heading="Share this page"><p>Anyone with the link can view.</p><button data-close value="copy">Copy link</button></mo-glass-popover>
+```
+
+### <mo-glass-search> (legacy <usa-glass-search>) — Glass search
+
+Glass search: the rest of the best match is written faintly after what you type (Tab takes it), results grow out under the field grouped by layer, and when the field rests a moment up to four glass droplets fall out of it, one per layer, to narrow the search.
+
+- Import: `import { defineGlassSearch } from 'motionary/components/widgets'; defineGlassSearch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `placeholder`, `label`, `layers-after`, `limit`, `width`, `name`, `arrive`, `tempo`, `empty`
+- Events: `usa:input`, `usa:layer`, `usa:select`
+
+```html
+<mo-glass-search placeholder="Search"><optgroup label="Apps" data-icon="grid"><option value="notes">Notes</option><option value="music">Music</option></optgroup><optgroup label="Files" data-icon="folder"><option value="plan">Plan.pdf</option></optgroup></mo-glass-search>
+```
+
+### <mo-glass-select> (legacy <usa-glass-select>) — Glass select
+
+A glass select: opening it, a drop of glass stretches out of the field on a thin neck, pinches off and swells into the list. Arrows, typing, Enter and Escape all work, and on the closed field the arrows change the choice in place.
+
+- Import: `import { defineGlassSelect } from 'motionary/components/widgets'; defineGlassSelect();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `options`, `label`, `placeholder`, `name`, `width`, `tempo`, `disabled`
+- Events: `usa:change`, `usa:open`, `usa:close`
+- Methods: `open()`, `close()`
+
+```html
+<mo-glass-select label="Shipping" value="standard"><option value="standard" data-description="3 to 5 days">Standard</option><option value="express" data-description="Tomorrow">Express</option><option value="pickup">Pick up</option></mo-glass-select>
+```
+
+### <mo-glass-slide-confirm> (legacy <usa-glass-slide-confirm>) — Glass slide to confirm
+
+Slide to confirm, in glass: drag the glass thumb to the end; let go early and it springs back, reach the threshold and it confirms with a spinner, then a check. At rest the thumb nudges once per breath (5.5 s) as a hint.
+
+- Import: `import { defineGlassSlideConfirm } from 'motionary/components/widgets'; defineGlassSlideConfirm();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `pending-label`, `success-label`, `error-label`, `threshold`, `reset-after`, `hint`, `shimmer`, `icon`, `size`, `fill`, `color`, `mirror`, `duration`, `fail`, `disabled`, `demo`
+- Events: `usa:error`, `usa:confirm`, `usa:success`, `usa:reset`
+- Methods: `reset()`
+
+```html
+<mo-glass-slide-confirm label="Slide to pay" success-label="Paid" reset-after="2400"></mo-glass-slide-confirm>
+```
+
+### <mo-glass-slider> (legacy <usa-glass-slider>) — Glass slider
+
+A glass slider: the thumb is a small glass pill that opens into a lens magnifying the fill while you hold it, and stretches a little when dragged past an end. Optional icons at either end step down or up.
+
+- Import: `import { defineGlassSlider } from 'motionary/components/widgets'; defineGlassSlider();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `min`, `max`, `step`, `size`, `color`, `start-icon`, `end-icon`, `show-value`, `theme`, `name`, `rest-frost`, `lens-scale`, `refraction`, `dispersion`, `magnification`
+- Events: `usa:input`, `usa:change`
+
+```html
+<mo-glass-slider label="Brightness" value="60" start-icon="moon" end-icon="sun"></mo-glass-slider>
+```
+
+### <mo-glass-sweep> (legacy <usa-glass-sweep>) — Glass sweep
+
+A glass button that turns the page behind a wave of colour: while the work runs the page leans in toward the button, then a wave front crosses the screen and uncovers the new page (View Transitions).
+
+- Import: `import { defineGlassSweep } from 'motionary/components/widgets'; defineGlassSweep();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `from`, `palette`, `colors`, `duration`, `icon`, `size`, `material`, `disabled`, `demo`
+- Events: `usa:change`, `usa:sweep`
+
+```html
+<mo-glass-sweep label="Switch theme" from="button" palette="ocean"></mo-glass-sweep>
+```
+
+### <mo-glass-switch> (legacy <usa-glass-switch>) — Glass switch
+
+A glass switch: the knob is a glass bead that swells into a lens as it crosses the track, bending the fill beneath it, then settles with a small overshoot. Drag it or press the row.
+
+- Import: `import { defineGlassSwitch } from 'motionary/components/widgets'; defineGlassSwitch();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `label`, `description`, `size`, `color`, `label-side`, `theme`, `name`, `lens-scale`, `refraction`, `knob-bounce`, `disabled`
+- Events: `usa:change`
+
+```html
+<mo-glass-switch label="Wi-Fi" checked></mo-glass-switch>
+```
+
+### <mo-glass-tabs> (legacy <usa-glass-tabs>) — Glass tabs
+
+Glass tabs: a lens of glass slides between the options, stretching on the way and magnifying the one it lands on. Drag it, press an option, or use the arrow keys.
+
+- Import: `import { defineGlassTabs } from 'motionary/components/widgets'; defineGlassTabs();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `options`, `icons`, `value`, `size`, `orientation`, `label`, `name`, `highlight`, `disabled`
+- Events: `usa:change`
+
+```html
+<mo-glass-tabs options="home:Home|search:Search|library:Library" icons="grid|search|list" value="home"></mo-glass-tabs>
+```
+
+### <mo-glass-toaster> (legacy <usa-glass-toaster>) — Glass toaster
+
+Glass toasts: `glassToast('Saved')` (also success, info, warning, error, loading and promise) drops a glass card into a stack that fans out on hover, pauses while you read, and swipes away.
+
+- Import: `import { defineGlassToaster } from 'motionary/components/widgets'; defineGlassToaster();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `side`, `align`, `position`, `max-visible`, `title`, `label`, `expanded`, `gather`, `offset`, `less-label`, `clear-label`, `demo`
+- Events: `usa:show`, `usa:dismiss`
+
+```html
+<mo-glass-toaster position="bottom-right"></mo-glass-toaster>
+```
+
 ### <mo-glitch> (legacy <usa-glitch>) — Glitch text
 
 An RGB-split, sliced glitch — always on or on hover.

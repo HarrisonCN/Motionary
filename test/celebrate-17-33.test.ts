@@ -109,7 +109,7 @@ describe('17.33 <mo-celebrate>', () => {
   });
 
   it('registers under 17.33 with mo-* and usa-* names', () => {
-    expect(Object.keys(WIDGETS['17.33'])).toEqual(['usa-celebrate']);
+    expect(Object.keys(WIDGETS['17.33'])).toContain('usa-celebrate');
     expect(customElements.get('mo-celebrate')).toBeTruthy();
     expect(customElements.get('usa-celebrate')).toBeTruthy();
   });

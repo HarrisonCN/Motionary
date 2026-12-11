@@ -156,10 +156,19 @@ const ts = (options = {}) => typescript({ tsconfig: './tsconfig.json', declarati
 // (PART=code → JS bundles; PART=dts SLICE=i/n → the i-th of n slices of the declaration bundles; unset → everything).
 const PART = process.env.PART || 'all';
 const SLICE = (process.env.SLICE || '0/1').split('/').map(Number);
-const pick = (code, decls) => [...(PART === 'dts' ? [] : code), ...(PART === 'code' ? [] : decls.filter((_, i) => i % SLICE[1] === SLICE[0]))];
+// 17.33: PART=code SLICE=i/n builds the i-th of the code groups (split at CUT): one process for every JS bundle
+// ran out of a 5 GB heap once the Liquid Glass port landed, because each config keeps its own TypeScript program.
+const CUT = Symbol('cut');
+const codeSlice = (code) => {
+  const groups = [[]];
+  for (const c of code) c === CUT ? groups.push([]) : groups.at(-1).push(c);
+  return PART === 'code' ? groups.filter((_, i) => i % SLICE[1] === SLICE[0]).flat() : groups.flat();
+};
+const pick = (code, decls) => [...(PART === 'dts' ? [] : codeSlice(code)), ...(PART === 'code' ? [] : decls.filter((_, i) => i % SLICE[1] === SLICE[0]))];
 
 export default pick([
   ...runtimeIife(),
+  CUT,
   // ESM first ("type": "module": .js = ESM), plus CommonJS (.cjs) for require()
   {
     input: { ...entries, ...perEntryInputs },
@@ -172,6 +181,7 @@ export default pick([
     ],
     plugins: [cssRaw(), resolve(), ts(), perEntryDts()],
   },
+  CUT,
   // Browser globals for <script> tags / CDNs (unchanged URLs)
   {
     input: 'src/index.ts',
@@ -197,6 +207,7 @@ export default pick([
     output: { dir: 'dist', entryFileNames: 'components.umd.js', format: 'umd', name: 'UsaComponents', exports: 'named', footer: "typeof window!=='undefined'&&window.UsaComponents&&(window.MotionaryComponents=window.UsaComponents);" /* 17.0: Motionary-named alias, same object */, inlineDynamicImports: true /* 13.3.0: sheet.ts loads ../viewport on demand */, sourcemap: true, plugins: [terser()] },
     plugins: [cssRaw(), resolve(), ts(), componentsCss()],
   },
+  CUT,
   {
     // 6.2+: <script src="widgets.umd.js"> registers every 6.x widget + 6.x effect pack (window.UsaWidgets).
     input: 'src/components/widgets/auto.ts',

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid Glass · Motionary</title>
+  <meta name="description" content="Motionary 17.33: every live demo of the Liquid Glass UI docs (liquidglass.onemorethink.dev/docs, MIT), ported to plain DOM and Motionary's 21 glass elements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // The theme before the first paint: the visitor's choice, else the system's.
+    try { const t = localStorage.getItem('mo-glass-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch {}
+  </script>
+  <style>
+    :root {
+      --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-display: 'Cal Sans', 'Geist', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      --background: #fbfbfc; --foreground: #0b0b0c; --muted: #f3f3f5; --muted-foreground: #66666e; --faint: #6e6e75;
+      --border: rgba(0,0,0,.08); --border-strong: rgba(0,0,0,.14); --stage: #ececee; --code: #f6f6f7; --ring: #2788f5;
+      --ease-out: cubic-bezier(.23,1,.32,1);
+      --glass-surface: var(--stage);
+      color-scheme: light;
+    }
+    :root.dark {
+      --background: #08090a; --foreground: #f4f4f5; --muted: #131416; --muted-foreground: #8e8f98; --faint: #7c7d85;
+      --border: rgba(255,255,255,.075); --border-strong: rgba(255,255,255,.14); --stage: #121315; --code: #0d0e10; --ring: #3291ff;
+      color-scheme: dark;
+    }
+    * {box-sizing: border-box}
+    html {scroll-padding-top: 5rem}
+    body {margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility}
+    :focus-visible {outline: 2px solid var(--ring); outline-offset: 2px}
+    a {color: inherit}
+    code {font-family: var(--font-mono); font-size: .8125rem; padding: .1em .35em; border-radius: 6px; background: var(--muted); color: var(--foreground)}
+
+    header.top {position: sticky; top: 0; z-index: 30; height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--background) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)}
+    header.top .brand {display: flex; align-items: baseline; gap: 10px; text-decoration: none; font-weight: 600; font-size: .9375rem; letter-spacing: -.01em}
+    header.top .brand span {font-family: var(--font-display); font-weight: 400; font-size: 1.0625rem}
+    header.top .brand small {font: 400 .75rem var(--font-mono); color: var(--faint)}
+    header.top .end {margin-left: auto; display: flex; align-items: center; gap: 6px}
+    .ghost {display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted-foreground); font: 500 .8125rem var(--font-sans); text-decoration: none; cursor: pointer; transition: color .15s, background-color .15s, scale .15s var(--ease-out)}
+    .ghost:hover {color: var(--foreground); background: var(--muted)}
+    .ghost:active {scale: .96}
+    .ghost svg {width: 16px; height: 16px}
+    #menu-btn {display: none}
+
+    .shell {display: flex; max-width: 1320px; margin: 0 auto; padding: 0 20px; gap: 48px}
+    nav.side {position: sticky; top: 56px; align-self: flex-start; width: 220px; flex-shrink: 0; max-height: calc(100dvh - 56px); overflow-y: auto; padding: 40px 4px 40px 0; font-size: .8125rem}
+    nav.side p {margin: 0 0 8px; padding-left: 10px; font: 500 .75rem var(--font-sans); color: var(--faint)}
+    nav.side ul {list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 1px}
+    nav.side a {display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--muted-foreground); transition: color .15s, background-color .15s}
+    nav.side a:hover {color: var(--foreground)}
+    nav.side a[aria-current=page] {color: var(--foreground); background: var(--muted); font-weight: 500}
+
+    article {flex: 1; min-width: 0; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; padding: 40px 0 80px}
+    article > header {display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px}
+    .eyebrow {display: flex; align-items: center; justify-content: space-between; gap: 16px}
+    .eyebrow p {margin: 0; font: 400 .75rem var(--font-mono); color: var(--faint)}
+    .eyebrow div {display: flex; gap: 6px}
+    h1 {margin: 0; font: 400 40px/1.05 var(--font-display); letter-spacing: -.01em}
+    .lead {margin: 0; max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; color: var(--muted-foreground)}
+    h2 {margin: 0; padding-top: 40px; font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; scroll-margin-top: 96px}
+    article p.body {margin: 0; font-size: .9375rem; line-height: 1.7; color: var(--muted-foreground)}
+    figure {margin: 0; display: flex; flex-direction: column; gap: 12px}
+    figcaption {font-size: .875rem; line-height: 1.5; font-weight: 500}
+
+    .preview {overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: var(--background)}
+    .preview .bar {display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 8px; border-bottom: 1px solid var(--border)}
+    .preview .bar button {height: 28px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--muted-foreground); font: 500 .8125rem var(--font-sans); cursor: pointer; transition: color .15s, background-color .15s}
+    .preview .bar button[aria-selected=true] {color: var(--foreground); background: var(--muted)}
+    .preview .bar span {margin-left: auto; padding-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 .6875rem var(--font-mono); color: var(--muted-foreground)}
+    /* The stage: a demo marked data-bleed runs from one side of it to the other. */
+    .stage {position: relative; display: flex; align-items: center; justify-content: center; min-height: 340px; padding: 24px; background: var(--stage)}
+    .stage:has(> [data-bleed]) {padding-inline: 0}
+    @media (min-width: 640px) {.stage {padding: 48px}}
+    .preview pre {margin: 0; padding: 18px 20px; overflow-x: auto; background: var(--code); font: 400 .8125rem/1.7 var(--font-mono)}
+    .preview pre code {padding: 0; background: none}
+    .preview [hidden] {display: none}
+
+    nav.pager {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; font-size: .8125rem}
+    nav.pager a {display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); text-decoration: none; transition: background-color .15s}
+    nav.pager a:hover {background: var(--muted)}
+    nav.pager a span:first-child {color: var(--muted-foreground)}
+    nav.pager a span:last-child {font-weight: 500}
+    nav.pager a.next {grid-column: 2; align-items: flex-end; text-align: right}
+    footer {margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); font-size: .75rem; line-height: 1.6; color: var(--faint)}
+    footer a {text-underline-offset: 3px}
+
+    @media (max-width: 1023px) {
+      #menu-btn {display: inline-flex}
+      nav.side {position: fixed; inset: 56px auto 0 0; z-index: 25; width: 260px; max-height: none; padding: 24px 16px; background: var(--background); border-right: 1px solid var(--border); translate: -100% 0; transition: translate .25s var(--ease-out)}
+      body.open nav.side {translate: 0 0}
+      .shell {padding: 0 16px}
+    }
+    @media (prefers-reduced-motion: reduce) {nav.side, .ghost {transition: none}}
+  </style>
+</head>
+<body data-mo-smooth="off">
+  <header class="top">
+    <button id="menu-btn" class="ghost" type="button" aria-label="Components" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="./">Motionary <span>Liquid Glass</span> <small>17.33</small></a>
+    <div class="end">
+      <a class="ghost" href="https://liquidglass.onemorethink.dev/docs" rel="noopener noreferrer" target="_blank">Original docs ↗</a>
+      <button id="theme" class="ghost" type="button" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell" data-mo-rise="off">
+    <nav class="side" id="side" aria-label="Components"><p>Components</p><ul id="list"></ul></nav>
+    <article id="content" aria-live="polite"></article>
+  </div>
+  <template id="foot">
+    <footer>
+      Every demo of the <a href="https://liquidglass.onemorethink.dev/docs" rel="noopener noreferrer" target="_blank">Liquid Glass UI docs</a>, ported to plain DOM for Motionary.
+      Liquid Glass UI © bilalgursen, MIT License (<a href="https://github.com/bilalgursen/liquid-glass" rel="noopener noreferrer" target="_blank">github.com/bilalgursen/liquid-glass</a>); its components, demos and words are used under that licence, with its notice kept in
+      <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/liquid-glass-kit.md" rel="noopener noreferrer" target="_blank">docs/liquid-glass-kit.md</a>.
+      Icons: Hugeicons free set (MIT). Fonts: Geist (Vercel) and Cal Sans (Cal.com), SIL Open Font License, loaded from Google Fonts.
+    </footer>
+  </template>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets, mountGlassDemo } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('17.33');
+
+    const PAGES = [{"slug":"button","title":"Button","desc":"A button made of glass. Clear glass bends the page behind it; tinted glass takes your background colour.","hero":"button-clear","heroFile":"glass-button-clear.tsx","sections":[{"h":"Examples","items":[{"demo":"button-props","file":"glass-button-props.tsx","title":"Every prop, side by side"},{"p":"One row per prop, its values next to each other: `material` (clear glass and three colours of tinted glass), `tint` in five steps from 0 to 1 over flat colour, the four of `size`, `icon` with `iconPosition`, and `pull`. The buttons of a row sit 10 px apart: hold one and pull it towards its neighbour, and the two melt into one body."},{"demo":"button-tinted","file":"glass-button-tinted.tsx","title":"Tinted colours and sizes"},{"p":"Colour tinted glass with a normal class such as `bg-sky-500`; the glass paints itself in that colour and adds light and shadow. A `border-*` class becomes the glass rim."},{"demo":"button-link","file":"glass-button-link.tsx","title":"As a link (asChild)"},{"p":"With `asChild` the glass goes on your single child element instead of a `<button>`: an `<a>`, a Next.js `<Link>`, a TanStack Router `<Link>`. Your element keeps its own props and navigation."},{"demo":"button-scrim","file":"glass-button-scrim.tsx","title":"Over colour with a scrim"},{"p":"Clear glass repaints what lies behind it: background colours, gradients and images, `<img>` and `<video>` the way the page crops them (`object-fit`), text, inline SVG icons and backdrop blur, in their stacking order. Shadows, `::before`/`::after` and conic gradients are not painted."},{"demo":"button-corners","file":"glass-button-corners.tsx","title":"Square corners"},{"p":"The glass takes the corners of the element it sits on. Add a `rounded-*` class and the lens, its rim and its shadow follow; the bend stays as deep as on a pill."},{"demo":"button-pull","file":"glass-button-pull.tsx","title":"Hold and drag (pull)"},{"p":"A pointer that holds the button and drags away pulls it after itself. The button follows a little way through a rubber band (10 px at most on a wide button), stretches along the pull and thins across it, and swings back like gel when you let go. A button up to 72 px follows from the point it was pressed at; a wider one moves only once the pointer is past its edge. On by default (`pull={false}` keeps the button in its place), and still under reduced motion. Let go outside the button and nothing is clicked, as with any button."},{"p":"Two buttons that come near each other melt into one body, as two drops of liquid do: pull the round button towards the wide one above. Within reach the sides that face each other lean out, nearer still a bridge forms, and it thins and lets go as they part. They begin to melt once the gap between them is under 6 px, and join under half of that (`COHESION` in `engine.ts`). Joined, hold one and part of its light runs on into the other. Every button of the kit does it, Action Button and Button Group included; a card, a menu or a lens never melts."}]}]},{"slug":"action-button","title":"Action Button","desc":"A button for one async action. Its arrow floats apart as a glass droplet; press it and the droplet melts into the body, and stays.","hero":"action-button-basic","heroFile":"glass-action-button-basic.tsx","sections":[{"h":"Examples","items":[{"demo":"action-button-reset","file":"glass-action-button-reset.tsx","title":"Reset after success, and a failing action"},{"p":"With `resetAfter={2400}` the droplet splits off again 2.4 seconds after a success, ready for the next press. Any icon element can be the droplet with `icon`; the spinner and the check are built in."}]}]},{"slug":"tabs","title":"Tabs","desc":"A segmented control whose selection travels as a glass lens.","hero":"tabs-basic","heroFile":"glass-tabs-basic.tsx","sections":[{"h":"Examples","items":[{"demo":"tabs-icons","file":"glass-tabs-icons.tsx","title":"With icons"},{"demo":"tabs-vertical","file":"glass-tabs-vertical.tsx","title":"Vertical"},{"p":"`orientation=\"vertical\"` stacks the segments and turns the lens to drag up and down (`ArrowUp` / `ArrowDown` move between them). `GlassLens` also follows `aria-orientation=\"vertical\"` or a vertical column of options on its own."},{"p":"When the selection changes, the highlight leaves its option, becomes clear glass that bends the labels it passes, and settles as a flat pill again. Press and hold, and the glass opens where the press lands: on the selected option the lens opens in place; on another, glass grows out of the press while the highlight fades, and settles there when you let go. Drag it and release to choose."}]}]},{"slug":"badge","title":"Badge","desc":"A small glass badge with its text flowing through the lens.","hero":"badge-basic","heroFile":"glass-badge-basic.tsx","sections":[{"h":"Examples","items":[{"demo":"badge-colors","file":"glass-badge-colors.tsx","title":"Your colours"},{"p":"The badge takes its colour from its own classes: `bg-*` is the glass, `text-*` the text that flows through it, and `dotColor` the square between repeats. Hover speeds up only the badge whose positioned parent is under the pointer."},{"demo":"badge-palette","file":"glass-badge-palette.tsx","title":"A palette"},{"p":"Any `bg-*` works as the glass. Pair it with a `text-*` that reads on it (dark text on amber, white on the rest) and a `dotColor` a shade away from the text. They sit side by side here only to compare: in a product, keep to one badge per view."},{"demo":"badge-product","file":"glass-badge-product.tsx","title":"On a product, for a sale"},{"p":"A rose badge hangs off the corner of the cover. Half of it is over the yellow and half over the page, so the glass shows both."},{"demo":"badge-dock","file":"glass-badge-dock.tsx","title":"On a dock item"},{"p":"Put the badge inside the button and give the button `relative`: the orange badge then speeds up when that item is hovered, not the whole dock."},{"demo":"badge-tint","file":"glass-badge-tint.tsx","title":"Clearer glass over colour"},{"p":"`tint` is how much of the badge colour covers what is behind it. At the default `0.82` the badge reads as a solid colour; lower it over a colourful backdrop and the backdrop shows in the glass, softly blurred. `speed` is the pace at rest, in loops per second. The badge is 64 px wide by default: widen it with a `w-*` class for a longer word."},{"demo":"badge-inline","file":"glass-badge-inline.tsx","title":"Inline, next to a label"},{"p":"Without a position class the badge sits in the line like any inline element. Give the row `relative` so the hover that speeds the text up belongs to that row."}]}]},{"slug":"slide-to-confirm","title":"Slide to Confirm","desc":"A slide-to-confirm track. Drag its glass thumb to the end to run one deliberate action; let go early and it springs back.","hero":"slide-to-confirm-mirror","heroFile":"glass-slide-to-confirm-mirror.tsx","sections":[{"h":"Examples","items":[{"demo":"slide-to-confirm-compact","file":"glass-slide-to-confirm-compact.tsx","title":"A fill, and an action that takes a moment"},{"p":"`fill={false}` leaves the track bare: the thumb pulls no fill behind it and bends the label alone, its icon dark on a light page and white on a dark one; `fillClassName` then colours only the success. `mirror` lets the held thumb's rim mirror the page around the track, so a colourful neighbour (the orange button in the preview at the top of this page) lights the rim that faces it, and the icon inside glows. Both are off unless you ask: the thumb mirrors only while it is clear, never at rest."},{"p":"Colour the fill with `fillClassName`: its `bg-*` is the fill, its `text-*` is the label written on it, and the thumb's icon while the glass is clear. At rest the thumb is always frosted white glass with a dark icon (a flat white disc without WebGL2). The control fills its container, so set the width on a parent or with `className`."}]}]},{"slug":"card","title":"Card","desc":"A card made of frosted glass. Your content sits on it; its face blurs and tints whatever lies behind so the text stays readable, and its rim pulls it towards the centre.","hero":"card-basic","heroFile":"glass-card-basic.tsx","sections":[{"h":"Examples","items":[{"demo":"card-widgets","file":"glass-card-widgets.tsx","title":"Widgets over a wallpaper"},{"p":"Over a still backdrop, like the wallpaper here, the card needs no `live`. Like every glass in the kit it repaints only when something changes, and draws nothing at rest. Turn `live` on only when content moves behind the card, as with the rows of colour above: the card then draws every frame while it is on screen."},{"p":"The rim pulls what is behind towards the card's centre, by 6.5% of the viewport, fading fast, close to the edge, so type and colour stretch along it. The face then frosts the bent picture with a 3 px blur (`blur`), makes its colours 1.5 times as vivid and covers it with a tint (`tint`): 85% white on a light page, 62% of a dark grey on a dark one. Light glass draws no line at its edge; dark glass carries a white hairline along its rim. There is no colour split or light, only a soft drop shadow. Unlike a button, the card stays still under the pointer: it holds content, it does not swell. Size and padding come from your classes, and the glass takes the card's corners: `rounded-[28px]` by default, any `rounded-*` class to change them. Text on clear glass follows the tone the glass ends up (`data-glass-tone`), so it reads on light and dark backdrops. For a coloured card, use `material=\"tinted\"` with a `bg-*` class."}]}]},{"slug":"slider","title":"Slider","desc":"A range slider with a glass thumb: a small pill at rest that opens into a wide lens while you hold it.","hero":"range-slider","heroFile":"range-slider.tsx","sections":[{"h":"Examples","items":[{"demo":"range-slider-colors","file":"range-slider-colors.tsx","title":"Colours"},{"p":"`color` is the filled part of the track; without it the slider is the kit's blue. The thumb stays white at rest and clear glass while held."}]}]},{"slug":"switch","title":"Switch","desc":"An on/off toggle whose knob swells into a clear lens while it crosses the track.","hero":"switch","heroFile":"switch.tsx","sections":[{"h":"Examples","items":[{"demo":"switch-colors","file":"switch-colors.tsx","title":"Colours"},{"p":"`color` is the track while on; without it the switch is the kit's blue. The knob stays white. Without `onChange` a switch keeps its own state, starting from `checked`."}]}]},{"slug":"checkbox","title":"Checkbox","desc":"A checkbox under a cap of clear glass: the box and its mark are always seen through the lens.","hero":"checkbox","heroFile":"checkbox.tsx","sections":[{"h":"Examples","items":[{"demo":"checkbox-colors","file":"checkbox-colors.tsx","title":"Colours"},{"p":"`color` is the box while checked; without it the checkbox is the kit's blue. The mark stays white."}]}]},{"slug":"select","title":"Select","desc":"A select whose list swells out of its button as one body of glass, holds on by a neck that stretches and snaps, and closes by the same motion played backwards.","hero":"select-basic","heroFile":"glass-select-basic.tsx","sections":[]},{"slug":"button-group","title":"Button Group","desc":"Related actions in one body of glass. The buttons share a single lens: point at any of them and the whole body swells.","hero":"button-group-basic","heroFile":"glass-button-group-basic.tsx","sections":[{"h":"Examples","items":[{"demo":"button-group-split","file":"glass-button-group-split.tsx","title":"Tinted, split, text and sizes"},{"p":"Colour the glass with a normal class on the group, such as `bg-blue-600 text-white`; `material=\"clear\"` makes it clear glass that bends the page. A separator between a main action and a small second item makes a split button. `GlassButtonGroupText` is text that is not a button: a unit, a branch name, a count."},{"demo":"button-group-vertical","file":"glass-button-group-vertical.tsx","title":"Vertical"},{"p":"`orientation=\"vertical\"` stacks the items; the separators turn with them and the body takes corners that sit concentric with its items. For icon-only items, add `px-0` to keep them square and give each an `aria-label`."}]}]},{"slug":"dropdown-menu","title":"Dropdown Menu","desc":"A menu of actions that swells out of the control that opens it as one body of glass: a button of its own, or a whole Button Group.","hero":"dropdown-menu-basic","heroFile":"glass-dropdown-menu-basic.tsx","sections":[{"h":"Opening on a neck","items":[{"p":"Leave `over` out for Select's motion: the list swells out of the whole trigger, the neck between them stretches and snaps, and the items arrive one after another; closing plays it backwards. It flips when there is no room."},{"demo":"dropdown-menu-stretch","file":"glass-dropdown-menu-stretch.tsx","title":"A list that stretches out of its button"}]},{"h":"Out of a Button Group","items":[{"p":"Wrap one group and the content in the menu, and put the trigger on one of the group's items with `asChild`. The whole group is then the anchor: the menu comes out of its body and takes its colour, white included. Wrap only the group that opens the menu."},{"demo":"dropdown-menu-group","file":"glass-dropdown-menu-group.tsx","title":"The three dots of a toolbar"}]}]},{"slug":"popover","title":"Popover","desc":"A small surface its button unfolds into, right where the button is: the button lets go of its label, its glass grows over it into the popover and settles, and closing folds it back.","hero":"popover-basic","heroFile":"glass-popover-basic.tsx","sections":[]},{"slug":"menu","title":"Menu","desc":"A menu its button grows into: the button's own glass pours towards where the menu lies, below, above or beside it, and runs the same way back. With submenus, checkbox and radio items, groups and shortcuts.","hero":"menu-basic","heroFile":"glass-menu-basic.tsx","sections":[{"h":"On any side","items":[{"p":"`side` on `GlassMenuContent` says where the menu lies (`bottom`, `top`, `left`, `right`) and `align` how it lines up with the button (`start`, `center`, `end`). The glass finds its own way there, and the menu flips to the other side when there is no room."},{"demo":"menu-sides","file":"glass-menu-sides.tsx","title":"Four buttons, four sides"}]},{"h":"Options, groups and shortcuts","items":[{"p":"`GlassMenuCheckboxItem` is an option that stays on or off, and `GlassMenuRadioItem`s in a `GlassMenuRadioGroup` share one value. Both keep the menu open, so several can be set in one visit. `GlassMenuGroup` with a `GlassMenuLabel` names a set of items. An item with a `shortcut` shows its keys through `GlassMenuShortcut`."},{"demo":"menu-options","file":"glass-menu-options.tsx","title":"A view menu"}]},{"h":"Out of a button group","items":[{"p":"Wrap a GlassButtonGroup and the content in the menu, and put the trigger on one of the group's items with `asChild`. The whole group's glass is then the one that grows into the menu, and the menu takes its colour."},{"demo":"button-group-basic","file":"glass-button-group-basic.tsx","title":"The three dots of a toolbar"}]}]},{"slug":"search","title":"Search","desc":"A search field that looks in several layers at once. Left empty, it lets its layers bud off its end as droplets; typed in, they melt back and the field grows down into its results.","hero":"search-basic","heroFile":"glass-search-basic.tsx","sections":[]},{"slug":"input","title":"Input","desc":"A text field of frosted glass. Type in it and its clear button pinches off its end as a droplet; clear it and the droplet melts back in. A value that fails its check shakes the field, and its message rises in under it.","hero":"input-basic","heroFile":"glass-input-basic.tsx","sections":[]},{"slug":"dialog","title":"Dialog","desc":"A pane of glass that rises over the whole page: the page dims and waits, the pane comes up in the middle of the screen in Card's frosted glass, a little past its size, then settled, and keeps the focus until it is closed.","hero":"dialog-basic","heroFile":"glass-dialog-basic.tsx","sections":[{"h":"Inside the pane","items":[{"p":"The pane is laid out as Apple lays out an alert in its Human Interface Guidelines. The title and the message lead, 22 px in from the edge; the buttons sit closer to it, 14 px, as capsules a finger can find (48 px). One or two buttons share the row in one width, the main action trailing; three, or two whose words do not fit side by side, stack, the main action on top and Cancel at the bottom. Write them in the order of a row, Cancel first: the footer turns them over when it stacks (`stack` stacks them always). The pane's corners are the buttons' corners grown by the space around them (14 + 24 = 38 px), so the two curves run together. An alert is narrower than a dialog: 20rem, the width of an alert on a phone, where a dialog keeps 28rem for a form. `GlassDialogIcon` puts an icon over the title, as a Mac shows the app's icon in an alert. The main action is Apple's blue and a destructive answer Apple's red, each with its dark-mode value. Command-Period closes the pane, as Escape does."},{"demo":"dialog-stack","file":"glass-dialog-stack.tsx","title":"Three answers, stacked"}]},{"h":"A question that must be answered","items":[{"p":"`alert` on `GlassDialog` makes it an alert dialog, for a question the visitor has to answer before anything happens: deleting something, leaving unsaved work. It is the same pane in the same glass. What changes is how it is left: a press outside does not close it, focus starts on the first Close part, so put the answer that loses nothing first, and screen readers hear it as an `alertdialog`. Escape still closes it, as that first answer would. `variant=\"destructive\"` writes the Close part that destroys something in red."},{"demo":"dialog-alert","file":"glass-dialog-alert.tsx","title":"Empty the trash?"},{"p":"To ask from code, create the question once with `createConfirm()`, give its `controller` to the dialog and `value=\"confirm\"` to the Close part that agrees. Calling it opens the dialog and returns a Promise of the answer: `true` for that part, `false` for every other way out. Questions asked while one is open wait their turn."}]},{"h":"Inside a frame","items":[{"p":"`inline` on `GlassDialogContent` keeps the pane and its dim inside the positioned box around the dialog instead of over the page: an app preview, a panel, a card. Pair it with `modal=\"trap-focus\"`, which keeps Tab inside the pane and leaves the page around the frame usable."},{"demo":"dialog-inline","file":"glass-dialog-inline.tsx","title":"An album in its own frame"}]}]},{"slug":"accordion","title":"Accordion","desc":"A list of glass pills that each open into a card: the pill grows in width and height into a card with its content while the others make room, and up and down buttons step from card to card. A block of tiles that part is its other form.","hero":"accordion-basic","heroFile":"glass-accordion-basic.tsx","sections":[{"h":"Tiles","items":[{"demo":"accordion-tiles","file":"glass-accordion-tiles.tsx","title":"A block of tiles that part (variant=\"tiles\")"},{"p":"`variant=\"tiles\"` is the accordion for questions and answers. Its items are the accordion's own children, with no list and no buttons. Closed, the tiles lie against each other as one block: only its outer corners are round. Press a question and its tile steps 10 px away from its neighbours, all four of its corners round, and the corners that face it round with them. Its height opens on a spring that goes about a tenth past its size and settles; closing, it sinks as far under its rest height and comes back. The answer clears from a 2 px blur as it fades in. Pressing the open tile closes it, and `bounce={false}` lets the height settle without going past its size."}]}]},{"slug":"toast","title":"Toast","desc":"News that arrives on the page: the page leans in towards the place where a toast is about to stand, the toast comes up out of it, and a ripple runs out as the page lets go. Toasts pile up behind the newest one; press the pile and it opens into a list under a header of glass buttons that shows less or clears it. Each toast is swiped away.","hero":"toast-basic","heroFile":"glass-toast-basic.tsx","sections":[{"h":"Types and promises","items":[{"p":"`toast.success`, `.info`, `.warning`, `.error` and `.loading` set the toast's type: it brings its own icon, and decides how the toast is announced (an error interrupts, the others wait for a pause). `toast.promise()` shows a loading toast and turns the same toast into the result when the promise settles; each message is a string, or options with a description and an action. A loading toast stays until it is updated or dismissed."},{"demo":"toast-types","file":"glass-toast-types.tsx","title":"Every type, and a promise"}]},{"h":"A toast of your own","items":[{"p":"The toaster's children render each toast. `GlassToast` is the pane of glass; put `GlassToastTitle`, `GlassToastDescription`, `GlassToastAction` and `GlassToastClose` in it, and anything of yours beside them. Empty, each part shows the text of the toast it is in. `icon` replaces the type's icon with an avatar or an app's mark, and whatever else a toast needs travels in `data`. `side` and `align` place the stack: `top` or `bottom`, and `start`, `center` or `end`; the page leans in wherever it stands."},{"demo":"toast-custom","file":"glass-toast-custom.tsx","title":"Messages, at the bottom of the screen"}]}]},{"slug":"date-reel","title":"Date Reel","desc":"A date and time picker of wheels that turn like a drum. Flick one and it glides on and lands on an entry; drag one past its end and it stretches and comes back. Every wheel is a segment of UI SDK's Date Input, so the keyboard, typing and the form work as in any date field.","hero":"date-reel-basic","heroFile":"glass-date-reel-basic.tsx","sections":[]},{"slug":"sweep","title":"Sweep","desc":"A page that turns behind a wave of colour: the page leans in towards where the wave will come from while the work runs and is struck further in when it is done, a wave crosses the screen, bending and blurring the page as it passes and leaving its colour on the edges, and the next page is there behind it. You choose where it comes from and what it is coloured with.","hero":"sweep-basic","heroFile":"glass-sweep-basic.tsx","sections":[{"h":"Where it comes from, and its colours","items":[{"p":"`from` is where the wave comes from: `top` (the default), `bottom`, `left` or `right` send a front across the screen from that side; `center` opens a ring from under the control instead: the wave goes around the control, never over it, and the control stays in front until the ring has left it behind. The page leans in towards the same place the wave comes from, so the bend and the light are one thing. `colors` is four colours of your own, as hex; `null` is the kit's own palette (cyan, blue, indigo, purple). The wave runs through the four, read from its back to its front: deep, vivid, light, pale. The pale one rides ahead of the front, and the deep one trails it. Give them to one call, or set them once for the whole app on `SWEEP`, the object every sweep reads its defaults from. Choose below and play it: a set fills the four colours, and each of the four can be changed. What you see is what the call under the button gives you."},{"demo":"sweep-options","file":"glass-sweep-options.tsx","title":"Choose a side and four colours, then play it"}]}]}];
+    const list = document.getElementById('list');
+    const content = document.getElementById('content');
+    const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };
+    // `code` in the docs' words.
+    const words = (text) => { const out = []; text.split(/(`[^`]+`)/).forEach((part) => out.push(part.startsWith('`') && part.endsWith('`') && part.length > 1 ? el('code', {}, part.slice(1, -1)) : part)); return out; };
+    const anchor = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    for (const p of PAGES) list.append(el('li', {}, el('a', { href: `#${p.slug}`, 'data-slug': p.slug }, p.title)));
+
+    let unmount = [];
+    let n = 0;
+    function preview(name, file) {
+      const id = `pv-${n++}`;
+      const stage = el('div', { class: 'stage', role: 'tabpanel', id: `${id}-p`, 'aria-labelledby': `${id}-t` });
+      const code = el('pre', { role: 'tabpanel', id: `${id}-c`, hidden: '' }, el('code', {}, `import { defineWidgets, mountGlassDemo } from 'motionary/components/widgets';\n\ndefineWidgets('17.33');\nmountGlassDemo(document.querySelector('#stage'), '${name}');`));
+      const tab = (label, panel, on) => el('button', { type: 'button', role: 'tab', id: `${id}-${label[0].toLowerCase()}t`, 'aria-selected': String(on), 'aria-controls': panel.id }, label);
+      const t1 = tab('Preview', stage, true), t2 = tab('Code', code, false);
+      const pick = (on) => { t1.setAttribute('aria-selected', String(on)); t2.setAttribute('aria-selected', String(!on)); stage.hidden = !on; code.hidden = on; };
+      t1.onclick = () => pick(true);
+      t2.onclick = () => pick(false);
+      const box = el('div', { class: 'preview' }, el('div', { class: 'bar', role: 'tablist' }, t1, t2, el('span', {}, file)), stage, code);
+      queueMicrotask(() => { const off = mountGlassDemo(stage, name); if (off) unmount.push(off); });
+      return box;
+    }
+
+    function show(slug, scroll) {
+      const i = Math.max(0, PAGES.findIndex((p) => p.slug === slug));
+      const p = PAGES[i];
+      unmount.splice(0).forEach((off) => off());
+      content.replaceChildren();
+      const prev = PAGES[i - 1], next = PAGES[i + 1];
+      const arrow = (d) => el('a', { class: 'ghost', href: `#${(d < 0 ? prev : next).slug}`, 'aria-label': `${d < 0 ? 'Previous' : 'Next'}: ${(d < 0 ? prev : next).title}` }, d < 0 ? '←' : '→');
+      content.append(
+        el('header', {},
+          el('div', { class: 'eyebrow' }, el('p', {}, 'Components'), el('div', {}, ...(prev ? [arrow(-1)] : []), ...(next ? [arrow(1)] : []))),
+          el('h1', {}, p.title),
+          el('p', { class: 'lead' }, p.desc)),
+        preview(p.hero, p.heroFile));
+      for (const s of p.sections) {
+        if (s.h) content.append(el('h2', { id: anchor(s.h) }, s.h));
+        for (const it of s.items) {
+          if (it.demo) content.append(el('figure', {}, ...(it.title ? [el('figcaption', {}, it.title)] : []), preview(it.demo, it.file)));
+          else content.append(el('p', { class: 'body' }, ...words(it.p)));
+        }
+      }
+      const pager = el('nav', { class: 'pager', 'aria-label': 'Pages' });
+      if (prev) pager.append(el('a', { href: `#${prev.slug}` }, el('span', {}, '← Previous'), el('span', {}, prev.title)));
+      if (next) pager.append(el('a', { class: 'next', href: `#${next.slug}` }, el('span', {}, 'Next →'), el('span', {}, next.title)));
+      content.append(pager, document.getElementById('foot').content.cloneNode(true));
+      for (const a of list.querySelectorAll('a')) a.removeAttribute('aria-current');
+      list.querySelector(`[data-slug="${p.slug}"]`)?.setAttribute('aria-current', 'page');
+      document.title = `${p.title} · Liquid Glass · Motionary`;
+      document.body.classList.remove('open');
+      document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
+      if (scroll) scrollTo(0, 0);
+    }
+    addEventListener('hashchange', () => show(location.hash.slice(1), true));
+    show(location.hash.slice(1), false);
+
+    document.getElementById('theme').onclick = () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('mo-glass-theme', dark ? 'dark' : 'light'); } catch {}
+      show(PAGES[Math.max(0, PAGES.findIndex((p) => p.slug === location.hash.slice(1)))].slug, false);
+    };
+    document.getElementById('menu-btn').onclick = (e) => {
+      const open = document.body.classList.toggle('open');
+      e.currentTarget.setAttribute('aria-expanded', String(open));
+    };
+  </script>
+  <!-- the showcase's shared spring for <details>; native scrolling kept (data-mo-smooth="off"), as on the original docs -->
+  <script type="module" src="./damped.js"></script>
+</body>
+</html>

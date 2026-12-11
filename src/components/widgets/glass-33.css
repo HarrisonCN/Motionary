@@ -1,0 +1,540 @@
+/* The Liquid Glass kit (17.33): one glass material for every usa-glass-* element. Ink, paper and accent come from the
+   look tokens (--mo-kit-*), overridable with --usa-glass-ink / --usa-glass-paper / --usa-glass-accent. Where the
+   browser can refract (Chromium), [data-lg="refract"] puts an SVG lens map into backdrop-filter (--lg-filter); everywhere
+   else the glass is frosted. Idle loops breathe on the 18 rhythm (5.5 s, 40 % inhale). Every animation here stops under
+   reduced motion. */
+@property --lg-lit {syntax:'<number>'; inherits:false; initial-value:0}
+
+:is(usa-glass-button, mo-glass-button, usa-glass-action-button, mo-glass-action-button, usa-glass-sweep, mo-glass-sweep,
+  usa-glass-tabs, mo-glass-tabs, usa-glass-badge, mo-glass-badge, usa-glass-switch, mo-glass-switch, usa-glass-checkbox,
+  mo-glass-checkbox, usa-glass-select, mo-glass-select, usa-glass-button-group, mo-glass-button-group, usa-glass-dropdown,
+  mo-glass-dropdown, usa-glass-popover, mo-glass-popover, usa-glass-menu, mo-glass-menu, usa-glass-search, mo-glass-search,
+  usa-glass-dialog, mo-glass-dialog, usa-glass-date-reel, mo-glass-date-reel) {display:inline-block; vertical-align:middle; max-width:100%}
+:is(usa-glass-slide-confirm, mo-glass-slide-confirm, usa-glass-card, mo-glass-card, usa-glass-slider, mo-glass-slider,
+  usa-glass-input, mo-glass-input, usa-glass-accordion, mo-glass-accordion) {display:block; max-width:100%}
+:is(usa-glass-slide-confirm, mo-glass-slide-confirm) {width:320px}
+:is(usa-glass-input, mo-glass-input) {width:22rem}
+:is(usa-glass-accordion, mo-glass-accordion) {width:400px}
+:is(usa-glass-slider, mo-glass-slider) {width:280px}
+:is(usa-glass-toaster, mo-glass-toaster) {display:contents}
+
+.usa-lg, .usa-lg-pop, .usa-lg-neck {
+  --lg-ink: var(--usa-glass-ink, var(--mo-kit-ink, #0b0d12));
+  --lg-paper: var(--usa-glass-paper, var(--mo-kit-paper, #ffffff));
+  --lg-accent: var(--lg-color, var(--usa-glass-accent, var(--mo-kit-accent, #2456e8)));
+  --lg-mute: color-mix(in srgb, var(--lg-ink) 56%, transparent);
+  --lg-line: color-mix(in srgb, var(--lg-ink) 9%, transparent);
+  --lg-hover: color-mix(in srgb, var(--lg-ink) 6%, transparent);
+  --lg-spring: cubic-bezier(.3, 1.35, .5, 1);
+  --lg-soft: cubic-bezier(.22, 1, .36, 1);
+  --lg-breath: cubic-bezier(.45, 0, .55, 1);
+  box-sizing:border-box; font:inherit; color:var(--lg-ink); -webkit-tap-highlight-color:transparent;
+}
+.usa-lg *, .usa-lg *::before, .usa-lg *::after, .usa-lg-pop *, .usa-lg-pop *::before, .usa-lg-pop *::after {box-sizing:border-box}
+.usa-lg button, .usa-lg-pop button {font:inherit; color:inherit; -webkit-appearance:none; appearance:none; margin:0}
+.usa-lg :focus-visible, .usa-lg-pop :focus-visible, .usa-lg-pop:focus-visible {outline:2px solid var(--lg-accent); outline-offset:2px}
+.usa-lg .usa-sr, .usa-lg-pop .usa-sr {position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+.usa-lg-icon {display:block; flex:none}
+
+/* ------------------------------------------------------------------ the material --------------------------------- */
+.usa-lg-glass {
+  --lg-t: var(--lg-tint, .5);
+  position:relative; isolation:isolate; border:0;
+  background:color-mix(in srgb, var(--lg-paper) calc(var(--lg-t) * 56%), transparent);
+  -webkit-backdrop-filter:blur(var(--lg-blur, 3px)) saturate(1.6);
+  backdrop-filter:blur(var(--lg-blur, 3px)) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 80%, transparent),
+    inset 0 -1px 1px color-mix(in srgb, #fff 30%, transparent),
+    inset 0 0 0 .5px color-mix(in srgb, var(--lg-ink) 8%, transparent),
+    0 1px 2px color-mix(in srgb, #0a1428 9%, transparent),
+    0 12px 30px -14px color-mix(in srgb, #0a1428 34%, transparent);
+}
+.usa-lg-glass[data-lg="refract"] {
+  -webkit-backdrop-filter:var(--lg-filter) blur(var(--lg-blur, 3px)) saturate(1.6);
+  backdrop-filter:var(--lg-filter) blur(var(--lg-blur, 3px)) saturate(1.6);
+}
+.usa-lg-glass[data-lg="frost"] {
+  -webkit-backdrop-filter:blur(max(var(--lg-blur, 3px), 10px)) saturate(1.6);
+  backdrop-filter:blur(max(var(--lg-blur, 3px), 10px)) saturate(1.6);
+}
+/* the rim: a bright edge on the lit side, a faint one opposite */
+.usa-lg-glass::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; padding:1px;
+  background:linear-gradient(155deg, color-mix(in srgb, #fff 95%, transparent), color-mix(in srgb, #fff 14%, transparent) 38%,
+    color-mix(in srgb, #fff 4%, transparent) 62%, color-mix(in srgb, #fff 62%, transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* the sheen follows the pointer; a press lights it where it landed */
+.usa-lg-glass::after {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+  background:
+    radial-gradient(circle at var(--lg-px, 50%) var(--lg-py, 50%), color-mix(in srgb, #fff calc(var(--lg-lit) * 55%), transparent), transparent 62%),
+    radial-gradient(120% 90% at var(--lg-hx, 24%) var(--lg-hy, 0%), color-mix(in srgb, #fff 34%, transparent), transparent 55%);
+  transition:background-position .3s;
+}
+.usa-lg-glass[data-lit]::after {animation:usa-lg-lit .7s var(--lg-soft)}
+@keyframes usa-lg-lit {0% {--lg-lit:0} 18% {--lg-lit:1} 100% {--lg-lit:0}}
+.usa-lg-glass[data-material="frosted"] {--lg-blur:14px; --lg-t:var(--lg-tint, .72)}
+.usa-lg-glass[data-material="tinted"] {
+  background:color-mix(in srgb, var(--lg-accent) calc(var(--lg-tint, .6) * 100% + 30%), transparent); color:#fff;
+  box-shadow:inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent), inset 0 -1px 1px color-mix(in srgb, #000 12%, transparent),
+    0 1px 2px color-mix(in srgb, var(--lg-accent) 30%, transparent), 0 12px 28px -12px color-mix(in srgb, var(--lg-accent) 60%, transparent);
+}
+.usa-lg-glass[data-material="tinted"]::before {background:linear-gradient(155deg, color-mix(in srgb, #fff 60%, transparent), transparent 45%, color-mix(in srgb, #fff 26%, transparent))}
+
+/* ------------------------------------------------------------------ shared bits ---------------------------------- */
+.usa-lg-face {position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:0}
+.usa-lg-label {display:inline-grid; white-space:nowrap}
+.usa-lg-label > .usa-lg-letters {grid-area:1/1}
+.usa-lg-letters {display:inline-block; white-space:pre}
+.usa-lg-letters > span {display:inline-block; transition:opacity .28s var(--lg-soft), transform .32s var(--lg-spring), filter .28s; transition-delay:calc(var(--li, 0) * 16ms)}
+.usa-lg-out {pointer-events:none}
+.usa-lg-spin {display:block; width:1em; height:1em; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:usa-lg-turn .7s linear infinite}
+@keyframes usa-lg-turn {to {transform:rotate(1turn)}}
+.usa-lg-check path {stroke-dasharray:24; stroke-dashoffset:24; stroke-width:2.4}
+@keyframes usa-lg-draw {to {stroke-dashoffset:0}}
+@keyframes usa-lg-breath {0%, 100% {transform:scale(1)} 40% {transform:scale(1.06)}}
+@keyframes usa-lg-shake {0%, 100% {translate:0} 20%, 60% {translate:-3px} 40%, 80% {translate:3px}}
+@keyframes usa-lg-swell {0% {scale:1} 35% {scale:1.07} 100% {scale:1}}
+.usa-lg-kbd {margin-left:auto; padding:1px 6px; border-radius:6px; font:500 12px/18px inherit; font-family:inherit; color:var(--lg-mute); background:var(--lg-hover); white-space:nowrap}
+.usa-lg-field-label {font-size:13px; color:var(--lg-mute); padding-left:14px}
+
+/* ------------------------------------------------------------------ button --------------------------------------- */
+.usa-lg-btn {
+  --h:40px;
+  display:inline-flex; align-items:center; justify-content:center; height:var(--h); min-width:var(--h); padding:0 calc(var(--h) * .44);
+  border-radius:999px; font-size:15px; font-weight:500; letter-spacing:-.01em; cursor:pointer; user-select:none; -webkit-user-select:none;
+  transform-origin:50% 55%; will-change:transform; touch-action:manipulation; white-space:nowrap;
+}
+.usa-lg-btn[data-size="sm"] {--h:32px; font-size:13px}
+.usa-lg-btn[data-size="lg"] {--h:48px; font-size:16px}
+.usa-lg-btn[data-size="xl"] {--h:64px; font-size:18px}
+.usa-lg-btn[data-icon-only] {padding:0; width:var(--h)}
+.usa-lg-btn:disabled {cursor:not-allowed; opacity:.5}
+.usa-lg-btn .usa-lg-spin {display:none; width:16px; height:16px}
+.usa-lg-btn[data-busy] .usa-lg-spin {display:block; position:absolute}
+.usa-lg-btn[data-busy] .usa-lg-face {opacity:0}
+
+/* ------------------------------------------------------------------ action button -------------------------------- */
+.usa-lg-act {--h:40px; position:relative; display:inline-flex; align-items:center; gap:6px; vertical-align:middle}
+.usa-lg-act[data-size="sm"] {--h:32px}
+.usa-lg-act[data-size="lg"] {--h:48px}
+.usa-lg-act-btn {gap:0; transition:background-color .3s}
+.usa-lg-act-status {display:inline-grid; place-items:center; width:0; margin-left:0; opacity:0; transition:width .3s var(--lg-spring), margin .3s var(--lg-spring), opacity .2s}
+.usa-lg-act-status > * {grid-area:1/1}
+.usa-lg-act-status .usa-lg-spin {width:15px; height:15px; opacity:0}
+.usa-lg-act-status .usa-lg-check {opacity:0}
+.usa-lg-act-drop {display:grid; place-items:center; width:var(--h); height:var(--h); border-radius:50%; flex:none;
+  transition:transform .45s var(--lg-spring), opacity .3s, margin .45s var(--lg-spring)}
+.usa-lg-act-bridge {position:absolute; right:calc(var(--h) - 4px); top:50%; width:14px; height:calc(var(--h) * .34); translate:0 -50%;
+  border-radius:999px; background:color-mix(in srgb, var(--lg-accent) 80%, transparent); transition:transform .3s var(--lg-soft), opacity .2s; pointer-events:none}
+.usa-lg-act[data-state="idle"] .usa-lg-act-drop {animation:usa-lg-breath 5.5s var(--lg-breath) infinite}
+.usa-lg-act[data-state="pending"] .usa-lg-act-drop,
+.usa-lg-act[data-state="success"] .usa-lg-act-drop {transform:translateX(calc(var(--h) * -1)) scale(.2); opacity:0; margin-left:calc(var(--h) * -1 - 6px)}
+.usa-lg-act:not([data-state="idle"]):not([data-state="error"]) .usa-lg-act-bridge {transform:scaleX(0); opacity:0}
+.usa-lg-act:not([data-state="idle"]) .usa-lg-act-status {width:16px; margin-left:8px; opacity:1}
+.usa-lg-act[data-state="pending"] .usa-lg-spin {opacity:1}
+.usa-lg-act[data-state="success"] .usa-lg-check {opacity:1}
+.usa-lg-act[data-state="success"] .usa-lg-check path {animation:usa-lg-draw .36s .05s var(--lg-soft) forwards}
+.usa-lg-act[data-state="success"] .usa-lg-act-btn {animation:usa-lg-swell .5s var(--lg-spring)}
+.usa-lg-act[data-state="error"] .usa-lg-act-btn {animation:usa-lg-shake .32s linear}
+.usa-lg-act[data-state="error"] .usa-lg-act-status {width:0; margin:0; opacity:0}
+
+/* ------------------------------------------------------------------ sweep ---------------------------------------- */
+.usa-lg-lean {position:fixed; inset:0; z-index:2147482999; pointer-events:none;
+  background:radial-gradient(circle at var(--x) var(--y), transparent 0 36px, color-mix(in srgb, #0a1428 6%, transparent) 60%);
+  animation:usa-lg-fade .4s var(--lg-soft)}
+.usa-lg-lean-ring {position:absolute; left:var(--x); top:var(--y); width:80px; height:80px; margin:-40px 0 0 -40px; border-radius:50%;
+  border:1.5px solid color-mix(in srgb, var(--lg-accent, #2456e8) 50%, transparent); animation:usa-lg-ring 1.4s var(--lg-soft, ease-out) infinite}
+@keyframes usa-lg-ring {from {transform:scale(.5); opacity:.9} to {transform:scale(1.6); opacity:0}}
+@keyframes usa-lg-fade {from {opacity:0}}
+.usa-lg-sweep-sky {position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:2147483000; view-transition-name:usa-lg-sweep}
+
+/* ------------------------------------------------------------------ tabs (segmented) ------------------------------ */
+.usa-lg-tabs {--h:40px; --pad:4px; position:relative; display:inline-flex; align-items:stretch; height:var(--h); padding:var(--pad); border-radius:999px; gap:0;
+  --lg-t:var(--lg-tint, .4)}
+.usa-lg-tabs[data-size="sm"] {--h:32px; --pad:3px}
+.usa-lg-tabs[data-size="lg"] {--h:48px; --pad:5px}
+.usa-lg-tabs[data-vertical] {flex-direction:column; height:auto; width:auto; border-radius:22px}
+.usa-lg-tabs-lens {position:absolute; top:var(--pad); bottom:var(--pad); left:0; border-radius:999px; pointer-events:none; z-index:0; transform-origin:50% 50%;
+  --lg-t:calc(1.5 - var(--lens-q, 0) * 1.3); --lg-tint:calc(1.5 - var(--lens-q, 0) * 1.3)}
+.usa-lg-tabs[data-vertical] .usa-lg-tabs-lens {top:0; bottom:auto; left:var(--pad); right:var(--pad); border-radius:16px}
+.usa-lg-tabs-seg {position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:0 14px; border:0; background:none;
+  border-radius:999px; font-size:14px; font-weight:500; color:var(--lg-mute); cursor:pointer; white-space:nowrap; transition:color .25s; touch-action:none; user-select:none; -webkit-user-select:none}
+.usa-lg-tabs[data-size="sm"] .usa-lg-tabs-seg {padding:0 11px; font-size:13px}
+.usa-lg-tabs[data-vertical] .usa-lg-tabs-seg {height:calc(var(--h) - var(--pad) * 2); justify-content:flex-start; border-radius:16px}
+.usa-lg-tabs-seg[aria-checked="true"] {color:var(--lg-ink)}
+.usa-lg-tabs-seg:disabled {opacity:.4; cursor:not-allowed}
+.usa-lg-tabs-text:empty {display:none}
+.usa-lg-tabs[data-drag] .usa-lg-tabs-seg {cursor:grabbing}
+
+/* ------------------------------------------------------------------ badge ---------------------------------------- */
+.usa-lg-badge {position:relative; display:inline-block; height:24px; border-radius:999px; overflow:hidden; vertical-align:middle; color:#f26a00; isolation:isolate}
+.usa-lg-badge-skin {position:absolute; inset:0; border-radius:inherit; z-index:0;
+  background:color-mix(in srgb, currentColor 12%, color-mix(in srgb, var(--lg-paper) calc(var(--lg-tint, .82) * 100%), transparent))}
+.usa-lg-badge-track {position:absolute; inset:0; z-index:1; display:flex; align-items:center; white-space:nowrap; will-change:transform;
+  -webkit-mask:linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask:linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent)}
+.usa-lg-badge-unit {display:inline-flex; align-items:center; gap:6px; padding:0 4px 0 6px; font-size:12px; font-weight:650; letter-spacing:.01em}
+.usa-lg-badge-dot {display:block; width:4px; height:4px; border-radius:50%; font-style:normal}
+.usa-lg-badge-still {display:block; width:100%; text-align:center; font-size:12px; font-weight:650}
+.usa-lg-badge[data-still] .usa-lg-badge-track {justify-content:center; -webkit-mask:none; mask:none}
+
+/* ------------------------------------------------------------------ slide to confirm ----------------------------- */
+.usa-lg-slide {--h:48px; --inset:4px; --thumb:calc(var(--h) - var(--inset) * 2); --tw:calc(var(--thumb) * 1.35);
+  position:relative; display:flex; align-items:center; width:100%; height:var(--h); border-radius:999px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+  background:color-mix(in srgb, var(--lg-ink) 7%, var(--lg-paper));
+  box-shadow:inset 0 1px 2px color-mix(in srgb, var(--lg-ink) 10%, transparent), inset 0 0 0 .5px var(--lg-line)}
+.usa-lg-slide[data-size="sm"] {--h:40px}
+.usa-lg-slide[data-size="lg"] {--h:56px}
+.usa-lg-slide[data-size="xl"] {--h:96px; --inset:6px; --tw:calc(var(--thumb) * 1.5)}
+.usa-lg-slide[aria-disabled="true"] {opacity:.5}
+.usa-lg-slide-fill {position:absolute; left:0; top:0; bottom:0; border-radius:inherit; background:var(--lg-accent);
+  width:calc(var(--inset) * 2 + var(--tw) + (100% - var(--tw) - var(--inset) * 2) * var(--p, 0)); opacity:calc(.25 + var(--p, 0) * .75)}
+.usa-lg-slide[data-mirror] .usa-lg-slide-fill {left:auto; right:0}
+.usa-lg-slide[data-nofill] .usa-lg-slide-fill {display:none}
+.usa-lg-slide-label {position:absolute; inset:0; display:grid; place-items:center; padding:0 calc(var(--tw) + var(--inset) * 3); font-size:15px; font-weight:500; color:var(--lg-mute); pointer-events:none;
+  opacity:calc(1 - var(--p, 0) * 1.6)}
+.usa-lg-slide[data-size="xl"] .usa-lg-slide-label {font-size:22px}
+.usa-lg-slide[data-shimmer][data-state="idle"] .usa-lg-slide-label {
+  background:linear-gradient(100deg, var(--lg-mute) 0 40%, var(--lg-ink) 50%, var(--lg-mute) 60% 100%) 100% 0 / 260% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent; animation:usa-lg-shimmer 2.75s linear infinite}
+@keyframes usa-lg-shimmer {to {background-position:-60% 0}}
+.usa-lg-slide:not([data-state="idle"]):not([data-state="drag"]) .usa-lg-slide-label {opacity:1; color:#fff; padding:0 var(--h)}
+.usa-lg-slide[data-nofill]:not([data-state="idle"]):not([data-state="drag"]) .usa-lg-slide-label {color:var(--lg-ink)}
+.usa-lg-slide-thumb {position:absolute; left:var(--inset); top:var(--inset); z-index:2; display:grid; place-items:center; width:var(--tw); height:var(--thumb);
+  border-radius:999px; cursor:grab; --lg-tint:1.4; color:var(--lg-accent); touch-action:none}
+.usa-lg-slide[data-mirror] .usa-lg-slide-thumb {left:auto; right:var(--inset)}
+.usa-lg-slide[data-state="drag"] .usa-lg-slide-thumb {cursor:grabbing; --lg-tint:.55}
+.usa-lg-slide-thumb > * {grid-area:1/1; transition:opacity .2s, transform .3s var(--lg-spring)}
+.usa-lg-slide-thumb .usa-lg-spin {width:18px; height:18px; opacity:0}
+.usa-lg-slide-thumb .usa-lg-check {opacity:0}
+.usa-lg-slide[data-state="pending"] .usa-lg-slide-icon,
+.usa-lg-slide[data-state="success"] .usa-lg-slide-icon {opacity:0; transform:scale(.4)}
+.usa-lg-slide[data-state="pending"] .usa-lg-spin {opacity:1}
+.usa-lg-slide[data-state="success"] .usa-lg-check {opacity:1}
+.usa-lg-slide[data-state="success"] .usa-lg-check path {animation:usa-lg-draw .36s .05s var(--lg-soft) forwards}
+.usa-lg-slide[data-state="error"] {animation:usa-lg-shake .32s linear}
+.usa-lg-slide[data-state="error"] .usa-lg-slide-fill {background:#e5484d}
+.usa-lg-slide:focus-visible {outline:2px solid var(--lg-accent); outline-offset:2px}
+
+/* ------------------------------------------------------------------ card ----------------------------------------- */
+.usa-lg-card {display:block; border-radius:var(--lg-radius, 28px); padding:var(--lg-pad, 20px); --lg-t:var(--lg-tint, .62)}
+.usa-lg-card[data-material="frosted"] {--lg-blur:max(var(--lg-blur, 3px), 14px)}
+.usa-lg-card-body {position:relative}
+
+/* ------------------------------------------------------------------ slider --------------------------------------- */
+.usa-lg-slider {--th:12px; --kh:max(24px, calc(var(--th) + 12px)); display:grid; gap:10px; width:100%}
+.usa-lg-slider[data-size="sm"] {--th:8px}
+.usa-lg-slider[data-size="lg"] {--th:18px}
+.usa-lg-slider[data-size="xl"] {--th:26px}
+.usa-lg-slider[data-disabled] {opacity:.5; pointer-events:none}
+.usa-lg-slider-head {display:flex; justify-content:space-between; align-items:baseline; font-size:14px}
+.usa-lg-slider-name {font-weight:500}
+.usa-lg-slider-value {color:var(--lg-mute); font-variant-numeric:tabular-nums}
+.usa-lg-slider-row {display:flex; align-items:center; gap:10px}
+.usa-lg-slider-end {display:grid; place-items:center; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:none; color:var(--lg-mute); cursor:pointer; flex:none}
+.usa-lg-slider-end:hover {background:var(--lg-hover); color:var(--lg-ink)}
+.usa-lg-slider-track {position:relative; flex:1; height:var(--th); margin:calc((var(--kh) - var(--th)) / 2) 0; border-radius:999px; cursor:pointer; touch-action:none;
+  background:color-mix(in srgb, var(--lg-ink) 10%, transparent); box-shadow:inset 0 1px 1px color-mix(in srgb, var(--lg-ink) 8%, transparent)}
+.usa-lg-slider-fill {position:absolute; left:0; top:0; bottom:0; width:calc(var(--f, 0) * 100%); border-radius:inherit; background:var(--lg-accent)}
+.usa-lg-slider-thumb {position:absolute; top:50%; left:calc(var(--f, 0) * 100%); width:calc(var(--kh) * 1.55); height:var(--kh); border-radius:999px;
+  translate:calc(-50% + var(--over, 0) * 1px) -50%; scale:calc((1 + var(--lens, 0) * .32) * (1 + var(--st, 0))) calc((1 + var(--lens, 0) * .32) * (1 - var(--st, 0) * .45));
+  --lg-tint:calc(1.4 - var(--lens, 0) * 1.1); --lg-t:calc(1.4 - var(--lens, 0) * 1.1); cursor:grab; touch-action:none}
+.usa-lg-slider[data-held] .usa-lg-slider-thumb {cursor:grabbing}
+
+/* ------------------------------------------------------------------ switch & checkbox ---------------------------- */
+.usa-lg-switch, .usa-lg-check-row {display:inline-flex; align-items:center; gap:12px; cursor:pointer; user-select:none; -webkit-user-select:none; vertical-align:middle}
+.usa-lg-switch {flex-direction:row-reverse; justify-content:flex-end}
+.usa-lg-switch[data-disabled], .usa-lg-check-row[data-disabled] {opacity:.5; cursor:not-allowed}
+.usa-lg-switch-text {display:grid; gap:2px; line-height:1.25}
+.usa-lg-switch-text:empty {display:none}
+.usa-lg-switch-label {font-size:15px}
+.usa-lg-switch-desc {font-size:13px; color:var(--lg-mute)}
+.usa-lg-switch-track {--s:28px; --w:calc(var(--s) * 1.8); position:relative; flex:none; width:var(--w); height:var(--s); padding:0; border:0; border-radius:999px; cursor:inherit; touch-action:none;
+  background:color-mix(in srgb, var(--lg-ink) 14%, var(--lg-paper)); box-shadow:inset 0 1px 2px color-mix(in srgb, var(--lg-ink) 12%, transparent)}
+.usa-lg-switch[data-size="sm"] .usa-lg-switch-track {--s:22px}
+.usa-lg-switch[data-size="lg"] .usa-lg-switch-track {--s:36px}
+.usa-lg-switch-fill {position:absolute; inset:0; border-radius:inherit; background:var(--lg-accent); opacity:clamp(0, var(--p, 0), 1)}
+.usa-lg-switch-knob {position:absolute; top:2px; left:2px; width:calc(var(--s) - 4px); height:calc(var(--s) - 4px); border-radius:999px;
+  translate:calc(var(--p, 0) * (var(--w) - var(--s))) 0; scale:calc((1 + var(--lens, 0) * .55) * (1 + var(--st, 0))) calc((1 + var(--lens, 0) * .4) * (1 - var(--st, 0) * .45));
+  --lg-tint:calc(1.6 - var(--lens, 0) * 1.3); --lg-t:calc(1.6 - var(--lens, 0) * 1.3)}
+.usa-lg-check-box {--s:22px; position:relative; display:grid; place-items:center; flex:none; width:var(--s); height:var(--s); padding:0; border-radius:calc(var(--s) * .3);
+  cursor:inherit; scale:var(--k, 1); --lg-tint:1.1; color:#fff}
+.usa-lg-check-row[data-size="sm"] .usa-lg-check-box {--s:18px}
+.usa-lg-check-row[data-size="lg"] .usa-lg-check-box {--s:28px}
+.usa-lg-check-row[data-shape="circle"] .usa-lg-check-box {border-radius:50%}
+.usa-lg-check-fill {position:absolute; inset:0; border-radius:inherit; background:var(--lg-accent); opacity:0; scale:.4; transition:opacity .2s, scale .35s var(--lg-spring)}
+.usa-lg-check-row:is([data-on], [data-mixed]) .usa-lg-check-fill {opacity:1; scale:1}
+.usa-lg-check-box .usa-lg-check {position:relative; width:calc(var(--s) * .72); height:calc(var(--s) * .72)}
+.usa-lg-check-box .usa-lg-check path {transition:stroke-dashoffset .3s .05s var(--lg-soft)}
+.usa-lg-check-row[data-on] .usa-lg-check-box .usa-lg-check path {stroke-dashoffset:0}
+.usa-lg-check-bar {position:absolute; width:50%; height:2px; border-radius:2px; background:#fff; opacity:0}
+.usa-lg-check-row[data-mixed] .usa-lg-check-bar {opacity:1}
+.usa-lg-check-row:not([data-on]) .usa-lg-check-box .usa-lg-check {opacity:0}
+
+/* ------------------------------------------------------------------ fields, panels, lists -------------------------- */
+.usa-lg-select {--h:48px; display:inline-grid; gap:6px; width:var(--lg-w, 16rem); max-width:100%}
+.usa-lg-select[data-size="sm"] {--h:40px}
+.usa-lg-select[data-size="lg"] {--h:56px}
+.usa-lg-select-field {display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; height:var(--h); padding:0 14px 0 18px; border-radius:999px;
+  font-size:15px; cursor:pointer; text-align:left; --lg-t:var(--lg-tint, .9)}
+.usa-lg-select-field:disabled {opacity:.5; cursor:not-allowed}
+.usa-lg-select-value {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.usa-lg-select[data-empty] .usa-lg-select-value {color:var(--lg-mute)}
+.usa-lg-select-chev {display:grid; place-items:center; color:var(--lg-mute); rotate:90deg; transition:rotate .35s var(--lg-spring)}
+[aria-expanded="true"] .usa-lg-select-chev {rotate:-90deg}
+
+.usa-lg-pop {position:fixed; inset:auto; margin:0; border:0; padding:6px; color:var(--lg-ink); overflow:auto; transform-origin:var(--pop-ax, 50%) var(--pop-ay, 0);
+  --lg-tint:.82; --lg-blur:16px}
+.usa-lg-pop[hidden] {display:none}
+.usa-lg-panel {border-radius:22px; min-width:12rem; max-height:min(70vh, 24rem); overflow:auto; overscroll-behavior:contain; outline:none}
+.usa-lg-neck {position:fixed; inset:auto; margin:0; padding:0; border:0; border-radius:999px; pointer-events:none; transform-origin:50% 0;
+  background:color-mix(in srgb, var(--lg-paper, #fff) 72%, transparent); -webkit-backdrop-filter:blur(10px) saturate(1.6); backdrop-filter:blur(10px) saturate(1.6);
+  box-shadow:inset 0 0 0 .5px color-mix(in srgb, #0a1428 10%, transparent)}
+.usa-lg-neck[data-h] {transform-origin:0 50%}
+.usa-lg-item {display:flex; align-items:center; gap:10px; min-height:38px; padding:7px 10px; border-radius:14px; font-size:14px; line-height:1.25; cursor:pointer;
+  outline:none; color:inherit; text-decoration:none; user-select:none; -webkit-user-select:none; transition:background-color .15s}
+.usa-lg-item:focus, .usa-lg-item:focus-visible {outline:none; background:var(--lg-hover)}
+.usa-lg-item[aria-disabled="true"] {opacity:.4; cursor:default}
+.usa-lg-item[data-destructive] {color:#e5484d}
+.usa-lg-item > .usa-lg-icon {color:var(--lg-mute)}
+.usa-lg-item[data-destructive] > .usa-lg-icon {color:inherit}
+.usa-lg-item-text {display:grid; gap:1px; flex:1; min-width:0}
+.usa-lg-item-label {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1}
+.usa-lg-item-desc {font-size:12px; color:var(--lg-mute)}
+.usa-lg-item-tick {display:grid; color:var(--lg-accent); opacity:0; transition:opacity .2s}
+.usa-lg-option[aria-selected="true"] .usa-lg-item-tick {opacity:1}
+.usa-lg-item-lead {display:grid; place-items:center; width:18px; flex:none; color:var(--lg-mute)}
+.usa-lg-item-lead:empty {display:none}
+.usa-lg-item[aria-checked] .usa-lg-item-lead {display:grid; color:var(--lg-accent)}
+.usa-lg-item[aria-checked="false"] .usa-lg-item-lead > * {opacity:0}
+.usa-lg-item-sub {display:grid; margin-left:auto; color:var(--lg-mute)}
+.usa-lg-sep {height:1px; margin:5px 10px; background:var(--lg-line)}
+.usa-lg-menu-label {padding:8px 10px 3px; font-size:12px; font-weight:500; color:var(--lg-mute)}
+.usa-lg-menu {min-width:13rem}
+.usa-lg-menu-root {display:inline-block}
+.usa-lg-menu-btn {gap:6px}
+.usa-lg-menu-btn .usa-lg-select-chev {color:inherit; opacity:.6}
+
+/* ------------------------------------------------------------------ popover -------------------------------------- */
+.usa-lg-popover {display:inline-block}
+.usa-lg-popover[data-open] .usa-lg-pop-btn .usa-lg-letters > span {opacity:0; transform:translateY(-35%); filter:blur(3px)}
+.usa-lg-pop-pane {width:var(--lg-w, 18rem); max-width:calc(100vw - 16px); padding:14px; border-radius:24px}
+.usa-lg-pop-head {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+.usa-lg-pop-title {font-size:15px; font-weight:600}
+.usa-lg-pop-x {display:grid; place-items:center; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:none; color:var(--lg-mute); cursor:pointer; flex:none}
+.usa-lg-pop-x:hover, .usa-lg-pop-x[data-kind="solid"] {background:var(--lg-hover); color:var(--lg-ink)}
+.usa-lg-pop-body {display:grid; gap:4px; font-size:14px}
+.usa-lg-pop-body > :is(button, a) {display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px 12px; border:0; border-radius:14px; background:none; color:inherit;
+  text-align:left; text-decoration:none; cursor:pointer}
+.usa-lg-pop-body > :is(button, a):hover {background:var(--lg-hover)}
+.usa-lg-pop-body > p {margin:0 0 6px; color:var(--lg-mute)}
+
+/* ------------------------------------------------------------------ button group --------------------------------- */
+.usa-lg-group {--h:44px; --pad:4px; display:inline-flex; align-items:center; gap:2px; padding:var(--pad); border-radius:999px; --lg-t:var(--lg-tint, .62)}
+.usa-lg-group[data-size="sm"] {--h:36px}
+.usa-lg-group[data-size="lg"] {--h:52px}
+.usa-lg-group[data-vertical] {flex-direction:column; border-radius:calc(var(--h) / 2)}
+.usa-lg-group-btn {display:inline-flex; align-items:center; justify-content:center; gap:6px; height:calc(var(--h) - var(--pad) * 2); min-width:calc(var(--h) - var(--pad) * 2); padding:0 12px;
+  border:0; border-radius:999px; background:none; font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap; transition:background-color .15s, padding .32s var(--lg-spring)}
+.usa-lg-group-btn:hover {background:var(--lg-hover)}
+.usa-lg-group-btn:active {background:color-mix(in srgb, var(--lg-ink) 10%, transparent)}
+.usa-lg-group-btn:disabled {opacity:.4; cursor:not-allowed}
+.usa-lg-group-btn[data-destructive] {color:#e5484d}
+.usa-lg-group-btn[data-icon-only] {padding:0}
+.usa-lg-group-btn[data-icon-only] .usa-lg-group-text {display:inline-block; max-width:0; opacity:0; overflow:hidden; margin-left:-6px; transition:max-width .32s var(--lg-spring), opacity .22s, margin .32s var(--lg-spring)}
+.usa-lg-group:not([data-reveal]) .usa-lg-group-btn[data-icon-only] .usa-lg-group-text {display:none}
+.usa-lg-group[data-reveal] .usa-lg-group-btn[data-icon-only]:is(:hover, :focus-visible) {padding:0 12px}
+.usa-lg-group[data-reveal] .usa-lg-group-btn[data-icon-only]:is(:hover, :focus-visible) .usa-lg-group-text {max-width:9rem; opacity:1; margin-left:0}
+.usa-lg-group-sep {flex:none; width:1px; height:50%; margin:0 4px; background:var(--lg-line)}
+.usa-lg-group[data-vertical] .usa-lg-group-sep {width:60%; height:1px; margin:4px 0}
+
+/* ------------------------------------------------------------------ search --------------------------------------- */
+.usa-lg-search {position:relative; display:grid; gap:8px; width:var(--lg-w, 20rem); max-width:100%}
+.usa-lg-search-field {display:flex; align-items:center; gap:8px; height:46px; padding:0 8px 0 14px; border-radius:999px; --lg-t:var(--lg-tint, .9); cursor:text}
+.usa-lg-search[data-focus] .usa-lg-search-field {box-shadow:0 0 0 2px color-mix(in srgb, var(--lg-accent) 50%, transparent), 0 12px 30px -14px color-mix(in srgb, #0a1428 34%, transparent)}
+.usa-lg-search-icon {display:grid; color:var(--lg-mute)}
+.usa-lg-search-box {position:relative; display:grid; flex:1; min-width:0}
+.usa-lg-search-box > * {grid-area:1/1}
+.usa-lg-search-input {width:100%; min-width:0; padding:0; border:0; background:none; outline:none; font:inherit; font-size:15px; color:var(--lg-ink); -webkit-appearance:none; appearance:none}
+.usa-lg-search-input::-webkit-search-cancel-button {display:none}
+.usa-lg-search-input:focus-visible {outline:none}
+.usa-lg-search-ghost {font-size:15px; white-space:pre; overflow:hidden; pointer-events:none; align-self:center}
+.usa-lg-search-typed {color:transparent}
+.usa-lg-search-rest {color:var(--lg-mute); opacity:.6}
+.usa-lg-search-chip {height:26px; padding:0 10px; border:0; border-radius:999px; background:var(--lg-accent); color:#fff; font-size:12px; font-weight:600; cursor:pointer; flex:none}
+.usa-lg-search-chip[hidden] {display:none}
+.usa-lg-search-clear {display:grid; place-items:center; width:24px; height:24px; padding:0; border:0; border-radius:50%; background:var(--lg-hover); color:var(--lg-mute); cursor:pointer; flex:none;
+  opacity:0; scale:.4; pointer-events:none; transition:opacity .2s, scale .35s var(--lg-spring)}
+.usa-lg-search:is([data-filled], [data-only]) .usa-lg-search-clear {opacity:1; scale:1; pointer-events:auto}
+.usa-lg-search-drops {display:flex; flex-wrap:wrap; gap:6px; max-height:0; padding:0 6px; transition:max-height .35s var(--lg-soft)}
+.usa-lg-search[data-drops] .usa-lg-search-drops {max-height:80px}
+.usa-lg-search-drop {display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px; font-size:13px; cursor:pointer;
+  opacity:0; translate:0 -16px; scale:.3; pointer-events:none; --lg-t:var(--lg-tint, .7);
+  transition:opacity .25s calc(var(--i, 0) * 60ms), translate .5s var(--lg-spring) calc(var(--i, 0) * 60ms), scale .5s var(--lg-spring) calc(var(--i, 0) * 60ms)}
+.usa-lg-search[data-drops] .usa-lg-search-drop {opacity:1; translate:0; scale:1; pointer-events:auto}
+.usa-lg-search-drop[aria-pressed="true"] {background:var(--lg-accent); color:#fff}
+.usa-lg-search-results {position:absolute; left:0; right:0; top:52px; z-index:20; display:none; padding:6px; max-height:min(60vh, 22rem); --lg-tint:.86; --lg-blur:16px}
+.usa-lg-search[data-drops] .usa-lg-search-results {top:96px}
+.usa-lg-search[data-open] .usa-lg-search-results {display:block; animation:usa-lg-grow .42s var(--lg-spring)}
+@keyframes usa-lg-grow {from {clip-path:inset(0 0 100% 0 round 22px); opacity:.6; translate:0 -6px}}
+.usa-lg-search-results .usa-lg-item[aria-selected="true"] {background:var(--lg-hover)}
+.usa-lg-search-results .usa-lg-item {animation:usa-lg-in .3s var(--lg-soft) backwards; animation-delay:calc(var(--glass-i, 0) * 24ms)}
+@keyframes usa-lg-in {from {opacity:0; translate:0 -4px}}
+
+/* ------------------------------------------------------------------ input ---------------------------------------- */
+.usa-lg-input {--h:46px; position:relative; display:grid; gap:6px; width:100%}
+.usa-lg-input[data-size="sm"] {--h:38px}
+.usa-lg-input[data-size="lg"] {--h:54px}
+.usa-lg-input-row {display:flex; gap:8px; align-items:center}
+.usa-lg-input-field {position:relative; display:flex; align-items:center; flex:1; min-width:0; height:var(--h); padding:0 40px 0 18px; border-radius:999px; --lg-blur:12px; --lg-t:var(--lg-tint, .8)}
+.usa-lg-input-field:focus-within {box-shadow:0 0 0 2px color-mix(in srgb, var(--lg-accent) 50%, transparent), 0 12px 30px -14px color-mix(in srgb, #0a1428 34%, transparent)}
+.usa-lg-input-el {width:100%; min-width:0; padding:0; border:0; background:none; outline:none; font:inherit; font-size:15px; color:var(--lg-ink)}
+.usa-lg-input-el::placeholder {color:var(--lg-mute)}
+.usa-lg-input-el:focus-visible {outline:none}
+.usa-lg-input-el[aria-invalid="true"] {caret-color:#e5484d}
+.usa-lg-input-field:has([aria-invalid="true"]) {box-shadow:0 0 0 2px color-mix(in srgb, #e5484d 55%, transparent)}
+.usa-lg-input-clear {position:absolute; right:10px; top:50%; display:grid; place-items:center; width:22px; height:22px; margin-top:-11px; padding:0; border-radius:50%;
+  color:var(--lg-mute); cursor:pointer; opacity:0; scale:.3; pointer-events:none; transition:opacity .2s, scale .4s var(--lg-spring)}
+.usa-lg-input[data-filled] .usa-lg-input-clear {opacity:1; scale:1; pointer-events:auto}
+.usa-lg-input-btn {height:var(--h)}
+.usa-lg-input-msg {position:absolute; left:12px; top:calc(100% + 6px); z-index:5; padding:6px 12px; border-radius:999px; font-size:13px; color:#c4282d; --lg-tint:1.2; --lg-blur:10px;
+  opacity:0; translate:0 -6px; scale:.9; pointer-events:none; transform-origin:18px 0; transition:opacity .2s, translate .4s var(--lg-spring), scale .4s var(--lg-spring)}
+.usa-lg-input[data-msg] .usa-lg-input-msg {opacity:1; translate:0; scale:1}
+.usa-lg-input-msg:empty {display:none}
+
+/* ------------------------------------------------------------------ dialog --------------------------------------- */
+.usa-lg-dialog-root {display:inline-block}
+.usa-lg-dialog {position:fixed; inset:0; margin:auto; width:min(var(--lg-w, 28rem), calc(100vw - 32px)); height:fit-content; max-height:calc(100vh - 48px); padding:22px;
+  border:0; border-radius:30px; color:var(--lg-ink); overflow:auto; --lg-tint:.88; --lg-blur:18px}
+.usa-lg-dialog:not([open]) {display:none}
+.usa-lg-dialog::backdrop {background:color-mix(in srgb, #050608 30%, transparent); -webkit-backdrop-filter:blur(10.25px); backdrop-filter:blur(10.25px); animation:usa-lg-fade .3s var(--lg-soft)}
+.usa-lg-dialog-head {display:flex; align-items:center; justify-content:space-between; gap:12px}
+.usa-lg-dialog-title {margin:0; font-size:19px; font-weight:600; letter-spacing:-.015em}
+.usa-lg-dialog-text {margin:6px 0 0; font-size:14px; line-height:1.45; color:var(--lg-mute)}
+.usa-lg-dialog-body {display:grid; gap:10px; margin-top:16px; font-size:14px}
+.usa-lg-dialog-body :is(button[data-close], a[data-close]) {display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 18px; border:0; border-radius:999px;
+  background:var(--lg-hover); color:var(--lg-ink); font-weight:500; cursor:pointer; text-decoration:none}
+.usa-lg-dialog-body :is(button, a)[data-primary] {background:var(--lg-accent); color:#fff}
+.usa-lg-dialog-body :is(button, a)[data-destructive] {background:#e5484d; color:#fff}
+.usa-lg-dialog-body .usa-lg-actions, .usa-lg-dialog-body > [data-actions] {display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap}
+.usa-lg-dialog[data-variant="alert"] {text-align:center}
+.usa-lg-dialog[data-variant="alert"] .usa-lg-dialog-head {justify-content:center}
+.usa-lg-dialog[data-variant="alert"] :is(.usa-lg-actions, [data-actions]) {display:grid; grid-auto-flow:row; justify-content:stretch}
+.usa-lg-inline-card {display:inline-flex; align-items:center; gap:12px; padding:10px 18px 10px 10px; border-radius:22px; cursor:pointer; text-align:left}
+.usa-lg-inline-card .usa-lg-face {gap:12px; justify-content:flex-start}
+.usa-lg-inline-icon {display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--lg-accent); color:#fff; flex:none}
+.usa-lg-inline-text {display:grid; gap:2px}
+.usa-lg-inline-title {font-size:15px; font-weight:600}
+.usa-lg-inline-desc {font-size:13px; color:var(--lg-mute)}
+.usa-lg-dialog-root[data-open] .usa-lg-inline-card {opacity:0}
+
+/* ------------------------------------------------------------------ accordion ------------------------------------ */
+.usa-lg-acc {display:block; width:100%}
+.usa-lg-acc[data-variant="list"] {padding:4px; border-radius:24px; --lg-t:var(--lg-tint, .7)}
+.usa-lg-acc-item + .usa-lg-acc-item {border-top:1px solid var(--lg-line)}
+.usa-lg-acc-h {margin:0; font:inherit}
+.usa-lg-acc-head {display:flex; align-items:center; gap:10px; width:100%; padding:14px 16px; border:0; border-radius:18px; background:none; font-size:15px; font-weight:500; text-align:left; cursor:pointer}
+.usa-lg-acc-head:hover {background:var(--lg-hover)}
+.usa-lg-acc-chev {display:grid; margin-left:auto; color:var(--lg-mute); rotate:90deg; transition:rotate .45s var(--lg-spring)}
+.usa-lg-acc-head[aria-expanded="true"] .usa-lg-acc-chev {rotate:-90deg}
+.usa-lg-acc-title {flex:1}
+.usa-lg-acc-region {overflow:hidden}
+.usa-lg-acc-inner {padding:0 16px 16px; font-size:14px; line-height:1.5; color:var(--lg-mute)}
+.usa-lg-acc-inner > :first-child {margin-top:0}
+.usa-lg-acc-inner > :last-child {margin-bottom:0}
+.usa-lg-acc[data-variant="tiles"] {display:grid; gap:10px}
+.usa-lg-acc-tile {border-radius:18px; padding:2px; transition:scale .45s var(--lg-spring); --lg-t:var(--lg-tint, .7)}
+.usa-lg-acc-tile[data-open] {scale:1.015}
+.usa-lg-acc[data-variant="pills"] {display:grid; gap:10px; justify-items:start}
+.usa-lg-acc-pills {display:flex; flex-wrap:wrap; gap:8px}
+.usa-lg-acc-pill {display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 16px; border-radius:999px; font-size:14px; font-weight:500; cursor:pointer; transition:background-color .25s, color .25s, scale .45s var(--lg-spring)}
+.usa-lg-acc-pill[data-open] {background:var(--lg-accent); color:#fff; scale:1.04}
+.usa-lg-acc-stage {width:100%; max-width:400px; border-radius:24px; padding:16px 2px 2px; --lg-t:var(--lg-tint, .75)}
+.usa-lg-acc-stage:not([data-open]) {display:none}
+.usa-lg-acc-stage .usa-lg-acc-region {transform-origin:50% 0}
+
+/* ------------------------------------------------------------------ toaster -------------------------------------- */
+.usa-lg-toaster {position:fixed; z-index:2147482000; width:min(360px, calc(100vw - 32px)); pointer-events:none; outline:none}
+.usa-lg-toaster[data-position$="right"] {right:16px}
+.usa-lg-toaster[data-position$="left"] {left:16px}
+.usa-lg-toaster[data-position$="center"] {left:50%; translate:-50% 0}
+.usa-lg-toaster[data-position^="bottom"] {bottom:16px}
+.usa-lg-toaster[data-position^="top"] {top:16px}
+.usa-lg-toast-list {position:relative; margin:0; padding:0; list-style:none; height:var(--stack-h, 0px); transition:height .35s var(--lg-soft)}
+.usa-lg-toast {position:absolute; left:0; right:0; bottom:0; display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:10px; padding:12px 12px 12px 14px;
+  border-radius:20px; pointer-events:auto; touch-action:pan-y; --lg-tint:.9; --lg-blur:16px;
+  transform:translate(var(--dx, 0px), var(--y, 0px)) scale(var(--s, 1)); opacity:var(--o, 1); transform-origin:50% 100%;
+  transition:transform .5s var(--lg-spring), opacity .3s}
+.usa-lg-toaster[data-position^="top"] .usa-lg-toast {bottom:auto; top:0; transform-origin:50% 0}
+.usa-lg-toaster:not([data-expanded]) .usa-lg-toast {height:var(--fit, auto); overflow:hidden}
+.usa-lg-toast[data-behind] {pointer-events:none}
+.usa-lg-toast-icon {display:grid; place-items:center; width:22px; color:var(--lg-accent)}
+.usa-lg-toast[data-type="success"] .usa-lg-toast-icon {color:#1f9d55}
+.usa-lg-toast[data-type="warning"] .usa-lg-toast-icon {color:#d98a00}
+.usa-lg-toast[data-type="error"] .usa-lg-toast-icon {color:#e5484d}
+.usa-lg-toast[data-type="loading"] .usa-lg-toast-icon .usa-lg-spin {width:16px; height:16px; color:var(--lg-mute)}
+.usa-lg-toast-text {display:grid; gap:2px; min-width:0}
+.usa-lg-toast-title {font-size:14px; font-weight:600}
+.usa-lg-toast-desc {font-size:13px; color:var(--lg-mute)}
+.usa-lg-toast-action {height:28px; padding:0 12px; border:0; border-radius:999px; background:var(--lg-accent); color:#fff; font-size:13px; font-weight:500; cursor:pointer}
+.usa-lg-toast-x {display:grid; place-items:center; width:22px; height:22px; padding:0; border:0; border-radius:50%; background:var(--lg-hover); color:var(--lg-mute); cursor:pointer}
+.usa-lg-toast-ring {position:absolute; inset:-20px; border-radius:40px; border:1.5px solid color-mix(in srgb, var(--lg-accent) 40%, transparent); pointer-events:none}
+
+/* ------------------------------------------------------------------ date reel ------------------------------------ */
+.usa-lg-reel {display:inline-grid; gap:12px; padding:16px; border-radius:28px; min-width:17rem; --lg-t:var(--lg-tint, .8)}
+.usa-lg-reel-head {display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:0 4px}
+.usa-lg-reel-label {font-size:14px; font-weight:600}
+.usa-lg-reel-read {font-size:13px; color:var(--lg-mute); font-variant-numeric:tabular-nums}
+.usa-lg-reel-drums {position:relative; display:flex; justify-content:center; gap:2px; height:180px; perspective:520px;
+  -webkit-mask:linear-gradient(transparent, #000 26%, #000 74%, transparent); mask:linear-gradient(transparent, #000 26%, #000 74%, transparent)}
+.usa-lg-reel-lens {position:absolute; left:0; right:0; top:50%; height:36px; margin-top:-18px; border-radius:12px; pointer-events:none; z-index:0; --lg-tint:.55;
+  animation:usa-lg-breath 5.5s var(--lg-breath) infinite}
+.usa-lg-reel-drum {position:relative; z-index:1; flex:none; width:calc(var(--chars, 2) * .62em + 22px); height:100%; outline:none; cursor:grab; touch-action:none; transform-style:preserve-3d;
+  font-size:17px; border-radius:12px; user-select:none; -webkit-user-select:none}
+.usa-lg-reel-drum:active {cursor:grabbing}
+.usa-lg-reel-drum:focus-visible {outline:none; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--lg-accent) 55%, transparent)}
+.usa-lg-reel-rail {position:absolute; left:0; right:0; top:50%; height:0; transform-style:preserve-3d}
+.usa-lg-reel-row {position:absolute; left:0; right:0; top:-18px; height:36px; line-height:36px; text-align:center; font-variant-numeric:tabular-nums; color:var(--lg-mute);
+  backface-visibility:hidden; white-space:nowrap; will-change:transform}
+.usa-lg-reel-row[data-on] {color:var(--lg-ink); font-weight:600}
+.usa-lg-reel-row[hidden] {display:none}
+.usa-lg-reel-quick {display:flex; flex-wrap:wrap; gap:6px}
+.usa-lg-reel-pick {height:32px; padding:0 12px; border-radius:999px; font-size:13px; cursor:pointer; --lg-t:var(--lg-tint, .6)}
+
+/* ------------------------------------------------------------------ reduced motion ------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .usa-lg *, .usa-lg-pop, .usa-lg-pop *, .usa-lg-neck, .usa-lg-lean, .usa-lg-lean * {animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; transition-delay:0s !important}
+  .usa-lg-spin {animation:none; border-right-color:currentColor; opacity:.6}
+  .usa-lg-check path {stroke-dashoffset:0}
+}
+
+/* ------------------------------------------------------------------ liquid --------------------------------------- */
+/* Glass that melts: a surface traced from the smooth union of bodies (glass-liquid-33.ts). Its outline is a path, so
+   the glass under it is the page's own backdrop; the SVG over it draws the rim (and, over the page, the shadow). */
+.usa-lg-liquid {position:absolute; inset:auto; left:0; top:0; z-index:0; display:none; margin:0; padding:0; border:0; background:none;
+  overflow:visible; pointer-events:none; color:inherit}
+.usa-lg-liquid[data-on] {display:block}
+.usa-lg-liquid[data-place="fixed"] {position:fixed}
+.usa-lg-liquid-glass {position:absolute; inset:0; clip-path:path("M0 0Z")}
+.usa-lg-liquid-svg {position:absolute; left:0; top:0; overflow:visible}
+/* a panel whose glass is liquid while it opens and closes: the surface under it draws the glass */
+.usa-lg-pop[data-liquid] {background:transparent !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:none !important}
+.usa-lg-pop[data-liquid]::before, .usa-lg-pop[data-liquid]::after {opacity:0}
+/* a control that becomes its panel: its label goes as the glass leaves it */
+[data-lg-morph] > * {opacity:0; filter:blur(3px); transition:opacity .2s, filter .2s}
+/* action button: the droplet hangs on a neck of liquid, and melts in when pressed */
+.usa-lg-act[data-liquid] .usa-lg-act-bridge {display:none}
+.usa-lg-act[data-liquid] > :is(.usa-lg-act-btn, .usa-lg-act-drop) {z-index:1}
+.usa-lg-act[data-liquid][data-state="idle"] .usa-lg-act-drop {animation:none}
+/* text field: the clear button pinches off the field's end while there is text, and melts back as it goes */
+.usa-lg-input[data-liquid] .usa-lg-input-row {position:relative}
+.usa-lg-input[data-liquid] .usa-lg-input-row > * {z-index:1}
+.usa-lg-input[data-liquid] .usa-lg-input-field {transition:margin-right .55s var(--lg-spring), box-shadow .2s}
+.usa-lg-input[data-liquid][data-filled] .usa-lg-input-field {margin-right:34px}
+.usa-lg-input[data-liquid] .usa-lg-input-clear {right:6px; transition:right .55s var(--lg-spring), opacity .25s, scale .45s var(--lg-spring)}
+.usa-lg-input[data-liquid][data-filled] .usa-lg-input-clear {right:-32px}
+/* search: the layers bud off the field as drops */
+.usa-lg-search[data-liquid] > :is(.usa-lg-search-field, .usa-lg-search-drops) {position:relative; z-index:1}
