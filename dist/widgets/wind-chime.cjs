@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-D9QmeUkb.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-DnPNg0In.cjs');
 
 function defineWindChime(tag = 'usa-wind-chime') {
     const ctor = base.defineElement(tag, (Base) => class WindChime extends Base {

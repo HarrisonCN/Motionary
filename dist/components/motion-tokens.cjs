@@ -1,7 +1,7 @@
 'use strict';
 
 var components_tokens = require('./tokens.cjs');
-var era = require('../chunks/era-Blhe0LUY.cjs');
+var era = require('../chunks/era-CnNTaRcw.cjs');
 
 /**
  * Motion Tokens 2.0 (14.1) — the token set: durations, easing curves, springs, spatial distances and motion
@@ -25,11 +25,14 @@ const keys = Object.keys;
 /** `"{a.b}"` → `"a.b"` (or undefined). */
 const tokenRefPath = (v) => (typeof v === 'string' ? REF.exec(v.trim())?.[1] : undefined);
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_.]+/g, '-').toLowerCase();
-/** The default token set: the 4.2 scale + distances + semantics + a `compact` mode. */
-const MOTION_TOKENS_2 = {
-    duration: { ...components_tokens.MOTION_TOKENS.duration },
-    easing: { ...components_tokens.MOTION_TOKENS.easing },
-    spring: /*#__PURE__*/ Object.fromEntries(Object.entries(components_tokens.MOTION_TOKENS.spring).map(([k, v]) => [k, { ...v }])),
+/**
+ * The 17 token set (the 4.2 scale + distances + semantics + a `compact` mode), by name — the default through 17.x.
+ * Stays as it is through 18.x (`motionTokenSetForEra('17')`).
+ */
+const MOTION_TOKENS_2_17 = {
+    duration: { ...components_tokens.MOTION_TOKENS_17.duration },
+    easing: { ...components_tokens.MOTION_TOKENS_17.easing },
+    spring: /*#__PURE__*/ Object.fromEntries(Object.entries(components_tokens.MOTION_TOKENS_17.spring).map(([k, v]) => [k, { ...v }])),
     distance: { none: 0, xs: 4, sm: 8, md: 16, lg: 32, xl: 64 },
     semantic: {
         enter: { default: { duration: '{duration.normal}', easing: '{easing.decelerate}', distance: '{distance.md}' } },
@@ -43,8 +46,7 @@ const MOTION_TOKENS_2 = {
 };
 /**
  * 17.33: the 18 token set ("Life & breath") — the 18 scale, enter and transition on the exhale, emphasis on the
- * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set from 18.0; opt-in before
- * (`motionTokenSetForEra('18')`). `MOTION_TOKENS_2` stays the 17 set through 18.x.
+ * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set since 18.0 (`MOTION_TOKENS_2`).
  */
 const MOTION_TOKENS_2_18 = {
     duration: { ...components_tokens.MOTION_TOKENS_18.duration },
@@ -61,9 +63,9 @@ const MOTION_TOKENS_2_18 = {
         compact: { duration: { fast: 144, normal: 288, slow: 576, slower: 880, slowest: 1760 }, distance: { xs: 2, sm: 4, md: 8, lg: 16, xl: 32 } },
     },
 };
-/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
+/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2_17`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
 function motionTokenSetForEra(era$1) {
-    return cloneSet(era.parseMotionEra(era$1) === '18' ? MOTION_TOKENS_2_18 : MOTION_TOKENS_2);
+    return cloneSet(era.parseMotionEra(era$1) === '18' ? MOTION_TOKENS_2_18 : MOTION_TOKENS_2_17);
 }
 const cloneSem = (s) => Object.fromEntries(keys(s || {}).map((k) => [k, Object.fromEntries(keys(s[k] || {}).map((n) => [n, { ...s[k][n] }]))]));
 function cloneOv(o) {
@@ -91,6 +93,8 @@ function cloneSet(s) {
         out.modes = Object.fromEntries(keys(s.modes).map((m) => [m, cloneOv(s.modes[m])]));
     return out;
 }
+/** The default token set. Since 18.0 this is the 18 set (`MOTION_TOKENS_2_18`); the 17 set is `MOTION_TOKENS_2_17`. */
+const MOTION_TOKENS_2 = /*#__PURE__*/ cloneSet(MOTION_TOKENS_2_18);
 function mergeOv(t, p) {
     var _a;
     if (!isObj$1(p))
@@ -874,6 +878,7 @@ function motionTokensFromFigma(json, o = {}) {
 exports.validateDesignTokens = components_tokens.validateDesignTokens;
 exports.GENTLE_MOTION_MODE = GENTLE_MOTION_MODE;
 exports.MOTION_TOKENS_2 = MOTION_TOKENS_2;
+exports.MOTION_TOKENS_2_17 = MOTION_TOKENS_2_17;
 exports.MOTION_TOKENS_2_18 = MOTION_TOKENS_2_18;
 exports.MOTION_TOKENS_VERSION = MOTION_TOKENS_VERSION;
 exports.REDUCED_MOTION_MODE = REDUCED_MOTION_MODE;

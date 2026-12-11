@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-D9QmeUkb.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-DnPNg0In.cjs');
 
 const WORDS = { in: 'Breathe in', hold: 'Hold', out: 'Breathe out', rest: 'Rest', done: 'Done' };
 const PRESETS = [['box', 'Box 4·4·4·4'], ['478', '4·7·8'], ['calm', 'Calm 5.5']];

@@ -7,7 +7,7 @@ var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var input = require('../chunks/input-CrJUeUTh.cjs');
 var button = require('../chunks/button-kG77zm7m.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
-var breath = require('../chunks/breath-SXEE2Aa2.cjs');
+var breath = require('../chunks/breath-DqD1yOQB.cjs');
 
 function defineGlassInput(tag = 'usa-glass-input') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change

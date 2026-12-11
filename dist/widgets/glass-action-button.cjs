@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var actionButton = require('../chunks/action-button-1udXblzI.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
-var breath = require('../chunks/breath-SXEE2Aa2.cjs');
+var breath = require('../chunks/breath-DqD1yOQB.cjs');
 
 function defineGlassActionButton(tag = 'usa-glass-action-button') {
     const ctor = base.defineElement(tag, (Base) => class GlassActionButton extends Base {

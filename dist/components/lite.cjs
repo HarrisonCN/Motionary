@@ -1080,17 +1080,17 @@ function defineTypewriter(tag = 'usa-typewriter') {
 }
 
 /**
- * 17.33 (18.0 preparation, "Life & breath"): the motion era of a page.
+ * 17.33 (18.0 "Life & breath"): the motion era of a page.
  *
- * `<html data-mo-era="18">` previews the 18.0 defaults in 17.x (motion tokens, organic stagger, the shared breath);
- * `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0. Without the
- * attribute the page gets the package's own default: `'17'` in 17.x, `'18'` from 18.0.
+ * Since 18.0 a page gets the 18 defaults (motion tokens, organic stagger, idle loops on the page breath, the alive
+ * press); `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0, and
+ * `<html data-mo-era="18">` names the 18 era explicitly (in 17.33 to 17.34 it previewed 18.0).
  * Reading the attribute is all this module does: no `window` access at import, SSR-safe.
  */
 /** The attribute that sets the era (on `<html>`, or on any root passed to `motionEra()`). */
 const MOTION_ERA_ATTR = 'data-mo-era';
-/** The era a page gets without the attribute (17.x: `'17'`; 18.0 flips it to `'18'`). */
-const DEFAULT_MOTION_ERA = '17';
+/** The era a page gets without the attribute: `'18'` since 18.0 (it was `'17'` through 17.x). */
+const DEFAULT_MOTION_ERA = '18';
 /** `'17'` / `'18'` from a raw attribute value; anything else is the default era. */
 function parseMotionEra(v) {
     const s = String(v ?? '').trim();
@@ -1291,8 +1291,12 @@ function exportDesignTokens(tokens = getMotionTokens(), o = {}) {
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
-/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
-const MOTION_TOKENS = {
+/**
+ * The 17 scale (Material / Fluent-inspired), by name — the default through 17.x. Stays exactly as it is through 18.x, so
+ * `applyMotionTokens(MOTION_TOKENS_17)` (or `<html data-mo-era="17">`, with `setMotionEra('17')` for the CSS custom
+ * properties) keeps the 17 feel.
+ */
+const MOTION_TOKENS_17 = {
     duration: { instant: 0, fast: 150, normal: 300, slow: 600, slower: 900, slowest: 1400 },
     easing: {
         linear: 'linear',
@@ -1312,12 +1316,7 @@ const MOTION_TOKENS = {
     },
 };
 /**
- * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
- * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
- */
-const MOTION_TOKENS_17 = /*#__PURE__*/ clone(MOTION_TOKENS);
-/**
- * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default since 18.0 (`MOTION_TOKENS`).
  * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
  * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
  * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
@@ -1344,7 +1343,15 @@ const MOTION_TOKENS_18 = {
         alive: { stiffness: 140, damping: 18, mass: 1 },
     },
 };
-let active = /*#__PURE__*/ clone(MOTION_TOKENS);
+/**
+ * The default motion scale. Since 18.0 this is the 18 scale (`MOTION_TOKENS_18`, "Life & breath"); the 17 scale is
+ * `MOTION_TOKENS_17`. A page marked `<html data-mo-era="17">` gets the 17 scale from `motionToken()` and friends.
+ */
+const MOTION_TOKENS = /*#__PURE__*/ clone(MOTION_TOKENS_18);
+/** Tokens set with `applyMotionTokens()`; until then the page's era picks the scale (`<html data-mo-era>`). */
+let active = null;
+/** The scale in use now: the applied tokens, or the default scale of the page's era. */
+const current = () => active || (motionEra() === '17' ? MOTION_TOKENS_17 : MOTION_TOKENS);
 function clone(t) {
     return { duration: { ...t.duration }, easing: { ...t.easing }, spring: Object.fromEntries(Object.entries(t.spring).map(([k, v]) => [k, { ...v }])) };
 }
@@ -1359,7 +1366,7 @@ function mergeMotionTokens(partial, base = MOTION_TOKENS) {
 }
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_.]+/g, '-').toLowerCase();
 /** The custom-property map: `{ '--usa-duration-fast': '150ms', … }`. */
-function motionTokensToVars(tokens = active, prefix = '--usa') {
+function motionTokensToVars(tokens = current(), prefix = '--usa') {
     const vars = {};
     for (const [k, v] of Object.entries(tokens.duration))
         vars[`${prefix}-duration-${kebab(k)}`] = `${v}ms`;
@@ -1373,12 +1380,12 @@ function motionTokensToVars(tokens = active, prefix = '--usa') {
     return vars;
 }
 /** A stylesheet string: `:root { --usa-duration-fast: 150ms; … }`. */
-function motionTokensToCss(tokens = active, selector = ':root', prefix = '--usa') {
+function motionTokensToCss(tokens = current(), selector = ':root', prefix = '--usa') {
     const body = Object.entries(motionTokensToVars(tokens, prefix)).map(([k, v]) => `  ${k}: ${v};`).join('\n');
     return `${selector} {\n${body}\n}\n`;
 }
 /** W3C Design Tokens (DTCG) JSON: `{ motion: { duration: { fast: { $type: 'duration', $value: '150ms' } } } }`. */
-function motionTokensToJSON(tokens = active) {
+function motionTokensToJSON(tokens = current()) {
     const grp = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
     return {
         motion: {
@@ -1468,7 +1475,7 @@ function importMotionTokens(json, base = MOTION_TOKENS) {
 }
 /** The tokens currently applied (via `applyMotionTokens`), or the defaults. */
 function getMotionTokens() {
-    return clone(active);
+    return clone(current());
 }
 /**
  * Write tokens as CSS custom properties on `root` (default `<html>`) and make
@@ -1476,9 +1483,10 @@ function getMotionTokens() {
  */
 function applyMotionTokens(tokens = MOTION_TOKENS, root, prefix = '--usa') {
     const prev = active;
-    active = mergeMotionTokens(tokens, MOTION_TOKENS);
+    const next = mergeMotionTokens(tokens, MOTION_TOKENS);
+    active = next;
     const el = root || (typeof document !== 'undefined' ? document.documentElement : null);
-    const vars = motionTokensToVars(active, prefix);
+    const vars = motionTokensToVars(next, prefix);
     const old = {};
     if (el)
         for (const [k, v] of Object.entries(vars))
@@ -1491,7 +1499,7 @@ function applyMotionTokens(tokens = MOTION_TOKENS, root, prefix = '--usa') {
     };
 }
 function motionToken(group, name) {
-    const g = active[group];
+    const g = current()[group];
     return g[name] ?? MOTION_TOKENS[group][name];
 }
 /** `var(--usa-duration-fast, 150ms)` — a CSS reference with the current value as fallback. */
@@ -1509,14 +1517,14 @@ function resolveDurationToken(v, fallback) {
     if (typeof v === 'number')
         return v;
     if (typeof v === 'string')
-        return (active.duration[v] ?? parseDuration(v)) ?? fallback;
+        return (current().duration[v] ?? parseDuration(v)) ?? fallback;
     return fallback;
 }
 /** Resolve an easing that may be a token name (`'emphasized'`) or CSS. */
 function resolveEasingToken(v, fallback) {
     if (!v)
         return fallback;
-    return active.easing[v] ?? v;
+    return current().easing[v] ?? v;
 }
 /** The token scale of an era: `'17'` → `MOTION_TOKENS_17`, `'18'` → `MOTION_TOKENS_18` (a copy). */
 function motionEraTokens(era) {
@@ -6967,6 +6975,11 @@ function defineClick(tag = 'usa-click') {
     });
 }
 
+/** 18.0 press-feel: the `spring.alive` token (stiffness 140, damping 18, mass 1: about 3 % overshoot). */
+const SPRING_ALIVE = { stiffness: 140, damping: 18, mass: 1 };
+/** 18.0 press-feel: the anticipation before the release (a 1.5 % sink over 70 ms). */
+const PRESS_SINK = 'scale(0.985)';
+const PRESS_SINK_MS = 70;
 const BUTTON_DEFORMS = ['squash', 'wobble', 'gooey', 'dent'];
 let gooInjected = false;
 function injectGoo() {
@@ -7120,7 +7133,24 @@ function defineButton(tag = 'usa-button') {
             a?.cancel();
             if (!from)
                 return;
-            this._press = this.motion(t, [{ transform: from }, { transform: 'none' }], { ...springEasing(this.deforms().includes('squash') ? 'bouncy' : 'wobbly') });
+            if (motionEra() === '17') {
+                this._press = this.motion(t, [{ transform: from }, { transform: 'none' }], { ...springEasing(this.deforms().includes('squash') ? 'bouncy' : 'wobbly') });
+                return;
+            }
+            // 18.0 press-feel: a short sink before the release, then settle on spring.alive (about 3 % overshoot)
+            const sink = `${from} ${PRESS_SINK}`;
+            const dip = this.motion(t, [{ transform: from }, { transform: sink }], { duration: PRESS_SINK_MS, easing: 'ease-in', fill: 'forwards' });
+            this._press = dip;
+            const settle = () => {
+                if (this._press !== dip)
+                    return;
+                dip?.cancel();
+                this._press = this.motion(t, [{ transform: sink }, { transform: 'none' }], { ...springEasing(SPRING_ALIVE) });
+            };
+            if (dip?.finished)
+                dip.finished.then(settle, () => { });
+            else
+                settle();
         }
         wobble() {
             if (this.reduced)
@@ -12315,10 +12345,13 @@ exports.PACK_PRIMITIVES = PACK_PRIMITIVES;
 exports.PAGE_EFFECTS = PAGE_EFFECTS;
 exports.PARTICLE_PRESETS = PARTICLE_PRESETS;
 exports.POST_EFFECTS = POST_EFFECTS;
+exports.PRESS_SINK = PRESS_SINK;
+exports.PRESS_SINK_MS = PRESS_SINK_MS;
 exports.REVEAL_EFFECTS = REVEAL_EFFECTS;
 exports.SENSITIVITY_CSS = SENSITIVITY_CSS;
 exports.SHADERS = SHADERS;
 exports.SPINNER_VARIANTS = SPINNER_VARIANTS;
+exports.SPRING_ALIVE = SPRING_ALIVE;
 exports.SPRING_EFFECTS = SPRING_EFFECTS;
 exports.SPRING_PRESETS = SPRING_PRESETS;
 exports.STATIC_ALTERNATIVES = STATIC_ALTERNATIVES;

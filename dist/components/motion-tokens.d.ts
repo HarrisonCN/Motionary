@@ -1,9 +1,9 @@
 /**
- * 17.33 (18.0 preparation, "Life & breath"): the motion era of a page.
+ * 17.33 (18.0 "Life & breath"): the motion era of a page.
  *
- * `<html data-mo-era="18">` previews the 18.0 defaults in 17.x (motion tokens, organic stagger, the shared breath);
- * `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0. Without the
- * attribute the page gets the package's own default: `'17'` in 17.x, `'18'` from 18.0.
+ * Since 18.0 a page gets the 18 defaults (motion tokens, organic stagger, idle loops on the page breath, the alive
+ * press); `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0, and
+ * `<html data-mo-era="18">` names the 18 era explicitly (in 17.33 to 17.34 it previewed 18.0).
  * Reading the attribute is all this module does: no `window` access at import, SSR-safe.
  */
 type MotionEra = '17' | '18';
@@ -112,16 +112,20 @@ type MotionTokenInput = MotionTokenOverrides & {
 /** `"{a.b}"` → `"a.b"` (or undefined). */
 declare const tokenRefPath: (v: unknown) => string | undefined;
 declare const kebab: (s: string) => string;
-/** The default token set: the 4.2 scale + distances + semantics + a `compact` mode. */
-declare const MOTION_TOKENS_2: MotionTokenSet;
+/**
+ * The 17 token set (the 4.2 scale + distances + semantics + a `compact` mode), by name — the default through 17.x.
+ * Stays as it is through 18.x (`motionTokenSetForEra('17')`).
+ */
+declare const MOTION_TOKENS_2_17: MotionTokenSet;
 /**
  * 17.33: the 18 token set ("Life & breath") — the 18 scale, enter and transition on the exhale, emphasis on the
- * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set from 18.0; opt-in before
- * (`motionTokenSetForEra('18')`). `MOTION_TOKENS_2` stays the 17 set through 18.x.
+ * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set since 18.0 (`MOTION_TOKENS_2`).
  */
 declare const MOTION_TOKENS_2_18: MotionTokenSet;
-/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
+/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2_17`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
 declare function motionTokenSetForEra(era: MotionEra): MotionTokenSet;
+/** The default token set. Since 18.0 this is the 18 set (`MOTION_TOKENS_2_18`); the 17 set is `MOTION_TOKENS_2_17`. */
+declare const MOTION_TOKENS_2: MotionTokenSet;
 /** Merge a partial set (and modes) over `base` (default: the built-in set). Never mutates either. */
 declare function defineMotionTokens(partial?: MotionTokenInput, base?: MotionTokenSet): MotionTokenSet;
 /** The reduced-motion overrides derived from a set: no travel, durations ≤ 150 ms, no overshooting curves, critically damped springs. */
@@ -268,5 +272,5 @@ declare function motionTokensFromFigma(json: unknown, o?: {
     base?: MotionTokenSet;
 }): MotionTokenSet;
 
-export { GENTLE_MOTION_MODE, MOTION_TOKENS_2, MOTION_TOKENS_2_18, MOTION_TOKENS_VERSION, REDUCED_MOTION_MODE, SEMANTIC_KINDS, applyMotionTokenSet, defineMotionTokens, gentleMotionOverrides, isCssEasing, kebab, motionKeyframes, motionOptions, motionTokenSetForEra, motionTokenSetFromDTCG, motionTokenSetToCss, motionTokenSetToDTCG, motionTokenSetVars, motionTokensFromFigma, motionTokensToFigma, prefersReducedMotion, reducedMotionOverrides, resolveMotionToken, resolveSemantic, toSceneTokens, tokenRefPath, validateDesignTokens, validateMotionTokens, withMode, withSceneTokens };
+export { GENTLE_MOTION_MODE, MOTION_TOKENS_2, MOTION_TOKENS_2_17, MOTION_TOKENS_2_18, MOTION_TOKENS_VERSION, REDUCED_MOTION_MODE, SEMANTIC_KINDS, applyMotionTokenSet, defineMotionTokens, gentleMotionOverrides, isCssEasing, kebab, motionKeyframes, motionOptions, motionTokenSetForEra, motionTokenSetFromDTCG, motionTokenSetToCss, motionTokenSetToDTCG, motionTokenSetVars, motionTokensFromFigma, motionTokensToFigma, prefersReducedMotion, reducedMotionOverrides, resolveMotionToken, resolveSemantic, toSceneTokens, tokenRefPath, validateDesignTokens, validateMotionTokens, withMode, withSceneTokens };
 export type { CssOptions, DTCGOptions, FigmaAlias, FigmaExportOptions, FigmaResolvedType, FigmaValue, FigmaVariablesBody, MotionTokenInput, MotionTokenOverrides, MotionTokenSet, ResolvedMotion, SemanticKind, SemanticToken, SpringToken };

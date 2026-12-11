@@ -3,6 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var fx = require('../chunks/fx-B0fppgSy.cjs');
+var era = require('../chunks/era-CnNTaRcw.cjs');
 
 var css$6 = "usa-click{position:relative;display:inline-block;overflow:hidden;isolation:isolate;border-radius:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}usa-click[block]{display:block}usa-click .usa-click-wave{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;transform:scale(0);background:radial-gradient(circle,var(--usa-wave) 0 55%,color-mix(in srgb,var(--usa-wave) 40%,transparent) 70%,transparent 72%)}";
 
@@ -133,6 +134,11 @@ function defineClick(tag = 'usa-click') {
 
 var css$5 = "usa-button{position:relative;display:inline-block;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation;vertical-align:middle}usa-button[role=\"button\"]{cursor:pointer}usa-button .usa-button-face{position:relative;overflow:hidden;will-change:transform;transform-origin:50% 60%;white-space:nowrap}usa-button[deform~=\"gooey\"] .usa-button-face{overflow:visible}usa-button[deform~=\"dent\"] .usa-button-face::after{content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 0.2s ease;background:radial-gradient(circle at var(--usa-dent-x,50%) var(--usa-dent-y,50%),rgb(0 0 0 / 0.28),transparent 60%)}usa-button[deform~=\"dent\"][data-pressed] .usa-button-face::after{opacity:1}usa-button .usa-button-goo{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:url(#usa-goo)}usa-button .usa-button-goo i{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--usa-goo-bg);transform:translate(-50%,-50%) scale(0.4)}usa-button .usa-button-face[data-shape=\"circle\"],usa-button .usa-button-face[data-shape=\"icon\"]{padding-inline:0;aspect-ratio:1;border-radius:999px;display:inline-grid;place-items:center}usa-button .usa-button-face [data-label],usa-button .usa-button-face [data-icon]{transition:opacity 0.2s ease}usa-button .usa-button-face[data-shape=\"circle\"] [data-label],usa-button .usa-button-face[data-shape=\"icon\"] [data-label]{position:absolute;opacity:0;pointer-events:none}usa-button .usa-button-face[data-shape=\"circle\"] [data-icon]{opacity:0}usa-button .usa-button-status{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}usa-button .usa-button-status svg{grid-area:1 / 1;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}usa-button .usa-button-spin circle{stroke-dasharray:60 100;transform-origin:50% 50%;animation:usa-btn-spin 0.8s linear infinite}usa-button .usa-button-ok path,usa-button .usa-button-err path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 0.35s ease 0.1s}usa-button .usa-button-face[data-state=\"loading\"] .usa-button-spin,usa-button .usa-button-face[data-state=\"success\"] .usa-button-ok,usa-button .usa-button-face[data-state=\"error\"] .usa-button-err{opacity:1}usa-button .usa-button-face[data-state=\"success\"] .usa-button-ok path,usa-button .usa-button-face[data-state=\"error\"] .usa-button-err path{stroke-dashoffset:0}usa-button .usa-button-face:is([data-state=\"loading\"],[data-state=\"success\"],[data-state=\"error\"])>:not(.usa-button-status){opacity:0}usa-button .usa-button-face[data-state=\"success\"]{background:#16a34a;border-color:#16a34a;color:#fff}usa-button .usa-button-face[data-state=\"error\"]{background:#e5484d;border-color:#e5484d;color:#fff}usa-button .usa-button-face[data-state]{transition:background-color 0.25s ease,color 0.25s ease,border-radius 0.3s ease}@keyframes usa-btn-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){usa-button .usa-button-spin circle{animation-duration:2.4s}usa-button .usa-button-face,usa-button .usa-button-face *{transition:none !important}}";
 
+/** 18.0 press-feel: the `spring.alive` token (stiffness 140, damping 18, mass 1: about 3 % overshoot). */
+const SPRING_ALIVE = { stiffness: 140, damping: 18, mass: 1 };
+/** 18.0 press-feel: the anticipation before the release (a 1.5 % sink over 70 ms). */
+const PRESS_SINK = 'scale(0.985)';
+const PRESS_SINK_MS = 70;
 const BUTTON_DEFORMS = ['squash', 'wobble', 'gooey', 'dent'];
 let gooInjected = false;
 function injectGoo() {
@@ -286,7 +292,24 @@ function defineButton(tag = 'usa-button') {
             a?.cancel();
             if (!from)
                 return;
-            this._press = this.motion(t, [{ transform: from }, { transform: 'none' }], { ...spring.springEasing(this.deforms().includes('squash') ? 'bouncy' : 'wobbly') });
+            if (era.motionEra() === '17') {
+                this._press = this.motion(t, [{ transform: from }, { transform: 'none' }], { ...spring.springEasing(this.deforms().includes('squash') ? 'bouncy' : 'wobbly') });
+                return;
+            }
+            // 18.0 press-feel: a short sink before the release, then settle on spring.alive (about 3 % overshoot)
+            const sink = `${from} ${PRESS_SINK}`;
+            const dip = this.motion(t, [{ transform: from }, { transform: sink }], { duration: PRESS_SINK_MS, easing: 'ease-in', fill: 'forwards' });
+            this._press = dip;
+            const settle = () => {
+                if (this._press !== dip)
+                    return;
+                dip?.cancel();
+                this._press = this.motion(t, [{ transform: sink }, { transform: 'none' }], { ...spring.springEasing(SPRING_ALIVE) });
+            };
+            if (dip?.finished)
+                dip.finished.then(settle, () => { });
+            else
+                settle();
         }
         wobble() {
             if (this.reduced)
@@ -869,6 +892,9 @@ exports.haptic = fx.haptic;
 exports.BUTTON_DEFORMS = BUTTON_DEFORMS;
 exports.CLICK_EFFECTS = CLICK_EFFECTS;
 exports.MORPH_ICONS = MORPH_ICONS;
+exports.PRESS_SINK = PRESS_SINK;
+exports.PRESS_SINK_MS = PRESS_SINK_MS;
+exports.SPRING_ALIVE = SPRING_ALIVE;
 exports.defineButton = defineButton;
 exports.defineCheckbox = defineCheckbox;
 exports.defineClick = defineClick;

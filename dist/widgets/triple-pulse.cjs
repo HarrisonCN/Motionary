@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-oqdY0xpZ.cjs');
+var loaders = require('../chunks/loaders-ZhzG8T13.cjs');
 
 function defineTriplePulse(tag = 'usa-triple-pulse') {
     const ctor = base.defineElement(tag, Base => class TriplePulse extends Base {

@@ -205,8 +205,8 @@ interface StaggerOptions extends AnimateOptions {
     /**
      * 17.33 ("Life & breath"): vary each gap by up to ±`variance` (0–0.5) and each duration by up to ±`variance / 2`,
      * deterministically, so a row arrives like something alive rather than a metronome. Order never changes.
-     * Default 0 (the exact stagger) — or 0.12 when the page opts into the 18 era (`<html data-mo-era="18">`);
-     * 18.0 makes 0.12 the default, and `variance: 0` keeps the exact stagger.
+     * Default 0.12 since 18.0; 0 (the exact stagger) on a page pinned to the 17 era (`<html data-mo-era="17">`), and
+     * `variance: 0` keeps the exact stagger anywhere.
      * Applies to the children revealed together; children added later (`observeChildren`) keep the engine's stagger.
      */
     variance?: number;

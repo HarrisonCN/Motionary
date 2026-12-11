@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-oqdY0xpZ.cjs');
+var loaders = require('../chunks/loaders-ZhzG8T13.cjs');
 
 function defineSixDotOrbit(tag = 'usa-six-dot-orbit') {
     const ctor = base.defineElement(tag, Base => class SixDotOrbit extends Base {

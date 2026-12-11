@@ -1,6 +1,6 @@
 'use strict';
 
-var era = require('../chunks/era-Blhe0LUY.cjs');
+var era = require('../chunks/era-CnNTaRcw.cjs');
 
 /**
  * Motion design tokens 2.0 (10.6): the W3C Design Tokens Community Group
@@ -191,8 +191,12 @@ function exportDesignTokens(tokens = getMotionTokens(), o = {}) {
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
-/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
-const MOTION_TOKENS = {
+/**
+ * The 17 scale (Material / Fluent-inspired), by name — the default through 17.x. Stays exactly as it is through 18.x, so
+ * `applyMotionTokens(MOTION_TOKENS_17)` (or `<html data-mo-era="17">`, with `setMotionEra('17')` for the CSS custom
+ * properties) keeps the 17 feel.
+ */
+const MOTION_TOKENS_17 = {
     duration: { instant: 0, fast: 150, normal: 300, slow: 600, slower: 900, slowest: 1400 },
     easing: {
         linear: 'linear',
@@ -212,12 +216,7 @@ const MOTION_TOKENS = {
     },
 };
 /**
- * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
- * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
- */
-const MOTION_TOKENS_17 = /*#__PURE__*/ clone(MOTION_TOKENS);
-/**
- * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default since 18.0 (`MOTION_TOKENS`).
  * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
  * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
  * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
@@ -244,7 +243,15 @@ const MOTION_TOKENS_18 = {
         alive: { stiffness: 140, damping: 18, mass: 1 },
     },
 };
-let active = /*#__PURE__*/ clone(MOTION_TOKENS);
+/**
+ * The default motion scale. Since 18.0 this is the 18 scale (`MOTION_TOKENS_18`, "Life & breath"); the 17 scale is
+ * `MOTION_TOKENS_17`. A page marked `<html data-mo-era="17">` gets the 17 scale from `motionToken()` and friends.
+ */
+const MOTION_TOKENS = /*#__PURE__*/ clone(MOTION_TOKENS_18);
+/** Tokens set with `applyMotionTokens()`; until then the page's era picks the scale (`<html data-mo-era>`). */
+let active = null;
+/** The scale in use now: the applied tokens, or the default scale of the page's era. */
+const current = () => active || (era.motionEra() === '17' ? MOTION_TOKENS_17 : MOTION_TOKENS);
 function clone(t) {
     return { duration: { ...t.duration }, easing: { ...t.easing }, spring: Object.fromEntries(Object.entries(t.spring).map(([k, v]) => [k, { ...v }])) };
 }
@@ -259,7 +266,7 @@ function mergeMotionTokens(partial, base = MOTION_TOKENS) {
 }
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_.]+/g, '-').toLowerCase();
 /** The custom-property map: `{ '--usa-duration-fast': '150ms', … }`. */
-function motionTokensToVars(tokens = active, prefix = '--usa') {
+function motionTokensToVars(tokens = current(), prefix = '--usa') {
     const vars = {};
     for (const [k, v] of Object.entries(tokens.duration))
         vars[`${prefix}-duration-${kebab(k)}`] = `${v}ms`;
@@ -273,12 +280,12 @@ function motionTokensToVars(tokens = active, prefix = '--usa') {
     return vars;
 }
 /** A stylesheet string: `:root { --usa-duration-fast: 150ms; … }`. */
-function motionTokensToCss(tokens = active, selector = ':root', prefix = '--usa') {
+function motionTokensToCss(tokens = current(), selector = ':root', prefix = '--usa') {
     const body = Object.entries(motionTokensToVars(tokens, prefix)).map(([k, v]) => `  ${k}: ${v};`).join('\n');
     return `${selector} {\n${body}\n}\n`;
 }
 /** W3C Design Tokens (DTCG) JSON: `{ motion: { duration: { fast: { $type: 'duration', $value: '150ms' } } } }`. */
-function motionTokensToJSON(tokens = active) {
+function motionTokensToJSON(tokens = current()) {
     const grp = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
     return {
         motion: {
@@ -368,7 +375,7 @@ function importMotionTokens(json, base = MOTION_TOKENS) {
 }
 /** The tokens currently applied (via `applyMotionTokens`), or the defaults. */
 function getMotionTokens() {
-    return clone(active);
+    return clone(current());
 }
 /**
  * Write tokens as CSS custom properties on `root` (default `<html>`) and make
@@ -376,9 +383,10 @@ function getMotionTokens() {
  */
 function applyMotionTokens(tokens = MOTION_TOKENS, root, prefix = '--usa') {
     const prev = active;
-    active = mergeMotionTokens(tokens, MOTION_TOKENS);
+    const next = mergeMotionTokens(tokens, MOTION_TOKENS);
+    active = next;
     const el = root || (typeof document !== 'undefined' ? document.documentElement : null);
-    const vars = motionTokensToVars(active, prefix);
+    const vars = motionTokensToVars(next, prefix);
     const old = {};
     if (el)
         for (const [k, v] of Object.entries(vars))
@@ -391,7 +399,7 @@ function applyMotionTokens(tokens = MOTION_TOKENS, root, prefix = '--usa') {
     };
 }
 function motionToken(group, name) {
-    const g = active[group];
+    const g = current()[group];
     return g[name] ?? MOTION_TOKENS[group][name];
 }
 /** `var(--usa-duration-fast, 150ms)` — a CSS reference with the current value as fallback. */
@@ -409,14 +417,14 @@ function resolveDurationToken(v, fallback) {
     if (typeof v === 'number')
         return v;
     if (typeof v === 'string')
-        return (active.duration[v] ?? parseDuration(v)) ?? fallback;
+        return (current().duration[v] ?? parseDuration(v)) ?? fallback;
     return fallback;
 }
 /** Resolve an easing that may be a token name (`'emphasized'`) or CSS. */
 function resolveEasingToken(v, fallback) {
     if (!v)
         return fallback;
-    return active.easing[v] ?? v;
+    return current().easing[v] ?? v;
 }
 /** The token scale of an era: `'17'` → `MOTION_TOKENS_17`, `'18'` → `MOTION_TOKENS_18` (a copy). */
 function motionEraTokens(era$1) {

@@ -4,7 +4,7 @@ import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { d as parseOptions } from '../chunks/glass-kit-33-COicQgps.js';
 import { g as glassTabs } from '../chunks/tabs-Br8te935.js';
 import { B as injectLg, D as tuck, F as keptElements, I as ownClass, E as oneOf, R as glassIcon } from '../chunks/kit-CSMalWas.js';
-import { g as glassBreath } from '../chunks/breath-wy0zaqtJ.js';
+import { g as glassBreath } from '../chunks/breath-DfbWOi26.js';
 
 function defineGlassTabs(tag = 'usa-glass-tabs') {
     const ctor = defineElement(tag, (Base) => class GlassTabs extends Base {
