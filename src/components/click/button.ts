@@ -1,5 +1,12 @@
 import { defineElement, clamp, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
+import { motionEra } from '../core/era';
+
+/** 18.0 press-feel: the `spring.alive` token (stiffness 140, damping 18, mass 1: about 3 % overshoot). */
+export const SPRING_ALIVE = { stiffness: 140, damping: 18, mass: 1 } as const;
+/** 18.0 press-feel: the anticipation before the release (a 1.5 % sink over 70 ms). */
+export const PRESS_SINK = 'scale(0.985)';
+export const PRESS_SINK_MS = 70;
 import { shake, haptic } from './fx';
 import css from './button.css?raw';
 
@@ -182,7 +189,21 @@ export function defineButton(tag = 'usa-button'): CustomElementConstructor | und
           const from = (a?.effect as KeyframeEffect | null)?.getKeyframes?.().slice(-1)[0]?.transform as string | undefined;
           a?.cancel();
           if (!from) return;
-          this._press = this.motion(t, [{ transform: from }, { transform: 'none' }], { ...springEasing(this.deforms().includes('squash') ? 'bouncy' : 'wobbly') });
+          if (motionEra() === '17') {
+            this._press = this.motion(t, [{ transform: from }, { transform: 'none' }], { ...springEasing(this.deforms().includes('squash') ? 'bouncy' : 'wobbly') });
+            return;
+          }
+          // 18.0 press-feel: a short sink before the release, then settle on spring.alive (about 3 % overshoot)
+          const sink = `${from} ${PRESS_SINK}`;
+          const dip = this.motion(t, [{ transform: from }, { transform: sink }], { duration: PRESS_SINK_MS, easing: 'ease-in', fill: 'forwards' });
+          this._press = dip;
+          const settle = () => {
+            if (this._press !== dip) return;
+            dip?.cancel();
+            this._press = this.motion(t, [{ transform: sink }, { transform: 'none' }], { ...springEasing(SPRING_ALIVE) });
+          };
+          if (dip?.finished) dip.finished.then(settle, () => {});
+          else settle();
         }
 
         private wobble(): void {

@@ -345,14 +345,14 @@ import { defineGlassButton } from '../widgets/glass-button.js';
 import { defineGlassActionButton } from '../widgets/glass-action-button.js';
 import { defineGlassSweep } from '../widgets/glass-sweep.js';
 import { defineGlassTabs } from '../widgets/glass-tabs.js';
-import { g as glassBadge, d as defineGlassBadge } from '../chunks/glass-badge-Bf_24-iR.js';
+import { g as glassBadge, d as defineGlassBadge } from '../chunks/glass-badge-DQjuGp8s.js';
 import { defineGlassSlideConfirm } from '../widgets/glass-slide-confirm.js';
 import { defineGlassCard } from '../widgets/glass-card.js';
-import { g as glassRangeSlider, d as defineGlassSlider } from '../chunks/glass-slider-55IB644q.js';
-import { g as glassSwitch, d as defineGlassSwitch } from '../chunks/glass-switch-BIWLk0QQ.js';
-import { g as glassCheckbox, d as defineGlassCheckbox } from '../chunks/glass-checkbox-Di2--JnP.js';
+import { g as glassRangeSlider, d as defineGlassSlider } from '../chunks/glass-slider-BVKZyiS2.js';
+import { g as glassSwitch, d as defineGlassSwitch } from '../chunks/glass-switch-Czya5rxt.js';
+import { g as glassCheckbox, d as defineGlassCheckbox } from '../chunks/glass-checkbox-0UmjVm42.js';
 import { g as glassSelect, d as defineGlassSelect } from '../chunks/glass-select-CA0qUDCJ.js';
-import { g as glassButtonGroup, d as defineGlassButtonGroup } from '../chunks/glass-button-group-DlwcDkhG.js';
+import { g as glassButtonGroup, d as defineGlassButtonGroup } from '../chunks/glass-button-group-RYeyNW1M.js';
 import { defineGlassDropdown } from '../widgets/glass-dropdown.js';
 import { p as popoverClose, g as glassPopover, a as popoverTitle, b as popoverDescription, d as defineGlassPopover } from '../chunks/glass-popover-Bd560ocU.js';
 import { g as glassMenu, d as defineGlassMenu } from '../chunks/glass-menu-VJkegEIO.js';
@@ -604,7 +604,7 @@ export { c as cairn, a as coinRotation, b as coinSide, d as coverRadius, e as do
 export { b as bellBadge, a as bellSwing, c as clockTime, d as dropPull, e as dropsMerge, g as groupState, j as jellyLeash, f as jellyStretch, h as jellyTransform, m as markPoints, i as mergedRadius, p as parsePeaks, k as planeFlight, l as pluckBend, n as pressParent, s as stringFreq, o as stringPath, q as stringSwing, r as swell, t as swingPath, u as tickLift, w as wavePeaks, z as zoomText } from '../chunks/moments-kit-23-CmaAJsP0.js';
 export { P as PEEK_EDGES, a as PEEL_CORNERS, b as blinkGap, c as bubbleDrift, d as dropFall, j as jumpHeight, e as letterDelay, f as lidAt, l as lookAt, m as mochiCharge, g as mochiHop, n as nextLine, p as parseLines, h as peekEdge, i as peekTransform, k as peelCorner, o as peelDrag, q as peelShapes, s as squash, t as tossRest, r as tossStart, u as tossStep, v as twinShift, w as typedCount } from '../chunks/toy-kit-24-BkEyDllu.js';
 export { t as toyFace } from '../chunks/toy-face-C5stg9jO.js';
-export { S as SYNODIC, T as TEAS, a as angleFrom, b as breathDepthOf, c as chimeStep, d as clockAngles, p as clockPendulumAngle, e as crossedTubes, f as ecgAt, g as fishStep, h as flameLean, i as flickSpeed, j as guideAt, k as heartAlarm, l as heartBeatMs, m as lavaInit, n as lavaStep, o as leafDroop, q as lightOn, r as lightWords, s as linkQuietBreath, t as moonAge, u as moonLit, v as moonPhaseName, w as moonShadePath, x as nextMoon, y as pageBreath, z as parseBreathPattern, A as parseChimes, B as parseClockTime, C as parseLight, D as quietBreathAt, E as quietBreathMode, F as quietSeeded, G as rpmOf, H as sipWord, I as soilAfter, J as soilWord, K as spinDecay, L as steamLevel, M as steepShade, N as strikeCount, O as teaTemp, P as waxAfter } from '../chunks/quiet-kit-34-DHTQQ2pU.js';
+export { S as SYNODIC, T as TEAS, a as angleFrom, b as breathDepthOf, c as chimeStep, d as clockAngles, p as clockPendulumAngle, e as crossedTubes, f as ecgAt, g as fishStep, h as flameLean, i as flickSpeed, j as guideAt, k as heartAlarm, l as heartBeatMs, m as lavaInit, n as lavaStep, o as leafDroop, q as lightOn, r as lightWords, s as linkQuietBreath, t as moonAge, u as moonLit, v as moonPhaseName, w as moonShadePath, x as nextMoon, y as pageBreath, z as parseBreathPattern, A as parseChimes, B as parseClockTime, C as parseLight, D as quietBreathAt, E as quietBreathMode, F as quietSeeded, G as rpmOf, H as sipWord, I as soilAfter, J as soilWord, K as spinDecay, L as steamLevel, M as steepShade, N as strikeCount, O as teaTemp, P as waxAfter } from '../chunks/quiet-kit-34-Dqx6WcfA.js';
 import { t as tw, h, y as hugeicon, z as demoGrid, c as css, A as followGlass, B as injectLg } from '../chunks/kit-CSMalWas.js';
 import { g as glassActionButton } from '../chunks/action-button-BNd_7hhT.js';
 export { s as sweepFrom, a as sweepPage } from '../chunks/action-button-BNd_7hhT.js';
@@ -633,6 +633,7 @@ export { c as copyText, m as moveItem, n as numbers, r as rovingIndex, s as seed
 export { a as arcDash, c as cellMark, d as dayText, f as formatTime, b as frameValues, h as hour12, i as inkOn, l as luminance, p as parseDay, r as raceRanks, e as radialSpots, g as relativeChange, j as rowDiffers, s as signedNumbers, k as spreadLabels, m as stepTime, t as timeParts, w as weekStartOf } from '../chunks/kit-15-BPl3SCSQ.js';
 export { a as angleTo, c as changedSpan, b as clampTo, d as dayNumber, e as diffLines, f as flapSteps, g as funnelRows, h as ganttSpan, l as linePath, m as matchNames, i as mentionQuery, n as niceTicks, p as pressureAt, s as shuffleOrder, j as squarify, k as strokeWidth, t as tourPlace, w as waffleCells, o as wheelIndex, q as wheelTilt } from '../chunks/kit-13-LvwfP4d4.js';
 export { c as cleanColor, f as flip, m as measure, s as safeImageUrl, t as tween } from '../chunks/kit-BJWYhDYy.js';
+export { L as LOADER_BREATH, b as breathLap, a as breathShift, l as loaderFollowsBreath } from '../chunks/loaders-9mlFIJCY.js';
 export { v as viewportHeight, w as watchViewport } from '../chunks/viewport-CcxjOhV6.js';
 
 /** Collects what a demo makes, to start it once it is in the page and destroy it all at once. */

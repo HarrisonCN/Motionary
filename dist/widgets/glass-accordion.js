@@ -4,7 +4,7 @@ import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { g as glassButton } from '../chunks/button-CzOSZDDg.js';
 import { h, a as s, g as glassLayer, x as tempoOf, t as tw, C as lightGlass, b as getGlassEngine, B as injectLg, D as tuck, E as oneOf, F as keptElements, I as ownClass, z as demoGrid } from '../chunks/kit-CSMalWas.js';
 import { u as uid, w as writeOpen, a as animateIn, b as animateOut } from '../chunks/headless-BZK5s4aI.js';
-import { g as glassBreath } from '../chunks/breath-wy0zaqtJ.js';
+import { g as glassBreath } from '../chunks/breath-DfbWOi26.js';
 
 // GlassAccordion (glass-accordion.tsx) for plain DOM: a list of glass pills that each open into a
 // card (`pills`), or a block of glass tiles that part to let one open (`tiles`). The constants,

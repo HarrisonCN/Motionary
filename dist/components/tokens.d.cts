@@ -1,15 +1,15 @@
 /**
- * 17.33 (18.0 preparation, "Life & breath"): the motion era of a page.
+ * 17.33 (18.0 "Life & breath"): the motion era of a page.
  *
- * `<html data-mo-era="18">` previews the 18.0 defaults in 17.x (motion tokens, organic stagger, the shared breath);
- * `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0. Without the
- * attribute the page gets the package's own default: `'17'` in 17.x, `'18'` from 18.0.
+ * Since 18.0 a page gets the 18 defaults (motion tokens, organic stagger, idle loops on the page breath, the alive
+ * press); `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0, and
+ * `<html data-mo-era="18">` names the 18 era explicitly (in 17.33 to 17.34 it previewed 18.0).
  * Reading the attribute is all this module does: no `window` access at import, SSR-safe.
  */
 type MotionEra = '17' | '18';
 /** The attribute that sets the era (on `<html>`, or on any root passed to `motionEra()`). */
 declare const MOTION_ERA_ATTR = "data-mo-era";
-/** The era a page gets without the attribute (17.x: `'17'`; 18.0 flips it to `'18'`). */
+/** The era a page gets without the attribute: `'18'` since 18.0 (it was `'17'` through 17.x). */
 declare const DEFAULT_MOTION_ERA: MotionEra;
 /** `'17'` / `'18'` from a raw attribute value; anything else is the default era. */
 declare function parseMotionEra(v: unknown): MotionEra;
@@ -79,20 +79,24 @@ interface MotionTokens {
     /** Spring physics parameters. */
     spring: Record<string, SpringToken>;
 }
-/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
-declare const MOTION_TOKENS: MotionTokens;
 /**
- * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
- * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
+ * The 17 scale (Material / Fluent-inspired), by name — the default through 17.x. Stays exactly as it is through 18.x, so
+ * `applyMotionTokens(MOTION_TOKENS_17)` (or `<html data-mo-era="17">`, with `setMotionEra('17')` for the CSS custom
+ * properties) keeps the 17 feel.
  */
 declare const MOTION_TOKENS_17: MotionTokens;
 /**
- * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default since 18.0 (`MOTION_TOKENS`).
  * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
  * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
  * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
  */
 declare const MOTION_TOKENS_18: MotionTokens;
+/**
+ * The default motion scale. Since 18.0 this is the 18 scale (`MOTION_TOKENS_18`, "Life & breath"); the 17 scale is
+ * `MOTION_TOKENS_17`. A page marked `<html data-mo-era="17">` gets the 17 scale from `motionToken()` and friends.
+ */
+declare const MOTION_TOKENS: MotionTokens;
 type MotionTokenGroup = keyof MotionTokens;
 type DeepPartialTokens = {
     [K in keyof MotionTokens]?: Partial<MotionTokens[K]>;

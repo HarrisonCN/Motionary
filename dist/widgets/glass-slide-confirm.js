@@ -2,7 +2,7 @@ import { r as raf, b as caf, f as defineElement } from '../chunks/base-CyfWSCZg.
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { h, a as s, l as lerp, t as tw, b as getGlassEngine, d as surfaceColorOf, k as smooth, f as clamp, o as stepSpring, S as SPRINGS, j as drawAround, e as drawDom, m as mixRgb, B as injectLg, K as iconOf, D as tuck, J as keepText, E as oneOf, y as hugeicon, N as numIn, I as ownClass } from '../chunks/kit-CSMalWas.js';
-import { g as glassBreath } from '../chunks/breath-wy0zaqtJ.js';
+import { g as glassBreath } from '../chunks/breath-DfbWOi26.js';
 
 // GlassSlideToConfirm (glass-slide-to-confirm.tsx) for plain DOM: a slide-to-confirm track whose
 // thumb is a liquid glass lens. Drag the thumb to the end to run one deliberate action; let go

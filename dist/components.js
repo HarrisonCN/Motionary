@@ -15,7 +15,7 @@ export { SPRING_EFFECTS, defineDraggable, defineOverscroll, defineSpring, spring
 import { defineCardComponents } from './components/cards.js';
 export { CARD_EFFECTS, defineCard, defineCardStack, defineCarousel3d, defineStickyStack } from './components/cards.js';
 import { defineClickComponents } from './components/click.js';
-export { BUTTON_DEFORMS, CLICK_EFFECTS, MORPH_ICONS, defineButton, defineCheckbox, defineClick, defineDoubleTap, defineHold, defineIconMorph, defineLike, morphPath } from './components/click.js';
+export { BUTTON_DEFORMS, CLICK_EFFECTS, MORPH_ICONS, PRESS_SINK, PRESS_SINK_MS, SPRING_ALIVE, defineButton, defineCheckbox, defineClick, defineDoubleTap, defineHold, defineIconMorph, defineLike, morphPath } from './components/click.js';
 import { defineUiComponents } from './components/ui.js';
 export { defineAvatarStack, defineBadge, defineBottomSheet, defineDrawer, defineFab, defineNavbar, definePopover, definePullRefresh, defineSlider, defineTabs } from './components/ui.js';
 import { definePageComponents } from './components/page.js';
@@ -47,7 +47,7 @@ export { autoDegrade, loadCategoryStyles, loadedStyles, onDemandStyles } from '.
 export { BRIDGE_PROTOCOL_VERSION, applyNativeSettings, connectNativeShell, detectNativeHost, isTrustedMessage, parseNativeSettings, postToNative } from './components/bridge.js';
 export { C as COMPONENT_CATEGORIES } from './chunks/index-tags-CfIDDCLe.js';
 export { B as BUILTIN_EFFECTS } from './chunks/builtins-DS_t58ho.js';
-export { D as DEFAULT_MOTION_ERA, M as MOTION_ERA_ATTR, m as motionEra, p as parseMotionEra } from './chunks/era-CNFlirMw.js';
+export { D as DEFAULT_MOTION_ERA, M as MOTION_ERA_ATTR, m as motionEra, p as parseMotionEra } from './chunks/era-t_cTkT6d.js';
 export { EFFECT_KINDS, EFFECT_TRIGGERS, bindEffect, getEffect, hasEffect, listEffects, playEffect, registerEffect, registerEffects } from './chunks/registry-Cpusfm3q.js';
 export { J as JOINING_SCRIPT, g as graphemes, s as splitOrder, a as splitText, b as splitTimeline, w as splitWords } from './chunks/split-BuAVrwT-.js';
 export { M as MICRO_BEHAVIORS, a as MICRO_FEEDBACK, b as applyMicro, f as feedback, m as micro, c as microOf, d as microTransform, p as parseMicro, r as readFeel, e as readSpeed } from './chunks/micro-Cyx7zFOA.js';

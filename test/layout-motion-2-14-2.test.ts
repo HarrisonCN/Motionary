@@ -243,7 +243,7 @@ describe('14.2 flip(): FLIP with transforms', () => {
     const b = div(); b.className = 'it';
     setBox(a, 0, 0, 10, 10); setBox(b, 0, 20, 10, 10);
     const c = flip('.it', () => setBox(a, 0, 40, 10, 10), { duration: '{duration.fast}', autoplay: false });
-    expect(c.duration).toBe(150);
+    expect(c.duration).toBe(180);
     c.seek(0);
     expect(b.style.transform).toBe('');
     expect(a.style.transform).not.toBe('');

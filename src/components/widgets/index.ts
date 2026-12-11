@@ -919,6 +919,7 @@ export { stripClips, type CutStyle } from './cut-reveal';
 export { type BillingPeriod } from './pricing';
 export { revealPieces } from './text-reveal';
 export { badgeText } from './cart-badge';
+export { breathLap, breathShift, loaderFollowsBreath, LOADER_BREATH } from './loaders';
 export { splitChips } from './chip-input';
 export { parsePlans, type PlanOption } from './plan-picker';
 export { ALIGNMENTS, type Alignment } from './align-switch';

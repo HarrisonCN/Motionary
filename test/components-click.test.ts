@@ -86,7 +86,7 @@ describe('<usa-click>', () => {
 });
 
 describe('<usa-button> (button click deformation)', () => {
-  it('lists the deformations and squashes on press, springing back on release', () => {
+  it('lists the deformations and squashes on press, springing back on release', async () => {
     expect(BUTTON_DEFORMS).toEqual(['squash', 'wobble', 'gooey', 'dent']);
     const el = mount<any>('<usa-button deform="squash dent"><button>Go</button></usa-button>');
     const b = el.querySelector('button')!;
@@ -100,6 +100,11 @@ describe('<usa-button> (button click deformation)', () => {
     expect(String(press.keyframes[1].transform)).toContain('rotateY(7.00deg)');
     (press as any).effect.getKeyframes = () => press.keyframes;
     b.dispatchEvent(pointer('pointerup'));
+    // 18.0: a short sink first, then the release settles on the alive spring
+    const dip = anims[anims.length - 1];
+    expect(String(dip.keyframes[1].transform)).toContain('scale(0.985)');
+    dip.finish();
+    await tick();
     const back = anims[anims.length - 1];
     expect(back.keyframes[1]).toEqual({ transform: 'none' });
   });

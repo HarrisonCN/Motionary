@@ -1,17 +1,17 @@
 /**
- * 17.33 (18.0 preparation, "Life & breath"): the motion era of a page.
+ * 17.33 (18.0 "Life & breath"): the motion era of a page.
  *
- * `<html data-mo-era="18">` previews the 18.0 defaults in 17.x (motion tokens, organic stagger, the shared breath);
- * `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0. Without the
- * attribute the page gets the package's own default: `'17'` in 17.x, `'18'` from 18.0.
+ * Since 18.0 a page gets the 18 defaults (motion tokens, organic stagger, idle loops on the page breath, the alive
+ * press); `<html data-mo-era="17">` pins the 17.x defaults so a page keeps its feel after upgrading to 18.0, and
+ * `<html data-mo-era="18">` names the 18 era explicitly (in 17.33 to 17.34 it previewed 18.0).
  * Reading the attribute is all this module does: no `window` access at import, SSR-safe.
  */
 
 export type MotionEra = '17' | '18';
 /** The attribute that sets the era (on `<html>`, or on any root passed to `motionEra()`). */
 export const MOTION_ERA_ATTR = 'data-mo-era';
-/** The era a page gets without the attribute (17.x: `'17'`; 18.0 flips it to `'18'`). */
-export const DEFAULT_MOTION_ERA: MotionEra = '17';
+/** The era a page gets without the attribute: `'18'` since 18.0 (it was `'17'` through 17.x). */
+export const DEFAULT_MOTION_ERA: MotionEra = '18';
 
 /** `'17'` / `'18'` from a raw attribute value; anything else is the default era. */
 export function parseMotionEra(v: unknown): MotionEra {

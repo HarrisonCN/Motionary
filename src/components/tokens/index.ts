@@ -12,7 +12,7 @@
  * el.animate(frames, { duration: motionToken('duration', 'slow'), easing: motionToken('easing', 'emphasized') });
  * ```
  */
-import { MOTION_ERA_ATTR, parseMotionEra, type MotionEra } from '../core/era';
+import { MOTION_ERA_ATTR, parseMotionEra, motionEra, type MotionEra } from '../core/era';
 
 export interface SpringToken {
   stiffness: number;
@@ -29,8 +29,12 @@ export interface MotionTokens {
   spring: Record<string, SpringToken>;
 }
 
-/** The default motion scale (Material / Fluent-inspired). In 17.x this is the 17 scale (`MOTION_TOKENS_17`); 18.0 makes `MOTION_TOKENS_18` the default. */
-export const MOTION_TOKENS: MotionTokens = {
+/**
+ * The 17 scale (Material / Fluent-inspired), by name — the default through 17.x. Stays exactly as it is through 18.x, so
+ * `applyMotionTokens(MOTION_TOKENS_17)` (or `<html data-mo-era="17">`, with `setMotionEra('17')` for the CSS custom
+ * properties) keeps the 17 feel.
+ */
+export const MOTION_TOKENS_17: MotionTokens = {
   duration: { instant: 0, fast: 150, normal: 300, slow: 600, slower: 900, slowest: 1400 },
   easing: {
     linear: 'linear',
@@ -51,13 +55,7 @@ export const MOTION_TOKENS: MotionTokens = {
 };
 
 /**
- * 17.33: the 17 scale, by name. Stays exactly as it is through 18.x, so `applyMotionTokens(MOTION_TOKENS_17)` (or
- * `<html data-mo-era="17">` with `setMotionEra('17')`) keeps the old feel after 18.0 changes the defaults.
- */
-export const MOTION_TOKENS_17: MotionTokens = /*#__PURE__*/ clone(MOTION_TOKENS);
-
-/**
- * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default from 18.0, opt-in before.
+ * 17.33: the 18 scale ("Life & breath", docs/life-and-breath.md) — the default since 18.0 (`MOTION_TOKENS`).
  * Durations a little longer (the movement has time to settle), one page breath (`duration.breath`, 5.5 s),
  * `easing.standard` becomes the exhale (lets go fast, settles slowly), a soft sine `easing.inhale`, and
  * `spring.alive` (about 3 % overshoot — the emphasis spring in 18). Nothing is removed: every 17 name is still here.
@@ -85,10 +83,19 @@ export const MOTION_TOKENS_18: MotionTokens = {
   },
 };
 
+/**
+ * The default motion scale. Since 18.0 this is the 18 scale (`MOTION_TOKENS_18`, "Life & breath"); the 17 scale is
+ * `MOTION_TOKENS_17`. A page marked `<html data-mo-era="17">` gets the 17 scale from `motionToken()` and friends.
+ */
+export const MOTION_TOKENS: MotionTokens = /*#__PURE__*/ clone(MOTION_TOKENS_18);
+
 export type MotionTokenGroup = keyof MotionTokens;
 export type DeepPartialTokens = { [K in keyof MotionTokens]?: Partial<MotionTokens[K]> };
 
-let active: MotionTokens = /*#__PURE__*/ clone(MOTION_TOKENS);
+/** Tokens set with `applyMotionTokens()`; until then the page's era picks the scale (`<html data-mo-era>`). */
+let active: MotionTokens | null = null;
+/** The scale in use now: the applied tokens, or the default scale of the page's era. */
+const current = (): MotionTokens => active || (motionEra() === '17' ? MOTION_TOKENS_17 : MOTION_TOKENS);
 
 function clone(t: MotionTokens): MotionTokens {
   return { duration: { ...t.duration }, easing: { ...t.easing }, spring: Object.fromEntries(Object.entries(t.spring).map(([k, v]) => [k, { ...v }])) };
@@ -106,7 +113,7 @@ export function mergeMotionTokens(partial: DeepPartialTokens, base: MotionTokens
 const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_.]+/g, '-').toLowerCase();
 
 /** The custom-property map: `{ '--usa-duration-fast': '150ms', … }`. */
-export function motionTokensToVars(tokens: MotionTokens = active, prefix = '--usa'): Record<string, string> {
+export function motionTokensToVars(tokens: MotionTokens = current(), prefix = '--usa'): Record<string, string> {
   const vars: Record<string, string> = {};
   for (const [k, v] of Object.entries(tokens.duration)) vars[`${prefix}-duration-${kebab(k)}`] = `${v}ms`;
   for (const [k, v] of Object.entries(tokens.easing)) vars[`${prefix}-easing-${kebab(k)}`] = v;
@@ -119,13 +126,13 @@ export function motionTokensToVars(tokens: MotionTokens = active, prefix = '--us
 }
 
 /** A stylesheet string: `:root { --usa-duration-fast: 150ms; … }`. */
-export function motionTokensToCss(tokens: MotionTokens = active, selector = ':root', prefix = '--usa'): string {
+export function motionTokensToCss(tokens: MotionTokens = current(), selector = ':root', prefix = '--usa'): string {
   const body = Object.entries(motionTokensToVars(tokens, prefix)).map(([k, v]) => `  ${k}: ${v};`).join('\n');
   return `${selector} {\n${body}\n}\n`;
 }
 
 /** W3C Design Tokens (DTCG) JSON: `{ motion: { duration: { fast: { $type: 'duration', $value: '150ms' } } } }`. */
-export function motionTokensToJSON(tokens: MotionTokens = active): Record<string, unknown> {
+export function motionTokensToJSON(tokens: MotionTokens = current()): Record<string, unknown> {
   const grp = <T>(o: Record<string, T>, f: (v: T) => unknown) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
   return {
     motion: {
@@ -203,7 +210,7 @@ export function importMotionTokens(json: unknown, base: MotionTokens = MOTION_TO
 
 /** The tokens currently applied (via `applyMotionTokens`), or the defaults. */
 export function getMotionTokens(): MotionTokens {
-  return clone(active);
+  return clone(current());
 }
 
 /**
@@ -212,9 +219,10 @@ export function getMotionTokens(): MotionTokens {
  */
 export function applyMotionTokens(tokens: DeepPartialTokens | MotionTokens = MOTION_TOKENS, root?: HTMLElement, prefix = '--usa'): () => void {
   const prev = active;
-  active = mergeMotionTokens(tokens as DeepPartialTokens, MOTION_TOKENS);
+  const next = mergeMotionTokens(tokens as DeepPartialTokens, MOTION_TOKENS);
+  active = next;
   const el = root || (typeof document !== 'undefined' ? document.documentElement : null);
-  const vars = motionTokensToVars(active, prefix);
+  const vars = motionTokensToVars(next, prefix);
   const old: Record<string, string> = {};
   if (el) for (const [k, v] of Object.entries(vars)) ((old[k] = el.style.getPropertyValue(k)), el.style.setProperty(k, v));
   return () => {
@@ -228,7 +236,7 @@ export function motionToken(group: 'duration', name: string): number;
 export function motionToken(group: 'easing', name: string): string;
 export function motionToken(group: 'spring', name: string): SpringToken;
 export function motionToken(group: MotionTokenGroup, name: string): number | string | SpringToken | undefined {
-  const g = active[group] as Record<string, any>;
+  const g = current()[group] as Record<string, any>;
   return g[name] ?? (MOTION_TOKENS[group] as Record<string, any>)[name];
 }
 
@@ -246,14 +254,14 @@ export function motionVar(group: MotionTokenGroup, name: string, prop?: 'stiffne
 /** Resolve a duration that may be a token name (`'fast'`) or ms. */
 export function resolveDurationToken(v: number | string | undefined, fallback: number): number {
   if (typeof v === 'number') return v;
-  if (typeof v === 'string') return (active.duration[v] ?? parseDuration(v)) ?? fallback;
+  if (typeof v === 'string') return (current().duration[v] ?? parseDuration(v)) ?? fallback;
   return fallback;
 }
 
 /** Resolve an easing that may be a token name (`'emphasized'`) or CSS. */
 export function resolveEasingToken(v: string | undefined, fallback: string): string {
   if (!v) return fallback;
-  return active.easing[v] ?? v;
+  return current().easing[v] ?? v;
 }
 
 // 10.6: motion design tokens 2.0 — W3C Design Tokens (DTCG 2025.10) import / export

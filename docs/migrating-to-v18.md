@@ -9,17 +9,18 @@
 - **New defaults:** the 18 motion tokens, one shared page breath for the built-in idle loops, rest and sleep when the
   page is idle, a small organic variance in `staggerChildren()`, press anticipation, one element breathing at a time.
   Each one, with its switch: [deprecations-v18.md](./deprecations-v18.md).
-- **One switch for all of it:** `<html data-mo-era="17">` keeps the 17 feel on a page; `data-mo-era="18"` previews 18.0
-  on a page in 17.33.
+- **One switch for all of it:** `<html data-mo-era="17">` keeps the 17 feel on a page. Since 18.0 a page without the
+  attribute gets the 18 feel (in 17.33 to 17.34 `data-mo-era="18"` previewed it).
 
 ## Steps
 
 1. Upgrade to 17.33 or later and run `npx motionary doctor --v18`. It lists code that reads the default motion tokens,
    loaders without `duration` and `staggerChildren()` calls without `variance`.
-2. Preview: put `data-mo-era="18"` on `<html>` (or call `setMotionEra('18')` from `motionary/components/tokens`) on one
-   page and look at it. `motionary/runtime/breath` is available to try the page breath in your own loops.
+2. Preview (on 17.33 or 17.34): put `data-mo-era="18"` on `<html>` (or call `setMotionEra('18')` from
+   `motionary/components/tokens`) on one page and look at it. On 18.0 the page already looks like this. `motionary/runtime/breath` is available to try the page breath in your own loops.
 3. Decide per page:
-   - **Take 18:** nothing to do; remove `data-mo-era` before or after upgrading.
+   - **Take 18:** nothing to do; remove `data-mo-era` before or after upgrading (`data-mo-era="18"` can stay, it
+     only names the default).
    - **Keep 17 for now:** `npx motionary migrate --to 18` (dry run), then `npx motionary migrate --to 18 --write`. It
      adds `data-mo-era="17"` to `<html>` in `.html` pages (a `.bak` first) and lists the rest as manual items. For apps
      that render `<html>` in code (Next.js layouts, templates), add the attribute there, or call `setMotionEra('17')`

@@ -60,8 +60,8 @@ describe('9.8 native 2.0', () => {
     expect(nativeEasing('linear', 'react-native')).toBe('Easing.bezier(0, 0, 1, 1)');
     expect(entranceFrom('nope')).toEqual({ opacity: 0, x: 0, y: 0, scale: 1 });
     const t = nativeTokens();
-    expect(t.duration.normal).toBe(300);
-    expect(t.easing.standard).toEqual([0.2, 0, 0, 1]);
+    expect(t.duration.normal).toBe(360);
+    expect(t.easing.standard).toEqual([0.3, 0.2, 0.1, 1]);
     expect(t.spring.snappy.stiffness).toBe(300);
   });
   it('<usa-native-preview>: device frame, code tabs, replay staggered', () => {

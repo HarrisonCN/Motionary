@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { b as machineBell } from '../chunks/machine-audio-32-Dd91DaWf.js';
-import { Q as css, B as parseClockTime, R as qSvg, s as linkQuietBreath, p as pendulumAngle, d as clockAngles, N as strikeCount } from '../chunks/quiet-kit-34-DHTQQ2pU.js';
+import { Q as css, B as parseClockTime, R as qSvg, s as linkQuietBreath, p as pendulumAngle, d as clockAngles, N as strikeCount } from '../chunks/quiet-kit-34-Dqx6WcfA.js';
 
 const DAY = 86400000;
 const pad = (n) => String(n).padStart(2, '0');

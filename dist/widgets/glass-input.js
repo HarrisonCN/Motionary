@@ -5,7 +5,7 @@ import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { g as glassInput, a as glassInputError } from '../chunks/input-BkpBgXzp.js';
 import { g as glassButton } from '../chunks/button-CzOSZDDg.js';
 import { B as injectLg, E as oneOf, I as ownClass, R as glassIcon, h, N as numIn, t as tw, A as followGlass } from '../chunks/kit-CSMalWas.js';
-import { g as glassBreath } from '../chunks/breath-wy0zaqtJ.js';
+import { g as glassBreath } from '../chunks/breath-DfbWOi26.js';
 
 function defineGlassInput(tag = 'usa-glass-input') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change

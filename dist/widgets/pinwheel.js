@@ -2,7 +2,7 @@ import { f as defineElement, b as caf, r as raf } from '../chunks/base-CyfWSCZg.
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { Q as css, R as qSvg, s as linkQuietBreath, G as rpmOf, a as angleFrom, i as flickSpeed, K as spinDecay } from '../chunks/quiet-kit-34-DHTQQ2pU.js';
+import { Q as css, R as qSvg, s as linkQuietBreath, G as rpmOf, a as angleFrom, i as flickSpeed, K as spinDecay } from '../chunks/quiet-kit-34-Dqx6WcfA.js';
 
 const COLOURS = ['#ff6b5b', '#ffc93c', '#4cb8ff', '#6ad48a', '#c18bff', '#ff8fc1', '#ffa45b', '#5de0c8'];
 function definePinwheel(tag = 'usa-pinwheel') {

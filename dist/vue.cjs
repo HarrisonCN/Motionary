@@ -1,7 +1,7 @@
 'use strict';
 
 var core = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
+var stagger = require('./chunks/stagger-BM1yr367.cjs');
 
 /**
  * motionary - Vue 3 Integration

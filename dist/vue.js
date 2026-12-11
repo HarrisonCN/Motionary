@@ -1,5 +1,5 @@
 import { c as createScrollAnimate } from './chunks/core-C7MOcLav.js';
-import { s as staggerChildren } from './chunks/stagger-CtW695AC.js';
+import { s as staggerChildren } from './chunks/stagger-BDiaAyss.js';
 
 /**
  * motionary - Vue 3 Integration

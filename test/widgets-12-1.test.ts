@@ -14,8 +14,8 @@ const CORE = Object.keys(PRESETS);
 describe('12.1 exporter: pure mapping', () => {
   it('reads tokens and parses transforms', () => {
     const t = readTokens(tokens);
-    expect(t.durations.normal).toBe(300);
-    expect(t.easings.standard).toBe('cubic-bezier(0.2, 0, 0, 1)');
+    expect(t.durations.normal).toBe(360);
+    expect(t.easings.standard).toBe('cubic-bezier(0.3, 0.2, 0.1, 1)');
     expect(parseTransform('translateY(40px) scale(0.8)')).toEqual([{ fn: 'translateY', args: ['40px'] }, { fn: 'scale', args: ['0.8'] }]);
   });
   it('maps frames to ArkUI attributes and reports what it cannot map', () => {
@@ -54,7 +54,7 @@ describe('12.1 exporter: pure mapping', () => {
   it('rpx conversion, duration / easing choice, unknown names', () => {
     const w = toWxss(PRESETS, tokens, { presets: ['fade-in-up'], rpx: true, duration: 'slow', easing: 'emphasized' });
     expect(w).toContain('translateY(80rpx)');
-    expect(w).toContain('var(--usa-duration-slow, 600ms) var(--usa-easing-emphasized, cubic-bezier(0.22, 1, 0.36, 1))');
+    expect(w).toContain('var(--usa-duration-slow, 720ms) var(--usa-easing-emphasized, cubic-bezier(0.22, 1, 0.36, 1))');
     expect(() => exportMotion('flash', PRESETS, tokens)).toThrow(/unknown export target/);
     expect(() => exportMotion('css', PRESETS, tokens, { presets: ['nope'] })).toThrow(/unknown preset/);
   });

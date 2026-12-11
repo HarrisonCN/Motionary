@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, m as mountLoader } from '../chunks/loaders-C-puqM0l.js';
+import { c as css, m as mountLoader } from '../chunks/loaders-9mlFIJCY.js';
 
 function defineBreathOrb(tag = 'usa-breath-orb') {
     const ctor = defineElement(tag, Base => class BreathOrb extends Base {

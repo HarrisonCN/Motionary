@@ -88,7 +88,7 @@ describe('13.9 scene v2: validateSceneV2 never throws', () => {
     expect(S.validateSceneV2(d)).toEqual([]);
     const r = S.resolveSceneTokens(d);
     expect(r.layers[0].keyframes![0].easing).toBe('cubic-bezier(0.3, 0, 0, 1)');
-    expect(r.layers.at(-1)!.component!.props).toEqual({ delay: 150, duration: 720, easing: expect.stringMatching(/cubic-bezier/) });
+    expect(r.layers.at(-1)!.component!.props).toEqual({ delay: 180, duration: 720, easing: expect.stringMatching(/cubic-bezier/) });
   });
   it('detectMotionFormat', () => {
     expect(S.detectMotionFormat(fx('timeline-basic.json'))).toBe('motionary-timeline@1');
@@ -168,7 +168,7 @@ describe('13.9 migrate: reports, options, failures', () => {
     const doc = fx('timeline-basic.json');
     const r = S.migrateToSceneV2(doc, { tokenize: true });
     expect(r.ok).toBe(true);
-    const layer = S.sceneV2ComponentLayer('c', 'usa-fade-up', { duration: 300, delay: 150, easing: 'linear', distance: 24 }, { tokenize: true, target: '.c' });
+    const layer = S.sceneV2ComponentLayer('c', 'usa-fade-up', { duration: 360, delay: 180, easing: 'linear', distance: 24 }, { tokenize: true, target: '.c' });
     expect(layer.component!.props).toEqual({ duration: '{duration.normal}', delay: '{duration.fast}', easing: expect.stringMatching(/^\{easing\.|^linear$/), distance: 24 });
     expect(S.validateSceneV2({ ...r.doc!, layers: [...r.doc!.layers, layer] })).toEqual([]);
   });

@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var core$1 = require('./chunks/core-y-P3IM7G.cjs');
-var stagger = require('./chunks/stagger-DWg0CTfM.cjs');
+var stagger = require('./chunks/stagger-BM1yr367.cjs');
 var core = require('./chunks/core-DzmHwVvE.cjs');
 var presets = require('./chunks/presets-DxTE78sH.cjs');
 

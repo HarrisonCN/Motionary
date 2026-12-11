@@ -408,6 +408,7 @@ describe('17.34 quiet room', () => {
 
   it('links every widget to the page breath: its own lap on a 17 page, the 18 breath, the shared one, still when reduced', async () => {
     installComponentMocks({ reducedMotion: false });
+    html.setAttribute('data-mo-era', '17'); // 18.0: a page without the attribute is in the 18 era
     const el = mount<any>('<mo-candle></mo-candle>');
     const own = mount<any>('<mo-tea-cup breath="own"></mo-tea-cup>');
     const root = el.querySelector('.usa-quiet') as HTMLElement;
@@ -430,7 +431,7 @@ describe('17.34 quiet room', () => {
     expect(ownRoot.dataset.breath).toBe('own');
     // sync: false hands them back their own laps once the page goes back to 17
     b.configure({ sync: false });
-    html.removeAttribute('data-mo-era');
+    html.setAttribute('data-mo-era', '17');
     await flush();
     expect(root.dataset.breath).toBe('own');
     // a widget that mounts with `breath="page"` takes the 18 breath on a 17 page

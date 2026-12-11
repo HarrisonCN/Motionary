@@ -4,7 +4,7 @@
  * Semantic tokens reference primitives with the DTCG alias syntax (`"{duration.normal}"`), the same syntax
  * Motion Engine v2 and Scene Format v2 accept since 13.9 / 14.0.
  */
-import { MOTION_TOKENS, MOTION_TOKENS_18, applyMotionTokens, parseDuration, parseEasing, parseMotionEra, type MotionEra } from './index';
+import { MOTION_TOKENS_17, MOTION_TOKENS_18, applyMotionTokens, parseDuration, parseEasing, parseMotionEra, type MotionEra } from './index';
 import type { SpringToken } from './index';
 import { resolveTokenAliases, validateDesignTokens } from './dtcg';
 
@@ -72,11 +72,14 @@ const keys = Object.keys;
 export const tokenRefPath = (v: unknown): string | undefined => (typeof v === 'string' ? REF.exec(v.trim())?.[1] : undefined);
 export const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_.]+/g, '-').toLowerCase();
 
-/** The default token set: the 4.2 scale + distances + semantics + a `compact` mode. */
-export const MOTION_TOKENS_2: MotionTokenSet = {
-  duration: { ...MOTION_TOKENS.duration },
-  easing: { ...MOTION_TOKENS.easing },
-  spring: /*#__PURE__*/ Object.fromEntries(Object.entries(MOTION_TOKENS.spring).map(([k, v]) => [k, { ...v }])),
+/**
+ * The 17 token set (the 4.2 scale + distances + semantics + a `compact` mode), by name — the default through 17.x.
+ * Stays as it is through 18.x (`motionTokenSetForEra('17')`).
+ */
+export const MOTION_TOKENS_2_17: MotionTokenSet = {
+  duration: { ...MOTION_TOKENS_17.duration },
+  easing: { ...MOTION_TOKENS_17.easing },
+  spring: /*#__PURE__*/ Object.fromEntries(Object.entries(MOTION_TOKENS_17.spring).map(([k, v]) => [k, { ...v }])),
   distance: { none: 0, xs: 4, sm: 8, md: 16, lg: 32, xl: 64 },
   semantic: {
     enter: { default: { duration: '{duration.normal}', easing: '{easing.decelerate}', distance: '{distance.md}' } },
@@ -91,8 +94,7 @@ export const MOTION_TOKENS_2: MotionTokenSet = {
 
 /**
  * 17.33: the 18 token set ("Life & breath") — the 18 scale, enter and transition on the exhale, emphasis on the
- * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set from 18.0; opt-in before
- * (`motionTokenSetForEra('18')`). `MOTION_TOKENS_2` stays the 17 set through 18.x.
+ * `alive` spring (about 3 % overshoot instead of `bouncy`). The default set since 18.0 (`MOTION_TOKENS_2`).
  */
 export const MOTION_TOKENS_2_18: MotionTokenSet = {
   duration: { ...MOTION_TOKENS_18.duration },
@@ -110,9 +112,9 @@ export const MOTION_TOKENS_2_18: MotionTokenSet = {
   },
 };
 
-/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
+/** 17.33: the token set of a motion era — `'17'` → `MOTION_TOKENS_2_17`, `'18'` → `MOTION_TOKENS_2_18` (a copy). */
 export function motionTokenSetForEra(era: MotionEra): MotionTokenSet {
-  return cloneSet(parseMotionEra(era) === '18' ? MOTION_TOKENS_2_18 : MOTION_TOKENS_2);
+  return cloneSet(parseMotionEra(era) === '18' ? MOTION_TOKENS_2_18 : MOTION_TOKENS_2_17);
 }
 
 const cloneSem = (s: any) => Object.fromEntries(keys(s || {}).map((k) => [k, Object.fromEntries(keys(s[k] || {}).map((n) => [n, { ...s[k][n] }]))]));
@@ -131,6 +133,10 @@ function cloneSet(s: MotionTokenSet): MotionTokenSet {
   if (s.modes) out.modes = Object.fromEntries(keys(s.modes).map((m) => [m, cloneOv(s.modes![m])]));
   return out;
 }
+
+/** The default token set. Since 18.0 this is the 18 set (`MOTION_TOKENS_2_18`); the 17 set is `MOTION_TOKENS_2_17`. */
+export const MOTION_TOKENS_2: MotionTokenSet = /*#__PURE__*/ cloneSet(MOTION_TOKENS_2_18);
+
 function mergeOv(t: any, p: any): void {
   if (!isObj(p)) return;
   for (const g of ['duration', 'easing', 'distance']) if (isObj(p[g])) Object.assign((t[g] ||= {}), p[g]);

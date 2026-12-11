@@ -33,6 +33,15 @@ interface UsaClickElement extends UsaElement {
 }
 declare function defineClick(tag?: string): CustomElementConstructor | undefined;
 
+/** 18.0 press-feel: the `spring.alive` token (stiffness 140, damping 18, mass 1: about 3 % overshoot). */
+declare const SPRING_ALIVE: {
+    readonly stiffness: 140;
+    readonly damping: 18;
+    readonly mass: 1;
+};
+/** 18.0 press-feel: the anticipation before the release (a 1.5 % sink over 70 ms). */
+declare const PRESS_SINK = "scale(0.985)";
+declare const PRESS_SINK_MS = 70;
 declare const BUTTON_DEFORMS: readonly ["squash", "wobble", "gooey", "dent"];
 type ButtonDeform = (typeof BUTTON_DEFORMS)[number];
 type ButtonShape = 'pill' | 'circle' | 'icon';
@@ -214,5 +223,5 @@ declare global {
     }
 }
 
-export { BUTTON_DEFORMS, CLICK_EFFECTS, MORPH_ICONS, defineButton, defineCheckbox, defineClick, defineClickComponents, defineDoubleTap, defineHold, defineIconMorph, defineLike, haptic, morphPath };
+export { BUTTON_DEFORMS, CLICK_EFFECTS, MORPH_ICONS, PRESS_SINK, PRESS_SINK_MS, SPRING_ALIVE, defineButton, defineCheckbox, defineClick, defineClickComponents, defineDoubleTap, defineHold, defineIconMorph, defineLike, haptic, morphPath };
 export type { BurstOptions, ButtonDeform, ButtonShape, ButtonState, ClickEffect, ConfettiOptions, UsaButtonElement, UsaCheckboxElement, UsaClickElement, UsaDoubleTapElement, UsaHoldElement, UsaIconMorphElement, UsaLikeElement };

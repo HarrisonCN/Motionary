@@ -19,12 +19,12 @@ test.describe('14.1 Motion Tokens 2.0', () => {
       document.getElementById('stage').innerHTML = '<div id="probe"></div>';
     });
     const base = await read();
-    expect(base.d).toBe('300ms');
+    expect(base.d).toBe('360ms'); // the 18 scale since 18.0
     expect(base.dist).toBe('16px');
-    expect(base.fast).toBe('300ms');
+    expect(base.fast).toBe('360ms');
     await page.evaluate(() => document.documentElement.setAttribute('data-usa-motion-mode', 'compact'));
     expect((await read()).dist).toBe('8px');
-    expect((await read()).fast).toBe('240ms');
+    expect((await read()).fast).toBe('288ms');
     await page.evaluate(() => document.documentElement.removeAttribute('data-usa-motion-mode'));
     await page.emulateMedia({ reducedMotion: 'reduce' });
     expect((await read()).dist).toBe('0px');
@@ -46,7 +46,7 @@ test.describe('14.1 Motion Tokens 2.0', () => {
       out.undone = M.animate(() => {}, { duration: '{duration.normal}', autoplay: false }).duration;
       return out;
     });
-    expect(r).toEqual({ applied: 420, var: '16px', undone: 300 });
+    expect(r).toEqual({ applied: 420, var: '16px', undone: 360 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const auto = await page.evaluate(async () => {
       const T = await import('motionary/tokens');

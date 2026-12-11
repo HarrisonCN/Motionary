@@ -1,6 +1,6 @@
 import { b as resolveTargets, h as hasDOM, s as supportsObserver, g as getScrollProgress, d as prefersReducedMotion, c as createScrollAnimate } from './chunks/core-C7MOcLav.js';
 export { e as supportsScrollTimeline } from './chunks/core-C7MOcLav.js';
-export { s as staggerChildren } from './chunks/stagger-CtW695AC.js';
+export { s as staggerChildren } from './chunks/stagger-BDiaAyss.js';
 export { T as TIMELINE_PRESETS, r as resolvePosition, s as supportsNativeScrub, t as timeline } from './chunks/core-Dcyu5ESI.js';
 export { E as EASING_MAP, P as PRESETS, c as registerPresets, a as resolveEasing, r as resolvePreset, b as reversePreset } from './chunks/presets-mzO79IaH.js';
 
