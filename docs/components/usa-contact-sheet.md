@@ -8,7 +8,7 @@ A photographer's contact sheet: film strips with sprocket holes and frame number
 
 - **Category:** ui · **since** 17.28
 - **Import:** `import { defineContactSheet } from 'motionary/components/widgets'` then `defineContactSheet();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `frames`, `per-strip`, `start`, `loupe-size`, `zoom`, `label`, `frame-label`, `picked-label`, `rejected-label`
 - **Events:** `usa:change`, `usa:open`
 - **Slots:** —

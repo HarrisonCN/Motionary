@@ -8,7 +8,7 @@ A button with a row of dominoes: press it and they knock each other down along t
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineDominoRow } from 'motionary/components/widgets'` then `defineDominoRow();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pressed`, `count`, `label`, `done-label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:complete`, `usa:change`
 - **Slots:** —

@@ -15,9 +15,10 @@
 
 | 版本 | 状态 | 内容 |
 | --- | --- | --- |
-| v17.33.0 | [进行中] | 准备版，全部可选：`motionary/runtime/breath`（整页共用的呼吸）、18 token（`MOTION_TOKENS_18`）、`data-mo-era` / `setMotionEra()`、`staggerChildren({ variance })`、`doctor --v18`、`migrate --to 18`、迁移文档、设计规范新章；默认行为不变 |
-| v18.0.0 | [计划] | 默认值切换（token、加载器跟随整页呼吸、闲置休息、错落、按压蓄力、同一时间只有一个在呼吸）；不删除任何 API；`data-mo-era="17"` 保持 17 |
-| v18.1+ | [计划] | 按组件家族加静止状态、呼吸展示页 |
+| v17.33.0 | [已完成] | 准备版，全部可选：`motionary/runtime/breath`（整页共用的呼吸）、18 token（`MOTION_TOKENS_18`）、`data-mo-era` / `setMotionEra()`、`staggerChildren({ variance })`、`doctor --v18`、`migrate --to 18`、迁移文档、设计规范新章；默认行为不变 |
+| v17.34.0 | [已完成] | 安静的房间：12 个跟随整页呼吸的小部件（默认仍为 17）；Liquid Glass 套件 |
+| v18.0.0 | [已完成] | 默认值切换：18 token、加载器跟随整页呼吸（睡眠时暂停）、错落 ±12 %、`<usa-button>` 按压蓄力后落在 `spring.alive`；闲置休息由 `motionary/runtime/breath` 负责；Liquid Glass 只有页面写明 `data-mo-era="18"` 才呼吸；观默 23 个小部件；不删除任何 API；`data-mo-era="17"` 保持 17；`v17-lts` = 17.34.0 |
+| v18.1+ | [计划] | 其他组件家族的按压蓄力、按组件家族加静止状态 |
 
 ### 17.3 → 17.12（2026-11-10 起规划，来源：缺口调研）
 
@@ -123,7 +124,7 @@ Gateway 15.0 GA 仍受其门槛 A / B / C（72 小时 soak、专用硬件基线�
 
 1. **安装命令**：runtime 模块只需 `npm i motionary` 一次；官方运行时写出确切命令（如 `npm i @rive-app/canvas`）；
 2. **导入路径**：如 `motionary/runtime/scroll`；
-3. **CDN 地址**：可直接复制的 `<script>`（主版本固定，如 `https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js`）以及 ESM 地址；
+3. **CDN 地址**：可直接复制的 `<script>`（主版本固定，如 `https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime.iife.js`）以及 ESM 地址；
 4. **引入顺序与注册代码**：先 `use(scroll)`（会同时注册核心），再注册组件；CDN 先加载 `runtime.iife.js`，再加载模块 IIFE（自动注册）；
 5. **最小用法示例**。
 

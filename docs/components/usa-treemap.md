@@ -8,7 +8,7 @@ Squarified tiles sized by share scale in biggest first; tiles are buttons walked
 
 - **Category:** layout · **since** 17.13
 - **Import:** `import { defineTreemap } from 'motionary/components/widgets'` then `defineTreemap();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `labels`, `colors`, `label`, `unit`, `ratio`
 - **Events:** `usa:select`
 - **Slots:** —

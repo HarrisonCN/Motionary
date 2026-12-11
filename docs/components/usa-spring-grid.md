@@ -8,7 +8,7 @@ A grid of tiles you rearrange by dragging, like a phone's home screen: the lifte
 
 - **Category:** ui · **since** 17.20
 - **Import:** `import { defineSpringGrid } from 'motionary/components/widgets'` then `defineSpringGrid();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `columns`, `gap`, `row-height`, `label`, `feel`, `haptics`
 - **Events:** `usa:reorder`
 - **Slots:** —

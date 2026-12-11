@@ -8,7 +8,7 @@ A sliding tile puzzle. Tap or swipe a tile next to the gap and it slides across;
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineSlidingPuzzle } from 'motionary/components/widgets'` then `defineSlidingPuzzle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `size`, `label`, `shuffle-label`, `moves`, `seed`, `solved`, `disabled`, `haptics`
 - **Events:** `usa:move`, `usa:solve`, `usa:shuffle`
 - **Slots:** —

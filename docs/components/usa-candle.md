@@ -8,7 +8,7 @@ A candle in a dish. Press it to blow it out and a curl of smoke rises; press aga
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineCandle } from 'motionary/components/widgets'` then `defineCandle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `out`, `burn`, `height`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:light`, `usa:out`
 - **Slots:** —

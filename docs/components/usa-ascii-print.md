@@ -8,7 +8,7 @@ An image or a lit sphere drawn in characters, as an ASCII shader does, that prin
 
 - **Category:** text · **since** 17.21
 - **Import:** `import { defineAsciiPrint } from 'motionary/components/widgets'` then `defineAsciiPrint();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `src`, `scene`, `cols`, `rows`, `ramp`, `invert`, `duration`, `trigger`, `paused`, `label`
 - **Events:** `usa:complete`
 - **Slots:** —

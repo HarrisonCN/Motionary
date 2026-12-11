@@ -8,7 +8,7 @@ A Celebrate button with an intensity row: each step you fill turns a grey dot in
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineCelebrate } from 'motionary/components/widgets'` then `defineCelebrate();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `steps`, `label`, `button-label`, `levels`, `colors`, `disabled`, `haptics`
 - **Events:** `usa:input`, `usa:change`, `usa:celebrate`
 - **Slots:** —

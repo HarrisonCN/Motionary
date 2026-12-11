@@ -8,7 +8,7 @@ A guided breath: pick box breathing, 4-7-8 or a calm 5.5-second breath and press
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineBreathGuide } from 'motionary/components/widgets'` then `defineBreathGuide();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pattern`, `rounds`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:done`, `usa:phase`
 - **Slots:** —

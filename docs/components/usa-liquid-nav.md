@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 8.3
 - **Import:** `import { defineLiquidNav } from 'motionary/components/widgets'` then `defineLiquidNav();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `orientation`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ A knob that follows the finger with rubber past the end, wobbles back if let go 
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineSlideConfirm } from 'motionary/components/widgets'` then `defineSlideConfirm();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `done`, `threshold`, `confirmed`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:confirm`, `usa:reset`
 - **Slots:** —

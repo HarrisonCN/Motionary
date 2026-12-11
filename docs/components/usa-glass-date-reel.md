@@ -8,7 +8,7 @@ A glass date reel: drums of months, days, years, hours and minutes you spin like
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassDateReel } from 'motionary/components/widgets'` then `defineGlassDateReel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `mode`, `min`, `max`, `minute-step`, `hour-cycle`, `locale`, `quick`, `name`, `intro`, `disabled`, `readonly`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ A pointer and keyboard controlled lens preserves the readable original text.
 
 - **Category:** text · **since** 17.6
 - **Import:** `import { defineTextLoupe } from 'motionary/components/widgets'` then `defineTextLoupe();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `text`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

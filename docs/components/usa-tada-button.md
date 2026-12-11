@@ -8,7 +8,7 @@ A toggle button that does a little tada when it turns on.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineTadaButton } from 'motionary/components/widgets'` then `defineTadaButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pressed`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

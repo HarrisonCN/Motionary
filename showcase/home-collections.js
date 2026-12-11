@@ -40,7 +40,7 @@ import { components as luminous } from './catalog/luminous.js';
 import { createDrawer, lookSnippets, LOOK_TABS } from './code-drawer.js';
 
 const LOCAL = new URL('../dist/', import.meta.url).href;
-const CDN = 'https://unpkg.com/motionary@17/dist/';
+const CDN = 'https://unpkg.com/motionary@18/dist/';
 const WIRES = { ...tactileWire, ...formsWire };
 
 const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id === id)).filter((c) => c && !c.requires);

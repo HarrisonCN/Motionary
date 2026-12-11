@@ -8,7 +8,7 @@ A zoom control drawn as a row of ticks: the ticks near the handle stand up like 
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { defineZoomSlider } from 'motionary/components/widgets'` then `defineZoomSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `min`, `max`, `step`, `value`, `unit`, `ticks`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`, `usa:input`
 - **Slots:** —

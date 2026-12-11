@@ -8,7 +8,7 @@ Task bars grow from their start dates with progress fills, dependency links and 
 
 - **Category:** timeline · **since** 17.13
 - **Import:** `import { defineGantt } from 'motionary/components/widgets'` then `defineGantt();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `today`, `label`, `today-label`, `done-label`
 - **Events:** `usa:select`
 - **Slots:** —

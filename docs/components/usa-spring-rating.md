@@ -8,7 +8,7 @@ Stars that lift on hover and pop up one after another when chosen; halves, read-
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringRating } from 'motionary/components/widgets'` then `defineSpringRating();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `half`, `label`, `readonly`, `clearable`, `show-value`, `size`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

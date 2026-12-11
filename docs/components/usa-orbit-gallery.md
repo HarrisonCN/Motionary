@@ -8,7 +8,7 @@ Pictures on a slowly turning 3D ring; drag to spin with inertia, arrows to step.
 
 - **Category:** depth · **since** 17.11
 - **Import:** `import { defineOrbitGallery } from 'motionary/components/widgets'` then `defineOrbitGallery();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `speed`, `tilt`, `item-width`, `height`, `label`, `pause-label`, `play-label`
 - **Events:** `usa:change`, `usa:select`
 - **Slots:** —

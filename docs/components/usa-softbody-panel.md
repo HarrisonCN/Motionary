@@ -8,7 +8,7 @@ A panel with a jelly body: its outline is a ring of point masses on springs. Pul
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineSoftbodyPanel } from 'motionary/components/widgets'` then `defineSoftbodyPanel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `stretch`, `grip`, `radius`, `stiffness`, `damping`, `label`
 - **Events:** `usa:rest`, `usa:stretch`, `usa:release`
 - **Slots:** —

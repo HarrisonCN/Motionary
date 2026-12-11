@@ -8,7 +8,7 @@ A key that sinks into its groove when switched on.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineGrooveToggle } from 'motionary/components/widgets'` then `defineGrooveToggle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pressed`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

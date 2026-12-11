@@ -8,7 +8,7 @@ Slide to confirm, in glass: drag the glass thumb to the end; let go early and it
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassSlideConfirm } from 'motionary/components/widgets'` then `defineGlassSlideConfirm();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `pending-label`, `success-label`, `error-label`, `threshold`, `reset-after`, `hint`, `shimmer`, `icon`, `size`, `fill`, `color`, `mirror`, `duration`, `fail`, `disabled`, `demo`
 - **Events:** `usa:error`, `usa:confirm`, `usa:success`, `usa:reset`
 - **Slots:** —

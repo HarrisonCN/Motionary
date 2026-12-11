@@ -8,7 +8,7 @@ A potted plant that needs you now and then: the soil dries out, the leaves hang 
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineHouseplant } from 'motionary/components/widgets'` then `defineHouseplant();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `moisture`, `dry-hours`, `speed`, `leaves`, `name`, `breath`, `disabled`, `haptics`
 - **Events:** `usa:thirsty`, `usa:water`
 - **Slots:** —

@@ -15,11 +15,11 @@ Part of Motionary's own zero-dependency runtime. Historical size reference: **4.
 3. **CDN:**
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/gltf-anim.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime/gltf-anim.iife.js"></script>
 ```
 
-   ESM from a CDN: `https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/gltf-anim.js`
+   ESM from a CDN: `https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime/gltf-anim.js`
 
 4. **Import order & registration:** Register the core first, then the module: use(gltfAnim) also registers the core. CDN: load runtime.iife.js, then runtime/gltf-anim.iife.js (it registers itself).
 

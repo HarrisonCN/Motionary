@@ -14,7 +14,7 @@ import { springEase, dragToDismiss } from './damped.js';
 /* ------------------------------------------------------------------ */
 
 const LOCAL = new URL('../dist/', import.meta.url).href;
-const CDN = 'https://unpkg.com/motionary@17/dist/';
+const CDN = 'https://unpkg.com/motionary@18/dist/';
 const KEY = 'usa-showcase:';
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

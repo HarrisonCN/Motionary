@@ -8,7 +8,7 @@ A compact metric with a built-in symbol and color tone.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineStatusPill } from 'motionary/components/widgets'` then `defineStatusPill();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `icon`, `unit`, `status`, `tone`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

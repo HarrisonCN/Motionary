@@ -8,7 +8,7 @@ Tabs whose panels turn like book pages: a later tab folds the current page away 
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineLeafTabs } from 'motionary/components/widgets'` then `defineLeafTabs();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `label`, `duration`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

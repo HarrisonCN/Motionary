@@ -6,9 +6,9 @@
 
 Spring-driven button click deformation: squash & stretch, elastic border-radius wobble, gooey liquid droplets, and a dent toward the pressed point. Combine them with deform="squash wobble".
 
-- **Category:** click · **since** 2.5
+- **Category:** click · **since** 2.5 · **changed in** 18.0
 - **Import:** `import { defineButton } from 'motionary/components/click'` then `defineButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>`
 - **Attributes:** `deform`, `state`, `shape`, `disabled`, `morph`, `haptic`, `reset`
 - **Events:** `usa:submit`, `usa:state`
 - **Slots:** —

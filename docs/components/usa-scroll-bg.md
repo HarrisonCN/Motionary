@@ -8,7 +8,7 @@ Background and text colors ease from section to section as you scroll.
 
 - **Category:** page · **since** 17.11
 - **Import:** `import { defineScrollBg } from 'motionary/components/widgets'` then `defineScrollBg();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `target`, `line`
 - **Events:** `usa:change`
 - **Slots:** —

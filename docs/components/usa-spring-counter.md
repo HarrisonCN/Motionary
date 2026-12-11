@@ -8,7 +8,7 @@ Digits roll on springs to each new value, new columns grow in, and screen reader
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringCounter } from 'motionary/components/widgets'` then `defineSpringCounter();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `decimals`, `group`, `prefix`, `suffix`, `from-zero`, `label`, `feel`
 - **Events:** `usa:change`
 - **Slots:** —

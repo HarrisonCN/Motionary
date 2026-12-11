@@ -8,7 +8,7 @@ A synthwave floor grid that rolls toward you, with an optional striped sun.
 
 - **Category:** background · **since** 17.12
 - **Import:** `import { defineRetroGrid } from 'motionary/components/widgets'` then `defineRetroGrid();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `angle`, `cell`, `color`, `speed`, `sun`
 - **Events:** —
 - **Slots:** —

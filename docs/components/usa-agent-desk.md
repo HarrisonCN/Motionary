@@ -8,7 +8,7 @@ A small agents app in three panes that runs by itself: tasks on the left (the ac
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineAgentDesk } from 'motionary/components/widgets'` then `defineAgentDesk();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `tasks`, `speed`, `sound`, `paused`
 - **Events:** `usa:stage`, `usa:done`
 - **Slots:** —

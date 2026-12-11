@@ -8,7 +8,7 @@ The average counts up beside filling stars while one bar per star level grows to
 
 - **Category:** layout · **since** 17.12
 - **Import:** `import { defineRatingBars } from 'motionary/components/widgets'` then `defineRatingBars();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `label`, `reviews-label`, `stars-label`
 - **Events:** `usa:select`
 - **Slots:** —

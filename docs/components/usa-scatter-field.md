@@ -8,7 +8,7 @@ A grid of icons that flee the pointer as it passes, like filings fleeing a magne
 
 - **Category:** ui · **since** 17.21
 - **Import:** `import { defineScatterField } from 'motionary/components/widgets'` then `defineScatterField();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `columns`, `radius`, `strength`, `plain`, `label`, `haptics`
 - **Events:** `usa:scatter`
 - **Slots:** —

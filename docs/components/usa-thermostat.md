@@ -8,7 +8,7 @@ A round wall thermostat. Turn the ring to set the target (drag round it or use t
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineThermostat } from 'motionary/components/widgets'` then `defineThermostat();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `room`, `min`, `max`, `step`, `rate`, `unit`, `label`, `disabled`, `haptics`
 - **Events:** `usa:mode`, `usa:change`, `usa:input`
 - **Slots:** —

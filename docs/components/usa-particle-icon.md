@@ -8,7 +8,7 @@ Morph between eight SVG particle glyphs by changing icon. Static at rest; labell
 
 - **Category:** ui · **since** 17.4
 - **Import:** `import { defineParticleIcon } from 'motionary/components/widgets'` then `defineParticleIcon();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `icon`, `label`, `decorative`, `theme`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@ A luminous route strip with the active station.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineTransitProgress } from 'motionary/components/widgets'` then `defineTransitProgress();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `stations`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

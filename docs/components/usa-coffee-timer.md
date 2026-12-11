@@ -8,7 +8,7 @@ An orange segmented scale and an explicit start/stop elapsed-time clock.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineCoffeeTimer } from 'motionary/components/widgets'` then `defineCoffeeTimer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `duration`, `drink`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

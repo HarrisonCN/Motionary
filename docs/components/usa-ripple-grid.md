@@ -8,7 +8,7 @@ A dot grid where a click sends a ring of light outward; can ripple on its own.
 
 - **Category:** background · **since** 17.12
 - **Import:** `import { defineRippleGrid } from 'motionary/components/widgets'` then `defineRippleGrid();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `gap`, `dot`, `color`, `accent`, `auto`, `label`
 - **Events:** `usa:ripple`
 - **Slots:** —

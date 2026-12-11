@@ -8,7 +8,7 @@ The pill slides on two springs: the leading edge is quick, the trailing edge slo
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroSegmented } from 'motionary/components/widgets'` then `defineMicroSegmented();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `values`, `value`, `label`, `name`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

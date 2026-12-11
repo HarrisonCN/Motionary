@@ -8,7 +8,7 @@ A select-all box over a list: with some items ticked it shows a bar, and the bar
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { defineTristateCheck } from 'motionary/components/widgets'` then `defineTristateCheck();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `checked`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

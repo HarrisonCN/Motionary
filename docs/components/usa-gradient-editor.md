@@ -8,7 +8,7 @@ A gradient fill panel. Drag stops, click the track to add one (its colour is mix
 
 - **Category:** ui · **since** 17.28
 - **Import:** `import { defineGradientEditor } from 'motionary/components/widgets'` then `defineGradientEditor();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `stops`, `kind`, `angle`, `min-stops`, `max-stops`, `label`, `kinds`, `stop-label`, `color-label`, `position-label`, `angle-label`, `add-label`, `remove-label`, `copy-label`, `copied-label`, `removed-label`, `added-label`
 - **Events:** `usa:change`, `usa:input`
 - **Slots:** —

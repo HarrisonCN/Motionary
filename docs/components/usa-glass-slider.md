@@ -8,7 +8,7 @@ A glass slider: the thumb is a small glass pill that opens into a lens magnifyin
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassSlider } from 'motionary/components/widgets'` then `defineGlassSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `min`, `max`, `step`, `size`, `color`, `start-icon`, `end-icon`, `show-value`, `theme`, `name`, `rest-frost`, `lens-scale`, `refraction`, `dispersion`, `magnification`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

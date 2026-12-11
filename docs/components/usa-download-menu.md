@@ -8,7 +8,7 @@ Choose a download format. Escape closes the picker and returns focus.
 
 - **Category:** ui · **since** 17.3.1
 - **Import:** `import { defineDownloadMenu } from 'motionary/components/widgets'` then `defineDownloadMenu();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** —
 - **Events:** —
 - **Slots:** —

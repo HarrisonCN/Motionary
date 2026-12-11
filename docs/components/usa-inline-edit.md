@@ -8,7 +8,7 @@ Text that turns into a field when pressed; Enter saves with a flash, Escape puts
 
 - **Category:** ui · **since** 17.12
 - **Import:** `import { defineInlineEdit } from 'motionary/components/widgets'` then `defineInlineEdit();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`, `placeholder`, `maxlength`, `allow-empty`
 - **Events:** `usa:edit`, `usa:change`, `usa:cancel`
 - **Slots:** —

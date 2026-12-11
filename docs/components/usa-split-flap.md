@@ -8,7 +8,7 @@ Letters fold down through the alphabet like a departures board; cycles through w
 
 - **Category:** text · **since** 17.13
 - **Import:** `import { defineSplitFlap } from 'motionary/components/widgets'` then `defineSplitFlap();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `words`, `interval`, `length`, `charset`, `speed`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ One collapsible panel whose height opens on a damped spring with a short settle;
 
 - **Category:** ui · **since** 17.18
 - **Import:** `import { defineSpringCollapse } from 'motionary/components/widgets'` then `defineSpringCollapse();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `open`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:toggle`
 - **Slots:** —

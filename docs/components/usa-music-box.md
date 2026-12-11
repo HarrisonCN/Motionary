@@ -8,7 +8,7 @@ A hand-cranked music box you can write tunes for: set pins on the drum, then tur
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineMusicBox } from 'motionary/components/widgets'` then `defineMusicBox();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `notes`, `steps`, `pins`, `tempo`, `label`, `sound`, `disabled`, `haptics`
 - **Events:** `usa:step`, `usa:play`, `usa:stop`, `usa:change`
 - **Slots:** —

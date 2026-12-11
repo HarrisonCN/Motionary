@@ -8,7 +8,7 @@ Decimal steps, native numeric input, bounded buttons and form reset.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineNumberStepper } from 'motionary/components/widgets'` then `defineNumberStepper();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `min`, `max`, `step`, `name`, `disabled`, `required`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

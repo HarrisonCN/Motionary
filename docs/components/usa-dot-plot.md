@@ -8,7 +8,7 @@ A dot per item on a shared scale, or a dumbbell joining two series to show the g
 
 - **Category:** layout · **since** 17.15
 - **Import:** `import { defineDotPlot } from 'motionary/components/widgets'` then `defineDotPlot();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `compare`, `labels`, `series`, `min`, `max`, `unit`, `label`
 - **Events:** `usa:select`
 - **Slots:** —

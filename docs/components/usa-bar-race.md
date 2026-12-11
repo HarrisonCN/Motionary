@@ -8,7 +8,7 @@ Bars glide past each other frame by frame as the ranking changes; it plays in vi
 
 - **Category:** layout · **since** 17.15
 - **Import:** `import { defineBarRace } from 'motionary/components/widgets'` then `defineBarRace();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `labels`, `frames`, `values`, `colors`, `top`, `interval`, `unit`, `label`, `play-label`, `pause-label`, `frame-label`
 - **Events:** `usa:frame`
 - **Slots:** —

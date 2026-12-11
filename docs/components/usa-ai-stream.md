@@ -8,7 +8,7 @@ The answer panel of an AI assistant. Push chunks as they arrive and it reveals t
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineAiStream } from 'motionary/components/widgets'` then `defineAiStream();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `speed`, `thinking-label`, `stop-label`, `copy-label`, `copied-label`, `retry-label`, `stopped-label`, `done-label`, `error-label`
 - **Events:** `usa:state`, `usa:done`, `usa:stop`, `usa:retry`, `usa:copy`
 - **Slots:** —

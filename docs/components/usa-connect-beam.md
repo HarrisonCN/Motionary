@@ -8,7 +8,7 @@ Pulses of light travel along curved lines between named parts of a diagram.
 
 - **Category:** svg · **since** 17.12
 - **Import:** `import { defineConnectBeam } from 'motionary/components/widgets'` then `defineConnectBeam();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `links`, `curve`, `colors`, `duration`
 - **Events:** —
 - **Slots:** —

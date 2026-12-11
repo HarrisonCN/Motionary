@@ -8,7 +8,7 @@ A little buddy you tap: it squashes like a soft toy and wobbles back while a spe
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { defineTalkBuddy } from 'motionary/components/widgets'` then `defineTalkBuddy();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `lines`, `greeting`, `hint`, `label`, `random`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:say`
 - **Slots:** —

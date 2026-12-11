@@ -8,7 +8,7 @@ Native validity messages become links to the actual fields; no values are emitte
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineValidationSummary } from 'motionary/components/widgets'` then `defineValidationSummary();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `target`
 - **Events:** `usa:validate`
 - **Slots:** —

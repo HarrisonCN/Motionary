@@ -8,7 +8,7 @@ The label floats on a spring, the focus line grows from where you clicked, and a
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroInput } from 'motionary/components/widgets'` then `defineMicroInput();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `type`, `value`, `name`, `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `hint`, `error`, `success`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:invalid`, `usa:valid`, `usa:input`
 - **Slots:** —

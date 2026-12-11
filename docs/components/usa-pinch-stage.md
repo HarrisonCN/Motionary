@@ -8,7 +8,7 @@ A pan-and-zoom stage for a picture, map or diagram. Drag to pan with a gliding f
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { definePinchStage } from 'motionary/components/widgets'` then `definePinchStage();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `min`, `max`, `rotate`, `label`, `disabled`
 - **Events:** `usa:transform`, `usa:change`
 - **Slots:** —

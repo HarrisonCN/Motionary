@@ -8,7 +8,7 @@ A bank of DIP switches on a red block. Flick one with a tap or Space, or run a f
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineDipSwitch } from 'motionary/components/widgets'` then `defineDipSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `bits`, `value`, `label`, `on-label`, `disabled`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

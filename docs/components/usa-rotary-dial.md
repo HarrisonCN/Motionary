@@ -8,7 +8,7 @@ A rotary telephone dial. Put a finger in a hole and wind the wheel to the finger
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineRotaryDial } from 'motionary/components/widgets'` then `defineRotaryDial();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `label`, `clear-label`, `disabled`, `haptics`
 - **Events:** `usa:dial`, `usa:clear`, `usa:erase`
 - **Slots:** —

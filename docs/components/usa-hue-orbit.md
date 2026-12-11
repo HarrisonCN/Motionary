@@ -8,7 +8,7 @@ Pick a hue from dots on a ring; the ring turns the short way to bring the pick t
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineHueOrbit } from 'motionary/components/widgets'` then `defineHueOrbit();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `hue`, `count`, `saturation`, `lightness`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

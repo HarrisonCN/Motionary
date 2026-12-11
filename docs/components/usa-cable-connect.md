@@ -8,7 +8,7 @@ A plug on a soft sagging cable: drag it into the socket and it clicks in and lig
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineCableConnect } from 'motionary/components/widgets'` then `defineCableConnect();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `connected`, `label`, `idle-label`, `sound`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ A disclosure whose body opens on a spring, overshooting a little before it settl
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineElasticAccordion } from 'motionary/components/widgets'` then `defineElasticAccordion();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `heading`, `open`, `disabled`
 - **Events:** `usa:toggle`
 - **Slots:** —

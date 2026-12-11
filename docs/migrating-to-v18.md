@@ -1,6 +1,6 @@
 # Migrating to 18.0
 
-> When 18.0 ships, the last 17.x becomes `v17-lts` (security and severe fixes). Stable core, experimental surfaces and
+> Since 18.0.0 the last 17.x (17.34.0) is `v17-lts` (security and severe fixes). Stable core, experimental surfaces and
 > the LTS policy: [stability.md](./stability.md#lts).
 
 18.0 ("Life & breath", [life-and-breath.md](./life-and-breath.md)) changes how the defaults move, not what the API is:
@@ -29,6 +29,6 @@
      `getBreath().configure({ sync: false, rest: false })`, `breathe="on"`.
 4. Tests and screenshots that depend on exact timings: pin `data-mo-era="17"` (or `variance: 0` /
    `configure({ rest: false })`) in the test setup.
-5. `npm i motionary@next` for the release candidate, `npm i motionary@latest` once 18.0 is out.
+5. `npm i motionary@18` (or `@latest` once 18.0.0 is on npm); `npm i motionary@v17-lts` to stay on 17.
 
 What each item is and why: [deprecations-v18.md](./deprecations-v18.md).

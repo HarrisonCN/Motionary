@@ -8,7 +8,7 @@ A sign hanging from a nail on two strings that swings as a real pendulum: drag i
 
 - **Category:** ui · **since** 17.20
 - **Import:** `import { defineSwingSign } from 'motionary/components/widgets'` then `defineSwingSign();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `flipped`, `length`, `label`, `feel`, `haptics`
 - **Events:** `usa:flip`
 - **Slots:** —

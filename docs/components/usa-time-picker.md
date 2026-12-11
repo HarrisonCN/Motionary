@@ -8,7 +8,7 @@ Hour and minute spin buttons with step snapping, typed digits and an optional AM
 
 - **Category:** ui · **since** 17.15
 - **Import:** `import { defineTimePicker } from 'motionary/components/widgets'` then `defineTimePicker();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `step`, `hour12`, `name`, `label`, `hour-label`, `minute-label`, `am-label`, `pm-label`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ Toasts drop in with an overshoot and pile up neatly; the pile fans out on hover 
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringToasts } from 'motionary/components/widgets'` then `defineSpringToasts();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `position`, `duration`, `max`, `label`, `feel`, `haptics`
 - **Events:** `usa:dismiss`, `usa:show`
 - **Slots:** —

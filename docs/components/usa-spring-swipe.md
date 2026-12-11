@@ -8,7 +8,7 @@ A row that swipes open to reveal actions, with rubber-band ends and a flick to o
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringSwipe } from 'motionary/components/widgets'` then `defineSpringSwipe();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `actions`, `open`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:toggle`, `usa:action`
 - **Slots:** —

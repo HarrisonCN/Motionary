@@ -8,7 +8,7 @@ Drag the handles to reorder: the picked item lifts and tilts, the others spring 
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringList } from 'motionary/components/widgets'` then `defineSpringList();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `label`, `gap`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:reorder`
 - **Slots:** —

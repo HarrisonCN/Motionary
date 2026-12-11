@@ -8,7 +8,7 @@ Icon tiles tossed into a box: they fall in one after another, bounce off the wal
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { defineTileToss } from 'motionary/components/widgets'` then `defineTileToss();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `seed`, `trigger`, `label`, `again-label`, `haptics`
 - **Events:** `usa:land`, `usa:toss`, `usa:flick`
 - **Slots:** —

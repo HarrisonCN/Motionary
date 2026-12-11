@@ -8,7 +8,7 @@ A round glass of water as a button: press it and one drop falls, splashes and th
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineDropControl } from 'motionary/components/widgets'` then `defineDropControl();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `label`, `unit`, `sound`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

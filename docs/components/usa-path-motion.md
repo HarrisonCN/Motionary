@@ -8,7 +8,7 @@ Things that ride an SVG path on scroll, in view, on hover or in a loop, turning 
 
 - **Category:** svg · **since** 17.10
 - **Import:** `import { definePathMotion } from 'motionary/components/widgets'` then `definePathMotion();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `path`, `trigger`, `duration`, `rotate`, `trace`, `spacing`, `show-path`
 - **Events:** `usa:done`
 - **Slots:** —

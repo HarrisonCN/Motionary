@@ -8,7 +8,7 @@ The value bubble trails the thumb on a spring and leans with its speed.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineElasticSlider } from 'motionary/components/widgets'` then `defineElasticSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `min`, `max`, `step`, `ticks`, `label`, `unit`, `name`, `disabled`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

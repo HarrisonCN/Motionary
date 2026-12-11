@@ -54,17 +54,17 @@ Motionary は、スクロールして画面に入ってきたコンテンツを�
 npm i motionary
 ```
 
-ビルドなしで使うなら CDN を。URL はメジャーバージョンに固定されます（`@<!--ver:major-->17<!--/ver-->`）。本番環境では正確なバージョンと SRI で固定してください（[docs/cdn-sri.md](./docs/cdn-sri.md)）：
+ビルドなしで使うなら CDN を。URL はメジャーバージョンに固定されます（`@<!--ver:major-->18<!--/ver-->`）。本番環境では正確なバージョンと SRI で固定してください（[docs/cdn-sri.md](./docs/cdn-sri.md)）：
 
 ```html
-<script src="https://unpkg.com/motionary@17/dist/index.umd.js"></script>            <!-- スクロール API：window.ScrollAnimate -->
-<script src="https://unpkg.com/motionary@17/dist/presets-extended.umd.js"></script> <!-- プリセット +181 -->
-<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>       <!-- motionary/components の要素：window.UsaComponents -->
-<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>          <!-- ウィジェット：window.UsaWidgets -->
+<script src="https://unpkg.com/motionary@18/dist/index.umd.js"></script>            <!-- スクロール API：window.ScrollAnimate -->
+<script src="https://unpkg.com/motionary@18/dist/presets-extended.umd.js"></script> <!-- プリセット +181 -->
+<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>       <!-- motionary/components の要素：window.UsaComponents -->
+<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>          <!-- ウィジェット：window.UsaWidgets -->
 <mo-reveal effect="fade-up"><h2>Hello</h2></mo-reveal>
 ```
 
-jsDelivr も使えます：`https://cdn.jsdelivr.net/npm/motionary@17/dist/…`。
+jsDelivr も使えます：`https://cdn.jsdelivr.net/npm/motionary@18/dist/…`。
 
 **要素名。** 17.3 から既定の要素名は `<mo-*>` です。CDN バンドル、`defineComponents()`、`defineWidgets()`、17.3 以降のウィジェットは自分でこの名前を登録します。コンポーネントやカテゴリを ES モジュールで個別にインポートするときは、先に `motionary/components/mo` の `defineMoAliases()` を呼んでください。旧名 `<usa-*>` は非推奨のエイリアスとして引き続き動き、`npx -p motionary mo-codemod tags --write` でコード中の旧名を書き換えられます。`usa:*` イベントと `--usa-*` CSS プロパティはどちらの名前でも有効です（[v17 移行ガイド](./docs/migrating-to-v17.md)）。
 
@@ -417,8 +417,8 @@ el.animate(intent.keyframes, intent.options);
 
 ## バージョンとアップグレード
 
-- **npm dist-tags：** `latest` は現在のメジャーの最新リリースです（<!--ver:version-->17.34.0<!--/ver-->。14.1 からはマイナーリリースでも更新されます）。各マイナーには専用のタグ `v<major>-<minor>`（例：`v15-0`）があり、`v15-line` は 15.x 系、`v14-lts` は 14.9.x です。`motionary` と `use-scroll-animate` は常に同じバージョンで公開されます。
-- **CDN：** URL はメジャーに固定されます（`motionary@<!--ver:major-->17<!--/ver-->`）。正確なバージョン指定（`motionary@12.4.0`）も引き続き使えます。
+- **npm dist-tags：** `latest` は現在のメジャーの最新リリースです（<!--ver:version-->18.0.0<!--/ver-->。14.1 からはマイナーリリースでも更新されます）。各マイナーには専用のタグ `v<major>-<minor>`（例：`v15-0`）があり、`v15-line` は 15.x 系、`v14-lts` は 14.9.x です。`motionary` と `use-scroll-animate` は常に同じバージョンで公開されます。
+- **CDN：** URL はメジャーに固定されます（`motionary@<!--ver:major-->18<!--/ver-->`）。正確なバージョン指定（`motionary@12.4.0`）も引き続き使えます。
 - **セマンティックバージョニング：** 破壊的変更はメジャーでのみ行い、移行ガイドと codemod を用意します。非推奨の API は次のメジャーまで残り、`@deprecated` の型が付きますが、実行時の警告は出ません。
 - **安定版と実験的機能：** スクロール API、`motionary/core`、プリセット、`motionary/motion`、`motionary/scene`、`motionary/runtime/*`、`<mo-*>` コンポーネントとウィジェット、フレームワークアダプター、CLI は安定版です。Motion Studio（`motionary/studio/*`）、AI アシスタントと provider、MCP サーバー、Figma プラグイン、クロスプラットフォームの書き出しは実験的で、マイナーリリースで変わることがあります（[docs/stability.md](./docs/stability.md)）。
 - **各バージョンにあるもの：** 各コンポーネントとランタイムモジュールの `since` / `changed`（[docs/version-compat.md](./docs/version-compat.md)）、機能ごとの対応状況（[docs/compat-matrix.md](./docs/compat-matrix.md)）。詳細：[docs/versions.md](./docs/versions.md) · [CHANGELOG.md](./CHANGELOG.md)。

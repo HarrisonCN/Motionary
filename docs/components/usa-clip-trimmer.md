@@ -8,7 +8,7 @@ A clip trimmer from a video or voice-memo editor: a waveform with a selected ran
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineClipTrimmer } from 'motionary/components/widgets'` then `defineClipTrimmer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `duration`, `start`, `end`, `min`, `peaks`, `for`, `loop`, `label`, `start-label`, `end-label`, `playhead-label`, `play-label`, `pause-label`, `zoom-in-label`, `zoom-out-label`
 - **Events:** `usa:trim`, `usa:input`, `usa:seek`, `usa:play`, `usa:pause`
 - **Slots:** —

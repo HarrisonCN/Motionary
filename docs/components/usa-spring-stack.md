@@ -8,7 +8,7 @@ A pile of cards that unrolls into a list in a soft cascade, each card on its own
 
 - **Category:** ui · **since** 17.18
 - **Import:** `import { defineSpringStack } from 'motionary/components/widgets'` then `defineSpringStack();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `open`, `more`, `less`, `peek`, `gap`, `feel`, `haptics`
 - **Events:** `usa:toggle`
 - **Slots:** —

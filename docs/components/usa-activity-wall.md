@@ -8,7 +8,7 @@ Drifting columns; pauses on hover, focus, hidden tabs and reduced motion.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineActivityWall } from 'motionary/components/widgets'` then `defineActivityWall();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `paused`, `speed`, `label`
 - **Events:** —
 - **Slots:** —

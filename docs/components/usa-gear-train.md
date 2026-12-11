@@ -8,7 +8,7 @@ A row of meshing gears. Turn the driver by its crank and every gear turns at the
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineGearTrain } from 'motionary/components/widgets'` then `defineGearTrain();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `teeth`, `rpm`, `label`, `disabled`, `haptics`
 - **Events:** —
 - **Slots:** —

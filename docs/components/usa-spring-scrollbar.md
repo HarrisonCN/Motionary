@@ -8,7 +8,7 @@ A scroll area with a slim thumb on a spring: it trails the scroll, squashes at t
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineSpringScrollbar } from 'motionary/components/widgets'` then `defineSpringScrollbar();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `height`, `label`, `feel`
 - **Events:** `usa:section`
 - **Slots:** —

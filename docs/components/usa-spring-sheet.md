@@ -8,7 +8,7 @@ A bottom sheet with snap points: it follows the finger, stretches past its top, 
 
 - **Category:** ui · **since** 17.18
 - **Import:** `import { defineSpringSheet } from 'motionary/components/widgets'` then `defineSpringSheet();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `snaps`, `open`, `label`, `trigger`, `feel`, `haptics`
 - **Events:** `usa:snap`
 - **Slots:** —

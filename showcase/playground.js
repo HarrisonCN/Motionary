@@ -7,7 +7,7 @@ import { paramPrompt } from './param-prompt.js';
 import { highlight } from './codegen.js';
 
 const LOCAL = new URL('../dist/', import.meta.url).href;
-const CDN = 'https://unpkg.com/motionary@17/dist/';
+const CDN = 'https://unpkg.com/motionary@18/dist/';
 const $ = (s) => document.querySelector(s);
 let lang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
 let tab = 'html';

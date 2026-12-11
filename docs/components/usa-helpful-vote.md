@@ -8,7 +8,7 @@ Two thumb buttons that pop on a spring and turn into a thank-you; a No can ask w
 
 - **Category:** ui · **since** 17.12
 - **Import:** `import { defineHelpfulVote } from 'motionary/components/widgets'` then `defineHelpfulVote();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `question`, `yes-label`, `no-label`, `thanks`, `ask-why`, `why-label`, `send-label`
 - **Events:** `usa:vote`, `usa:feedback`
 - **Slots:** —

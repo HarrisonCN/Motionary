@@ -8,7 +8,7 @@ Wraps anything with spring micro-interactions: press, hover, lift, magnetic, til
 
 - **Category:** interaction · **since** 17.16
 - **Import:** `import { defineMicro } from 'motionary/components/widgets'` then `defineMicro();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `fx`, `feel`, `spring`, `haptics`, `disabled`, `press-scale`, `hover-scale`, `lift`, `strength`, `reach`, `tilt`, `bounds`, `snap`, `axis`, `feedback`
 - **Events:** `usa:press`, `usa:release`, `usa:drag-end`
 - **Slots:** —

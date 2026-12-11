@@ -8,7 +8,7 @@ An embossing label maker: type a word and press Print, and the plastic strip fee
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineLabelMaker } from 'motionary/components/widgets'` then `defineLabelMaker();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `max`, `label`, `print-label`, `placeholder`, `disabled`, `haptics`
 - **Events:** `usa:cut`, `usa:print`
 - **Slots:** —

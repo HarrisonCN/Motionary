@@ -8,7 +8,7 @@ A small aquarium: the fish wander and keep off the glass, Feed scatters flakes t
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineAquarium } from 'motionary/components/widgets'` then `defineAquarium();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `fish`, `seed`, `colors`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:eat`, `usa:feed`, `usa:tap`
 - **Slots:** —

@@ -8,7 +8,7 @@ A switch whose knob carries its speed: it stretches as it travels, can be dragge
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroSwitch } from 'motionary/components/widgets'` then `defineMicroSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `disabled`, `label`, `name`, `value`, `size`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

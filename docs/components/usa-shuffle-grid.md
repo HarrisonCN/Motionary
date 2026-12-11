@@ -8,7 +8,7 @@ Tiles trade places every few seconds and glide to their new spots; reading order
 
 - **Category:** layout · **since** 17.13
 - **Import:** `import { defineShuffleGrid } from 'motionary/components/widgets'` then `defineShuffleGrid();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `interval`, `columns`, `gap`, `pause-label`, `play-label`
 - **Events:** `usa:shuffle`
 - **Slots:** —

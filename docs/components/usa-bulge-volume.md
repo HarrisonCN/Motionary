@@ -8,7 +8,7 @@ A vertical pill that swells around the finger while you drag the level.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineBulgeVolume } from 'motionary/components/widgets'` then `defineBulgeVolume();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`, `disabled`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

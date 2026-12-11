@@ -8,7 +8,7 @@ A dark glass download card: a counter from 0% and a comet running along the trac
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineDownloadGlow } from 'motionary/components/widgets'` then `defineDownloadGlow();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `file`, `size`, `duration`, `autoplay`, `label`, `done-label`, `haptics`
 - **Events:** `usa:progress`, `usa:done`, `usa:open`
 - **Slots:** —

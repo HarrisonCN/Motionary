@@ -8,7 +8,7 @@ Five small studies of light moving on black: neon capsules with a light running 
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineLightStudy } from 'motionary/components/widgets'` then `defineLightStudy();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `text`, `caption`
 - **Events:** `usa:change`
 - **Slots:** —

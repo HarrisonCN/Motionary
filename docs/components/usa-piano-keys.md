@@ -8,7 +8,7 @@ A small piano keyboard. Press a key and it goes down (with a soft tone when `sou
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { definePianoKeys } from 'motionary/components/widgets'` then `definePianoKeys();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `from`, `keys`, `sound`, `label`, `disabled`, `haptics`
 - **Events:** `usa:note`, `usa:release`
 - **Slots:** —

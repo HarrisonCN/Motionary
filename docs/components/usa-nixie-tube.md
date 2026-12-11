@@ -8,7 +8,7 @@ A row of nixie tubes, every digit stacked behind the others in the glass and one
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineNixieTube } from 'motionary/components/widgets'` then `defineNixieTube();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `clock`, `hide-seconds`, `hour12`, `label`, `roll`
 - **Events:** `usa:change`
 - **Slots:** —

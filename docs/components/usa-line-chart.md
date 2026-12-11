@@ -8,7 +8,7 @@ Lines draw in with a soft area fill; a crosshair and tooltip follow the pointer 
 
 - **Category:** svg · **since** 17.13
 - **Import:** `import { defineLineChart } from 'motionary/components/widgets'` then `defineLineChart();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `labels`, `series`, `colors`, `label`, `unit`, `smooth`, `area`, `height`
 - **Events:** `usa:point`, `usa:toggle`
 - **Slots:** —

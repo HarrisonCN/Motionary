@@ -8,7 +8,7 @@ A share button that fans out copy link, X, LinkedIn and email on a spring; uses 
 
 - **Category:** click · **since** 17.12
 - **Import:** `import { defineShareButton } from 'motionary/components/widgets'` then `defineShareButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `url`, `share-title`, `targets`, `label`, `copied-label`, `native`
 - **Events:** `usa:share`
 - **Slots:** —

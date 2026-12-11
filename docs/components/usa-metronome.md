@@ -8,7 +8,7 @@ A wind-up metronome: the pendulum swings to an end on every beat, a row of light
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineMetronome } from 'motionary/components/widgets'` then `defineMetronome();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `bpm`, `beats`, `min`, `max`, `sound`, `label`, `start-label`, `stop-label`, `disabled`, `haptics`
 - **Events:** `usa:beat`, `usa:start`, `usa:stop`, `usa:change`
 - **Slots:** —

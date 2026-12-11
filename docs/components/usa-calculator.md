@@ -8,7 +8,7 @@ A pocket calculator that works like the one in a drawer: operations run left to 
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineCalculator } from 'motionary/components/widgets'` then `defineCalculator();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`, `sound`, `disabled`, `haptics`
 - **Events:** `usa:input`, `usa:result`
 - **Slots:** —

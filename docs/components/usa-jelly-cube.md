@@ -8,7 +8,7 @@ A block of jelly in a tray: drag it on a rubber leash and it stretches along the
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { defineJellyCube } from 'motionary/components/widgets'` then `defineJellyCube();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `room`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:poke`
 - **Slots:** —

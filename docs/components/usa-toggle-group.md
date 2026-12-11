@@ -8,7 +8,7 @@ A row of toggle buttons, one at a time or several, with arrow-key focus and an o
 
 - **Category:** ui · **since** 17.15
 - **Import:** `import { defineToggleGroup } from 'motionary/components/widgets'` then `defineToggleGroup();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `values`, `value`, `multiple`, `required`, `name`, `label`, `size`
 - **Events:** `usa:change`
 - **Slots:** —

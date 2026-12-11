@@ -8,7 +8,7 @@ Monthly / yearly switch with a sliding thumb; prices roll to the new figure and 
 
 - **Category:** ui · **since** 17.10
 - **Import:** `import { definePricing } from 'motionary/components/widgets'` then `definePricing();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `period`, `currency`, `label`, `monthly-label`, `yearly-label`, `yearly-note`, `locale`, `month-unit`, `year-unit`
 - **Events:** `usa:change`, `usa:select`
 - **Slots:** —

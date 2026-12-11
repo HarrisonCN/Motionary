@@ -8,7 +8,7 @@ Glass toasts: `glassToast('Saved')` (also success, info, warning, error, loading
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassToaster } from 'motionary/components/widgets'` then `defineGlassToaster();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `side`, `align`, `position`, `max-visible`, `title`, `label`, `expanded`, `gather`, `offset`, `less-label`, `clear-label`, `demo`
 - **Events:** `usa:show`, `usa:dismiss`
 - **Slots:** —

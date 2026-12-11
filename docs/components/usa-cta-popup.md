@@ -8,7 +8,7 @@ A native modal dialog with focus return, Escape and cancelable confirmation.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineCtaPopup } from 'motionary/components/widgets'` then `defineCtaPopup();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `title`, `message`, `action-label`, `open`, `disabled`
 - **Events:** `usa:open`, `usa:close`, `usa:confirm`
 - **Slots:** —

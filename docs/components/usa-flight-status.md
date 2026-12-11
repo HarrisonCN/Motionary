@@ -8,7 +8,7 @@ Origin and destination codes, a moving aircraft and an arrival estimate.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineFlightStatus } from 'motionary/components/widgets'` then `defineFlightStatus();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `origin`, `destination`, `from`, `to`, `departure`, `arrival`, `status`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

@@ -8,7 +8,7 @@ Thin meteors streak across a section behind its content; they stop off screen.
 
 - **Category:** background · **since** 17.12
 - **Import:** `import { defineMeteors } from 'motionary/components/widgets'` then `defineMeteors();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `count`, `angle`, `color`, `speed`
 - **Events:** —
 - **Slots:** —

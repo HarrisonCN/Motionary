@@ -8,7 +8,7 @@ A shelf of books, one for each child. Every spine takes its height, thickness an
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineBookshelf } from 'motionary/components/widgets'` then `defineBookshelf();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `open`, `label`, `haptics`
 - **Events:** `usa:close`, `usa:open`
 - **Slots:** —

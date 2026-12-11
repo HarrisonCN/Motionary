@@ -8,7 +8,7 @@ A photo editor's tone curve: drag points to bend it, click to add, drag a point 
 
 - **Category:** ui · **since** 17.28
 - **Import:** `import { defineToneCurve } from 'motionary/components/widgets'` then `defineToneCurve();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `points`, `points-r`, `points-g`, `points-b`, `channel`, `for`, `histogram`, `max-points`, `label`, `channels`, `presets`, `point-label`, `added-label`, `removed-label`, `preset-label`
 - **Events:** `usa:change`
 - **Slots:** —

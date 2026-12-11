@@ -8,7 +8,7 @@ Seeded orbital dust, a pointer attractor and a press-to-collapse gesture.
 
 - **Category:** physics · **since** 17.6
 - **Import:** `import { defineGravityWell } from 'motionary/components/widgets'` then `defineGravityWell();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `animated`, `paused`, `color`, `accent`, `seed`, `count`, `strength`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

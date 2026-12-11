@@ -8,7 +8,7 @@ A title with an outline twin: the letters hop up into place one by one, then the
 
 - **Category:** text · **since** 17.24
 - **Import:** `import { defineTwinTitle } from 'motionary/components/widgets'` then `defineTwinTitle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `sub`, `level`, `offset`, `stagger`, `from`, `trigger`, `feel`
 - **Events:** `usa:reveal`
 - **Slots:** —

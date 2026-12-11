@@ -8,7 +8,7 @@ A cassette whose reels trade tape as it plays: the full reel turns slowly, the b
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineCassetteTape } from 'motionary/components/widgets'` then `defineCassetteTape();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `duration`, `for`, `text`, `side`, `label`, `play-label`, `rewind-label`, `disabled`, `haptics`
 - **Events:** `usa:end`, `usa:play`, `usa:pause`, `usa:rewind`
 - **Slots:** —

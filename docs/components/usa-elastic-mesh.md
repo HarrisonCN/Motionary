@@ -8,7 +8,7 @@ Pull a spring mesh and release it to settle back to its rest positions.
 
 - **Category:** physics · **since** 17.6
 - **Import:** `import { defineElasticMesh } from 'motionary/components/widgets'` then `defineElasticMesh();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `animated`, `paused`, `color`, `accent`, `strength`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

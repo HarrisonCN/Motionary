@@ -8,7 +8,7 @@ A password field whose four segments fill and change colour with strength.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineStrengthMeter } from 'motionary/components/widgets'` then `defineStrengthMeter();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `name`, `placeholder`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

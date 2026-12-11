@@ -8,7 +8,7 @@ Adding pops the count badge and shakes the bag; the count is read out politely.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineCartBadge } from 'motionary/components/widgets'` then `defineCartBadge();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `count`, `max`, `label`, `add-label`, `disabled`
 - **Events:** `usa:add`, `usa:open`
 - **Slots:** —

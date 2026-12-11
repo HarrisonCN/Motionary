@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 8.8
 - **Import:** `import { defineSpatialCard } from 'motionary/components/widgets'` then `defineSpatialCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** —
 - **Events:** `usa:focus-depth`
 - **Slots:** —

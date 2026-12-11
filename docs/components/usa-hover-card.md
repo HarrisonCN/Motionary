@@ -8,7 +8,7 @@ A preview card opens when the pointer rests on a trigger or it takes focus, and 
 
 - **Category:** ui · **since** 17.15
 - **Import:** `import { defineHoverCard } from 'motionary/components/widgets'` then `defineHoverCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `open-delay`, `close-delay`, `placement`, `open`
 - **Events:** `usa:toggle`
 - **Slots:** —

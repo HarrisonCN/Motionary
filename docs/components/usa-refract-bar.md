@@ -8,7 +8,7 @@ A floating frosted tab bar with a violet droplet that stretches toward the tab y
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineRefractBar } from 'motionary/components/widgets'` then `defineRefractBar();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `tabs`, `value`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

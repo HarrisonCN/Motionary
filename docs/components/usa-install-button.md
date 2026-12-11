@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 10.1 · **changed in** 13.1
 - **Import:** `import { defineInstallButton } from 'motionary/components/widgets'` then `defineInstallButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `package`, `managers`, `cdn`, `dev`, `manager`
 - **Events:** `usa:copy`
 - **Slots:** —
@@ -18,7 +18,7 @@
 ## Minimal example
 
 ```html
-<usa-install-button package="motionary" managers="npm pnpm yarn bun cdn" cdn="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></usa-install-button>
+<usa-install-button package="motionary" managers="npm pnpm yarn bun cdn" cdn="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime.iife.js"></usa-install-button>
 ```
 
 ## ES module
@@ -31,6 +31,6 @@ defineMoAliases(); // <mo-*> names (the usa-* names keep working)
 defineInstallButton(); // registers <mo-install-button>
 
 /* then use it in your HTML:
-<mo-install-button package="motionary" managers="npm pnpm yarn bun cdn" cdn="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></mo-install-button>
+<mo-install-button package="motionary" managers="npm pnpm yarn bun cdn" cdn="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime.iife.js"></mo-install-button>
 */
 ```

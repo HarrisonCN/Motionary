@@ -8,7 +8,7 @@ Preserve original fields and FormData while validating steps and managing focus.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineFormStepper } from 'motionary/components/widgets'` then `defineFormStepper();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `step`, `disabled`, `back-label`, `next-label`, `complete-label`
 - **Events:** `usa:step-change`, `usa:invalid`, `usa:complete`
 - **Slots:** —

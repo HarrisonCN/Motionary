@@ -8,7 +8,7 @@ Metal tubes on a wooden bar, longest for the lowest note. Sweep across them and 
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineWindChime } from 'motionary/components/widgets'` then `defineWindChime();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `notes`, `wind`, `sound`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:ring`
 - **Slots:** —

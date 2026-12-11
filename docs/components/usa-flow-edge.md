@@ -8,7 +8,7 @@ Wrap any panel and a thin band of iridescent light runs round its edge with a so
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineFlowEdge } from 'motionary/components/widgets'` then `defineFlowEdge();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `idle`, `radius`, `width`, `glow`, `colors`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@ One of 42 small looping line icons on a frosted tile with its word underneath: B
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineLineLoop } from 'motionary/components/widgets'` then `defineLineLoop();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `label`, `size`, `speed`, `bare`, `paused`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@ Copies text to the clipboard: the icon springs away and a tick pops in, or the b
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringCopy } from 'motionary/components/widgets'` then `defineSpringCopy();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `for`, `label`, `copied-label`, `failed-label`, `show-text`, `reset`, `fx`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:copy`
 - **Slots:** —

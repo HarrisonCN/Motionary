@@ -8,7 +8,7 @@ Rub away a foil to reveal what is underneath; sparkles trail the scratch and a R
 
 - **Category:** gesture · **since** 17.13
 - **Import:** `import { defineScratchCard } from 'motionary/components/widgets'` then `defineScratchCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `color`, `label`, `reveal-label`, `threshold`, `brush`
 - **Events:** `usa:reveal`
 - **Slots:** —

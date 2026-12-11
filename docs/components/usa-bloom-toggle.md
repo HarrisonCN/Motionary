@@ -8,7 +8,7 @@ A toggle shaped like a bud whose petals unfold one after another round the centr
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineBloomToggle } from 'motionary/components/widgets'` then `defineBloomToggle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `petals`, `label`, `hide-label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

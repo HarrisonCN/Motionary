@@ -8,7 +8,7 @@ Panels that travel sideways while the page scrolls down; a snap scroller on narr
 
 - **Category:** page · **since** 17.10
 - **Import:** `import { defineHorizontalScroll } from 'motionary/components/widgets'` then `defineHorizontalScroll();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `panel-width`, `gap`, `progress`, `min-width`, `label`
 - **Events:** `usa:change`
 - **Slots:** —

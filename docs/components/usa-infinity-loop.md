@@ -8,7 +8,7 @@ A short stroke runs along a figure-eight track.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineInfinityLoop } from 'motionary/components/widgets'` then `defineInfinityLoop();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `paused`, `duration`
 - **Events:** —
 - **Slots:** —

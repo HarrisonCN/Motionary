@@ -8,7 +8,7 @@ A floating chat head you drag anywhere: let go and it is thrown to the nearer ed
 
 - **Category:** ui · **since** 17.20
 - **Import:** `import { defineChatHead } from 'motionary/components/widgets'` then `defineChatHead();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `side`, `count`, `label`, `inset`, `feel`, `haptics`
 - **Events:** `usa:dock`, `usa:dismiss`, `usa:restore`, `usa:tap`
 - **Slots:** —

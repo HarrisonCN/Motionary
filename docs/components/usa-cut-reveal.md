@@ -8,7 +8,7 @@ Copies of the content are sliced, shredded, split or torn and fly together to re
 
 - **Category:** timeline · **since** 17.10
 - **Import:** `import { defineCutReveal } from 'motionary/components/widgets'` then `defineCutReveal();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `cut`, `pieces`, `duration`, `trigger`
 - **Events:** `usa:done`
 - **Slots:** —

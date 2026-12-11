@@ -8,7 +8,7 @@ Two colors of particles advect through a pointer-stirred flow field.
 
 - **Category:** physics · **since** 17.6
 - **Import:** `import { defineInkFlow } from 'motionary/components/widgets'` then `defineInkFlow();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `animated`, `paused`, `color`, `accent`, `seed`, `count`, `strength`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ A take-a-number machine with its now-serving sign. Take a number and a paper tic
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineTicketDispenser } from 'motionary/components/widgets'` then `defineTicketDispenser();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `prefix`, `digits`, `next`, `serving`, `per`, `take-label`, `call-label`, `label`, `sound`, `disabled`, `haptics`
 - **Events:** `usa:take`, `usa:call`
 - **Slots:** —

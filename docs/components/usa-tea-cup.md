@@ -8,7 +8,7 @@ A cup of tea made properly: pick the tea and pour at its temperature, watch it c
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineTeaCup } from 'motionary/components/widgets'` then `defineTeaCup();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `tea`, `room`, `speed`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:steeped`, `usa:cool`, `usa:pour`, `usa:sip`
 - **Slots:** —

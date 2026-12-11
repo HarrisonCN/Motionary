@@ -8,7 +8,7 @@ Soap bubbles with a little something inside each, bobbing and swaying. Tap one a
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { defineFloatBubbles } from 'motionary/components/widgets'` then `defineFloatBubbles();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `reform`, `label`, `pop-label`, `haptics`
 - **Events:** `usa:pop`
 - **Slots:** —

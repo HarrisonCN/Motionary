@@ -8,7 +8,7 @@ A button still in its protective film: drag the lifted corner or press it and th
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { definePeelButton } from 'motionary/components/widgets'` then `definePeelButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `done-label`, `peeled`, `haptics`
 - **Events:** `usa:peel`, `usa:press`
 - **Slots:** —

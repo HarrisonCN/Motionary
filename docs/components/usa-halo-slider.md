@@ -8,7 +8,7 @@ A native range with a luminous glass thumb. Touch, keyboard, min/max/step, form 
 
 - **Category:** ui · **since** 17.4
 - **Import:** `import { defineHaloSlider } from 'motionary/components/widgets'` then `defineHaloSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `min`, `max`, `step`, `disabled`, `label`, `name`, `theme`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ An AI run as a short timeline: the prompt in a chip, then each stage with a loop
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineAgentRun } from 'motionary/components/widgets'` then `defineAgentRun();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `prompt`, `stages`, `autoplay`, `loop`, `speed`, `done-label`
 - **Events:** `usa:stage`, `usa:done`
 - **Slots:** —

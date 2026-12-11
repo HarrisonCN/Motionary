@@ -8,7 +8,7 @@ Each letter rolls up and is replaced by itself on hover, one after another; scre
 
 - **Category:** text · **since** 17.12
 - **Import:** `import { defineLetterSwap } from 'motionary/components/widgets'` then `defineLetterSwap();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `stagger`, `direction`
 - **Events:** —
 - **Slots:** —

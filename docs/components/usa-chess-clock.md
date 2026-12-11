@@ -8,7 +8,7 @@ A two-sided game clock. Press your plunger when your move is done: your time sto
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineChessClock } from 'motionary/components/widgets'` then `defineChessClock();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `time`, `left-label`, `right-label`, `pause-label`, `reset-label`, `label`, `disabled`, `haptics`
 - **Events:** `usa:flag`, `usa:switch`, `usa:pause`, `usa:reset`
 - **Slots:** —

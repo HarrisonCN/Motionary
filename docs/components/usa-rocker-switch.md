@@ -8,7 +8,7 @@ A rocker like the power switch on a power strip: the paddle tips about its middl
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineRockerSwitch } from 'motionary/components/widgets'` then `defineRockerSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `on-label`, `off-label`, `label`, `hide-label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

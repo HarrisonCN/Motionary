@@ -8,7 +8,7 @@ A ruler you fling under a fixed needle to pick a value, as health apps pick a we
 
 - **Category:** ui · **since** 17.20
 - **Import:** `import { defineFlingRuler } from 'motionary/components/widgets'` then `defineFlingRuler();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `min`, `max`, `step`, `value`, `major`, `spacing`, `unit`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

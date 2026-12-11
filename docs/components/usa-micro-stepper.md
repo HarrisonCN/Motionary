@@ -8,7 +8,7 @@ Digits roll on a spring, held buttons speed up, and at a limit the number leans 
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroStepper } from 'motionary/components/widgets'` then `defineMicroStepper();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `min`, `max`, `step`, `value`, `label`, `name`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

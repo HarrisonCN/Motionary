@@ -8,7 +8,7 @@ Type and press Enter or comma to make a chip that pops in; Backspace removes the
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineChipInput } from 'motionary/components/widgets'` then `defineChipInput();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`, `placeholder`, `max`, `name`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

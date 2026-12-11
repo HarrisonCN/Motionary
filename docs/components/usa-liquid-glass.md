@@ -8,7 +8,7 @@ A glass pane that blurs and bends what is behind it, catches a highlight under t
 
 - **Category:** depth · **since** 17.10
 - **Import:** `import { defineLiquidGlass } from 'motionary/components/widgets'` then `defineLiquidGlass();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `strength`, `blur`, `tint`, `radius`, `pressable`
 - **Events:** —
 - **Slots:** —

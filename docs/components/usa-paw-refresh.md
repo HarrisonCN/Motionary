@@ -8,7 +8,7 @@ Pull a list down and a soft pink 3D cat paw reaches in, toe beans spreading; let
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { definePawRefresh } from 'motionary/components/widgets'` then `definePawRefresh();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `threshold`, `duration`, `label`, `haptics`
 - **Events:** `usa:done`, `usa:refresh`
 - **Slots:** —

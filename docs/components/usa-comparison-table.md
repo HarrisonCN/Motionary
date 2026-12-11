@@ -8,7 +8,7 @@ A plain table gets check marks, a highlighted column with a badge, a sticky firs
 
 - **Category:** layout · **since** 17.15
 - **Import:** `import { defineComparisonTable } from 'motionary/components/widgets'` then `defineComparisonTable();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `highlight`, `badge-label`, `diff-label`, `differences`, `label`
 - **Events:** `usa:filter`
 - **Slots:** —

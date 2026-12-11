@@ -8,7 +8,7 @@ Round eyes that watch the pointer wherever it goes on the page, each pupil turni
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { defineFollowEyes } from 'motionary/components/widgets'` then `defineFollowEyes();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `count`, `label`, `lazy`, `feel`
 - **Events:** `usa:blink`
 - **Slots:** —

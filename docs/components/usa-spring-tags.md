@@ -8,7 +8,7 @@ Tags pop in and shrink away; a duplicate makes the chip that already has it shak
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringTags } from 'motionary/components/widgets'` then `defineSpringTags();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`, `placeholder`, `max`, `max-length`, `name`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:reject`, `usa:change`
 - **Slots:** —

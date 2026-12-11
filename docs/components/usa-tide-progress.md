@@ -8,7 +8,7 @@ A progress flask filled with water: the level rises on a spring, the surface rol
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineTideProgress } from 'motionary/components/widgets'` then `defineTideProgress();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `shape`, `label`, `hide-value`
 - **Events:** `usa:complete`
 - **Slots:** —

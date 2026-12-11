@@ -8,7 +8,7 @@ An hourglass you flip to start a timer. The sand drains from the top bulb into t
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineHourglass } from 'motionary/components/widgets'` then `defineHourglass();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `duration`, `autostart`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:done`, `usa:flip`
 - **Slots:** —

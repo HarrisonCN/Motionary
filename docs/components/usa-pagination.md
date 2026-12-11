@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 6.7 · **changed in** 13.3
 - **Import:** `import { definePagination } from 'motionary/components/widgets'` then `definePagination();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `total`, `siblings`, `label`
 - **Events:** `usa:change`
 - **Slots:** —

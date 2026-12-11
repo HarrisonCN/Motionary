@@ -8,7 +8,7 @@ Search, group tabs and a grid walked with arrow keys; a pick pops and can type i
 
 - **Category:** ui · **since** 17.13
 - **Import:** `import { defineEmojiPicker } from 'motionary/components/widgets'` then `defineEmojiPicker();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `for`, `label`, `search-label`, `recent-label`, `empty-label`, `columns`, `remember`
 - **Events:** `usa:pick`
 - **Slots:** —

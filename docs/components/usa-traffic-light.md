@@ -8,7 +8,7 @@ A crossing: the cars' light beside a walk signal and its push button. Push to cr
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineTrafficLight } from 'motionary/components/widgets'` then `defineTrafficLight();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `times`, `wait`, `auto`, `label`, `push-label`, `disabled`, `haptics`
 - **Events:** `usa:count`, `usa:change`, `usa:request`
 - **Slots:** —

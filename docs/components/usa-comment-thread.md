@@ -8,7 +8,7 @@ Nested articles become a thread with avatars, likes that pop, reply forms and fo
 
 - **Category:** ui · **since** 17.13
 - **Import:** `import { defineCommentThread } from 'motionary/components/widgets'` then `defineCommentThread();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `you`, `reply-label`, `like-label`, `send-label`, `hide-label`, `show-label`, `show-one-label`, `placeholder`
 - **Events:** `usa:like`, `usa:toggle`, `usa:reply`
 - **Slots:** —

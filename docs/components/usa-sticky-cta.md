@@ -8,7 +8,7 @@ A call-to-action bar that slides in once the reader scrolls past a point or elem
 
 - **Category:** page · **since** 17.10
 - **Import:** `import { defineStickyCta } from 'motionary/components/widgets'` then `defineStickyCta();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `watch`, `offset`, `position`, `label`, `dismissible`, `close-label`
 - **Events:** `usa:dismiss`
 - **Slots:** —

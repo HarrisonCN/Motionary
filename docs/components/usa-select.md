@@ -8,7 +8,7 @@ Native platform selection, optgroups, validation and form reset.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineSelect } from 'motionary/components/widgets'` then `defineSelect();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `options`, `name`, `placeholder`, `required`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

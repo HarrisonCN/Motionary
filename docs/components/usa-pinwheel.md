@@ -8,7 +8,7 @@ A paper pinwheel on a stick. Drag it round and let go, or flick it, and it keeps
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { definePinwheel } from 'motionary/components/widgets'` then `definePinwheel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `blades`, `friction`, `colors`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:stop`, `usa:spin`
 - **Slots:** —

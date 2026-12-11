@@ -8,7 +8,7 @@ A soft rim of turning colours around a card, a chat box or the whole screen that
 
 - **Category:** ui · **since** 17.21
 - **Import:** `import { defineEdgeGlow } from 'motionary/components/widgets'` then `defineEdgeGlow();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `state`, `level`, `colors`, `fixed`, `label`
 - **Events:** `usa:change`
 - **Slots:** —

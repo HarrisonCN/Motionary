@@ -99,17 +99,17 @@ Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->
 npm i motionary
 ```
 
-不想引入构建工具？直接用 CDN。URL 固定到大版本（`@<!--ver:major-->17<!--/ver-->`）；生产环境请固定到具体版本并加 SRI（[docs/cdn-sri.md](./docs/cdn-sri.md)）：
+不想引入构建工具？直接用 CDN。URL 固定到大版本（`@<!--ver:major-->18<!--/ver-->`）；生产环境请固定到具体版本并加 SRI（[docs/cdn-sri.md](./docs/cdn-sri.md)）：
 
 ```html
-<script src="https://unpkg.com/motionary@17/dist/index.umd.js"></script>            <!-- 滚动 API：window.ScrollAnimate -->
-<script src="https://unpkg.com/motionary@17/dist/presets-extended.umd.js"></script> <!-- 再加 181 个预设 -->
-<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>       <!-- motionary/components 的元素：window.UsaComponents -->
-<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>          <!-- 小部件：window.UsaWidgets -->
+<script src="https://unpkg.com/motionary@18/dist/index.umd.js"></script>            <!-- 滚动 API：window.ScrollAnimate -->
+<script src="https://unpkg.com/motionary@18/dist/presets-extended.umd.js"></script> <!-- 再加 181 个预设 -->
+<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>       <!-- motionary/components 的元素：window.UsaComponents -->
+<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>          <!-- 小部件：window.UsaWidgets -->
 <mo-reveal effect="fade-up"><h2>Hello</h2></mo-reveal>
 ```
 
-jsDelivr 同样可用：`https://cdn.jsdelivr.net/npm/motionary@17/dist/…`。
+jsDelivr 同样可用：`https://cdn.jsdelivr.net/npm/motionary@18/dist/…`。
 
 **元素名。** 从 17.3 起默认元素名是 `<mo-*>`。CDN 打包文件、`defineComponents()`、`defineWidgets()` 以及 17.3 之后的小部件都会自己注册它。以 ES 模块方式单独导入组件或分类时，先调用 `motionary/components/mo` 里的 `defineMoAliases()`。旧的 `<usa-*>` 名称仍可用（已弃用），`npx -p motionary mo-codemod tags --write` 可以把代码里的旧名称批量改掉。`usa:*` 事件和 `--usa-*` CSS 属性对两种名称都有效（[v17 迁移指南](./docs/migrating-to-v17.md)）。
 
@@ -504,8 +504,8 @@ el.animate(intent.keyframes, intent.options);
 
 ## 版本与升级
 
-- **npm dist-tags：** `latest` 指向当前大版本的最新版本（<!--ver:version-->17.34.0<!--/ver-->；从 14.1 起次版本也会移动它）。每个次版本另有自己的标签 `v<major>-<minor>`（例如 `v15-0`），`v15-line` 跟随 15.x，`v14-lts` 为 14.9.x。`motionary` 与 `use-scroll-animate` 总是以相同版本一起发布。
-- **CDN：** URL 固定到大版本（`motionary@<!--ver:major-->17<!--/ver-->`）；固定到具体版本（`motionary@12.4.0`）的链接也继续可用。
+- **npm dist-tags：** `latest` 指向当前大版本的最新版本（<!--ver:version-->18.0.0<!--/ver-->；从 14.1 起次版本也会移动它）。每个次版本另有自己的标签 `v<major>-<minor>`（例如 `v15-0`），`v15-line` 跟随 15.x，`v14-lts` 为 14.9.x。`motionary` 与 `use-scroll-animate` 总是以相同版本一起发布。
+- **CDN：** URL 固定到大版本（`motionary@<!--ver:major-->18<!--/ver-->`）；固定到具体版本（`motionary@12.4.0`）的链接也继续可用。
 - **语义化版本：** 破坏性变更只出现在大版本中，并配有迁移指南和 codemod。弃用的接口会保留到下一个大版本，带 `@deprecated` 类型，运行时不发警告。
 - **稳定与实验性：** 滚动 API、`motionary/core`、预设、`motionary/motion`、`motionary/scene`、`motionary/runtime/*`、`<mo-*>` 组件与小部件、框架适配层和 CLI 属于稳定部分。Motion Studio（`motionary/studio/*`）、AI 助手与 provider、MCP 服务器、Figma 插件和跨平台导出属于实验性功能，可能在次版本中变化（[docs/stability.md](./docs/stability.md)）。
 - **各版本有什么：** 每个组件和运行时模块的 `since` / `changed`（[docs/version-compat.md](./docs/version-compat.md)），逐项功能支持情况（[docs/compat-matrix.md](./docs/compat-matrix.md)）。详情：[docs/versions.md](./docs/versions.md) · [CHANGELOG.md](./CHANGELOG.md)。

@@ -8,7 +8,7 @@ Icons circling a center on up to three rings, kept upright; pauses on hover.
 
 - **Category:** depth · **since** 17.12
 - **Import:** `import { defineOrbitRings } from 'motionary/components/widgets'` then `defineOrbitRings();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `radius`, `duration`, `label`
 - **Events:** —
 - **Slots:** —

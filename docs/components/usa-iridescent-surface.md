@@ -8,7 +8,7 @@ A pearlescent sheet coloured by thin-film optics, like a soap bubble: the film t
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineIridescentSurface } from 'motionary/components/widgets'` then `defineIridescentSurface();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `thickness`, `strength`, `tilt`, `still`, `label`
 - **Events:** `usa:tilt`
 - **Slots:** —

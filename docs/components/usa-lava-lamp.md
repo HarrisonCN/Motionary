@@ -8,7 +8,7 @@ A lava lamp that takes its time, like a real one. Switch it on and the bulb warm
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineLavaLamp } from 'motionary/components/widgets'` then `defineLavaLamp();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `off`, `blobs`, `seed`, `speed`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:warm`, `usa:power`
 - **Slots:** —

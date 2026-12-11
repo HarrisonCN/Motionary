@@ -8,7 +8,7 @@ The moon tonight or on any night: it works out the moon's age from the lunar mon
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineMoonPhase } from 'motionary/components/widgets'` then `defineMoonPhase();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `date`, `locale`, `breath`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

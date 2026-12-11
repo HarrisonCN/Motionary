@@ -8,7 +8,7 @@ A switch with a soft glossy knob that stretches as it travels, lands with a squa
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineJellySwitch } from 'motionary/components/widgets'` then `defineJellySwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `disabled`, `label`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

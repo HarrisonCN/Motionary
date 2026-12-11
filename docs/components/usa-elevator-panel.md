@@ -8,7 +8,7 @@ An elevator: the button panel beside a shaft that shows the car. Press floors in
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineElevatorPanel } from 'motionary/components/widgets'` then `defineElevatorPanel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `floors`, `floor`, `travel-ms`, `door-ms`, `label`, `sound`, `disabled`, `haptics`
 - **Events:** `usa:door`, `usa:arrive`, `usa:call`
 - **Slots:** —

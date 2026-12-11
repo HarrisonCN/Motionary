@@ -8,7 +8,7 @@ A frame springs from card to card as you pick a plan; a native radio group.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { definePlanPicker } from 'motionary/components/widgets'` then `definePlanPicker();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `plans`, `value`, `label`, `name`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

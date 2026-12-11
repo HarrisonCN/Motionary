@@ -8,7 +8,7 @@ Supplied readings with a colored bar history and trend text; no medical inferenc
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineGlucoseSparkline } from 'motionary/components/widgets'` then `defineGlucoseSparkline();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `values`, `unit`, `trend`, `start`, `middle`, `end`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

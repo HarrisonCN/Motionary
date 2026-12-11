@@ -8,7 +8,7 @@ A sun slides behind a moon as the switch turns on; a native switch button undern
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineEclipseToggle } from 'motionary/components/widgets'` then `defineEclipseToggle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

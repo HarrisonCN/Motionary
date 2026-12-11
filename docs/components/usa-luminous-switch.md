@@ -8,7 +8,7 @@ A spring glass thumb, moving edge halo and a 64-particle sun/moon morph. Native 
 
 - **Category:** ui · **since** 17.4
 - **Import:** `import { defineLuminousSwitch } from 'motionary/components/widgets'` then `defineLuminousSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `disabled`, `label`, `name`, `value`, `target`, `theme`
 - **Events:** `usa:change`
 - **Slots:** —

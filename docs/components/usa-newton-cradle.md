@@ -8,7 +8,7 @@ A row of steel balls on strings. Click it and the end ball swings in, the far on
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineNewtonCradle } from 'motionary/components/widgets'` then `defineNewtonCradle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `count`, `amp`, `label`, `disabled`, `haptics`
 - **Events:** `usa:swing`, `usa:settle`
 - **Slots:** —

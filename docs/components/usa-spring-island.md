@@ -8,7 +8,7 @@ A pill that morphs into a card and back on one spring: size and corners overshoo
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineSpringIsland } from 'motionary/components/widgets'` then `defineSpringIsland();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `expanded`, `label`, `close`, `feel`, `haptics`
 - **Events:** `usa:toggle`
 - **Slots:** —

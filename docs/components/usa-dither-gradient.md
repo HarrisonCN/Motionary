@@ -8,7 +8,7 @@ A gradient in only the colours you list, blended by an ordered (Bayer) dither of
 
 - **Category:** background · **since** 17.21
 - **Import:** `import { defineDitherGradient } from 'motionary/components/widgets'` then `defineDitherGradient();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `colors`, `shape`, `angle`, `pixel`, `matrix`, `speed`, `paused`, `label`
 - **Events:** —
 - **Slots:** —

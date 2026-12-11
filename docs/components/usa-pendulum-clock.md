@@ -8,7 +8,7 @@ A wall clock with a seconds pendulum that has to be wound. It keeps your time, s
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { definePendulumClock } from 'motionary/components/widgets'` then `definePendulumClock();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `time`, `run`, `wound`, `sound`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:strike`, `usa:stop`, `usa:wind`
 - **Slots:** —

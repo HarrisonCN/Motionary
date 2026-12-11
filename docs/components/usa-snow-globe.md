@@ -8,7 +8,7 @@ A glass dome with a little scene inside. Shake it (click, or drag it side to sid
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineSnowGlobe } from 'motionary/components/widgets'` then `defineSnowGlobe();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `flakes`, `seed`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:settle`, `usa:shake`
 - **Slots:** —
