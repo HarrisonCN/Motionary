@@ -1,4 +1,4 @@
-import { d as drumVoice } from './machine-kit-32-cT7duBlx.js';
+import { d as drumVoice } from './machine-kit-32-DSiMb1KF.js';
 
 /**
  * 17.32 sound for the everyday-machine widgets that make a noise when their `sound` attribute is set (drum-pad,
@@ -94,4 +94,4 @@ function machineDrum(name) {
 }
 
 export { machineDrum as a, machineBell as b, machineTone as m };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/machine-audio-32-tyHckzbp.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/machine-audio-32-Dd91DaWf.js.map

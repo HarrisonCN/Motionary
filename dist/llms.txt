@@ -1,6 +1,6 @@
 # Motionary 17.33.0
 
-> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 541 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
+> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 550 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
 Install: `npm i motionary` · CDN: https://unpkg.com/motionary@17/dist/components.umd.js (+ https://unpkg.com/motionary@17/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
@@ -42,6 +42,8 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-acrylic>` (legacy `<usa-acrylic>`; motionary/components/background): Windows Fluent materials: frosted acrylic (backdrop blur + tint + noise) and mica. Solid fallback when transparency is reduced.
 - `<mo-activity-wall>` (legacy `<usa-activity-wall>`; motionary/components/widgets): Drifting columns; pauses on hover, focus, hidden tabs and reduced motion.
 - `<mo-add-to-cart>` (legacy `<usa-add-to-cart>`; motionary/components/widgets): 7.3: a buy button — the product photo flies on an arc into the cart, the cart badge bumps and the button morphs into a ✓ “Added” state. Works with <usa-cart-dra
+- `<mo-agent-desk>` (legacy `<usa-agent-desk>`; motionary/components/widgets): A small agents app in three panes that runs by itself: tasks on the left (the active one breathes), its stages in the middle, tool calls sliding in on the right
+- `<mo-agent-run>` (legacy `<usa-agent-run>`; motionary/components/widgets): An AI run as a short timeline: the prompt in a chip, then each stage with a looping line icon and a running time; finished stages get a check and the line fills
 - `<mo-ai-stream>` (legacy `<usa-ai-stream>`; motionary/components/widgets): The answer panel of an AI assistant. Push chunks as they arrive and it reveals them as a steady flow of words, catching up when it falls behind. Thinking, strea
 - `<mo-align-switch>` (legacy `<usa-align-switch>`; motionary/components/widgets): Three-way text alignment switch whose preview lines slide to the new side.
 - `<mo-ambient>` (legacy `<usa-ambient>`; motionary/components/page): A fixed page-wide layer: drifting particles, falling snow, twinkling stars, film grain or a gradient that shifts with scroll.
@@ -142,6 +144,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-dock>` (legacy `<usa-dock>`; motionary/components/widgets): 6.6: items magnify with a smooth cosine falloff as the pointer moves along the dock, neighbours make room, labels pop above the hovered item and a click bounces
 - `<mo-domino-row>` (legacy `<usa-domino-row>`; motionary/components/widgets): A button with a row of dominoes: press it and they knock each other down along the row until the last lies flat; press again and they stand back up.
 - `<mo-donut-chart>` (legacy `<usa-donut-chart>`; motionary/components/widgets): Slices draw in one after another and the total counts up; the legend is real buttons.
+- `<mo-dot-matrix-gen>` (legacy `<usa-dot-matrix-gen>`; motionary/components/widgets): An image-generation pill: a round 8 × 8 LED matrix flickers as noise, drifts toward a picture and settles into it while the stage word changes, Imagining to Ups
 - `<mo-dot-network>` (legacy `<usa-dot-network>`; motionary/components/background): A dot grid that swells and links up with lines around the pointer.
 - `<mo-dot-plot>` (legacy `<usa-dot-plot>`; motionary/components/widgets): A dot per item on a shared scale, or a dumbbell joining two series to show the gap.
 - `<mo-dotlottie>` (legacy `<usa-dotlottie>`; motionary/components/dotlottie; requires motionary/runtime/vector + motionary/runtime/lottie-state): 10.9: plays .lottie files with their themes (slots recoloured by a theme from the file) and state machines — playback states, event / numeric / boolean guards, 
@@ -270,9 +273,12 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-leaf-tabs>` (legacy `<usa-leaf-tabs>`; motionary/components/widgets): Tabs whose panels turn like book pages: a later tab folds the current page away to the left before the next swings down, an earlier one turns back.
 - `<mo-lens-stack>` (legacy `<usa-lens-stack>`; motionary/components/widgets; requires motionary/runtime/spatial-instruments): Separate seven coaxial lens sections with a horizontal drag.
 - `<mo-letter-swap>` (legacy `<usa-letter-swap>`; motionary/components/widgets): Each letter rolls up and is replaced by itself on hover, one after another; screen readers get the word once.
+- `<mo-light-loader>` (legacy `<usa-light-loader>`; motionary/components/widgets): A wireframe solid turning slowly on a dark tile, lit by a warm light that drifts round it: the edges the light passes glow and the rim of the tile catches it. 3
+- `<mo-light-study>` (legacy `<usa-light-study>`; motionary/components/widgets): Five small studies of light moving on black: neon capsules with a light running round each rim, a toolbar whose edge catches a circling light, a route, scanning
 - `<mo-lightbox>` (legacy `<usa-lightbox>`; motionary/components/widgets): Thumbnails that grow into a full-screen dialog; arrows, swipe, zoom and pan, and the picture shrinks back on close.
 - `<mo-like>` (legacy `<usa-like>`; motionary/components/click): A heart that pops with a spring and bursts into particles; aria-pressed, optional count.
 - `<mo-line-chart>` (legacy `<usa-line-chart>`; motionary/components/widgets): Lines draw in with a soft area fill; a crosshair and tooltip follow the pointer or arrow keys; the legend toggles series.
+- `<mo-line-loop>` (legacy `<usa-line-loop>`; motionary/components/widgets): One of 42 small looping line icons on a frosted tile with its word underneath: Brewing, Orbiting, In flight, Splicing DNA, Waxing moon… Thin strokes and one cor
 - `<mo-liquid>` (legacy `<usa-liquid>`; motionary/components/webgl): Click or tap to send water ripples through the image; hover adds a gentle wobble. The plain image stays when WebGL is unavailable.
 - `<mo-liquid-glass>` (legacy `<usa-liquid-glass>`; motionary/components/widgets): A glass pane that blurs and bends what is behind it, catches a highlight under the pointer and squashes on press.
 - `<mo-liquid-lens>` (legacy `<usa-liquid-lens>`; motionary/components/widgets): A drop of liquid glass that magnifies what it sits over: the middle enlarges, the rim bends the picture back and the colours split slightly at the edge. Drag it
@@ -313,6 +319,8 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-milestones>` (legacy `<usa-milestones>`; motionary/components/widgets): 6.5: a progress line grows down the rail as you scroll; each milestone pops its dot and slides its card in when the line reaches it. Alternating sides on wide s
 - `<mo-mochi-jump>` (legacy `<usa-mochi-jump>`; motionary/components/widgets): A soft round mochi that jumps: press and hold and it squashes down as it charges, let go and it springs up stretched tall, then lands with a squash and a wobble
 - `<mo-modal>` (legacy `<usa-modal>`; motionary/components/widgets): 6.3: native <dialog> (top layer, focus trap, Esc) with animated open / close and a blurred backdrop — scale, slide-up, flip, or origin: it grows out of the butt
+- `<mo-moment-grid>` (legacy `<usa-moment-grid>`; motionary/components/widgets): The whole wall: 36 moment tiles of one set with a soft light that drifts after the pointer. `set="dark"` for the glowing black wall.
+- `<mo-moment-tile>` (legacy `<usa-moment-tile>`; motionary/components/widgets): One of 72 small interactive icons from the two "36 interactions" walls: thin lines on paper or a soft glow on black. Some move all the time, some flip (a heart 
 - `<mo-morph>` (legacy `<usa-morph>`; motionary/components/svg): Morph an SVG path through a list of shapes (paths="A | B | C") on click, hover, in view or automatically. Same-structure paths morph point by point.
 - `<mo-morph-card>` (legacy `<usa-morph-card>`; motionary/components/widgets): A card that grows into its detail dialog in one shared-element morph and shrinks back.
 - `<mo-motion>` (legacy `<usa-motion>`; motionary/components/widgets): 9.0: the declarative motion DSL — describe motion as one readable string (“enter: fade-up 600ms stagger 80ms; hover: pop”) on <usa-motion> or any element’s data
@@ -364,6 +372,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-piano-keys>` (legacy `<usa-piano-keys>`; motionary/components/widgets): A small piano keyboard. Press a key and it goes down (with a soft tone when `sound` is set); slide a finger across the keys to play them in turn. On a computer 
 - `<mo-pinch-stage>` (legacy `<usa-pinch-stage>`; motionary/components/widgets): A pan-and-zoom stage for a picture, map or diagram. Drag to pan with a gliding flick and rubber-band edges, pinch to zoom about your fingers, double-tap to zoom
 - `<mo-pinch-zoom>` (legacy `<usa-pinch-zoom>`; motionary/components/gesture): Pinch with two fingers or Ctrl + wheel / trackpad pinch, pan while zoomed, double-tap to toggle; scale and position spring back inside the bounds.
+- `<mo-pixel-status>` (legacy `<usa-pixel-status>`; motionary/components/widgets): An agent status label: a 7 × 7 pixel glyph that animates for the state, the word with a light running across it and three blinking dots. 12 states, Thinking to 
 - `<mo-pixel-transition>` (legacy `<usa-pixel-transition>`; motionary/components/widgets): Square pixels blink in at random to cover a card, the faces swap, and the pixels blink out.
 - `<mo-plan-picker>` (legacy `<usa-plan-picker>`; motionary/components/widgets): A frame springs from card to card as you pick a plan; a native radio group.
 - `<mo-player>` (legacy `<usa-player>`; motionary/components/effects): 5.9: <usa-player> plays a JSON animation — timeline presets, your own keyframes and any registered effect on a shared clock; play / pause / seek / rate / loop, 

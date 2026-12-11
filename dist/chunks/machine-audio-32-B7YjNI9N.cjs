@@ -1,6 +1,6 @@
 'use strict';
 
-var machineKit32 = require('./machine-kit-32-D4XJAe4L.cjs');
+var machineKit32 = require('./machine-kit-32-DnBGaL0p.cjs');
 
 /**
  * 17.32 sound for the everyday-machine widgets that make a noise when their `sound` attribute is set (drum-pad,
@@ -98,4 +98,4 @@ function machineDrum(name) {
 exports.machineBell = machineBell;
 exports.machineDrum = machineDrum;
 exports.machineTone = machineTone;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/machine-audio-32-RMR4MTDh.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/machine-audio-32-B7YjNI9N.cjs.map

@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineTicketDispenser(tag = 'usa-ticket-dispenser') {
     const ctor = base.defineElement(tag, (Base) => class TicketDispenser extends Base {
@@ -39,7 +40,7 @@ function defineTicketDispenser(tag = 'usa-ticket-dispenser') {
             const per = this.num('per', 2);
             let issued = Math.max(0, Math.round(this.num('next', 1)) - 1);
             let serving = Math.max(0, Math.round(this.num('serving', 0)));
-            const label = (n) => machineKit32.ticketLabel(n, prefix, digits);
+            const label = (n) => machineKit32$1.ticketLabel(n, prefix, digits);
             const root = moments.make('div', 'usa-machine usa-ticket');
             root.setAttribute('role', 'group');
             root.setAttribute('aria-label', this.str('label', 'Queue'));
@@ -80,7 +81,7 @@ function defineTicketDispenser(tag = 'usa-ticket-dispenser') {
                     return;
                 issued += 1;
                 mine = issued;
-                const { ahead, minutes } = machineKit32.queueAhead(mine, serving, per);
+                const { ahead, minutes } = machineKit32$1.queueAhead(mine, serving, per);
                 paper.removeAttribute('data-out');
                 void paper.offsetWidth; // restart the slide
                 paper.toggleAttribute('data-out', true);

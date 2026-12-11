@@ -666,6 +666,33 @@ Drifting columns; pauses on hover, focus, hidden tabs and reduced motion.
 </div>
 ```
 
+### <mo-agent-desk> (legacy <usa-agent-desk>) — Agent Desk
+
+A small agents app in three panes that runs by itself: tasks on the left (the active one breathes), its stages in the middle, tool calls sliding in on the right. Optional soft ticks with `sound`.
+
+- Import: `import { defineAgentDesk } from 'motionary/components/widgets'; defineAgentDesk();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `tasks`, `speed`, `sound`, `paused`
+- Events: `usa:stage`, `usa:done`
+
+```html
+<mo-agent-desk></mo-agent-desk>
+```
+
+### <mo-agent-run> (legacy <usa-agent-run>) — Agent Run
+
+An AI run as a short timeline: the prompt in a chip, then each stage with a looping line icon and a running time; finished stages get a check and the line fills down, and a Done pill with the total springs in at the end.
+
+- Import: `import { defineAgentRun } from 'motionary/components/widgets'; defineAgentRun();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `prompt`, `stages`, `autoplay`, `loop`, `speed`, `done-label`
+- Events: `usa:stage`, `usa:done`
+- Methods: `start()`, `reset()`
+
+```html
+<mo-agent-run prompt="帮我规划京都三日游" autoplay loop></mo-agent-run>
+```
+
 ### <mo-ai-stream> (legacy <usa-ai-stream>) — AI stream
 
 The answer panel of an AI assistant. Push chunks as they arrive and it reveals them as a steady flow of words, catching up when it falls behind. Thinking, streaming, done, stopped and error states, Stop, Copy and Retry; screen readers hear whole sentences.
@@ -2148,6 +2175,20 @@ Slices draw in one after another and the total counts up; the legend is real but
 
 ```html
 <mo-donut-chart values="42,28,18,12" labels="Direct,Search,Social,Email" unit="k"></mo-donut-chart>
+```
+
+### <mo-dot-matrix-gen> (legacy <usa-dot-matrix-gen>) — Dot Matrix Generate
+
+An image-generation pill: a round 8 × 8 LED matrix flickers as noise, drifts toward a picture and settles into it while the stage word changes, Imagining to Upscaling, then Done. Press it to run again.
+
+- Import: `import { defineDotMatrixGen } from 'motionary/components/widgets'; defineDotMatrixGen();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `scene`, `stages`, `duration`, `autoplay`, `loop`, `done-label`, `idle-label`, `dot`
+- Events: `usa:stage`, `usa:done`
+- Methods: `generate()`
+
+```html
+<mo-dot-matrix-gen scene="heart" autoplay></mo-dot-matrix-gen>
 ```
 
 ### <mo-dot-network> (legacy <usa-dot-network>) — Dot network
@@ -4081,6 +4122,32 @@ Each letter rolls up and is replaced by itself on hover, one after another; scre
 <mo-letter-swap><a href="#">Get started</a></mo-letter-swap>
 ```
 
+### <mo-light-loader> (legacy <usa-light-loader>) — Light Loader
+
+A wireframe solid turning slowly on a dark tile, lit by a warm light that drifts round it: the edges the light passes glow and the rim of the tile catches it. 36 shapes, from a cube to a Möbius strip.
+
+- Import: `import { defineLightLoader } from 'motionary/components/widgets'; defineLightLoader();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `name`, `tint`, `label`, `size`, `speed`, `bare`
+
+```html
+<mo-light-loader name="torus" tint="amber"></mo-light-loader>
+```
+
+### <mo-light-study> (legacy <usa-light-study>) — Light Study
+
+Five small studies of light moving on black: neon capsules with a light running round each rim, a toolbar whose edge catches a circling light, a route, scanning type and a waveform.
+
+- Import: `import { defineLightStudy } from 'motionary/components/widgets'; defineLightStudy();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `name`, `text`, `caption`
+- Events: `usa:change`
+- Methods: `mount()`, `tickFn()`, `tickFn()`, `defineMoName()`
+
+```html
+<mo-light-study name="toolbar"></mo-light-study>
+```
+
 ### <mo-lightbox> (legacy <usa-lightbox>) — Lightbox gallery
 
 Thumbnails that grow into a full-screen dialog; arrows, swipe, zoom and pan, and the picture shrinks back on close.
@@ -4120,6 +4187,18 @@ Lines draw in with a soft area fill; a crosshair and tooltip follow the pointer 
 
 ```html
 <mo-line-chart values="12,18,15,24,30,28,36|8,10,14,12,16,22,25" labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun" series="Visits,Signups"></mo-line-chart>
+```
+
+### <mo-line-loop> (legacy <usa-line-loop>) — Line Loop
+
+One of 42 small looping line icons on a frosted tile with its word underneath: Brewing, Orbiting, In flight, Splicing DNA, Waxing moon… Thin strokes and one coral dot; every tile on the page shares one clock, so a wall of them moves together.
+
+- Import: `import { defineLineLoop } from 'motionary/components/widgets'; defineLineLoop();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `name`, `label`, `size`, `speed`, `bare`, `paused`
+
+```html
+<mo-line-loop name="brewing"></mo-line-loop>
 ```
 
 ### <mo-liquid> (legacy <usa-liquid>) — Liquid image
@@ -4734,6 +4813,31 @@ A soft round mochi that jumps: press and hold and it squashes down as it charges
   <p>…</p>
   <button data-usa-close="ok">Got it</button>
 </usa-modal>
+```
+
+### <mo-moment-grid> (legacy <usa-moment-grid>) — Moment Grid
+
+The whole wall: 36 moment tiles of one set with a soft light that drifts after the pointer. `set="dark"` for the glowing black wall.
+
+- Import: `import { defineMomentGrid } from 'motionary/components/widgets'; defineMomentGrid();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `set`, `columns`, `haptics`
+
+```html
+<mo-moment-grid set="dark" columns="6"></mo-moment-grid>
+```
+
+### <mo-moment-tile> (legacy <usa-moment-tile>) — Moment Tile
+
+One of 72 small interactive icons from the two "36 interactions" walls: thin lines on paper or a soft glow on black. Some move all the time, some flip (a heart that fills and counts), some play a one-shot (upload, send). Every tile is a button.
+
+- Import: `import { defineMomentTile } from 'motionary/components/widgets'; defineMomentTile();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `name`, `theme`, `pressed`, `label`, `size`, `bare`, `haptics`
+- Events: `usa:change`, `usa:press`
+
+```html
+<mo-moment-tile name="like"></mo-moment-tile>
 ```
 
 ### <mo-morph> (legacy <usa-morph>) — Path morph
@@ -5493,6 +5597,19 @@ Pinch with two fingers or Ctrl + wheel / trackpad pinch, pan while zoomed, doubl
 <usa-pinch-zoom max="4">
   <img src="photo.jpg" alt="…">
 </usa-pinch-zoom>
+```
+
+### <mo-pixel-status> (legacy <usa-pixel-status>) — Pixel Status
+
+An agent status label: a 7 × 7 pixel glyph that animates for the state, the word with a light running across it and three blinking dots. 12 states, Thinking to Done.
+
+- Import: `import { definePixelStatus } from 'motionary/components/widgets'; definePixelStatus();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `state`, `label`, `pixel`, `bare`
+- Events: `usa:change`
+
+```html
+<mo-pixel-status state="searching"></mo-pixel-status>
 ```
 
 ### <mo-pixel-transition> (legacy <usa-pixel-transition>) — Pixel transition

@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 const ORDER = ['green', 'yellow', 'red'];
 function defineTrafficLight(tag = 'usa-traffic-light') {
@@ -31,7 +32,7 @@ function defineTrafficLight(tag = 'usa-traffic-light') {
         mount() {
             const disabled = this.flag('disabled');
             const auto = this.flag('auto');
-            const times = machineKit32.parseTimes(this.getAttribute('times'));
+            const times = machineKit32$1.parseTimes(this.getAttribute('times'));
             const waitMs = Math.max(0, this.num('wait', 1.5)) * 1000;
             let phase = 'green';
             let since = performance.now();
