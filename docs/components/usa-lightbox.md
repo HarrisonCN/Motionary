@@ -8,7 +8,7 @@ Thumbnails that grow into a full-screen dialog; arrows, swipe, zoom and pan, and
 
 - **Category:** gesture · **since** 17.10
 - **Import:** `import { defineLightbox } from 'motionary/components/widgets'` then `defineLightbox();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `loop`
 - **Events:** `usa:open`, `usa:close`, `usa:change`
 - **Slots:** —

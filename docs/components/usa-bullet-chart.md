@@ -8,7 +8,7 @@ Each measure as a bar against a target line over poor / fair / good bands; met t
 
 - **Category:** layout · **since** 17.15
 - **Import:** `import { defineBulletChart } from 'motionary/components/widgets'` then `defineBulletChart();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `targets`, `labels`, `ranges`, `max`, `colors`, `unit`, `label`, `target-label`, `met-label`, `missed-label`
 - **Events:** `usa:select`
 - **Slots:** —

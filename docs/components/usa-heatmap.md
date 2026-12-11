@@ -8,7 +8,7 @@ A contribution-style calendar that sweeps in; an ARIA grid with arrow keys and a
 
 - **Category:** layout · **since** 17.12
 - **Import:** `import { defineHeatmap } from 'motionary/components/widgets'` then `defineHeatmap();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `start`, `label`, `unit`, `colors`
 - **Events:** `usa:select`
 - **Slots:** —

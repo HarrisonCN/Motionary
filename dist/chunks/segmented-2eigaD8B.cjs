@@ -109,4 +109,4 @@ function defineSegmented(tag = 'usa-segmented') {
 
 exports.SEGMENTED_VARIANTS = SEGMENTED_VARIANTS;
 exports.defineSegmented = defineSegmented;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/segmented-2eigaD8B.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/segmented-2eigaD8B.cjs.map

@@ -8,7 +8,7 @@ Scroll indicators that stretch with the scroll: the dot of the slide in view gro
 
 - **Category:** ui · **since** 17.21
 - **Import:** `import { defineStretchDots } from 'motionary/components/widgets'` then `defineStretchDots();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `for`, `stretch`, `label`, `dot-label`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

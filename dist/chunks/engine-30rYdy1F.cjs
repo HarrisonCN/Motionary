@@ -316,4 +316,4 @@ exports.createMatterEngine = createMatterEngine;
 exports.cubicResponse = cubicResponse;
 exports.finite = finite;
 exports.springResponse = springResponse;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/engine-30rYdy1F.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/engine-30rYdy1F.cjs.map

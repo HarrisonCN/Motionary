@@ -8,7 +8,7 @@ A clear protractor with a swinging arm. Drag the arm round the centre and the sw
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineProtractor } from 'motionary/components/widgets'` then `defineProtractor();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `step`, `label`, `disabled`, `haptics`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

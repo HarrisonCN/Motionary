@@ -8,7 +8,7 @@ The whole wall: 36 moment tiles of one set with a soft light that drifts after t
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineMomentGrid } from 'motionary/components/widgets'` then `defineMomentGrid();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `set`, `columns`, `haptics`
 - **Events:** —
 - **Slots:** —

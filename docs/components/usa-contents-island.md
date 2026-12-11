@@ -8,7 +8,7 @@ A floating island over long content with the section you are reading, a ring tha
 
 - **Category:** ui · **since** 17.21
 - **Import:** `import { defineContentsIsland } from 'motionary/components/widgets'` then `defineContentsIsland();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `for`, `selector`, `label`, `expanded`, `fixed`, `placement`, `offset`, `feel`, `haptics`
 - **Events:** `usa:section`, `usa:toggle`
 - **Slots:** —

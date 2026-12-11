@@ -8,7 +8,7 @@ Panels open on a spring that reverses smoothly mid-way, the content drifts in af
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringAccordion } from 'motionary/components/widgets'` then `defineSpringAccordion();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `open`, `multiple`, `feel`, `haptics`
 - **Events:** `usa:toggle`
 - **Slots:** —

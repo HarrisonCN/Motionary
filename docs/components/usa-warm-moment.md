@@ -8,7 +8,7 @@ Eight small cells of warm light, a lamp, a candle, a sunrise, a kettle, a window
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineWarmMoment } from 'motionary/components/widgets'` then `defineWarmMoment();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `off`, `label`, `size`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

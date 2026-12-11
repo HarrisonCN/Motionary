@@ -8,7 +8,7 @@ Lines from before to after show rises and falls; end labels never overlap and ea
 
 - **Category:** svg · **since** 17.15
 - **Import:** `import { defineSlopeChart } from 'motionary/components/widgets'` then `defineSlopeChart();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `before`, `after`, `labels`, `from-label`, `to-label`, `unit`, `label`
 - **Events:** `usa:select`
 - **Slots:** —

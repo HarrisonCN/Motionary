@@ -443,7 +443,7 @@ describe('home page collections', () => {
 
   it('loads widgets only when the section is near, from dist with a CDN fallback', () => {
     expect(js).toContain("new URL('../dist/', import.meta.url)");
-    expect(js).toContain('https://unpkg.com/motionary@17/dist/');
+    expect(js).toContain('https://unpkg.com/motionary@18/dist/');
     expect(js).toContain('IntersectionObserver');
     expect(js).toContain("rootMargin: '400px 0px'");
     expect(js).toContain('shortcut="none"');

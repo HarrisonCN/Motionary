@@ -8,7 +8,7 @@ A card like a sticker whose corner lifts when you point at it: drag the corner (
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { definePeelCard } from 'motionary/components/widgets'` then `definePeelCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `corner`, `depth`, `peeled`, `label`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

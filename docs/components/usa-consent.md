@@ -8,7 +8,7 @@ Explicit essential and optional choices; no cookies, storage or services are cha
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineConsent } from 'motionary/components/widgets'` then `defineConsent();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `analytics`, `marketing`, `disabled`, `name`
 - **Events:** `usa:change`, `usa:consent`
 - **Slots:** —

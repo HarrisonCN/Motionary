@@ -8,7 +8,7 @@ Separate seven coaxial lens sections with a horizontal drag.
 
 - **Category:** depth · **since** 17.8
 - **Import:** `import { defineLensStack } from 'motionary/components/widgets'` then `defineLensStack();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —
@@ -32,11 +32,11 @@ defineLensStack(); // registers <usa-lens-stack> — after the prerequisites
 3. **CDN:**
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime/spatial-instruments.iife.js"></script>
 <!-- then the component bundles -->
-<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
-<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>
 ```
 
 ## Minimal example

@@ -8,7 +8,7 @@ The box squashes under the finger, fills with a springy pop and then draws its t
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroCheckbox } from 'motionary/components/widgets'` then `defineMicroCheckbox();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `indeterminate`, `disabled`, `label`, `name`, `value`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

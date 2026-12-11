@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var card = require('../chunks/card-Cw7e7qof.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
-var breath = require('../chunks/breath-DqD1yOQB.cjs');
+var breath = require('../chunks/breath-D66tduR2.cjs');
 
 function defineGlassCard(tag = 'usa-glass-card') {
     const ctor = base.defineElement(tag, (Base) => class GlassCard extends Base {
@@ -43,4 +43,4 @@ function defineGlassCard(tag = 'usa-glass-card') {
 }
 
 exports.defineGlassCard = defineGlassCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/glass-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/glass-card.cjs.map

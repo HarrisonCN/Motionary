@@ -8,7 +8,7 @@ A voice-note player whose waveform is the seek bar: it fills in as it plays, the
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { defineScrubWave } from 'motionary/components/widgets'` then `defineScrubWave();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `for`, `duration`, `value`, `bars`, `peaks`, `seed`, `label`, `play-label`, `pause-label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:seek`, `usa:ended`, `usa:play`
 - **Slots:** —

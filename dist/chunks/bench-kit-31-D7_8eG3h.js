@@ -341,4 +341,4 @@ function deviceTilt(beta, gamma, turn = 0) {
 }
 
 export { parseControl as A, parseTeeth as B, parseWeights as C, protractorAngle as D, isSolved as E, rodBeads as F, shuffleBoard as G, slide as H, snapAngle as I, solvedBoard as J, KEY_ROW as K, spineLean as L, spineLook as M, tilesHome as N, valueOfBits as O, wheelDrag as P, wheelStep as Q, zipperGap as R, zipperSettle as S, abacusDigits as a, abacusValue as b, angleKind as c, arrowTile as d, beadTouch as e, beamTilt as f, bitText as g, bitsOf as h, bubbleAt as i, canSlide as j, clockFace as k, deviceTilt as l, gearPath as m, noteFreq as n, gearPhase as o, parseNote as p, gearRadius as q, gearRatios as r, seeded as s, hashText as t, isBlack as u, isLevel as v, keyLayout as w, lockMatch as x, noteName as y, panSums as z };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/bench-kit-31-D7_8eG3h.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/bench-kit-31-D7_8eG3h.js.map

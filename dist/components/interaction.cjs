@@ -404,4 +404,4 @@ exports.definePress = definePress;
 exports.defineRipple = defineRipple;
 exports.defineSpotlight = defineSpotlight;
 exports.defineTilt = defineTilt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/interaction.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/interaction.cjs.map

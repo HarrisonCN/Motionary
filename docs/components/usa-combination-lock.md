@@ -8,7 +8,7 @@ A luggage lock with number wheels. Roll a wheel by dragging, the mouse wheel or 
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineCombinationLock } from 'motionary/components/widgets'` then `defineCombinationLock();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `wheels`, `value`, `code`, `label`, `disabled`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

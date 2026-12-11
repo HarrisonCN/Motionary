@@ -8,7 +8,7 @@ A week of day buttons with paging, today marked and dots on busy days; arrow key
 
 - **Category:** ui · **since** 17.15
 - **Import:** `import { defineCalendarStrip } from 'motionary/components/widgets'` then `defineCalendarStrip();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `start`, `days`, `week-start`, `marks`, `min`, `max`, `locale`, `label`, `prev-label`, `next-label`, `name`
 - **Events:** `usa:page`, `usa:change`
 - **Slots:** —

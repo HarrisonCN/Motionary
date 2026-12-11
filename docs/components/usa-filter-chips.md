@@ -8,7 +8,7 @@ Toggle chips that filter a list by data-tags; leaving items fade and the rest cl
 
 - **Category:** layout · **since** 17.10
 - **Import:** `import { defineFilterChips } from 'motionary/components/widgets'` then `defineFilterChips();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `value`, `target`, `multiple`, `match`, `label`, `all-label`
 - **Events:** `usa:change`
 - **Slots:** —

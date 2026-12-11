@@ -8,7 +8,7 @@ An illustration that draws itself, then the heading, text and actions rise in tu
 
 - **Category:** svg · **since** 17.10
 - **Import:** `import { defineEmptyState } from 'motionary/components/widgets'` then `defineEmptyState();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `icon`, `heading`, `description`, `heading-level`, `compact`
 - **Events:** —
 - **Slots:** —

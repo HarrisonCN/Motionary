@@ -15,4 +15,4 @@ function registerSendOff() {
 exports.effect = effect;
 exports.register = registerSendOff;
 exports.registerSendOff = registerSendOff;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/send-off.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/send-off.cjs.map

@@ -8,7 +8,7 @@ Tune mass, damping and stiffness; inspect the real step response and replay it.
 
 - **Category:** timeline · **since** 17.6
 - **Import:** `import { defineSpringLab } from 'motionary/components/widgets'` then `defineSpringLab();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `stiffness`, `damping`, `mass`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

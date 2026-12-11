@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 7.3
 - **Import:** `import { defineProductGallery } from 'motionary/components/widgets'` then `defineProductGallery();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `nozoom`, `zoom`
 - **Events:** `usa:change`
 - **Slots:** —

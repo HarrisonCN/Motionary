@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-ZhzG8T13.cjs');
+var loaders = require('../chunks/loaders-Cy-f5Y5k.cjs');
 
 function defineSixDotOrbit(tag = 'usa-six-dot-orbit') {
     const ctor = base.defineElement(tag, Base => class SixDotOrbit extends Base {
@@ -20,4 +20,4 @@ function defineSixDotOrbit(tag = 'usa-six-dot-orbit') {
 }
 
 exports.defineSixDotOrbit = defineSixDotOrbit;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/six-dot-orbit.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/six-dot-orbit.cjs.map

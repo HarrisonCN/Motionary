@@ -8,7 +8,7 @@ Slices draw in one after another and the total counts up; the legend is real but
 
 - **Category:** svg · **since** 17.12
 - **Import:** `import { defineDonutChart } from 'motionary/components/widgets'` then `defineDonutChart();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `labels`, `colors`, `label`, `unit`, `thickness`, `center-label`
 - **Events:** `usa:select`
 - **Slots:** —

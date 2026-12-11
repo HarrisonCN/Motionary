@@ -30,8 +30,8 @@ defineCopyButton();  // 17.3+ widgets register their mo-* name themselves
 No build step? Load the bundles from a CDN; they register every element under its `mo-*` name:
 
 ```html
-<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
-<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>
 ```
 
 Some 3D and physics widgets need a runtime prerequisite first (for example `use(spatialInstruments)` from

@@ -8,7 +8,7 @@ A queue of generation jobs with live progress. Each job shows its state (queued,
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineGenerationQueue } from 'motionary/components/widgets'` then `defineGenerationQueue();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `jobs`, `label`, `states`, `cancel-label`, `retry-label`, `remove-label`, `empty-label`, `progress-label`, `move-label`, `moved-label`, `removed-label`
 - **Events:** `usa:change`, `usa:reorder`, `usa:cancel`, `usa:retry`, `usa:remove`
 - **Slots:** —

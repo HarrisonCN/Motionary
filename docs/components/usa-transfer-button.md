@@ -8,7 +8,7 @@ A squishy download / upload key with a progress ring that turns into a tick at 1
 
 - **Category:** click · **since** 17.9
 - **Import:** `import { defineTransferButton } from 'motionary/components/widgets'` then `defineTransferButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `direction`, `label`, `progress`, `disabled`
 - **Events:** `usa:complete`, `usa:transfer`
 - **Slots:** —

@@ -8,7 +8,7 @@ One-time-code boxes: characters pop in, focus hops along, paste fills in a rippl
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringCode } from 'motionary/components/widgets'` then `defineSpringCode();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `length`, `mode`, `group`, `label`, `value`, `name`, `mask`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`, `usa:complete`
 - **Slots:** —

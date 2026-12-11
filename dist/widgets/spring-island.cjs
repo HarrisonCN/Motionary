@@ -163,4 +163,4 @@ function defineSpringIsland(tag = 'usa-spring-island') {
 }
 
 exports.defineSpringIsland = defineSpringIsland;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/spring-island.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-island.cjs.map

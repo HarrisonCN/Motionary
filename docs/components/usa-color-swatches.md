@@ -8,7 +8,7 @@ Pick a colour from round or square swatches; the check turns black or white to s
 
 - **Category:** ui · **since** 17.15
 - **Import:** `import { defineColorSwatches } from 'motionary/components/widgets'` then `defineColorSwatches();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `colors`, `names`, `value`, `name`, `label`, `shape`, `size`
 - **Events:** `usa:change`
 - **Slots:** —

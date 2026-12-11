@@ -8,7 +8,7 @@ A beam of light that runs around a card's border, with an optional glow.
 
 - **Category:** depth · **since** 17.11
 - **Import:** `import { defineBorderBeam } from 'motionary/components/widgets'` then `defineBorderBeam();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `duration`, `colors`, `length`, `width`, `radius`, `glow`, `reverse`
 - **Events:** —
 - **Slots:** —

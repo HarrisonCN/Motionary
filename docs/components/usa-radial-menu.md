@@ -8,7 +8,7 @@ A round button fans its own child buttons out on a circle; arrow keys go round, 
 
 - **Category:** click · **since** 17.15
 - **Import:** `import { defineRadialMenu } from 'motionary/components/widgets'` then `defineRadialMenu();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `open`, `label`, `radius`, `start`, `spread`, `icon`
 - **Events:** `usa:toggle`, `usa:select`
 - **Slots:** —

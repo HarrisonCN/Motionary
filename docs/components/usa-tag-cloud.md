@@ -8,7 +8,7 @@ Words sized by weight that rise in one by one and bob gently; hovering one dims 
 
 - **Category:** text · **since** 17.12
 - **Import:** `import { defineTagCloud } from 'motionary/components/widgets'` then `defineTagCloud();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `min-size`, `max-size`, `still`, `label`
 - **Events:** —
 - **Slots:** —

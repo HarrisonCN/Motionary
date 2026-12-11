@@ -111,4 +111,4 @@ function defineTickGauge(tag = 'usa-tick-gauge') {
 }
 
 export { defineTickGauge };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/tick-gauge.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/tick-gauge.js.map

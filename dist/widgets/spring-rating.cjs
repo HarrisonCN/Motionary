@@ -204,4 +204,4 @@ function defineSpringRating(tag = 'usa-spring-rating') {
 }
 
 exports.defineSpringRating = defineSpringRating;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/spring-rating.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-rating.cjs.map

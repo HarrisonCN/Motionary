@@ -8,7 +8,7 @@ A marquee you can grab and fling: it keeps the flick's momentum, then eases back
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineFlingMarquee } from 'motionary/components/widgets'` then `defineFlingMarquee();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `speed`, `gap`, `paused`, `label`, `haptics`
 - **Events:** `usa:pause`
 - **Slots:** —

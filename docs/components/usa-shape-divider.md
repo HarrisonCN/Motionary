@@ -8,7 +8,7 @@ Wave, curve, tilt, arrow, zigzag or steps between sections; layered waves can dr
 
 - **Category:** svg · **since** 17.11
 - **Import:** `import { defineShapeDivider } from 'motionary/components/widgets'` then `defineShapeDivider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `shape`, `height`, `position`, `flip`, `color`, `layers`, `animate`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@ Pulsing points on a picture; each opens a note, closes with Escape or a click ou
 
 - **Category:** ui · **since** 17.10
 - **Import:** `import { defineHotspots } from 'motionary/components/widgets'` then `defineHotspots();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pulse`, `label`
 - **Events:** `usa:open`, `usa:close`
 - **Slots:** —

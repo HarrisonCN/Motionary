@@ -11,4 +11,4 @@ function registerGenSkeleton() {
 }
 
 export { effect, registerGenSkeleton as register, registerGenSkeleton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/gen-skeleton.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/gen-skeleton.js.map

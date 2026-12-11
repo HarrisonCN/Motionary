@@ -8,7 +8,7 @@ A tear-off pad: pull the top sheet down or sideways and it rips off its binding 
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineTearPad } from 'motionary/components/widgets'` then `defineTearPad();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `label`, `again-label`, `empty-label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:tear`, `usa:restack`
 - **Slots:** —

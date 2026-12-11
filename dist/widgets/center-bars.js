@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, m as mountLoader } from '../chunks/loaders-9mlFIJCY.js';
+import { c as css, m as mountLoader } from '../chunks/loaders-DnnbOh-e.js';
 
 function defineCenterBars(tag = 'usa-center-bars') {
     const ctor = defineElement(tag, Base => class CenterBars extends Base {
@@ -18,4 +18,4 @@ function defineCenterBars(tag = 'usa-center-bars') {
 }
 
 export { defineCenterBars };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/center-bars.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/center-bars.js.map

@@ -8,7 +8,7 @@ A fluffy coral puff with dot eyes that breathes and blinks, and shows a mood: ha
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineFluffMascot } from 'motionary/components/widgets'` then `defineFluffMascot();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `mood`, `size`, `label`
 - **Events:** `usa:mood`
 - **Slots:** —

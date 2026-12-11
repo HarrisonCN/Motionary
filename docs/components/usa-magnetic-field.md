@@ -8,7 +8,7 @@ Fine filings orient around a pointer-controlled magnetic dipole.
 
 - **Category:** physics · **since** 17.6
 - **Import:** `import { defineMagneticField } from 'motionary/components/widgets'` then `defineMagneticField();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `animated`, `paused`, `color`, `accent`, `strength`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

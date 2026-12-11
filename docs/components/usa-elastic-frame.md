@@ -8,7 +8,7 @@ A rubber frame whose edges bow toward the pointer and wobble back.
 
 - **Category:** physics · **since** 17.11
 - **Import:** `import { defineElasticFrame } from 'motionary/components/widgets'` then `defineElasticFrame();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `stretch`, `reach`, `radius`, `fill`, `stroke`, `stroke-width`
 - **Events:** —
 - **Slots:** —

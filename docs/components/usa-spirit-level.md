@@ -8,7 +8,7 @@ A spirit level. Tilt it by dragging an end or with the arrow keys and the bubble
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineSpiritLevel } from 'motionary/components/widgets'` then `defineSpiritLevel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `step`, `range`, `tolerance`, `sensor`, `sensor-label`, `label`, `disabled`, `haptics`
 - **Events:** `usa:input`, `usa:level`, `usa:sensor`
 - **Slots:** —

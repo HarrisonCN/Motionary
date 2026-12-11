@@ -8,7 +8,7 @@ Debounced search providers with abort signals and protection against late result
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineSearchField } from 'motionary/components/widgets'` then `defineSearchField();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `name`, `placeholder`, `delay`, `min-length`, `disabled`, `loading-text`, `empty-text`, `error-text`
 - **Events:** `usa:input`, `usa:query`, `usa:results`, `usa:error`, `usa:select`
 - **Slots:** —

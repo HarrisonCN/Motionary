@@ -8,7 +8,7 @@ A bedside monitor: a green trace sweeps across at the set rate with the heart be
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineHeartMonitor } from 'motionary/components/widgets'` then `defineHeartMonitor();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `bpm`, `low`, `high`, `sound`, `breath`, `label`, `disabled`, `haptics`
 - **Events:** `usa:beat`, `usa:change`, `usa:alarm`
 - **Slots:** —

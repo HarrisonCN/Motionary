@@ -11,4 +11,4 @@ function registerSubmitTrail() {
 }
 
 export { effect, registerSubmitTrail as register, registerSubmitTrail };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/submit-trail.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/submit-trail.js.map

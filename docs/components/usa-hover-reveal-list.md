@@ -8,7 +8,7 @@ A big link list where a picture follows the pointer on a spring and leans with i
 
 - **Category:** cards · **since** 17.10
 - **Import:** `import { defineHoverRevealList } from 'motionary/components/widgets'` then `defineHoverRevealList();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `size`, `tilt`, `label`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ Pictures drop behind the pointer as it moves across the area and fade away.
 
 - **Category:** gesture · **since** 17.10
 - **Import:** `import { defineImageTrail } from 'motionary/components/widgets'` then `defineImageTrail();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `distance`, `life`, `max`, `size`
 - **Events:** —
 - **Slots:** —

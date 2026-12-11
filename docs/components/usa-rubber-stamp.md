@@ -8,7 +8,7 @@ Click the paper and a rubber stamp drops down, squashes, and lifts away leaving 
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineRubberStamp } from 'motionary/components/widgets'` then `defineRubberStamp();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `shape`, `max`, `label`, `disabled`, `haptics`
 - **Events:** `usa:stamp`
 - **Slots:** —

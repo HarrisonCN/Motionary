@@ -8,7 +8,7 @@ A multi-select made of magnetic chips. Picked chips are pulled into the core and
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineMagneticCluster } from 'motionary/components/widgets'` then `defineMagneticCluster();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `value`, `max`, `label`, `disabled`
 - **Events:** `usa:limit`, `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ A like toggle whose heart squashes, pops past full size with a ring and a burst 
 
 - **Category:** ui · **since** 17.17
 - **Import:** `import { defineSpringLike } from 'motionary/components/widgets'` then `defineSpringLike();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `liked`, `count`, `compact`, `label`, `dots`, `fx`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

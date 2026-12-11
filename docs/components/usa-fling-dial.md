@@ -8,7 +8,7 @@ A round dial you spin with a finger: a flick keeps it turning, then it clicks in
 
 - **Category:** ui · **since** 17.20
 - **Import:** `import { defineFlingDial } from 'motionary/components/widgets'` then `defineFlingDial();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `value`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

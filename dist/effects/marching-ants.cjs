@@ -15,4 +15,4 @@ function registerMarchingAnts() {
 exports.effect = effect;
 exports.register = registerMarchingAnts;
 exports.registerMarchingAnts = registerMarchingAnts;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/marching-ants.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/marching-ants.cjs.map

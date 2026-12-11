@@ -8,7 +8,7 @@ A mouse, chevrons or a falling line that invites a scroll and fades once the pag
 
 - **Category:** page · **since** 17.11
 - **Import:** `import { defineScrollCue } from 'motionary/components/widgets'` then `defineScrollCue();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `kind`, `label`, `target`, `hide-after`, `text`
 - **Events:** —
 - **Slots:** —

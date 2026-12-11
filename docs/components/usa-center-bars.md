@@ -8,7 +8,7 @@ Five bars grow and shrink from the middle line in a wave.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineCenterBars } from 'motionary/components/widgets'` then `defineCenterBars();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `paused`, `duration`
 - **Events:** —
 - **Slots:** —

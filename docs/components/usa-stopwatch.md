@@ -8,7 +8,7 @@ A stopwatch with laps: Start and Stop, Lap while running and Reset while stopped
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineStopwatch } from 'motionary/components/widgets'` then `defineStopwatch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `start-label`, `stop-label`, `lap-label`, `reset-label`, `disabled`, `haptics`
 - **Events:** `usa:start`, `usa:stop`, `usa:lap`, `usa:reset`
 - **Slots:** —

@@ -8,7 +8,7 @@ A glass card: whatever you put inside sits on a pane that bends what is behind i
 
 - **Category:** cards · **since** 17.33
 - **Import:** `import { defineGlassCard } from 'motionary/components/widgets'` then `defineGlassCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `material`, `tint`, `blur`, `live`, `color`, `radius`, `padding`
 - **Events:** —
 - **Slots:** —

@@ -150,4 +150,4 @@ function defineSwipeDeck(tag = 'usa-swipe-deck') {
 }
 
 export { defineSwipeDeck };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/swipe-deck.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/swipe-deck.js.map

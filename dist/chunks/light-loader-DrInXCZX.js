@@ -400,4 +400,4 @@ function defineLightLoader(tag = 'usa-light-loader') {
 }
 
 export { LIGHT_LOADERS as L, LIGHT_TINTS as a, lightLoaderCaption as b, lightLoaderName as c, defineLightLoader as d, lightLoaderWires as e, lightTint as f, glowFor as g, lightAt as l, project as p, turn3 as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/light-loader-DrInXCZX.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/light-loader-DrInXCZX.js.map

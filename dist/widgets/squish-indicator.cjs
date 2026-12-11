@@ -5,4 +5,4 @@ var widgets_squishIndicator = require('../chunks/squish-indicator-YpVHP13z.cjs')
 
 
 exports.defineSquishIndicator = widgets_squishIndicator.defineSquishIndicator;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/squish-indicator.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/squish-indicator.cjs.map

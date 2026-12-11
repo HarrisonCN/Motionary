@@ -8,7 +8,7 @@ A tiled grid whose cells take spans from data-span / data-rows; tiles rise in tu
 
 - **Category:** layout · **since** 17.10
 - **Import:** `import { defineBento } from 'motionary/components/widgets'` then `defineBento();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `columns`, `gap`, `collapse`, `stagger`
 - **Events:** —
 - **Slots:** —

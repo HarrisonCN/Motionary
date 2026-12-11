@@ -201,4 +201,4 @@ function definePixelStatus(tag = 'usa-pixel-status') {
 }
 
 export { PIXEL_STATES as P, pixelState as a, pixelWord as b, definePixelStatus as d, pixelFrame as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/pixel-status-eNrKYlw4.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/pixel-status-eNrKYlw4.js.map

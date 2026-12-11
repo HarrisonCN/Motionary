@@ -8,7 +8,7 @@ A highlight is handed from tile to tile around a small grid; pure CSS, paused of
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineTileRelay } from 'motionary/components/widgets'` then `defineTileRelay();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `size`, `duration`, `label`, `paused`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 17.3
 - **Import:** `import { defineFullscreenMenu } from 'motionary/components/widgets'` then `defineFullscreenMenu();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `variant`
 - **Events:** `usa:open`, `usa:close`
 - **Slots:** —

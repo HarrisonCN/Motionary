@@ -142,4 +142,4 @@ function defineDownloadGlow(tag = 'usa-download-glow') {
 
 exports.defineDownloadGlow = defineDownloadGlow;
 exports.downloadEase = downloadEase;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/download-glow-7YSw0s2u.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/download-glow-7YSw0s2u.cjs.map

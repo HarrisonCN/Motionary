@@ -8,7 +8,7 @@ Phone-style drum wheels built from native selects; rows lean back in 3D and the 
 
 - **Category:** gesture · **since** 17.13
 - **Import:** `import { defineWheelPicker } from 'motionary/components/widgets'` then `defineWheelPicker();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `rows`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ Square pixels blink in at random to cover a card, the faces swap, and the pixels
 
 - **Category:** click · **since** 17.13
 - **Import:** `import { definePixelTransition } from 'motionary/components/widgets'` then `definePixelTransition();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `grid`, `color`, `duration`, `trigger`, `flipped`
 - **Events:** `usa:change`
 - **Slots:** —

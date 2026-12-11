@@ -8,7 +8,7 @@ A mixing desk: meters with a quick rise, a slow fall and a held peak, pan knobs,
 
 - **Category:** ui · **since** 17.28
 - **Import:** `import { defineAudioMixer } from 'motionary/components/widgets'` then `defineAudioMixer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `channels`, `master`, `for`, `demo`, `label`, `master-label`, `mute-label`, `solo-label`, `fader-label`, `pan-label`, `demo-label`, `mute-name`, `solo-name`, `pan-words`
 - **Events:** `usa:change`
 - **Slots:** —

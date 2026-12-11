@@ -11,4 +11,4 @@ function registerRefraction() {
 }
 
 export { effect, registerRefraction as register, registerRefraction };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/refraction.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/refraction.js.map

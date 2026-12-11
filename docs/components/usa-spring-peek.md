@@ -8,7 +8,7 @@ Press and hold a card to peek: it sinks, then a preview grows out of it over a b
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineSpringPeek } from 'motionary/components/widgets'` then `defineSpringPeek();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `delay`, `label`, `close`, `feel`, `haptics`
 - **Events:** `usa:toggle`, `usa:tap`
 - **Slots:** —

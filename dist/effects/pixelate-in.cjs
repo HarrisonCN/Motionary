@@ -15,4 +15,4 @@ function registerPixelateIn() {
 exports.effect = effect;
 exports.register = registerPixelateIn;
 exports.registerPixelateIn = registerPixelateIn;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/pixelate-in.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/pixelate-in.cjs.map

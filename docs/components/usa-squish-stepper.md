@@ -8,7 +8,7 @@ Squishy − / + keys around a rolling number; hold to repeat.
 
 - **Category:** click · **since** 17.9
 - **Import:** `import { defineSquishStepper } from 'motionary/components/widgets'` then `defineSquishStepper();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `min`, `max`, `step`, `label`, `disabled`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

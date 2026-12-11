@@ -8,7 +8,7 @@ A native range with detents: crossing a notch pops it, letting go near one snaps
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineNotchSlider } from 'motionary/components/widgets'` then `defineNotchSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `min`, `max`, `step`, `notches`, `snap`, `unit`, `name`, `label`, `disabled`
 - **Events:** `usa:detent`, `usa:input`, `usa:change`
 - **Slots:** —

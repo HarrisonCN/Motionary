@@ -8,7 +8,7 @@ A node editor for pipelines: drag nodes by their title, drag from an output to a
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineNodeCanvas } from 'motionary/components/widgets'` then `defineNodeCanvas();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `graph`, `grid`, `label`, `fit-label`, `input-label`, `output-label`, `wire-label`, `invalid-label`, `self-label`, `duplicate-label`, `loop-label`, `connected-label`, `removed-label`, `cancelled-label`, `connecting-label`, `pick-label`
 - **Events:** `usa:change`, `usa:reject`, `usa:connect`, `usa:disconnect`, `usa:move`
 - **Slots:** —

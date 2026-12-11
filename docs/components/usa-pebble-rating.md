@@ -8,7 +8,7 @@ A rating built as a cairn: the stones up to the level you pick drop onto the sta
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { definePebbleRating } from 'motionary/components/widgets'` then `definePebbleRating();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `label`, `readonly`, `disabled`, `show-value`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

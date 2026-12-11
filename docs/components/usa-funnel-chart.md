@@ -8,7 +8,7 @@ Stages grow from the middle one after another with a conversion badge between th
 
 - **Category:** layout · **since** 17.13
 - **Import:** `import { defineFunnelChart } from 'motionary/components/widgets'` then `defineFunnelChart();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `labels`, `colors`, `label`, `unit`, `conversion-label`
 - **Events:** `usa:select`
 - **Slots:** —

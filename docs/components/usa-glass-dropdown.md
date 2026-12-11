@@ -8,7 +8,7 @@ A glass dropdown menu where the button itself becomes the menu: the glass grows 
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassDropdown } from 'motionary/components/widgets'` then `defineGlassDropdown();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `icon`, `chevron`, `over`, `from`, `align`, `offset`, `tempo`
 - **Events:** `usa:select`, `usa:open`, `usa:close`
 - **Slots:** —

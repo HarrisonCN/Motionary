@@ -8,7 +8,7 @@ A bead rolls along a line of steps with back and next buttons.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineStepTrack } from 'motionary/components/widgets'` then `defineStepTrack();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `steps`, `value`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

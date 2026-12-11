@@ -8,7 +8,7 @@ An action button that folds into a spinner while working, pops a tick on success
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroButton } from 'motionary/components/widgets'` then `defineMicroButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `loading-label`, `success-label`, `error-label`, `state`, `reset`, `variant`, `fx`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:state`, `usa:action`
 - **Slots:** —

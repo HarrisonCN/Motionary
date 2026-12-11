@@ -8,7 +8,7 @@ Asks for the next page near the end, rises new items in and keeps a Load more bu
 
 - **Category:** layout · **since** 17.11
 - **Import:** `import { defineInfiniteScroll } from 'motionary/components/widgets'` then `defineInfiniteScroll();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `root-margin`, `auto`, `label`, `button-label`, `end-label`, `stagger`
 - **Events:** `usa:load`, `usa:end`
 - **Slots:** —

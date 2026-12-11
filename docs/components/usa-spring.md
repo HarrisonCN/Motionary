@@ -8,7 +8,7 @@ bounce-in, pop and drop entrances with true spring timing (CSS linear() easing),
 
 - **Category:** physics · **since** 2.3
 - **Import:** `import { defineSpring } from 'motionary/components/physics'` then `defineSpring();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>`
 - **Attributes:** `effect`, `trigger`, `repeat`, `stiffness`, `damping`, `mass`, `preset`, `duration`, `delay`
 - **Events:** `usa:complete`
 - **Slots:** —

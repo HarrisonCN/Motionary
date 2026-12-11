@@ -8,7 +8,7 @@ A card with a little buddy hiding behind one edge: point at the card and it rise
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { definePeekBuddy } from 'motionary/components/widgets'` then `definePeekBuddy();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `edge`, `at`, `trigger`, `show`, `feel`, `haptics`
 - **Events:** `usa:peek`
 - **Slots:** —

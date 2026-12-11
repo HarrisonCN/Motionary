@@ -8,7 +8,7 @@ A small toolbar that appears over selected text, with actions like Copy, Quote a
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineContextualToolbar } from 'motionary/components/widgets'` then `defineContextualToolbar();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `actions`, `label`, `copied-label`, `failed-label`
 - **Events:** `usa:open`, `usa:close`, `usa:action`
 - **Slots:** —

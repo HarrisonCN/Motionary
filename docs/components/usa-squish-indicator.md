@@ -8,7 +8,7 @@ Round soft keys where the picked one swells on a spring; a native radio group.
 
 - **Category:** click · **since** 17.9
 - **Import:** `import { defineSquishIndicator } from 'motionary/components/widgets'` then `defineSquishIndicator();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `value`, `label`, `name`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

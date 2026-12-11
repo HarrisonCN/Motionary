@@ -8,7 +8,7 @@ Navigation that folds to an icon rail; a pill glides to the current item and lab
 
 - **Category:** ui · **since** 17.10
 - **Import:** `import { defineSidebar } from 'motionary/components/widgets'` then `defineSidebar();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `collapsed`, `expand-label`, `collapse-label`
 - **Events:** `usa:toggle`, `usa:select`
 - **Slots:** —

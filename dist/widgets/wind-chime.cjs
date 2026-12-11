@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-DnPNg0In.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-B0KDPinM.cjs');
 
 function defineWindChime(tag = 'usa-wind-chime') {
     const ctor = base.defineElement(tag, (Base) => class WindChime extends Base {
@@ -189,4 +189,4 @@ function defineWindChime(tag = 'usa-wind-chime') {
 }
 
 exports.defineWindChime = defineWindChime;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/wind-chime.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/wind-chime.cjs.map

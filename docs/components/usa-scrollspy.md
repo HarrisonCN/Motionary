@@ -8,7 +8,7 @@ A table of contents that follows the reader: a marker slides to the section on s
 
 - **Category:** page · **since** 17.10
 - **Import:** `import { defineScrollspy } from 'motionary/components/widgets'` then `defineScrollspy();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `target`, `selector`, `label`, `offset`
 - **Events:** `usa:change`
 - **Slots:** —

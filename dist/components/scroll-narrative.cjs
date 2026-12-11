@@ -736,4 +736,4 @@ exports.bucket = bucket;
 exports.rankOrder = rankOrder;
 exports.registerNarrativePresets = registerNarrativePresets;
 exports.scatter = scatter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/scroll-narrative.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/scroll-narrative.cjs.map

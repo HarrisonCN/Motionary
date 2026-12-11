@@ -8,7 +8,7 @@ One to four 3D dice in a tray. Click to throw them: they hop and tumble across t
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineDiceRoll } from 'motionary/components/widgets'` then `defineDiceRoll();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `count`, `value`, `seed`, `label`, `total-label`, `disabled`, `haptics`
 - **Events:** `usa:roll`
 - **Slots:** —

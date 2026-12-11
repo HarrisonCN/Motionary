@@ -8,7 +8,7 @@ npm / pnpm / yarn tabs with a sliding underline and a copy button that turns int
 
 - **Category:** ui · **since** 17.12
 - **Import:** `import { defineCodeTabs } from 'motionary/components/widgets'` then `defineCodeTabs();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `group`, `label`, `copy-label`, `copied-label`
 - **Events:** `usa:change`, `usa:copy`
 - **Slots:** —

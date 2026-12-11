@@ -8,7 +8,7 @@ Drag a grip to reorder and the others glide aside; Space, arrows and Escape do t
 
 - **Category:** gesture · **since** 17.12
 - **Import:** `import { defineSortableList } from 'motionary/components/widgets'` then `defineSortableList();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `grab-label`, `picked`, `moved`, `dropped`
 - **Events:** `usa:sort`
 - **Slots:** —

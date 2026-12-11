@@ -8,7 +8,7 @@ A keyboard-navigable tree for JSON; branches open with a soft slide and long dat
 
 - **Category:** ui · **since** 17.10
 - **Import:** `import { defineJsonViewer } from 'motionary/components/widgets'` then `defineJsonViewer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `json`, `expand-depth`, `max-nodes`, `label`
 - **Events:** `usa:toggle`
 - **Slots:** —

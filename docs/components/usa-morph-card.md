@@ -8,7 +8,7 @@ A card that grows into its detail dialog in one shared-element morph and shrinks
 
 - **Category:** cards · **since** 17.11
 - **Import:** `import { defineMorphCard } from 'motionary/components/widgets'` then `defineMorphCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `close-label`
 - **Events:** `usa:open`, `usa:close`
 - **Slots:** —

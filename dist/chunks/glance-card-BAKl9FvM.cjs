@@ -96,4 +96,4 @@ exports.GLANCE_CARDS = GLANCE_CARDS;
 exports.defineGlanceCard = defineGlanceCard;
 exports.glanceInfo = glanceInfo;
 exports.glanceName = glanceName;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/glance-card-BAKl9FvM.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/glance-card-BAKl9FvM.cjs.map

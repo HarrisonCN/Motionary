@@ -8,7 +8,7 @@ Filter choices, navigate enabled results with arrows and keep input focus.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineCombobox } from 'motionary/components/widgets'` then `defineCombobox();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `options`, `name`, `placeholder`, `required`, `disabled`
 - **Events:** `usa:change`, `usa:query`
 - **Slots:** —

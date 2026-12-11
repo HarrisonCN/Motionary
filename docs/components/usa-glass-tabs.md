@@ -8,7 +8,7 @@ Glass tabs: a lens of glass slides between the options, stretching on the way an
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassTabs } from 'motionary/components/widgets'` then `defineGlassTabs();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `icons`, `value`, `size`, `orientation`, `label`, `name`, `highlight`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

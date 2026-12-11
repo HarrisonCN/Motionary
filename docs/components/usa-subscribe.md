@@ -8,7 +8,7 @@ An email pill that shakes on a bad address and morphs its button into a drawn ti
 
 - **Category:** ui · **since** 17.11
 - **Import:** `import { defineSubscribe } from 'motionary/components/widgets'` then `defineSubscribe();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `placeholder`, `button-label`, `success`, `invalid`
 - **Events:** `usa:done`, `usa:error`, `usa:subscribe`
 - **Slots:** —

@@ -8,7 +8,7 @@ Press the camera: it flashes and pushes a print out in small motor steps, and th
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { definePolaroidPrint } from 'motionary/components/widgets'` then `definePolaroidPrint();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `develop`, `caption`, `label`, `disabled`, `haptics`
 - **Events:** `usa:developed`, `usa:snap`
 - **Slots:** —

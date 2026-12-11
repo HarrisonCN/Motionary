@@ -8,7 +8,7 @@ Renders only the rows on screen, so tens of thousands of items scroll smoothly.
 
 - **Category:** layout · **since** 17.11
 - **Import:** `import { defineVirtualList } from 'motionary/components/widgets'` then `defineVirtualList();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `row-height`, `height`, `overscan`, `label`
 - **Events:** `usa:range`
 - **Slots:** —

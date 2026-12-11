@@ -8,7 +8,7 @@ A glass dialog that grows out of the control that opened it while the page dims 
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassDialog } from 'motionary/components/widgets'` then `defineGlassDialog();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `icon`, `heading`, `text`, `dialog-icon`, `field`, `actions`, `primary`, `destructive`, `stack`, `variant`, `trigger`, `shortcut`, `dim`, `width`
 - **Events:** `usa:open`, `usa:close`
 - **Slots:** —

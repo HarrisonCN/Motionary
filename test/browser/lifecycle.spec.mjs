@@ -7,7 +7,7 @@
 //                         and the element ends in the structure it started with (re-mount on change is idempotent)
 // Components that need something the suite cannot provide offline are listed in docs/browser-matrix.md (SKIP below).
 import { test, expect } from '@playwright/test';
-import { manifest, openFixture, define, exampleOf, expectNoErrors } from './helpers.mjs';
+import { manifest, byTag, openFixture, define, exampleOf, expectNoErrors } from './helpers.mjs';
 
 // external peer from a CDN (the suite has no network): covered by unit tests + the playground
 export const SKIP = { 'usa-rive': 'needs @rive-app/canvas from npm/CDN (optional peer, not installed offline)' };
@@ -46,6 +46,9 @@ const CLEAN = { listeners: [], intervals: 0, observersOnDetached: [], webgl: [] 
 for (const c of manifest.components) {
   test(`lifecycle ${c.tag}`, async ({ page }, info) => {
     test.skip(!!SKIP[c.tag], SKIP[c.tag]);
+    // 18.0: a part that renders through a WebGL runtime module (Three.js on software GL in CI) needs ~35 s here on a
+    // typical runner and ran past 60 s on a slower one, so it gets the slow-test timeout (3×)
+    test.slow(!!byTag[c.tag]?.prerequisites?.modules?.includes('motionary/runtime/spatial-instruments'), 'WebGL runtime module on software GL');
     await openFixture(page);
     await define(page, c.tag);
     const base = await page.evaluate(() => window.__probe.snapshot());

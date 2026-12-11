@@ -8,7 +8,7 @@ A frosted music player over a slow ribbon of colour: title, artist, a scrubber, 
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineRibbonPlayer } from 'motionary/components/widgets'` then `defineRibbonPlayer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `track`, `artist`, `duration`, `time`, `playing`
 - **Events:** `usa:ended`, `usa:seek`, `usa:skip`
 - **Slots:** —

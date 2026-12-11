@@ -8,7 +8,7 @@ A floating window you fling into a corner: it follows the finger, stretches past
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineSpringPip } from 'motionary/components/widgets'` then `defineSpringPip();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `corner`, `inset`, `label`, `feel`, `haptics`
 - **Events:** `usa:corner`
 - **Slots:** —

@@ -8,7 +8,7 @@ Cards spread like a hand of cards; the front one is centred and the rest fan out
 
 - **Category:** cards · **since** 17.10
 - **Import:** `import { defineFanCarousel } from 'motionary/components/widgets'` then `defineFanCarousel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `spread`, `loop`, `label`
 - **Events:** `usa:change`
 - **Slots:** —

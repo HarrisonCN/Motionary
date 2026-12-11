@@ -8,7 +8,7 @@ A soft orb swells and settles at a slow breathing pace.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineBreathOrb } from 'motionary/components/widgets'` then `defineBreathOrb();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `paused`, `duration`
 - **Events:** —
 - **Slots:** —

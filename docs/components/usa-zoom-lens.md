@@ -8,7 +8,7 @@ A round lens that follows the pointer over a product photo; arrow keys and +/−
 
 - **Category:** gesture · **since** 17.12
 - **Import:** `import { defineZoomLens } from 'motionary/components/widgets'` then `defineZoomLens();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `zoom`, `size`, `label`
 - **Events:** `usa:zoom`
 - **Slots:** —

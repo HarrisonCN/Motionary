@@ -8,7 +8,7 @@ A glass switch: the knob is a glass bead that swells into a lens as it crosses t
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassSwitch } from 'motionary/components/widgets'` then `defineGlassSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `description`, `size`, `color`, `label-side`, `theme`, `name`, `lens-scale`, `refraction`, `knob-bounce`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

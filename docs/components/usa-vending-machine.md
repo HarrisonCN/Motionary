@@ -8,7 +8,7 @@ A vending machine: put coins in, then press a slot or type its code on the keypa
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineVendingMachine } from 'motionary/components/widgets'` then `defineVendingMachine();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `items`, `cols`, `coins`, `currency`, `label`, `disabled`, `haptics`
 - **Events:** `usa:credit`, `usa:refuse`, `usa:vend`, `usa:refund`, `usa:take`
 - **Slots:** —

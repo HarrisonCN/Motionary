@@ -8,7 +8,7 @@ A coin you toss: it flies up spinning, comes down, squashes a little as it lands
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineFlipCoin } from 'motionary/components/widgets'` then `defineFlipCoin();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `heads`, `tails`, `heads-label`, `tails-label`, `label`, `disabled`, `haptics`
 - **Events:** `usa:flip`
 - **Slots:** —

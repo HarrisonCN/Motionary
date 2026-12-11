@@ -8,7 +8,7 @@ Long text clamped to a few lines that unfolds on a damped spring while the fade 
 
 - **Category:** ui · **since** 17.18
 - **Import:** `import { defineReadMore } from 'motionary/components/widgets'` then `defineReadMore();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `lines`, `more`, `less`, `open`, `feel`
 - **Events:** `usa:toggle`
 - **Slots:** —

@@ -8,7 +8,7 @@ The thumb settles onto the nearest step, squashes with its speed and shows a val
 
 - **Category:** ui · **since** 17.16
 - **Import:** `import { defineMicroSlider } from 'motionary/components/widgets'` then `defineMicroSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `min`, `max`, `step`, `value`, `label`, `unit`, `name`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

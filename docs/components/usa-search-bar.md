@@ -8,7 +8,7 @@ A search button that widens into a field; / focuses it, suggestions follow the c
 
 - **Category:** ui · **since** 17.11
 - **Import:** `import { defineSearchBar } from 'motionary/components/widgets'` then `defineSearchBar();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `placeholder`, `suggestions`, `shortcut`, `expanded`, `width`, `name`
 - **Events:** `usa:toggle`, `usa:search`
 - **Slots:** —

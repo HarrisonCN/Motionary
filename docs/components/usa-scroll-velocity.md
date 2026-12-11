@@ -8,7 +8,7 @@ Content that skews, stretches, blurs or tilts with how fast the page scrolls, th
 
 - **Category:** page · **since** 17.10
 - **Import:** `import { defineScrollVelocity } from 'motionary/components/widgets'` then `defineScrollVelocity();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `mode`, `strength`, `max`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@ A notifications switch shaped like a bell: on, it swings like a damped pendulum 
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { defineBellToggle } from 'motionary/components/widgets'` then `defineBellToggle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pressed`, `count`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

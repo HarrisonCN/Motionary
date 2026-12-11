@@ -11,4 +11,4 @@ function registerCrumple() {
 }
 
 export { effect, registerCrumple as register, registerCrumple };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/crumple.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/crumple.js.map

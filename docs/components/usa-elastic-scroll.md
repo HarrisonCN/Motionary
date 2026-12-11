@@ -8,7 +8,7 @@ A native scroll area whose ends stretch like rubber on wheel and touch and sprin
 
 - **Category:** ui · **since** 17.18
 - **Import:** `import { defineElasticScroll } from 'motionary/components/widgets'` then `defineElasticScroll();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `height`, `label`, `feel`, `haptics`
 - **Events:** `usa:edge`
 - **Slots:** —

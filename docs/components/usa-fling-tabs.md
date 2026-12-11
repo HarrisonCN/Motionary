@@ -8,7 +8,7 @@ Tabs whose panels you swipe between: the pill under the tab names follows the sw
 
 - **Category:** ui · **since** 17.20
 - **Import:** `import { defineFlingTabs } from 'motionary/components/widgets'` then `defineFlingTabs();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `label`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

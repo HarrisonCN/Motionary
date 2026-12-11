@@ -8,7 +8,7 @@ A glass accordion from plain `<details>`: one glass card with rows, separate gla
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassAccordion } from 'motionary/components/widgets'` then `defineGlassAccordion();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `variant`, `multiple`, `collapsible`, `bounce`, `tempo`, `label`, `controls`, `backdrop`
 - **Events:** `usa:toggle`
 - **Slots:** —

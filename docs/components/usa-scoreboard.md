@@ -8,7 +8,7 @@ A two-team scoreboard with flip-card digits: a button for each point value (+1 +
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineScoreboard } from 'motionary/components/widgets'` then `defineScoreboard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `home-label`, `away-label`, `home-score`, `away-score`, `points`, `period`, `periods`, `width`, `label`, `disabled`, `haptics`
 - **Events:** `usa:score`, `usa:period`
 - **Slots:** —

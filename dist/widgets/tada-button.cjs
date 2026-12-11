@@ -62,4 +62,4 @@ function defineTadaButton(tag = 'usa-tada-button') {
 }
 
 exports.defineTadaButton = defineTadaButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/tada-button.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/tada-button.cjs.map

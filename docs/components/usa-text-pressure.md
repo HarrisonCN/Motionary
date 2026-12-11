@@ -8,7 +8,7 @@ Letters swell heavier and taller as the pointer comes near, so a bulge follows i
 
 - **Category:** text · **since** 17.13
 - **Import:** `import { defineTextPressure } from 'motionary/components/widgets'` then `defineTextPressure();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `radius`, `min-weight`, `max-weight`, `stretch`
 - **Events:** —
 - **Slots:** —

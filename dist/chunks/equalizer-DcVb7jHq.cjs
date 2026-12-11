@@ -106,4 +106,4 @@ function defineEqualizer(tag = 'usa-equalizer') {
 
 exports.EQ_PRESETS = EQ_PRESETS;
 exports.defineEqualizer = defineEqualizer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/equalizer-DcVb7jHq.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/equalizer-DcVb7jHq.cjs.map

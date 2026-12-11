@@ -8,7 +8,7 @@ A peg board for little pictures: pick a colour, then tap holes or draw across th
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { definePegBoard } from 'motionary/components/widgets'` then `definePegBoard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `cols`, `rows`, `colors`, `value`, `label`, `clear-label`, `disabled`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

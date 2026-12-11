@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var instrumentPanel = require('../chunks/instrument-panel-lNpaaDfG.cjs');
+var instrumentPanel = require('../chunks/instrument-panel-BRzmIB6G.cjs');
 
 function defineIrisDiaphragm(tag = 'usa-iris-diaphragm') {
     const ctor = base.defineElement(tag, Base => class IrisDiaphragm extends Base {
@@ -20,4 +20,4 @@ function defineIrisDiaphragm(tag = 'usa-iris-diaphragm') {
 }
 
 exports.defineIrisDiaphragm = defineIrisDiaphragm;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/iris-diaphragm.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/iris-diaphragm.cjs.map

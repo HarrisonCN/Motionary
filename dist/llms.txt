@@ -1,8 +1,8 @@
-# Motionary 17.34.0
+# Motionary 18.0.0
 
 > Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 576 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
-Install: `npm i motionary` · CDN: https://unpkg.com/motionary@17/dist/components.umd.js (+ https://unpkg.com/motionary@17/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
+Install: `npm i motionary` · CDN: https://unpkg.com/motionary@18/dist/components.umd.js (+ https://unpkg.com/motionary@18/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
 Rules for using a component: (1) import its define function from `import.path` and call it once (or load the CDN bundle); (2) if `requires` is non-empty, install / import / register the prerequisites first (see the component's Prerequisites); (3) then use the tag in HTML. Element names: `name` (mo-*) is the default since 17.3 — the CDN bundles and defineComponents() / defineWidgets() register it; with a per-component ESM import call defineMoAliases() from motionary/components/mo first (17.3+ widgets register mo-* themselves). `tag` (usa-*) is the deprecated alias and the manifest key; events stay usa:*.
 

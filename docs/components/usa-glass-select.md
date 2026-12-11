@@ -8,7 +8,7 @@ A glass select: opening it, a drop of glass stretches out of the field on a thin
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassSelect } from 'motionary/components/widgets'` then `defineGlassSelect();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `label`, `placeholder`, `name`, `width`, `tempo`, `disabled`
 - **Events:** `usa:change`, `usa:open`, `usa:close`
 - **Slots:** —

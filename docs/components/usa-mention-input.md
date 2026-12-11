@@ -8,7 +8,7 @@ Type @ to get a list of matching people that pops in; arrows and Enter insert a 
 
 - **Category:** ui · **since** 17.13
 - **Import:** `import { defineMentionInput } from 'motionary/components/widgets'` then `defineMentionInput();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `people`, `trigger`, `max`, `label`, `empty-label`
 - **Events:** `usa:mention`
 - **Slots:** —

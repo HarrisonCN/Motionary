@@ -8,7 +8,7 @@ A surface with continuous-curvature corners: the corners blend into the edges in
 
 - **Category:** ui · **since** 17.28
 - **Import:** `import { defineSquircle } from 'motionary/components/widgets'` then `defineSquircle();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `radius`, `smoothing`, `ratio`, `min`, `max`, `nested`, `border`, `hover-radius`, `press-radius`, `press`, `label`
 - **Events:** `usa:shape`
 - **Slots:** —

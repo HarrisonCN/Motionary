@@ -8,7 +8,7 @@ One pane of glass holding several buttons, like a toolbar or a map zoom control.
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassButtonGroup } from 'motionary/components/widgets'` then `defineGlassButtonGroup();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `orientation`, `size`, `material`, `color`, `disabled`, `loop`, `demo`
 - **Events:** `usa:select`
 - **Slots:** —

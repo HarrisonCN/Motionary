@@ -8,7 +8,7 @@ A guided tour: the page dims around each target and a card with Back / Next / Sk
 
 - **Category:** ui · **since** 17.13
 - **Import:** `import { defineTour } from 'motionary/components/widgets'` then `defineTour();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `open`, `label`, `next-label`, `back-label`, `done-label`, `skip-label`, `count-label`, `padding`
 - **Events:** `usa:step`, `usa:end`
 - **Slots:** —

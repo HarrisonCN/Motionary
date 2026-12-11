@@ -8,7 +8,7 @@ One of 753 original line icons in the text colour, with twelve motions (spin, pu
 
 - **Category:** svg · **since** 17.14
 - **Import:** `import { defineIcon } from 'motionary/components/widgets'` then `defineIcon();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `size`, `stroke`, `color`, `label`, `motion`, `trigger`, `duration`
 - **Events:** `usa:play`
 - **Slots:** —

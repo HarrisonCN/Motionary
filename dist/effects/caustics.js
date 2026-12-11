@@ -11,4 +11,4 @@ function registerCaustics() {
 }
 
 export { effect, registerCaustics as register, registerCaustics };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/caustics.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/caustics.js.map

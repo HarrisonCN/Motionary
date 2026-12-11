@@ -8,7 +8,7 @@ A counting frame: on each rod one bead above the bar is worth five and four belo
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineAbacus } from 'motionary/components/widgets'` then `defineAbacus();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `rods`, `value`, `label`, `clear-label`, `disabled`, `haptics`
 - **Events:** `usa:change`, `usa:clear`
 - **Slots:** —

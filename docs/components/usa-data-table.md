@@ -8,7 +8,7 @@ Enhances a real table: header buttons sort, a box filters, and rows glide to the
 
 - **Category:** layout · **since** 17.10
 - **Import:** `import { defineDataTable } from 'motionary/components/widgets'` then `defineDataTable();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `filterable`, `filter-label`, `placeholder`, `sort-column`, `sort-direction`
 - **Events:** `usa:sort`, `usa:filter`
 - **Slots:** —

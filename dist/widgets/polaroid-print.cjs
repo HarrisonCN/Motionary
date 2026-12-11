@@ -173,4 +173,4 @@ function definePolaroidPrint(tag = 'usa-polaroid-print') {
 }
 
 exports.definePolaroidPrint = definePolaroidPrint;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/polaroid-print.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/polaroid-print.cjs.map

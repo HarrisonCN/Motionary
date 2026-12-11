@@ -8,7 +8,7 @@ A frosted glass text field with an optional joined button. A glass droplet clear
 
 - **Category:** ui · **since** 17.33
 - **Import:** `import { defineGlassInput } from 'motionary/components/widgets'` then `defineGlassInput();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `placeholder`, `type`, `name`, `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `start-icon`, `clearable`, `button`, `done-label`, `missing-message`, `invalid-message`, `hide-after`, `size`, `disabled`
 - **Events:** `usa:input`, `usa:invalid`, `usa:submit`
 - **Slots:** —

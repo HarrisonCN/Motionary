@@ -8,7 +8,7 @@ A pocket tape measure: pull the hook and the blade slides out, the reading in th
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineTapeMeasure } from 'motionary/components/widgets'` then `defineTapeMeasure();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `max`, `step`, `scale`, `unit`, `value`, `label`, `lock-label`, `disabled`, `haptics`
 - **Events:** `usa:retract`, `usa:change`, `usa:lock`, `usa:input`
 - **Slots:** —

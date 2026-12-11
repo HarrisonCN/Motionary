@@ -8,7 +8,7 @@ One-time code boxes that shake and clear on a wrong code; the code never leaves 
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineCodeShake } from 'motionary/components/widgets'` then `defineCodeShake();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `length`, `label`, `disabled`
 - **Events:** `usa:complete`
 - **Slots:** —

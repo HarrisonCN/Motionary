@@ -8,7 +8,7 @@ A grey line-art bunny for the in-between states: it hops while loading, droops u
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineBunnyState } from 'motionary/components/widgets'` then `defineBunnyState();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `state`, `label`, `size`
 - **Events:** `usa:change`
 - **Slots:** —

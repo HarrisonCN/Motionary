@@ -8,7 +8,7 @@ Two drops of liquid: drag the small one close and a bridge of liquid reaches out
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { defineMergeDrops } from 'motionary/components/widgets'` then `defineMergeDrops();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `merged`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

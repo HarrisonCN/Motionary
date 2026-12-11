@@ -8,7 +8,7 @@ Pages that slide on a damped spring: rubber-band ends, one page per flick, dots 
 
 - **Category:** ui · **since** 17.18
 - **Import:** `import { defineSpringPager } from 'motionary/components/widgets'` then `defineSpringPager();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `label`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

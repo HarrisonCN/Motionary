@@ -29,4 +29,4 @@ function toyFace(className = '') {
 }
 
 export { toyFace as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/toy-face-C5stg9jO.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/toy-face-C5stg9jO.js.map

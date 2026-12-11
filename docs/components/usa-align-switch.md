@@ -8,7 +8,7 @@ Three-way text alignment switch whose preview lines slide to the new side.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineAlignSwitch } from 'motionary/components/widgets'` then `defineAlignSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

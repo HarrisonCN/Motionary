@@ -8,7 +8,7 @@ A switch that fills with ink: a drop lands where the thumb goes and spreads acro
 
 - **Category:** ui · **since** 17.22
 - **Import:** `import { defineInkSwitch } from 'motionary/components/widgets'` then `defineInkSwitch();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `checked`, `label`, `hide-label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

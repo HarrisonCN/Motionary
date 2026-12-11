@@ -8,7 +8,7 @@ A field of short lines that turn toward the pointer like iron filings around a m
 
 - **Category:** background · **since** 17.13
 - **Import:** `import { defineMagnetLines } from 'motionary/components/widgets'` then `defineMagnetLines();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `rows`, `columns`, `color`, `angle`, `length`
 - **Events:** —
 - **Slots:** —

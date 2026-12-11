@@ -8,7 +8,7 @@ Real checkboxes with a progress ring; the ring pops and the heading changes when
 
 - **Category:** ui · **since** 17.12
 - **Import:** `import { defineChecklist } from 'motionary/components/widgets'` then `defineChecklist();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `done-label`
 - **Events:** `usa:change`, `usa:complete`
 - **Slots:** —

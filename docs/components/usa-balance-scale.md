@@ -8,7 +8,7 @@ A pan balance with a tray of weights. Drag a weight onto a pan (or tap it to mov
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineBalanceScale } from 'motionary/components/widgets'` then `defineBalanceScale();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `weights`, `unit`, `mystery`, `max-tilt`, `label`, `disabled`, `haptics`
 - **Events:** `usa:change`, `usa:balance`
 - **Slots:** —

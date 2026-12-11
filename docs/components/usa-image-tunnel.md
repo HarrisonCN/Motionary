@@ -8,7 +8,7 @@ Pictures fly out of the distance toward you, left and right, as the page scrolls
 
 - **Category:** depth · **since** 17.11
 - **Import:** `import { defineImageTunnel } from 'motionary/components/widgets'` then `defineImageTunnel();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `depth`, `length`, `size`, `min-width`, `label`
 - **Events:** `usa:change`
 - **Slots:** —

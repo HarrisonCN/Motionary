@@ -8,7 +8,7 @@ Elapsed time, distance, waveform and keyboard-accessible playback actions.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineWorkoutPlayer } from 'motionary/components/widgets'` then `defineWorkoutPlayer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `distance`, `unit`, `reset-label`, `target-label`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

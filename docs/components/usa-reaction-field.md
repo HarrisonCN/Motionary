@@ -8,7 +8,7 @@ Real Gray–Scott chemistry, with dot and contour rendering and shape masks.
 
 - **Category:** physics · **since** 17.6
 - **Import:** `import { defineReactionField } from 'motionary/components/widgets'` then `defineReactionField();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `animated`, `paused`, `color`, `accent`, `seed`, `feed`, `kill`, `mode`, `shape`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

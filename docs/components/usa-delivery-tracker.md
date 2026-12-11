@@ -8,7 +8,7 @@ Pickup progress, driver actions, or an out-for-delivery route map.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineDeliveryTracker } from 'motionary/components/widgets'` then `defineDeliveryTracker();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `stage`, `status-label`, `status`, `eta-label`, `eta`, `driver`, `call-label`, `message-label`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

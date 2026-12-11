@@ -8,7 +8,7 @@ A dot-and-stem waveform for supplied values, with configurable unit and period.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineVitalWave } from 'motionary/components/widgets'` then `defineVitalWave();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `values`, `unit`, `period`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

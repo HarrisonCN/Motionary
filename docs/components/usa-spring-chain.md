@@ -8,7 +8,7 @@ A chain of links on damped springs that chases the pointer, each link chasing th
 
 - **Category:** ui · **since** 17.19
 - **Import:** `import { defineSpringChain } from 'motionary/components/widgets'` then `defineSpringChain();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `links`, `size`, `label`, `feel`
 - **Events:** —
 - **Slots:** —

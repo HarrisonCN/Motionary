@@ -8,7 +8,7 @@ Slide between supplied draft and final text, with accessible copies of both.
 
 - **Category:** text · **since** 17.6
 - **Import:** `import { defineRevisionReveal } from 'motionary/components/widgets'` then `defineRevisionReveal();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `text`, `draft`, `value`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

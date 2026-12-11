@@ -8,7 +8,7 @@ A zip that opens onto its content. Pull the tab down and the teeth part above it
 
 - **Category:** ui · **since** 17.31
 - **Import:** `import { defineZipper } from 'motionary/components/widgets'` then `defineZipper();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `teeth`, `commit`, `open`, `label`, `disabled`, `haptics`
 - **Events:** `usa:input`, `usa:close`
 - **Slots:** —

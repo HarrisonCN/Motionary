@@ -8,7 +8,7 @@ Right-click, long press or the Menu key opens an ARIA menu that grows from the p
 
 - **Category:** ui · **since** 17.11
 - **Import:** `import { defineContextMenu } from 'motionary/components/widgets'` then `defineContextMenu();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `long-press`
 - **Events:** `usa:close`, `usa:open`, `usa:select`
 - **Slots:** —

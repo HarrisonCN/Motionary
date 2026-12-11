@@ -8,7 +8,7 @@ Concentric three-quarter rings draw in like an activity tracker; the legend pick
 
 - **Category:** svg · **since** 17.15
 - **Import:** `import { defineRadialBars } from 'motionary/components/widgets'` then `defineRadialBars();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `values`, `max`, `labels`, `colors`, `unit`, `label`, `size`
 - **Events:** `usa:select`
 - **Slots:** —

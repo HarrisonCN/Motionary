@@ -8,7 +8,7 @@ Native multiline input, bounded auto-resize, character counter and reset.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineTextarea } from 'motionary/components/widgets'` then `defineTextarea();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `name`, `placeholder`, `rows`, `max-rows`, `maxlength`, `required`, `disabled`, `readonly`, `auto-resize`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

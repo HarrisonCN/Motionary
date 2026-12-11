@@ -8,7 +8,7 @@ Editable bounded numbers, horizontal drag, precision mode and keyboard stepping.
 
 - **Category:** ui · **since** 17.6
 - **Import:** `import { defineScrubNumber } from 'motionary/components/widgets'` then `defineScrubNumber();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `min`, `max`, `step`, `unit`, `disabled`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

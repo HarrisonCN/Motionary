@@ -8,7 +8,7 @@ Switch between film intertitles with a circular reveal and native disclosure con
 
 - **Category:** ui · **since** 17.3.1
 - **Import:** `import { defineTitleSequence } from 'motionary/components/widgets'` then `defineTitleSequence();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** —
 - **Events:** —
 - **Slots:** —

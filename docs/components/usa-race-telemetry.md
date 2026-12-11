@@ -8,7 +8,7 @@ A vector track, position marker and supplied lap records.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineRaceTelemetry } from 'motionary/components/widgets'` then `defineRaceTelemetry();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `lap`, `lap-label`, `laps`, `sector`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

@@ -8,7 +8,7 @@ Day, sunset and dusk capsules with independently supplied times.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineSunTimeline } from 'motionary/components/widgets'` then `defineSunTimeline();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `now-label`, `sunset-label`, `dusk-label`, `now`, `sunset`, `dusk`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

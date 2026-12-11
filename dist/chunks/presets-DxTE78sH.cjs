@@ -230,4 +230,4 @@ exports.registerPresets = registerPresets;
 exports.resolveEasing = resolveEasing;
 exports.resolvePreset = resolvePreset;
 exports.reversePreset = reversePreset;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/presets-DxTE78sH.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/presets-DxTE78sH.cjs.map

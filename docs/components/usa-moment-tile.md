@@ -8,7 +8,7 @@ One of 72 small interactive icons from the two "36 interactions" walls: thin lin
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineMomentTile } from 'motionary/components/widgets'` then `defineMomentTile();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `theme`, `pressed`, `label`, `size`, `bare`, `haptics`
 - **Events:** `usa:change`, `usa:press`
 - **Slots:** —

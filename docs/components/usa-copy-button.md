@@ -8,7 +8,7 @@ Two squares redraw into a tick and the label rolls to Copied; only success and l
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineCopyButton } from 'motionary/components/widgets'` then `defineCopyButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `for`, `label`, `done-label`, `fail-label`, `duration`, `disabled`
 - **Events:** `usa:copy`
 - **Slots:** —

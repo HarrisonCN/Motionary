@@ -8,7 +8,7 @@ One of 20 black and orange watch glances: a label, one big number and a small mo
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineGlanceCard } from 'motionary/components/widgets'` then `defineGlanceCard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `value`, `label`, `unit`, `progress`, `size`
 - **Events:** —
 - **Slots:** —

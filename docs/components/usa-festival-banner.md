@@ -8,7 +8,7 @@
 
 - **Category:** ui · **since** 8.1
 - **Import:** `import { defineFestivalBanner } from 'motionary/components/widgets'` then `defineFestivalBanner();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `theme`, `label`, `dismissible`
 - **Events:** `usa:dismiss`
 - **Slots:** —

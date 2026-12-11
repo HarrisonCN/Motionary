@@ -8,7 +8,7 @@ A little zen garden: drag across the sand and a rake leaves parallel grooves tha
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineSandRake } from 'motionary/components/widgets'` then `defineSandRake();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `tines`, `gap`, `stones`, `seed`, `fade`, `label`, `smooth-label`, `disabled`, `haptics`
 - **Events:** `usa:rake`, `usa:smooth`
 - **Slots:** —

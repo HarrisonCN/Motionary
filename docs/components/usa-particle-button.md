@@ -8,7 +8,7 @@ An action or pressed toggle button with a particle burst. Real button keyboard a
 
 - **Category:** ui · **since** 17.4
 - **Import:** `import { defineParticleButton } from 'motionary/components/widgets'` then `defineParticleButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `icon`, `active-icon`, `toggle`, `pressed`, `disabled`, `theme`
 - **Events:** `usa:activate`
 - **Slots:** —

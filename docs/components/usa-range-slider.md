@@ -8,7 +8,7 @@ Two native ranges enforce a non-crossing interval and a minimum gap.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineRangeSlider } from 'motionary/components/widgets'` then `defineRangeSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `low`, `high`, `min`, `max`, `step`, `min-gap`, `name`, `unit`, `disabled`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —

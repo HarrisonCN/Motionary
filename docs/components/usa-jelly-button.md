@@ -8,7 +8,7 @@ A button that wobbles like jelly when pressed.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineJellyButton } from 'motionary/components/widgets'` then `defineJellyButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `glyph`, `disabled`
 - **Events:** `usa:press`
 - **Slots:** —

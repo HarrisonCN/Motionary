@@ -8,7 +8,7 @@ A grid of rubber drum pads that sound on the press, so they keep time. Play by f
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineDrumPad } from 'motionary/components/widgets'` then `defineDrumPad();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `pads`, `cols`, `label`, `sound`, `disabled`, `haptics`
 - **Events:** `usa:hit`
 - **Slots:** —

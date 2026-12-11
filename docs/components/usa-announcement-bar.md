@@ -8,7 +8,7 @@ A slim bar that rolls between messages, pauses on hover or focus and can be dism
 
 - **Category:** ui · **since** 17.10
 - **Import:** `import { defineAnnouncementBar } from 'motionary/components/widgets'` then `defineAnnouncementBar();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `interval`, `dismissible`, `label`, `close-label`, `tone`
 - **Events:** `usa:change`, `usa:dismiss`
 - **Slots:** —

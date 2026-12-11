@@ -669,4 +669,4 @@ exports.defineMarquee = defineMarquee;
 exports.defineParticles = defineParticles;
 exports.defineWaterRipple = defineWaterRipple;
 exports.fluentPreset = fluentPreset;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/background.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/background.cjs.map

@@ -8,7 +8,7 @@ Letters or words rise and unblur in turn when the text scrolls into view.
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineTextReveal } from 'motionary/components/widgets'` then `defineTextReveal();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `by`, `stagger`, `once`
 - **Events:** —
 - **Slots:** —

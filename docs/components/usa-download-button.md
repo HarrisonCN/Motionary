@@ -8,7 +8,7 @@ A button that fills with progress, reads it out in tens and ends on a drawn tick
 
 - **Category:** click · **since** 17.11
 - **Import:** `import { defineDownloadButton } from 'motionary/components/widgets'` then `defineDownloadButton();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `done-label`, `progress`, `duration`, `once`
 - **Events:** `usa:done`, `usa:start`
 - **Slots:** —

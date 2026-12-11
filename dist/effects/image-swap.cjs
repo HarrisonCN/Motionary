@@ -15,4 +15,4 @@ function registerImageSwap() {
 exports.effect = effect;
 exports.register = registerImageSwap;
 exports.registerImageSwap = registerImageSwap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/image-swap.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/image-swap.cjs.map

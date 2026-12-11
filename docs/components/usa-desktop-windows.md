@@ -8,7 +8,7 @@ Draggable, stackable windows with a dock; close pops toward the dock and back.
 
 - **Category:** gesture · **since** 17.11
 - **Import:** `import { defineDesktopWindows } from 'motionary/components/widgets'` then `defineDesktopWindows();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `height`, `label`, `close-label`
 - **Events:** `usa:focus`, `usa:open`, `usa:close`, `usa:move`
 - **Slots:** —

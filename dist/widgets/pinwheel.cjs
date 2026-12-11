@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-DnPNg0In.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-B0KDPinM.cjs');
 
 const COLOURS = ['#ff6b5b', '#ffc93c', '#4cb8ff', '#6ad48a', '#c18bff', '#ff8fc1', '#ffa45b', '#5de0c8'];
 function definePinwheel(tag = 'usa-pinwheel') {
@@ -244,4 +244,4 @@ function definePinwheel(tag = 'usa-pinwheel') {
 }
 
 exports.definePinwheel = definePinwheel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/pinwheel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/pinwheel.cjs.map

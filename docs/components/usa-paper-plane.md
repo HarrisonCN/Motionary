@@ -8,7 +8,7 @@ A send button whose paper plane takes off: it dips back, climbs away up and to t
 
 - **Category:** ui · **since** 17.23
 - **Import:** `import { definePaperPlane } from 'motionary/components/widgets'` then `definePaperPlane();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `sending-label`, `sent-label`, `reset`, `manual`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:sent`, `usa:send`
 - **Slots:** —

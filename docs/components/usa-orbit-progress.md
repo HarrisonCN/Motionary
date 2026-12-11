@@ -8,7 +8,7 @@ A bounded, determinate glass progress dial. Smooth updates, accessible values an
 
 - **Category:** ui · **since** 17.4
 - **Import:** `import { defineOrbitProgress } from 'motionary/components/widgets'` then `defineOrbitProgress();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `label`, `theme`
 - **Events:** —
 - **Slots:** —

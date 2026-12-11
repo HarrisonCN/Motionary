@@ -568,4 +568,4 @@ function applyMicro(root = document) {
 }
 
 export { MICRO_BEHAVIORS as M, MICRO_FEEDBACK as a, applyMicro as b, microOf as c, microTransform as d, readSpeed as e, feedback as f, micro as m, parseMicro as p, readFeel as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/micro-Cyx7zFOA.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/micro-Cyx7zFOA.js.map

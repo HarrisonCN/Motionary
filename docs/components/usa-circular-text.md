@@ -8,7 +8,7 @@ Text set around a slowly turning ring, with any content in the middle; hover slo
 
 - **Category:** text · **since** 17.13
 - **Import:** `import { defineCircularText } from 'motionary/components/widgets'` then `defineCircularText();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `text`, `separator`, `duration`, `direction`, `hover`, `size`, `color`
 - **Events:** —
 - **Slots:** —

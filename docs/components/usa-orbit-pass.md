@@ -8,7 +8,7 @@ An arc, field-of-view cone and a progress marker for supplied pass data.
 
 - **Category:** ui · **since** 17.5
 - **Import:** `import { defineOrbitPass } from 'motionary/components/widgets'` then `defineOrbitPass();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `value`, `disabled`, `animated`, `running`, `title`, `eta`
 - **Events:** `usa:action`, `usa:change`, `usa:tick`, `usa:complete`
 - **Slots:** —

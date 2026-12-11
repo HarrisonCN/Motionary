@@ -8,7 +8,7 @@ A stats gauge: 48 ticks light one by one while the number counts up, then a week
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineTickGauge } from 'motionary/components/widgets'` then `defineTickGauge();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `value`, `max`, `label`, `unit`, `bars`, `days`, `sound`, `duration`
 - **Events:** `usa:settle`
 - **Slots:** —

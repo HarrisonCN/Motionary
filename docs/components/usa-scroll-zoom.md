@@ -8,7 +8,7 @@ A rounded media card grows to fill the screen as you scroll, then a caption rise
 
 - **Category:** page · **since** 17.11
 - **Import:** `import { defineScrollZoom } from 'motionary/components/widgets'` then `defineScrollZoom();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `from`, `radius`, `length`, `min-width`, `label`
 - **Events:** `usa:progress`
 - **Slots:** —

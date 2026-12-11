@@ -8,7 +8,7 @@ Equal-width radio choices with a sliding glass pill. Arrow keys, Home/End, RTL a
 
 - **Category:** ui · **since** 17.4
 - **Import:** `import { defineHaloSegmented } from 'motionary/components/widgets'` then `defineHaloSegmented();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `value`, `label`, `disabled`, `theme`
 - **Events:** `usa:change`
 - **Slots:** —

@@ -8,7 +8,7 @@ A storyboard that plays as an animatic: each shot runs for its length with its c
 
 - **Category:** ui · **since** 17.28
 - **Import:** `import { defineStoryboard } from 'motionary/components/widgets'` then `defineStoryboard();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `shots`, `fps`, `aspect`, `move`, `fade`, `autoplay`, `loop`, `label`, `play-label`, `pause-label`, `timeline-label`, `shot-label`, `empty-label`
 - **Events:** `usa:shot`, `usa:end`, `usa:play`, `usa:pause`
 - **Slots:** —

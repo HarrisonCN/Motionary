@@ -8,7 +8,7 @@ Filter native checkboxes, remove tokens and submit multiple form values.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { defineMultiSelect } from 'motionary/components/widgets'` then `defineMultiSelect();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `values`, `options`, `name`, `max`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

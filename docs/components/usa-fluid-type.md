@@ -8,7 +8,7 @@ Supplied text becomes a halftone vessel with a tilting liquid surface.
 
 - **Category:** text · **since** 17.6
 - **Import:** `import { defineFluidType } from 'motionary/components/widgets'` then `defineFluidType();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `animated`, `paused`, `color`, `accent`, `text`, `fill`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

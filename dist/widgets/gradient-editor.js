@@ -466,4 +466,4 @@ function defineGradientEditor(tag = 'usa-gradient-editor') {
 }
 
 export { defineGradientEditor };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/gradient-editor.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/gradient-editor.js.map

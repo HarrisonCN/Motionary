@@ -8,7 +8,7 @@ Draw a signature with mouse, pen or finger; strokes are smoothed and thin out wh
 
 - **Category:** gesture · **since** 17.13
 - **Import:** `import { defineSignaturePad } from 'motionary/components/widgets'` then `defineSignaturePad();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `color`, `width`, `name`, `clear-label`, `undo-label`, `type-label`, `placeholder`
 - **Events:** `usa:change`
 - **Slots:** —

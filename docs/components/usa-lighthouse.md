@@ -8,7 +8,7 @@ A lighthouse that shows a real light characteristic from a sea chart: Fl(2) W 10
 
 - **Category:** ui · **since** 17.34
 - **Import:** `import { defineLighthouse } from 'motionary/components/widgets'` then `defineLighthouse();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `light`, `presets`, `breath`, `label`, `disabled`
 - **Events:** `usa:change`
 - **Slots:** —

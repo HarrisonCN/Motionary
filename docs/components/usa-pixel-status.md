@@ -8,7 +8,7 @@ An agent status label: a 7 × 7 pixel glyph that animates for the state, the wor
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { definePixelStatus } from 'motionary/components/widgets'` then `definePixelStatus();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `state`, `label`, `pixel`, `bare`
 - **Events:** `usa:change`
 - **Slots:** —

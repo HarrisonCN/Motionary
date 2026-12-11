@@ -56,4 +56,4 @@ function defineRangeSlider(tag = 'usa-range-slider') {
 }
 
 export { defineRangeSlider };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/range-slider.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/range-slider.js.map

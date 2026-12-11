@@ -8,7 +8,7 @@ Cards stacked with the next ones peeking out; swipe or press next to send the fr
 
 - **Category:** cards · **since** 17.11
 - **Import:** `import { defineStackSlider } from 'motionary/components/widgets'` then `defineStackSlider();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `visible`, `loop`, `label`, `prev-label`, `next-label`
 - **Events:** `usa:change`
 - **Slots:** —

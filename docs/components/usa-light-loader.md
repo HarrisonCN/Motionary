@@ -8,7 +8,7 @@ A wireframe solid turning slowly on a dark tile, lit by a warm light that drifts
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineLightLoader } from 'motionary/components/widgets'` then `defineLightLoader();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `name`, `tint`, `label`, `size`, `speed`, `bare`
 - **Events:** —
 - **Slots:** —

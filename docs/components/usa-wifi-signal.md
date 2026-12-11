@@ -8,7 +8,7 @@ A dot and three arcs light up to the signal level, or sweep outward while search
 
 - **Category:** ui · **since** 17.9
 - **Import:** `import { defineWifiSignal } from 'motionary/components/widgets'` then `defineWifiSignal();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `level`, `searching`, `label`
 - **Events:** —
 - **Slots:** —

@@ -8,7 +8,7 @@ A footer that is uncovered from beneath the page as it rises into view.
 
 - **Category:** page · **since** 17.11
 - **Import:** `import { defineRevealFooter } from 'motionary/components/widgets'` then `defineRevealFooter();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `shift`, `landmark`
 - **Events:** `usa:reveal`
 - **Slots:** —

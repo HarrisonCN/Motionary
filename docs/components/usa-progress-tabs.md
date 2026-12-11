@@ -8,7 +8,7 @@ Feature tabs that fill a progress bar and open the next tab when it is full; pau
 
 - **Category:** ui · **since** 17.12
 - **Import:** `import { defineProgressTabs } from 'motionary/components/widgets'` then `defineProgressTabs();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `interval`, `label`, `pause-label`, `play-label`
 - **Events:** `usa:change`
 - **Slots:** —

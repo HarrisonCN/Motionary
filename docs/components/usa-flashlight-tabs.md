@@ -8,7 +8,7 @@ A dark tab bar lit by a flashlight that follows the pointer: the names stay dim 
 
 - **Category:** ui · **since** 17.21
 - **Import:** `import { defineFlashlightTabs } from 'motionary/components/widgets'` then `defineFlashlightTabs();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `tabs`, `label`, `feel`, `haptics`
 - **Events:** `usa:change`
 - **Slots:** —

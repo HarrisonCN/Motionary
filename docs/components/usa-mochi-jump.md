@@ -8,7 +8,7 @@ A soft round mochi that jumps: press and hold and it squashes down as it charges
 
 - **Category:** ui · **since** 17.24
 - **Import:** `import { defineMochiJump } from 'motionary/components/widgets'` then `defineMochiJump();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `max`, `charge`, `label`, `disabled`, `haptics`
 - **Events:** `usa:jump`, `usa:land`
 - **Slots:** —

@@ -8,7 +8,7 @@ An old radio's tuning dial: drag the needle along the glass and the hiss thins o
 
 - **Category:** ui · **since** 17.26
 - **Import:** `import { defineRadioTuner } from 'motionary/components/widgets'` then `defineRadioTuner();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `stations`, `min`, `max`, `step`, `value`, `unit`, `label`, `disabled`, `feel`, `haptics`
 - **Events:** `usa:change`, `usa:tune`, `usa:input`
 - **Slots:** —

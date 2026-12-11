@@ -8,7 +8,7 @@ Drag the cap with a rubbery pull past the rim; it springs home when let go. Arro
 
 - **Category:** gesture · **since** 17.9
 - **Import:** `import { defineAnalogStick } from 'motionary/components/widgets'` then `defineAnalogStick();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `dead-zone`, `disabled`
 - **Events:** `usa:move`, `usa:release`
 - **Slots:** —

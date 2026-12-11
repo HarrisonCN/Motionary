@@ -8,7 +8,7 @@ A liquid orb for a voice or AI assistant: calm when idle, rising with the voice 
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineFluidOrb } from 'motionary/components/widgets'` then `defineFluidOrb();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `state`, `level`, `toggle`, `pressed`, `label`, `size`, `states`
 - **Events:** `usa:press`, `usa:runtime-missing`
 - **Slots:** —
@@ -32,11 +32,11 @@ defineFluidOrb(); // registers <usa-fluid-orb> — after the prerequisites
 3. **CDN:**
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime.iife.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motionary@17/dist/runtime/spatial-instruments.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motionary@18/dist/runtime/spatial-instruments.iife.js"></script>
 <!-- then the component bundles -->
-<script src="https://unpkg.com/motionary@17/dist/components.umd.js"></script>
-<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>
+<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>
+<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>
 ```
 
 ## Minimal example

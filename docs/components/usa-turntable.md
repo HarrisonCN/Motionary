@@ -8,7 +8,7 @@ A record player that behaves like one: Start spins the platter up and swings the
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineTurntable } from 'motionary/components/widgets'` then `defineTurntable();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `src`, `track`, `artist`, `cover`, `rpm`, `duration`, `label`, `start-label`, `stop-label`, `speed-label`, `arm-label`
 - **Events:** `usa:end`, `usa:play`, `usa:pause`, `usa:seek`, `usa:scratch`
 - **Slots:** —

@@ -52,4 +52,4 @@ exports.localeAttr = localeAttr;
 exports.nextId = nextId;
 exports.ownChildren = ownChildren;
 exports.part = part;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/shared-Cy83NvQG.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/shared-Cy83NvQG.cjs.map

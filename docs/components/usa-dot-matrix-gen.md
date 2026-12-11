@@ -8,7 +8,7 @@ An image-generation pill: a round 8 × 8 LED matrix flickers as noise, drifts to
 
 - **Category:** ui · **since** 18.0
 - **Import:** `import { defineDotMatrixGen } from 'motionary/components/widgets'` then `defineDotMatrixGen();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `scene`, `stages`, `duration`, `autoplay`, `loop`, `done-label`, `idle-label`, `dot`
 - **Events:** `usa:stage`, `usa:done`
 - **Slots:** —

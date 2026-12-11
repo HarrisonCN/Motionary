@@ -8,7 +8,7 @@ A drop of liquid glass that magnifies what it sits over: the middle enlarges, th
 
 - **Category:** ui · **since** 17.27
 - **Import:** `import { defineLiquidLens } from 'motionary/components/widgets'` then `defineLiquidLens();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `zoom`, `size`, `follow`, `aberration`, `label`, `x`, `y`
 - **Events:** `usa:move`
 - **Slots:** —

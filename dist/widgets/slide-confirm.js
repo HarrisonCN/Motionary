@@ -174,4 +174,4 @@ function defineSlideConfirm(tag = 'usa-slide-confirm') {
 }
 
 export { defineSlideConfirm };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/slide-confirm.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/slide-confirm.js.map

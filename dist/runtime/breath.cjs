@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-Bi95ma16.cjs');
+var registry = require('../chunks/registry-C6FAuywr.cjs');
 var organic = require('../chunks/organic-C2sz4-RT.cjs');
 
 /**
@@ -242,4 +242,4 @@ exports.breathScale = breathScale;
 exports.createBreath = createBreath;
 exports.getBreath = getBreath;
 exports.restLevel = restLevel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/runtime/breath.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/runtime/breath.cjs.map

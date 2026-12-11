@@ -8,7 +8,7 @@ Two pre blocks compared line by line, unified or side by side, with changed char
 
 - **Category:** layout · **since** 17.13
 - **Import:** `import { defineDiffViewer } from 'motionary/components/widgets'` then `defineDiffViewer();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `mode`, `file`, `label`, `unified-label`, `split-label`, `added-label`, `removed-label`
 - **Events:** `usa:mode`
 - **Slots:** —

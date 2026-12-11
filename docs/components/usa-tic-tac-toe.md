@@ -8,7 +8,7 @@ Noughts and crosses on a chalk grid, for two people or against the computer, whi
 
 - **Category:** ui · **since** 17.32
 - **Import:** `import { defineTicTacToe } from 'motionary/components/widgets'` then `defineTicTacToe();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `computer`, `think-ms`, `label`, `restart-label`, `disabled`, `haptics`
 - **Events:** `usa:end`, `usa:move`
 - **Slots:** —

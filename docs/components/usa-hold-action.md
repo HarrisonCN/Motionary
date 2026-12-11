@@ -8,7 +8,7 @@ Hold with a pointer, Space or Enter; release or Escape cancels. Emits an event o
 
 - **Category:** ui · **since** 17.6
 - **Import:** `import { defineHoldAction } from 'motionary/components/widgets'` then `defineHoldAction();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `complete-label`, `duration`, `disabled`
 - **Events:** `usa:cancel`, `usa:change`, `usa:confirm`
 - **Slots:** —

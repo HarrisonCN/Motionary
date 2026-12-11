@@ -8,7 +8,7 @@ Reveal and hide without losing the selection; no secret values in custom events.
 
 - **Category:** ui · **since** 17.7
 - **Import:** `import { definePassword } from 'motionary/components/widgets'` then `definePassword();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `name`, `disabled`, `required`, `minlength`, `maxlength`, `autocomplete`, `placeholder`, `revealed`
 - **Events:** `usa:action`, `usa:input`, `usa:change`
 - **Slots:** —

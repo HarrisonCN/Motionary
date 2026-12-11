@@ -8,7 +8,7 @@ Drag control handles or edit native ranges; replay CSS timing with x inversion.
 
 - **Category:** timeline · **since** 17.6
 - **Import:** `import { defineBezierLab } from 'motionary/components/widgets'` then `defineBezierLab();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `disabled`, `x1`, `y1`, `x2`, `y2`, `duration`
 - **Events:** `usa:action`, `usa:change`
 - **Slots:** —

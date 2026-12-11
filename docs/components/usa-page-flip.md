@@ -8,7 +8,7 @@ Pages turn around the spine in 3D; drag an edge, swipe, use the arrow keys or th
 
 - **Category:** depth · **since** 17.13
 - **Import:** `import { definePageFlip } from 'motionary/components/widgets'` then `definePageFlip();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `label`, `prev-label`, `next-label`, `page-label`
 - **Events:** `usa:change`
 - **Slots:** —

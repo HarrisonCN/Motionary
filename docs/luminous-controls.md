@@ -13,7 +13,7 @@ defineLuminousSwitch(); // registers mo-luminous-switch and its legacy usa-* ali
 <mo-luminous-switch label="Light theme" name="light"></mo-luminous-switch>
 ```
 
-For a no-build page, load `https://unpkg.com/motionary@17/dist/widgets.umd.js`. To register only this collection, import `defineWidgets` from `motionary/components/widgets` and call `defineWidgets('17.4')`.
+For a no-build page, load `https://unpkg.com/motionary@18/dist/widgets.umd.js`. To register only this collection, import `defineWidgets` from `motionary/components/widgets` and call `defineWidgets('17.4')`.
 
 | Component / individual import | Attributes | State / events |
 |---|---|---|

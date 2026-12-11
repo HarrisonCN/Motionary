@@ -8,7 +8,7 @@ A fortune cookie that wobbles, cracks in two and lets a paper slip slide out wit
 
 - **Category:** ui · **since** 17.25
 - **Import:** `import { defineFortuneCookie } from 'motionary/components/widgets'` then `defineFortuneCookie();`
-- **CDN:** `<script src="https://unpkg.com/motionary@17/dist/widgets.umd.js"></script>`
+- **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `fortunes`, `random`, `label`, `again-label`, `disabled`, `haptics`
 - **Events:** `usa:crack`, `usa:mend`
 - **Slots:** —

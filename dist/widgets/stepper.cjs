@@ -117,4 +117,4 @@ function defineStepper(tag = 'usa-stepper') {
 }
 
 exports.defineStepper = defineStepper;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/stepper.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/stepper.cjs.map
