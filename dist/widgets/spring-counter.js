@@ -178,4 +178,4 @@ function defineSpringCounter(tag = 'usa-spring-counter') {
 }
 
 export { defineSpringCounter };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/spring-counter.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/spring-counter.js.map

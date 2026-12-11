@@ -18,4 +18,4 @@ function defineBreathOrb(tag = 'usa-breath-orb') {
 }
 
 export { defineBreathOrb };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/breath-orb.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/breath-orb.js.map

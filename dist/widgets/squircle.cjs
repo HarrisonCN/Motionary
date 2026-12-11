@@ -202,4 +202,4 @@ function defineSquircle(tag = 'usa-squircle') {
 }
 
 exports.defineSquircle = defineSquircle;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/squircle.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/squircle.cjs.map

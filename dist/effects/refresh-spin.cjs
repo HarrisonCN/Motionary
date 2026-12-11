@@ -15,4 +15,4 @@ function registerRefreshSpin() {
 exports.effect = effect;
 exports.register = registerRefreshSpin;
 exports.registerRefreshSpin = registerRefreshSpin;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/refresh-spin.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/refresh-spin.cjs.map

@@ -15,4 +15,4 @@ function registerSurfaceDent() {
 exports.effect = effect;
 exports.register = registerSurfaceDent;
 exports.registerSurfaceDent = registerSurfaceDent;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/surface-dent.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/surface-dent.cjs.map

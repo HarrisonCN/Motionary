@@ -2457,6 +2457,66 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/candle' (per-entry, fixed)",
+    "import": "import { defineCandle } from 'pkg/widgets/candle'; console.log(defineCandle);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/lava-lamp' (per-entry, fixed)",
+    "import": "import { defineLavaLamp } from 'pkg/widgets/lava-lamp'; console.log(defineLavaLamp);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/breath-guide' (per-entry, fixed)",
+    "import": "import { defineBreathGuide } from 'pkg/widgets/breath-guide'; console.log(defineBreathGuide);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/heart-monitor' (per-entry, fixed)",
+    "import": "import { defineHeartMonitor } from 'pkg/widgets/heart-monitor'; console.log(defineHeartMonitor);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/houseplant' (per-entry, fixed)",
+    "import": "import { defineHouseplant } from 'pkg/widgets/houseplant'; console.log(defineHouseplant);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/wind-chime' (per-entry, fixed)",
+    "import": "import { defineWindChime } from 'pkg/widgets/wind-chime'; console.log(defineWindChime);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/lighthouse' (per-entry, fixed)",
+    "import": "import { defineLighthouse } from 'pkg/widgets/lighthouse'; console.log(defineLighthouse);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/tea-cup' (per-entry, fixed)",
+    "import": "import { defineTeaCup } from 'pkg/widgets/tea-cup'; console.log(defineTeaCup);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/pendulum-clock' (per-entry, fixed)",
+    "import": "import { definePendulumClock } from 'pkg/widgets/pendulum-clock'; console.log(definePendulumClock);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/aquarium' (per-entry, fixed)",
+    "import": "import { defineAquarium } from 'pkg/widgets/aquarium'; console.log(defineAquarium);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/moon-phase' (per-entry, fixed)",
+    "import": "import { defineMoonPhase } from 'pkg/widgets/moon-phase'; console.log(defineMoonPhase);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/pinwheel' (per-entry, fixed)",
+    "import": "import { definePinwheel } from 'pkg/widgets/pinwheel'; console.log(definePinwheel);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/glass-button' (per-entry, fixed)",
     "import": "import { defineGlassButton } from 'pkg/widgets/glass-button'; console.log(defineGlassButton);",
     "limit": 0

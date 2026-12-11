@@ -11,4 +11,4 @@ function registerStoneVeins() {
 }
 
 export { effect, registerStoneVeins as register, registerStoneVeins };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/stone-veins.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/stone-veins.js.map

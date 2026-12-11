@@ -115,4 +115,4 @@ function defineDrumPad(tag = 'usa-drum-pad') {
 }
 
 exports.defineDrumPad = defineDrumPad;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/drum-pad.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/drum-pad.cjs.map

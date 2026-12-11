@@ -3093,6 +3093,108 @@
         "{level, value}"
       ]
     },
+    "usa-aquarium": {
+      "usa:eat": [
+        "{fish, left}"
+      ],
+      "usa:feed": [
+        "{flakes}"
+      ],
+      "usa:tap": [
+        "{x, y}"
+      ]
+    },
+    "usa-breath-guide": {
+      "usa:done": [
+        "{rounds}"
+      ],
+      "usa:phase": [
+        "{phase, round, seconds}"
+      ]
+    },
+    "usa-candle": {
+      "usa:light": [
+        "{}"
+      ],
+      "usa:out": [
+        "{reason}"
+      ]
+    },
+    "usa-heart-monitor": {
+      "usa:alarm": [
+        "{bpm, state}"
+      ],
+      "usa:beat": [
+        "{bpm}"
+      ],
+      "usa:change": [
+        "{bpm}"
+      ]
+    },
+    "usa-houseplant": {
+      "usa:thirsty": [
+        "{moisture}"
+      ],
+      "usa:water": [
+        "{moisture}"
+      ]
+    },
+    "usa-lava-lamp": {
+      "usa:power": [
+        "{on}"
+      ],
+      "usa:warm": [
+        "{}"
+      ]
+    },
+    "usa-lighthouse": {
+      "usa:change": [
+        "{code, words}"
+      ]
+    },
+    "usa-moon-phase": {
+      "usa:change": [
+        "{age, date, lit, phase}"
+      ]
+    },
+    "usa-pendulum-clock": {
+      "usa:stop": [
+        "{}"
+      ],
+      "usa:strike": [
+        "{count, hour, minute}"
+      ],
+      "usa:wind": [
+        "{wound}"
+      ]
+    },
+    "usa-pinwheel": {
+      "usa:spin": [
+        "{rpm}"
+      ],
+      "usa:stop": [
+        "{}"
+      ]
+    },
+    "usa-tea-cup": {
+      "usa:cool": [
+        "{temp}"
+      ],
+      "usa:pour": [
+        "{tea, temp}"
+      ],
+      "usa:sip": [
+        "{level, temp, word}"
+      ],
+      "usa:steeped": [
+        "{seconds, tea}"
+      ]
+    },
+    "usa-wind-chime": {
+      "usa:ring": [
+        "{by, index, note}"
+      ]
+    },
     "usa-glass-accordion": {
       "usa:toggle": [
         "{index, open, value}"

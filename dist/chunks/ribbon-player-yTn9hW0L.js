@@ -158,4 +158,4 @@ function defineRibbonPlayer(tag = 'usa-ribbon-player') {
 }
 
 export { defineRibbonPlayer as d, formatClock as f };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/ribbon-player-yTn9hW0L.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/ribbon-player-yTn9hW0L.js.map

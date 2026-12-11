@@ -11,4 +11,4 @@ function registerRefreshSpin() {
 }
 
 export { effect, registerRefreshSpin as register, registerRefreshSpin };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/refresh-spin.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/refresh-spin.js.map

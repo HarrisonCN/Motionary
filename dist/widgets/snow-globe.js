@@ -171,4 +171,4 @@ function defineSnowGlobe(tag = 'usa-snow-globe') {
 }
 
 export { defineSnowGlobe };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/snow-globe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/snow-globe.js.map

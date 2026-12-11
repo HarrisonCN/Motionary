@@ -20,4 +20,4 @@ function defineGravityWell(tag = 'usa-gravity-well') {
 }
 
 export { defineGravityWell };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/gravity-well.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/gravity-well.js.map

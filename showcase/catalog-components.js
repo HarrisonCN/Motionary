@@ -18,6 +18,7 @@ import { components as shapeStudio } from './catalog/shape-studio.js';
 import { components as workbench } from './catalog/workbench.js';
 import { components as everydayMachines } from './catalog/everyday-machines.js';
 import { components as celebrate } from './catalog/celebrate.js';
+import { components as quietRoom } from './catalog/quiet-room.js';
 import { components as liquidGlassKit } from './catalog/liquid-glass-kit.js';
 import { components as guanmo18 } from './catalog/guanmo-18.js';
 import { components as yuidot } from './catalog/yuidot.js';
@@ -48,7 +49,7 @@ const GLYPHS = { carousel: '🎠', 'tab-bar': '⇆', disclosure: '▾', stories:
 const svelte = (esm, html) => `<script>\n  ${esm.split('\n/*')[0].trim().replace(/\n/g, '\n  ')}\n</script>\n\n${html}`;
 
 /** The 17.4–18.0 release catalogs, newest first (each is also a tab of the home page Collections). */
-export const RELEASE_COMPONENTS = [...guanmo18, ...liquidGlassKit, ...celebrate, ...everydayMachines, ...workbench, ...shapeStudio, ...spatialMaterial, ...retroGadgets, ...deskToys, ...yuidot, ...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
+export const RELEASE_COMPONENTS = [...guanmo18, ...quietRoom, ...liquidGlassKit, ...celebrate, ...everydayMachines, ...workbench, ...shapeStudio, ...spatialMaterial, ...retroGadgets, ...deskToys, ...yuidot, ...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
 
 export const COMPONENT_ITEMS = [...widgets, ...instruments, ...RELEASE_COMPONENTS].map((c) => {
   const s = componentSnippets(c);

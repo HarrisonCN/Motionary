@@ -253,6 +253,18 @@ import { definePegBoard, type UsaPegBoardElement } from './peg-board';
 import { defineDrumPad, type UsaDrumPadElement } from './drum-pad';
 import { defineMusicBox, type UsaMusicBoxElement } from './music-box';
 import { defineCelebrate, type UsaCelebrateElement } from './celebrate';
+import { defineCandle, type UsaCandleElement } from './candle';
+import { defineLavaLamp, type UsaLavaLampElement } from './lava-lamp';
+import { defineBreathGuide, type UsaBreathGuideElement } from './breath-guide';
+import { defineHeartMonitor, type UsaHeartMonitorElement } from './heart-monitor';
+import { defineHouseplant, type UsaHouseplantElement } from './houseplant';
+import { defineWindChime, type UsaWindChimeElement } from './wind-chime';
+import { defineLighthouse, type UsaLighthouseElement } from './lighthouse';
+import { defineTeaCup, type UsaTeaCupElement } from './tea-cup';
+import { definePendulumClock, type UsaPendulumClockElement } from './pendulum-clock';
+import { defineAquarium, type UsaAquariumElement } from './aquarium';
+import { defineMoonPhase, type UsaMoonPhaseElement } from './moon-phase';
+import { definePinwheel, type UsaPinwheelElement } from './pinwheel';
 import { defineDropControl, type UsaDropControlElement } from './drop-control';
 import { defineCableConnect, type UsaCableConnectElement } from './cable-connect';
 import { defineWarmMoment, type UsaWarmMomentElement } from './warm-moment';
@@ -721,6 +733,19 @@ export { defineTicTacToe, type UsaTicTacToeElement };
 export { definePegBoard, type UsaPegBoardElement };
 export { defineDrumPad, type UsaDrumPadElement };
 export { defineMusicBox, type UsaMusicBoxElement };
+export { defineCandle, type UsaCandleElement };
+export { defineLavaLamp, type UsaLavaLampElement };
+export { defineBreathGuide, type UsaBreathGuideElement };
+export { defineHeartMonitor, type UsaHeartMonitorElement };
+export { defineHouseplant, type UsaHouseplantElement };
+export { defineWindChime, type UsaWindChimeElement };
+export { defineLighthouse, type UsaLighthouseElement };
+export { defineTeaCup, type UsaTeaCupElement };
+export { definePendulumClock, type UsaPendulumClockElement };
+export { defineAquarium, type UsaAquariumElement };
+export { defineMoonPhase, type UsaMoonPhaseElement };
+export { definePinwheel, type UsaPinwheelElement };
+export { type QuietBreath, pageBreath, quietBreathMode, breathDepthOf, quietBreathAt, linkQuietBreath, quietSeeded, waxAfter, flameLean, type LavaBlob, lavaInit, lavaStep, type GuidePhase, parseBreathPattern, guideAt, ecgAt, beatMs as heartBeatMs, heartAlarm, soilAfter, soilWord, leafDroop, parseChimes, chimeStep, crossedTubes, type LightChar, parseLight, lightOn, lightWords, type TeaKind, TEAS, teaTemp, steamLevel, steepShade, sipWord, parseClockTime, clockAngles, strikeCount, pendulumAngle as clockPendulumAngle, type Fish, fishStep, SYNODIC, moonAge, moonLit, moonPhaseName, nextMoon, moonShadePath, spinDecay, rpmOf, flickSpeed, angleFrom } from './quiet-kit-34';
 export { defineCelebrate, type UsaCelebrateElement };
 export { defineDropControl, type UsaDropControlElement };
 export { defineCableConnect, type UsaCableConnectElement };
@@ -1108,6 +1133,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
   '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy, 'usa-drop-control': defineDropControl, 'usa-cable-connect': defineCableConnect, 'usa-warm-moment': defineWarmMoment, 'usa-fluff-mascot': defineFluffMascot, 'usa-jelly-switch': defineJellySwitch, 'usa-tick-gauge': defineTickGauge, 'usa-peel-button': definePeelButton, 'usa-refract-bar': defineRefractBar, 'usa-glance-card': defineGlanceCard, 'usa-flow-edge': defineFlowEdge, 'usa-ribbon-player': defineRibbonPlayer, 'usa-download-glow': defineDownloadGlow, 'usa-bunny-state': defineBunnyState, 'usa-paw-refresh': definePawRefresh },
+  '17.34': { 'usa-candle': defineCandle, 'usa-lava-lamp': defineLavaLamp, 'usa-breath-guide': defineBreathGuide, 'usa-heart-monitor': defineHeartMonitor, 'usa-houseplant': defineHouseplant, 'usa-wind-chime': defineWindChime, 'usa-lighthouse': defineLighthouse, 'usa-tea-cup': defineTeaCup, 'usa-pendulum-clock': definePendulumClock, 'usa-aquarium': defineAquarium, 'usa-moon-phase': defineMoonPhase, 'usa-pinwheel': definePinwheel },
   '17.33': { 'usa-celebrate': defineCelebrate, 'usa-glass-button': defineGlassButton, 'usa-glass-action-button': defineGlassActionButton, 'usa-glass-sweep': defineGlassSweep, 'usa-glass-tabs': defineGlassTabs, 'usa-glass-badge': defineGlassBadge, 'usa-glass-slide-confirm': defineGlassSlideConfirm, 'usa-glass-card': defineGlassCard, 'usa-glass-slider': defineGlassSlider, 'usa-glass-switch': defineGlassSwitch, 'usa-glass-checkbox': defineGlassCheckbox, 'usa-glass-select': defineGlassSelect, 'usa-glass-button-group': defineGlassButtonGroup, 'usa-glass-dropdown': defineGlassDropdown, 'usa-glass-popover': defineGlassPopover, 'usa-glass-menu': defineGlassMenu, 'usa-glass-search': defineGlassSearch, 'usa-glass-input': defineGlassInput, 'usa-glass-dialog': defineGlassDialog, 'usa-glass-accordion': defineGlassAccordion, 'usa-glass-toaster': defineGlassToaster, 'usa-glass-date-reel': defineGlassDateReel },
   '17.32': { 'usa-calculator': defineCalculator, 'usa-ticket-dispenser': defineTicketDispenser, 'usa-scoreboard': defineScoreboard, 'usa-stopwatch': defineStopwatch, 'usa-elevator-panel': defineElevatorPanel, 'usa-vending-machine': defineVendingMachine, 'usa-traffic-light': defineTrafficLight, 'usa-thermostat': defineThermostat, 'usa-tic-tac-toe': defineTicTacToe, 'usa-peg-board': definePegBoard, 'usa-drum-pad': defineDrumPad, 'usa-music-box': defineMusicBox },
   '17.31': { 'usa-piano-keys': definePianoKeys, 'usa-abacus': defineAbacus, 'usa-combination-lock': defineCombinationLock, 'usa-balance-scale': defineBalanceScale, 'usa-gear-train': defineGearTrain, 'usa-dip-switch': defineDipSwitch, 'usa-sliding-puzzle': defineSlidingPuzzle, 'usa-protractor': defineProtractor, 'usa-zipper': defineZipper, 'usa-bookshelf': defineBookshelf, 'usa-chess-clock': defineChessClock, 'usa-spirit-level': defineSpiritLevel },
@@ -1610,6 +1636,30 @@ declare global {
     'mo-drum-pad': UsaDrumPadElement;
     'usa-music-box': UsaMusicBoxElement;
     'mo-music-box': UsaMusicBoxElement;
+    'usa-candle': UsaCandleElement;
+    'mo-candle': UsaCandleElement;
+    'usa-lava-lamp': UsaLavaLampElement;
+    'mo-lava-lamp': UsaLavaLampElement;
+    'usa-breath-guide': UsaBreathGuideElement;
+    'mo-breath-guide': UsaBreathGuideElement;
+    'usa-heart-monitor': UsaHeartMonitorElement;
+    'mo-heart-monitor': UsaHeartMonitorElement;
+    'usa-houseplant': UsaHouseplantElement;
+    'mo-houseplant': UsaHouseplantElement;
+    'usa-wind-chime': UsaWindChimeElement;
+    'mo-wind-chime': UsaWindChimeElement;
+    'usa-lighthouse': UsaLighthouseElement;
+    'mo-lighthouse': UsaLighthouseElement;
+    'usa-tea-cup': UsaTeaCupElement;
+    'mo-tea-cup': UsaTeaCupElement;
+    'usa-pendulum-clock': UsaPendulumClockElement;
+    'mo-pendulum-clock': UsaPendulumClockElement;
+    'usa-aquarium': UsaAquariumElement;
+    'mo-aquarium': UsaAquariumElement;
+    'usa-moon-phase': UsaMoonPhaseElement;
+    'mo-moon-phase': UsaMoonPhaseElement;
+    'usa-pinwheel': UsaPinwheelElement;
+    'mo-pinwheel': UsaPinwheelElement;
     'usa-celebrate': UsaCelebrateElement;
     'mo-celebrate': UsaCelebrateElement;
     'usa-drop-control': UsaDropControlElement;

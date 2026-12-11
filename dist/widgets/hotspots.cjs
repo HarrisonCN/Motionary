@@ -118,4 +118,4 @@ function defineHotspots(tag = 'usa-hotspots') {
 }
 
 exports.defineHotspots = defineHotspots;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/hotspots.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/hotspots.cjs.map

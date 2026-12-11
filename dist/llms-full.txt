@@ -1,4 +1,4 @@
-# Motionary 17.33.0 — full component reference
+# Motionary 17.34.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -774,6 +774,20 @@ A slim bar that rolls between messages, pauses on hover or focus and can be dism
 <mo-announcement-bar dismissible><span>New: 21 components</span><a href="#">Read the changelog</a></mo-announcement-bar>
 ```
 
+### <mo-aquarium> (legacy <usa-aquarium>) — Aquarium
+
+A small aquarium: the fish wander and keep off the glass, Feed scatters flakes that sink and each fish goes for the nearest one, and a tap on the glass makes the fish nearby dart away. The weed and the light through the water move on the page breath.
+
+- Import: `import { defineAquarium } from 'motionary/components/widgets'; defineAquarium();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `fish`, `seed`, `colors`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:eat`, `usa:feed`, `usa:tap`
+- Methods: `feed()`, `tap()`
+
+```html
+<mo-aquarium fish="6"></mo-aquarium>
+```
+
 ### <mo-ascii-print> (legacy <usa-ascii-print>) — ASCII print
 
 An image or a lit sphere drawn in characters, as an ASCII shader does, that prints itself in line by line behind a glowing print head, the freshest lines still flickering. Real text you can select and copy.
@@ -1125,6 +1139,20 @@ An arrow that hops in its direction on press.
 </mo-breadcrumbs>
 ```
 
+### <mo-breath-guide> (legacy <usa-breath-guide>) — Breathing guide
+
+A guided breath: pick box breathing, 4-7-8 or a calm 5.5-second breath and press Start. The disc fills as you breathe in, holds, and empties as you breathe out, with the seconds counted down and each step announced. Idle, it follows the page breath.
+
+- Import: `import { defineBreathGuide } from 'motionary/components/widgets'; defineBreathGuide();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `pattern`, `rounds`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:done`, `usa:phase`
+- Methods: `start()`, `stop()`
+
+```html
+<mo-breath-guide pattern="box" rounds="4"></mo-breath-guide>
+```
+
 ### <mo-breath-orb> (legacy <usa-breath-orb>) — Breath orb
 
 A soft orb swells and settles at a slow breathing pace.
@@ -1233,6 +1261,20 @@ A week of day buttons with paging, today marked and dots on busy days; arrow key
 
 ```html
 <mo-calendar-strip value="2026-03-11" marks="2026-03-10,2026-03-13"></mo-calendar-strip>
+```
+
+### <mo-candle> (legacy <usa-candle>) — Candle
+
+A candle in a dish. Press it to blow it out and a curl of smoke rises; press again to light it. The wax burns down in real time and it goes out when it is gone; a quick pointer pass is a draft that makes the flame lean away. The flicker follows the page breath.
+
+- Import: `import { defineCandle } from 'motionary/components/widgets'; defineCandle();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `out`, `burn`, `height`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:light`, `usa:out`
+- Methods: `light()`, `blowOut()`
+
+```html
+<mo-candle burn="30" label="蜡烛"></mo-candle>
 ```
 
 ### <mo-card> (legacy <usa-card>) — Card
@@ -3643,6 +3685,19 @@ The text draws itself stroke by stroke, then fills in — signatures, hero words
 <usa-handwriting text="Thank you" size="72"></usa-handwriting>
 ```
 
+### <mo-heart-monitor> (legacy <usa-heart-monitor>) — Heart monitor
+
+A bedside monitor: a green trace sweeps across at the set rate with the heart beating beside it. Change the rate with the spin button; outside the alarm limits it turns red and blinks LOW or HIGH. With `sound` every beat beeps. The baseline wanders with the page breath.
+
+- Import: `import { defineHeartMonitor } from 'motionary/components/widgets'; defineHeartMonitor();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `bpm`, `low`, `high`, `sound`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:beat`, `usa:change`, `usa:alarm`
+
+```html
+<mo-heart-monitor bpm="72" low="50" high="120"></mo-heart-monitor>
+```
+
 ### <mo-heatmap> (legacy <usa-heatmap>) — Activity heatmap
 
 A contribution-style calendar that sweeps in; an ARIA grid with arrow keys and a tooltip per day.
@@ -3753,6 +3808,20 @@ An hourglass you flip to start a timer. The sand drains from the top bulb into t
 
 ```html
 <mo-hourglass duration="30" label="翻转沙漏"></mo-hourglass>
+```
+
+### <mo-houseplant> (legacy <usa-houseplant>) — Houseplant
+
+A potted plant that needs you now and then: the soil dries out, the leaves hang and dull when it is thirsty and perk up after you water it; too much and it says it is soggy. A meter shows the moisture. The leaves sway on the page breath.
+
+- Import: `import { defineHouseplant } from 'motionary/components/widgets'; defineHouseplant();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `moisture`, `dry-hours`, `speed`, `leaves`, `name`, `breath`, `disabled`, `haptics`
+- Events: `usa:thirsty`, `usa:water`
+- Methods: `water()`
+
+```html
+<mo-houseplant moisture="0.5" speed="2000" name="绿萝"></mo-houseplant>
 ```
 
 ### <mo-hover-card> (legacy <usa-hover-card>) — Hover card
@@ -4148,6 +4217,20 @@ An embossing label maker: type a word and press Print, and the plastic strip fee
 <mo-label-maker text="CLAUDE" print-label="打印" label="标签文字"></mo-label-maker>
 ```
 
+### <mo-lava-lamp> (legacy <usa-lava-lamp>) — Lava lamp
+
+A lava lamp that takes its time, like a real one. Switch it on and the bulb warms the wax at the bottom until it swells, breaks off and rises, cools at the top and sinks back; the blobs merge and split. Switch it off and it settles.
+
+- Import: `import { defineLavaLamp } from 'motionary/components/widgets'; defineLavaLamp();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `off`, `blobs`, `seed`, `speed`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:warm`, `usa:power`
+- Methods: `toggle()`
+
+```html
+<mo-lava-lamp speed="3"></mo-lava-lamp>
+```
+
 ### <mo-leaderboard> (legacy <usa-leaderboard>) — Leaderboard
 
 7.5: a ranked list — when scores change, rows glide to their new rank, climbers flash green with ▲n and fallers red with ▼n, scores roll and the top three get medals.
@@ -4264,6 +4347,19 @@ Thumbnails that grow into a full-screen dialog; arrows, swipe, zoom and pan, and
 
 ```html
 <mo-lightbox label="Gallery"><img src="assets/demo-photo.jpg" alt="Photo 1" data-full="assets/demo-photo.jpg"><img src="assets/demo-photo.jpg" alt="Photo 2" data-full="assets/demo-photo.jpg"><img src="assets/demo-photo.jpg" alt="Photo 3" data-full="assets/demo-photo.jpg"></mo-lightbox>
+```
+
+### <mo-lighthouse> (legacy <usa-lighthouse>) — Lighthouse
+
+A lighthouse that shows a real light characteristic from a sea chart: Fl(2) W 10s is two white flashes every ten seconds. Flashing, long-flashing, occulting, isophase and quick lights in four colours, spelled out in words. The light keeps its own rhythm; only the sea breathes.
+
+- Import: `import { defineLighthouse } from 'motionary/components/widgets'; defineLighthouse();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `light`, `presets`, `breath`, `label`, `disabled`
+- Events: `usa:change`
+
+```html
+<mo-lighthouse light="Fl(2) W 10s"></mo-lighthouse>
 ```
 
 ### <mo-like> (legacy <usa-like>) — Like button
@@ -4942,6 +5038,19 @@ One of 72 small interactive icons from the two "36 interactions" walls: thin lin
 
 ```html
 <mo-moment-tile name="like"></mo-moment-tile>
+```
+
+### <mo-moon-phase> (legacy <usa-moon-phase>) — Moon phase
+
+The moon tonight or on any night: it works out the moon's age from the lunar month, draws the lit part, and gives the phase, how much is lit and the next full and new moons. Drag across it or use the arrow keys to move through the days.
+
+- Import: `import { defineMoonPhase } from 'motionary/components/widgets'; defineMoonPhase();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `date`, `locale`, `breath`, `label`, `disabled`
+- Events: `usa:change`
+
+```html
+<mo-moon-phase></mo-moon-phase>
 ```
 
 ### <mo-morph> (legacy <usa-morph>) — Path morph
@@ -5638,6 +5747,20 @@ A peg board for little pictures: pick a colour, then tap holes or draw across th
 <mo-peg-board cols="12" rows="8"></mo-peg-board>
 ```
 
+### <mo-pendulum-clock> (legacy <usa-pendulum-clock>) — Pendulum clock
+
+A wall clock with a seconds pendulum that has to be wound. It keeps your time, swings once a second in step with the seconds hand, and strikes the hours and the half hour; as the spring runs down the swing shrinks, and then it stops. Wind it to start again.
+
+- Import: `import { definePendulumClock } from 'motionary/components/widgets'; definePendulumClock();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `time`, `run`, `wound`, `sound`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:strike`, `usa:stop`, `usa:wind`
+- Methods: `wind()`, `set()`
+
+```html
+<mo-pendulum-clock run="30" sound></mo-pendulum-clock>
+```
+
 ### <mo-perf-monitor> (legacy <usa-perf-monitor>) — Perf monitor
 
 9.6: a live performance overlay for motion work — FPS with a sparkline, active Motionary animations, frame-loop callbacks, long tasks and the shared clock — flagging jank.
@@ -5729,6 +5852,20 @@ Pinch with two fingers or Ctrl + wheel / trackpad pinch, pan while zoomed, doubl
 <usa-pinch-zoom max="4">
   <img src="photo.jpg" alt="…">
 </usa-pinch-zoom>
+```
+
+### <mo-pinwheel> (legacy <usa-pinwheel>) — Pinwheel
+
+A paper pinwheel on a stick. Drag it round and let go, or flick it, and it keeps the spin and coasts down on air drag; hold Blow (or Space on it) to speed it up. The turns a minute are shown. Left alone, a breeze rocks it on the page breath.
+
+- Import: `import { definePinwheel } from 'motionary/components/widgets'; definePinwheel();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `blades`, `friction`, `colors`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:stop`, `usa:spin`
+- Methods: `spin()`
+
+```html
+<mo-pinwheel blades="4"></mo-pinwheel>
 ```
 
 ### <mo-pixel-status> (legacy <usa-pixel-status>) — Pixel Status
@@ -8132,6 +8269,20 @@ A pocket tape measure: pull the hook and the blade slides out, the reading in th
 <mo-tape-measure max="40" unit="cm" lock-label="锁" label="卷尺长度"></mo-tape-measure>
 ```
 
+### <mo-tea-cup> (legacy <usa-tea-cup>) — Cup of tea
+
+A cup of tea made properly: pick the tea and pour at its temperature, watch it colour as it steeps, then it cools toward the room the way a real cup does, the steam thinning as it goes. It tells you when it is just right to sip.
+
+- Import: `import { defineTeaCup } from 'motionary/components/widgets'; defineTeaCup();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `tea`, `room`, `speed`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:steeped`, `usa:cool`, `usa:pour`, `usa:sip`
+- Methods: `pour()`, `sip()`
+
+```html
+<mo-tea-cup tea="green" speed="20"></mo-tea-cup>
+```
+
 ### <mo-tear-pad> (legacy <usa-tear-pad>) — Tear-off pad
 
 A tear-off pad: pull the top sheet down or sideways and it rips off its binding and drops away, showing the next one. Children are the sheets, or `items` gives the text; Start again restacks the pad.
@@ -8907,6 +9058,20 @@ A dot and three arcs light up to the signal level, or sweep outward while search
 
 ```html
 <mo-wifi-signal level="2"></mo-wifi-signal> <mo-wifi-signal searching></mo-wifi-signal>
+```
+
+### <mo-wind-chime> (legacy <usa-wind-chime>) — Wind chime
+
+Metal tubes on a wooden bar, longest for the lowest note. Sweep across them and every tube you pass rings and swings, however fast; tap one or use the arrow keys and Enter to strike it alone. With `wind` a breeze rises and falls on the page breath. `sound` plays soft bells.
+
+- Import: `import { defineWindChime } from 'motionary/components/widgets'; defineWindChime();`
+- CDN: https://unpkg.com/motionary@17/dist/widgets.umd.js
+- Attributes: `notes`, `wind`, `sound`, `breath`, `label`, `disabled`, `haptics`
+- Events: `usa:ring`
+- Methods: `ring()`
+
+```html
+<mo-wind-chime notes="C5 D5 E5 G5 A5" wind="0.4" sound></mo-wind-chime>
 ```
 
 ### <mo-worker-canvas> (legacy <usa-worker-canvas>) — Worker canvas

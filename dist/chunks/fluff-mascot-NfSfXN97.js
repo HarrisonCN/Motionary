@@ -93,4 +93,4 @@ function defineFluffMascot(tag = 'usa-fluff-mascot') {
 }
 
 export { FLUFF_MOODS as F, furStrokes as a, defineFluffMascot as d, fluffMood as f };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/fluff-mascot-NfSfXN97.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/fluff-mascot-NfSfXN97.js.map

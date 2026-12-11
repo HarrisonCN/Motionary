@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { A as parseNote, x as noteName, w as noteFreq } from '../chunks/bench-kit-31-As3XzIYM.js';
+import { p as parseNote, y as noteName, n as noteFreq } from '../chunks/bench-kit-31-D7_8eG3h.js';
 import { v as pinsDecode, w as pinsEncode, u as pinsAt, A as stepMs } from '../chunks/machine-kit-32-DSiMb1KF.js';
 import { b as machineBell } from '../chunks/machine-audio-32-Dd91DaWf.js';
 import { c as css } from '../chunks/machine-kit-32-iuzmq5xk.js';
@@ -291,4 +291,4 @@ function defineMusicBox(tag = 'usa-music-box') {
 }
 
 export { defineMusicBox };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/music-box.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/music-box.js.map

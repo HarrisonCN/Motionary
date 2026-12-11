@@ -86,4 +86,4 @@ function parseEase(e) {
 }
 
 export { EASES as E, cubicBezier as c, parseEase as p, steps as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/ease-DCKEa3qe.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/ease-DCKEa3qe.js.map

@@ -5482,6 +5482,254 @@ interface UsaCelebrateElement extends UsaElement {
 declare function defineCelebrate(tag?: string): CustomElementConstructor | undefined;
 
 /**
+ * A candle in a dish. Press it (or the candle itself as a button with the keyboard) to blow it out, and a curl of smoke
+ * rises from the wick; press again to light it. While lit the wax burns down over `burn` minutes and the candle goes
+ * out by itself when it is gone. A quick pointer move past the flame is a draft: the flame leans away from the air and
+ * settles back. The flame's flicker and glow follow the page breath (`motionary/runtime/breath`) on an 18 page and
+ * their own lap otherwise; the burn keeps real time. Under reduced motion the flame stands still and nothing smokes.
+ *
+ * Attributes: `out` (start blown out), `burn` (minutes for a whole candle, 60), `height` (wax at the start, 0–1, 1),
+ * `breath` (`auto`, `page` or `own`), `label` (Candle), `disabled`, `haptics`. Colours `--usa-candle-wax`,
+ * `--usa-candle-flame`, `--usa-candle-dish`.
+ * Events: `usa:light`, `usa:out` ({ reason: 'blown' | 'burnt' }). Properties: `lit`, `wax` (0–1). Methods: `light()`,
+ * `blowOut()`.
+ */
+interface UsaCandleElement extends UsaElement {
+    readonly lit: boolean;
+    readonly wax: number;
+    light(): void;
+    blowOut(): void;
+}
+declare function defineCandle(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A lava lamp. Switch it on and the bulb warms the wax pooled at the bottom: once warm it swells, breaks off and rises,
+ * cools at the top and sinks back, slowly, the way real lamps take a while to get going. Switch it off and the wax
+ * settles. The blobs merge and split through an SVG goo filter. The lamp's halo follows the page breath on an 18 page;
+ * the wax moves by its own heat. It pauses off screen; under reduced motion the wax sits still where it is.
+ *
+ * Attributes: `off` (start switched off), `blobs` (1–8, 5), `seed` (7), `speed` (1; 4 makes it warm four times as
+ * fast), `breath` (`auto`, `page` or `own`), `label` (Lava lamp), `disabled`, `haptics`. Colours
+ * `--usa-lava-lamp-wax`, `--usa-lava-lamp-water`, `--usa-lava-lamp-metal`.
+ * Events: `usa:power` ({ on }), `usa:warm` (the first blob reached the top after switching on).
+ * Properties: `on`. Methods: `toggle(on?)`.
+ */
+interface UsaLavaLampElement extends UsaElement {
+    readonly on: boolean;
+    toggle(on?: boolean): void;
+}
+declare function defineLavaLamp(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A guided breath. Pick a pattern and press Start: the disc fills while you breathe in, stays full while you hold,
+ * empties while you breathe out and waits while you rest, with the seconds counted down in the middle and a ring
+ * showing how far through each step you are, for a number of rounds. Each step is announced once, so it also works
+ * with the screen off and a screen reader on. While idle the disc follows the page breath on an 18 page (5.5 s, the
+ * same as the Calm pattern) and its own slow lap otherwise. The pattern keeps its own seconds. Under reduced motion
+ * the disc does not grow; the words and the count still guide you.
+ *
+ * Attributes: `pattern` (`box`, `478`, `calm`, `sigh` or up to four numbers of seconds: in, hold, out, rest; `box`),
+ * `rounds` (1–20, 4), `breath` (`auto`, `page` or `own`), `label` (Breathing guide), `disabled`, `haptics`. Colour
+ * `--usa-breath-guide-color`.
+ * Events: `usa:phase` ({ phase, round, seconds }), `usa:done` ({ rounds }). Properties: `running`, `pattern` (seconds).
+ * Methods: `start()`, `stop()`.
+ */
+interface UsaBreathGuideElement extends UsaElement {
+    readonly running: boolean;
+    readonly pattern: number[];
+    start(): void;
+    stop(): void;
+}
+declare function defineBreathGuide(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A bedside heart monitor. A green trace sweeps across the screen at the set rate, writing over the last pass with a
+ * small gap ahead of it, and the heart beside the number beats with it. The rate is a spin button (arrow keys, Page
+ * Up/Down by ten, or the − and + buttons); outside the alarm limits the number turns red and LOW or HIGH blinks. With
+ * `sound`, every beat beeps (after your first press, as browsers ask). The heartbeat keeps its own time; only the
+ * baseline's slow wander follows the page breath, the way breathing moves a real trace. It pauses off screen; under
+ * reduced motion it shows a still strip of beats.
+ *
+ * Attributes: `bpm` (20–250, 72), `low` (50), `high` (120), `sound`, `breath` (`auto`, `page` or `own`), `label`
+ * (Heart rate), `disabled`, `haptics`. Colours `--usa-heart-monitor-screen`, `--usa-heart-monitor-trace`,
+ * `--usa-heart-monitor-alarm`.
+ * Events: `usa:change` ({ bpm }), `usa:alarm` ({ state: 'low' | 'high' | null, bpm }), `usa:beat` ({ bpm }).
+ * Properties: `bpm` (settable), `alarm`.
+ */
+interface UsaHeartMonitorElement extends UsaElement {
+    bpm: number;
+    readonly alarm: 'low' | 'high' | null;
+}
+declare function defineHeartMonitor(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A potted plant that needs you now and then. The soil dries out over `dry-hours` (sped up by `speed`, so a demo can
+ * dry in a minute); below 0.35 the leaves start to hang and turn dull, and when it is dry they go limp. Water it
+ * and drops fall, the soil darkens and the leaves lift back; too much and the pot says it is soggy and drains slowly.
+ * The leaves sway gently on the page breath on an 18 page and their own lap otherwise. A meter under the pot shows the
+ * moisture to everyone, and a change of state (thirsty, dry, watered) is announced once. Under reduced motion nothing
+ * sways or falls; the leaves still show how the plant is.
+ *
+ * Attributes: `moisture` (0–1.4 at the start, 0.7), `dry-hours` (hours for a wet pot to dry, 72), `speed` (1),
+ * `leaves` (3–9, 7), `name` (what the plant is called, Plant), `breath` (`auto`, `page` or `own`), `disabled`,
+ * `haptics`. Colours `--usa-houseplant-leaf`, `--usa-houseplant-pot`.
+ * Events: `usa:water` ({ moisture }), `usa:thirsty` ({ moisture }) when it first drops below 0.35.
+ * Properties: `moisture`, `state` (dry, thirsty, moist, wet or soggy). Methods: `water(amount?)`.
+ */
+interface UsaHouseplantElement extends UsaElement {
+    readonly moisture: number;
+    readonly state: string;
+    water(amount?: number): void;
+}
+declare function defineHouseplant(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A wind chime: metal tubes hung from a wooden bar, longest for the lowest note. Sweep the pointer across them and
+ * every tube the stroke passes rings and swings, however fast you go; tap one, or move along them with the arrow keys
+ * and press Enter or Space, to strike it alone. Each tube swings as a damped pendulum. With `wind`, a breeze rises and
+ * falls on the page breath (18) or its own slow lap and now and then knocks a tube into ringing. With `sound` each
+ * strike plays a soft bell at the tube's note (after your first press, as browsers ask). Under reduced motion the
+ * tubes do not swing; they still ring and light.
+ *
+ * Attributes: `notes` (3–8 notes, `C5 D5 E5 G5 A5`), `wind` (0–1, 0), `sound`, `breath` (`auto`, `page` or `own`),
+ * `label` (Wind chime), `disabled`, `haptics`. Colours `--usa-wind-chime-tube`, `--usa-wind-chime-wood`,
+ * `--usa-wind-chime-sail`.
+ * Events: `usa:ring` ({ note, index, by: 'pointer' | 'key' | 'wind' }). Methods: `ring(index)`.
+ */
+interface UsaWindChimeElement extends UsaElement {
+    ring(index: number): void;
+}
+declare function defineWindChime(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A lighthouse at dusk that shows a real light characteristic, the code printed on sea charts: `Fl(2) W 10s` is two
+ * white flashes every ten seconds. It understands fixed (F), flashing (Fl, with a group), long-flashing (LFl),
+ * occulting (Oc, mostly light with short eclipses), isophase (Iso, equal light and dark), quick (Q) and very quick
+ * (VQ) lights in white, red, green or yellow. Pick one of the presets or set `light`; the characteristic is spelled out
+ * in words underneath. The light keeps its own rhythm, as it must to be recognised; only the sea under it moves on the
+ * page breath (18) or its own lap. It pauses off screen; under reduced motion the sea is still and the lamp switches
+ * without a fade.
+ *
+ * Attributes: `light` (`Fl(2) W 10s`), `presets` (codes separated by `|`, or `none` to hide the list), `breath`
+ * (`auto`, `page` or `own`), `label` (Lighthouse), `disabled`. Colours `--usa-lighthouse-sky`, `--usa-lighthouse-sea`,
+ * `--usa-lighthouse-beam`.
+ * Events: `usa:change` ({ code, words }) when another light is picked. Properties: `light` (the code, settable), `on`.
+ */
+interface UsaLighthouseElement extends UsaElement {
+    light: string;
+    readonly on: boolean;
+}
+declare function defineLighthouse(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A cup of tea, made properly. Pick the tea and pour: the water goes in at that tea's temperature (80 °C for green,
+ * 95 °C for black, from common brewing guides), the cup colours as it steeps and it tells you when the steeping
+ * time is up. Then it cools the way a real cup does (Newton's cooling toward the room), the steam thins as it goes, and
+ * the read-out says whether it is scalding, hot, just right, warm or cold. Sip takes a fifth of the cup. `speed` runs
+ * the clock faster for a demo. The steam drifts on the page breath (18) or its own lap; the tea keeps real time.
+ * Under reduced motion the steam is still and fades with the heat.
+ *
+ * Attributes: `tea` (green, white, oolong, black or herbal; black), `room` (°C, 21), `speed` (1), `breath` (`auto`,
+ * `page` or `own`), `label` (Tea), `disabled`, `haptics`. Colours `--usa-tea-cup-china`.
+ * Events: `usa:pour` ({ tea, temp }), `usa:steeped` ({ tea, seconds }), `usa:sip` ({ temp, word, level }),
+ * `usa:cool` ({ temp }) when it drops below 35 °C. Properties: `temp`, `level` (0–1), `tea`. Methods: `pour()`,
+ * `sip()`.
+ */
+interface UsaTeaCupElement extends UsaElement {
+    readonly temp: number;
+    readonly level: number;
+    readonly tea: string;
+    pour(): void;
+    sip(): void;
+}
+declare function defineTeaCup(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A wall clock with a seconds pendulum, the kind that has to be wound. It shows your time (or starts at `time`), the
+ * pendulum swings once a second in step with the seconds hand, and it strikes the hours and once at the half hour:
+ * with `sound` you hear a bell (after your first press, as browsers ask), and the count is announced either way. The
+ * spring runs down over `run` minutes; the swing gets smaller as it does, and when it is spent the pendulum and the
+ * hands stop, and the clock is slow from then on until you set it, like a real one. Wind turns the key a quarter of a
+ * full winding. The pendulum keeps its own time; only the warm light on the wall behind follows the page breath (18)
+ * or its own lap. Under reduced motion the pendulum hangs still and the clock still keeps time.
+ *
+ * Attributes: `time` (`HH:MM` or `HH:MM:SS` to start at, else now), `run` (minutes a full winding lasts, 1–10080, 60),
+ * `wound` (0–1 at the start, 1), `sound`, `breath` (`auto`, `page` or `own`), `label` (Clock), `disabled`, `haptics`.
+ * Colours `--usa-pendulum-clock-case`, `--usa-pendulum-clock-brass`, `--usa-pendulum-clock-face`.
+ * Events: `usa:wind` ({ wound }), `usa:strike` ({ count, hour, minute }), `usa:stop`. Properties: `time` (`HH:MM:SS`
+ * shown), `wound` (0–1), `running`. Methods: `wind()`, `set(time)` to set the hands.
+ */
+interface UsaPendulumClockElement extends UsaElement {
+    readonly time: string;
+    readonly wound: number;
+    readonly running: boolean;
+    wind(): void;
+    set(time: string): void;
+}
+declare function definePendulumClock(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A small aquarium. The fish wander on their own, keeping off the glass; Feed scatters flakes that sink slowly, and
+ * every fish turns for the nearest one and eats it when it gets there. Tap the glass (or press Tap the glass) and the
+ * fish near it dart away, then calm down. Bubbles rise from the sand; the weed and the light through the water move on
+ * the page breath (18) or their own lap. It pauses off screen; under reduced motion the fish stay where they are and
+ * feeding just says the fish have eaten.
+ *
+ * Attributes: `fish` (1–10, 5), `seed` (3), `colors` (fish colours separated by spaces or commas), `breath` (`auto`,
+ * `page` or `own`), `label` (Aquarium), `disabled`, `haptics`. Colours `--usa-aquarium-water`, `--usa-aquarium-sand`,
+ * `--usa-aquarium-weed`.
+ * Events: `usa:feed` ({ flakes }), `usa:eat` ({ fish, left }), `usa:tap` ({ x, y }). Properties: `flakes` (left).
+ * Methods: `feed(count?)`, `tap(x?, y?)` (0–1 across and down the tank).
+ */
+interface UsaAquariumElement extends UsaElement {
+    readonly flakes: number;
+    feed(count?: number): void;
+    tap(x?: number, y?: number): void;
+}
+declare function defineAquarium(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * The moon tonight, or on any night you like. It works out the moon's age from the length of the lunar month and a
+ * known new moon, draws the lit part with the terminator where it falls, and says the phase, how much is lit and when
+ * the next full and new moons are (good to a day or so; it is an average month, not an almanac). Drag across the moon,
+ * or use the arrow keys (a day), Page Up and Page Down (a week) and Home (back to today), to move through the days.
+ * The soft glow around it follows the page breath (18) or its own lap. Under reduced motion the glow is still.
+ *
+ * Attributes: `date` (an ISO date or date-time to show, else now), `locale` (for the dates, the page's language),
+ * `breath` (`auto`, `page` or `own`), `label` (Moon), `disabled`. Colours `--usa-moon-phase-light`,
+ * `--usa-moon-phase-dark`.
+ * Events: `usa:change` ({ date, age, lit, phase }) when the day moves. Properties: `date` (a Date, settable), `age`,
+ * `lit`, `phase`.
+ */
+interface UsaMoonPhaseElement extends UsaElement {
+    date: Date;
+    readonly age: number;
+    readonly lit: number;
+    readonly phase: string;
+}
+declare function defineMoonPhase(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A paper pinwheel on a stick. Drag it round and let go, or flick it, and it keeps the spin you gave it and coasts to
+ * a stop on air drag; hold Blow (or press and hold Space or Enter on the wheel) and it speeds up as long as you blow.
+ * The turns a minute are shown, and announced when it comes to rest. When nobody is spinning it, a light breeze rocks
+ * it on the page breath (18) or its own lap. Under reduced motion it turns without animating: the read-out still says
+ * how fast.
+ *
+ * Attributes: `blades` (3–8, 4), `friction` (how fast it slows, per second, 0.9), `colors` (blade colours separated
+ * by spaces or commas), `breath` (`auto`, `page` or `own`), `label` (Pinwheel), `disabled`, `haptics`. Colour
+ * `--usa-pinwheel-stick`.
+ * Events: `usa:spin` ({ rpm }) when you set it going, `usa:stop` when it comes to rest. Properties: `rpm`, `angle`.
+ * Methods: `spin(degPerSec)`.
+ */
+interface UsaPinwheelElement extends UsaElement {
+    readonly rpm: number;
+    readonly angle: number;
+    spin(degPerSec: number): void;
+}
+declare function definePinwheel(tag?: string): CustomElementConstructor | undefined;
+
+/**
  * One Drop (18.0, after 观默 @guanmo_ai, 2026-12-09): a round glass with water in it. Press it and one drop falls from
  * the top, lands with a splash and a ring, and the water rises one step; the surface keeps a slow wave on the page's
  * 5.5 s breath. Full, the next press drains it back to empty. A real button with its count in its name.
@@ -11018,6 +11266,222 @@ interface ToyFace {
 }
 declare function toyFace(className?: string): ToyFace;
 
+/**
+ * Where an idle loop takes its rhythm from:
+ * - `shared`: the page breath that `motionary/runtime/breath` runs (`use(breath)`), so every loop is in step with it;
+ * - `era`: a page marked `<html data-mo-era="18">` without the runtime: the same 5.5 s breath on the same clock, so it
+ *   lines up with the shared one the moment that starts;
+ * - `own`: the 17 default: each widget keeps its own lap;
+ * - `still`: reduced motion: nothing loops.
+ */
+type QuietBreath = 'shared' | 'era' | 'own' | 'still';
+interface PageBreath {
+    align(el: Element | null | undefined, multiple?: number): void;
+    sample(): {
+        value: number;
+        depth: number;
+    };
+    readonly sync: boolean;
+}
+/** The page breath if `motionary/runtime/breath` runs one and lets components follow it (`sync` not false). */
+declare function pageBreath(): PageBreath | null;
+/** The rhythm for a widget: `pref` is its `breath` attribute (`auto` (default), `page` or `own`). */
+declare function quietBreathMode(pref: unknown, reduced: boolean, era?: '17' | '18', shared?: boolean): QuietBreath;
+/** The page's breath depth from `<html data-mo-breath>`: 1 awake, 0.5 resting, 0 asleep or still. */
+declare const breathDepthOf: (state: unknown) => number;
+/**
+ * The breath at `nowMs` for a widget whose own lap is `lapMs`: `value` 0 (empty) → 1 (full) and `depth` 0–1.
+ * `own` is a plain sine at the widget's lap; `era` and `shared` are the page breath (`shared` reads the live one).
+ */
+declare function quietBreathAt(mode: QuietBreath, nowMs: number, lapMs: number, pageState?: unknown): {
+    value: number;
+    depth: number;
+};
+interface QuietHost {
+    readonly reduced: boolean;
+    str(name: string, fallback?: string): string;
+    onCleanup(fn: () => void): void;
+}
+/**
+ * Links a widget's loop element to its rhythm: sets `--mo-breath-period` and `--mo-breath-delay` on `el` (a CSS loop
+ * reads `animation: x var(--mo-breath-period) var(--mo-breath-delay) infinite`) and `data-breath` on it. Watches
+ * `<html data-mo-era>` and `<html data-mo-breath>`, so a page switched to 18 (or back), or a page breath that starts
+ * later, moves the loop with it. Returns the current mode and a
+ * sampler for script loops.
+ */
+declare function linkQuietBreath(host: QuietHost, el: HTMLElement, lapMs: number, multiple?: number): {
+    mode: () => QuietBreath;
+    sample: () => {
+        value: number;
+        depth: number;
+    };
+};
+/** A small seeded random source (mulberry32): the same seed gives the same numbers, 0 ≤ n < 1. */
+declare function quietSeeded(seed: number): () => number;
+/** Wax left (0–1) after burning `ms` from `height`, when a whole candle burns in `burnMinutes`. */
+declare const waxAfter: (height: number, ms: number, burnMinutes: number) => number;
+/** How far a flame leans (degrees, −24…24) from a draft moving at `vx` px/ms: away from the air's direction. */
+declare const flameLean: (vx: number) => number;
+interface LavaBlob {
+    /** Across the glass (0–1), down the glass (0 top, 1 bottom), size (fraction of the glass width), heat (0–1). */
+    x: number;
+    y: number;
+    r: number;
+    heat: number;
+    vy: number;
+}
+/** `count` blobs (1–8) pooled cold at the bottom, sized and placed by `seed`. */
+declare function lavaInit(count: number, seed?: number): LavaBlob[];
+/**
+ * One step of `dtMs` for the blobs (a new array). The lamp heats the bottom (`power` 0–1, 0 = off) and the top cools;
+ * warm wax is lighter and rises, cool wax sinks, water drag keeps it slow. Big blobs warm and cool more slowly.
+ */
+declare function lavaStep(blobs: LavaBlob[], dtMs: number, power: number): LavaBlob[];
+type GuidePhase = 'in' | 'hold' | 'out' | 'rest' | 'done';
+/**
+ * A pattern as `[in, hold, out, rest]` seconds: a name (`box` 4-4-4-4, `478` 4-7-8, `calm` 5.5-5.5, `sigh` 3-1-6) or up
+ * to four numbers. Breathing in and out take 1–20 s, holds 0–20 s; anything else gives `box`.
+ */
+declare function parseBreathPattern(text: unknown): number[];
+/**
+ * Where a guided breath is `ms` after it started: the round (from 1), the phase, whole seconds left in it, how far
+ * through it (0–1) and the size of the circle (0 empty → 1 full; a soft sine on the way in and out).
+ */
+declare function guideAt(ms: number, pattern: number[], rounds?: number): {
+    round: number;
+    phase: GuidePhase;
+    left: number;
+    progress: number;
+    size: number;
+};
+/** The height of a heartbeat trace at `phase` (0–1 through one beat): P wave, the QRS spike and the T wave. */
+declare function ecgAt(phase: number): number;
+/** ms between beats at `bpm` (20–250). */
+declare const beatMs$1: (bpm: number) => number;
+/** `'low'`, `'high'` or `null` for a rate against its alarm limits. */
+declare const heartAlarm: (bpm: number, low?: number, high?: number) => "low" | "high" | null;
+/**
+ * Soil moisture (0–1) after `ms`: a full pot dries in `dryHours` (sped up `speed` times), and soil wetter than 1 (a pot
+ * that was overwatered) drains back to 1 four times as fast.
+ */
+declare function soilAfter(moisture: number, ms: number, dryHours?: number, speed?: number): number;
+/** A word for the soil: dry, thirsty, moist, wet or soggy. */
+declare const soilWord: (m: number) => "dry" | "thirsty" | "moist" | "wet" | "soggy";
+/** How far the leaves hang (0 upright → 1 limp): they start to droop below 0.35 and go limp when dry. */
+declare const leafDroop: (m: number) => number;
+/** Tube notes as `{ name, freq }` (a pentatonic C major by default), 3–8 tubes. */
+declare function parseChimes(text: unknown): {
+    name: string;
+    freq: number;
+}[];
+/** One step of a swinging tube: a damped pendulum (`angle` in degrees, `vel` in degrees/s) pushed by `push` deg/s². */
+declare function chimeStep(s: {
+    angle: number;
+    vel: number;
+}, dtMs: number, push?: number): {
+    angle: number;
+    vel: number;
+};
+/** The tubes a stroke from `x0` to `x1` crossed (their centres `xs`), in the order it met them. */
+declare function crossedTubes(x0: number, x1: number, xs: number[]): number[];
+interface LightChar {
+    /** The kind: F fixed, Fl flashing, LFl long-flashing, Oc occulting, Iso isophase, Q quick, VQ very quick. */
+    kind: 'F' | 'Fl' | 'LFl' | 'Oc' | 'Iso' | 'Q' | 'VQ';
+    /** Flashes (or eclipses) in a group. */
+    group: number;
+    /** Colour letters, e.g. `W` or `WR`. */
+    color: string;
+    /** ms for one full period. */
+    period: number;
+    /** Light and dark in turn, starting with light, ms; they add up to `period`. */
+    steps: number[];
+    /** The code, tidied: `Fl(2) W 10s`. */
+    code: string;
+}
+/**
+ * A light's characteristic from a chart code like `Fl(2) W 10s`, `Oc 6s`, `Iso G 4s`, `LFl 10s`, `Q R` or `F`
+ * (kinds F, Fl, LFl, Oc, Iso, Q, VQ; a group of 1–6; colours W R G Y; a period of 1–60 s). Anything else is `Fl W 5s`.
+ */
+declare function parseLight(text: unknown): LightChar;
+/** Whether the light shows at `ms` into its cycle. */
+declare function lightOn(ms: number, light: LightChar): boolean;
+/** The characteristic in words: `Group flashing (2), white, every 10 seconds`. */
+declare function lightWords(light: LightChar): string;
+interface TeaKind {
+    name: string;
+    /** Water temperature (°C) and steeping time (s) for it, and the colour of a full steep. */
+    temp: number;
+    steep: number;
+    color: string;
+}
+/** The teas a cup knows: water temperature and steeping time from common brewing guides. */
+declare const TEAS: Record<string, TeaKind>;
+/** The temperature of a cup `minutes` after it was `t0` °C in a `room` °C room (Newton's cooling, `k` per minute). */
+declare const teaTemp: (t0: number, room: number, minutes: number, k?: number) => number;
+/** How much steam (0–1) a cup at `temp` °C gives off: none below 45 °C, full at 85 °C. */
+declare const steamLevel: (temp: number) => number;
+/** How far a cup has steeped (0 clear → 1 full colour) `s` seconds into a `steep`-second brew; about 0.95 at time. */
+declare const steepShade: (s: number, steep: number) => number;
+/** A word for drinking it: `scalding` (above 70 °C), `hot`, `just right` (50–60 °C), `warm` or `cold` (below 35 °C). */
+declare const sipWord: (temp: number) => "scalding" | "hot" | "just right" | "warm" | "cold";
+/** ms into the day for `HH:MM[:SS]`, or null. */
+declare const parseClockTime: (text: unknown) => number | null;
+/** Hand angles in degrees from 12 o'clock for a time of day. */
+declare function clockAngles(h: number, m: number, s: number): {
+    hour: number;
+    minute: number;
+    second: number;
+};
+/** How many times a clock strikes at h:m: the hour on the hour, once at half past, otherwise not at all. */
+declare const strikeCount: (h: number, m: number) => number;
+/** The pendulum's angle (degrees) `ms` into a run: one swing a second, `amp` degrees each side. */
+declare const pendulumAngle$1: (ms: number, amp?: number) => number;
+interface Fish {
+    /** Position in the tank (0–1 each way), velocity per second, and the wander heading in radians. */
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    wander: number;
+}
+/**
+ * One step of `dtMs` for a fish (a new object): it wanders, steers to `food` when there is some, darts from `scare`
+ * within a third of the tank, keeps off the glass and holds a cruising speed. `rnd` gives the wander.
+ */
+declare function fishStep(f: Fish, dtMs: number, rnd: () => number, food?: {
+    x: number;
+    y: number;
+} | null, scare?: {
+    x: number;
+    y: number;
+} | null): Fish;
+/** Days in a synodic month (new moon to new moon). */
+declare const SYNODIC = 29.530588853;
+/** The moon's age in days (0 new → ~14.8 full → ~29.5) at a time (ms or a Date). */
+declare const moonAge: (t: number | Date) => number;
+/** How much of the disc is lit (0–1) at an age in days. */
+declare const moonLit: (age: number) => number;
+/** The phase's name at an age in days (eight phases, each centred on its moment). */
+declare const moonPhaseName: (age: number) => string;
+/** The next new moon (`fraction` 0), first quarter (0.25), full moon (0.5) or last quarter (0.75) after `t`, in ms. */
+declare function nextMoon(t: number | Date, fraction: number): number;
+/**
+ * The lit part of a moon of radius `r` centred on 0,0 as an SVG path: the bright limb (right while waxing, left while
+ * waning) and back along the terminator, an ellipse whose width follows the phase.
+ */
+declare function moonShadePath(age: number, r?: number): string;
+/** Spin (degrees/s) after `dtMs` of air drag (`friction` per second); a slow spin stops. */
+declare function spinDecay(vel: number, dtMs: number, friction?: number): number;
+/** Turns a minute for a spin in degrees per second. */
+declare const rpmOf: (degPerSec: number) => number;
+/** Angular speed (degrees/s) of a drag from its last samples (`a` degrees, `t` ms); only the last 100 ms count. */
+declare function flickSpeed(samples: {
+    a: number;
+    t: number;
+}[]): number;
+/** The angle (degrees, 0 = up, clockwise) of a point from a centre. */
+declare const angleFrom: (cx: number, cy: number, x: number, y: number) => number;
+
 type Demo = {
     el: HTMLElement;
     start?: () => void;
@@ -12612,6 +13076,30 @@ declare global {
         'mo-drum-pad': UsaDrumPadElement;
         'usa-music-box': UsaMusicBoxElement;
         'mo-music-box': UsaMusicBoxElement;
+        'usa-candle': UsaCandleElement;
+        'mo-candle': UsaCandleElement;
+        'usa-lava-lamp': UsaLavaLampElement;
+        'mo-lava-lamp': UsaLavaLampElement;
+        'usa-breath-guide': UsaBreathGuideElement;
+        'mo-breath-guide': UsaBreathGuideElement;
+        'usa-heart-monitor': UsaHeartMonitorElement;
+        'mo-heart-monitor': UsaHeartMonitorElement;
+        'usa-houseplant': UsaHouseplantElement;
+        'mo-houseplant': UsaHouseplantElement;
+        'usa-wind-chime': UsaWindChimeElement;
+        'mo-wind-chime': UsaWindChimeElement;
+        'usa-lighthouse': UsaLighthouseElement;
+        'mo-lighthouse': UsaLighthouseElement;
+        'usa-tea-cup': UsaTeaCupElement;
+        'mo-tea-cup': UsaTeaCupElement;
+        'usa-pendulum-clock': UsaPendulumClockElement;
+        'mo-pendulum-clock': UsaPendulumClockElement;
+        'usa-aquarium': UsaAquariumElement;
+        'mo-aquarium': UsaAquariumElement;
+        'usa-moon-phase': UsaMoonPhaseElement;
+        'mo-moon-phase': UsaMoonPhaseElement;
+        'usa-pinwheel': UsaPinwheelElement;
+        'mo-pinwheel': UsaPinwheelElement;
         'usa-celebrate': UsaCelebrateElement;
         'mo-celebrate': UsaCelebrateElement;
         'usa-drop-control': UsaDropControlElement;
@@ -12976,5 +13464,5 @@ declare global {
     }
 }
 
-export { DEFAULT_STAGES as AGENT_STAGES, ALIGNMENTS, ARM_END, ARM_REST, ARM_START, ASCII_RAMP, ASCII_SCENES, BACKDROP_PRESETS, BUNNY_STATES, CAROUSEL_EFFECTS, DEFAULT_LEVELS as CELEBRATE_LEVELS, CONFETTI_COLORS, CUE_KINDS, DIAL_DIGITS, DIAL_GAP, DIAL_STOP, DIE_FACES, DITHER_COLORS, DITHER_SHAPES, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, FLUFF_MOODS, GEN_STAGES, GLANCE_CARDS, GLASS_DEMOS, GLASS_ICONS, GLOW_COLORS, GLOW_STATES, GRADIENT_KINDS, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, JOB_STATES, KEY_ROW, LIGHT_LOADERS, LIGHT_STUDIES, LIGHT_TINTS, LINE_LOOPS, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOOP_BREATH, LOTTIE_ICONS, MATERIALS, MATRIX_SCENES, MENU_EFFECTS, MODAL_EFFECTS, MOMENT_DARK, MOMENT_LIGHT, MOMENT_TILES, NAV_INDICATORS, ORB_STATES, PAD_KEYS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PEEK_EDGES, PEEL_CORNERS, PHYSICS_PRESETS, PIP_CORNERS, PIXEL_STATES, POST_PASSES, PRESENCE_STATES, PRINT_TAIL_ROWS, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SCATTER_MAX_COLUMNS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SHOT_MOVES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWEEP_PALETTES, SWITCH_VARIANTS, TAB_INDICATORS, TEAR_DISTANCE, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, TONE_PRESETS, WARM_MOMENTS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, abacusDigits, abacusValue, adaptiveRadius, addTags, adoptLooks, formatSeconds as agentSeconds, seeded$3 as agentSeeded, stageAt as agentStageAt, parseStages as agentStages, totalSeconds as agentTotalSeconds, alignDigits, angleKind, angleTo, applyLook, arcDash, armAngle, armProgress, arrowTile, asciiFrame, asciiRows, audible, backgroundCss, badgeProgress, badgeText, bayerAt, bayerMatrix, beadTouch, beamPath, beamTilt, beatIn, beatMs, bellBadge, bellSwing, seeded$1 as benchSeeded, bitText, bitsOf, blinkGap, bodyAtRest, bpmAt, bubbleAt, bubbleDrift, bunnyState, burstPoints, cablePath, cairn, calcFormat, calcInit, calcKey, calcRun, calcStep, canSlide, cartTotal, burstPlan as celebrateBurstPlan, parseColors as celebrateColors, dotLook as celebrateDotLook, launchPiece as celebrateLaunchPiece, levelFor as celebrateLevelFor, parseLevels as celebrateLevels, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone, rainPiece as celebrateRainPiece, seeded$2 as celebrateSeeded, stepPiece as celebrateStepPiece, clampSteps as celebrateSteps, clampValue as celebrateValue, cellMark, chainPath, changeCoins, changedSpan, charFor, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, clipPeaks, clipTime, clipWindow, clockDigits, clockFace, clockLabel, clockTime, clusterAtRest, clusterSeed, clusterStep, coast, codeChars, coinRotation, coinSide, colorAt, luminance$1 as colorLuminance, compactCount, compareKeys, composeTables, copyText, cornerParams, cornerPoint, cornerStep, counterText, coverRadius, crackPhase, cradleClicks, cradleLift, cradleSwing, createPop as createGlassPop, cruise, curvePath, curveTable, dampedAt, dayNumber, dayText, dbText, dbToFader, dbToGain, deadZone, defineAbacus, defineActivityWall, defineAddToCart, defineAgentDesk, defineAgentRun, defineAiStream, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineAsciiPrint, defineAudioMixer, defineBadgeWall, defineBalanceScale, defineBarChart, defineBarRace, defineBellToggle, defineBento, defineBezierLab, defineBgGenerator, defineBloomToggle, defineBookshelf, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineBunnyState, defineCableConnect, defineCalculator, defineCalendarStrip, defineCarousel, defineCartBadge, defineCartDrawer, defineCassetteTape, defineCelebrate, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChessClock, defineChipInput, defineCircularText, defineClipTrimmer, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombinationLock, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContactSheet, defineContentsIsland, defineContextMenu, defineContextualToolbar, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiceRoll, defineDiffViewer, defineDipSwitch, defineDisclosure, defineDitherGradient, defineDock, defineDominoRow, defineDonutChart, defineDotMatrixGen, defineDotPlot, defineDownloadButton, defineDownloadGlow, defineDownloadMenu, defineDropControl, defineDrumPad, defineEclipseToggle, defineEdgeGlow, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineElasticString, defineElevatorPanel, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlashlightTabs, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFlipCoin, defineFloatBubbles, defineFlowEdge, defineFluffMascot, defineFluidOrb, defineFluidType, defineFollowEyes, defineFormStepper, defineFortuneCookie, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGearTrain, defineGenArt, defineGenerationQueue, defineGestureSticker, defineGlScene, defineGlanceCard, defineGlassAccordion, defineGlassActionButton, defineGlassBadge, defineGlassButton, defineGlassButtonGroup, defineGlassCard, defineGlassCheckbox, defineGlassDateReel, defineGlassDialog, defineGlassDropdown, defineGlassInput, defineGlassMenu, defineGlassPopover, defineGlassSearch, defineGlassSelect, defineGlassSlideConfirm, defineGlassSlider, defineGlassSweep, defineGlassSwitch, defineGlassTabs, defineGlassToaster, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGradientEditor, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHourglass, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInkSwitch, defineInlineEdit, defineInstallButton, defineIridescentSurface, defineIrisDiaphragm, defineJellyButton, defineJellyCube, defineJellySwitch, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLabelMaker, defineLeaderboard, defineLeafTabs, defineLensStack, defineLetterSwap, defineLightLoader, defineLightStudy, defineLightbox, defineLineChart, defineLineLoop, defineLiquidGlass, defineLiquidLens, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticCluster, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMergeDrops, defineMessageList, defineMeteors, defineMeterCountdown, defineMetronome, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineMochiJump, defineModal, defineMomentGrid, defineMomentTile, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicBox, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNewtonCradle, defineNixieTube, defineNodeCanvas, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, definePaperPlane, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePawRefresh, definePebbleRating, definePeekBuddy, definePeelButton, definePeelCard, definePegBoard, definePerfMonitor, definePhysicsPlayground, definePianoKeys, definePinchStage, definePixelStatus, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePolaroidPrint, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProductStage, defineProgressRing, defineProgressTabs, definePropPanel, defineProtractor, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRadioTuner, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRefractBar, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRibbonPlayer, defineRideStatus, defineRippleGrid, defineRive, defineRockerSwitch, defineRotaryDial, defineRouteSparkline, defineRouteTransition, defineRubberStamp, defineSandRake, defineScatterField, defineScene, defineScoreboard, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineScrubWave, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlidingPuzzle, defineSlopeChart, defineSmoothScroll, defineSnowGlobe, defineSoftbodyPanel, defineSortableList, defineSparkline, defineSpatialCard, defineSpiritLevel, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquircle, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStopwatch, defineStories, defineStoryboard, defineStrengthMeter, defineStretchDots, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTalkBuddy, defineTapeMeasure, defineTearPad, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThermostat, defineThreeDotBounce, defineTicTacToe, defineTickGauge, defineTicketDispenser, defineTideProgress, defineTileRelay, defineTileToss, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineToneCurve, defineTour, defineTrafficLight, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineTristateCheck, defineTurntable, defineTwinTitle, defineUploadProgress, defineValidationSummary, defineVendingMachine, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWarmMoment, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZipper, defineZoomLens, defineZoomSlider, describeComponent, detentAt, detentRotation, developLook, deviceTilt, dialAngle, dialDelta, dialGroups, dialHole, dialPick, dialPulses, dialRest, dialReturn, dialTravel, dialTurn, dieRoll, dieTarget, dieValue, diffLines, digitsOf, ditherPick, dividerPath, dominoDelay, dominoLean, dominoRest, donutArcs, dotGrow, downloadEase, drawMoment, dropFall, dropIndex$1 as dropIndex, dropPull, dropStretch, dropsMerge, drumVoice, edgeKey, edgeNumber, ejectAt, elasticPath, envelope, exportComponent, faderToDb, fanPose, fillLabel, fillText, filmStops, filterEmoji, flakeStart, flakeStep, flapSteps, flip, fluffMood, formatBytes, formatDistance, formatTime, frameValues, fresnel, fromOklab, frontIndex, funnelRows, furStrokes, fuzzyMatch, gainToDb, ganttSpan, gearPath, gearPhase, gearRadius, gearRatios, glanceInfo, glanceName, fillMenu as glassFillMenu, formatReel as glassFormatReel, lensSample as glassLensSample, matchScore as glassMatchScore, parseOptions as glassOptions, parseReel as glassParseReel, placePanel as glassPlace, searchLayers as glassSearchLayers, stackLook as glassStackLook, swipeDismiss as glassSwipeDismiss, glassToast, glassify, globeFloor, globeShake, glowLook, grabWeights, gradientAt, gradientCss, gridMove, gridReorder, gridSlot, gridStep, grooveAlpha, groupState, hash01, hashText, haversine, headRest, heatLevel, hexRgb, hexToHsv, hour12, hourglassFlip, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, inlineParts, invertRect, isBlack, isEmail, isLevel, isTap, islandShape, jellyLeash, jellyStretch, jellyTransform, jsonPath, jumpHeight, keyLabels, keyLayout, labelAt, labelCut, labelFeed, labelText, lapMarks, leafTurn, lensOffset, lensSample$1 as lensSample, letterDelay, levelFollow, levelFor$1 as levelFor, lidAt, lightAt, glowFor as lightGlowFor, lightLoaderCaption, lightLoaderName, lightLoaderWires, lightPhase, project as lightProject, lightTint, turn3 as lightTurn3, lineLoopCaption, lineLoopMarkup, lineLoopName, lineLoopSvg, linePath, linesHeight, linkSize, loadRiveRuntime, lockMatch, lookAt, lookInfo, lookNames, lookRule, lookTokens, looksCss, loopDelay, loopPeriod, loupeSpot, luminance, magnetPull, makesCycle, markPoints, matchNames, matchSuggestions, matchesKeys, materialOf, matrixFrame, matrixScene, measure, mentionQuery, mergedRadius, meteorAt, meterStep, mixColor, mixMaterial, mixRgb, mixTables, mochiCharge, mochiHop, momentInfo, momentName, money, monotoneCurve, monthGrid, mountGlassDemo, moveItem, nearestIndex, nestedRadius, nextLine, nextStation, nextStop, niceTicks, nixieCells, nixieRoll, normalizePoints, noteFreq, noteName, numbers, openSet, orbMotion, orbNoise, orbitAngle, outlinePoints, padFall, padKey, padTear, pageAfter, pageWindow, panGains, panSums, panText, parseChannels, parseChips, parseColorList, parseControl, parseCorner, parseCorners, parseDay, parseDeskTasks, parseDialOptions, parseFloors, parseGlowState, parseGraph, parseHex, parseISODate, parseItems, parseLRC, parseLines, parseMarkers, parseNote, parseOptions$1 as parseOptions, parsePads, parsePeaks, parsePlans, parsePoints, parseProps, parseRamp, parseReactions, parseRgb, parseScorePoints, parseScrub, parseSeries, parseShots, parseSide, parseSnaps, parseStations, parseStops, parseTags, parseTargets, parseTeeth, parseTimes, parseWeights, passwordScore, passwordStrength, peakStep, peekEdge, peekTransform, peelCorner, peelDrag, peelShapes, pegDecode, pegEncode, pegLine, pencilLoop, pendulumAngle, pendulumAtRest, pendulumStep, percentLabel, percentText, petalPose, pilePose, pinchDelta, pinsAt, pinsDecode, pinsEncode, pipCorner, pixelFrame, pixelLuma, pixelState, pixelWord, placeMenu, planeFlight, platterSpeed, platterStep, formatClock as playerClock, pluckBend, pointsText, precisionGain, pressParent, pressureAt, printHead, printState, project$1 as project, protractorAngle, provideRiveRuntime, isSolved as puzzleSolved, queueAhead, dropIndex as queueDropIndex, moveItem$1 as queueMove, queueSummary, raceRanks, radialSpots, rakeAngle, rankRows, ratingAt, ratingSummary, readProgress, reelRadius, reelSpin, parseTabs as refractTabs, relativeChange, relayOrder, repelOffset, replyCount, revealPieces, ringDash, ringRadius, ringStep, rippleAt, riseProgress, rodBeads, rovingIndex, rowDiffers, rubberBand, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, safeMediaUrl, sagAt, sandLevels, sanitizeCode, scatterColumns, scatterTilt, sceneLuma, scoreDigits, scoreLead, scratchRate, scrollForThumb, searchIcons, sectionAt, sectionInView, seeded, setGlassTempo, settleStep, settledText, shareUrl, sheetRest, shiftFor, shockKick, shotAt, shotMove, shotStart, shuffleBoard, shuffleOrder, signedNumbers, slideFocus, slideOutcome, slide as slideTile, slosh, slotAt, slotAtPoint, slotStep, smoothPath, snapAngle, snapGrid, solvedBoard, sortKey, sortStops, sparkPoints, spineLean, spineLook, splashes, splitChips, splitTime, spreadLabels, squarify, squash, squirclePath, stackLayout, stackPose, stackToast, stageLoop, stampPress, stampSpot, stampTilt, starFill, stepDecimals, stepMs, stepRating, stepTime, stopsText, stopwatchFace, streamWords, stringFreq, stringPath, stringSwing, stripClips, strokeWidth, sweepColors, sweepFrom, sweepPage, sweepPolygon, swell, swingImpulse, swingPath, swingStep, swipeOpen, tagSize, tapeClock, tapeLength, tapeMarks, tapeRetract, tempIn, tempoName, thermoAngle, thermoDrift, thermoMode, thermoValue, thinFilm, thumbMetrics, tickLift, ticketLabel, tideLevel, tilesHome, timeParts, timecode, tinePoints, toHex, toOklab, toolbarSpot, tossRest, tossStart, tossStep, totalDuration, tourPlace, toyFace, trackOffset, trimRange, tttBest, tttTurn, tttWinner, tunerSignal, tunerSnap, tunnelPose, turnAngle, tween, twinShift, typedCount, valueOfBits, velocityAmount, vendCheck, viewOverflow, viewToContent, viewportHeight, virtualWindow, waffleCells, warmName, watchViewport, waveBars, wavePath, wavePeaks, weekStartOf, weightAt, wheelAngle, wheelDrag, wheelIndex, wheelStep, wheelTilt, wire, wrapIndex, wrapOffset, zipperGap, zipperSettle, zoomAbout, zoomAt, zoomText };
-export type { AgentDeskTask, AgentStage, AiStreamState, Alignment, AsciiScene, BellNotice, BillingPeriod, BreadcrumbItem, BunnyState, CalcState, CartItem, Piece as CelebratePiece, PieceShape as CelebratePieceShape, ChatMessage, Body$1 as ClusterBody, CoinSide, CornerParams, Corners, CurvePoint, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, Flake, FluffMood, ForceBody, FormChoice, FormIssue, FrameMark, GlassDemo, GlassHandle, GlassOption, GlassOpts, Pop as GlassPop, PopOpts as GlassPopOptions, ReelParts as GlassReelParts, SearchItem as GlassSearchItem, SweepOptions as GlassSweepOptions, Tempo as GlassTempo, GlassToastFn, GlassToastOptions, GlassToastType, GlobeMarker, GlowState, GradientKind, Stop as GradientStop, GraphEdge, GraphNode, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, JobState, LeaderRow, LightLoaderName, LightStudyName, LineLoopName, LookFamily, LookInfo, LookPalette, MicroButtonState, MixChannel, MomentKind, MomentState, OrbState, PaletteCommand, PeekEdge, PeelCorner, PerfStats, PipCorner, PixelState, PlanOption, PlaneState, PresenceState, PropSpec, QueueJob, RadarTarget, SearchProvider, SearchResult, Rgb as ShapeRgb, ShareTarget, Frame as SheetFrame, Shot, ShotMove, SortDirection, Pt as SpatialPoint, View as SpatialView, SpringToastOptions, StackToastOptions, Station, StickerState, Inline as StreamInline, Material$1 as SurfaceMaterial, TossTile, ToyFace, UsaAbacusElement, UsaActivityWallElement, UsaAddToCartElement, UsaAgentDeskElement, UsaAgentRunElement, UsaAiStreamElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaAsciiPrintElement, UsaAudioMixerElement, UsaBadgeWallElement, UsaBalanceScaleElement, UsaBarChartElement, UsaBarRaceElement, UsaBellToggleElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBloomToggleElement, UsaBookshelfElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaBunnyStateElement, UsaCableConnectElement, UsaCalculatorElement, UsaCalendarStripElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCassetteTapeElement, UsaCelebrateElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChessClockElement, UsaChipInputElement, UsaCircularTextElement, UsaClipTrimmerElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaCombinationLockElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContactSheetElement, UsaContentsIslandElement, UsaContextMenuElement, UsaContextualToolbarElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiceRollElement, UsaDiffViewerElement, UsaDipSwitchElement, UsaDisclosureElement, UsaDitherGradientElement, UsaDockElement, UsaDominoRowElement, UsaDonutChartElement, UsaDotMatrixGenElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaDownloadGlowElement, UsaDropControlElement, UsaDrumPadElement, UsaEclipseToggleElement, UsaEdgeGlowElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaElasticStringElement, UsaElevatorPanelElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlashlightTabsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFlipCoinElement, UsaFloatBubblesElement, UsaFlowEdgeElement, UsaFluffMascotElement, UsaFluidOrbElement, UsaFluidTypeElement, UsaFollowEyesElement, UsaFormStepperElement, UsaFortuneCookieElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGearTrainElement, UsaGenArtElement, UsaGenerationQueueElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlanceCardElement, UsaGlassAccordionElement, UsaGlassActionButtonElement, UsaGlassBadgeElement, UsaGlassButtonElement, UsaGlassButtonGroupElement, UsaGlassCardElement, UsaGlassCheckboxElement, UsaGlassDateReelElement, UsaGlassDialogElement, UsaGlassDropdownElement, UsaGlassInputElement, UsaGlassMenuElement, UsaGlassPopoverElement, UsaGlassSearchElement, UsaGlassSelectElement, UsaGlassSlideConfirmElement, UsaGlassSliderElement, UsaGlassSweepElement, UsaGlassSwitchElement, UsaGlassTabsElement, UsaGlassToasterElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGradientEditorElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHourglassElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInkSwitchElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIridescentSurfaceElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJellyCubeElement, UsaJellySwitchElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLabelMakerElement, UsaLeaderboardElement, UsaLeafTabsElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightLoaderElement, UsaLightStudyElement, UsaLightboxElement, UsaLineChartElement, UsaLineLoopElement, UsaLiquidGlassElement, UsaLiquidLensElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticClusterElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMergeDropsElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMetronomeElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaMochiJumpElement, UsaModalElement, UsaMomentGridElement, UsaMomentTileElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicBoxElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNewtonCradleElement, UsaNixieTubeElement, UsaNodeCanvasElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaPaperPlaneElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPawRefreshElement, UsaPebbleRatingElement, UsaPeekBuddyElement, UsaPeelButtonElement, UsaPeelCardElement, UsaPegBoardElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPianoKeysElement, UsaPinchStageElement, UsaPixelStatusElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPolaroidPrintElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProductStageElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaProtractorElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRadioTunerElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRefractBarElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRibbonPlayerElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRockerSwitchElement, UsaRotaryDialElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaRubberStampElement, UsaSandRakeElement, UsaScatterFieldElement, UsaSceneElement, UsaScoreboardElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaScrubWaveElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlidingPuzzleElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSnowGlobeElement, UsaSoftbodyPanelElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSpiritLevelElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquircleElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStopwatchElement, UsaStoriesElement, UsaStoryboardElement, UsaStrengthMeterElement, UsaStretchDotsElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTalkBuddyElement, UsaTapeMeasureElement, UsaTearPadElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThermostatElement, UsaThreeDotBounceElement, UsaTicTacToeElement, UsaTickGaugeElement, UsaTicketDispenserElement, UsaTideProgressElement, UsaTileRelayElement, UsaTileTossElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaToneCurveElement, UsaTourElement, UsaTrafficLightElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaTristateCheckElement, UsaTurntableElement, UsaTwinTitleElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVendingMachineElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWarmMomentElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZipperElement, UsaZoomLensElement, UsaZoomSliderElement, VelocityMode, VendItem, WallBadge };
+export { DEFAULT_STAGES as AGENT_STAGES, ALIGNMENTS, ARM_END, ARM_REST, ARM_START, ASCII_RAMP, ASCII_SCENES, BACKDROP_PRESETS, BUNNY_STATES, CAROUSEL_EFFECTS, DEFAULT_LEVELS as CELEBRATE_LEVELS, CONFETTI_COLORS, CUE_KINDS, DIAL_DIGITS, DIAL_GAP, DIAL_STOP, DIE_FACES, DITHER_COLORS, DITHER_SHAPES, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, FLUFF_MOODS, GEN_STAGES, GLANCE_CARDS, GLASS_DEMOS, GLASS_ICONS, GLOW_COLORS, GLOW_STATES, GRADIENT_KINDS, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, JOB_STATES, KEY_ROW, LIGHT_LOADERS, LIGHT_STUDIES, LIGHT_TINTS, LINE_LOOPS, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOOP_BREATH, LOTTIE_ICONS, MATERIALS, MATRIX_SCENES, MENU_EFFECTS, MODAL_EFFECTS, MOMENT_DARK, MOMENT_LIGHT, MOMENT_TILES, NAV_INDICATORS, ORB_STATES, PAD_KEYS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PEEK_EDGES, PEEL_CORNERS, PHYSICS_PRESETS, PIP_CORNERS, PIXEL_STATES, POST_PASSES, PRESENCE_STATES, PRINT_TAIL_ROWS, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SCATTER_MAX_COLUMNS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SHOT_MOVES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWEEP_PALETTES, SWITCH_VARIANTS, SYNODIC, TAB_INDICATORS, TEAR_DISTANCE, TEAS, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, TONE_PRESETS, WARM_MOMENTS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, abacusDigits, abacusValue, adaptiveRadius, addTags, adoptLooks, formatSeconds as agentSeconds, seeded$3 as agentSeeded, stageAt as agentStageAt, parseStages as agentStages, totalSeconds as agentTotalSeconds, alignDigits, angleFrom, angleKind, angleTo, applyLook, arcDash, armAngle, armProgress, arrowTile, asciiFrame, asciiRows, audible, backgroundCss, badgeProgress, badgeText, bayerAt, bayerMatrix, beadTouch, beamPath, beamTilt, beatIn, beatMs, bellBadge, bellSwing, seeded$1 as benchSeeded, bitText, bitsOf, blinkGap, bodyAtRest, bpmAt, breathDepthOf, bubbleAt, bubbleDrift, bunnyState, burstPoints, cablePath, cairn, calcFormat, calcInit, calcKey, calcRun, calcStep, canSlide, cartTotal, burstPlan as celebrateBurstPlan, parseColors as celebrateColors, dotLook as celebrateDotLook, launchPiece as celebrateLaunchPiece, levelFor as celebrateLevelFor, parseLevels as celebrateLevels, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone, rainPiece as celebrateRainPiece, seeded$2 as celebrateSeeded, stepPiece as celebrateStepPiece, clampSteps as celebrateSteps, clampValue as celebrateValue, cellMark, chainPath, changeCoins, changedSpan, charFor, chimeStep, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, clipPeaks, clipTime, clipWindow, clockAngles, clockDigits, clockFace, clockLabel, pendulumAngle$1 as clockPendulumAngle, clockTime, clusterAtRest, clusterSeed, clusterStep, coast, codeChars, coinRotation, coinSide, colorAt, luminance$1 as colorLuminance, compactCount, compareKeys, composeTables, copyText, cornerParams, cornerPoint, cornerStep, counterText, coverRadius, crackPhase, cradleClicks, cradleLift, cradleSwing, createPop as createGlassPop, crossedTubes, cruise, curvePath, curveTable, dampedAt, dayNumber, dayText, dbText, dbToFader, dbToGain, deadZone, defineAbacus, defineActivityWall, defineAddToCart, defineAgentDesk, defineAgentRun, defineAiStream, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineAquarium, defineAsciiPrint, defineAudioMixer, defineBadgeWall, defineBalanceScale, defineBarChart, defineBarRace, defineBellToggle, defineBento, defineBezierLab, defineBgGenerator, defineBloomToggle, defineBookshelf, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathGuide, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineBunnyState, defineCableConnect, defineCalculator, defineCalendarStrip, defineCandle, defineCarousel, defineCartBadge, defineCartDrawer, defineCassetteTape, defineCelebrate, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChessClock, defineChipInput, defineCircularText, defineClipTrimmer, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombinationLock, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContactSheet, defineContentsIsland, defineContextMenu, defineContextualToolbar, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiceRoll, defineDiffViewer, defineDipSwitch, defineDisclosure, defineDitherGradient, defineDock, defineDominoRow, defineDonutChart, defineDotMatrixGen, defineDotPlot, defineDownloadButton, defineDownloadGlow, defineDownloadMenu, defineDropControl, defineDrumPad, defineEclipseToggle, defineEdgeGlow, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineElasticString, defineElevatorPanel, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlashlightTabs, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFlipCoin, defineFloatBubbles, defineFlowEdge, defineFluffMascot, defineFluidOrb, defineFluidType, defineFollowEyes, defineFormStepper, defineFortuneCookie, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGearTrain, defineGenArt, defineGenerationQueue, defineGestureSticker, defineGlScene, defineGlanceCard, defineGlassAccordion, defineGlassActionButton, defineGlassBadge, defineGlassButton, defineGlassButtonGroup, defineGlassCard, defineGlassCheckbox, defineGlassDateReel, defineGlassDialog, defineGlassDropdown, defineGlassInput, defineGlassMenu, defineGlassPopover, defineGlassSearch, defineGlassSelect, defineGlassSlideConfirm, defineGlassSlider, defineGlassSweep, defineGlassSwitch, defineGlassTabs, defineGlassToaster, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGradientEditor, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeartMonitor, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHourglass, defineHouseplant, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInkSwitch, defineInlineEdit, defineInstallButton, defineIridescentSurface, defineIrisDiaphragm, defineJellyButton, defineJellyCube, defineJellySwitch, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLabelMaker, defineLavaLamp, defineLeaderboard, defineLeafTabs, defineLensStack, defineLetterSwap, defineLightLoader, defineLightStudy, defineLightbox, defineLighthouse, defineLineChart, defineLineLoop, defineLiquidGlass, defineLiquidLens, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticCluster, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMergeDrops, defineMessageList, defineMeteors, defineMeterCountdown, defineMetronome, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineMochiJump, defineModal, defineMomentGrid, defineMomentTile, defineMoonPhase, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicBox, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNewtonCradle, defineNixieTube, defineNodeCanvas, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, definePaperPlane, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePawRefresh, definePebbleRating, definePeekBuddy, definePeelButton, definePeelCard, definePegBoard, definePendulumClock, definePerfMonitor, definePhysicsPlayground, definePianoKeys, definePinchStage, definePinwheel, definePixelStatus, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePolaroidPrint, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProductStage, defineProgressRing, defineProgressTabs, definePropPanel, defineProtractor, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRadioTuner, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRefractBar, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRibbonPlayer, defineRideStatus, defineRippleGrid, defineRive, defineRockerSwitch, defineRotaryDial, defineRouteSparkline, defineRouteTransition, defineRubberStamp, defineSandRake, defineScatterField, defineScene, defineScoreboard, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineScrubWave, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlidingPuzzle, defineSlopeChart, defineSmoothScroll, defineSnowGlobe, defineSoftbodyPanel, defineSortableList, defineSparkline, defineSpatialCard, defineSpiritLevel, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquircle, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStopwatch, defineStories, defineStoryboard, defineStrengthMeter, defineStretchDots, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTalkBuddy, defineTapeMeasure, defineTeaCup, defineTearPad, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThermostat, defineThreeDotBounce, defineTicTacToe, defineTickGauge, defineTicketDispenser, defineTideProgress, defineTileRelay, defineTileToss, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineToneCurve, defineTour, defineTrafficLight, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineTristateCheck, defineTurntable, defineTwinTitle, defineUploadProgress, defineValidationSummary, defineVendingMachine, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWarmMoment, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWindChime, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZipper, defineZoomLens, defineZoomSlider, describeComponent, detentAt, detentRotation, developLook, deviceTilt, dialAngle, dialDelta, dialGroups, dialHole, dialPick, dialPulses, dialRest, dialReturn, dialTravel, dialTurn, dieRoll, dieTarget, dieValue, diffLines, digitsOf, ditherPick, dividerPath, dominoDelay, dominoLean, dominoRest, donutArcs, dotGrow, downloadEase, drawMoment, dropFall, dropIndex$1 as dropIndex, dropPull, dropStretch, dropsMerge, drumVoice, ecgAt, edgeKey, edgeNumber, ejectAt, elasticPath, envelope, exportComponent, faderToDb, fanPose, fillLabel, fillText, filmStops, filterEmoji, fishStep, flakeStart, flakeStep, flameLean, flapSteps, flickSpeed, flip, fluffMood, formatBytes, formatDistance, formatTime, frameValues, fresnel, fromOklab, frontIndex, funnelRows, furStrokes, fuzzyMatch, gainToDb, ganttSpan, gearPath, gearPhase, gearRadius, gearRatios, glanceInfo, glanceName, fillMenu as glassFillMenu, formatReel as glassFormatReel, lensSample as glassLensSample, matchScore as glassMatchScore, parseOptions as glassOptions, parseReel as glassParseReel, placePanel as glassPlace, searchLayers as glassSearchLayers, stackLook as glassStackLook, swipeDismiss as glassSwipeDismiss, glassToast, glassify, globeFloor, globeShake, glowLook, grabWeights, gradientAt, gradientCss, gridMove, gridReorder, gridSlot, gridStep, grooveAlpha, groupState, guideAt, hash01, hashText, haversine, headRest, heartAlarm, beatMs$1 as heartBeatMs, heatLevel, hexRgb, hexToHsv, hour12, hourglassFlip, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, inlineParts, invertRect, isBlack, isEmail, isLevel, isTap, islandShape, jellyLeash, jellyStretch, jellyTransform, jsonPath, jumpHeight, keyLabels, keyLayout, labelAt, labelCut, labelFeed, labelText, lapMarks, lavaInit, lavaStep, leafDroop, leafTurn, lensOffset, lensSample$1 as lensSample, letterDelay, levelFollow, levelFor$1 as levelFor, lidAt, lightAt, glowFor as lightGlowFor, lightLoaderCaption, lightLoaderName, lightLoaderWires, lightOn, lightPhase, project as lightProject, lightTint, turn3 as lightTurn3, lightWords, lineLoopCaption, lineLoopMarkup, lineLoopName, lineLoopSvg, linePath, linesHeight, linkQuietBreath, linkSize, loadRiveRuntime, lockMatch, lookAt, lookInfo, lookNames, lookRule, lookTokens, looksCss, loopDelay, loopPeriod, loupeSpot, luminance, magnetPull, makesCycle, markPoints, matchNames, matchSuggestions, matchesKeys, materialOf, matrixFrame, matrixScene, measure, mentionQuery, mergedRadius, meteorAt, meterStep, mixColor, mixMaterial, mixRgb, mixTables, mochiCharge, mochiHop, momentInfo, momentName, money, monotoneCurve, monthGrid, moonAge, moonLit, moonPhaseName, moonShadePath, mountGlassDemo, moveItem, nearestIndex, nestedRadius, nextLine, nextMoon, nextStation, nextStop, niceTicks, nixieCells, nixieRoll, normalizePoints, noteFreq, noteName, numbers, openSet, orbMotion, orbNoise, orbitAngle, outlinePoints, padFall, padKey, padTear, pageAfter, pageBreath, pageWindow, panGains, panSums, panText, parseBreathPattern, parseChannels, parseChimes, parseChips, parseClockTime, parseColorList, parseControl, parseCorner, parseCorners, parseDay, parseDeskTasks, parseDialOptions, parseFloors, parseGlowState, parseGraph, parseHex, parseISODate, parseItems, parseLRC, parseLight, parseLines, parseMarkers, parseNote, parseOptions$1 as parseOptions, parsePads, parsePeaks, parsePlans, parsePoints, parseProps, parseRamp, parseReactions, parseRgb, parseScorePoints, parseScrub, parseSeries, parseShots, parseSide, parseSnaps, parseStations, parseStops, parseTags, parseTargets, parseTeeth, parseTimes, parseWeights, passwordScore, passwordStrength, peakStep, peekEdge, peekTransform, peelCorner, peelDrag, peelShapes, pegDecode, pegEncode, pegLine, pencilLoop, pendulumAngle, pendulumAtRest, pendulumStep, percentLabel, percentText, petalPose, pilePose, pinchDelta, pinsAt, pinsDecode, pinsEncode, pipCorner, pixelFrame, pixelLuma, pixelState, pixelWord, placeMenu, planeFlight, platterSpeed, platterStep, formatClock as playerClock, pluckBend, pointsText, precisionGain, pressParent, pressureAt, printHead, printState, project$1 as project, protractorAngle, provideRiveRuntime, isSolved as puzzleSolved, queueAhead, dropIndex as queueDropIndex, moveItem$1 as queueMove, queueSummary, quietBreathAt, quietBreathMode, quietSeeded, raceRanks, radialSpots, rakeAngle, rankRows, ratingAt, ratingSummary, readProgress, reelRadius, reelSpin, parseTabs as refractTabs, relativeChange, relayOrder, repelOffset, replyCount, revealPieces, ringDash, ringRadius, ringStep, rippleAt, riseProgress, rodBeads, rovingIndex, rowDiffers, rpmOf, rubberBand, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, safeMediaUrl, sagAt, sandLevels, sanitizeCode, scatterColumns, scatterTilt, sceneLuma, scoreDigits, scoreLead, scratchRate, scrollForThumb, searchIcons, sectionAt, sectionInView, seeded, setGlassTempo, settleStep, settledText, shareUrl, sheetRest, shiftFor, shockKick, shotAt, shotMove, shotStart, shuffleBoard, shuffleOrder, signedNumbers, sipWord, slideFocus, slideOutcome, slide as slideTile, slosh, slotAt, slotAtPoint, slotStep, smoothPath, snapAngle, snapGrid, soilAfter, soilWord, solvedBoard, sortKey, sortStops, sparkPoints, spinDecay, spineLean, spineLook, splashes, splitChips, splitTime, spreadLabels, squarify, squash, squirclePath, stackLayout, stackPose, stackToast, stageLoop, stampPress, stampSpot, stampTilt, starFill, steamLevel, steepShade, stepDecimals, stepMs, stepRating, stepTime, stopsText, stopwatchFace, streamWords, strikeCount, stringFreq, stringPath, stringSwing, stripClips, strokeWidth, sweepColors, sweepFrom, sweepPage, sweepPolygon, swell, swingImpulse, swingPath, swingStep, swipeOpen, tagSize, tapeClock, tapeLength, tapeMarks, tapeRetract, teaTemp, tempIn, tempoName, thermoAngle, thermoDrift, thermoMode, thermoValue, thinFilm, thumbMetrics, tickLift, ticketLabel, tideLevel, tilesHome, timeParts, timecode, tinePoints, toHex, toOklab, toolbarSpot, tossRest, tossStart, tossStep, totalDuration, tourPlace, toyFace, trackOffset, trimRange, tttBest, tttTurn, tttWinner, tunerSignal, tunerSnap, tunnelPose, turnAngle, tween, twinShift, typedCount, valueOfBits, velocityAmount, vendCheck, viewOverflow, viewToContent, viewportHeight, virtualWindow, waffleCells, warmName, watchViewport, waveBars, wavePath, wavePeaks, waxAfter, weekStartOf, weightAt, wheelAngle, wheelDrag, wheelIndex, wheelStep, wheelTilt, wire, wrapIndex, wrapOffset, zipperGap, zipperSettle, zoomAbout, zoomAt, zoomText };
+export type { AgentDeskTask, AgentStage, AiStreamState, Alignment, AsciiScene, BellNotice, BillingPeriod, BreadcrumbItem, BunnyState, CalcState, CartItem, Piece as CelebratePiece, PieceShape as CelebratePieceShape, ChatMessage, Body$1 as ClusterBody, CoinSide, CornerParams, Corners, CurvePoint, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, Fish, Flake, FluffMood, ForceBody, FormChoice, FormIssue, FrameMark, GlassDemo, GlassHandle, GlassOption, GlassOpts, Pop as GlassPop, PopOpts as GlassPopOptions, ReelParts as GlassReelParts, SearchItem as GlassSearchItem, SweepOptions as GlassSweepOptions, Tempo as GlassTempo, GlassToastFn, GlassToastOptions, GlassToastType, GlobeMarker, GlowState, GradientKind, Stop as GradientStop, GraphEdge, GraphNode, GuidePhase, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, JobState, LavaBlob, LeaderRow, LightChar, LightLoaderName, LightStudyName, LineLoopName, LookFamily, LookInfo, LookPalette, MicroButtonState, MixChannel, MomentKind, MomentState, OrbState, PaletteCommand, PeekEdge, PeelCorner, PerfStats, PipCorner, PixelState, PlanOption, PlaneState, PresenceState, PropSpec, QueueJob, QuietBreath, RadarTarget, SearchProvider, SearchResult, Rgb as ShapeRgb, ShareTarget, Frame as SheetFrame, Shot, ShotMove, SortDirection, Pt as SpatialPoint, View as SpatialView, SpringToastOptions, StackToastOptions, Station, StickerState, Inline as StreamInline, Material$1 as SurfaceMaterial, TeaKind, TossTile, ToyFace, UsaAbacusElement, UsaActivityWallElement, UsaAddToCartElement, UsaAgentDeskElement, UsaAgentRunElement, UsaAiStreamElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaAquariumElement, UsaAsciiPrintElement, UsaAudioMixerElement, UsaBadgeWallElement, UsaBalanceScaleElement, UsaBarChartElement, UsaBarRaceElement, UsaBellToggleElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBloomToggleElement, UsaBookshelfElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathGuideElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaBunnyStateElement, UsaCableConnectElement, UsaCalculatorElement, UsaCalendarStripElement, UsaCandleElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCassetteTapeElement, UsaCelebrateElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChessClockElement, UsaChipInputElement, UsaCircularTextElement, UsaClipTrimmerElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaCombinationLockElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContactSheetElement, UsaContentsIslandElement, UsaContextMenuElement, UsaContextualToolbarElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiceRollElement, UsaDiffViewerElement, UsaDipSwitchElement, UsaDisclosureElement, UsaDitherGradientElement, UsaDockElement, UsaDominoRowElement, UsaDonutChartElement, UsaDotMatrixGenElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaDownloadGlowElement, UsaDropControlElement, UsaDrumPadElement, UsaEclipseToggleElement, UsaEdgeGlowElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaElasticStringElement, UsaElevatorPanelElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlashlightTabsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFlipCoinElement, UsaFloatBubblesElement, UsaFlowEdgeElement, UsaFluffMascotElement, UsaFluidOrbElement, UsaFluidTypeElement, UsaFollowEyesElement, UsaFormStepperElement, UsaFortuneCookieElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGearTrainElement, UsaGenArtElement, UsaGenerationQueueElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlanceCardElement, UsaGlassAccordionElement, UsaGlassActionButtonElement, UsaGlassBadgeElement, UsaGlassButtonElement, UsaGlassButtonGroupElement, UsaGlassCardElement, UsaGlassCheckboxElement, UsaGlassDateReelElement, UsaGlassDialogElement, UsaGlassDropdownElement, UsaGlassInputElement, UsaGlassMenuElement, UsaGlassPopoverElement, UsaGlassSearchElement, UsaGlassSelectElement, UsaGlassSlideConfirmElement, UsaGlassSliderElement, UsaGlassSweepElement, UsaGlassSwitchElement, UsaGlassTabsElement, UsaGlassToasterElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGradientEditorElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeartMonitorElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHourglassElement, UsaHouseplantElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInkSwitchElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIridescentSurfaceElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJellyCubeElement, UsaJellySwitchElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLabelMakerElement, UsaLavaLampElement, UsaLeaderboardElement, UsaLeafTabsElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightLoaderElement, UsaLightStudyElement, UsaLightboxElement, UsaLighthouseElement, UsaLineChartElement, UsaLineLoopElement, UsaLiquidGlassElement, UsaLiquidLensElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticClusterElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMergeDropsElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMetronomeElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaMochiJumpElement, UsaModalElement, UsaMomentGridElement, UsaMomentTileElement, UsaMoonPhaseElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicBoxElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNewtonCradleElement, UsaNixieTubeElement, UsaNodeCanvasElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaPaperPlaneElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPawRefreshElement, UsaPebbleRatingElement, UsaPeekBuddyElement, UsaPeelButtonElement, UsaPeelCardElement, UsaPegBoardElement, UsaPendulumClockElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPianoKeysElement, UsaPinchStageElement, UsaPinwheelElement, UsaPixelStatusElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPolaroidPrintElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProductStageElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaProtractorElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRadioTunerElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRefractBarElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRibbonPlayerElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRockerSwitchElement, UsaRotaryDialElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaRubberStampElement, UsaSandRakeElement, UsaScatterFieldElement, UsaSceneElement, UsaScoreboardElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaScrubWaveElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlidingPuzzleElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSnowGlobeElement, UsaSoftbodyPanelElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSpiritLevelElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquircleElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStopwatchElement, UsaStoriesElement, UsaStoryboardElement, UsaStrengthMeterElement, UsaStretchDotsElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTalkBuddyElement, UsaTapeMeasureElement, UsaTeaCupElement, UsaTearPadElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThermostatElement, UsaThreeDotBounceElement, UsaTicTacToeElement, UsaTickGaugeElement, UsaTicketDispenserElement, UsaTideProgressElement, UsaTileRelayElement, UsaTileTossElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaToneCurveElement, UsaTourElement, UsaTrafficLightElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaTristateCheckElement, UsaTurntableElement, UsaTwinTitleElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVendingMachineElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWarmMomentElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWindChimeElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZipperElement, UsaZoomLensElement, UsaZoomSliderElement, VelocityMode, VendItem, WallBadge };

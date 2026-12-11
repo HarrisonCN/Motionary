@@ -103,4 +103,4 @@ function loopDelay(nowMs, period = LOOP_BREATH) {
 }
 
 export { LINE_LOOPS as L, LOOP_BREATH as a, lineLoopCaption as b, lineLoopMarkup as c, lineLoopSvg as d, loopDelay as e, loopPeriod as f, lineLoopName as l };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/line-loops-18-COCM0JU6.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/line-loops-18-COCM0JU6.js.map

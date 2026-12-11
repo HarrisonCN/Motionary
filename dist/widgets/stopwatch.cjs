@@ -177,4 +177,4 @@ function defineStopwatch(tag = 'usa-stopwatch') {
 }
 
 exports.defineStopwatch = defineStopwatch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/stopwatch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/stopwatch.cjs.map

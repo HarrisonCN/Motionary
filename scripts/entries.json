@@ -1888,6 +1888,162 @@
  },
  {
   "kind": "widget",
+  "name": "candle",
+  "entry": "motionary/widgets/candle",
+  "src": "src/entries/widgets/candle.ts",
+  "tag": "usa-candle",
+  "define": "defineCandle",
+  "types": [
+   "UsaCandleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/candle"
+ },
+ {
+  "kind": "widget",
+  "name": "lava-lamp",
+  "entry": "motionary/widgets/lava-lamp",
+  "src": "src/entries/widgets/lava-lamp.ts",
+  "tag": "usa-lava-lamp",
+  "define": "defineLavaLamp",
+  "types": [
+   "UsaLavaLampElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/lava-lamp"
+ },
+ {
+  "kind": "widget",
+  "name": "breath-guide",
+  "entry": "motionary/widgets/breath-guide",
+  "src": "src/entries/widgets/breath-guide.ts",
+  "tag": "usa-breath-guide",
+  "define": "defineBreathGuide",
+  "types": [
+   "UsaBreathGuideElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/breath-guide"
+ },
+ {
+  "kind": "widget",
+  "name": "heart-monitor",
+  "entry": "motionary/widgets/heart-monitor",
+  "src": "src/entries/widgets/heart-monitor.ts",
+  "tag": "usa-heart-monitor",
+  "define": "defineHeartMonitor",
+  "types": [
+   "UsaHeartMonitorElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/heart-monitor"
+ },
+ {
+  "kind": "widget",
+  "name": "houseplant",
+  "entry": "motionary/widgets/houseplant",
+  "src": "src/entries/widgets/houseplant.ts",
+  "tag": "usa-houseplant",
+  "define": "defineHouseplant",
+  "types": [
+   "UsaHouseplantElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/houseplant"
+ },
+ {
+  "kind": "widget",
+  "name": "wind-chime",
+  "entry": "motionary/widgets/wind-chime",
+  "src": "src/entries/widgets/wind-chime.ts",
+  "tag": "usa-wind-chime",
+  "define": "defineWindChime",
+  "types": [
+   "UsaWindChimeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/wind-chime"
+ },
+ {
+  "kind": "widget",
+  "name": "lighthouse",
+  "entry": "motionary/widgets/lighthouse",
+  "src": "src/entries/widgets/lighthouse.ts",
+  "tag": "usa-lighthouse",
+  "define": "defineLighthouse",
+  "types": [
+   "UsaLighthouseElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/lighthouse"
+ },
+ {
+  "kind": "widget",
+  "name": "tea-cup",
+  "entry": "motionary/widgets/tea-cup",
+  "src": "src/entries/widgets/tea-cup.ts",
+  "tag": "usa-tea-cup",
+  "define": "defineTeaCup",
+  "types": [
+   "UsaTeaCupElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tea-cup"
+ },
+ {
+  "kind": "widget",
+  "name": "pendulum-clock",
+  "entry": "motionary/widgets/pendulum-clock",
+  "src": "src/entries/widgets/pendulum-clock.ts",
+  "tag": "usa-pendulum-clock",
+  "define": "definePendulumClock",
+  "types": [
+   "UsaPendulumClockElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pendulum-clock"
+ },
+ {
+  "kind": "widget",
+  "name": "aquarium",
+  "entry": "motionary/widgets/aquarium",
+  "src": "src/entries/widgets/aquarium.ts",
+  "tag": "usa-aquarium",
+  "define": "defineAquarium",
+  "types": [
+   "UsaAquariumElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/aquarium"
+ },
+ {
+  "kind": "widget",
+  "name": "moon-phase",
+  "entry": "motionary/widgets/moon-phase",
+  "src": "src/entries/widgets/moon-phase.ts",
+  "tag": "usa-moon-phase",
+  "define": "defineMoonPhase",
+  "types": [
+   "UsaMoonPhaseElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/moon-phase"
+ },
+ {
+  "kind": "widget",
+  "name": "pinwheel",
+  "entry": "motionary/widgets/pinwheel",
+  "src": "src/entries/widgets/pinwheel.ts",
+  "tag": "usa-pinwheel",
+  "define": "definePinwheel",
+  "types": [
+   "UsaPinwheelElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pinwheel"
+ },
+ {
+  "kind": "widget",
   "name": "celebrate",
   "entry": "motionary/widgets/celebrate",
   "src": "src/entries/widgets/celebrate.ts",

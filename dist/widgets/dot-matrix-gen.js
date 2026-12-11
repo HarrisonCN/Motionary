@@ -111,4 +111,4 @@ function defineDotMatrixGen(tag = 'usa-dot-matrix-gen') {
 }
 
 export { defineDotMatrixGen };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/dot-matrix-gen.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/dot-matrix-gen.js.map

@@ -34,4 +34,4 @@ function defineInfinityLoop(tag = 'usa-infinity-loop') {
 }
 
 export { defineInfinityLoop };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/infinity-loop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/infinity-loop.js.map

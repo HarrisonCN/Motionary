@@ -215,4 +215,4 @@ exports.fpsMeter = fpsMeter;
 exports.offscreenRender = offscreenRender;
 exports.registerPerf3Pack = registerPerf3Pack;
 exports.runInWorker = runInWorker;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/fx-perf.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/fx-perf.cjs.map

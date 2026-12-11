@@ -1,2 +1,2 @@
 export { d as defineReactions } from '../chunks/reactions-YVsc1CMh.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/reactions.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/reactions.js.map

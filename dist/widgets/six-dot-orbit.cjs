@@ -20,4 +20,4 @@ function defineSixDotOrbit(tag = 'usa-six-dot-orbit') {
 }
 
 exports.defineSixDotOrbit = defineSixDotOrbit;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/six-dot-orbit.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/six-dot-orbit.cjs.map

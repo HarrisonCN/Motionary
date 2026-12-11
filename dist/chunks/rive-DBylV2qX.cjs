@@ -142,4 +142,4 @@ exports.RIVE_PEER = RIVE_PEER;
 exports.defineRive = defineRive;
 exports.loadRiveRuntime = loadRiveRuntime;
 exports.provideRiveRuntime = provideRiveRuntime;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/rive-DBylV2qX.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/rive-DBylV2qX.cjs.map

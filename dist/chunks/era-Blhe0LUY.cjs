@@ -27,4 +27,4 @@ exports.DEFAULT_MOTION_ERA = DEFAULT_MOTION_ERA;
 exports.MOTION_ERA_ATTR = MOTION_ERA_ATTR;
 exports.motionEra = motionEra;
 exports.parseMotionEra = parseMotionEra;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/era-Blhe0LUY.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/era-Blhe0LUY.cjs.map

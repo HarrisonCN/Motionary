@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-V2Qpyc4V.cjs');
+var registry = require('../chunks/registry-Bi95ma16.cjs');
 
 /**
  * `motionary/runtime/text` (10.3) — split text into characters, words and
@@ -144,4 +144,4 @@ const text = { id: 'text', version: registry.RUNTIME_VERSION, tier: 'basic', req
 exports.segment = segment;
 exports.splitText = splitText;
 exports.text = text;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/runtime/text.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/runtime/text.cjs.map

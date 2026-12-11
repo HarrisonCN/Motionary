@@ -170,4 +170,4 @@ exports.detectNativeHost = detectNativeHost;
 exports.isTrustedMessage = isTrustedMessage;
 exports.parseNativeSettings = parseNativeSettings;
 exports.postToNative = postToNative;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/components/bridge.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/bridge.cjs.map

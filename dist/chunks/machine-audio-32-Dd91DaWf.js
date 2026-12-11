@@ -94,4 +94,4 @@ function machineDrum(name) {
 }
 
 export { machineDrum as a, machineBell as b, machineTone as m };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/machine-audio-32-Dd91DaWf.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/machine-audio-32-Dd91DaWf.js.map

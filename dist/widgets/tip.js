@@ -1,2 +1,2 @@
 export { d as defineTip } from '../chunks/tip-Bvt-BrIn.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/widgets/tip.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/tip.js.map

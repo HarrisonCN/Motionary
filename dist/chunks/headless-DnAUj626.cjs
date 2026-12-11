@@ -538,4 +538,4 @@ exports.layer = layer;
 exports.roving = roving;
 exports.uid = uid;
 exports.writeOpen = writeOpen;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/headless-DnAUj626.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/headless-DnAUj626.cjs.map

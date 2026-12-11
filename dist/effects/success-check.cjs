@@ -15,4 +15,4 @@ function registerSuccessCheck() {
 exports.effect = effect;
 exports.register = registerSuccessCheck;
 exports.registerSuccessCheck = registerSuccessCheck;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/effects/success-check.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/success-check.cjs.map

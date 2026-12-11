@@ -144,4 +144,4 @@ function definePageFlip(tag = 'usa-page-flip') {
 }
 
 export { definePageFlip as d, turnAngle as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/page-flip-BOBeEur1.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/page-flip-BOBeEur1.js.map

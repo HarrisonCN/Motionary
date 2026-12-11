@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (473)
+## Widgets (485)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -161,6 +161,18 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-download-glow>` | `motionary/widgets/download-glow` | `defineDownloadGlow()` |
 | `<usa-bunny-state>` | `motionary/widgets/bunny-state` | `defineBunnyState()` |
 | `<usa-paw-refresh>` | `motionary/widgets/paw-refresh` | `definePawRefresh()` |
+| `<usa-candle>` | `motionary/widgets/candle` | `defineCandle()` |
+| `<usa-lava-lamp>` | `motionary/widgets/lava-lamp` | `defineLavaLamp()` |
+| `<usa-breath-guide>` | `motionary/widgets/breath-guide` | `defineBreathGuide()` |
+| `<usa-heart-monitor>` | `motionary/widgets/heart-monitor` | `defineHeartMonitor()` |
+| `<usa-houseplant>` | `motionary/widgets/houseplant` | `defineHouseplant()` |
+| `<usa-wind-chime>` | `motionary/widgets/wind-chime` | `defineWindChime()` |
+| `<usa-lighthouse>` | `motionary/widgets/lighthouse` | `defineLighthouse()` |
+| `<usa-tea-cup>` | `motionary/widgets/tea-cup` | `defineTeaCup()` |
+| `<usa-pendulum-clock>` | `motionary/widgets/pendulum-clock` | `definePendulumClock()` |
+| `<usa-aquarium>` | `motionary/widgets/aquarium` | `defineAquarium()` |
+| `<usa-moon-phase>` | `motionary/widgets/moon-phase` | `defineMoonPhase()` |
+| `<usa-pinwheel>` | `motionary/widgets/pinwheel` | `definePinwheel()` |
 | `<usa-celebrate>` | `motionary/widgets/celebrate` | `defineCelebrate()` |
 | `<usa-glass-button>` | `motionary/widgets/glass-button` | `defineGlassButton()` |
 | `<usa-glass-action-button>` | `motionary/widgets/glass-action-button` | `defineGlassActionButton()` |

@@ -98,4 +98,4 @@ exports.FLUFF_MOODS = FLUFF_MOODS;
 exports.defineFluffMascot = defineFluffMascot;
 exports.fluffMood = fluffMood;
 exports.furStrokes = furStrokes;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/fluff-mascot-C_jgfXmM.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/fluff-mascot-C_jgfXmM.cjs.map

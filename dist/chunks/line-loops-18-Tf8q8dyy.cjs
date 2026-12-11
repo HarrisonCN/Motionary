@@ -112,4 +112,4 @@ exports.lineLoopName = lineLoopName;
 exports.lineLoopSvg = lineLoopSvg;
 exports.loopDelay = loopDelay;
 exports.loopPeriod = loopPeriod;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/line-loops-18-Tf8q8dyy.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/line-loops-18-Tf8q8dyy.cjs.map
