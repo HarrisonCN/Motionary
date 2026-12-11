@@ -13,7 +13,7 @@ import { EXTENSIONS } from './catalog/index.js';
 
 import { prereqFor } from './catalog/prereqs.js';
 
-export const VERSION_RANGE = '17';
+export const VERSION_RANGE = '18';
 
 /** Component categories, in display order (ids match the subpath exports). */
 export const COMPONENT_CATEGORIES = [

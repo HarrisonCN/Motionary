@@ -43,7 +43,7 @@ describe('16.0 motionary/scene/v3 (stable)', () => {
   it('status stable; the package exports motionary/scene/v3 (17.0 removed the motionary/scene/v3-preview alias)', () => {
     expect(V3.SCENE_V3_STATUS).toBe('stable');
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-    expect(pkg.version).toMatch(/^1[67]\./);
+    expect(Number(pkg.version.split(".")[0])).toBeGreaterThanOrEqual(16);
     expect(pkg.exports['./scene/v3'].import.default).toBe('./dist/components/scene-v3.js');
     expect(pkg.exports['./scene/v3-preview']).toBeUndefined();
     expect(JSON.stringify(pkg.dependencies || {})).toBe('{}');
