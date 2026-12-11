@@ -5,4 +5,4 @@ var widgets_shaderBackdrop = require('../chunks/shader-backdrop-nPGiwRKT.cjs');
 
 
 exports.defineShaderBackdrop = widgets_shaderBackdrop.defineShaderBackdrop;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/shader-backdrop.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/shader-backdrop.cjs.map

@@ -1,2 +1,2 @@
 export { d as definePropPanel } from '../chunks/prop-panel-CwmfLIwU.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/prop-panel.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/prop-panel.js.map

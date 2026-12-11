@@ -149,4 +149,4 @@ function defineTrafficLight(tag = 'usa-traffic-light') {
 }
 
 export { defineTrafficLight };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/traffic-light.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/traffic-light.js.map

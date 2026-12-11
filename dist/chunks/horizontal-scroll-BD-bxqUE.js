@@ -99,4 +99,4 @@ function defineHorizontalScroll(tag = 'usa-horizontal-scroll') {
 }
 
 export { defineHorizontalScroll as d, trackOffset as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/horizontal-scroll-BD-bxqUE.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/horizontal-scroll-BD-bxqUE.js.map

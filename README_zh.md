@@ -477,7 +477,7 @@ el.animate(intent.keyframes, intent.options);
 组件数量和产物体积都不设上限。[`size-budget.json`](./size-budget.json) 保留历史参考值，CI 报告实测体积；超过参考值不会让 CI 失败（[体积策略](./docs/size-policy.md)）。
 
 <!-- size-table:start -->
-17.34.0 构建的实测值（minify + gzip），由 `scripts/size.mjs --report` 生成：
+18.0.0 构建的实测值（minify + gzip），由 `scripts/size.mjs --report` 生成：
 
 | 导入内容 | gzip | 历史参考 |
 |---|---:|---:|
@@ -491,7 +491,7 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite`（全部元素，CSS 按需） | 80.95 KB | 79.00 KB |
 | `motionary/components`（全部元素 + CSS） | 97.81 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN，全部） | 121.57 KB | 115.75 KB |
+| `dist/components.umd.js`（CDN，全部） | 121.56 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 默认不注册滚动监听（改用 IntersectionObserver），动画只走合成层属性（`transform`、`opacity`、`filter`、`clip-path`）。

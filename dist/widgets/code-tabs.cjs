@@ -157,4 +157,4 @@ function defineCodeTabs(tag = 'usa-code-tabs') {
 }
 
 exports.defineCodeTabs = defineCodeTabs;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/code-tabs.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/code-tabs.cjs.map

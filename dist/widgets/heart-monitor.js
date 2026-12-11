@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { m as machineTone } from '../chunks/machine-audio-32-Dd91DaWf.js';
-import { Q as css, k as heartAlarm, s as linkQuietBreath, l as beatMs, f as ecgAt } from '../chunks/quiet-kit-34-Dqx6WcfA.js';
+import { Q as css, k as heartAlarm, s as linkQuietBreath, l as beatMs, f as ecgAt } from '../chunks/quiet-kit-34-BWCx3Oa_.js';
 
 function defineHeartMonitor(tag = 'usa-heart-monitor') {
     const ctor = defineElement(tag, (Base) => class HeartMonitor extends Base {
@@ -222,4 +222,4 @@ function defineHeartMonitor(tag = 'usa-heart-monitor') {
 }
 
 export { defineHeartMonitor };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/heart-monitor.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/heart-monitor.js.map

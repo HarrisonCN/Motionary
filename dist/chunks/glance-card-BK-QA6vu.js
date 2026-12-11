@@ -91,4 +91,4 @@ function defineGlanceCard(tag = 'usa-glance-card') {
 }
 
 export { GLANCE_CARDS as G, glanceName as a, defineGlanceCard as d, glanceInfo as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/glance-card-BK-QA6vu.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/glance-card-BK-QA6vu.js.map

@@ -43,4 +43,4 @@ function defineLetterSwap(tag = 'usa-letter-swap') {
 }
 
 export { defineLetterSwap };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/letter-swap.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/letter-swap.js.map

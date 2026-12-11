@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-ZhzG8T13.cjs');
+var loaders = require('../chunks/loaders-Cy-f5Y5k.cjs');
 
 function defineQuarterRing(tag = 'usa-quarter-ring') {
     const ctor = base.defineElement(tag, Base => class QuarterRing extends Base {
@@ -20,4 +20,4 @@ function defineQuarterRing(tag = 'usa-quarter-ring') {
 }
 
 exports.defineQuarterRing = defineQuarterRing;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/quarter-ring.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/quarter-ring.cjs.map

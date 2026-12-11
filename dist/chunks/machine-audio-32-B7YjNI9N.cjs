@@ -98,4 +98,4 @@ function machineDrum(name) {
 exports.machineBell = machineBell;
 exports.machineDrum = machineDrum;
 exports.machineTone = machineTone;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/machine-audio-32-B7YjNI9N.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/machine-audio-32-B7YjNI9N.cjs.map

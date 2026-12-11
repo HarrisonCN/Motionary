@@ -144,4 +144,4 @@ function defineHourglass(tag = 'usa-hourglass') {
 }
 
 export { defineHourglass };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/hourglass.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/hourglass.js.map

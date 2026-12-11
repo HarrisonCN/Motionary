@@ -184,4 +184,4 @@ function defineTideProgress(tag = 'usa-tide-progress') {
 }
 
 export { defineTideProgress };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/tide-progress.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/tide-progress.js.map

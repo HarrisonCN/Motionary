@@ -15,4 +15,4 @@ function registerSortShuffle() {
 exports.effect = effect;
 exports.register = registerSortShuffle;
 exports.registerSortShuffle = registerSortShuffle;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/sort-shuffle.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/sort-shuffle.cjs.map

@@ -5,4 +5,4 @@ var widgets_codeShake = require('../chunks/code-shake-CmlUBFmp.cjs');
 
 
 exports.defineCodeShake = widgets_codeShake.defineCodeShake;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/code-shake.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/code-shake.cjs.map

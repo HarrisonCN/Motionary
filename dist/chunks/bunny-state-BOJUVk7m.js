@@ -70,4 +70,4 @@ function defineBunnyState(tag = 'usa-bunny-state') {
 }
 
 export { BUNNY_STATES as B, bunnyState as b, defineBunnyState as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/bunny-state-BOJUVk7m.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/bunny-state-BOJUVk7m.js.map

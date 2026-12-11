@@ -256,4 +256,4 @@ function defineVendingMachine(tag = 'usa-vending-machine') {
 }
 
 exports.defineVendingMachine = defineVendingMachine;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/vending-machine.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/vending-machine.cjs.map

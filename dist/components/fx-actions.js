@@ -903,4 +903,4 @@ function registerActionsPack() {
 }
 
 export { ACTIONS_FX, ACTIONS_GROUPS, ACTIONS_TECH, clampNum, holdProgress, pressPoint, recoilVector, registerActionsPack, rubberBand, shuffleOrder, springBack, starPoints, tiltFor };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/fx-actions.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/fx-actions.js.map

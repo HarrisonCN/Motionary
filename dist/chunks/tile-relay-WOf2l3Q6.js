@@ -56,4 +56,4 @@ function defineTileRelay(tag = 'usa-tile-relay') {
 }
 
 export { defineTileRelay as d, relayOrder as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/tile-relay-WOf2l3Q6.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/tile-relay-WOf2l3Q6.js.map

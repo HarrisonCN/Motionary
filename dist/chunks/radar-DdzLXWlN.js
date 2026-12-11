@@ -90,4 +90,4 @@ function defineRadar(tag = 'usa-radar') {
 }
 
 export { defineRadar as d, parseTargets as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/radar-DdzLXWlN.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/radar-DdzLXWlN.js.map

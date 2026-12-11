@@ -15,4 +15,4 @@ function registerZipClose() {
 exports.effect = effect;
 exports.register = registerZipClose;
 exports.registerZipClose = registerZipClose;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/effects/zip-close.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/zip-close.cjs.map

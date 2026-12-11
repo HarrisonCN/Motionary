@@ -449,4 +449,4 @@ function setMotionEra(era, root, prefix = '--usa') {
 }
 
 export { MOTION_ERA_ATTR, MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, applyMotionTokens, exportDesignTokens, getMotionTokens, importDesignTokens, importMotionTokens, mergeMotionTokens, motionEra, motionEraTokens, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, parseDuration, parseEasing, parseMotionEra, resolveDurationToken, resolveEasingToken, resolveTokenAliases, setMotionEra, validateDesignTokens };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/components/tokens.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/tokens.js.map

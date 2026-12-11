@@ -172,4 +172,4 @@ function defineIridescentSurface(tag = 'usa-iridescent-surface') {
 }
 
 export { defineIridescentSurface };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/iridescent-surface.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/iridescent-surface.js.map

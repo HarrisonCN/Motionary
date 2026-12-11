@@ -140,4 +140,4 @@ function defineCubeGallery(tag = 'usa-cube-gallery') {
 }
 
 exports.defineCubeGallery = defineCubeGallery;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/cube-gallery.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/cube-gallery.cjs.map

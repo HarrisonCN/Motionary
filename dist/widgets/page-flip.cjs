@@ -5,4 +5,4 @@ var widgets_pageFlip = require('../chunks/page-flip-DKItifRV.cjs');
 
 
 exports.definePageFlip = widgets_pageFlip.definePageFlip;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/page-flip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/page-flip.cjs.map

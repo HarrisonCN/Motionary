@@ -52,4 +52,4 @@ function defineFestivalBanner(tag = 'usa-festival-banner') {
 }
 
 export { FESTIVAL_THEMES as F, defineFestivalBanner as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/chunks/festival-banner-DsJnJgI2.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/festival-banner-DsJnJgI2.js.map

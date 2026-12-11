@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-DnPNg0In.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-B0KDPinM.cjs');
 
 let uid = 0;
 function defineLavaLamp(tag = 'usa-lava-lamp') {
@@ -150,4 +150,4 @@ function defineLavaLamp(tag = 'usa-lava-lamp') {
 }
 
 exports.defineLavaLamp = defineLavaLamp;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.34.0/dist/widgets/lava-lamp.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/lava-lamp.cjs.map
