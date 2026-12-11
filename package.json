@@ -1,7 +1,7 @@
 {
   "name": "motionary",
   "version": "17.33.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 541 animated Web Components (91 core, 450 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 550 animated Web Components (91 core, 459 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3308,6 +3308,96 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/line-loop": {
+      "import": {
+        "types": "./dist/widgets/line-loop.d.ts",
+        "default": "./dist/widgets/line-loop.js"
+      },
+      "require": {
+        "types": "./dist/widgets/line-loop.d.cts",
+        "default": "./dist/widgets/line-loop.cjs"
+      }
+    },
+    "./widgets/light-loader": {
+      "import": {
+        "types": "./dist/widgets/light-loader.d.ts",
+        "default": "./dist/widgets/light-loader.js"
+      },
+      "require": {
+        "types": "./dist/widgets/light-loader.d.cts",
+        "default": "./dist/widgets/light-loader.cjs"
+      }
+    },
+    "./widgets/pixel-status": {
+      "import": {
+        "types": "./dist/widgets/pixel-status.d.ts",
+        "default": "./dist/widgets/pixel-status.js"
+      },
+      "require": {
+        "types": "./dist/widgets/pixel-status.d.cts",
+        "default": "./dist/widgets/pixel-status.cjs"
+      }
+    },
+    "./widgets/agent-run": {
+      "import": {
+        "types": "./dist/widgets/agent-run.d.ts",
+        "default": "./dist/widgets/agent-run.js"
+      },
+      "require": {
+        "types": "./dist/widgets/agent-run.d.cts",
+        "default": "./dist/widgets/agent-run.cjs"
+      }
+    },
+    "./widgets/dot-matrix-gen": {
+      "import": {
+        "types": "./dist/widgets/dot-matrix-gen.d.ts",
+        "default": "./dist/widgets/dot-matrix-gen.js"
+      },
+      "require": {
+        "types": "./dist/widgets/dot-matrix-gen.d.cts",
+        "default": "./dist/widgets/dot-matrix-gen.cjs"
+      }
+    },
+    "./widgets/agent-desk": {
+      "import": {
+        "types": "./dist/widgets/agent-desk.d.ts",
+        "default": "./dist/widgets/agent-desk.js"
+      },
+      "require": {
+        "types": "./dist/widgets/agent-desk.d.cts",
+        "default": "./dist/widgets/agent-desk.cjs"
+      }
+    },
+    "./widgets/moment-tile": {
+      "import": {
+        "types": "./dist/widgets/moment-tile.d.ts",
+        "default": "./dist/widgets/moment-tile.js"
+      },
+      "require": {
+        "types": "./dist/widgets/moment-tile.d.cts",
+        "default": "./dist/widgets/moment-tile.cjs"
+      }
+    },
+    "./widgets/moment-grid": {
+      "import": {
+        "types": "./dist/widgets/moment-grid.d.ts",
+        "default": "./dist/widgets/moment-grid.js"
+      },
+      "require": {
+        "types": "./dist/widgets/moment-grid.d.cts",
+        "default": "./dist/widgets/moment-grid.cjs"
+      }
+    },
+    "./widgets/light-study": {
+      "import": {
+        "types": "./dist/widgets/light-study.d.ts",
+        "default": "./dist/widgets/light-study.js"
+      },
+      "require": {
+        "types": "./dist/widgets/light-study.d.cts",
+        "default": "./dist/widgets/light-study.cjs"
       }
     },
     "./widgets/celebrate": {

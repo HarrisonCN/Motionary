@@ -5,8 +5,9 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var benchKit31 = require('../chunks/bench-kit-31-DAB5m6G6.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 const TUNE = 'x.......x.......\n..x.......x.....\n....x.......x...\n......x.......x.\n...x...x...x...x\nx...x...x...x...';
 function defineMusicBox(tag = 'usa-music-box') {
@@ -57,7 +58,7 @@ function defineMusicBox(tag = 'usa-music-box') {
             const names = midis.map(benchKit31.noteName);
             const steps = Math.min(32, Math.max(4, Math.round(this.num('steps', 16))));
             const tempo = this.num('tempo', 100);
-            let pins = machineKit32.pinsDecode(this.str('pins', TUNE), midis.length, steps);
+            let pins = machineKit32$1.pinsDecode(this.str('pins', TUNE), midis.length, steps);
             let step = 0;
             let playing = false;
             let timer = 0;
@@ -127,7 +128,7 @@ function defineMusicBox(tag = 'usa-music-box') {
             };
             draw();
             const ring = (announce) => {
-                const rows = machineKit32.pinsAt(pins, step);
+                const rows = machineKit32$1.pinsAt(pins, step);
                 rows.forEach((r) => {
                     if (sound)
                         machineAudio32.machineBell(benchKit31.noteFreq(midis[r]));
@@ -162,7 +163,7 @@ function defineMusicBox(tag = 'usa-music-box') {
                         return;
                     move(1, false);
                     loop();
-                }, machineKit32.stepMs(tempo));
+                }, machineKit32$1.stepMs(tempo));
             };
             const play = () => {
                 if (disabled || playing)
@@ -192,13 +193,13 @@ function defineMusicBox(tag = 'usa-music-box') {
                 microKit16.tick(this, 5);
                 if (pins[r][c] && sound)
                     machineAudio32.machineBell(benchKit31.noteFreq(midis[r]));
-                this.emit('change', { pins: machineKit32.pinsEncode(pins) });
+                this.emit('change', { pins: machineKit32$1.pinsEncode(pins) });
             };
             const setPins = (t) => {
-                pins = machineKit32.pinsDecode(t, midis.length, steps);
+                pins = machineKit32$1.pinsDecode(t, midis.length, steps);
                 draw();
             };
-            this._api = { step: () => step, playing: () => playing, pins: () => machineKit32.pinsEncode(pins), setPins, play, stop, turn: (n) => !disabled && move(n), toggle };
+            this._api = { step: () => step, playing: () => playing, pins: () => machineKit32$1.pinsEncode(pins), setPins, play, stop, turn: (n) => !disabled && move(n), toggle };
             this.listen(drum, 'click', (e) => {
                 const b = e.target.closest('button');
                 if (b?.dataset.r)

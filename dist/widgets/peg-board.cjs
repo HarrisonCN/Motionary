@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 const COLORS = '#e4572e #f3a712 #29bf12 #2f6fde #9b5de5 #1f2125';
 const NAMES = { '#e4572e': 'red', '#f3a712': 'yellow', '#29bf12': 'green', '#2f6fde': 'blue', '#9b5de5': 'purple', '#1f2125': 'black' };
@@ -46,7 +47,7 @@ function definePegBoard(tag = 'usa-peg-board') {
             if (!colors.length)
                 colors.push('#2f6fde');
             const named = (c) => NAMES[colors[c - 1]?.toLowerCase()] ?? `colour ${c}`;
-            let grid = machineKit32.pegDecode(this.str('value', ''), cols, rows, colors.length);
+            let grid = machineKit32$1.pegDecode(this.str('value', ''), cols, rows, colors.length);
             let color = 1;
             let focus = 0;
             const root = moments.make('div', 'usa-machine usa-peg');
@@ -120,7 +121,7 @@ function definePegBoard(tag = 'usa-peg-board') {
             draw();
             const changed = () => {
                 count.textContent = `${filled()} pegs`;
-                this.emit('change', { value: machineKit32.pegEncode(grid, cols), filled: filled() });
+                this.emit('change', { value: machineKit32$1.pegEncode(grid, cols), filled: filled() });
             };
             const setHole = (i, v) => {
                 if (grid[i] === v)
@@ -144,10 +145,10 @@ function definePegBoard(tag = 'usa-peg-board') {
                 changed();
             };
             const set = (t) => {
-                grid = machineKit32.pegDecode(t, cols, rows, colors.length);
+                grid = machineKit32$1.pegDecode(t, cols, rows, colors.length);
                 draw();
             };
-            this._api = { value: () => machineKit32.pegEncode(grid, cols), set, filled, color: () => color, pick, clear };
+            this._api = { value: () => machineKit32$1.pegEncode(grid, cols), set, filled, color: () => color, pick, clear };
             // a stroke: paint (or erase, when it starts on a peg of the picked colour) every hole the pointer crosses
             let stroke = null;
             const holeAt = (x, y) => {
@@ -178,7 +179,7 @@ function definePegBoard(tag = 'usa-peg-board') {
                 const i = holeAt(e.clientX, e.clientY);
                 if (i < 0 || i === stroke.last)
                     return;
-                for (const h of machineKit32.pegLine(stroke.last, i, cols))
+                for (const h of machineKit32$1.pegLine(stroke.last, i, cols))
                     if (setHole(h, stroke.mode))
                         stroke.changed = true;
                 stroke.last = i;

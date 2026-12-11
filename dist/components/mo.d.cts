@@ -31,6 +31,20 @@ interface LegacyAttributes {
         item?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-agent-desk': {
+        paused?: string | boolean | number;
+        sound?: string | boolean | number;
+        speed?: string | boolean | number;
+        tasks?: string | boolean | number;
+    };
+    'usa-agent-run': {
+        autoplay?: string | boolean | number;
+        'done-label'?: string | boolean | number;
+        loop?: string | boolean | number;
+        prompt?: string | boolean | number;
+        speed?: string | boolean | number;
+        stages?: string | boolean | number;
+    };
     'usa-ai-stream': {
         'copied-label'?: string | boolean | number;
         'copy-label'?: string | boolean | number;
@@ -767,6 +781,16 @@ interface LegacyAttributes {
         thickness?: string | boolean | number;
         unit?: string | boolean | number;
         values?: string | boolean | number;
+    };
+    'usa-dot-matrix-gen': {
+        autoplay?: string | boolean | number;
+        'done-label'?: string | boolean | number;
+        dot?: string | boolean | number;
+        duration?: string | boolean | number;
+        'idle-label'?: string | boolean | number;
+        loop?: string | boolean | number;
+        scene?: string | boolean | number;
+        stages?: string | boolean | number;
     };
     'usa-dot-network': {
         color?: string | boolean | number;
@@ -1794,6 +1818,19 @@ interface LegacyAttributes {
         direction?: string | boolean | number;
         stagger?: string | boolean | number;
     };
+    'usa-light-loader': {
+        bare?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        size?: string | boolean | number;
+        speed?: string | boolean | number;
+        tint?: string | boolean | number;
+    };
+    'usa-light-study': {
+        caption?: string | boolean | number;
+        name?: string | boolean | number;
+        text?: string | boolean | number;
+    };
     'usa-lightbox': {
         label?: string | boolean | number;
         loop?: string | boolean | number;
@@ -1817,6 +1854,14 @@ interface LegacyAttributes {
         smooth?: string | boolean | number;
         unit?: string | boolean | number;
         values?: string | boolean | number;
+    };
+    'usa-line-loop': {
+        bare?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        paused?: string | boolean | number;
+        size?: string | boolean | number;
+        speed?: string | boolean | number;
     };
     'usa-liquid': {};
     'usa-liquid-glass': {
@@ -2131,6 +2176,20 @@ interface LegacyAttributes {
         effect?: string | boolean | number;
         label?: string | boolean | number;
         persistent?: string | boolean | number;
+    };
+    'usa-moment-grid': {
+        columns?: string | boolean | number;
+        haptics?: string | boolean | number;
+        set?: string | boolean | number;
+    };
+    'usa-moment-tile': {
+        bare?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        name?: string | boolean | number;
+        pressed?: string | boolean | number;
+        size?: string | boolean | number;
+        theme?: string | boolean | number;
     };
     'usa-morph': {
         duration?: string | boolean | number;
@@ -2482,6 +2541,12 @@ interface LegacyAttributes {
         max?: string | boolean | number;
         min?: string | boolean | number;
         preset?: string | boolean | number;
+    };
+    'usa-pixel-status': {
+        bare?: string | boolean | number;
+        label?: string | boolean | number;
+        pixel?: string | boolean | number;
+        state?: string | boolean | number;
     };
     'usa-pixel-transition': {
         color?: string | boolean | number;

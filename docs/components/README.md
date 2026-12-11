@@ -1,4 +1,4 @@
-# Motionary components (541)
+# Motionary components (550)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -7,6 +7,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-abacus>`](usa-abacus.md) — Abacus
 - [`<mo-activity-wall>`](usa-activity-wall.md) — Live activity wall
 - [`<mo-add-to-cart>`](usa-add-to-cart.md) — Add to cart (fly-to-cart)
+- [`<mo-agent-desk>`](usa-agent-desk.md) — Agent Desk
+- [`<mo-agent-run>`](usa-agent-run.md) — Agent Run
 - [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
 - [`<mo-align-switch>`](usa-align-switch.md) — Align switch
 - [`<mo-announcement-bar>`](usa-announcement-bar.md) — Announcement bar
@@ -65,6 +67,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-dip-switch>`](usa-dip-switch.md) — DIP switch
 - [`<mo-dock>`](usa-dock.md) — macOS-style dock
 - [`<mo-domino-row>`](usa-domino-row.md) — Domino row
+- [`<mo-dot-matrix-gen>`](usa-dot-matrix-gen.md) — Dot Matrix Generate
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
 - [`<mo-download-menu>`](usa-download-menu.md) — Download menu
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
@@ -151,6 +154,9 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-label-maker>`](usa-label-maker.md) — Label maker
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
+- [`<mo-light-loader>`](usa-light-loader.md) — Light Loader
+- [`<mo-light-study>`](usa-light-study.md) — Light Study
+- [`<mo-line-loop>`](usa-line-loop.md) — Line Loop
 - [`<mo-liquid-lens>`](usa-liquid-lens.md) — Liquid lens
 - [`<mo-liquid-nav>`](usa-liquid-nav.md) — Liquid nav
 - [`<mo-location-card>`](usa-location-card.md) — Location card
@@ -174,6 +180,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-micro-stepper>`](usa-micro-stepper.md) — Micro stepper
 - [`<mo-micro-switch>`](usa-micro-switch.md) — Micro switch
 - [`<mo-mochi-jump>`](usa-mochi-jump.md) — Mochi jump
+- [`<mo-moment-grid>`](usa-moment-grid.md) — Moment Grid
+- [`<mo-moment-tile>`](usa-moment-tile.md) — Moment Tile
 - [`<mo-motion>`](usa-motion.md) — Motion DSL
 - [`<mo-motion-inspector>`](usa-motion-inspector.md) — Motion inspector
 - [`<mo-motion-prefs>`](usa-motion-prefs.md) — Motion preference panel
@@ -211,6 +219,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
 - [`<mo-piano-keys>`](usa-piano-keys.md) — Piano keys
 - [`<mo-pinch-stage>`](usa-pinch-stage.md) — Pinch stage
+- [`<mo-pixel-status>`](usa-pixel-status.md) — Pixel Status
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
 - [`<mo-plugin-store>`](usa-plugin-store.md) — Plugin marketplace

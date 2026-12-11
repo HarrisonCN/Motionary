@@ -3254,6 +3254,48 @@
       "usa:show": [
         "{id}"
       ]
+    },
+    "usa-agent-desk": {
+      "usa:done": [
+        "{seconds, task}"
+      ],
+      "usa:stage": [
+        "{index, name, task}"
+      ]
+    },
+    "usa-agent-run": {
+      "usa:done": [
+        "{seconds}"
+      ],
+      "usa:stage": [
+        "{index, name}"
+      ]
+    },
+    "usa-dot-matrix-gen": {
+      "usa:done": [
+        "{scene, seconds}"
+      ],
+      "usa:stage": [
+        "{index, name}"
+      ]
+    },
+    "usa-light-study": {
+      "usa:change": [
+        "{tool}"
+      ]
+    },
+    "usa-moment-tile": {
+      "usa:change": [
+        "{count, name, pressed}"
+      ],
+      "usa:press": [
+        "{name}"
+      ]
+    },
+    "usa-pixel-status": {
+      "usa:change": [
+        "{state}"
+      ]
     }
   }
 }

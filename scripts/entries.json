@@ -1587,6 +1587,125 @@
  },
  {
   "kind": "widget",
+  "name": "line-loop",
+  "entry": "motionary/widgets/line-loop",
+  "src": "src/entries/widgets/line-loop.ts",
+  "tag": "usa-line-loop",
+  "define": "defineLineLoop",
+  "types": [
+   "UsaLineLoopElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/line-loop"
+ },
+ {
+  "kind": "widget",
+  "name": "light-loader",
+  "entry": "motionary/widgets/light-loader",
+  "src": "src/entries/widgets/light-loader.ts",
+  "tag": "usa-light-loader",
+  "define": "defineLightLoader",
+  "types": [
+   "UsaLightLoaderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/light-loader"
+ },
+ {
+  "kind": "widget",
+  "name": "pixel-status",
+  "entry": "motionary/widgets/pixel-status",
+  "src": "src/entries/widgets/pixel-status.ts",
+  "tag": "usa-pixel-status",
+  "define": "definePixelStatus",
+  "types": [
+   "UsaPixelStatusElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pixel-status"
+ },
+ {
+  "kind": "widget",
+  "name": "agent-run",
+  "entry": "motionary/widgets/agent-run",
+  "src": "src/entries/widgets/agent-run.ts",
+  "tag": "usa-agent-run",
+  "define": "defineAgentRun",
+  "types": [
+   "UsaAgentRunElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/agent-run"
+ },
+ {
+  "kind": "widget",
+  "name": "dot-matrix-gen",
+  "entry": "motionary/widgets/dot-matrix-gen",
+  "src": "src/entries/widgets/dot-matrix-gen.ts",
+  "tag": "usa-dot-matrix-gen",
+  "define": "defineDotMatrixGen",
+  "types": [
+   "UsaDotMatrixGenElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/dot-matrix-gen"
+ },
+ {
+  "kind": "widget",
+  "name": "agent-desk",
+  "entry": "motionary/widgets/agent-desk",
+  "src": "src/entries/widgets/agent-desk.ts",
+  "tag": "usa-agent-desk",
+  "define": "defineAgentDesk",
+  "types": [
+   "UsaAgentDeskElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/agent-desk"
+ },
+ {
+  "kind": "widget",
+  "name": "moment-tile",
+  "entry": "motionary/widgets/moment-tile",
+  "src": "src/entries/widgets/moment-tile.ts",
+  "tag": "usa-moment-tile",
+  "define": "defineMomentTile",
+  "types": [
+   "UsaMomentTileElement",
+   "UsaMomentGridElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/moment-tile"
+ },
+ {
+  "kind": "widget",
+  "name": "moment-grid",
+  "entry": "motionary/widgets/moment-grid",
+  "src": "src/entries/widgets/moment-grid.ts",
+  "tag": "usa-moment-grid",
+  "define": "defineMomentGrid",
+  "types": [
+   "UsaMomentTileElement",
+   "UsaMomentGridElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/moment-tile"
+ },
+ {
+  "kind": "widget",
+  "name": "light-study",
+  "entry": "motionary/widgets/light-study",
+  "src": "src/entries/widgets/light-study.ts",
+  "tag": "usa-light-study",
+  "define": "defineLightStudy",
+  "types": [
+   "UsaLightStudyElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/light-study"
+ },
+ {
+  "kind": "widget",
   "name": "celebrate",
   "entry": "motionary/widgets/celebrate",
   "src": "src/entries/widgets/celebrate.ts",

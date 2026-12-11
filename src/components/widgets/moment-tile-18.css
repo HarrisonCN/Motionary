@@ -1,0 +1,27 @@
+/* <mo-moment-tile> and <mo-moment-grid>: the two "36 interactions" walls. */
+:is(usa-moment-tile, mo-moment-tile) {display:inline-block; vertical-align:top}
+:is(usa-moment-grid, mo-moment-grid) {display:block}
+.usa-mt {--mt-ink:#18171a; --mt-accent:var(--usa-moment-accent, #ff6a3d); --mt-dim:rgba(24,23,26,.28); --mt-size:120px;
+  box-sizing:border-box; position:relative; display:grid; justify-items:center; align-content:center; gap:8px; width:var(--mt-size); aspect-ratio:1;
+  padding:12px 8px 10px; border:0; border-radius:20px; cursor:pointer; color:var(--mt-ink); font:500 11.5px/1.2 Inter,'SF Pro Text',system-ui,sans-serif;
+  background:var(--usa-moment-light-bg, #f6f5f2); box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); transition:transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .3s;
+  -webkit-tap-highlight-color:transparent}
+.usa-mt[data-theme="dark"] {--mt-ink:#f3f0ea; --mt-dim:rgba(243,240,234,.25); background:var(--usa-moment-dark-bg, #0e0d10);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.usa-mt[data-theme="dark"] canvas {filter:drop-shadow(0 0 4px color-mix(in srgb, var(--mt-accent) 55%, transparent))}
+.usa-mt:hover {box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--mt-accent) 35%, transparent)}
+.usa-mt:active {transform:scale(.96)}
+.usa-mt:focus-visible {outline:2px solid var(--mt-accent); outline-offset:3px}
+.usa-mt canvas {width:52%; aspect-ratio:1; display:block}
+.usa-mt-cap {opacity:.6; white-space:nowrap}
+.usa-mt[data-bare] {background:none; box-shadow:none}
+.usa-mg {--mg-cols:6; position:relative; display:grid; grid-template-columns:repeat(var(--mg-cols), minmax(0,1fr)); gap:10px; padding:14px; border-radius:28px;
+  background:var(--usa-moment-light-bg, #ecebe7); overflow:hidden}
+.usa-mg[data-theme="dark"] {background:#060507}
+.usa-mg::before {content:''; position:absolute; width:46%; aspect-ratio:1; left:var(--mx, 50%); top:var(--my, 50%); translate:-50% -50%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--usa-moment-accent, #ff6a3d) 26%, transparent), transparent); filter:blur(10px); z-index:0; transition:left .9s, top .9s}
+.usa-mg[data-theme="light"]::before {background:radial-gradient(closest-side, rgba(255,255,255,.95), transparent)}
+.usa-mg > * {position:relative; z-index:1}
+.usa-mg .usa-mt {width:100%; --mt-size:auto}
+@media (max-width:640px) {.usa-mg {--mg-cols:3}}
+@media (prefers-reduced-motion: reduce) {.usa-mt {transition:none} .usa-mg::before {transition:none}}
