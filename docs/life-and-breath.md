@@ -67,20 +67,23 @@ b.configure({ rest: false });          // keep breathing while idle (tests, kios
 - The maths is pure and exported for tests and workers: `breathCurve`, `breathPhase`, `restLevel`, `alignDelay`,
   `organicJitter`, `breathScale`.
 
-## Previewing 18.0 in 17.33
+## The 18 era is the default since 18.0
+
+A page without `data-mo-era` gets the 18 tokens, the 18 variance in `staggerChildren()`, the eight loaders on the page
+breath and the 18 press on `<usa-button>`. Keep the 17 feel on a page with
 
 ```html
-<html data-mo-era="18">
+<html data-mo-era="17">
 ```
 
-or `setMotionEra('18')` from `motionary/components/tokens` (applies the 18 tokens and sets the attribute; returns an
-undo function). With the attribute, `staggerChildren()` already uses its 18 variance. The rest (loaders following the
-breath, press anticipation, one element breathing) lands in 18.0 and later 18.x, one component family at a time.
+or `setMotionEra('17')` from `motionary/components/tokens` (applies the 17 tokens and sets the attribute; returns an
+undo function). In 17.33 to 17.34, `data-mo-era="18"` previewed all this. Press anticipation for the other component
+families lands in 18.x, one family at a time.
 
 ## Plan
 
 | Version | What |
 |---|---|
 | 17.33 | Opt-in: `motionary/runtime/breath`, the 18 tokens, `data-mo-era` / `setMotionEra()`, `staggerChildren({ variance })`, `doctor --v18`, `migrate --to 18`, these docs. No default changes. |
-| 18.0 | The defaults change ([deprecations-v18.md](./deprecations-v18.md)); `data-mo-era="17"` keeps the 17 feel. Nothing is removed. |
+| 18.0 | The defaults change ([deprecations-v18.md](./deprecations-v18.md)): the 18 tokens, the stagger variance, loaders on the page breath, the 18 press on `<usa-button>`; `data-mo-era="17"` keeps the 17 feel. Nothing is removed. |
 | 18.1+ | Rest states per component family. |

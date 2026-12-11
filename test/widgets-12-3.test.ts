@@ -26,7 +26,7 @@ describe('12.3 Figma plugin', () => {
   it('tokens: defaults, Figma variables override and extend, CSS', () => {
     const x = load();
     const d = x.variablesToTokens([]);
-    expect(d.motion.duration.normal.$value).toBe('300ms');
+    expect(d.motion.duration.normal.$value).toBe('360ms');
     const t = x.variablesToTokens([{ name: 'motion/duration/fast', value: 120 }, { name: 'Motion / Easing / Brand', value: 'cubic-bezier(0.1, 0.2, 0.3, 1)' }, { name: 'color/primary', value: '#fff' }]);
     expect(t.motion.duration.fast.$value).toBe('120ms');
     expect(t.motion.easing.brand).toEqual({ $type: 'cubicBezier', $value: [0.1, 0.2, 0.3, 1] });
@@ -34,7 +34,7 @@ describe('12.3 Figma plugin', () => {
     const css = x.tokensToCss(t);
     expect(css).toContain('--usa-duration-fast: 120ms;');
     expect(css).toContain('--usa-easing-brand: cubic-bezier(0.1, 0.2, 0.3, 1);');
-    expect(css).toContain('--usa-duration-normal: 300ms;');
+    expect(css).toContain('--usa-duration-normal: 360ms;');
   });
   it('layers → elements → a runnable page with prerequisites first', () => {
     const x = load();

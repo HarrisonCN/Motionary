@@ -410,10 +410,10 @@ export function runMigrateTo17(rest) {
 // ---------------------------------------------------------------- 17.33: v18 preparation ("Life & breath")
 const V18_DOC = 'docs/deprecations-v18.md';
 const dep18 = (id, what, fix, found) => ({ id, changesIn: '18.0', what, fix, found, doc: `${V18_DOC}#${id}` });
-/** What 18.0 changes (announced in 17.33). Nothing is removed: every change has a switch that keeps the 17 behaviour. `found`: 'doctor' when `doctor --v18` lists uses, 'manual' when only a look at the page shows it. */
+/** What 18.0 changes (announced in 17.33, the defaults since 18.0). Nothing is removed: every change has a switch that keeps the 17 behaviour. `found`: 'doctor' when `doctor --v18` lists uses, 'manual' when only a look at the page shows it. */
 export const DEPRECATIONS_V18 = [
-  dep18('motion-tokens', 'the default motion tokens: durations a little longer (fast 180, normal 360, slow 720, slower 1100, slowest 2200), easing.standard becomes the exhale curve, emphasis uses spring.alive instead of spring.bouncy; new duration.breath, easing.inhale / exhale, spring.alive', "keep the 17 values: <html data-mo-era=\"17\"> with setMotionEra('17'), or applyMotionTokens(MOTION_TOKENS_17) / motionTokenSetForEra('17'); preview 18 now with setMotionEra('18')", 'doctor'),
-  dep18('idle-sync', 'the built-in idle loops (the eight loaders: sweep-lines, triple-pulse, breath-orb, quarter-ring, six-dot-orbit, infinity-loop, three-dot-bounce, center-bars) follow the one page breath instead of their own lap when no duration is set', 'set duration="…" on the element to keep its own lap, or breath.configure({ sync: false }) for the page', 'doctor'),
+  dep18('motion-tokens', 'the default motion tokens: durations a little longer (fast 180, normal 360, slow 720, slower 1100, slowest 2200), easing.standard becomes the exhale curve, emphasis uses spring.alive instead of spring.bouncy; new duration.breath, easing.inhale / exhale, spring.alive', "keep the 17 values: <html data-mo-era=\"17\"> with setMotionEra('17'), or applyMotionTokens(MOTION_TOKENS_17) / motionTokenSetForEra('17'); on 17.33 to 17.34 preview 18 with setMotionEra('18')", 'doctor'),
+  dep18('idle-sync', 'the built-in idle loops (the eight loaders: sweep-lines, triple-pulse, breath-orb, quarter-ring, six-dot-orbit, infinity-loop, three-dot-bounce, center-bars) follow the one page breath instead of their own lap when no duration is set', 'set duration="…" on the element to keep its own lap, breath.configure({ sync: false }) for the page, or <html data-mo-era="17">', 'doctor'),
   dep18('rest-sleep', 'idle loops breathe shallower after 45 s without input and stop after 3 minutes (and at once in a hidden tab); any pointer, key, wheel or touch input wakes them', "breath.configure({ rest: false }) keeps them going; tests and screenshots that wait on a loader should send an input first or use rest: false", 'manual'),
   dep18('stagger-variance', 'staggerChildren() varies each gap by up to ±12 % and each duration by up to ±6 % (deterministic, order unchanged)', 'pass variance: 0 to keep the exact stagger', 'doctor'),
   dep18('press-feel', 'pressable components anticipate the press (a short sink before the release) and settle on spring.alive', 'pin <html data-mo-era="17"> for the 17 press', 'manual'),
@@ -603,10 +603,10 @@ export function main(argv, env = {}) {
   if ((cmd === 'doctor' || cmd === 'check') && rest.includes('--v18')) {
     const found = doctorV18(rest.filter((a) => !a.startsWith('--')));
     if (rest.includes('--json')) console.log(JSON.stringify({ v18: found }, null, 2));
-    else if (!found.length) console.log('motionary doctor --v18: nothing that 18.0 changes was found in code ✓ (rest-sleep, press-feel and one-breathes show only on the page: preview with <html data-mo-era="18">)');
+    else if (!found.length) console.log('motionary doctor --v18: nothing that 18.0 changes was found in code ✓ (rest-sleep, press-feel and one-breathes show only on the page; on 17.33 to 17.34 preview them with <html data-mo-era="18">)');
     else {
       for (const x of found) console.log(`${x.file}:${x.line}  ${x.id}  ${x.text}\n    → ${x.fix}`);
-      console.log(`\n${found.length} use(s) of what 18.0 changes (${V18_DOC}). Nothing is removed: preview with <html data-mo-era="18">, or keep the 17 feel with npx motionary migrate --to 18 (dry run) then --write`);
+      console.log(`\n${found.length} use(s) of what 18.0 changes (${V18_DOC}). Nothing is removed: 18.0 makes the 18 feel the default (preview it on 17.33 to 17.34 with <html data-mo-era="18">), or keep the 17 feel with npx motionary migrate --to 18 (dry run) then --write`);
     }
     return found.length ? 1 : 0;
   }

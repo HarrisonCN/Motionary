@@ -7,23 +7,27 @@
       },
       "fast": {
         "$type": "duration",
-        "$value": "150ms"
+        "$value": "180ms"
       },
       "normal": {
         "$type": "duration",
-        "$value": "300ms"
+        "$value": "360ms"
       },
       "slow": {
         "$type": "duration",
-        "$value": "600ms"
+        "$value": "720ms"
       },
       "slower": {
         "$type": "duration",
-        "$value": "900ms"
+        "$value": "1100ms"
       },
       "slowest": {
         "$type": "duration",
-        "$value": "1400ms"
+        "$value": "2200ms"
+      },
+      "breath": {
+        "$type": "duration",
+        "$value": "5500ms"
       }
     },
     "easing": {
@@ -34,9 +38,9 @@
       "standard": {
         "$type": "cubicBezier",
         "$value": [
+          0.3,
           0.2,
-          0,
-          0,
+          0.1,
           1
         ]
       },
@@ -84,6 +88,24 @@
           0.265,
           1.55
         ]
+      },
+      "inhale": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "exhale": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0.2,
+          0.1,
+          1
+        ]
       }
     },
     "spring": {
@@ -124,6 +146,14 @@
         "$value": {
           "stiffness": 500,
           "damping": 40,
+          "mass": 1
+        }
+      },
+      "alive": {
+        "$type": "spring",
+        "$value": {
+          "stiffness": 140,
+          "damping": 18,
           "mass": 1
         }
       }

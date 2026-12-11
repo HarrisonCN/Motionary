@@ -2,7 +2,8 @@
  * 18.0 preview ("Life & breath", docs/life-and-breath.md): liquid glass that breathes at rest.
  *
  * Not part of the original kit (bilalgursen/liquid-glass): a Motionary addition, off unless the page asks for it, so
- * a page without `data-mo-era="18"` and without a `breath="page"` glass looks exactly like the original.
+ * a page without an explicit `<html data-mo-era="18">` and without a `breath="page"` glass looks exactly like the
+ * original. 18.0 makes the 18 era the default, but the glass keeps to the original until a page names the era.
  *
  * - **one at a time (rule 3):** of all the glass on a page, one host breathes: the one the page breath names with
  *   `focus(el)`, else the first with `breath="page"`, else (only in the 18 era) the first glass card. `breath="off"`
@@ -17,7 +18,7 @@
  * the WebGL glass is not redrawn for it. Components may only import the core, so the breath maths is copied here.
  */
 import { registry } from '../../../runtime/registry';
-import { motionEra } from '../../core/era';
+import { motionEra, MOTION_ERA_ATTR } from '../../core/era';
 import { prefersReducedMotion } from '../../base';
 
 /** The page breath's defaults (motionary/runtime/breath BREATH_DEFAULTS). */
@@ -150,7 +151,9 @@ function refresh() {
     surface: BREATH_SURFACES.includes(el.localName),
   }));
   const depth = glassBreathDepth(html.getAttribute('data-mo-breath'));
-  const pick = pickBreather(list, { era: motionEra(html), reduced: prefersReducedMotion(), depth, focused: pageBreath()?.focused ?? null });
+  // the glass breathes only on a page that names the 18 era itself (the default era is not enough: see above)
+  const era = html.getAttribute(MOTION_ERA_ATTR) === '18' ? motionEra(html) : '17';
+  const pick = pickBreather(list, { era, reduced: prefersReducedMotion(), depth, focused: pageBreath()?.focused ?? null });
   setBreather(pick as HTMLElement | null, depth);
 }
 

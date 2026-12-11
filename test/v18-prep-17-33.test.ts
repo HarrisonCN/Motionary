@@ -16,7 +16,7 @@ import { parseMotionEra, motionEra, MOTION_ERA_ATTR, DEFAULT_MOTION_ERA } from '
 import {
   MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, motionEraTokens, setMotionEra, motionToken, getMotionTokens,
 } from '../src/components/tokens/index';
-import { MOTION_TOKENS_2, MOTION_TOKENS_2_18, motionTokenSetForEra, validateMotionTokens, resolveSemantic } from '../src/components/tokens/set';
+import { MOTION_TOKENS_2, MOTION_TOKENS_2_17, MOTION_TOKENS_2_18, motionTokenSetForEra, validateMotionTokens, resolveSemantic } from '../src/components/tokens/set';
 
 const ROOT = join(__dirname, '..');
 const CLI: any = await import(join(ROOT, 'bin/motionary.mjs'));
@@ -105,6 +105,7 @@ describe('17.33 organicDelay (staggerChildren variance)', () => {
     const src = read('src/stagger.ts');
     expect(src).toMatch(/variance\?: number/);
     expect(src).toMatch(/motionEra\(\) === '18' \? 0\.12 : 0/);
+    expect(src).toMatch(/Default 0\.12 since 18\.0/);
     expect(src).toMatch(/organicDelay\(i, stagger, delay, v, seed\)/);
   });
 });
@@ -199,40 +200,56 @@ describe('17.33 motion eras and the 18 tokens', () => {
   afterEach(() => {
     document.documentElement.removeAttribute(MOTION_ERA_ATTR);
   });
-  it('the defaults stay 17 in 17.x; 18 keeps every 17 name and adds breath / inhale / exhale / alive', () => {
-    expect(MOTION_TOKENS_17).toEqual(MOTION_TOKENS);
-    expect(MOTION_TOKENS.duration.normal).toBe(300);
+  it('18.0: the 18 scale is the default; 18 keeps every 17 name and adds breath / inhale / exhale / alive', () => {
+    expect(MOTION_TOKENS).toEqual(MOTION_TOKENS_18);
+    expect(MOTION_TOKENS).not.toBe(MOTION_TOKENS_18);
+    expect(MOTION_TOKENS_17.duration).toEqual({ instant: 0, fast: 150, normal: 300, slow: 600, slower: 900, slowest: 1400 });
+    expect(MOTION_TOKENS_17.easing.standard).toBe('cubic-bezier(0.2, 0, 0, 1)');
     expect(MOTION_TOKENS_18.duration).toMatchObject({ fast: 180, normal: 360, slow: 720, slower: 1100, slowest: 2200, breath: 5500 });
     expect(MOTION_TOKENS_18.easing.standard).toBe(MOTION_TOKENS_18.easing.exhale);
     expect(MOTION_TOKENS_18.spring.alive).toEqual({ stiffness: 140, damping: 18, mass: 1 });
     for (const g of ['duration', 'easing', 'spring'] as const) for (const k of Object.keys(MOTION_TOKENS_17[g])) expect(MOTION_TOKENS_18[g], `${g}.${k}`).toHaveProperty(k);
-    expect(MOTION_TOKENS_2.semantic.emphasis.default.spring).toBe('{spring.bouncy}');
-    expect(MOTION_TOKENS_2_18.semantic.emphasis.default.spring).toBe('{spring.alive}');
+    expect(MOTION_TOKENS_2).toEqual(MOTION_TOKENS_2_18);
+    expect(MOTION_TOKENS_2.semantic.emphasis.default.spring).toBe('{spring.alive}');
+    expect(MOTION_TOKENS_2_17.semantic.emphasis.default.spring).toBe('{spring.bouncy}');
+    expect(MOTION_TOKENS_2_17.duration).toEqual(MOTION_TOKENS_17.duration);
     expect(validateMotionTokens(MOTION_TOKENS_2_18)).toEqual([]);
+    expect(validateMotionTokens(MOTION_TOKENS_2_17)).toEqual([]);
     expect(resolveSemantic(motionTokenSetForEra('18'), 'enter').easing).toBe('cubic-bezier(0.3, 0.2, 0.1, 1)');
-    expect(resolveSemantic(motionTokenSetForEra('17'), 'enter').easing).toBe(MOTION_TOKENS.easing.decelerate);
+    expect(resolveSemantic(motionTokenSetForEra('17'), 'enter').easing).toBe(MOTION_TOKENS_17.easing.decelerate);
     expect(motionEraTokens('18')).not.toBe(MOTION_TOKENS_18);
   });
-  it('parse / read the era; default 17', () => {
-    expect(DEFAULT_MOTION_ERA).toBe('17');
+  it('parse / read the era; default 18 since 18.0', () => {
+    expect(DEFAULT_MOTION_ERA).toBe('18');
     expect(parseMotionEra('18')).toBe('18');
     expect(parseMotionEra(' 17 ')).toBe('17');
-    expect(parseMotionEra('19')).toBe('17');
-    expect(parseMotionEra(undefined)).toBe('17');
-    expect(motionEra()).toBe('17');
-    document.documentElement.setAttribute(MOTION_ERA_ATTR, '18');
+    expect(parseMotionEra('19')).toBe('18');
+    expect(parseMotionEra(undefined)).toBe('18');
     expect(motionEra()).toBe('18');
+    document.documentElement.setAttribute(MOTION_ERA_ATTR, '17');
+    expect(motionEra()).toBe('17');
+  });
+  it('a page pinned to data-mo-era="17" reads the 17 scale without applying anything', () => {
+    expect(motionToken('duration', 'normal')).toBe(360);
+    document.documentElement.setAttribute(MOTION_ERA_ATTR, '17');
+    expect(motionToken('duration', 'normal')).toBe(300);
+    expect(getMotionTokens()).toEqual(MOTION_TOKENS_17);
+    document.documentElement.removeAttribute(MOTION_ERA_ATTR);
+    expect(getMotionTokens()).toEqual(MOTION_TOKENS_18);
   });
   it('setMotionEra applies the tokens and the attribute; undo restores both', () => {
     const before = getMotionTokens();
-    const undo = setMotionEra('18');
-    expect(document.documentElement.getAttribute(MOTION_ERA_ATTR)).toBe('18');
-    expect(motionToken('duration', 'normal')).toBe(360);
-    expect(document.documentElement.style.getPropertyValue('--usa-duration-breath')).toBe('5500ms');
+    const undo = setMotionEra('17');
+    expect(document.documentElement.getAttribute(MOTION_ERA_ATTR)).toBe('17');
+    expect(motionToken('duration', 'normal')).toBe(300);
+    expect(document.documentElement.style.getPropertyValue('--usa-duration-normal')).toBe('300ms');
     undo();
     expect(document.documentElement.hasAttribute(MOTION_ERA_ATTR)).toBe(false);
     expect(getMotionTokens()).toEqual(before);
-    expect(motionToken('duration', 'normal')).toBe(300);
+    expect(motionToken('duration', 'normal')).toBe(360);
+    const undo18 = setMotionEra('18');
+    expect(document.documentElement.style.getPropertyValue('--usa-duration-breath')).toBe('5500ms');
+    undo18();
   });
 });
 

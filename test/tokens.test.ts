@@ -10,7 +10,7 @@ afterEach(() => (undo?.(), (undo = null)));
 describe('motion design tokens (4.2)', () => {
   it('exports CSS variables and a stylesheet', () => {
     const v = motionTokensToVars(MOTION_TOKENS);
-    expect(v['--usa-duration-fast']).toBe('150ms');
+    expect(v['--usa-duration-fast']).toBe('180ms');
     expect(v['--usa-easing-emphasized']).toBe('cubic-bezier(0.22, 1, 0.36, 1)');
     expect(v['--usa-spring-bouncy-damping']).toBe('12');
     expect(motionTokensToCss(MOTION_TOKENS, ':root')).toMatch(/^:root \{\n  --usa-duration-instant: 0ms;/);
@@ -18,8 +18,8 @@ describe('motion design tokens (4.2)', () => {
 
   it('round-trips through W3C DTCG JSON', () => {
     const json = motionTokensToJSON(MOTION_TOKENS) as any;
-    expect(json.motion.duration.slow).toEqual({ $type: 'duration', $value: '600ms' });
-    expect(json.motion.easing.standard).toEqual({ $type: 'cubicBezier', $value: [0.2, 0, 0, 1] });
+    expect(json.motion.duration.slow).toEqual({ $type: 'duration', $value: '720ms' });
+    expect(json.motion.easing.standard).toEqual({ $type: 'cubicBezier', $value: [0.3, 0.2, 0.1, 1] });
     expect(importMotionTokens(json)).toEqual(MOTION_TOKENS);
   });
 
@@ -28,7 +28,7 @@ describe('motion design tokens (4.2)', () => {
     const t = importMotionTokens(figma);
     expect(t.duration.quick).toBe(120);
     expect(t.easing.out).toBe('cubic-bezier(0.16, 1, 0.3, 1)');
-    expect(t.duration.fast).toBe(150); // defaults kept
+    expect(t.duration.fast).toBe(180); // defaults kept (the 18 scale since 18.0)
     const sd = { motion: { spring: { soft: { value: { stiffness: 90, damping: 20 } } }, transition: { enter: { $type: 'transition', $value: { duration: '250ms', timingFunction: [0, 0, 0.2, 1] } } } } };
     const s = importMotionTokens(sd);
     expect(s.spring.soft).toEqual({ stiffness: 90, damping: 20, mass: 1 });
@@ -54,13 +54,13 @@ describe('motion design tokens (4.2)', () => {
     undo();
     undo = null;
     expect(document.documentElement.style.getPropertyValue('--usa-duration-fast')).toBe('');
-    expect(motionToken('duration', 'fast')).toBe(150);
+    expect(motionToken('duration', 'fast')).toBe(180);
   });
 
   it('timeline() accepts token names for duration and easing', () => {
     const el = document.createElement('i');
     const tl = timeline({ defaults: { duration: 'slow', easing: 'spring' } }).to(el, 'fade').to(el, 'fade', { duration: 'fast' });
-    expect(tl.duration).toBe(600 + 150);
+    expect(tl.duration).toBe(720 + 180);
     expect(mergeMotionTokens({ easing: { x: 'linear' } }).easing.x).toBe('linear');
   });
 

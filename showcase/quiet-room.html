@@ -167,8 +167,7 @@
     const setEra = (era) => {
       // sync first, then the attribute: the widgets relink when data-mo-era changes
       breath.configure({ sync: era === '18' });
-      if (era === '18') html.setAttribute('data-mo-era', '18');
-      else html.removeAttribute('data-mo-era');
+      html.setAttribute('data-mo-era', era);
       b18.setAttribute('aria-pressed', String(era === '18'));
       b17.setAttribute('aria-pressed', String(era === '17'));
       if (era === '18') breath.align(dot);

@@ -1,13 +1,13 @@
-# What changes in 18.0.0 (announced in 17.33)
+# What changes in 18.0.0 (announced in 17.33, the defaults since 18.0)
 
 18.0 is the "Life & breath" release ([life-and-breath.md](./life-and-breath.md)): resting interfaces breathe slowly
 and together, motion settles like something with weight, and nothing moves for no reason. **Nothing is removed in
-18.0:** no API, import path or `usa-*` / `mo-*` name goes away. What changes is how the defaults feel. Every change
-below has a switch that keeps the 17 behaviour, and the whole 17 feel can be pinned with one attribute:
+18.0:** no API, import path or `usa-*` / `mo-*` name goes away. What changes is how the defaults feel, and since 18.0 the changes below are the
+defaults (announced in 17.33, where they were opt-in). Every change below has a switch that keeps the 17 behaviour, and the whole 17 feel can be pinned with one attribute:
 
 ```html
 <html data-mo-era="17">   <!-- 18.0 keeps the 17 feel on this page -->
-<html data-mo-era="18">   <!-- 17.33: preview 18.0 on this page -->
+<html data-mo-era="18">   <!-- names the 18 era, the default since 18.0 (in 17.33 to 17.34 it previewed 18.0) -->
 ```
 
 From script: `setMotionEra('17' | '18')` from `motionary/components/tokens` (sets the attribute and applies that era's
@@ -43,9 +43,12 @@ and these pages stand in for them. Lite (`motionary/components/lite`) is unchang
 | Motion Tokens 2.0: `emphasis` spring | `{spring.bouncy}` | `{spring.alive}` |
 | Motion Tokens 2.0: `enter` / `transition` easing | `{easing.decelerate}` / `{easing.standard}` | `{easing.exhale}` |
 
-Every 17 name stays, with the same meaning; `bouncy`, `wobbly` and the rest keep their values. In 17.33 the 18 scale is
-`MOTION_TOKENS_18` (and `MOTION_TOKENS_2_18` for Motion Tokens 2.0); `MOTION_TOKENS` and `MOTION_TOKENS_2` are still
-the 17 scale. 18.0 swaps the defaults; `MOTION_TOKENS_17` stays.
+Every 17 name stays, with the same meaning; `bouncy`, `wobbly` and the rest keep their values. Since 18.0 `MOTION_TOKENS` and
+`MOTION_TOKENS_2` are the 18 scale (the same as `MOTION_TOKENS_18` and `MOTION_TOKENS_2_18`); the 17 scale stays as
+`MOTION_TOKENS_17` and `MOTION_TOKENS_2_17`. On a page with `data-mo-era="17"`, `motionToken()`, `getMotionTokens()`
+and the token readers of `motionary/motion` use the 17 scale with no call; `setMotionEra('17')` also writes the 17
+CSS variables. Scene files that name a token (`{duration.fast}`) resolve against the 18 scale unless the scene
+carries its own `tokens`. (In 17.33 to 17.34 the defaults were still the 17 scale.)
 
 `doctor --v18` lists code that reads the default scale: `MOTION_TOKENS`, `MOTION_TOKENS_2`, `motionToken()`,
 `motionVar()`, `motionOptions()`, `motionKeyframes()`, `resolveSemantic()` and `--usa-duration-*` / `--usa-easing-*` /
@@ -65,7 +68,9 @@ The eight loaders (`sweep-lines`, `triple-pulse`, `breath-orb`, `quarter-ring`, 
 of step. In 18.0 a loader without a `duration` attribute follows the page breath from
 [`motionary/runtime/breath`](./runtime/breath.md) (5.5 s, or a whole fraction of it for fast loaders): it lines up once
 with a negative `animation-delay`, nothing is written per frame. A loader with `duration="…"` keeps its own lap, as
-does every loader after `getBreath().configure({ sync: false })`.
+does every loader after `getBreath().configure({ sync: false })`, on a page with `data-mo-era="17"` and under reduced
+motion. While the page breath rests the loaders keep going; while it sleeps (`data-mo-breath="sleep"` or `"still"`)
+they hold, and the next input starts them again in step.
 
 <a id="rest-sleep"></a>
 ## `rest-sleep` — rest when nobody is there
@@ -73,6 +78,9 @@ does every loader after `getBreath().configure({ sync: false })`.
 After 45 s without pointer, key, wheel or touch input the breath gets shallower (half the depth, same period, so
 everything stays in step); after 3 minutes it stops at the bottom of the exhale. Any input wakes it with one soft
 inhale; a hidden tab sleeps at once. The state is on `<html data-mo-breath="wake|rest|sleep|still">`.
+
+This happens where `motionary/runtime/breath` runs on the page (components never start it themselves), so a page
+without it keeps its loaders going.
 
 What to check: tests and screenshots that wait on a loader moving after a long idle. Send an input first, or call
 `getBreath().configure({ rest: false })` in the test setup.
@@ -82,8 +90,8 @@ What to check: tests and screenshots that wait on a loader moving after a long i
 
 `staggerChildren(container, { stagger })` gives every child exactly `stagger` ms more delay than the one before. In
 18.0 each gap varies by up to ±12 % and each `duration` by up to ±6 %, deterministically (same `seed`, same rhythm;
-the order never changes). Available now as `variance` (0–0.5) and `seed`; on a page with `data-mo-era="18"` the default
-is already 0.12. `variance: 0` keeps the exact stagger after 18.0. Children added later (`observeChildren`) keep the
+the order never changes). Set with `variance` (0–0.5) and `seed` (since 17.33); since 18.0 the default is 0.12, and 0 on
+a page with `data-mo-era="17"`. `variance: 0` keeps the exact stagger anywhere. Children added later (`observeChildren`) keep the
 engine's own stagger.
 
 <a id="press-feel"></a>
@@ -91,11 +99,13 @@ engine's own stagger.
 
 Pressable components (buttons, switches, cards with press feedback) sink a little before they release and settle on
 `spring.alive`, about 3 % overshoot instead of `bouncy`'s. Visual only: events, timing of `click` and values are the
-same. Pin `data-mo-era="17"` to keep the 17 press. Lands in 18.0 per component family; nothing changes in 17.33.
+same. Pin `data-mo-era="17"` to keep the 17 press. In 18.0 `<usa-button>` (with `deform` squash, dent or gooey) sinks
+by 1.5 % for 70 ms after the release and then settles on `spring.alive`; other families follow in 18.x.
 
 <a id="one-breathes"></a>
 ## `one-breathes` — one thing breathes at a time
 
 At rest, a page with many breathing elements looks restless. In 18.0 only the focused element breathes
 (`getBreath().focus(el)`; by default the element the user last used); the others stay still until they are used.
-`breathe="on"` on an element opts it out. Nothing changes in 17.33.
+`breathe="on"` on an element opts it out. In 18.0 the quiet room widgets and the Liquid glass parts follow it. The
+Liquid glass stays exactly the original unless the page names `data-mo-era="18"` itself or a part has `breath="page"`.

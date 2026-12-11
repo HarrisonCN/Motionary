@@ -18,7 +18,7 @@ import { defineCheckbox, type UsaCheckboxElement } from './checkbox';
 export { defineClick, defineButton, defineIconMorph, defineLike, defineHold, defineDoubleTap, defineCheckbox };
 export { CLICK_EFFECTS } from './click';
 export type { ClickEffect } from './click';
-export { BUTTON_DEFORMS } from './button';
+export { BUTTON_DEFORMS, SPRING_ALIVE, PRESS_SINK, PRESS_SINK_MS } from './button';
 export type { ButtonDeform, ButtonShape, ButtonState } from './button';
 export { MORPH_ICONS, morphPath } from './icon-morph';
 export { haptic } from './fx';

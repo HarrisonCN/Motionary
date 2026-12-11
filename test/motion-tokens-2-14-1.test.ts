@@ -56,7 +56,7 @@ describe('14.1 Motion Tokens 2.0: entry and packaging', () => {
     const v1 = await import('../src/components/tokens/index');
     for (const k of ['MOTION_TOKENS', 'applyMotionTokens', 'importMotionTokens', 'motionTokensToCss', 'motionTokensToJSON', 'motionToken', 'motionVar', 'importDesignTokens', 'exportDesignTokens', 'validateDesignTokens', 'resolveTokenAliases'])
       expect(typeof (v1 as any)[k], k).not.toBe('undefined');
-    expect(MOTION_TOKENS.duration.fast).toBe(150);
+    expect(MOTION_TOKENS.duration.fast).toBe(180);
   });
 });
 
@@ -69,7 +69,7 @@ describe('14.1 token set: structure and defaults', () => {
     expect(MOTION_TOKENS_2.spring).toEqual(MOTION_TOKENS.spring);
     expect(MOTION_TOKENS_2.distance).toMatchObject({ none: 0, xs: 4, sm: 8, md: 16, lg: 32, xl: 64 });
     for (const k of SEMANTIC_KINDS) expect(MOTION_TOKENS_2.semantic[k].default, k).toBeTruthy();
-    expect(MOTION_TOKENS_2.semantic.enter.default).toMatchObject({ duration: '{duration.normal}', easing: '{easing.decelerate}', distance: '{distance.md}' });
+    expect(MOTION_TOKENS_2.semantic.enter.default).toMatchObject({ duration: '{duration.normal}', easing: '{easing.exhale}', distance: '{distance.md}' });
     expect(MOTION_TOKENS_2.modes!.compact).toBeTruthy();
   });
   it('the defaults validate clean', () => {
@@ -78,19 +78,19 @@ describe('14.1 token set: structure and defaults', () => {
   it('defineMotionTokens merges partials deeply and never mutates the defaults', () => {
     const s = defineMotionTokens({ duration: { fast: 120, blink: 60 }, distance: { huge: 128 }, semantic: { enter: { hero: { duration: '{duration.slow}', easing: '{easing.emphasized}', distance: '{distance.huge}' } } } });
     expect(s.duration.fast).toBe(120);
-    expect(s.duration.slow).toBe(600);
+    expect(s.duration.slow).toBe(720);
     expect(s.distance.huge).toBe(128);
     expect(s.semantic.enter.hero.distance).toBe('{distance.huge}');
     expect(s.semantic.enter.default).toBeTruthy();
-    expect(MOTION_TOKENS_2.duration.fast).toBe(150);
+    expect(MOTION_TOKENS_2.duration.fast).toBe(180);
     expect((MOTION_TOKENS_2.distance as any).huge).toBeUndefined();
   });
   it('resolves references with or without braces, including semantic composites', () => {
-    expect(resolveMotionToken(MOTION_TOKENS_2, '{duration.fast}')).toBe(150);
+    expect(resolveMotionToken(MOTION_TOKENS_2, '{duration.fast}')).toBe(180);
     expect(resolveMotionToken(MOTION_TOKENS_2, 'distance.lg')).toBe(32);
     expect(resolveMotionToken(MOTION_TOKENS_2, '{spring.snappy}')).toEqual({ stiffness: 300, damping: 30, mass: 1 });
-    expect(resolveMotionToken(MOTION_TOKENS_2, '{enter.default}')).toEqual({ duration: 300, delay: 0, easing: 'cubic-bezier(0, 0, 0, 1)', distance: 16 });
-    expect(resolveMotionToken(MOTION_TOKENS_2, '{semantic.exit.default}')).toMatchObject({ duration: 150 });
+    expect(resolveMotionToken(MOTION_TOKENS_2, '{enter.default}')).toEqual({ duration: 360, delay: 0, easing: 'cubic-bezier(0.3, 0.2, 0.1, 1)', distance: 16 });
+    expect(resolveMotionToken(MOTION_TOKENS_2, '{semantic.exit.default}')).toMatchObject({ duration: 180 });
     expect(resolveMotionToken(MOTION_TOKENS_2, '{duration.nope}')).toBeUndefined();
   });
   it('resolveSemantic falls back to default and resolves literal values', () => {
@@ -129,7 +129,7 @@ describe('14.1 modes: built-in reduced motion, compact, custom', () => {
     const both = withMode(s, ['cinematic', 'reduced']);
     expect(both.distance.md).toBe(0);
     expect(() => withMode(s, 'nope')).toThrow(/unknown mode "nope"/);
-    expect(withMode(s).duration.normal).toBe(300);
+    expect(withMode(s).duration.normal).toBe(360);
   });
 });
 
@@ -167,21 +167,21 @@ describe('14.1 W3C Design Tokens (DTCG 2025.10) export / import', () => {
     const d: any = motionTokenSetToDTCG(MOTION_TOKENS_2);
     expect(d.$schema).toMatch(/designtokens\.org\/schemas\/2025\.10/);
     expect(d.motion.duration.$type).toBe('duration');
-    expect(d.motion.duration.fast.$value).toEqual({ value: 150, unit: 'ms' });
+    expect(d.motion.duration.fast.$value).toEqual({ value: 180, unit: 'ms' });
     expect(d.motion.easing.$type).toBe('cubicBezier');
-    expect(d.motion.easing.standard.$value).toEqual([0.2, 0, 0, 1]);
+    expect(d.motion.easing.standard.$value).toEqual([0.3, 0.2, 0.1, 1]);
     expect(d.motion.distance.$type).toBe('dimension');
     expect(d.motion.distance.md.$value).toEqual({ value: 16, unit: 'px' });
     expect(d.motion.spring.snappy.$extensions['org.motionary'].spring).toEqual({ stiffness: 300, damping: 30, mass: 1 });
     expect(d.motion.enter.$type).toBe('transition');
-    expect(d.motion.enter.default.$value).toEqual({ duration: '{motion.duration.normal}', delay: { value: 0, unit: 'ms' }, timingFunction: '{motion.easing.decelerate}' });
+    expect(d.motion.enter.default.$value).toEqual({ duration: '{motion.duration.normal}', delay: { value: 0, unit: 'ms' }, timingFunction: '{motion.easing.exhale}' });
     expect(d.motion.enter.default.$extensions['org.motionary'].distance).toBe('{motion.distance.md}');
     expect(d.$extensions['org.motionary'].version).toBe(2);
     expect(d.$extensions['org.motionary'].modes.compact).toBeTruthy();
   });
-  it('the draft format writes "150ms" strings', () => {
+  it('the draft format writes "180ms" strings', () => {
     const d: any = motionTokenSetToDTCG(MOTION_TOKENS_2, { format: 'draft' });
-    expect(d.motion.duration.fast.$value).toBe('150ms');
+    expect(d.motion.duration.fast.$value).toBe('180ms');
     expect(d.motion.distance.md.$value).toBe('16px');
   });
   it('round-trips losslessly (export → import → equal)', () => {
@@ -192,7 +192,7 @@ describe('14.1 W3C Design Tokens (DTCG 2025.10) export / import', () => {
   it('the export validates with the 10.6 DTCG validator and imports with the 10.6 importer', () => {
     const d = motionTokenSetToDTCG(MOTION_TOKENS_2);
     const v1 = importDesignTokens(d);
-    expect(v1.duration.slow).toBe(600);
+    expect(v1.duration.slow).toBe(720);
     expect(v1.spring.bouncy).toEqual({ stiffness: 260, damping: 12, mass: 1 });
   });
   it('imports a foreign DTCG file: inherited $type, aliases, rem distances, seconds', () => {
@@ -212,14 +212,14 @@ describe('14.1 W3C Design Tokens (DTCG 2025.10) export / import', () => {
     expect(s.easing.out).toBe('cubic-bezier(0, 0, 0.2, 1)');
     expect(s.distance.nudge).toBe(8);
     expect(resolveSemantic(s, 'enter', 'card')).toEqual({ duration: 120, delay: 40, easing: 'cubic-bezier(0, 0, 0.2, 1)', distance: 8 });
-    expect(s.duration.fast).toBe(150); // merged over the defaults
+    expect(s.duration.fast).toBe(180); // merged over the defaults
   });
 });
 
 describe('14.1 CSS custom properties', () => {
   it('writes primitives, semantic vars that reference them, and modes', () => {
     const css = motionTokenSetToCss(MOTION_TOKENS_2);
-    expect(css).toMatch(/:root \{[^}]*--usa-duration-fast: 150ms;/);
+    expect(css).toMatch(/:root \{[^}]*--usa-duration-fast: 180ms;/);
     expect(css).toMatch(/--usa-distance-md: 16px;/);
     expect(css).toMatch(/--usa-spring-snappy-stiffness: 300;/);
     expect(css).toMatch(/--usa-motion-enter-default-duration: var\(--usa-duration-normal\);/);
@@ -234,7 +234,7 @@ describe('14.1 CSS custom properties', () => {
   it('options: prefix, selector, no modes; vars for one mode', () => {
     const css = motionTokenSetToCss(MOTION_TOKENS_2, { prefix: '--m', selector: '.app', modes: false });
     expect(css).toMatch(/^\.app \{/);
-    expect(css).toMatch(/--m-duration-fast: 150ms/);
+    expect(css).toMatch(/--m-duration-fast: 180ms/);
     expect(css).not.toMatch(/@media|data-usa-motion-mode/);
     expect(motionTokenSetVars(MOTION_TOKENS_2, { mode: 'reduced' })['--usa-distance-lg']).toBe('0px');
   });
@@ -253,7 +253,7 @@ describe('14.1 Motion Engine v2 + Scene Format v2 integration', () => {
     undo();
     const def = spring(() => {}, '{spring.snappy}', { autoplay: false } as any).duration;
     expect(stiff).toBeLessThan(def);
-    expect(getMotionTokens().duration.fast).toBe(150);
+    expect(getMotionTokens().duration.fast).toBe(180);
     expect(document.documentElement.style.getPropertyValue('--usa-distance-md')).toBe('');
   });
   it('mode "auto" follows prefers-reduced-motion', () => {
@@ -266,12 +266,12 @@ describe('14.1 Motion Engine v2 + Scene Format v2 integration', () => {
   });
   it('motionOptions / motionKeyframes feed animate() from a semantic token', () => {
     const o = motionOptions(MOTION_TOKENS_2, 'enter');
-    expect(o).toEqual({ duration: 300, delay: 0, easing: 'cubic-bezier(0, 0, 0, 1)' });
+    expect(o).toEqual({ duration: 360, delay: 0, easing: 'cubic-bezier(0.3, 0.2, 0.1, 1)' });
     expect(motionKeyframes(MOTION_TOKENS_2, 'enter')).toEqual([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }]);
     expect(motionKeyframes(MOTION_TOKENS_2, 'exit', 'default', { axis: 'x' })[1]).toMatchObject({ opacity: 0 });
     expect(motionKeyframes(MOTION_TOKENS_2, 'enter', 'default', { mode: 'reduced' })).toEqual([{ opacity: 0, transform: 'none' }, { opacity: 1, transform: 'none' }]);
     const c = animate(() => {}, { ...o, autoplay: false } as any);
-    expect(c.duration).toBe(300);
+    expect(c.duration).toBe(360);
   });
   it('toSceneTokens / withSceneTokens: scene v2 token references validate against a custom set', () => {
     const s = defineMotionTokens({ duration: { hero: 1200 }, easing: { brand: 'cubic-bezier(0.3, 0, 0, 1)' } });
@@ -299,7 +299,7 @@ describe('14.1 Figma Variables adapter (REST API shapes, no network)', () => {
     expect(v('motion/enter/default/duration')).toBeTruthy();
     for (const x of b.variables) expect(x.name).not.toMatch(/[.{}]/);
     const val = (name: string, mode: string) => b.variableModeValues.find((x: any) => x.variableId === v(name).id && x.modeId === mode)?.value;
-    expect(val('motion/duration/fast', 'motion-mode-default')).toBe(150);
+    expect(val('motion/duration/fast', 'motion-mode-default')).toBe(180);
     expect(val('motion/distance/md', 'motion-mode-reduced')).toBe(0);
     expect(val('motion/enter/default/duration', 'motion-mode-default')).toEqual({ type: 'VARIABLE_ALIAS', id: v('motion/duration/normal').id });
     // every value targets a declared variable and mode
