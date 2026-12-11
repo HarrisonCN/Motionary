@@ -1,7 +1,10 @@
-import { f as defineElement } from './base-CyfWSCZg.js';
-import { d as defineMoName } from './mo-name-BW3k-KHu.js';
-import { s as scaleOptics, g as glassCanvas, H as HIDDEN_INPUT, P as PRESS, n as nextId, d as drawTrack, b as stepSpring, p as pressedLens, c as saturate, a as sliderOptics } from './view-4fU195sL.js';
-import { a as s, h, c as css, B as injectLg, N as numIn, E as oneOf, I as ownClass } from './kit-CSMalWas.js';
+'use strict';
+
+var base = require('./base-Gf7P220y.cjs');
+var moName = require('./mo-name-CzrokCbG.cjs');
+var view = require('./view-D8wOgYAh.cjs');
+var kit = require('./kit-C_3DI3OU.cjs');
+var breath = require('./breath-DoYKyw8t.cjs');
 
 // The controls' icon set (controls/Icon.tsx of Liquid Glass UI): 24 × 24 stroke glyphs, as an SVG element. MIT —
 // https://github.com/bilalgursen/liquid-glass
@@ -47,11 +50,11 @@ const iconShapes = {
 /** An icon of the set, as the original's `<Icon>` draws it. */
 function controlIcon(name = 'sparkle', size = 15, strokeWidth = 2, className) {
     const shape = iconShapes[name];
-    const svg = s('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': strokeWidth, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', ...({ class: className } ) });
+    const svg = kit.s('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': strokeWidth, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', ...({ class: className } ) });
     for (const [cx, cy, r] of shape.circles ?? [])
-        svg.append(s('circle', { cx, cy, r }));
+        svg.append(kit.s('circle', { cx, cy, r }));
     for (const d of shape.paths)
-        svg.append(s('path', { d }));
+        svg.append(kit.s('path', { d }));
     return svg;
 }
 
@@ -69,33 +72,33 @@ const PRESS_LEAD = 22;
 const MIN_LENS = REST.h / LENS.h;
 const MARGIN = { x: 80, top: 80, bottom: 220 };
 const trackHeights = { sm: 8, md: 12, lg: 18, xl: 26 };
-function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, label = 'Volume', name, theme, color, size = 'md', startIcon = 'none', endIcon = 'none', showValue = true, restFrost = 1, lensScale = 1, refraction = 37, dispersion = 0.12, rimIntensity = 0.55, magnification = 0, motionStretch = 3, motionSmoothing = 30, pressSpeed = PRESS.omega, pressBounce = 1 - PRESS.zeta, } = {}) {
-    const id = nextId('glass-slider');
+function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, label = 'Volume', name, theme, color, size = 'md', startIcon = 'none', endIcon = 'none', showValue = true, restFrost = 1, lensScale = 1, refraction = 37, dispersion = 0.12, rimIntensity = 0.55, magnification = 0, motionStretch = 3, motionSmoothing = 30, pressSpeed = view.PRESS.omega, pressBounce = 1 - view.PRESS.zeta, } = {}) {
+    const id = view.nextId('glass-slider');
     let current = value;
     let areaW = 0;
     const unit = trackHeights[size] / TRACK;
     const length = () => Math.max(areaW / unit, 1);
     const areaH = REST.h * unit + 8;
-    const fractionOf = () => (max > min ? saturate((current - min) / (max - min)) : 0);
+    const fractionOf = () => (max > min ? view.saturate((current - min) / (max - min)) : 0);
     const sim = { value: { x: fractionOf(), v: 0 }, press: { x: 0, v: 0 }, stretch: 0, pressed: false };
     // One pointer at a time (a second finger changes nothing). `before`: the value the press found, put back if the browser takes the touch for a scroll before it has moved the thumb.
     let drag = null;
     const scale = Math.min(1, Math.max(MIN_LENS, lensScale)) || 1;
-    const full = { ...sliderOptics, refraction, dispersion, rimIntensity, magnification };
+    const full = { ...view.sliderOptics, refraction, dispersion, rimIntensity, magnification };
     // At 1 nothing is scaled: the lens and its optics are the ones the slider has always had.
-    const optics = scale === 1 ? full : scaleOptics(full, scale);
+    const optics = scale === 1 ? full : view.scaleOptics(full, scale);
     const held = scale === 1 ? LENS : { w: LENS.w * scale, h: LENS.h * scale };
     const glassCenter = () => {
         const s = sim;
-        const lens = pressedLens(s.press.x, REST, held, restFrost, optics);
-        const pc = saturate(s.press.x);
+        const lens = view.pressedLens(s.press.x, REST, held, restFrost, optics);
+        const pc = view.saturate(s.press.x);
         const inset = lens.hx * (1 - 0.44 * pc);
         return { lens, x: Math.min(length() - inset, Math.max(inset, s.value.x * length() - PRESS_LEAD * scale * pc)) };
     };
-    const canvas = h('canvas', { 'aria-hidden': 'true', class: 'pointer-events-none absolute' });
-    const place = () => css(canvas, { left: -80 * unit, top: areaH / 2 - MARGIN.top * unit, width: areaW + MARGIN.x * 2 * unit, height: (MARGIN.top + MARGIN.bottom) * unit });
+    const canvas = kit.h('canvas', { 'aria-hidden': 'true', class: 'pointer-events-none absolute' });
+    const place = () => kit.css(canvas, { left: -80 * unit, top: areaH / 2 - MARGIN.top * unit, width: areaW + MARGIN.x * 2 * unit, height: (MARGIN.top + MARGIN.bottom) * unit });
     place();
-    const view = glassCanvas(canvas, () => {
+    const view$1 = view.glassCanvas(canvas, () => {
         const fraction = fractionOf();
         const length_ = length();
         return {
@@ -112,18 +115,18 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
                     s.stretch = 0;
                     return false;
                 }
-                const moving = stepSpring(s.value, fraction, Math.max(motionSmoothing, 0.01), 1, dt);
+                const moving = view.stepSpring(s.value, fraction, Math.max(motionSmoothing, 0.01), 1, dt);
                 // Velocity-driven squash & stretch
                 const speed = s.value.v * length_;
                 const stretch = Math.max(-0.04, Math.min(0.04, speed * 3e-5 * motionStretch));
                 s.stretch += (stretch - s.stretch) * Math.min(1, dt * 18);
                 const zeta = Math.min(1, Math.max(0.05, 1 - pressBounce));
-                const pressing = stepSpring(s.press, pressTarget, Math.max(pressSpeed, 0.01), zeta, dt);
+                const pressing = view.stepSpring(s.press, pressTarget, Math.max(pressSpeed, 0.01), zeta, dt);
                 return moving || pressing || Math.abs(s.stretch) > 1e-4;
             },
             draw(bg, _fg, tokens) {
                 const s = sim;
-                drawTrack(bg, {
+                view.drawTrack(bg, {
                     x: MARGIN.x * unit,
                     y: MARGIN.top * unit,
                     length: areaW,
@@ -148,24 +151,24 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
         };
     });
     // The thumb carries the input that takes focus; the canvas draws the glass.
-    const input = h('input', { type: 'range', id, min, max, step, value: current, ...(name ? { name } : {}) });
-    input.style.cssText = HIDDEN_INPUT;
-    const thumb = h('span', { class: 'pointer-events-none size-px', style: { position: 'absolute', top: '50%' } }, input);
-    const area = h('div', {
+    const input = kit.h('input', { type: 'range', id, min, max, step, value: current, ...(name ? { name } : {}) });
+    input.style.cssText = view.HIDDEN_INPUT;
+    const thumb = kit.h('span', { class: 'pointer-events-none size-px', style: { position: 'absolute', top: '50%' } }, input);
+    const area = kit.h('div', {
         class: 'relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]',
         style: { height: areaH },
     }, canvas, thumb);
-    const readout = h('span', { class: 'text-neutral-500 tabular-nums' });
+    const readout = kit.h('span', { class: 'text-neutral-500 tabular-nums' });
     const iconSize = Math.max(14, trackHeights[size] + 4);
-    const el = h('div', { class: 'flex w-full max-w-md flex-col gap-2', 'data-mo-lg': '', ...(theme ? { 'data-theme': theme } : {}) }, label || showValue
-        ? h('div', { class: 'flex items-center justify-between px-1 text-[13px] font-medium' }, h('label', { for: id, class: 'text-neutral-900 dark:text-white' }, label), showValue ? readout : null)
-        : null, h('div', { class: 'flex items-center gap-4 text-neutral-500' }, startIcon !== 'none' ? controlIcon(startIcon, iconSize, 2, 'relative z-10') : null, area, endIcon !== 'none' ? controlIcon(endIcon, iconSize, 2, 'relative z-10') : null));
+    const el = kit.h('div', { class: 'flex w-full max-w-md flex-col gap-2', 'data-mo-lg': '', ...(theme ? { 'data-theme': theme } : {}) }, label || showValue
+        ? kit.h('div', { class: 'flex items-center justify-between px-1 text-[13px] font-medium' }, kit.h('label', { for: id, class: 'text-neutral-900 dark:text-white' }, label), showValue ? readout : null)
+        : null, kit.h('div', { class: 'flex items-center gap-4 text-neutral-500' }, startIcon !== 'none' ? controlIcon(startIcon, iconSize, 2, 'relative z-10') : null, area, endIcon !== 'none' ? controlIcon(endIcon, iconSize, 2, 'relative z-10') : null));
     const paint = () => {
         readout.textContent = String(Math.round(current));
         input.value = String(current);
         input.setAttribute('aria-valuetext', String(current));
         thumb.style.left = `${fractionOf() * 100}%`;
-        view.invalidate();
+        view$1.invalidate();
     };
     const setCurrent = (next, notify = true) => {
         if (next === current)
@@ -176,7 +179,7 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
             onChange?.(next);
     };
     const setFraction = (f) => {
-        const raw = min + saturate(f) * (max - min);
+        const raw = min + view.saturate(f) * (max - min);
         setCurrent(Math.min(max, Math.max(min, Math.round(raw / step) * step)));
     };
     const localX = (e) => e.clientX - area.getBoundingClientRect().left;
@@ -195,7 +198,7 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
         }
         drag = { id: e.pointerId, startX: x, startFraction: start, before: current, moved: false };
         e.preventDefault();
-        view.invalidate();
+        view$1.invalidate();
     };
     const onPointerMove = (e) => {
         const d = drag;
@@ -215,7 +218,7 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
             setCurrent(d.before);
         drag = null;
         sim.pressed = false;
-        view.invalidate();
+        view$1.invalidate();
     };
     const onInput = () => setCurrent(Number(input.value));
     // UI SDK's largeStep: a tenth of the range for Page Up / Page Down.
@@ -236,7 +239,7 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
     const ro = new ResizeObserver(() => {
         areaW = area.offsetWidth;
         place();
-        view.invalidate();
+        view$1.invalidate();
     });
     ro.observe(area);
     paint();
@@ -248,7 +251,7 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
         set: (next) => setCurrent(next, false),
         destroy() {
             ro.disconnect();
-            view.dispose();
+            view$1.dispose();
             area.removeEventListener('pointerdown', onPointerDown);
             area.removeEventListener('pointermove', onPointerMove);
             area.removeEventListener('pointerup', onPointerUp);
@@ -262,7 +265,7 @@ function glassRangeSlider({ value = 50, onChange, min = 0, max = 100, step = 1, 
 const icon = (v) => (iconNames.includes(v || '') ? v : 'none');
 function defineGlassSlider(tag = 'usa-glass-slider') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change
-    const ctor = defineElement(tag, (Base) => class GlassSlider extends Base {
+    const ctor = base.defineElement(tag, (Base) => class GlassSlider extends Base {
         constructor() {
             super(...arguments);
             this._v = NaN;
@@ -279,7 +282,8 @@ function defineGlassSlider(tag = 'usa-glass-slider') {
             this._s?.set(this._v);
         }
         mount() {
-            injectLg();
+            kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const min = this.num('min', 0);
             const max = Math.max(min + 1e-9, this.num('max', 100));
             const theme = this.getAttribute('theme');
@@ -288,20 +292,20 @@ function defineGlassSlider(tag = 'usa-glass-slider') {
                 value: Math.min(max, Math.max(min, this.value)),
                 min,
                 max,
-                step: numIn(this.getAttribute('step'), 1e-9, Infinity, 1),
+                step: kit.numIn(this.getAttribute('step'), 1e-9, Infinity, 1),
                 label: this.str('label', 'Volume'),
                 name: this.getAttribute('name') || undefined,
                 theme: theme === 'light' || theme === 'dark' ? theme : undefined,
                 color: this.getAttribute('color') || undefined,
-                size: oneOf(this.getAttribute('size'), ['sm', 'md', 'lg', 'xl'], 'md'),
+                size: kit.oneOf(this.getAttribute('size'), ['sm', 'md', 'lg', 'xl'], 'md'),
                 startIcon: icon(this.getAttribute('start-icon')),
                 endIcon: icon(this.getAttribute('end-icon')),
                 showValue: this.getAttribute('show-value') !== 'false',
-                restFrost: numIn(this.getAttribute('rest-frost'), 0, 1, 1),
-                lensScale: numIn(this.getAttribute('lens-scale'), 0.57, 1, 1),
-                refraction: numIn(this.getAttribute('refraction'), 0, 80, 37),
-                dispersion: numIn(this.getAttribute('dispersion'), 0, 1, 0.12),
-                magnification: numIn(this.getAttribute('magnification'), 0, 1, 0),
+                restFrost: kit.numIn(this.getAttribute('rest-frost'), 0, 1, 1),
+                lensScale: kit.numIn(this.getAttribute('lens-scale'), 0.57, 1, 1),
+                refraction: kit.numIn(this.getAttribute('refraction'), 0, 80, 37),
+                dispersion: kit.numIn(this.getAttribute('dispersion'), 0, 1, 0.12),
+                magnification: kit.numIn(this.getAttribute('magnification'), 0, 1, 0),
                 onChange: (value) => {
                     this._v = value;
                     this.emit('input', { value });
@@ -309,7 +313,7 @@ function defineGlassSlider(tag = 'usa-glass-slider') {
                     timer = window.setTimeout(() => this.emit('change', { value }), 120);
                 },
             });
-            const own = ownClass(this);
+            const own = kit.ownClass(this);
             if (own)
                 s.el.className += ` ${own}`;
             this._s = s;
@@ -322,9 +326,10 @@ function defineGlassSlider(tag = 'usa-glass-slider') {
             });
         }
     });
-    defineMoName(tag, ctor);
+    moName.defineMoName(tag, ctor);
     return ctor;
 }
 
-export { defineGlassSlider as d, glassRangeSlider as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-slider-CSuBuvHP.js.map
+exports.defineGlassSlider = defineGlassSlider;
+exports.glassRangeSlider = glassRangeSlider;
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-slider-yOfkMGJU.cjs.map

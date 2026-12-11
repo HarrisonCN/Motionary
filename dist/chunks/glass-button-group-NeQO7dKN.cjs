@@ -6,6 +6,7 @@ var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
 var widgets_glassMenu = require('./glass-menu-Dyokys8w.cjs');
 var kit = require('./kit-C_3DI3OU.cjs');
 var popup = require('./popup-D22Oa8DP.cjs');
+var breath = require('./breath-DoYKyw8t.cjs');
 
 // GlassButtonGroup (glass-button-group.tsx) for plain DOM: related actions in one body of liquid
 // glass. The buttons share a single lens: point at any of them and the whole body swells, press
@@ -434,6 +435,7 @@ function defineGlassButtonGroup(tag = 'usa-glass-button-group') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const sources = kit.keptElements(this);
             this.onCleanup(kit.tuck(this));
             const demo = kit.oneOf(this.getAttribute('demo'), ['basic', 'split', 'vertical', 'none'], sources.length ? 'none' : 'basic');
@@ -488,4 +490,4 @@ function defineGlassButtonGroup(tag = 'usa-glass-button-group') {
 
 exports.defineGlassButtonGroup = defineGlassButtonGroup;
 exports.glassButtonGroup = glassButtonGroup;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-button-group-Ch6Rrnka.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-button-group-NeQO7dKN.cjs.map

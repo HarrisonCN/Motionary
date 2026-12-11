@@ -4,6 +4,7 @@ import { t as tick } from './micro-kit-16-CRhlGtE0.js';
 import { g as glassMenu, f as fillMenu } from './glass-menu-VJkegEIO.js';
 import { h, g as glassLayer, O as GLASS_REVEAL, P as glassReveal, A as followGlass, B as injectLg, F as keptElements, D as tuck, E as oneOf, I as ownClass, y as hugeicon, z as demoGrid, R as glassIcon } from './kit-CSMalWas.js';
 import { p as popupAnchor } from './popup-Dx_5gEGK.js';
+import { g as glassBreath } from './breath-D9aLfhqC.js';
 
 // GlassButtonGroup (glass-button-group.tsx) for plain DOM: related actions in one body of liquid
 // glass. The buttons share a single lens: point at any of them and the whole body swells, press
@@ -432,6 +433,7 @@ function defineGlassButtonGroup(tag = 'usa-glass-button-group') {
         }
         mount() {
             injectLg();
+            this.onCleanup(glassBreath(this));
             const sources = keptElements(this);
             this.onCleanup(tuck(this));
             const demo = oneOf(this.getAttribute('demo'), ['basic', 'split', 'vertical', 'none'], sources.length ? 'none' : 'basic');
@@ -485,4 +487,4 @@ function defineGlassButtonGroup(tag = 'usa-glass-button-group') {
 }
 
 export { defineGlassButtonGroup as d, glassButtonGroup as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-button-group-C6jc5BEL.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-button-group-B9jMrqGw.js.map

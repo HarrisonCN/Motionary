@@ -5,6 +5,7 @@ var moName = require('./mo-name-CzrokCbG.cjs');
 var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
 var view = require('./view-D8wOgYAh.cjs');
 var kit = require('./kit-C_3DI3OU.cjs');
+var breath = require('./breath-DoYKyw8t.cjs');
 
 // Switch, ported from Liquid Glass UI (controls/Switch.tsx): an iOS-proportioned switch whose knob swells into a
 // clear glass lens while it crosses the track (and while it is held), drawn by the controls' WebGL renderer. Drag the
@@ -218,6 +219,7 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const label = this.str('label', kit.keepText(this)) || 'Notifications';
             this.onCleanup(kit.tuck(this));
             const theme = this.getAttribute('theme');
@@ -255,4 +257,4 @@ function defineGlassSwitch(tag = 'usa-glass-switch') {
 
 exports.defineGlassSwitch = defineGlassSwitch;
 exports.glassSwitch = glassSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-switch-DmAUh7vh.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v17.33.0/dist/chunks/glass-switch-i7r41hn-.cjs.map

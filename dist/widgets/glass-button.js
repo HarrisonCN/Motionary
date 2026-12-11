@@ -3,6 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
 import { g as glassButton } from '../chunks/button-CzOSZDDg.js';
 import { J as keepText, B as injectLg, K as iconOf, D as tuck, E as oneOf, I as ownClass, N as numIn } from '../chunks/kit-CSMalWas.js';
+import { g as glassBreath } from '../chunks/breath-D9aLfhqC.js';
 
 function defineGlassButton(tag = 'usa-glass-button') {
     const ctor = defineElement(tag, (Base) => class GlassButton extends Base {
@@ -30,6 +31,7 @@ function defineGlassButton(tag = 'usa-glass-button') {
         }
         mount() {
             injectLg();
+            this.onCleanup(glassBreath(this));
             const icon = iconOf(this);
             const text = this.str('label', keepText(this));
             this.onCleanup(tuck(this));
