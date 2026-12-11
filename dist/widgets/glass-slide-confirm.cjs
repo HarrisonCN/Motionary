@@ -4,6 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
+var breath = require('../chunks/breath-DoYKyw8t.cjs');
 
 // GlassSlideToConfirm (glass-slide-to-confirm.tsx) for plain DOM: a slide-to-confirm track whose
 // thumb is a liquid glass lens. Drag the thumb to the end to run one deliberate action; let go
@@ -1081,6 +1082,7 @@ function defineGlassSlideConfirm(tag = 'usa-glass-slide-confirm') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const iconChild = kit.iconOf(this);
             this.onCleanup(kit.tuck(this));
             const text = this.str('label', kit.keepText(this));

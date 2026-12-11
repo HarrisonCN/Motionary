@@ -5,6 +5,7 @@ import { glassButton, type GlassButtonHandle } from './lg/button';
 import { glassDateReel, type GlassDateReelHandle } from './lg/date-reel';
 import { h, tw } from './lg/dom';
 import { injectLg, numIn, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 import { uid } from './lg/headless';
 
 /**
@@ -68,6 +69,7 @@ export function defineGlassDateReel(tag = 'usa-glass-date-reel'): CustomElementC
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       this.onCleanup(tuck(this));
       const mode = oneOf(this.getAttribute('mode'), ['datetime', 'date', 'time'] as const, 'datetime');
       const hc = this.getAttribute('hour-cycle');

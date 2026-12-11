@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { tick } from './micro-kit-16';
 import { glassCheckbox, type CheckboxHandle } from './lg/checkbox';
 import { injectLg, keepText, numIn, oneOf, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A glass checkbox: Liquid Glass UI's Checkbox (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
@@ -33,6 +34,7 @@ export function defineGlassCheckbox(tag = 'usa-glass-checkbox'): CustomElementCo
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const label = this.str('label', keepText(this)) || 'Remember this device';
       this.onCleanup(tuck(this));
       const theme = this.getAttribute('theme');

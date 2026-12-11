@@ -6,6 +6,7 @@ import { glassInput, glassInputError, type GlassInputErrorHandle } from './lg/in
 import { glassButton, type GlassButtonHandle } from './lg/button';
 import { followGlass } from './lg/layer';
 import { glassIcon, injectLg, numIn, oneOf, ownClass } from './lg/kit';
+import { glassBreath } from './lg/breath';
 import { h, tw } from './lg/dom';
 
 /**
@@ -51,6 +52,7 @@ export function defineGlassInput(tag = 'usa-glass-input'): CustomElementConstruc
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const id = uniqueId('usa-lg-input');
       const disabled = this.flag('disabled');
       const size = oneOf(this.getAttribute('size'), ['sm', 'md', 'lg'] as const, 'md');

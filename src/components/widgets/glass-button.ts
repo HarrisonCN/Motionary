@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { tick } from './micro-kit-16';
 import { glassButton, type GlassButtonHandle } from './lg/button';
 import { iconOf, injectLg, keepText, numIn, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * A liquid glass button: Liquid Glass UI's GlassButton (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL2
@@ -48,6 +49,7 @@ export function defineGlassButton(tag = 'usa-glass-button'): CustomElementConstr
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const icon = iconOf(this);
       const text = this.str('label', keepText(this));
       this.onCleanup(tuck(this));

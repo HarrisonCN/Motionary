@@ -4,6 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var card = require('../chunks/card-Cw7e7qof.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
+var breath = require('../chunks/breath-DoYKyw8t.cjs');
 
 function defineGlassCard(tag = 'usa-glass-card') {
     const ctor = base.defineElement(tag, (Base) => class GlassCard extends Base {
@@ -12,6 +13,7 @@ function defineGlassCard(tag = 'usa-glass-card') {
         }
         mount() {
             kit.injectLg();
+            this.onCleanup(breath.glassBreath(this));
             const kids = kit.keepChildren(this).filter((n) => n.parentNode === this);
             const c = card.glassCard({
                 material: kit.oneOf(this.getAttribute('material'), ['clear', 'tinted'], 'clear'),

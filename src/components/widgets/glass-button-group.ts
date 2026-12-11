@@ -6,6 +6,7 @@ import { glassButtonGroup, type GlassButtonGroupHandle, type GlassButtonGroupOpt
 import { h } from './lg/dom';
 import { hugeicon } from './lg/hugeicons';
 import { demoGrid, glassIcon, injectLg, keptElements, oneOf, ownClass, tuck } from './lg/kit';
+import { glassBreath } from './lg/breath';
 
 /**
  * Liquid Glass UI's GlassButtonGroup (MIT, github.com/bilalgursen/liquid-glass): related actions in one body of liquid
@@ -220,6 +221,7 @@ export function defineGlassButtonGroup(tag = 'usa-glass-button-group'): CustomEl
     }
     mount(): void {
       injectLg();
+      this.onCleanup(glassBreath(this));
       const sources = keptElements(this);
       this.onCleanup(tuck(this));
       const demo = oneOf(this.getAttribute('demo'), ['basic', 'split', 'vertical', 'none'] as const, sources.length ? 'none' : 'basic');
