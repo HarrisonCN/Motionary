@@ -58,6 +58,15 @@
   <section class="lib-hero" aria-labelledby="lib-title">
     <h1 id="lib-title"><span data-t="hero.l1">先上手拖一拖，</span><br /><span data-t="hero.l2">满意了再带走。</span></h1>
     <p data-t="hero.lead">每张卡片都是真组件在跑。点开进分屏工作台：调播放速度、切桌面和手机画框，再把 AI 复刻包复制给你的 AI。</p>
+    <figure class="lib-alive" id="lib-alive">
+      <canvas class="lib-alive-field" aria-hidden="true"></canvas>
+      <figcaption class="lib-alive-cap">
+        <span class="lib-alive-k" data-life="kicker">18.0 · 生命与呼吸</span>
+        <svg class="lib-alive-scale" viewBox="0 0 164 12" aria-hidden="true"></svg>
+        <span class="lib-alive-read" data-tabular aria-hidden="true"><span id="alive-dir">—</span> <span id="alive-val">0.00</span></span>
+        <a class="lib-alive-link" href="./life.html" data-life="link">看它怎么呼吸 →</a>
+      </figcaption>
+    </figure>
   </section>
 
   <div class="lib-shell">
@@ -150,5 +159,7 @@
 
   <script type="module" src="./damped.js"></script>
   <script type="module" src="./library.js"></script>
+  <script type="module" src="./alive.js"></script>
+  <script type="module" src="./rest.js"></script>
 </body>
 </html>
