@@ -77,8 +77,9 @@ jobs:
     name: Browser (${{ matrix.browser }})
     # 13.1.0: real-browser regression suite (test/browser, Playwright) on the built package — docs/browser-matrix.md
     runs-on: ubuntu-24.04
-    # chromium runs desktop and phone projects in one job; by 17.28 it took about 40 of its 45 minutes, so 17.29 gives it 60
-    timeout-minutes: 60
+    # chromium runs desktop and phone projects in one job; by 17.28 it took about 40 of its 45 minutes, so 17.29 gave it 60.
+    # 18.0: about 50 of 60 on a typical runner, and a slower runner (WebGL tests ~40 % slower) ran past 60, so 75
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
