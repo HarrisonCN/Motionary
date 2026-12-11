@@ -26,7 +26,8 @@ jobs:
     # Never execute fork/untrusted pull request code with repository write access.
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == github.repository_owner && github.actor == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The library build alone takes about 12 minutes now, so 15 left no room for the size report.
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
