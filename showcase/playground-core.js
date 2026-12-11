@@ -3,7 +3,7 @@
  * A composition is a stack of effect layers (outermost first) wrapped
  * around some content; every layer is a `<usa-*>` element with attributes.
  */
-import { VERSION_RANGE, toJsx } from './components-catalog.js';
+import { VERSION_RANGE, toJsx, buildSnippet } from './components-catalog.js';
 
 const sel = (key, values, def = values[0]) => ({ key, type: 'select', values, def });
 const num = (key, min, max, step, def) => ({ key, type: 'range', min, max, step, def });
@@ -80,7 +80,7 @@ export const categoriesOf = (state) => [...new Set((state.layers || []).map((l) 
 
 const defineFn = (cat) => `define${cat[0].toUpperCase()}${cat.slice(1)}Components`;
 
-/** Code for every export tab: html, esm, react, vue. */
+/** Code for every export tab: html, build (npm + Vite), esm, react, vue. */
 export function playgroundSnippets(state) {
   const markup = composeMarkup(state);
   const cats = categoriesOf(state);
@@ -91,6 +91,7 @@ export function playgroundSnippets(state) {
   const jsx = toJsx(markup).replace(/<img([^>]*?[^/])>/g, '<img$1 />');
   return {
     html: `<!-- registers every <usa-*> element -->\n<script src="${cdn}"></script>\n\n${markup}`,
+    build: buildSnippet(`${imports || "import { defineComponents } from 'motionary/components';"}\n\n${calls || 'defineComponents();'}`, markup),
     esm: `${imports || "import { defineComponents } from 'motionary/components';"}\n\n${calls || 'defineComponents();'}\n\n// HTML\n${markup.split('\n').map((l) => '// ' + l).join('\n')}`,
     react: `${imports}\nimport 'motionary/components/jsx';\n\n${calls}\n\nexport function Hero() {\n  return (\n${ind(jsx, 4)}\n  );\n}`,
     vue: `<script setup>\n${imports}\n${calls}\n</script>\n\n<template>\n${ind(markup, 2)}\n</template>\n\n<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: (t) => t.startsWith('usa-') } } }) -->`,
@@ -101,6 +102,7 @@ export function playgroundSnippets(state) {
 
 export const PLAYGROUND_TABS = [
   { id: 'html', en: 'HTML (no build)', zh: 'HTML（免构建）' },
+  { id: 'build', en: 'npm + build (Vite)', zh: 'npm + 构建（Vite）' },
   { id: 'esm', en: 'ES module', zh: 'ES 模块' },
   { id: 'react', en: 'React', zh: 'React' },
   { id: 'vue', en: 'Vue', zh: 'Vue' },
