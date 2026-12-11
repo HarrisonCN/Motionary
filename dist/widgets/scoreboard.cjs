@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineScoreboard(tag = 'usa-scoreboard') {
     const ctor = base.defineElement(tag, (Base) => class Scoreboard extends Base {
@@ -39,7 +40,7 @@ function defineScoreboard(tag = 'usa-scoreboard') {
         mount() {
             const disabled = this.flag('disabled');
             const names = [this.str('home-label', 'Home'), this.str('away-label', 'Away')];
-            const pts = machineKit32.parseScorePoints(this.str('points', '1 2 3'));
+            const pts = machineKit32$1.parseScorePoints(this.str('points', '1 2 3'));
             const width = Math.round(this.num('width', 2));
             const periods = Math.max(0, Math.round(this.num('periods', 4)));
             const startScore = [Math.max(0, Math.round(this.num('home-score', 0))), Math.max(0, Math.round(this.num('away-score', 0)))];
@@ -92,7 +93,7 @@ function defineScoreboard(tag = 'usa-scoreboard') {
             this.append(root);
             const drawSide = (i, flip) => {
                 const t = teams[i];
-                const ds = machineKit32.scoreDigits(score[i], width);
+                const ds = machineKit32$1.scoreDigits(score[i], width);
                 while (t.digits.length < ds.length) {
                     const c = moments.make('span', 'usa-score-card usa-machine-mono');
                     c.setAttribute('aria-hidden', 'true');
@@ -119,7 +120,7 @@ function defineScoreboard(tag = 'usa-scoreboard') {
             const draw = (flip = false) => {
                 drawSide(0, flip);
                 drawSide(1, flip);
-                const lead = machineKit32.scoreLead(score[0], score[1]);
+                const lead = machineKit32$1.scoreLead(score[0], score[1]);
                 teams.forEach((t, i) => t.team.toggleAttribute('data-lead', lead === SIDES[i]));
                 periodOut.textContent = `P${period}`;
                 periodOut.setAttribute('aria-label', `Period ${period} of ${periods}`);
@@ -139,7 +140,7 @@ function defineScoreboard(tag = 'usa-scoreboard') {
                 score[i] = n;
                 draw(true);
                 microKit16.tick(this, real > 0 ? 10 : 6);
-                this.emit('score', { side: SIDES[i], by: real, home: score[0], away: score[1], lead: machineKit32.scoreLead(score[0], score[1]) });
+                this.emit('score', { side: SIDES[i], by: real, home: score[0], away: score[1], lead: machineKit32$1.scoreLead(score[0], score[1]) });
             };
             const set = (h, a) => {
                 score[0] = Math.max(0, Math.round(Number(h) || 0));

@@ -4,8 +4,9 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
-var machineAudio32 = require('../chunks/machine-audio-32-RMR4MTDh.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineAudio32 = require('../chunks/machine-audio-32-B7YjNI9N.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineDrumPad(tag = 'usa-drum-pad') {
     const ctor = base.defineElement(tag, (Base) => class DrumPad extends Base {
@@ -17,7 +18,7 @@ function defineDrumPad(tag = 'usa-drum-pad') {
             return ['pads', 'cols', 'label', 'sound', 'disabled', 'haptics'];
         }
         get pads() {
-            return (this._api?.pads ?? machineKit32.parsePads(this.getAttribute('pads'))).slice();
+            return (this._api?.pads ?? machineKit32$1.parsePads(this.getAttribute('pads'))).slice();
         }
         get hits() {
             return this._api?.hits() ?? 0;
@@ -33,7 +34,7 @@ function defineDrumPad(tag = 'usa-drum-pad') {
         mount() {
             const disabled = this.flag('disabled');
             const sound = this.flag('sound');
-            const pads = machineKit32.parsePads(this.getAttribute('pads'));
+            const pads = machineKit32$1.parsePads(this.getAttribute('pads'));
             const cols = Math.min(8, Math.max(1, Math.round(this.num('cols', 4))));
             let hits = 0;
             const timers = new Map();
@@ -49,12 +50,12 @@ function defineDrumPad(tag = 'usa-drum-pad') {
                 b.type = 'button';
                 b.dataset.i = String(i);
                 const label = moments.make('span', 'usa-drum-name', name);
-                const key = moments.make('kbd', 'usa-drum-key', machineKit32.PAD_KEYS[i]?.toUpperCase() ?? '');
+                const key = moments.make('kbd', 'usa-drum-key', machineKit32$1.PAD_KEYS[i]?.toUpperCase() ?? '');
                 key.setAttribute('aria-hidden', 'true');
                 b.append(label, key);
                 b.setAttribute('aria-label', name);
-                if (machineKit32.PAD_KEYS[i])
-                    b.setAttribute('aria-keyshortcuts', machineKit32.PAD_KEYS[i].toUpperCase());
+                if (machineKit32$1.PAD_KEYS[i])
+                    b.setAttribute('aria-keyshortcuts', machineKit32$1.PAD_KEYS[i].toUpperCase());
                 b.style.setProperty('--hue', String((i * 47) % 360));
                 if (disabled)
                     b.disabled = true;
@@ -96,7 +97,7 @@ function defineDrumPad(tag = 'usa-drum-pad') {
             this.listen(root, 'keydown', (e) => {
                 if (e.ctrlKey || e.metaKey || e.altKey || e.repeat)
                     return;
-                const i = machineKit32.padKey(e.key);
+                const i = machineKit32$1.padKey(e.key);
                 if (i < 0 || i >= pads.length)
                     return;
                 e.preventDefault();

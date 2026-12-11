@@ -2,7 +2,8 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { M as css, j as parseItems, m as money, L as vendCheck, g as changeCoins } from '../chunks/machine-kit-32-cT7duBlx.js';
+import { j as parseItems, m as money, L as vendCheck, g as changeCoins } from '../chunks/machine-kit-32-DSiMb1KF.js';
+import { c as css } from '../chunks/machine-kit-32-iuzmq5xk.js';
 
 const ITEMS = 'Water:1.5|Cola:2|Juice:2.5|Crisps:1|Gum:0.5|Chocolate:2:0';
 function defineVendingMachine(tag = 'usa-vending-machine') {

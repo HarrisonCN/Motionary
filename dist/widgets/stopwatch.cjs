@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var machineKit32 = require('../chunks/machine-kit-32-D4XJAe4L.cjs');
+var machineKit32$1 = require('../chunks/machine-kit-32-DnBGaL0p.cjs');
+var machineKit32 = require('../chunks/machine-kit-32-ClZ7sCQc.cjs');
 
 function defineStopwatch(tag = 'usa-stopwatch') {
     const ctor = base.defineElement(tag, (Base) => class Stopwatch extends Base {
@@ -86,23 +87,23 @@ function defineStopwatch(tag = 'usa-stopwatch') {
             const elapsed = () => banked + (running ? now() - since : 0);
             const drawFace = () => {
                 const ms = elapsed();
-                face.textContent = machineKit32.stopwatchFace(ms);
+                face.textContent = machineKit32$1.stopwatchFace(ms);
                 hand.style.setProperty('--turn', String(this.reduced ? 0 : (ms % 60000) / 60000));
             };
             const drawLaps = () => {
-                const { best, worst } = machineKit32.lapMarks(laps);
+                const { best, worst } = machineKit32$1.lapMarks(laps);
                 list.replaceChildren(...laps
                     .map((t, i) => {
                     const li = moments.make('li', 'usa-watch-row usa-machine-mono');
                     const n = moments.make('span', '', `Lap ${i + 1}`);
-                    const v = moments.make('span', '', machineKit32.stopwatchFace(t));
+                    const v = moments.make('span', '', machineKit32$1.stopwatchFace(t));
                     li.append(n, v);
                     if (i === best)
                         li.dataset.mark = 'best';
                     if (i === worst)
                         li.dataset.mark = 'worst';
                     if (i === best || i === worst)
-                        li.setAttribute('aria-label', `Lap ${i + 1}, ${machineKit32.stopwatchFace(t)}, ${i === best ? 'fastest' : 'slowest'}`);
+                        li.setAttribute('aria-label', `Lap ${i + 1}, ${machineKit32$1.stopwatchFace(t)}, ${i === best ? 'fastest' : 'slowest'}`);
                     return li;
                 })
                     .reverse());
@@ -135,7 +136,7 @@ function defineStopwatch(tag = 'usa-stopwatch') {
                 clearInterval(paint);
                 draw();
                 microKit16.tick(this, 8);
-                status.textContent = `Stopped at ${machineKit32.stopwatchFace(banked)}`;
+                status.textContent = `Stopped at ${machineKit32$1.stopwatchFace(banked)}`;
                 this.emit('stop', { elapsed: Math.round(banked) });
             };
             const lap = () => {
@@ -147,7 +148,7 @@ function defineStopwatch(tag = 'usa-stopwatch') {
                 laps.push(Math.round(t));
                 drawLaps();
                 microKit16.tick(this, 5);
-                status.textContent = `Lap ${laps.length}, ${machineKit32.stopwatchFace(t)}`;
+                status.textContent = `Lap ${laps.length}, ${machineKit32$1.stopwatchFace(t)}`;
                 this.emit('lap', { lap: laps.length, time: Math.round(t), split: Math.round(at) });
             };
             const reset = () => {
