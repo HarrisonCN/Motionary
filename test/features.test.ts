@@ -169,7 +169,7 @@ describe('staggerChildren / observeChildren', () => {
   it('animates initial children and children added before the reveal', async () => {
     const { staggerChildren } = await load();
     const ul = el('<ul><li></li><li></li></ul>');
-    staggerChildren(ul, { stagger: 50, observeChildren: true });
+    staggerChildren(ul, { stagger: 50, observeChildren: true, variance: 0 }); // 18.0 varies gaps by default; this checks the exact stagger
     const li = document.createElement('li');
     ul.appendChild(li);
     await flush();
@@ -241,7 +241,7 @@ describe('Vue useScrollStagger', () => {
       onMounted: (fn) => (mounted = fn),
       onUnmounted: (fn) => (unmounted = fn),
     });
-    useScrollStagger({ stagger: 30 });
+    useScrollStagger({ stagger: 30, variance: 0 });
     mounted();
     fireAll([ul], true);
     expect(animations.map((a) => a.timing.delay)).toEqual([0, 30]);

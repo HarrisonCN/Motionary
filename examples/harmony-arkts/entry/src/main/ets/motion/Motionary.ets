@@ -6,8 +6,8 @@ export interface UsaFrame { opacity?: number; tx?: number | string; ty?: number 
 export interface UsaPreset { from: UsaFrame; to: UsaFrame }
 export interface UsaAnimateOptions { duration?: string; curve?: string; reduceMotion?: boolean }
 
-export const USA_DURATION: Record<string, number> = { 'instant': 0, 'fast': 150, 'normal': 300, 'slow': 600, 'slower': 900, 'slowest': 1400 };
-export const USA_CURVE: Record<string, ICurve> = { 'linear': curves.initCurve(Curve.Linear), 'standard': curves.cubicBezierCurve(0.2, 0, 0, 1), 'emphasized': curves.cubicBezierCurve(0.22, 1, 0.36, 1), 'decelerate': curves.cubicBezierCurve(0, 0, 0, 1), 'accelerate': curves.cubicBezierCurve(0.3, 0, 1, 1), 'spring': curves.cubicBezierCurve(0.34, 1.56, 0.64, 1), 'bounce': curves.cubicBezierCurve(0.68, -0.55, 0.265, 1.55) };
+export const USA_DURATION: Record<string, number> = { 'instant': 0, 'fast': 180, 'normal': 360, 'slow': 720, 'slower': 1100, 'slowest': 2200, 'breath': 5500 };
+export const USA_CURVE: Record<string, ICurve> = { 'linear': curves.initCurve(Curve.Linear), 'standard': curves.cubicBezierCurve(0.3, 0.2, 0.1, 1), 'emphasized': curves.cubicBezierCurve(0.22, 1, 0.36, 1), 'decelerate': curves.cubicBezierCurve(0, 0, 0, 1), 'accelerate': curves.cubicBezierCurve(0.3, 0, 1, 1), 'spring': curves.cubicBezierCurve(0.34, 1.56, 0.64, 1), 'bounce': curves.cubicBezierCurve(0.68, -0.55, 0.265, 1.55), 'inhale': curves.cubicBezierCurve(0.45, 0, 0.55, 1), 'exhale': curves.cubicBezierCurve(0.3, 0.2, 0.1, 1) };
 
 export const USA_PRESETS: Record<string, UsaPreset> = {
   'fade-in-up': { from: { opacity: 0, ty: 40 }, to: { opacity: 1, ty: 0 } },

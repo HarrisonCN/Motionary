@@ -47,7 +47,8 @@ describe('18.0 loaders follow the page breath', () => {
   it('breathLap picks the whole fraction of the breath nearest to the lap', () => {
     expect(LOADER_BREATH).toBe(5500);
     expect(breathLap(1200)).toBe(1100);
-    expect(breathLap(1600)).toBe(1375);
+    expect(breathLap(1600)).toBe(1833);
+    expect(breathLap(1000)).toBe(917);
     expect(breathLap(9000)).toBe(5500);
   });
   it('breathShift puts the loop in phase with the breath clock', () => {

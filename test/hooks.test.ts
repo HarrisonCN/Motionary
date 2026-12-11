@@ -58,7 +58,7 @@ describe('React hooks', () => {
       return orig(init);
     }) as any;
     const { useScrollStagger } = createReactHooks(React as any);
-    useScrollStagger({ stagger: 50 });
+    useScrollStagger({ stagger: 50, variance: 0 }); // 18.0 varies gaps by default; this checks the exact stagger
     expect((ul.children[0] as HTMLElement).style.opacity).toBe('0');
     fireAll([ul], true);
     expect(animations.map((a) => a.timing.delay)).toEqual([0, 50, 100]);
