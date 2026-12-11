@@ -1,0 +1,14 @@
+/* <mo-light-loader>: a turning wireframe on a dark tile, lit by a light that drifts round it. */
+:is(usa-light-loader, mo-light-loader) {display:inline-block; vertical-align:middle}
+.usa-lld {--lld-size:140px; --lld-bg:var(--usa-light-loader-bg, radial-gradient(120% 90% at 50% 0%, #1d1a22, #0c0b0e 70%));
+  box-sizing:border-box; position:relative; display:grid; justify-items:center; align-content:center; gap:6px; width:var(--lld-size);
+  aspect-ratio:1; border-radius:22px; background:var(--lld-bg); color:var(--usa-light-loader-ink, rgba(255,240,225,.72));
+  font:500 11px/1.2 Inter,'SF Pro Text',system-ui,sans-serif; letter-spacing:.02em; overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 14px 36px -22px rgba(0,0,0,.7)}
+.usa-lld[data-bare] {background:none; box-shadow:none}
+.usa-lld::after {content:''; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; padding:1px;
+  background:conic-gradient(from var(--lld-rim, 0deg), transparent 0 70%, rgba(var(--lld-hot, 255,170,80), .7) 82%, transparent 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.75}
+.usa-lld[data-bare]::after {display:none}
+.usa-lld canvas {display:block; width:74%; aspect-ratio:1}
+.usa-lld-cap {opacity:.8}

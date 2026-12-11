@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (441)
+## Widgets (485)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,29 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-line-loop>` | `motionary/widgets/line-loop` | `defineLineLoop()` |
+| `<usa-light-loader>` | `motionary/widgets/light-loader` | `defineLightLoader()` |
+| `<usa-pixel-status>` | `motionary/widgets/pixel-status` | `definePixelStatus()` |
+| `<usa-agent-run>` | `motionary/widgets/agent-run` | `defineAgentRun()` |
+| `<usa-dot-matrix-gen>` | `motionary/widgets/dot-matrix-gen` | `defineDotMatrixGen()` |
+| `<usa-agent-desk>` | `motionary/widgets/agent-desk` | `defineAgentDesk()` |
+| `<usa-moment-tile>` | `motionary/widgets/moment-tile` | `defineMomentTile()` |
+| `<usa-moment-grid>` | `motionary/widgets/moment-grid` | `defineMomentGrid()` |
+| `<usa-light-study>` | `motionary/widgets/light-study` | `defineLightStudy()` |
+| `<usa-drop-control>` | `motionary/widgets/drop-control` | `defineDropControl()` |
+| `<usa-cable-connect>` | `motionary/widgets/cable-connect` | `defineCableConnect()` |
+| `<usa-warm-moment>` | `motionary/widgets/warm-moment` | `defineWarmMoment()` |
+| `<usa-fluff-mascot>` | `motionary/widgets/fluff-mascot` | `defineFluffMascot()` |
+| `<usa-jelly-switch>` | `motionary/widgets/jelly-switch` | `defineJellySwitch()` |
+| `<usa-tick-gauge>` | `motionary/widgets/tick-gauge` | `defineTickGauge()` |
+| `<usa-peel-button>` | `motionary/widgets/peel-button` | `definePeelButton()` |
+| `<usa-refract-bar>` | `motionary/widgets/refract-bar` | `defineRefractBar()` |
+| `<usa-glance-card>` | `motionary/widgets/glance-card` | `defineGlanceCard()` |
+| `<usa-flow-edge>` | `motionary/widgets/flow-edge` | `defineFlowEdge()` |
+| `<usa-ribbon-player>` | `motionary/widgets/ribbon-player` | `defineRibbonPlayer()` |
+| `<usa-download-glow>` | `motionary/widgets/download-glow` | `defineDownloadGlow()` |
+| `<usa-bunny-state>` | `motionary/widgets/bunny-state` | `defineBunnyState()` |
+| `<usa-paw-refresh>` | `motionary/widgets/paw-refresh` | `definePawRefresh()` |
 | `<usa-candle>` | `motionary/widgets/candle` | `defineCandle()` |
 | `<usa-lava-lamp>` | `motionary/widgets/lava-lamp` | `defineLavaLamp()` |
 | `<usa-breath-guide>` | `motionary/widgets/breath-guide` | `defineBreathGuide()` |
@@ -151,6 +174,27 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-moon-phase>` | `motionary/widgets/moon-phase` | `defineMoonPhase()` |
 | `<usa-pinwheel>` | `motionary/widgets/pinwheel` | `definePinwheel()` |
 | `<usa-celebrate>` | `motionary/widgets/celebrate` | `defineCelebrate()` |
+| `<usa-glass-button>` | `motionary/widgets/glass-button` | `defineGlassButton()` |
+| `<usa-glass-action-button>` | `motionary/widgets/glass-action-button` | `defineGlassActionButton()` |
+| `<usa-glass-sweep>` | `motionary/widgets/glass-sweep` | `defineGlassSweep()` |
+| `<usa-glass-tabs>` | `motionary/widgets/glass-tabs` | `defineGlassTabs()` |
+| `<usa-glass-badge>` | `motionary/widgets/glass-badge` | `defineGlassBadge()` |
+| `<usa-glass-slide-confirm>` | `motionary/widgets/glass-slide-confirm` | `defineGlassSlideConfirm()` |
+| `<usa-glass-card>` | `motionary/widgets/glass-card` | `defineGlassCard()` |
+| `<usa-glass-slider>` | `motionary/widgets/glass-slider` | `defineGlassSlider()` |
+| `<usa-glass-switch>` | `motionary/widgets/glass-switch` | `defineGlassSwitch()` |
+| `<usa-glass-checkbox>` | `motionary/widgets/glass-checkbox` | `defineGlassCheckbox()` |
+| `<usa-glass-select>` | `motionary/widgets/glass-select` | `defineGlassSelect()` |
+| `<usa-glass-button-group>` | `motionary/widgets/glass-button-group` | `defineGlassButtonGroup()` |
+| `<usa-glass-dropdown>` | `motionary/widgets/glass-dropdown` | `defineGlassDropdown()` |
+| `<usa-glass-popover>` | `motionary/widgets/glass-popover` | `defineGlassPopover()` |
+| `<usa-glass-menu>` | `motionary/widgets/glass-menu` | `defineGlassMenu()` |
+| `<usa-glass-search>` | `motionary/widgets/glass-search` | `defineGlassSearch()` |
+| `<usa-glass-input>` | `motionary/widgets/glass-input` | `defineGlassInput()` |
+| `<usa-glass-dialog>` | `motionary/widgets/glass-dialog` | `defineGlassDialog()` |
+| `<usa-glass-accordion>` | `motionary/widgets/glass-accordion` | `defineGlassAccordion()` |
+| `<usa-glass-toaster>` | `motionary/widgets/glass-toaster` | `defineGlassToaster()` |
+| `<usa-glass-date-reel>` | `motionary/widgets/glass-date-reel` | `defineGlassDateReel()` |
 | `<usa-calculator>` | `motionary/widgets/calculator` | `defineCalculator()` |
 | `<usa-ticket-dispenser>` | `motionary/widgets/ticket-dispenser` | `defineTicketDispenser()` |
 | `<usa-scoreboard>` | `motionary/widgets/scoreboard` | `defineScoreboard()` |

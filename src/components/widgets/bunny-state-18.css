@@ -1,0 +1,44 @@
+.usa-bn { --bn-ink: #8d8e96; --bn-size: 160px; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; color: var(--bn-ink); font: 500 14px/1.3 system-ui, sans-serif; }
+.usa-bn svg { width: var(--bn-size); height: var(--bn-size); overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.usa-bn .t { stroke-width: 1.6; opacity: .55; }
+.usa-bn-eyes, .usa-bn-x circle { fill: currentColor; stroke: none; }
+.usa-bn-x, .usa-bn-cloud, .usa-bn-spark { opacity: 0; }
+.usa-bn-body { transform-origin: 60px 100px; animation: usa-bn-breathe 5.5s ease-in-out var(--bd, 0ms) infinite; }
+.usa-bn-ear { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.usa-bn-eyes { transform-box: fill-box; transform-origin: center; animation: usa-bn-blink 5.5s steps(1) var(--bd, 0ms) infinite; }
+.usa-bn-shadow { stroke-width: 2; opacity: .35; transform-origin: 62px 102px; }
+.usa-bn-word { opacity: .9; }
+/* loading: hop, ears flop */
+.usa-bn[data-state="loading"] .usa-bn-body { animation: usa-bn-hop .9s cubic-bezier(.4, 0, .6, 1) infinite; }
+.usa-bn[data-state="loading"] .usa-bn-ear-l { animation: usa-bn-flopl .9s ease-in-out infinite; }
+.usa-bn[data-state="loading"] .usa-bn-ear-r { animation: usa-bn-flopr .9s ease-in-out infinite; }
+.usa-bn[data-state="loading"] .usa-bn-shadow { animation: usa-bn-shadow .9s cubic-bezier(.4, 0, .6, 1) infinite; }
+/* failed: droop, x eyes, rain */
+.usa-bn[data-state="failed"] .usa-bn-ear-l { transform: rotate(-58deg); }
+.usa-bn[data-state="failed"] .usa-bn-ear-r { transform: rotate(62deg); }
+.usa-bn[data-state="failed"] .usa-bn-eyes { opacity: 0; }
+.usa-bn[data-state="failed"] .usa-bn-x { opacity: 1; }
+.usa-bn[data-state="failed"] .usa-bn-mouth { d: path("M57 75q3 -3 6 0"); }
+.usa-bn[data-state="failed"] .usa-bn-cloud { opacity: 1; animation: usa-bn-cloud 5.5s ease-in-out var(--bd, 0ms) infinite; }
+.usa-bn[data-state="failed"] .usa-bn-rain { stroke-dasharray: 3 4; animation: usa-bn-rain .8s linear infinite; }
+/* empty: look around */
+.usa-bn[data-state="empty"] .usa-bn-eyes { animation: usa-bn-look 5.5s ease-in-out var(--bd, 0ms) infinite; }
+.usa-bn[data-state="empty"] .usa-bn-ear-r { transform: rotate(18deg); }
+/* success: one jump, sparkle */
+.usa-bn[data-state="success"] .usa-bn-body { animation: usa-bn-jump .8s cubic-bezier(.3, 1.4, .5, 1) both, usa-bn-breathe 5.5s ease-in-out .8s infinite; }
+.usa-bn[data-state="success"] .usa-bn-spark { animation: usa-bn-spark .9s ease-out .3s both; }
+.usa-bn[data-state="success"] .usa-bn-mouth { d: path("M55 72q5 5 10 0"); }
+.usa-bn[data-still] *, .usa-bn[data-still] .usa-bn-body { animation: none !important; }
+.usa-bn[data-still][data-state="success"] .usa-bn-spark { opacity: 1; }
+@keyframes usa-bn-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02, .985); } }
+@keyframes usa-bn-blink { 0%, 96%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes usa-bn-hop { 0%, 100% { transform: translateY(0) scale(1.04, .94); } 15% { transform: translateY(0) scale(.96, 1.05); } 50% { transform: translateY(-16px) scale(.98, 1.02); } 85% { transform: translateY(0) scale(1.03, .96); } }
+@keyframes usa-bn-shadow { 0%, 100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(.6); opacity: .15; } }
+@keyframes usa-bn-flopl { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-22deg); } }
+@keyframes usa-bn-flopr { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(24deg); } }
+@keyframes usa-bn-cloud { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+@keyframes usa-bn-rain { to { stroke-dashoffset: -14; } }
+@keyframes usa-bn-look { 0%, 20%, 100% { transform: translateX(0); } 30%, 45% { transform: translateX(-3px); } 55%, 75% { transform: translateX(3px); } }
+@keyframes usa-bn-jump { 0% { transform: translateY(0) scale(1.06, .9); } 40% { transform: translateY(-22px) scale(.95, 1.06); } 75% { transform: translateY(0) scale(1.05, .94); } 100% { transform: translateY(0) scale(1); } }
+@keyframes usa-bn-spark { 0% { opacity: 0; transform: scale(.4) rotate(-20deg); transform-origin: 60px 40px; } 40% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(0); transform-origin: 60px 40px; } }
+@media (prefers-reduced-motion: reduce) { .usa-bn *, .usa-bn .usa-bn-body { animation: none !important; } }

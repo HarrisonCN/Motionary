@@ -1,4 +1,4 @@
-# Motionary components (532)
+# Motionary components (576)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -7,6 +7,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-abacus>`](usa-abacus.md) — Abacus
 - [`<mo-activity-wall>`](usa-activity-wall.md) — Live activity wall
 - [`<mo-add-to-cart>`](usa-add-to-cart.md) — Add to cart (fly-to-cart)
+- [`<mo-agent-desk>`](usa-agent-desk.md) — Agent Desk
+- [`<mo-agent-run>`](usa-agent-run.md) — Agent Run
 - [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
 - [`<mo-align-switch>`](usa-align-switch.md) — Align switch
 - [`<mo-announcement-bar>`](usa-announcement-bar.md) — Announcement bar
@@ -27,6 +29,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-breath-guide>`](usa-breath-guide.md) — Breathing guide
 - [`<mo-breath-orb>`](usa-breath-orb.md) — Breath orb
 - [`<mo-bulge-volume>`](usa-bulge-volume.md) — Bulge volume
+- [`<mo-bunny-state>`](usa-bunny-state.md) — Bunny State
+- [`<mo-cable-connect>`](usa-cable-connect.md) — Cable Connect
 - [`<mo-calculator>`](usa-calculator.md) — Calculator
 - [`<mo-calendar-strip>`](usa-calendar-strip.md) — Calendar strip
 - [`<mo-candle>`](usa-candle.md) — Candle
@@ -68,9 +72,12 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-dip-switch>`](usa-dip-switch.md) — DIP switch
 - [`<mo-dock>`](usa-dock.md) — macOS-style dock
 - [`<mo-domino-row>`](usa-domino-row.md) — Domino row
+- [`<mo-dot-matrix-gen>`](usa-dot-matrix-gen.md) — Dot Matrix Generate
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
+- [`<mo-download-glow>`](usa-download-glow.md) — Download Glow
 - [`<mo-download-menu>`](usa-download-menu.md) — Download menu
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
+- [`<mo-drop-control>`](usa-drop-control.md) — One Drop
 - [`<mo-drum-pad>`](usa-drum-pad.md) — Drum pad
 - [`<mo-eclipse-toggle>`](usa-eclipse-toggle.md) — Eclipse toggle
 - [`<mo-edge-glow>`](usa-edge-glow.md) — Edge glow
@@ -92,6 +99,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-fling-tabs>`](usa-fling-tabs.md) — Fling tabs
 - [`<mo-flip-coin>`](usa-flip-coin.md) — Flip coin
 - [`<mo-float-bubbles>`](usa-float-bubbles.md) — Float bubbles
+- [`<mo-flow-edge>`](usa-flow-edge.md) — Flow Edge
+- [`<mo-fluff-mascot>`](usa-fluff-mascot.md) — Fluff Mascot
 - [`<mo-fluid-orb>`](usa-fluid-orb.md) — Fluid orb · Requires: motionary/runtime/spatial-instruments
 - [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
@@ -104,6 +113,27 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-gesture-sticker>`](usa-gesture-sticker.md) — Multi-touch sticker
 - [`<mo-gl-model>`](usa-gl-model.md) — Compressed 3D model (Draco / KTX2) · Requires: motionary/runtime/gl + motionary/runtime/format-gltf + motionary/runtime/gltf-decoders + draco3d + basis_transcoder.js
 - [`<mo-gl-scene>`](usa-gl-scene.md) — 3D scene (glTF / OBJ) · Requires: motionary/runtime/gl + motionary/runtime/format-gltf + motionary/runtime/format-obj + motionary/runtime/gltf-anim
+- [`<mo-glance-card>`](usa-glance-card.md) — Glance Card
+- [`<mo-glass-accordion>`](usa-glass-accordion.md) — Glass accordion
+- [`<mo-glass-action-button>`](usa-glass-action-button.md) — Glass action button
+- [`<mo-glass-badge>`](usa-glass-badge.md) — Glass badge
+- [`<mo-glass-button>`](usa-glass-button.md) — Glass button
+- [`<mo-glass-button-group>`](usa-glass-button-group.md) — Glass button group
+- [`<mo-glass-checkbox>`](usa-glass-checkbox.md) — Glass checkbox
+- [`<mo-glass-date-reel>`](usa-glass-date-reel.md) — Glass date reel
+- [`<mo-glass-dialog>`](usa-glass-dialog.md) — Glass dialog
+- [`<mo-glass-dropdown>`](usa-glass-dropdown.md) — Glass dropdown
+- [`<mo-glass-input>`](usa-glass-input.md) — Glass input
+- [`<mo-glass-menu>`](usa-glass-menu.md) — Glass menu
+- [`<mo-glass-popover>`](usa-glass-popover.md) — Glass popover
+- [`<mo-glass-search>`](usa-glass-search.md) — Glass search
+- [`<mo-glass-select>`](usa-glass-select.md) — Glass select
+- [`<mo-glass-slide-confirm>`](usa-glass-slide-confirm.md) — Glass slide to confirm
+- [`<mo-glass-slider>`](usa-glass-slider.md) — Glass slider
+- [`<mo-glass-sweep>`](usa-glass-sweep.md) — Glass sweep
+- [`<mo-glass-switch>`](usa-glass-switch.md) — Glass switch
+- [`<mo-glass-tabs>`](usa-glass-tabs.md) — Glass tabs
+- [`<mo-glass-toaster>`](usa-glass-toaster.md) — Glass toaster
 - [`<mo-globe>`](usa-globe.md) — Spinning globe
 - [`<mo-glucose-sparkline>`](usa-glucose-sparkline.md) — Glucose sparkline
 - [`<mo-gpu-particles>`](usa-gpu-particles.md) — GPU particle canvas
@@ -131,13 +161,17 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-iridescent-surface>`](usa-iridescent-surface.md) — Iridescent surface
 - [`<mo-jelly-button>`](usa-jelly-button.md) — Jelly button
 - [`<mo-jelly-cube>`](usa-jelly-cube.md) — Jelly cube
+- [`<mo-jelly-switch>`](usa-jelly-switch.md) — Jelly Switch
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
 - [`<mo-kpi>`](usa-kpi.md) — KPI card
 - [`<mo-label-maker>`](usa-label-maker.md) — Label maker
 - [`<mo-lava-lamp>`](usa-lava-lamp.md) — Lava lamp
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
+- [`<mo-light-loader>`](usa-light-loader.md) — Light Loader
+- [`<mo-light-study>`](usa-light-study.md) — Light Study
 - [`<mo-lighthouse>`](usa-lighthouse.md) — Lighthouse
+- [`<mo-line-loop>`](usa-line-loop.md) — Line Loop
 - [`<mo-liquid-lens>`](usa-liquid-lens.md) — Liquid lens
 - [`<mo-liquid-nav>`](usa-liquid-nav.md) — Liquid nav
 - [`<mo-location-card>`](usa-location-card.md) — Location card
@@ -161,6 +195,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-micro-stepper>`](usa-micro-stepper.md) — Micro stepper
 - [`<mo-micro-switch>`](usa-micro-switch.md) — Micro switch
 - [`<mo-mochi-jump>`](usa-mochi-jump.md) — Mochi jump
+- [`<mo-moment-grid>`](usa-moment-grid.md) — Moment Grid
+- [`<mo-moment-tile>`](usa-moment-tile.md) — Moment Tile
 - [`<mo-moon-phase>`](usa-moon-phase.md) — Moon phase
 - [`<mo-motion>`](usa-motion.md) — Motion DSL
 - [`<mo-motion-inspector>`](usa-motion-inspector.md) — Motion inspector
@@ -191,8 +227,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-particle-icon>`](usa-particle-icon.md) — Morphing particle icon
 - [`<mo-password>`](usa-password.md) — Private password field
 - [`<mo-pause-all>`](usa-pause-all.md) — Pause all motion
+- [`<mo-paw-refresh>`](usa-paw-refresh.md) — Paw Refresh
 - [`<mo-pebble-rating>`](usa-pebble-rating.md) — Pebble rating
 - [`<mo-peek-buddy>`](usa-peek-buddy.md) — Peek buddy
+- [`<mo-peel-button>`](usa-peel-button.md) — Peel Button
 - [`<mo-peel-card>`](usa-peel-card.md) — Peel card
 - [`<mo-peg-board>`](usa-peg-board.md) — Peg board
 - [`<mo-pendulum-clock>`](usa-pendulum-clock.md) — Pendulum clock
@@ -201,6 +239,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-piano-keys>`](usa-piano-keys.md) — Piano keys
 - [`<mo-pinch-stage>`](usa-pinch-stage.md) — Pinch stage
 - [`<mo-pinwheel>`](usa-pinwheel.md) — Pinwheel
+- [`<mo-pixel-status>`](usa-pixel-status.md) — Pixel Status
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
 - [`<mo-plugin-store>`](usa-plugin-store.md) — Plugin marketplace
@@ -223,7 +262,9 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-reactions>`](usa-reactions.md) — Emoji reactions
 - [`<mo-read-more>`](usa-read-more.md) — Read more
 - [`<mo-red-envelope>`](usa-red-envelope.md) — Red envelope (红包)
+- [`<mo-refract-bar>`](usa-refract-bar.md) — Refract Bar
 - [`<mo-retro-button>`](usa-retro-button.md) — Retro buttons
+- [`<mo-ribbon-player>`](usa-ribbon-player.md) — Ribbon Player
 - [`<mo-ride-status>`](usa-ride-status.md) — Ride status
 - [`<mo-rive>`](usa-rive.md) — Rive player (official runtime) · Requires: @rive-app/canvas
 - [`<mo-rocker-switch>`](usa-rocker-switch.md) — Rocker switch
@@ -304,6 +345,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-thermostat>`](usa-thermostat.md) — Thermostat
 - [`<mo-three-dot-bounce>`](usa-three-dot-bounce.md) — Three dot bounce
 - [`<mo-tic-tac-toe>`](usa-tic-tac-toe.md) — Tic-tac-toe
+- [`<mo-tick-gauge>`](usa-tick-gauge.md) — Tick Gauge
 - [`<mo-ticket-dispenser>`](usa-ticket-dispenser.md) — Ticket dispenser
 - [`<mo-tide-progress>`](usa-tide-progress.md) — Tide progress
 - [`<mo-tile-relay>`](usa-tile-relay.md) — Tile relay
@@ -326,6 +368,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-video-card>`](usa-video-card.md) — Video card
 - [`<mo-vital-wave>`](usa-vital-wave.md) — Vital dot wave
 - [`<mo-voice-button>`](usa-voice-button.md) — Voice button
+- [`<mo-warm-moment>`](usa-warm-moment.md) — Warm Moment
 - [`<mo-wifi-signal>`](usa-wifi-signal.md) — Wi-Fi signal
 - [`<mo-wind-chime>`](usa-wind-chime.md) — Wind chime
 - [`<mo-worker-canvas>`](usa-worker-canvas.md) — Worker canvas
@@ -525,6 +568,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-cube-gallery>`](usa-cube-gallery.md) — Cube gallery
 - [`<mo-expand-cards>`](usa-expand-cards.md) — Expanding cards
 - [`<mo-fan-carousel>`](usa-fan-carousel.md) — Fan carousel
+- [`<mo-glass-card>`](usa-glass-card.md) — Glass card
 - [`<mo-hover-reveal-list>`](usa-hover-reveal-list.md) — Hover reveal list
 - [`<mo-morph-card>`](usa-morph-card.md) — Morphing card
 - [`<mo-stack-slider>`](usa-stack-slider.md) — Stack slider

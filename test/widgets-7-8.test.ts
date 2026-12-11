@@ -81,7 +81,10 @@ describe('7.8 widgets behave', () => {
     btn.click();
     expect(stop).toHaveBeenCalledTimes(1);
     expect(c.busy).toBe(false);
-  });
+    // First test in this file: it also pays jsdom's one-time cost of styling
+    // the first mount against every widget stylesheet, which runs close to the
+    // 5 s default on slower CI runners.
+  }, 15000);
   it('suggestion chips: items, pick, dismiss, setItems', () => {
     configureComponents({ reducedMotion: 'reduce' });
     expect(parseChips(' a | b|\nc ')).toEqual(['a', 'b', 'c']);

@@ -488,7 +488,7 @@ interface UsaElasticAccordionElement extends UsaElement {
 declare function defineElasticAccordion(tag?: string): CustomElementConstructor | undefined;
 
 /** Split `"A, B, C"` into trimmed, non-empty, unique option labels (at most 8; falls back to A, B, C). */
-declare function parseOptions(text: string): string[];
+declare function parseOptions$1(text: string): string[];
 /**
  * A row of round, soft keys where the picked one swells on a spring (it overshoots and settles) while the others
  * shrink back: the "A / B / C" selection indicator. A native radio group, so arrow keys move the pick and it joins
@@ -4315,7 +4315,7 @@ declare function levelFollow(prev: number, level: number, dt: number, rise?: num
  * How far the lens bends the picture at distance `r` (0 = centre, 1 = rim): a convex lens magnifies the middle and
  * squeezes the rim. Returns the radius (0–1) of the source point shown at `r` for magnification `zoom`.
  */
-declare function lensSample(r: number, zoom?: number, edge?: number): number;
+declare function lensSample$1(r: number, zoom?: number, edge?: number): number;
 /** The squash and stretch of a moving drop: with velocity (`vx`, `vy`) px/s it stretches along the motion. */
 declare function dropStretch(vx: number, vy: number, k?: number, max?: number): {
     angle: number;
@@ -5067,7 +5067,7 @@ interface UsaTicketDispenserElement extends UsaElement {
 }
 declare function defineTicketDispenser(tag?: string): CustomElementConstructor | undefined;
 
-type Side = 'home' | 'away';
+type Side$1 = 'home' | 'away';
 /**
  * A two-team scoreboard with flip-card digits. Each team has a button for every point value (`+1 +2 +3` for
  * basketball, `+1` for most games) and a minus to take a point back; the digit that changes flips down to its new
@@ -5085,7 +5085,7 @@ interface UsaScoreboardElement extends UsaElement {
     readonly home: number;
     readonly away: number;
     readonly period: number;
-    add(side: Side, points: number): void;
+    add(side: Side$1, points: number): void;
     setScore(home: number, away: number): void;
     nextPeriod(): void;
     reset(): void;
@@ -5482,252 +5482,1229 @@ interface UsaCelebrateElement extends UsaElement {
 declare function defineCelebrate(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A candle in a dish. Press it (or the candle itself as a button with the keyboard) to blow it out, and a curl of smoke
- * rises from the wick; press again to light it. While lit the wax burns down over `burn` minutes and the candle goes
- * out by itself when it is gone. A quick pointer move past the flame is a draft: the flame leans away from the air and
- * settles back. The flame's flicker and glow follow the page breath (`motionary/runtime/breath`) on an 18 page and
- * their own lap otherwise; the burn keeps real time. Under reduced motion the flame stands still and nothing smokes.
+ * One Drop (18.0, after 观默 @guanmo_ai, 2026-12-09): a round glass with water in it. Press it and one drop falls from
+ * the top, lands with a splash and a ring, and the water rises one step; the surface keeps a slow wave on the page's
+ * 5.5 s breath. Full, the next press drains it back to empty. A real button with its count in its name.
+ * Under reduced motion the level changes with no drop or splash.
  *
- * Attributes: `out` (start blown out), `burn` (minutes for a whole candle, 60), `height` (wax at the start, 0–1, 1),
- * `breath` (`auto`, `page` or `own`), `label` (Candle), `disabled`, `haptics`. Colours `--usa-candle-wax`,
- * `--usa-candle-flame`, `--usa-candle-dish`.
- * Events: `usa:light`, `usa:out` ({ reason: 'blown' | 'burnt' }). Properties: `lit`, `wax` (0–1). Methods: `light()`,
- * `blowOut()`.
+ * Attributes: `value` (0), `max` (8), `label` (Water), `unit` (glasses), `sound`, `haptics`.
+ * Events: `usa:change` ({ value, max }) after each press.
+ * Properties: `value`.
  */
-interface UsaCandleElement extends UsaElement {
-    readonly lit: boolean;
-    readonly wax: number;
-    light(): void;
-    blowOut(): void;
+interface UsaDropControlElement extends UsaElement {
+    value: number;
 }
-declare function defineCandle(tag?: string): CustomElementConstructor | undefined;
+declare function defineDropControl(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A lava lamp. Switch it on and the bulb warms the wax pooled at the bottom: once warm it swells, breaks off and rises,
- * cools at the top and sinks back, slowly, the way real lamps take a while to get going. Switch it off and the wax
- * settles. The blobs merge and split through an SVG goo filter. The lamp's halo follows the page breath on an 18 page;
- * the wax moves by its own heat. It pauses off screen; under reduced motion the wax sits still where it is.
+ * Plug it in (18.0, after 观默 @guanmo_ai, 2026-12-09): a plug on a soft cable that hangs with real sag. Drag the plug
+ * to the socket and it snaps in with a click, the socket lights and the status reads Connected; let go anywhere else and
+ * it swings back on the cable. Pull it out the same way. The plug is a button: Enter or Space plugs it in or out.
+ * Under reduced motion the plug moves without the swing.
  *
- * Attributes: `off` (start switched off), `blobs` (1–8, 5), `seed` (7), `speed` (1; 4 makes it warm four times as
- * fast), `breath` (`auto`, `page` or `own`), `label` (Lava lamp), `disabled`, `haptics`. Colours
- * `--usa-lava-lamp-wax`, `--usa-lava-lamp-water`, `--usa-lava-lamp-metal`.
- * Events: `usa:power` ({ on }), `usa:warm` (the first blob reached the top after switching on).
- * Properties: `on`. Methods: `toggle(on?)`.
+ * Attributes: `connected`, `label` (Connected), `idle-label` (Drag to connect), `sound`, `haptics`.
+ * Events: `usa:change` ({ connected }) when it is plugged in or pulled out.
+ * Properties: `connected`.
  */
-interface UsaLavaLampElement extends UsaElement {
-    readonly on: boolean;
-    toggle(on?: boolean): void;
+interface UsaCableConnectElement extends UsaElement {
+    connected: boolean;
 }
-declare function defineLavaLamp(tag?: string): CustomElementConstructor | undefined;
+declare function cablePath(a: {
+    x: number;
+    y: number;
+}, p: {
+    x: number;
+    y: number;
+}, slack?: number): string;
+declare function defineCableConnect(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A guided breath. Pick a pattern and press Start: the disc fills while you breathe in, stays full while you hold,
- * empties while you breathe out and waits while you rest, with the seconds counted down in the middle and a ring
- * showing how far through each step you are, for a number of rounds. Each step is announced once, so it also works
- * with the screen off and a screen reader on. While idle the disc follows the page breath on an 18 page (5.5 s, the
- * same as the Calm pattern) and its own slow lap otherwise. The pattern keeps its own seconds. Under reduced motion
- * the disc does not grow; the words and the count still guide you.
+ * Warm light (18.0, after 观默 @guanmo_ai, 2026-12-09): eight small cells, each a thing that gives off warm light — a
+ * desk lamp, a candle, a sunrise, a kettle, a window at night, fireflies, a bulb, a fire. Each glows and breathes on the
+ * page's 5.5 s clock; press one and its light goes out with a soft fade (press again to light it). A real toggle button.
+ * Under reduced motion the glow holds still.
  *
- * Attributes: `pattern` (`box`, `478`, `calm`, `sigh` or up to four numbers of seconds: in, hold, out, rest; `box`),
- * `rounds` (1–20, 4), `breath` (`auto`, `page` or `own`), `label` (Breathing guide), `disabled`, `haptics`. Colour
- * `--usa-breath-guide-color`.
- * Events: `usa:phase` ({ phase, round, seconds }), `usa:done` ({ rounds }). Properties: `running`, `pattern` (seconds).
- * Methods: `start()`, `stop()`.
+ * Attributes: `name` (one of `WARM_MOMENTS`, lamp), `off`, `label`, `size` (px, 150), `haptics`.
+ * Events: `usa:change` ({ name, on }) when it is pressed.
+ * Properties: `on`.
  */
-interface UsaBreathGuideElement extends UsaElement {
-    readonly running: boolean;
-    readonly pattern: number[];
+interface UsaWarmMomentElement extends UsaElement {
+    on: boolean;
+}
+declare const WARM_MOMENTS: readonly string[];
+declare function warmName(v: unknown): string;
+declare function defineWarmMoment(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A fluffy coral mascot (18.0, after 观默 @guanmo_ai, 2026-12-08): a round puff of fur with two dot eyes that breathes on
+ * the page's 5.5 s clock, its fur stirring, and blinks now and then. Give it a mood and it shows it: it bounces and
+ * squints happily for a right answer, sinks and droops for a wrong one, tilts and looks up while it thinks, and throws
+ * its arms up to cheer. `react(mood)` shows a mood for a moment and goes back to idle; made for quiz cards and
+ * onboarding. Under reduced motion it changes face without moving.
+ *
+ * Attributes: `mood` (`idle`, `happy`, `sad`, `think`, `cheer`; idle), `size` (px, 180), `label` (accessible name, Mascot).
+ * Events: `usa:mood` ({ mood }) whenever the mood shown changes.
+ * Methods: `react(mood, ms = 1600)`.
+ */
+interface UsaFluffMascotElement extends UsaElement {
+    react(mood: string, ms?: number): void;
+}
+declare const FLUFF_MOODS: readonly ["idle", "happy", "sad", "think", "cheer"];
+type FluffMood = (typeof FLUFF_MOODS)[number];
+declare function fluffMood(v: unknown): FluffMood;
+/** The fur: `n` short strokes around a circle, each a little longer or shorter (seeded, so it is the same every time). */
+declare function furStrokes(n?: number, r?: number, cx?: number, cy?: number): string;
+declare function defineFluffMascot(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A jelly switch (18.0, after 观默 @guanmo_ai, 2026-12-08): the knob is a soft, glossy blob. When it travels it
+ * stretches along the track, lands with a squash and settles in a few wobbles; the track fills with colour behind it.
+ * At rest the knob breathes on the page's 5.5 s clock. A real switch: Enter and Space flip it, it reports `aria-checked`.
+ * Under reduced motion it jumps with no stretch or wobble.
+ *
+ * Attributes: `checked`, `disabled`, `label` (accessible name, also shown beside it), `haptics`.
+ * Events: `usa:change` ({ checked }) when the user flips it.
+ * Properties: `checked`.
+ */
+interface UsaJellySwitchElement extends UsaElement {
+    checked: boolean;
+}
+declare function defineJellySwitch(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A stats gauge (18.0, after 观默 @guanmo_ai, 2026-12-08): 48 ticks on a 240° arc light up one by one while the number
+ * counts up to its value (432 by default), then a row of capsule bars (a week, by default) rises under it. With `sound`
+ * each lit tick clicks softly and the last one rings. It plays when it scrolls into view and again when `value` changes.
+ * Under reduced motion it shows the end state at once.
+ *
+ * Attributes: `value` (432), `max` (600), `label` (Today), `unit` (kcal), `bars` (`|`-separated numbers),
+ * `days` (`|`-separated short labels for the bars), `sound`, `duration` (seconds, 1.6).
+ * Events: `usa:settle` ({ value }) when the count lands.
+ */
+type UsaTickGaugeElement = UsaElement;
+declare function defineTickGauge(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A button still in its protective film (18.0, after 观默 @guanmo_ai, 2026-12-08). The film has a lifted corner; drag
+ * it, or just press the button, and the film curls back off the face from that corner and falls away, leaving a fresh
+ * button that then works as a normal one (press it and it says Saved). `reset()` puts a new film on.
+ * Under reduced motion the film fades out instead of curling.
+ *
+ * Attributes: `label` (Save), `done-label` (Saved), `peeled` (start without the film), `haptics`.
+ * Events: `usa:peel` ({}) when the film comes off, `usa:press` ({ label }) on each press after that.
+ * Methods: `reset()`.
+ */
+interface UsaPeelButtonElement extends UsaElement {
+    reset(): void;
+}
+declare function definePeelButton(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A floating glass tab bar (18.0, after 观默 @guanmo_ai, 2026-12-07): a frosted pill that bends what is behind it, with a
+ * violet droplet under the current tab. Pick another tab and the droplet stretches toward it like a drop of liquid,
+ * then pulls its tail in and settles with a small bounce; the icon it lands on lifts and turns white. Tabs are real tabs:
+ * arrow keys, Home and End move between them.
+ * Under reduced motion the droplet moves without stretching.
+ *
+ * Attributes: `tabs` (`Label:icon|…`; icons: home, search, heart, bell, user, plus, chat, grid; default Home, Search,
+ * Saved, Profile), `value` (selected index, 0), `haptics`.
+ * Events: `usa:change` ({ index, label }) when the user picks a tab.
+ * Properties: `value`.
+ */
+interface UsaRefractBarElement extends UsaElement {
+    value: number;
+}
+declare function parseTabs(v: unknown): {
+    label: string;
+    icon: string;
+}[];
+declare function defineRefractBar(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Watch glance cards (18.0, after 观默 @guanmo_ai, 2026-12-07): 20 small rounded-square cards in black and orange, each
+ * one glance of a watch: a label, one big number and one small moving figure (a filling ring, a heartbeat line, bars, a
+ * dial, a wave or a pulsing dot), all on the page's 5.5 s breath. Set `value` (and `label`, `unit`) to show your own.
+ * Under reduced motion the figures hold still.
+ *
+ * Attributes: `name` (one of `GLANCE_CARDS`, heart), `value`, `label`, `unit`, `progress` (0…1, for ring / bars / dial),
+ * `size` (px, 168).
+ */
+type UsaGlanceCardElement = UsaElement;
+type Kind = 'ring' | 'line' | 'bars' | 'dial' | 'wave' | 'dot';
+interface Glance {
+    label: string;
+    value: string;
+    unit: string;
+    kind: Kind;
+    p: number;
+}
+declare const GLANCE_CARDS: readonly string[];
+declare function glanceName(v: unknown): string;
+declare function glanceInfo(name: string): Glance;
+declare function defineGlanceCard(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Iridescent edge light (18.0, after 观默 @guanmo_ai's "First Cut" editor, 2026-12-06): wrap any panel and a thin
+ * band of colour — violet, blue, mint, peach — runs around its edge with a soft bloom outside it, the way an app shows
+ * that something is working on this panel. The band travels once around every 5.5 s and swells with the page's breath;
+ * turn it off with `idle` and it fades out. Your content stays as it is, inside.
+ * Under reduced motion the band stands still and only the glow shows.
+ *
+ * Attributes: `idle` (no light), `radius` (px, 22), `width` (band width in px, 2), `glow` (0…1, .6),
+ * `colors` (`|`-separated CSS colours).
+ */
+type UsaFlowEdgeElement = UsaElement;
+declare function defineFlowEdge(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass music player (18.0, after 观默 @guanmo_ai's "Glass Hours", 2026-12-05): a frosted card floating over a slow
+ * ribbon of colour that keeps flowing behind it. Title and artist, a scrubber, play / pause and skip. It plays no sound:
+ * it is the interface, and it reports what the listener does so you can drive real audio with it. While playing, the
+ * time runs and the ribbon flows faster. Under reduced motion the ribbon holds still.
+ *
+ * Attributes: `track` (Glass Hours), `artist` (Lumen), `duration` (seconds, 214), `time` (seconds, 0), `playing`.
+ * Events: `usa:play` ({ time }), `usa:pause` ({ time }), `usa:seek` ({ time }), `usa:skip` ({ direction }) with
+ * direction 1 or -1, `usa:ended` ({}) when the time reaches the end.
+ * Properties: `playing`, `time`.
+ */
+interface UsaRibbonPlayerElement extends UsaElement {
+    playing: boolean;
+    time: number;
+}
+declare function formatClock(s: number): string;
+declare function defineRibbonPlayer(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A dark glass download card (18.0, after 观默 @guanmo_ai, 2026-12-05): the file's name and size, a big counter from 0%
+ * and a thin track a comet runs along, a bright head with a fading tail, while the card's rim catches its light. At 100%
+ * the comet spends itself in a flash and the button turns to Open. Press Download to start (or call `start()`).
+ * Under reduced motion the counter steps up with no comet.
+ *
+ * Attributes: `file` (Glass Hours.mp4), `size` (248 MB), `duration` (seconds, 4), `autoplay`, `label` (Download),
+ * `done-label` (Open), `haptics`.
+ * Events: `usa:progress` ({ percent }) every 10 %, `usa:done` ({ file }) at 100 %, `usa:open` ({ file }) when Open is pressed.
+ * Methods: `start()`, `reset()`.
+ */
+interface UsaDownloadGlowElement extends UsaElement {
     start(): void;
-    stop(): void;
+    reset(): void;
 }
-declare function defineBreathGuide(tag?: string): CustomElementConstructor | undefined;
+/** Download pace: quick start, a slower middle, a burst at the end (0…1 → 0…1). */
+declare function downloadEase(k: number): number;
+declare function defineDownloadGlow(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A bedside heart monitor. A green trace sweeps across the screen at the set rate, writing over the last pass with a
- * small gap ahead of it, and the heart beside the number beats with it. The rate is a spin button (arrow keys, Page
- * Up/Down by ten, or the − and + buttons); outside the alarm limits the number turns red and LOW or HIGH blinks. With
- * `sound`, every beat beeps (after your first press, as browsers ask). The heartbeat keeps its own time; only the
- * baseline's slow wander follows the page breath, the way breathing moves a real trace. It pauses off screen; under
- * reduced motion it shows a still strip of beats.
+ * A small grey line-art bunny for the in-between states of an app (18.0, after 观默 @guanmo_ai, 2026-12-04): it hops in
+ * place with its ears flopping while something loads, its ears droop and a small grey cloud rains on it when something
+ * failed, it sits and looks around on an empty list, and it jumps once with a sparkle when it worked. The line work
+ * breathes on the page's 5.5 s clock. Under reduced motion it holds the pose of each state without moving.
  *
- * Attributes: `bpm` (20–250, 72), `low` (50), `high` (120), `sound`, `breath` (`auto`, `page` or `own`), `label`
- * (Heart rate), `disabled`, `haptics`. Colours `--usa-heart-monitor-screen`, `--usa-heart-monitor-trace`,
- * `--usa-heart-monitor-alarm`.
- * Events: `usa:change` ({ bpm }), `usa:alarm` ({ state: 'low' | 'high' | null, bpm }), `usa:beat` ({ bpm }).
- * Properties: `bpm` (settable), `alarm`.
+ * Attributes: `state` (`loading`, `failed`, `empty`, `success`; loading), `label` (the line under it; each state has
+ * one), `size` (px, 160).
+ * Events: `usa:change` ({ state }) when `state` changes after the first render.
+ * Properties: `state`.
  */
-interface UsaHeartMonitorElement extends UsaElement {
-    bpm: number;
-    readonly alarm: 'low' | 'high' | null;
+interface UsaBunnyStateElement extends UsaElement {
+    state: string;
 }
-declare function defineHeartMonitor(tag?: string): CustomElementConstructor | undefined;
+declare const BUNNY_STATES: readonly ["loading", "failed", "empty", "success"];
+type BunnyState = (typeof BUNNY_STATES)[number];
+declare function bunnyState(v: unknown): BunnyState;
+declare function defineBunnyState(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A potted plant that needs you now and then. The soil dries out over `dry-hours` (sped up by `speed`, so a demo can
- * dry in a minute); below 0.35 the leaves start to hang and turn dull, and when it is dry they go limp. Water it
- * and drops fall, the soil darkens and the leaves lift back; too much and the pot says it is soggy and drains slowly.
- * The leaves sway gently on the page breath on an 18 page and their own lap otherwise. A meter under the pot shows the
- * moisture to everyone, and a change of state (thirsty, dry, watered) is announced once. Under reduced motion nothing
- * sways or falls; the leaves still show how the plant is.
+ * Pull to refresh with a cat's paw (18.0, after 观默 @guanmo_ai, 2026-12-01): wrap a list and pull it down from the top;
+ * a soft pink 3D paw reaches down from above, its toe beans spreading as you pull. Let go past the line and the paw pats
+ * the list twice while it refreshes, then pulls back up; let go early and it slips away. `done()` ends a refresh you
+ * handle yourself; otherwise it ends after `duration`. A Refresh button appears when it has keyboard focus.
+ * Under reduced motion the paw appears and leaves without stretching or patting.
  *
- * Attributes: `moisture` (0–1.4 at the start, 0.7), `dry-hours` (hours for a wet pot to dry, 72), `speed` (1),
- * `leaves` (3–9, 7), `name` (what the plant is called, Plant), `breath` (`auto`, `page` or `own`), `disabled`,
- * `haptics`. Colours `--usa-houseplant-leaf`, `--usa-houseplant-pot`.
- * Events: `usa:water` ({ moisture }), `usa:thirsty` ({ moisture }) when it first drops below 0.35.
- * Properties: `moisture`, `state` (dry, thirsty, moist, wet or soggy). Methods: `water(amount?)`.
+ * Attributes: `threshold` (px, 80), `duration` (seconds, 1.6; 0 waits for `done()`), `label` (Refresh), `haptics`.
+ * Events: `usa:refresh` ({}) when a refresh starts (cancel it to stop the default end), `usa:done` ({}) when it ends.
+ * Methods: `refresh()`, `done()`.
  */
-interface UsaHouseplantElement extends UsaElement {
-    readonly moisture: number;
-    readonly state: string;
-    water(amount?: number): void;
+interface UsaPawRefreshElement extends UsaElement {
+    refresh(): void;
+    done(): void;
 }
-declare function defineHouseplant(tag?: string): CustomElementConstructor | undefined;
+declare function definePawRefresh(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A wind chime: metal tubes hung from a wooden bar, longest for the lowest note. Sweep the pointer across them and
- * every tube the stroke passes rings and swings, however fast you go; tap one, or move along them with the arrow keys
- * and press Enter or Space, to strike it alone. Each tube swings as a damped pendulum. With `wind`, a breeze rises and
- * falls on the page breath (18) or its own slow lap and now and then knocks a tube into ringing. With `sound` each
- * strike plays a soft bell at the tube's note (after your first press, as browsers ask). Under reduced motion the
- * tubes do not swing; they still ring and light.
+ * A liquid glass button: Liquid Glass UI's GlassButton (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL2
+ * engine. It swells under the pointer and grows when pressed; hold it and drag away and it comes after the pointer a
+ * little way, stretched like gel, then swings back. Clear glass bends the page behind it; tinted glass takes its colour
+ * from the button's own background (`color`, or a class of yours). A label or an icon that changes comes in out of a
+ * blur, letter by letter for plain text. Without WebGL2 it keeps a frosted CSS look.
  *
- * Attributes: `notes` (3–8 notes, `C5 D5 E5 G5 A5`), `wind` (0–1, 0), `sound`, `breath` (`auto`, `page` or `own`),
- * `label` (Wind chime), `disabled`, `haptics`. Colours `--usa-wind-chime-tube`, `--usa-wind-chime-wood`,
- * `--usa-wind-chime-sail`.
- * Events: `usa:ring` ({ note, index, by: 'pointer' | 'key' | 'wind' }). Methods: `ring(index)`.
+ * Attributes: `label` (else the element's text), `material` (clear | tinted), `size` (sm 32 · md 40 · lg 48 · xl 64 px),
+ * `icon` (a name: play, arrow, arrow-left, plus, check, search, more … or a child `<svg slot="icon">`), `icon-position`
+ * (start | end; end), `tint` (clear glass cover, 0–1; 0.6), `color` (tinted glass colour, any CSS colour), `ink` (text
+ * colour), `pull` (`false` keeps it in place), `tempo` (default | quick), `href` (a link), `type`, `disabled`.
+ * Classes on the element go on the glass host, as `className` does in the original.
+ * Events: `usa:press` ({ label }). Property `action` (a function; a returned Promise keeps it pending). Methods:
+ * `press()`, `setLabel(text)`.
  */
-interface UsaWindChimeElement extends UsaElement {
-    ring(index: number): void;
+interface UsaGlassButtonElement extends UsaElement {
+    action: (() => unknown) | null;
+    readonly busy: boolean;
+    press(): void;
+    setLabel(text: string): void;
 }
-declare function defineWindChime(tag?: string): CustomElementConstructor | undefined;
+declare function defineGlassButton(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A lighthouse at dusk that shows a real light characteristic, the code printed on sea charts: `Fl(2) W 10s` is two
- * white flashes every ten seconds. It understands fixed (F), flashing (Fl, with a group), long-flashing (LFl),
- * occulting (Oc, mostly light with short eclipses), isophase (Iso, equal light and dark), quick (Q) and very quick
- * (VQ) lights in white, red, green or yellow. Pick one of the presets or set `light`; the characteristic is spelled out
- * in words underneath. The light keeps its own rhythm, as it must to be recognised; only the sea under it moves on the
- * page breath (18) or its own lap. It pauses off screen; under reduced motion the sea is still and the lamp switches
- * without a fade.
+ * A glass button for one async action: Liquid Glass UI's GlassActionButton (MIT, github.com/bilalgursen/liquid-glass).
+ * Its arrow is a separate glass droplet. Press it and the droplet melts into the body and stays merged while the action
+ * runs (a spinner) and after it succeeds (a check draws itself in and the glass swells). If the action fails the
+ * droplet splits off again and `error-label` shows until the next press. With `sweep` a colour wave turns the whole
+ * page on a success.
  *
- * Attributes: `light` (`Fl(2) W 10s`), `presets` (codes separated by `|`, or `none` to hide the list), `breath`
- * (`auto`, `page` or `own`), `label` (Lighthouse), `disabled`. Colours `--usa-lighthouse-sky`, `--usa-lighthouse-sea`,
- * `--usa-lighthouse-beam`.
- * Events: `usa:change` ({ code, words }) when another light is picked. Properties: `light` (the code, settable), `on`.
+ * Attributes: `label` (else the text), `pending-label`, `success-label`, `error-label`, `reset-after` (ms; 0 keeps the
+ * result), `icon` (a name or a child `<svg slot="icon">`; the arrow), `material` (clear | tinted; clear), `size`
+ * (sm | md | lg), `tint` (0–1), `sweep`, `from` (top | bottom | left | right | center), `colors` (four hex colours,
+ * comma separated), `duration` (the demo work in ms when there is no `action`; 1400), `fail` (the demo work fails),
+ * `disabled`. Classes on the element go on the glass host.
+ * Events: `usa:action` (the work starts), `usa:success`, `usa:error` ({ error }), `usa:reset`.
+ * Property `action` (returns a Promise). Methods `run()`, `reset()`. Property `state` (idle | pending | success | error).
  */
-interface UsaLighthouseElement extends UsaElement {
-    light: string;
-    readonly on: boolean;
+interface UsaGlassActionButtonElement extends UsaElement {
+    action: (() => unknown) | null;
+    readonly state: 'idle' | 'pending' | 'success' | 'error';
+    run(): Promise<boolean>;
+    reset(): void;
 }
-declare function defineLighthouse(tag?: string): CustomElementConstructor | undefined;
+declare function defineGlassActionButton(tag?: string): CustomElementConstructor | undefined;
+
+type WaveType = 'vertical' | 'horizontal' | 'center';
+type RGB = [number, number, number];
+interface Palette {
+    colors: RGB[];
+    /** The fringe riding ahead of the front. */
+    ahead: RGB;
+    /** The fringe trailing behind it. */
+    behind: RGB;
+}
+interface WaveStyle {
+    type: WaveType;
+    anticipation: number;
+    travel: number;
+    launchGap: number;
+    linger: number;
+    rimFade: number;
+    returnSpeed: number;
+    /** The front's travel curve, as CSS cubic-bezier(easeX1, easeY1, easeX2,
+        easeY2). Left out, it is (0.22, 1, 0.36, 1). */
+    easeX1?: number;
+    easeY1?: number;
+    easeX2?: number;
+    easeY2?: number;
+    pull: number;
+    inhale: number;
+    gatherGlow: number;
+    gatherDots: number;
+    amplitude: number;
+    lensWidth: number;
+    aberration: number;
+    swell: number;
+    blur: number;
+    blurAhead: number;
+    blurBehind: number;
+    lead: number;
+    tail: number;
+    strength: number;
+    rimWidth: number;
+    rimUnevenness: number;
+    rimStrength: number;
+    rimSoftness: number;
+    cornerRadius: number;
+    rimPulse: number;
+    hairlineWidth: number;
+    hairlineOpacity: number;
+    hairlineWhite: number;
+    hairlineLinger: number;
+    hairlineFade: number;
+    orientation: number;
+    particleCount: number;
+    particleSize: number;
+    particleReach: number;
+    particleFlight: number;
+    particleGap: number;
+    particleLife: number;
+    particleSpread: number;
+    palette: Palette;
+}
 
 /**
- * A cup of tea, made properly. Pick the tea and pour: the water goes in at that tea's temperature (80 °C for green,
- * 95 °C for black, from common brewing guides), the cup colours as it steeps and it tells you when the steeping
- * time is up. Then it cools the way a real cup does (Newton's cooling toward the room), the steam thins as it goes, and
- * the read-out says whether it is scalding, hot, just right, warm or cold. Sip takes a fifth of the cup. `speed` runs
- * the clock faster for a demo. The steam drifts on the page breath (18) or its own lap; the tea keeps real time.
- * Under reduced motion the steam is still and fades with the heat.
- *
- * Attributes: `tea` (green, white, oolong, black or herbal; black), `room` (°C, 21), `speed` (1), `breath` (`auto`,
- * `page` or `own`), `label` (Tea), `disabled`, `haptics`. Colours `--usa-tea-cup-china`.
- * Events: `usa:pour` ({ tea, temp }), `usa:steeped` ({ tea, seconds }), `usa:sip` ({ temp, word, level }),
- * `usa:cool` ({ temp }) when it drops below 35 °C. Properties: `temp`, `level` (0–1), `tea`. Methods: `pour()`,
- * `sip()`.
+ * The turn. Times in ms: `gather` is how long the page takes to lean in while the work runs (and
+ * the least the work is given), `snap` how long the rest of the way takes once it is done (the
+ * whole way: less from where the lean already is), `release` how long the page takes to let go
+ * (the old page, that is: what is left of the lean goes with it once the band has crossed),
+ * `run` how long the band travels, `ramp` how long it takes to come up to strength. `hold` is how
+ * far in the page leans while it waits and `strike` how far in the blow takes it once the work is
+ * done (1 is as far as a slide pulls the page at most; up to 2 is further in), `sink` how far what
+ * was pressed goes in with the page once its sweep has begun (0: it is left as it is, the page
+ * leaning in around it; 1: it shrinks towards the point as the page beside it does; a slide's pull
+ * before the sweep is never touched), `beat` how long the blow waits once the work is done (ms; 0:
+ * it lands at once): what was pressed shows its success in that time, its swell and its light, and
+ * the blow lands as the light fades (the page takes that much longer to lean in, so it never stands
+ * still), and `peek` how far
+ * along its travel the band waits. The blow lands as the band leaves: a crest runs out of the
+ * slide through the old page, `ripple` strong (0: none; 1: a toast's own) and `rippleRun` ms to
+ * the end of the lean's field. The band: `tight` is how narrow it is (higher is narrower), `curve` how far its ends
+ * trail its middle (a share of the screen's height), `alpha` its strength at the crest,
+ * `brightness` its colour on a light page and `dim` on a dark one, `swell` the highlights on the
+ * crest. `palette` is a + b × cos(2π(c × t + d)), a triplet each. `from` is where the band comes
+ * from: a side of the screen, or `center`, a ring that opens from the place that was pressed.
+ * `colors` is four colours of your own (hex) in place of the palette; `null` keeps the palette. A
+ * band given colours is a front with a wake (`wake`), and reads them from the back of the wake to
+ * its front: deep, vivid, light, pale. `edge` is how far in from the edges of the screen the band leaves its colour
+ * where it has passed (CSS px; 0: it leaves none). `tones` is how far the colours run across the
+ * band's own width and along it (round a ring), so that it shows several of them at once
+ * (0: the band is the colour of where it is on the screen, as glimm's is). `soft` is how wide the
+ * old page runs into the new one under a band from a side, in half-widths of the band either side
+ * of its crest (0: the old page is cut along the crest; glimm's own dissolve is 1.2), and `dusk`
+ * how much the rest of the page darkens while it leans in, least at the point (0 to 1; glimm's is
+ * 0.09). `wake` turns a band with `colors`
+ * into a front with a wake, and is how long the wake is (CSS px; 0: that band is a crest too, as
+ * above, its four colours run into one another); the palette's band is a crest whatever it is.
+ * `line` is how thick the pale line at the front is (CSS px) and `dots` how many specks of
+ * light the wake carries (0 to 1). With a wake, `tones` is how uneven its length is, and `linger`
+ * how long the colour stays on an edge: until the front is that many screens past it.
+ * While the slide is pulled (`pullPage`): `drag` is how far in the page has leaned by the end of
+ * the track (0 to 1; 0: it waits for the slide to end), `dragCurve` how the lean follows the thumb
+ * (1: with it, higher: late, lower: early) and `dragHaze` how soft the ring around the point is
+ * by then (0 to 1). `warm` is how long after `pullPage` is called what the lean and the sweep make
+ * the first time is made ahead (ms; 0: as they are first needed, in the middle of the first pull).
+ * `look` is what crosses the screen once the page has been struck: `wave`. (`band` is the band
+ * that plays where there is no WebGL2, which all of the numbers above about a band belong to; it
+ * is not offered as a look, and is kept only for a turn that is drawn as glimm's own, such as a
+ * theme switch.) `wave` is the wave's own numbers, over the defaults of
+ * its type (a ring for `center`, a front for a side; see glass-wave-model.ts), and `letGo` how long
+ * the page takes to let go of its lean as the wave leaves (ms).
  */
-interface UsaTeaCupElement extends UsaElement {
-    readonly temp: number;
-    readonly level: number;
-    readonly tea: string;
-    pour(): void;
-    sip(): void;
-}
-declare function defineTeaCup(tag?: string): CustomElementConstructor | undefined;
+type SweepFrom$1 = 'top' | 'bottom' | 'left' | 'right' | 'center';
+/** What crosses the screen once the page has been struck: the wave. `band` is the band that plays where there is no WebGL2, not a look to choose. */
+type SweepLook = 'wave' | 'band';
+/** Any of the wave's own numbers (`glass-wave-model.ts`), over the defaults of its type. Lengths are in points: they grow with the screen. */
+type SweepWave = Partial<Omit<WaveStyle, 'type' | 'palette' | 'cornerRadius'>>;
+declare const SWEEP: {
+    look: SweepLook;
+    wave: SweepWave;
+    letGo: number;
+    from: SweepFrom$1;
+    colors: readonly string[] | null;
+    edge: number;
+    tones: number;
+    soft: number;
+    dusk: number;
+    wake: number;
+    line: number;
+    dots: number;
+    linger: number;
+    drag: number;
+    dragCurve: number;
+    dragHaze: number;
+    warm: number;
+    gather: number;
+    hold: number;
+    strike: number;
+    sink: number;
+    beat: number;
+    snap: number;
+    ripple: number;
+    rippleRun: number;
+    release: number;
+    run: number;
+    ramp: number;
+    peek: number;
+    tight: number;
+    curve: number;
+    alpha: number;
+    brightness: number;
+    dim: number;
+    swell: number;
+    palette: {
+        a: number[];
+        b: number[];
+        c: number[];
+        d: number[];
+    };
+};
+type SweepOptions = {
+    /** What the page leans in towards: a point of the viewport, CSS px. */
+    at: {
+        x: number;
+        y: number;
+    };
+    /** The element that was pressed: it is left as it is while the page leans in around it. */
+    keep?: Element;
+    /**
+     * What a ring (`from: 'center'`) comes out from under: the band is drawn around it, not over
+     * it, and it stays in front until the ring has left it behind. Default: `keep`. `null`: nothing
+     * is kept clear of the ring, and it crosses what was pressed as it crosses the page. That is for
+     * glass the page shows through: kept clear, it would be a hole of the page's colour in the band.
+     */
+    under?: Element | null;
+    /** How far the lean reaches, as `leanPage` takes it (CSS px; default: the shorter side of the screen). */
+    span?: number;
+    /** A line of the viewport the lean does not reach above (CSS px from its top), as `leanPage` takes it: what runs by itself up there is left alone. */
+    above?: number;
+    /** Where the band comes from: a side of the screen, or `center`, a ring that opens from `at`. Default: `SWEEP.from`. */
+    from?: SweepFrom$1;
+    /**
+     * Four colours of your own (hex), from the back of the band's wake to its front (deep, vivid,
+     * light, pale); `null` is the kit's palette. Default: `SWEEP.colors`.
+     */
+    colors?: readonly string[] | null;
+    /**
+   * Numbers of `SWEEP` for this turn alone: a turn that is not the app's usual one (a quick one,
+   * a palette of its own) without touching `SWEEP`. `from` and `colors` above win over it.
+   */
+    tune?: Partial<typeof SWEEP>;
+    /**
+     * What the page waits on. It leans in for as long as this takes (`SWEEP.gather` ms at the
+     * least, so that the lean is seen however soon the work is done), and the band leaves when it settles.
+     */
+    work: Promise<unknown>;
+    /** Turns the page. It runs inside the view transition, so what it returns is waited for (200 ms at most). */
+    change: () => unknown;
+};
+/**
+ * Turns the page behind a band. `false` when nothing plays (reduced motion, no WebGL, no view
+ * transitions, a hidden page, or a sweep already on the screen): `change` is not called then.
+ */
+declare function sweepPage({ at: point, keep, under, span, above, tune, work, change, ...own }: SweepOptions): boolean;
+/**
+ * What a sweep from a control is given: the point the page leans in towards, what is left as it
+ * is, and how far the lean reaches. The page leans in towards where the band comes from, so that
+ * the bend and the light are one thing: for a band from a side, the place on that side of the
+ * screen in line with the control (the band's middle, the first of it to come, is in line with it
+ * too); for a ring, the control's middle, or the far end of a slide's track, where the slide
+ * ended. A ring comes out from under the control itself, or from under a slide's thumb: its track
+ * has drawn in around the thumb by then, and a band kept clear of where the track was would show
+ * its shape. What is left as it is, is the control, or the box around it marked
+ * `data-sweep-keep`: glass reaches past its host (a held thumb's shadow falls under the track),
+ * and the picture of the page, which lies over everything, would cut it off at the host's edge.
+ * The lean stays under anything above the control that is marked `data-sweep-above` (a band from
+ * the top is leaned towards from under it, and a ring's reach stops short of it): what runs by
+ * itself up there (a marquee) would stand still in a picture, and have it taken again and again.
+ * `from` is where the band will come from, when it is not `SWEEP.from`.
+ */
+declare function sweepFrom(control: Element, from?: SweepFrom$1): Pick<SweepOptions, 'at' | 'keep' | 'under' | 'span' | 'above' | 'from'>;
 
 /**
- * A wall clock with a seconds pendulum, the kind that has to be wound. It shows your time (or starts at `time`), the
- * pendulum swings once a second in step with the seconds hand, and it strikes the hours and once at the half hour:
- * with `sound` you hear a bell (after your first press, as browsers ask), and the count is announced either way. The
- * spring runs down over `run` minutes; the swing gets smaller as it does, and when it is spent the pendulum and the
- * hands stop, and the clock is slow from then on until you set it, like a real one. Wind turns the key a quarter of a
- * full winding. The pendulum keeps its own time; only the warm light on the wall behind follows the page breath (18)
- * or its own lap. Under reduced motion the pendulum hangs still and the clock still keeps time.
+ * Liquid Glass UI's page sweep (MIT, github.com/bilalgursen/liquid-glass): a band of colour that turns the whole page.
+ * While the work runs the page leans in towards the button; when it is done the new page is uncovered behind the band,
+ * which bends and blurs the page as it passes and leaves its colour on the edges. It comes from a side of the screen, or
+ * opens as a ring from under the button (`from="center"`). Where nothing can play (reduced motion, no WebGL, no view
+ * transitions) the page just turns.
  *
- * Attributes: `time` (`HH:MM` or `HH:MM:SS` to start at, else now), `run` (minutes a full winding lasts, 1–10080, 60),
- * `wound` (0–1 at the start, 1), `sound`, `breath` (`auto`, `page` or `own`), `label` (Clock), `disabled`, `haptics`.
- * Colours `--usa-pendulum-clock-case`, `--usa-pendulum-clock-brass`, `--usa-pendulum-clock-face`.
- * Events: `usa:wind` ({ wound }), `usa:strike` ({ count, hour, minute }), `usa:stop`. Properties: `time` (`HH:MM:SS`
- * shown), `wound` (0–1), `running`. Methods: `wind()`, `set(time)` to set the hands.
+ * With no label it shows the docs' first demo: a payment (`Pay now`, a GlassActionButton with `sweep`) that turns green
+ * and opens a green ring over the screen. `demo="options"` is the docs' second: choose where the band comes from and
+ * its four colours, then play it, with the call as it stands written under it.
+ *
+ * Attributes: `label` (a plain glass button that plays the sweep), `from` (top | bottom | left | right | center),
+ * `palette` (kit | green | ocean | sunset | candy | mono), `colors` (four hex colours, back to front, comma separated),
+ * `duration` (the work in ms when there is no `work`; 300), `icon` (a Hugeicons name), `size` (sm | md | lg | xl),
+ * `material` (clear | tinted), `disabled`, `demo` (pay | options). Events: `usa:sweep` ({ waved }) when it starts,
+ * `usa:change` ({ waved }) when the page should change. Property `work` (a function returning the Promise to wait on).
+ * Method `sweep()`.
  */
-interface UsaPendulumClockElement extends UsaElement {
-    readonly time: string;
-    readonly wound: number;
-    readonly running: boolean;
-    wind(): void;
-    set(time: string): void;
+interface UsaGlassSweepElement extends UsaElement {
+    work: (() => Promise<unknown>) | null;
+    sweep(): boolean;
 }
-declare function definePendulumClock(tag?: string): CustomElementConstructor | undefined;
+declare function defineGlassSweep(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A small aquarium. The fish wander on their own, keeping off the glass; Feed scatters flakes that sink slowly, and
- * every fish turns for the nearest one and eats it when it gets there. Tap the glass (or press Tap the glass) and the
- * fish near it dart away, then calm down. Bubbles rise from the sand; the weed and the light through the water move on
- * the page breath (18) or their own lap. It pauses off screen; under reduced motion the fish stay where they are and
- * feeding just says the fish have eaten.
+ * A segmented control whose selection slides as a liquid glass lens: Liquid Glass UI's GlassTabs (MIT,
+ * github.com/bilalgursen/liquid-glass). When the selection changes the lens leaves the old pill, swells into clear glass
+ * that bends and magnifies the options it passes, then settles into the flat pill again. Press and hold opens the glass
+ * where the press lands; drag it and let go to select. It is a radio group: one tab stop, arrows move the selection.
  *
- * Attributes: `fish` (1–10, 5), `seed` (3), `colors` (fish colours separated by spaces or commas), `breath` (`auto`,
- * `page` or `own`), `label` (Aquarium), `disabled`, `haptics`. Colours `--usa-aquarium-water`, `--usa-aquarium-sand`,
- * `--usa-aquarium-weed`.
- * Events: `usa:feed` ({ flakes }), `usa:eat` ({ fish, left }), `usa:tap` ({ x, y }). Properties: `flakes` (left).
- * Methods: `feed(count?)`, `tap(x?, y?)` (0–1 across and down the tank).
+ * Attributes: `options` (`value:Label|…`; or `<option value="…" data-icon="…">Label</option>` children), `icons`
+ * (icon names, `|`-separated, in option order), `value`, `size` (sm | md | lg), `orientation` (horizontal | vertical),
+ * `label` (the group's accessible name), `name` (submits with a form), `highlight` (classes of the selected pill, its
+ * colour is the lens colour; `bg-white dark:bg-neutral-700`), `disabled`. Classes on the element go on the group.
+ * Events: `usa:change` ({ value, index }). Property `value`.
  */
-interface UsaAquariumElement extends UsaElement {
-    readonly flakes: number;
-    feed(count?: number): void;
-    tap(x?: number, y?: number): void;
+interface UsaGlassTabsElement extends UsaElement {
+    value: string;
 }
-declare function defineAquarium(tag?: string): CustomElementConstructor | undefined;
+declare function defineGlassTabs(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * The moon tonight, or on any night you like. It works out the moon's age from the length of the lunar month and a
- * known new moon, draws the lit part with the terminator where it falls, and says the phase, how much is lit and when
- * the next full and new moons are (good to a day or so; it is an average month, not an almanac). Drag across the moon,
- * or use the arrow keys (a day), Page Up and Page Down (a week) and Home (back to today), to move through the days.
- * The soft glow around it follows the page breath (18) or its own lap. Under reduced motion the glow is still.
+ * A small tinted glass drop with its word flowing through it: Liquid Glass UI's GlassBadge (MIT,
+ * github.com/bilalgursen/liquid-glass). The text is drawn beneath the glass, so the rim bends each letter as it passes,
+ * and what sits behind the badge shows through, softly blurred. Hovering the badge's positioned parent (a card it sits
+ * on) speeds the flow up. Reduced motion: still, centred text. Without WebGL2 a CSS marquee runs instead.
  *
- * Attributes: `date` (an ISO date or date-time to show, else now), `locale` (for the dates, the page's language),
- * `breath` (`auto`, `page` or `own`), `label` (Moon), `disabled`. Colours `--usa-moon-phase-light`,
- * `--usa-moon-phase-dark`.
- * Events: `usa:change` ({ date, age, lit, phase }) when the day moves. Properties: `date` (a Date, settable), `age`,
- * `lit`, `phase`.
+ * Attributes: `text` (else the element's text; one short word reads best), `dot-color` (the dot between repeats;
+ * the text colour), `speed` (loops per second; 0.4), `tint` (0–1; 0.82), `color` (the badge's colour; #3291FF), `ink`
+ * (text colour). Classes on the element go on the badge, as `className` does in the original (`absolute -top-2
+ * -right-2`, `w-20`, `bg-emerald-500` …).
  */
-interface UsaMoonPhaseElement extends UsaElement {
-    date: Date;
-    readonly age: number;
-    readonly lit: number;
-    readonly phase: string;
-}
-declare function defineMoonPhase(tag?: string): CustomElementConstructor | undefined;
+type UsaGlassBadgeElement = UsaElement;
+declare function defineGlassBadge(tag?: string): CustomElementConstructor | undefined;
 
 /**
- * A paper pinwheel on a stick. Drag it round and let go, or flick it, and it keeps the spin you gave it and coasts to
- * a stop on air drag; hold Blow (or press and hold Space or Enter on the wheel) and it speeds up as long as you blow.
- * The turns a minute are shown, and announced when it comes to rest. When nobody is spinning it, a light breeze rocks
- * it on the page breath (18) or its own lap. Under reduced motion it turns without animating: the read-out still says
- * how fast.
+ * Liquid Glass UI's GlassSlideToConfirm (MIT, github.com/bilalgursen/liquid-glass): a slide-to-confirm track whose
+ * thumb is a liquid glass lens. Drag the thumb to the end to run one deliberate action; let go early and it springs
+ * back. While held the glass clears, bends the fill and the label it passes, stretches with its speed, and the track
+ * swells around it like a membrane; the fill trails it on a bridge that thins as they pull apart. At the end the track
+ * draws in to a ring around the thumb with a spinner, then the glass takes the fill's colour and the chevron bends into
+ * a check. It is a slider: arrows move a tenth, Home returns, End confirms, holding Space or Enter glides it there.
  *
- * Attributes: `blades` (3–8, 4), `friction` (how fast it slows, per second, 0.9), `colors` (blade colours separated
- * by spaces or commas), `breath` (`auto`, `page` or `own`), `label` (Pinwheel), `disabled`, `haptics`. Colour
- * `--usa-pinwheel-stick`.
- * Events: `usa:spin` ({ rpm }) when you set it going, `usa:stop` when it comes to rest. Properties: `rpm`, `angle`.
- * Methods: `spin(degPerSec)`.
+ * Attributes: `label` (else the text), `pending-label`, `success-label`, `error-label`, `threshold` (0.5–1; 0.9),
+ * `reset-after` (ms; 0 stays confirmed), `hint` (`false`: no nudge), `shimmer` (`false`: plain label), `icon` (a
+ * Hugeicons name, or a child with `slot="icon"`), `size` (sm | md | lg | xl), `fill` (`false`: a bare track), `color`
+ * (the fill's colour), `mirror` (the held thumb's rim mirrors the page around it), `duration` (demo work in ms when
+ * there is no `action`; 1400), `fail`, `disabled`, `demo` (compact | alarm: the docs demos; with no label the compact
+ * one). Events: `usa:confirm` (the work starts), `usa:success`, `usa:error` ({ error }), `usa:reset`. Property
+ * `action`; method `reset()`.
  */
-interface UsaPinwheelElement extends UsaElement {
-    readonly rpm: number;
-    readonly angle: number;
-    spin(degPerSec: number): void;
+interface UsaGlassSlideConfirmElement extends UsaElement {
+    action: (() => unknown) | null;
+    reset(): void;
 }
-declare function definePinwheel(tag?: string): CustomElementConstructor | undefined;
+declare function defineGlassSlideConfirm(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A card made of liquid glass: Liquid Glass UI's GlassCard (MIT, github.com/bilalgursen/liquid-glass). Your content
+ * sits on it; its face frosts and tints whatever lies behind the card, so the text stays readable, and its rim pulls the
+ * backdrop towards the centre. It stays still under the pointer: a card holds content, it is not a button.
+ *
+ * Attributes: `material` (clear | tinted; clear), `tint` (clear glass cover 0–1; 0.85 light, 0.62 dark), `blur` (frost
+ * in px; 3), `live` (repaint the backdrop every frame, for something that moves behind the card), `color` (tinted
+ * glass colour), `radius` (px; 28), `padding` (px). Classes on the element go on the card, as `className` does in the
+ * original (`w-64 p-5`, `rounded-3xl` …).
+ */
+type UsaGlassCardElement = UsaElement;
+declare function defineGlassCard(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass slider: Liquid Glass UI's RangeSlider (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * At rest the thumb is a flat white pill; held, it turns into a clear glass lens that swells, bends and magnifies the
+ * track beneath it, and stretches with the speed it is dragged at. Click the track to jump; arrow keys, Page Up / Down.
+ *
+ * Attributes: `label` (Volume), `value` (50), `min` (0), `max` (100), `step` (1), `size` (sm 8 · md 12 · lg 18 · xl 26
+ * px track), `color` (fill: hex, rgb() or a name; the kit's blue), `start-icon` / `end-icon` (sun, moon, plus, minus,
+ * check, close, search, arrow-right, chevron-down, settings, bell, volume, sparkle), `show-value` (`false` hides it),
+ * `theme` (light | dark), `name` (submits the value), `rest-frost` (1 = white pill, 0 = clear glass at rest),
+ * `lens-scale` (0.57–1), `refraction` (37), `dispersion` (0.12), `magnification` (0). Classes go on the slider's box.
+ * Events: `usa:input` ({ value }) while moving, `usa:change` ({ value }). Property `value`.
+ */
+interface UsaGlassSliderElement extends UsaElement {
+    value: number;
+}
+declare function defineGlassSlider(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass switch: Liquid Glass UI's Switch (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * The knob is a white pill on an iOS-proportioned track; as it crosses the track (and while it is held) it swells into
+ * a clear glass lens that bends the fill beneath it, then settles with a small overshoot. Drag it, flick it, or tap.
+ *
+ * Attributes: `checked`, `label` (else the text; `Notifications`), `description`, `size` (sm 22 · md 28 · lg 36 px),
+ * `color` (on colour: hex, rgb() or a name; the kit's blue), `label-side` (left | right), `theme` (light | dark; else the
+ * page), `name` (submits while on), `lens-scale` (1.55), `refraction` (26), `knob-bounce` (0.3), `disabled`.
+ * Event `usa:change` ({ checked }). Property `checked`.
+ */
+interface UsaGlassSwitchElement extends UsaElement {
+    checked: boolean;
+}
+declare function defineGlassSwitch(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass checkbox: Liquid Glass UI's Checkbox (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * A glass cap sits over a recessed box; ticked, the box fills with colour and the check draws itself in beneath the
+ * glass, which bends it. The cap swells while pressed. `shape="circle"` makes a round one.
+ *
+ * Attributes: `checked`, `label` (else the text; `Remember this device`), `description`, `shape` (rounded | circle),
+ * `size` (sm 18 · md 22 · lg 28 px), `color` (hex, rgb() or a name; the kit's blue), `theme` (light | dark), `name`
+ * (submits while checked), `swell` (1.18), `disabled`. Event `usa:change` ({ checked }). Property `checked`.
+ */
+interface UsaGlassCheckboxElement extends UsaElement {
+    checked: boolean;
+}
+declare function defineGlassCheckbox(tag?: string): CustomElementConstructor | undefined;
+
+interface GlassOption {
+    value: string;
+    label: string;
+    disabled?: boolean;
+    icon?: string;
+}
+/** `"day|week:Week|month"` → options. A `value:Label` pair keeps both, a lone word is used for both; `!` before a word disables it. */
+declare function parseOptions(text: string | null | undefined): GlassOption[];
+/**
+ * Displacement of one point of a rounded-rectangle lens of size `w`×`h`, corner radius `r` and bezel `bezel` (px).
+ * Inside the bezel the glass is a convex squircle rim: the backdrop is pulled inward along the rim's normal, most
+ * strongly at the edge, eased to nothing where the flat face starts. Returns `{ dx, dy }` in -1…1.
+ */
+declare function lensSample(x: number, y: number, w: number, h: number, r: number, bezel: number): {
+    dx: number;
+    dy: number;
+};
+type Side = 'top' | 'bottom' | 'left' | 'right';
+type Align = 'start' | 'center' | 'end';
+interface Rect {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+}
+/**
+ * Where a panel of `w`×`h` goes beside `anchor` inside the viewport `vw`×`vh`: on `side` (flipped when the other side
+ * has more room), aligned `align`, `gap` px away, then nudged inside an 8 px margin.
+ */
+declare function placePanel(anchor: Rect, w: number, h: number, vw: number, vh: number, side: Side, align: Align, gap: number, flip?: boolean): {
+    x: number;
+    y: number;
+    side: Side;
+};
+interface SearchItem {
+    value: string;
+    label: string;
+    description?: string;
+    keywords?: string;
+    icon?: string;
+    disabled?: boolean;
+}
+/** How well `query` matches an item: 3 a prefix of the label, 2 a word of it, 1 anywhere (label, keywords, description), 0 none. */
+declare function matchScore(query: string, item: SearchItem): number;
+/** Ranked matches across layers (best score first, then layer order, then label), at most `limit`. */
+declare function searchLayers<L extends {
+    name: string;
+    items: SearchItem[];
+}>(layers: L[], query: string, only: string | null, limit?: number): {
+    layer: string;
+    item: SearchItem;
+    score: number;
+}[];
+/** Look of the toast `depth` places behind the newest (0 = front): each one 10 px further back and a little smaller. */
+declare function stackLook(depth: number, maxVisible: number, expanded: boolean, gap?: number): {
+    y: number;
+    scale: number;
+    opacity: number;
+};
+/** Did a swipe dismiss the toast? Far enough (40 % of its size) or fast enough (0.5 px/ms) toward its edge. */
+declare function swipeDismiss(distance: number, velocity: number, size: number): boolean;
+interface ReelParts {
+    year: number;
+    month: number;
+    day: number;
+    hour: number;
+    minute: number;
+}
+/** A local ISO-like string → parts (`2026-12-10T09:30`, `2026-12-10`, `09:30`); null when it does not parse. */
+declare function parseReel(v: string | null | undefined, now?: Date): ReelParts | null;
+/** Parts → `2026-12-10T09:30` (`date` mode drops the time, `time` mode the date). */
+declare function formatReel(p: ReelParts, mode: 'datetime' | 'date' | 'time'): string;
+type SweepFrom = 'top' | 'bottom' | 'left' | 'right' | 'center';
+/** The sweep palettes, back to front: deep, vivid, light, pale. `kit` is Motionary's own ice-to-cobalt. */
+declare const SWEEP_PALETTES: Record<string, [string, string, string, string]>;
+declare function sweepColors(palette: string | null | undefined, colors: string | null | undefined): [string, string, string, string];
+/**
+ * The wave front at progress `t` (0–1, eased by the caller) as a CSS `polygon()` that covers what the wave has passed
+ * (the new page). The front is a gentle travelling sine; `center` opens a ring around (`cx`, `cy`).
+ */
+declare function sweepPolygon(from: SweepFrom, t: number, w: number, h: number, cx?: number, cy?: number, points?: number): string;
+
+/**
+ * A select whose list is one body of liquid glass with its field: Liquid Glass UI's GlassSelect (MIT,
+ * github.com/bilalgursen/liquid-glass). Opening it, the list swells out of the whole field, holds on by a neck that thins
+ * and snaps, and closing plays the same motion backwards. Arrows move, typing jumps, Enter picks, Escape closes.
+ *
+ * Options: `<option value="express">Express</option>` children (`disabled` greys one out), or
+ * `options="standard:Standard|express:Express|!pickup:Pickup"`. Attributes: `label`, `placeholder`, `value`, `name`
+ * (submits with a form), `width` (CSS length; 16rem), `tempo` (default | quick), `disabled`. Classes on the element go
+ * on its root. Event `usa:change` ({ value, label }); `usa:open`, `usa:close`. Property `value`; `open()`, `close()`.
+ */
+interface UsaGlassSelectElement extends UsaElement {
+    value: string;
+    open(): void;
+    close(): void;
+}
+declare function defineGlassSelect(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Liquid Glass UI's GlassButtonGroup (MIT, github.com/bilalgursen/liquid-glass): related actions in one body of liquid
+ * glass. The buttons share a single lens: point at any of them and the whole body swells, press one and it grows.
+ * Groups in a group keep some actions together and some apart. An icon with `data-reveal` shows its word beside it under
+ * the pointer or the keyboard's focus, and the body grows with it. One tab stop for the whole toolbar; the arrow keys,
+ * Home and End move between its items.
+ *
+ * With no children it shows the docs' first demo (a message's actions over the fine grid, with a menu under the three
+ * dots); `demo="split"` and `demo="vertical"` show the other two (a split button, text and the three sizes; a map's zoom
+ * control).
+ *
+ * Children: `<button>` items (`data-icon` a Hugeicons name, `data-reveal` the word that comes in beside the icon,
+ * `aria-label`, `disabled`, `value`, `data-menu="#id"` opens that glass menu), `<hr>` separators, `<span>` text that is
+ * not a button, and `<div>` inner groups (`data-material`, `class` for their colour, e.g. `bg-blue-600 text-white`). A
+ * `<menu>` in an inner group makes it a GlassMenu: its button with `data-menu` (no value) opens it and the list swells
+ * out of the group's body; the menu's children are written as in `<usa-glass-menu>`.
+ *
+ * Attributes: `label`, `orientation` (horizontal | vertical), `size` (sm | md | lg), `material` (tinted | clear),
+ * `color` (a CSS colour for tinted glass), `disabled`, `loop` (`false`: the arrow keys stop at the ends), `demo`
+ * (basic | split | vertical). Event `usa:select` ({ value, label }); the original buttons' own click handlers still run.
+ */
+type UsaGlassButtonGroupElement = UsaElement;
+declare function defineGlassButtonGroup(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass dropdown menu: Liquid Glass UI's GlassDropdownMenu (MIT, github.com/bilalgursen/liquid-glass). Without `over`
+ * the list swells out of the whole button, a neck stretches between them and snaps, and the actions arrive one by one;
+ * with `over` the button itself unfolds into the list, over its centre (`over="center"`) or from its edge (`"edge"`),
+ * and its label comes back letter by letter when it folds up again. Rows are the same plain markup as the glass menu
+ * (see `fillMenu`).
+ *
+ * Attributes: `label` (Options), `icon` (before the label), `chevron` (a chevron after it), `over` (center | edge),
+ * `from` (top | bottom: the way the unfolding list comes in), `align` (start | center | end; center), `offset`,
+ * `tempo` (default | quick). Classes on the element go on the button. Event `usa:select` ({ value, label, checked?,
+ * group? }); `usa:open`, `usa:close`. Method `close()`.
+ */
+interface UsaGlassDropdownElement extends UsaElement {
+    close(): void;
+}
+declare function defineGlassDropdown(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass popover: Liquid Glass UI's GlassPopover (MIT, github.com/bilalgursen/liquid-glass). The button lets go of
+ * its label and its glass grows, right where it is, into a small card (around the button, or from its edge with
+ * `over="edge"`), thrown a little way by its own weight and coming up into place (`from="top"`: down from above). Closing,
+ * the content fades first, the card slides back into the button and the label comes back letter by letter. Escape, a
+ * press outside or focus leaving close it too.
+ *
+ * Content: `heading` (an `h2`), `description`, then the element's own children, then `options`
+ * (`1h:In an hour|tomorrow:Tomorrow morning`, icons from `icons`, `|`-separated) as buttons that close it. Anything
+ * inside with `data-close` closes it too (its `value` comes with the event). Attributes: `label` (the button's text),
+ * `icon`, `from` (bottom | top), `over` (center | edge), `variant` (quiet | solid: the option buttons), `show-choice`
+ * (the button then reads the option picked), `width` (CSS length; 18rem), `tempo` (default | quick). Classes on the
+ * element go on the button. Events `usa:open`, `usa:close` ({ reason, value }). Methods `show()`, `hide()`.
+ */
+interface UsaGlassPopoverElement extends UsaElement {
+    show(): void;
+    hide(): void;
+}
+declare function defineGlassPopover(tag?: string): CustomElementConstructor | undefined;
+
+type MenuNode = {
+    kind: 'item';
+    label: (Node | string)[];
+    value?: string;
+    destructive?: boolean;
+    disabled?: boolean;
+    shortcut?: string;
+    shortcutText?: string;
+    href?: string;
+} | {
+    kind: 'checkbox';
+    label: (Node | string)[];
+    value?: string;
+    checked?: boolean;
+    disabled?: boolean;
+} | {
+    kind: 'radio';
+    name: string;
+    value?: string;
+    items: {
+        label: (Node | string)[];
+        value: string;
+        disabled?: boolean;
+    }[];
+} | {
+    kind: 'group';
+    label?: string;
+    children: MenuNode[];
+} | {
+    kind: 'label';
+    text: string;
+} | {
+    kind: 'separator';
+} | {
+    kind: 'sub';
+    label: (Node | string)[];
+    children: MenuNode[];
+};
+
+/**
+ * Menu rows from plain markup: `<button>` (or `<a href>`) items with `value`, `data-icon`, `data-shortcut="Mod+S"`,
+ * `data-destructive`, `disabled`; `<button data-check data-checked>` check items; a `<div data-radio="name">` of
+ * buttons for one choice (`data-checked` marks it); `<p>` or `[data-label]` headings; `<hr>` lines;
+ * `<details><summary>Move to</summary>…</details>` for a submenu; and `<div data-group="Label">…</div>` for a labelled
+ * group.
+ */
+declare function fillMenu(sources: Element[]): MenuNode[];
+/**
+ * A glass menu: Liquid Glass UI's GlassMenu (MIT, github.com/bilalgursen/liquid-glass). The button's own glass grows
+ * into the menu wherever it lies (below, above or beside the button) and shrinks back into it when it closes; a row
+ * with a submenu opens a card of the same glass beside it. Rows are plain markup (see `fillMenu`): actions, check rows,
+ * one-of-many groups, headings, lines, shortcuts and submenus. Keyboard: arrows, Home / End, type-ahead, → into a
+ * submenu, ← back, Escape closes.
+ *
+ * Attributes: `label` (the button's text; More), `icon` (more), `icon-only` (a round button with the icon alone),
+ * `side` (bottom | top | left | right), `align` (start | center | end; start), `offset` (8), `trigger="none"` (no
+ * button of its own; open it with `openFrom(el)` — a glass button group does this), `tempo` (default | quick).
+ * Classes on the element go on the button. Event `usa:select` ({ value, label, checked?, group? }); `usa:open`,
+ * `usa:close`. Methods `openFrom(el)`, `close()`.
+ */
+interface UsaGlassMenuElement extends UsaElement {
+    openFrom(trigger: HTMLElement, anchor?: HTMLElement): void;
+    close(): void;
+}
+declare function defineGlassMenu(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Glass search: Liquid Glass UI's GlassSearch (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * A field that looks in several layers at once and opens into its results, one body of liquid glass throughout. Left
+ * empty under focus or the pointer for `layers-after` ms, its layers bud off its end as droplets (up to four, as many as
+ * leave room to type); typing melts them back in, the best match completes the text (Tab or → takes it) and the field
+ * grows down into the results on a heavy spring, the layers that answered lined up as chips. Press a droplet or a chip
+ * to look in that layer alone (Backspace in the empty field lets it go); Enter runs the highlighted result and the
+ * field empties. A placeholder too long for the field flows through it.
+ *
+ * Content: `<optgroup label="Apps" data-icon="grid"><option value="notes" data-description="…">Notes</option></optgroup>`
+ * children (or bare `<option>`s); none gives the kit's demo layers. Attributes: `placeholder` (Search), `label`,
+ * `layers-after` (ms; 2000), `limit` (50), `width` (CSS length; 20rem), `name`, `arrive`, `tempo` (default | quick),
+ * `empty` (No results). Events `usa:input` ({ query }), `usa:select` ({ value, label, layer }), `usa:layer`
+ * ({ layer }). Property `value` (the text).
+ */
+interface UsaGlassSearchElement extends UsaElement {
+    value: string;
+}
+declare function defineGlassSearch(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass text field: Liquid Glass UI's GlassInput and GlassInputError (MIT, github.com/bilalgursen/liquid-glass),
+ * drawn by its WebGL renderer. Clear glass with a frosted face; once there is text, a droplet of the same glass pulls
+ * off its end to clear it (`clearable="false"` leaves it out). Submitting a value that fails its check shakes the field
+ * (the label and message with it) and a red pill rises in under it, then goes up and out after `hide-after` ms. With
+ * `button`, a tinted glass button in Apple's system blue sits beside it (under it on a phone, moving down out of the
+ * pill's way), as in the kit's demo.
+ *
+ * Attributes: `label`, `placeholder`, `type` (text | email | url | tel | search | password | number), `value`, `name`,
+ * `required`, `pattern`, `minlength`, `maxlength`, `autocomplete`, `start-icon`, `clearable`, `button`, `done-label`
+ * (the button's text after a submit; Subscribed), `missing-message` (Fill this in.), `invalid-message` (Check this.),
+ * `hide-after` (2000; 0 keeps it), `size` (sm | md | lg), `disabled`. Classes on the element go on the glass.
+ * Events `usa:input` ({ value }), `usa:submit` ({ value }), `usa:invalid` ({ value, message }). Property `value`;
+ * method `check()` (validates and shows the pill; returns true when valid).
+ */
+interface UsaGlassInputElement extends UsaElement {
+    value: string;
+    check(): boolean;
+}
+declare function defineGlassInput(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A glass dialog: Liquid Glass UI's GlassDialog (MIT, github.com/bilalgursen/liquid-glass), drawn by its WebGL renderer.
+ * A pane of glass rises in the middle of the screen, a little past its size, then settles, while the page dims and
+ * waits behind it; closing lets it sink back, faster than it came. Laid out as Apple's alerts are: the title and the
+ * message lead, the answers are capsules side by side (three stack, the main one on top, Cancel at the bottom).
+ * `variant="alert"` makes it an alert dialog: a press outside does not close it and focus starts on Cancel.
+ * `variant="inline"` keeps it and its dim inside the positioned box around the element (an app preview).
+ *
+ * Content: the element's children go in the pane between the message and the answers (a child with `data-close`
+ * closes it, reporting its `value`). Attributes: `label` (the button's text; Spring launch), `icon` (the button's;
+ * pencil), `heading` (Rename Board), `text` (the message), `dialog-icon` (an icon over the title), `field` (a field
+ * in the pane, named so; its text becomes the button's on Save), `actions` (`cancel:Cancel|save:Save`, Cancel first),
+ * `primary` (the value of the main answer; the last), `destructive` (the value of an answer in red words), `stack`,
+ * `variant` (default | alert | inline), `trigger` (none: no button), `shortcut` (`Mod+K` opens it from anywhere),
+ * `dim` (0.3), `width`. Events `usa:open`, `usa:close` ({ value }). Methods `show()`, `hide(value?)`; `ask()` resolves
+ * with the value it closed with.
+ */
+interface UsaGlassDialogElement extends UsaElement {
+    show(): void;
+    hide(value?: string): void;
+    ask(): Promise<string | undefined>;
+}
+declare function defineGlassDialog(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Liquid Glass UI's GlassAccordion (MIT, github.com/bilalgursen/liquid-glass), from plain `<details>` children: the
+ * `<summary>` is the label, the rest the content, `open` starts it open, `data-value` names it.
+ *
+ * Two looks. `pills` (the default): a column of glass pills, each as wide as its label; pressing one grows it into a
+ * card with its text while the others make room, the arrows beside the list step from card to card and the cross, or
+ * Escape, hands the card back to its pill. `tiles`: one block of tiles; the open tile steps away from the block, its
+ * corners round and its height springs open a little past its size while the answer clears from a blur.
+ *
+ * Attributes: `variant` (pills | tiles; `list` reads as tiles), `multiple`, `collapsible` ("false" keeps one open),
+ * `bounce` ("false" settles without going past), `tempo` (quick), `label` (the pills list's accessible name),
+ * `controls` ("false" leaves out the up, down and close buttons), `backdrop` (grid | none: the docs demo's grid
+ * behind it; grid by default). With no `<details>`, it shows the docs demo. Classes on the element go on the
+ * accordion. Event `usa:toggle` ({ index, open, value }).
+ */
+type UsaGlassAccordionElement = UsaElement;
+declare function defineGlassAccordion(tag?: string): CustomElementConstructor | undefined;
+
+type ToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
+type ToastContent = string | Node;
+type ToastDetails = {
+    reason: string;
+    event?: Event;
+    canceled: boolean;
+    cancel(): void;
+};
+type ToastOptions = {
+    /** Give the same id again to update a toast in place. */
+    id?: string;
+    type?: ToastType;
+    title?: ToastContent;
+    description?: ToastContent;
+    /** ms before it leaves by itself (5000 by default; a loading toast stays). `Infinity` keeps it. */
+    duration?: number;
+    /** How a screen reader hears it: an error interrupts (assertive), the rest wait for a pause. */
+    priority?: 'polite' | 'assertive';
+    /** A button on the toast (Undo). A Promise from `onAction` keeps the toast and the button pending until it settles. */
+    action?: {
+        label: ToastContent;
+        onAction?: (event: Event) => unknown;
+        href?: string;
+        dismiss?: boolean;
+    };
+    /** A plain button that closes the toast (Dismiss); its `onCancel` runs first. */
+    cancel?: {
+        label: ToastContent;
+        onCancel?: (event: Event) => unknown;
+    };
+    /** `false`: no swipe, no Escape. */
+    dismissible?: boolean;
+    /** Anything of yours, for a toast you render yourself. */
+    data?: unknown;
+    onDismiss?: (details: ToastDetails) => void;
+};
+type ToastData = ToastOptions & {
+    id: string;
+    type: ToastType;
+    duration: number;
+    priority: 'polite' | 'assertive';
+    version: number;
+    order: number;
+};
+type Message = ToastContent | ToastOptions;
+type Promised<T> = Message | ((value: T) => Message);
+interface Toaster {
+    (message: Message, options?: ToastOptions): string;
+    success(message: Message, options?: ToastOptions): string;
+    error(message: Message, options?: ToastOptions): string;
+    info(message: Message, options?: ToastOptions): string;
+    warning(message: Message, options?: ToastOptions): string;
+    loading(message: Message, options?: ToastOptions): string;
+    promise<T>(promise: Promise<T> | (() => Promise<T>), messages: {
+        loading: Message;
+        success?: Promised<T>;
+        error?: Promised<unknown>;
+    }, options?: ToastOptions): string;
+    update(id: string, options: Message): boolean;
+    dismiss(id?: string): void;
+    toasts(): readonly ToastData[];
+    subscribe(listener: () => void): () => void;
+}
+
+type GlassToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
+type GlassToastOptions = ToastOptions;
+type GlassToastFn = Toaster;
+/**
+ * Show a glass toast in the page's glass toaster (one is added to the page when there is none):
+ * `glassToast('Saved')`, `glassToast.success('Sent', { description })`, `glassToast.promise(save(), { loading, success,
+ * error })`, `glassToast.update(id, {...})`, `glassToast.dismiss(id)`.
+ */
+declare const glassToast: GlassToastFn;
+/**
+ * Liquid Glass UI's GlassToaster (MIT, github.com/bilalgursen/liquid-glass): news that arrives on the page. The page
+ * leans in towards the place the toast is about to stand, the toast comes up out of it, and a ripple runs out as the
+ * page lets go. Toasts pile up behind the newest one; press the pile and it opens into a list under a header of two
+ * glass buttons (Show less, and a cross that opens into Clear). Each toast is swiped away, closed from its corner, or
+ * leaves by itself. F6 moves focus to the toasts.
+ *
+ * It shows the page's own queue (`glassToast()`), unless it has a `demo`: `basic` (a Notify button), `types` (a
+ * button for each type and a promise) or `custom` (messages from people, with their initials) bring the docs demo
+ * and a queue of their own.
+ *
+ * Attributes: `side` (top | bottom), `align` (start | center | end), `position` (`top-right` and the like, read
+ * as `side` and `align`), `max-visible` (3), `title` (the open list's name), `label` (the region's name), `expanded`,
+ * `gather` ("false" leaves the page still), `offset` (16), `less-label`, `clear-label`, `demo`. Property `toast` (its
+ * queue). Events `usa:show` ({ id }) and `usa:dismiss` ({ id }).
+ */
+interface UsaGlassToasterElement extends UsaElement {
+    readonly toast: Toaster;
+}
+declare function defineGlassToaster(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * Liquid Glass UI's GlassDateReel (MIT, github.com/bilalgursen/liquid-glass): a date and time picker of wheels that
+ * turn through one band across them. Flick a reel and it glides on and lands on an entry; drag the year past its end
+ * and it stretches back; a tap above or below the band turns that entry in; the wheel turns it too. The month, the
+ * day, the hour and the minute go round; the year and AM/PM end. Each reel is a spinbutton: the arrow keys step it,
+ * typed digits fill it. The reels turn in, one after another, the first time the picker is seen.
+ *
+ * As in the docs demo, three glass buttons under the reels ("In an hour", "Tomorrow, 9:00", "Monday, 9:00") set the
+ * value and the reels turn to it, and a line under them reads the value out once a reel has come to rest.
+ *
+ * Attributes: `label` (Send at), `value` (`2026-12-10T09:30`; tomorrow at 9:00), `mode` (datetime | date | time),
+ * `min`, `max`, `minute-step` (1 | 5 | 10 | 15 | 30; 5), `hour-cycle` (12 | 24; from the locale), `locale`, `quick`
+ * (`none` leaves out the buttons and the line), `name` (submits the ISO value), `intro` (`false`: no turning in),
+ * `disabled`, `readonly`. Event `usa:change` ({ value }). Property `value`.
+ */
+interface UsaGlassDateReelElement extends UsaElement {
+    value: string;
+}
+declare function defineGlassDateReel(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * One of 42 small looping line icons on a frosted tile, with its word underneath (Brewing, Orbiting, In flight…). Thin
+ * strokes in the ink colour and one coral accent dot; the loops run on half a page breath (2.75 s) by default and every
+ * tile on the page shares one clock, so a wall of them moves together. Pure CSS motion, nothing runs in script. Under
+ * reduced motion the icon stands still.
+ *
+ * Attributes: `name` (one of `LINE_LOOPS`, default `orbiting`), `label` (the caption; defaults to the loop's word, `""`
+ * hides it), `size` (tile size in px, 112), `speed` (1; 2 is twice as fast), `bare` (no tile, just the icon), `paused`.
+ * Colours `--usa-line-loop-ink`, `--usa-line-loop-accent`, `--usa-line-loop-glass`.
+ * Properties: `name` (the normalised loop name).
+ */
+interface UsaLineLoopElement extends UsaElement {
+    name: string;
+}
+declare function defineLineLoop(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * A wireframe solid turning slowly on a dark tile, lit by a warm light that drifts round it: the segments the light
+ * passes glow and the rest stay faint, and the tile's rim catches the light as it goes by. 36 shapes (cube, torus, double
+ * helix, Möbius strip…). One turn takes two page breaths (11 s) and the light goes round once a breath. Drawn on a small
+ * canvas, paused while off screen; under reduced motion one lit frame is drawn and nothing moves.
+ *
+ * Attributes: `name` (one of `LIGHT_LOADERS`, default `cube`), `tint` (`amber` · `violet` · `ice` · `rose`), `label`
+ * (caption; defaults to the shape's name, `""` hides it), `size` (tile px, 140), `speed` (1), `bare` (no tile).
+ * Properties: `name`.
+ */
+interface UsaLightLoaderElement extends UsaElement {
+    name: string;
+}
+declare function defineLightLoader(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * An agent status label: a 7 × 7 pixel glyph that animates for the state (a spinning ring for Thinking, a lens going
+ * round for Searching, bars for Analyzing, a check drawing itself for Done…), the word with a light running across it,
+ * and three blinking dots. 12 states. Change `state` and the glyph swaps in place. Under reduced motion the glyph and the
+ * word hold still.
+ *
+ * Attributes: `state` (one of `PIXEL_STATES`, default `thinking`), `label` (the word; defaults to the state's),
+ * `pixel` (pixel size in px, 3), `bare` (no pill).
+ * Colours `--usa-pixel-status-ink`, `--usa-pixel-status-accent`, `--usa-pixel-status-done`, `--usa-pixel-status-bg`.
+ * Events: `usa:change` ({ state }) when `state` changes after the first render.
+ * Properties: `state`.
+ */
+interface UsaPixelStatusElement extends UsaElement {
+    state: string;
+}
+declare function definePixelStatus(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * An AI agent's run as a short timeline: the prompt in a chip at the top, then each stage on its own row with a looping
+ * line icon, its name and a running time. The active stage's icon moves and glows and its name has a light running
+ * across it; finished stages get a green check and their time, and a line fills down between them. When the last one
+ * finishes a Done pill with the total (Done · 7.8s) springs in. Plays when it scrolls into view (`autoplay`), or call
+ * `start()`. Under reduced motion it jumps straight to each stage with no motion.
+ *
+ * Attributes: `prompt`, `stages` (`Name:seconds[:loop]` joined by `|`; seven stages by default, 7.8 s), `autoplay`,
+ * `loop` (start again 2.75 s after Done), `speed` (1), `done-label` (Done).
+ * Colours `--usa-agent-run-ink`, `--usa-agent-run-accent`, `--usa-agent-run-ok`, `--usa-agent-run-bg`.
+ * Events: `usa:stage` ({ index, name }) as each stage starts, `usa:done` ({ seconds }) at the end.
+ * Methods: `start()` (plays from the top), `reset()`.
+ */
+interface UsaAgentRunElement extends UsaElement {
+    start(): void;
+    reset(): void;
+}
+declare function defineAgentRun(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * An image-generation pill: a round 8 × 8 LED matrix, the stage word with a light running across it (Imagining,
+ * Sketching, Denoising, Refining, Upscaling), a thin progress bar and the time. The LEDs flicker as noise, drift toward
+ * a picture and settle into it at the end (a heart by default), when the word becomes Done. Press the pill (or call
+ * `generate()`) to run it again. The run takes 12 s by default. Under reduced motion the LEDs step once per stage
+ * instead of flickering.
+ *
+ * Attributes: `scene` (`heart` · `star` · `smile` · `sun` · `flower` · `bolt`), `stages` (`Name:seconds` joined by `|`),
+ * `duration` (seconds; scales the stages, 12), `autoplay`, `loop`, `done-label` (Done), `idle-label` (Generate, shown before
+ * the first run), `dot` (LED px, 4).
+ * Colours `--usa-dot-matrix-gen-ink`, `--usa-dot-matrix-gen-led`, `--usa-dot-matrix-gen-bg`.
+ * Events: `usa:stage` ({ index, name }), `usa:done` ({ seconds, scene }).
+ * Method: `generate()`.
+ */
+interface UsaDotMatrixGenElement extends UsaElement {
+    generate(): void;
+}
+declare function defineDotMatrixGen(tag?: string): CustomElementConstructor | undefined;
+
+type AgentDeskTask = {
+    title: string;
+    stages: string;
+    calls: string[];
+};
+/**
+ * A small agents app in three panes that runs by itself: the task list on the left (the one being worked breathes on the
+ * shared 5.5 s rhythm), the stages of that task in the middle with their looping line icons and times, and the tool
+ * calls on the right, sliding in one by one and turning ok as each stage finishes. When a task finishes it gets a green
+ * dot and the next one starts; after the last it starts over. With `sound`, each tool call and each finished task makes
+ * a soft tick (only after the page has been pressed once, as browsers ask). Paused off screen; under reduced motion it
+ * steps without moving.
+ *
+ * Attributes: `tasks` (JSON `[{ "title", "stages", "calls": [] }]`; three tasks by default), `speed` (1), `sound`,
+ * `paused`. Colours `--usa-agent-desk-ink`, `--usa-agent-desk-accent`, `--usa-agent-desk-ok`, `--usa-agent-desk-bg`.
+ * Events: `usa:stage` ({ task, index, name }), `usa:done` ({ task, seconds }).
+ */
+interface UsaAgentDeskElement extends UsaElement {
+}
+declare function parseDeskTasks(v: unknown): AgentDeskTask[];
+declare function defineAgentDesk(tag?: string): CustomElementConstructor | undefined;
+
+/**
+ * One tile of the "36 interactions" walls: a small icon on a card with its name underneath, 72 in all. The light set is
+ * thin dark lines on paper (Arc Pair, Radio, Wire Globe … Hex Trace), the dark set glows softly on black (Orbit Pair,
+ * Switch, Like 129 … Square Trace). Some tiles move all the time (orbits, spirographs, a wire cube) and a press gives
+ * them a kick; some flip between two looks (a switch, a heart that fills and counts, a bell that rings); some play a
+ * one-shot (upload, delete, send). Every tile is a real button: Enter and Space work, toggles report `aria-pressed`.
+ * Drawn on a canvas, paused off screen; under reduced motion the loops stand still and toggles snap.
+ *
+ * Attributes: `name` (one of `MOMENT_TILES`, default `arc-pair`), `theme` (`light` · `dark`; defaults to the tile's
+ * wall), `pressed` (a toggle's state), `label` (the caption; `""` hides it), `size` (px, 120), `bare`, `haptics`.
+ * Colours `--usa-moment-accent`, `--usa-moment-light-bg`, `--usa-moment-dark-bg`.
+ * Events: `usa:change` ({ name, pressed, count }) when a toggle flips, `usa:press` ({ name }) on every press.
+ * Properties: `pressed`, `count`.
+ */
+interface UsaMomentTileElement extends UsaElement {
+    pressed: boolean;
+    readonly count: number;
+}
+/**
+ * A wall of moment tiles with a soft light that drifts after the pointer (or wanders by itself). Empty, it fills itself
+ * with the 36 tiles of its `set`; put your own `<mo-moment-tile>`s inside to choose.
+ *
+ * Attributes: `set` (`light` · `dark`; 36 tiles each), `columns` (6), `haptics` (passed to the tiles it makes).
+ */
+interface UsaMomentGridElement extends UsaElement {
+}
+declare function defineMomentTile(tag?: string): CustomElementConstructor | undefined;
+declare function defineMomentGrid(tag?: string): CustomElementConstructor | undefined;
+
+declare const LIGHT_STUDIES: readonly ["capsules", "toolbar", "route", "scan-type", "waveform"];
+type LightStudyName = (typeof LIGHT_STUDIES)[number];
+/**
+ * Five small studies of light moving on black, one per `name`: `capsules` (three neon pills with a light running
+ * round each rim), `toolbar` (a dark toolbar whose edge catches a light that circles it; its buttons are real toggles),
+ * `route` (a path between stops with a light travelling along it), `scan-type` (a word that a scanning line lights as
+ * it passes) and `waveform` (bars that brighten as a light sweeps across). Everything moves on the page breath (5.5 s)
+ * and shares the page clock. Under reduced motion the lights hold still.
+ *
+ * Attributes: `name` (one of `LIGHT_STUDIES`, default `capsules`), `text` (the pill words, `|`-separated, or the
+ * scanned word), `caption` (the small label; defaults to the study's name, `""` hides it).
+ * Colours `--usa-light-study-hot`, `--usa-light-study-ink`, `--usa-light-study-bg`.
+ * Events: `usa:change` ({ tool }) when a toolbar button is chosen.
+ */
+interface UsaLightStudyElement extends UsaElement {
+}
+declare function defineLightStudy(tag?: string): CustomElementConstructor | undefined;
 
 /**
  * 17.28 shape & studio: pure helpers (no DOM) shared by `squircle`, `gradient-editor`, `tone-curve`, `audio-mixer`,
@@ -7196,7 +8173,7 @@ interface UsaGlobeElement extends UsaElement {
     flyTo(name: string): Promise<void>;
 }
 /** Orthographic projection on a unit sphere seen from longitude `lon0`, tilted by `tilt` degrees (7.6). */
-declare function project(lat: number, lon: number, lon0?: number, tilt?: number): {
+declare function project$1(lat: number, lon: number, lon0?: number, tilt?: number): {
     x: number;
     y: number;
     visible: boolean;
@@ -8578,7 +9555,7 @@ declare function defineSmoothScroll(tag?: string): CustomElementConstructor | un
  * loaders live in `motionary/runtime/format-gltf` and `format-obj`.
  */
 
-type Vec3 = [number, number, number];
+type Vec3$1 = [number, number, number];
 type Quat = [number, number, number, number];
 type Mat4 = Float32Array;
 interface Geometry {
@@ -8615,7 +9592,7 @@ interface Material {
     map?: GlTexture | null;
     metallic: number;
     roughness: number;
-    emissive: Vec3;
+    emissive: Vec3$1;
     doubleSided?: boolean;
     transparent?: boolean;
     wireframe?: boolean;
@@ -8630,9 +9607,9 @@ interface Mesh {
 }
 declare class GlNode {
     name: string;
-    position: Vec3;
+    position: Vec3$1;
     rotation: Quat;
-    scale: Vec3;
+    scale: Vec3$1;
     /** Set to use a fixed local matrix instead of position / rotation / scale (glTF `matrix`). */
     matrix: Mat4 | null;
     children: GlNode[];
@@ -8657,14 +9634,14 @@ declare class Camera extends GlNode {
     near: number;
     far: number;
     aspect: number;
-    target: Vec3;
-    up: Vec3;
+    target: Vec3$1;
+    up: Vec3$1;
     constructor(o?: {
         fov?: number;
         near?: number;
         far?: number;
-        position?: Vec3;
-        target?: Vec3;
+        position?: Vec3$1;
+        target?: Vec3$1;
     });
     view(): Mat4;
     projection(): Mat4;
@@ -8672,13 +9649,13 @@ declare class Camera extends GlNode {
 interface Light {
     type: 'directional' | 'point';
     /** Direction the light travels (directional) or position (point). */
-    vector: Vec3;
-    color: Vec3;
+    vector: Vec3$1;
+    color: Vec3$1;
     intensity: number;
 }
 declare class Scene$1 {
     root: GlNode;
-    ambient: Vec3;
+    ambient: Vec3$1;
     lights: Light[];
     /** Clear colour (sRGB, 0–1) or null for transparent. */
     background: [number, number, number, number] | null;
@@ -10041,221 +11018,227 @@ interface ToyFace {
 }
 declare function toyFace(className?: string): ToyFace;
 
-/**
- * Where an idle loop takes its rhythm from:
- * - `shared`: the page breath that `motionary/runtime/breath` runs (`use(breath)`), so every loop is in step with it;
- * - `era`: a page marked `<html data-mo-era="18">` without the runtime: the same 5.5 s breath on the same clock, so it
- *   lines up with the shared one the moment that starts;
- * - `own`: the 17 default: each widget keeps its own lap;
- * - `still`: reduced motion: nothing loops.
- */
-type QuietBreath = 'shared' | 'era' | 'own' | 'still';
-interface PageBreath {
-    align(el: Element | null | undefined, multiple?: number): void;
-    sample(): {
-        value: number;
-        depth: number;
-    };
-    readonly sync: boolean;
-}
-/** The page breath if `motionary/runtime/breath` runs one and lets components follow it (`sync` not false). */
-declare function pageBreath(): PageBreath | null;
-/** The rhythm for a widget: `pref` is its `breath` attribute (`auto` (default), `page` or `own`). */
-declare function quietBreathMode(pref: unknown, reduced: boolean, era?: '17' | '18', shared?: boolean): QuietBreath;
-/** The page's breath depth from `<html data-mo-breath>`: 1 awake, 0.5 resting, 0 asleep or still. */
-declare const breathDepthOf: (state: unknown) => number;
-/**
- * The breath at `nowMs` for a widget whose own lap is `lapMs`: `value` 0 (empty) → 1 (full) and `depth` 0–1.
- * `own` is a plain sine at the widget's lap; `era` and `shared` are the page breath (`shared` reads the live one).
- */
-declare function quietBreathAt(mode: QuietBreath, nowMs: number, lapMs: number, pageState?: unknown): {
-    value: number;
-    depth: number;
+type Demo = {
+    el: HTMLElement;
+    start?: () => void;
+    destroy: () => void;
 };
-interface QuietHost {
-    readonly reduced: boolean;
-    str(name: string, fallback?: string): string;
-    onCleanup(fn: () => void): void;
+
+/**
+ * Every demo of Liquid Glass UI's documentation (liquidglass.onemorethink.dev/docs), by the name of its file
+ * there without the `glass-` prefix. The demos are the originals (MIT, github.com/bilalgursen/liquid-glass),
+ * rebuilt with this kit's plain-DOM ports: the same classes, copy and behaviour.
+ */
+declare const GLASS_DEMOS: Record<string, () => Demo>;
+type GlassDemo = Demo;
+/**
+ * Puts one demo of Liquid Glass UI's documentation in `host`, exactly as the docs show it (`menu-sides`; the names are
+ * the keys of GLASS_DEMOS). It adds no box of its own: put it where the demo should stand (the docs centre it on a
+ * light stage). Returns what takes it away again, or null for a name that is not a demo.
+ */
+declare function mountGlassDemo(host: Element, name: string): (() => void) | null;
+
+interface GlassOpts {
+    /** Displacement in px at the rim (default 18). */
+    strength?: number;
+    /** Width of the bent rim in px (default: 40 % of the short side, 6–36). */
+    bezel?: number;
+    /** Colour split at the rim, 0–0.4 (default 0.08). */
+    dispersion?: number;
+    /** Corner radius in px; default: the element's computed radius. */
+    radius?: number;
+}
+interface GlassHandle {
+    readonly refracts: boolean;
+    /** Re-read the size and radius now. */
+    refresh(): void;
+    set(opts: GlassOpts): void;
+    dispose(): void;
 }
 /**
- * Links a widget's loop element to its rhythm: sets `--mo-breath-period` and `--mo-breath-delay` on `el` (a CSS loop
- * reads `animation: x var(--mo-breath-period) var(--mo-breath-delay) infinite`) and `data-breath` on it. Watches
- * `<html data-mo-era>` and `<html data-mo-breath>`, so a page switched to 18 (or back), or a page breath that starts
- * later, moves the loop with it. Returns the current mode and a
- * sampler for script loops.
+ * Make `el` refracting glass. Its CSS (class `usa-lg-glass`) gives the frost, tint and rim; this adds the bend. The
+ * filter follows the element's layout size (transforms do not rebuild it, so a spring that scales the glass is free).
  */
-declare function linkQuietBreath(host: QuietHost, el: HTMLElement, lapMs: number, multiple?: number): {
-    mode: () => QuietBreath;
-    sample: () => {
-        value: number;
-        depth: number;
-    };
-};
-/** A small seeded random source (mulberry32): the same seed gives the same numbers, 0 ≤ n < 1. */
-declare function quietSeeded(seed: number): () => number;
-/** Wax left (0–1) after burning `ms` from `height`, when a whole candle burns in `burnMinutes`. */
-declare const waxAfter: (height: number, ms: number, burnMinutes: number) => number;
-/** How far a flame leans (degrees, −24…24) from a draft moving at `vx` px/ms: away from the air's direction. */
-declare const flameLean: (vx: number) => number;
-interface LavaBlob {
-    /** Across the glass (0–1), down the glass (0 top, 1 bottom), size (fraction of the glass width), heat (0–1). */
-    x: number;
-    y: number;
-    r: number;
-    heat: number;
-    vy: number;
+declare function glassify(el: HTMLElement, opts?: GlassOpts): GlassHandle;
+type Tempo = 'default' | 'quick';
+/** The page-wide tempo of glass openings (a component's own `tempo` wins). */
+declare function setGlassTempo(t: Tempo): void;
+type PopMode = 'neck' | 'pour' | 'center' | 'edge';
+interface PopOpts {
+    trigger: HTMLElement;
+    panel: HTMLElement;
+    /** Where the motion starts from (default: the trigger). */
+    anchor?: () => HTMLElement;
+    mode: PopMode;
+    side?: Side;
+    align?: Align;
+    gap?: number;
+    tempo?: () => Tempo;
+    matchWidth?: boolean;
+    /** Close on an outside press / focus leaving (default true). */
+    light?: boolean;
+    /** Other elements that count as inside (a submenu). */
+    inside?: () => Element[];
+    onOpen?: () => void;
+    onClose?: (reason: string) => void;
+    /** Called while closing finishes (the panel is hidden). */
+    onHidden?: () => void;
+    durations?: [number, number];
 }
-/** `count` blobs (1–8) pooled cold at the bottom, sized and placed by `seed`. */
-declare function lavaInit(count: number, seed?: number): LavaBlob[];
+interface Pop {
+    readonly isOpen: boolean;
+    open(): void;
+    close(reason?: string, focusBack?: boolean): void;
+    toggle(): void;
+    place(): void;
+    dispose(): void;
+}
 /**
- * One step of `dtMs` for the blobs (a new array). The lamp heats the bottom (`power` 0–1, 0 = off) and the top cools;
- * warm wax is lighter and rises, cool wax sinks, water drag keeps it slow. Big blobs warm and cool more slowly.
+ * A panel that grows out of its control. The panel is shown in the top layer where the browser has one (popover API),
+ * else fixed; it is placed beside the control (flipping when there is no room) or over it (`center`).
  */
-declare function lavaStep(blobs: LavaBlob[], dtMs: number, power: number): LavaBlob[];
-type GuidePhase = 'in' | 'hold' | 'out' | 'rest' | 'done';
+declare function createPop(o: PopOpts): Pop;
+/** Stroke icons on a 24 grid (Motionary's own drawings). */
+declare const GLASS_ICONS: Record<string, string>;
+
 /**
- * A pattern as `[in, hold, out, rest]` seconds: a name (`box` 4-4-4-4, `478` 4-7-8, `calm` 5.5-5.5, `sigh` 3-1-6) or up
- * to four numbers. Breathing in and out take 1–20 s, holds 0–20 s; anything else gives `box`.
+ * 18.0 line loops: 42 small looping line icons for `<mo-line-loop>` (and the stage glyphs of `<mo-agent-run>`), rebuilt
+ * from "Loading states — 42 loops" shared by 观默 (@guanmo_ai) on X. Thin strokes in the ink colour, one accent dot each.
+ * Every icon is drawn on a 48 × 48 view box from a few primitives; the motion is plain CSS (`line-loop-18.css`) on parts
+ * marked `data-a`, so a page can hold dozens of them for free. Periods are divisions of the 18 page breath (5.5 s), and a
+ * shared negative delay puts every loop on the same clock, so a wall of them moves together. Original drawings.
  */
-declare function parseBreathPattern(text: unknown): number[];
+/** Loop names, in the order of the original wall. */
+declare const LINE_LOOPS: readonly ["brewing", "orbiting", "connecting", "rocking", "waiting", "rotating", "twisting", "typing", "trailing", "charging", "splicing", "waxing", "rising", "turning", "syncing", "swinging", "ticking", "circling", "boosting", "beaming", "shining", "downloading", "bonding", "playing", "bouncing", "flying", "pulsing", "unlocking", "listening", "reading", "spinning", "rippling", "searching", "focusing", "hovering", "balancing", "breathing", "blooming", "raining", "sending", "scanning", "sailing"];
+type LineLoopName = (typeof LINE_LOOPS)[number];
+/** The name, normalised: lower case, a known loop or `fallback`. */
+declare function lineLoopName(v: unknown, fallback?: LineLoopName): LineLoopName;
+/** The caption for a loop name. */
+declare function lineLoopCaption(name: LineLoopName): string;
+/** The SVG markup of a loop (no outer `<svg>`). */
+declare function lineLoopMarkup(name: LineLoopName): string;
+/** The whole `<svg>` for a loop, sized by CSS. */
+declare function lineLoopSvg(name: LineLoopName): string;
+/** The page breath (ms) every loop period divides. */
+declare const LOOP_BREATH = 5500;
+/** Base loop period: half a breath. `speed` 2 halves it again, 0.5 doubles it. */
+declare function loopPeriod(speed: unknown): number;
+/** A negative delay (ms) that puts a loop on the shared page clock at `nowMs`. */
+declare function loopDelay(nowMs: number, period?: number): number;
+
 /**
- * Where a guided breath is `ms` after it started: the round (from 1), the phase, whole seconds left in it, how far
- * through it (0–1) and the size of the circle (0 empty → 1 full; a soft sine on the way in and out).
+ * 18.0 light loaders: 36 small wireframe solids for `<mo-light-loader>`, rebuilt from "36 loaders, one roaming light"
+ * shared by 观默 (@guanmo_ai) on X. Each shape is a list of 3D polylines in a unit box; the element turns it, projects it
+ * with a little perspective and lights every segment by how close it passes to a light that drifts round the shape.
+ * Pure maths, no DOM, so the shapes can be tested and reused. Original geometry.
  */
-declare function guideAt(ms: number, pattern: number[], rounds?: number): {
-    round: number;
-    phase: GuidePhase;
-    left: number;
-    progress: number;
-    size: number;
-};
-/** The height of a heartbeat trace at `phase` (0–1 through one beat): P wave, the QRS spike and the T wave. */
-declare function ecgAt(phase: number): number;
-/** ms between beats at `bpm` (20–250). */
-declare const beatMs$1: (bpm: number) => number;
-/** `'low'`, `'high'` or `null` for a rate against its alarm limits. */
-declare const heartAlarm: (bpm: number, low?: number, high?: number) => "low" | "high" | null;
+type Vec3 = [number, number, number];
+type Wire = Vec3[];
+/** Shape names, in the order of the original grid. */
+declare const LIGHT_LOADERS: readonly ["cube", "tetra", "octa", "icosa", "sphere", "torus", "cylinder", "cone", "helix", "double-helix", "knot", "spring", "prism", "pyramid", "diamond", "ring", "gyroscope", "atom", "wave-grid", "ripple", "tube", "star", "capsule", "hourglass", "spiral", "lissajous", "nested-cubes", "tesseract", "crystal", "globe", "saturn", "vortex", "cage", "columns", "mobius", "bloom"];
+type LightLoaderName = (typeof LIGHT_LOADERS)[number];
+declare function lightLoaderName(v: unknown, fallback?: LightLoaderName): LightLoaderName;
+/** A caption: `Double helix`, `Wave grid`… */
+declare function lightLoaderCaption(name: LightLoaderName): string;
+/** The wireframe for a shape: polylines of [x, y, z] in about −1…1. */
+declare function lightLoaderWires(name: LightLoaderName): Wire[];
+/** Turn a point by `ay` round y and `ax` round x. */
+declare function turn3(p: Vec3, ax: number, ay: number): Vec3;
+/** Perspective: `[sx, sy, depth]` in −1…1 screen units; depth is 0 at the back, 1 at the front. */
+declare function project(p: Vec3, dist?: number): [number, number, number];
+/** Where the roaming light is at phase `t` (0…1): it circles the shape and bobs up and down. */
+declare function lightAt(t: number): Vec3;
+/** How brightly the light catches a point (0…1): a soft falloff with distance. */
+declare function glowFor(p: Vec3, light: Vec3): number;
+/** Light tints: base stroke, hot colour (`r,g,b`). */
+declare const LIGHT_TINTS: Readonly<Record<string, readonly [string, string]>>;
+declare function lightTint(v: unknown): readonly [string, string];
+
 /**
- * Soil moisture (0–1) after `ms`: a full pot dries in `dryHours` (sped up `speed` times), and soil wetter than 1 (a pot
- * that was overwatered) drains back to 1 four times as fast.
+ * 18.0 pixel status: 12 agent states for `<mo-pixel-status>`, rebuilt from "pixel agent status" shared by 观默
+ * (@guanmo_ai) on X: a 7 × 7 pixel glyph that animates beside a shimmering word. Each state is a base bitmap and a
+ * small rule that lights pixels frame by frame. Pure functions, no DOM. Original glyphs.
  */
-declare function soilAfter(moisture: number, ms: number, dryHours?: number, speed?: number): number;
-/** A word for the soil: dry, thirsty, moist, wet or soggy. */
-declare const soilWord: (m: number) => "dry" | "thirsty" | "moist" | "wet" | "soggy";
-/** How far the leaves hang (0 upright → 1 limp): they start to droop below 0.35 and go limp when dry. */
-declare const leafDroop: (m: number) => number;
-/** Tube notes as `{ name, freq }` (a pentatonic C major by default), 3–8 tubes. */
-declare function parseChimes(text: unknown): {
+declare const PIXEL_STATES: readonly ["thinking", "searching", "reading", "writing", "coding", "planning", "browsing", "analyzing", "generating", "reviewing", "testing", "done"];
+type PixelState = (typeof PIXEL_STATES)[number];
+declare function pixelState(v: unknown, fallback?: PixelState): PixelState;
+/** The default word for a state: `Thinking`, `Done`. */
+declare function pixelWord(s: PixelState): string;
+/**
+ * The 49 pixel levels (0…1) of `state` at frame `f` (frames tick 10 times a second). Row-major, top left first.
+ */
+declare function pixelFrame(state: PixelState, f: number): number[];
+
+/**
+ * 18.0 agent kit: the timing maths shared by `<mo-agent-run>`, `<mo-dot-matrix-gen>` and `<mo-agent-desk>`, rebuilt
+ * from agent and generation clips shared by 观默 (@guanmo_ai) on X. Stages are `Name:seconds[:loop]` parts joined by
+ * `|`; a run walks through them on a clock. Pure functions, no DOM.
+ */
+
+interface AgentStage {
     name: string;
-    freq: number;
-}[];
-/** One step of a swinging tube: a damped pendulum (`angle` in degrees, `vel` in degrees/s) pushed by `push` deg/s². */
-declare function chimeStep(s: {
-    angle: number;
-    vel: number;
-}, dtMs: number, push?: number): {
-    angle: number;
-    vel: number;
+    seconds: number;
+    loop: LineLoopName;
+}
+/** A loop icon that fits a stage word (`Searching` → `searching`). */
+declare function stageLoop(name: string): LineLoopName;
+declare const DEFAULT_STAGES = "Understanding:0.8|Searching:1.6|Reading:1.4|Planning:1.1|Drafting:1.5|Checking:0.8|Polishing:0.6";
+/** Parse `Name:seconds[:loop]|…` (at most 12 stages; seconds 0.1–30, default 1). */
+declare function parseStages(v: unknown, fallback?: string): AgentStage[];
+/** Total run time in seconds, rounded to tenths. */
+declare function totalSeconds(stages: readonly AgentStage[]): number;
+/** Where a run is after `elapsed` seconds: the stage index (stages.length when done) and the fraction of that stage. */
+declare function stageAt(stages: readonly AgentStage[], elapsed: number): {
+    index: number;
+    within: number;
 };
-/** The tubes a stroke from `x0` to `x1` crossed (their centres `xs`), in the order it met them. */
-declare function crossedTubes(x0: number, x1: number, xs: number[]): number[];
-interface LightChar {
-    /** The kind: F fixed, Fl flashing, LFl long-flashing, Oc occulting, Iso isophase, Q quick, VQ very quick. */
-    kind: 'F' | 'Fl' | 'LFl' | 'Oc' | 'Iso' | 'Q' | 'VQ';
-    /** Flashes (or eclipses) in a group. */
-    group: number;
-    /** Colour letters, e.g. `W` or `WR`. */
-    color: string;
-    /** ms for one full period. */
-    period: number;
-    /** Light and dark in turn, starting with light, ms; they add up to `period`. */
-    steps: number[];
-    /** The code, tidied: `Fl(2) W 10s`. */
-    code: string;
-}
+/** `1.6s`, `12s`. */
+declare function formatSeconds(s: number): string;
+declare const GEN_STAGES = "Imagining:2|Sketching:2.5|Denoising:3|Refining:2.5|Upscaling:2";
+/** A tiny seeded random (mulberry32). */
+declare function seeded$3(seed: number): () => number;
+/** 8 × 8 target pictures the matrix resolves into. */
+declare const MATRIX_SCENES: Readonly<Record<string, string>>;
+declare function matrixScene(v: unknown): string;
 /**
- * A light's characteristic from a chart code like `Fl(2) W 10s`, `Oc 6s`, `Iso G 4s`, `LFl 10s`, `Q R` or `F`
- * (kinds F, Fl, LFl, Oc, Iso, Q, VQ; a group of 1–6; colours W R G Y; a period of 1–60 s). Anything else is `Fl W 5s`.
+ * The 64 LED levels (0…1) of a generation at progress `p` (0…1): noise that slowly settles into `scene`. Early frames
+ * flicker at random, the middle drifts toward the picture, the end is the picture with a soft glow sweep.
  */
-declare function parseLight(text: unknown): LightChar;
-/** Whether the light shows at `ms` into its cycle. */
-declare function lightOn(ms: number, light: LightChar): boolean;
-/** The characteristic in words: `Group flashing (2), white, every 10 seconds`. */
-declare function lightWords(light: LightChar): string;
-interface TeaKind {
-    name: string;
-    /** Water temperature (°C) and steeping time (s) for it, and the colour of a full steep. */
-    temp: number;
-    steep: number;
-    color: string;
-}
-/** The teas a cup knows: water temperature and steeping time from common brewing guides. */
-declare const TEAS: Record<string, TeaKind>;
-/** The temperature of a cup `minutes` after it was `t0` °C in a `room` °C room (Newton's cooling, `k` per minute). */
-declare const teaTemp: (t0: number, room: number, minutes: number, k?: number) => number;
-/** How much steam (0–1) a cup at `temp` °C gives off: none below 45 °C, full at 85 °C. */
-declare const steamLevel: (temp: number) => number;
-/** How far a cup has steeped (0 clear → 1 full colour) `s` seconds into a `steep`-second brew; about 0.95 at time. */
-declare const steepShade: (s: number, steep: number) => number;
-/** A word for drinking it: `scalding` (above 70 °C), `hot`, `just right` (50–60 °C), `warm` or `cold` (below 35 °C). */
-declare const sipWord: (temp: number) => "scalding" | "hot" | "just right" | "warm" | "cold";
-/** ms into the day for `HH:MM[:SS]`, or null. */
-declare const parseClockTime: (text: unknown) => number | null;
-/** Hand angles in degrees from 12 o'clock for a time of day. */
-declare function clockAngles(h: number, m: number, s: number): {
-    hour: number;
-    minute: number;
-    second: number;
-};
-/** How many times a clock strikes at h:m: the hour on the hour, once at half past, otherwise not at all. */
-declare const strikeCount: (h: number, m: number) => number;
-/** The pendulum's angle (degrees) `ms` into a run: one swing a second, `amp` degrees each side. */
-declare const pendulumAngle$1: (ms: number, amp?: number) => number;
-interface Fish {
-    /** Position in the tank (0–1 each way), velocity per second, and the wander heading in radians. */
-    x: number;
-    y: number;
-    vx: number;
-    vy: number;
-    wander: number;
-}
+declare function matrixFrame(scene: string, p: number, frame: number): number[];
+
 /**
- * One step of `dtMs` for a fish (a new object): it wanders, steers to `food` when there is some, darts from `scare`
- * within a third of the tank, keeps off the glass and holds a cruising speed. `rnd` gives the wander.
+ * 18.0 moment tiles: 72 small interactive icons for `<mo-moment-tile>`, rebuilt from the two "36 interactions" walls
+ * shared by 观默 (@guanmo_ai) on X: a light set (thin black lines, Arc Pair to Hex Trace) and a dark set with a soft glow
+ * (Orbit Pair to Square Trace). Every tile is drawn on a canvas in a 24-unit box from a state: the clock `t` (seconds),
+ * `on` (0…1, eased toward the toggled state), `hit` (1 right after a press, falling to 0) and a counter `n`. Three kinds:
+ * `loop` tiles move all the time and a press gives them a kick, `toggle` tiles flip between two looks, `press` tiles
+ * play a one-shot. Original drawings.
  */
-declare function fishStep(f: Fish, dtMs: number, rnd: () => number, food?: {
-    x: number;
-    y: number;
-} | null, scare?: {
-    x: number;
-    y: number;
-} | null): Fish;
-/** Days in a synodic month (new moon to new moon). */
-declare const SYNODIC = 29.530588853;
-/** The moon's age in days (0 new → ~14.8 full → ~29.5) at a time (ms or a Date). */
-declare const moonAge: (t: number | Date) => number;
-/** How much of the disc is lit (0–1) at an age in days. */
-declare const moonLit: (age: number) => number;
-/** The phase's name at an age in days (eight phases, each centred on its moment). */
-declare const moonPhaseName: (age: number) => string;
-/** The next new moon (`fraction` 0), first quarter (0.25), full moon (0.5) or last quarter (0.75) after `t`, in ms. */
-declare function nextMoon(t: number | Date, fraction: number): number;
-/**
- * The lit part of a moon of radius `r` centred on 0,0 as an SVG path: the bright limb (right while waxing, left while
- * waning) and back along the terminator, an ellipse whose width follows the phase.
- */
-declare function moonShadePath(age: number, r?: number): string;
-/** Spin (degrees/s) after `dtMs` of air drag (`friction` per second); a slow spin stops. */
-declare function spinDecay(vel: number, dtMs: number, friction?: number): number;
-/** Turns a minute for a spin in degrees per second. */
-declare const rpmOf: (degPerSec: number) => number;
-/** Angular speed (degrees/s) of a drag from its last samples (`a` degrees, `t` ms); only the last 100 ms count. */
-declare function flickSpeed(samples: {
-    a: number;
+interface MomentState {
     t: number;
-}[]): number;
-/** The angle (degrees, 0 = up, clockwise) of a point from a centre. */
-declare const angleFrom: (cx: number, cy: number, x: number, y: number) => number;
+    on: number;
+    hit: number;
+    n: number;
+    ink: string;
+    accent: string;
+    dim: string;
+}
+type MomentKind = 'loop' | 'toggle' | 'press';
+/** Every tile name: the 36 of the light wall, then the 36 of the dark wall. */
+declare const MOMENT_TILES: readonly string[];
+declare const MOMENT_LIGHT: readonly string[];
+declare const MOMENT_DARK: readonly string[];
+declare function momentName(v: unknown, fallback?: string): string;
+/** `{ set, kind, label, states, n }` for a tile (no drawing). */
+declare function momentInfo(name: string): {
+    set: 'light' | 'dark';
+    kind: MomentKind;
+    label: string;
+    states: number;
+    n: number;
+};
+/** Draw a tile into a context already scaled to a 24-unit box. */
+declare function drawMoment(c: CanvasRenderingContext2D, name: string, s: MomentState): void;
 
 /**
  * `<mo-celebrate>`: pure helpers for the intensity row, the level words and the confetti physics. Nothing here touches
@@ -11629,32 +12612,96 @@ declare global {
         'mo-drum-pad': UsaDrumPadElement;
         'usa-music-box': UsaMusicBoxElement;
         'mo-music-box': UsaMusicBoxElement;
-        'usa-candle': UsaCandleElement;
-        'mo-candle': UsaCandleElement;
-        'usa-lava-lamp': UsaLavaLampElement;
-        'mo-lava-lamp': UsaLavaLampElement;
-        'usa-breath-guide': UsaBreathGuideElement;
-        'mo-breath-guide': UsaBreathGuideElement;
-        'usa-heart-monitor': UsaHeartMonitorElement;
-        'mo-heart-monitor': UsaHeartMonitorElement;
-        'usa-houseplant': UsaHouseplantElement;
-        'mo-houseplant': UsaHouseplantElement;
-        'usa-wind-chime': UsaWindChimeElement;
-        'mo-wind-chime': UsaWindChimeElement;
-        'usa-lighthouse': UsaLighthouseElement;
-        'mo-lighthouse': UsaLighthouseElement;
-        'usa-tea-cup': UsaTeaCupElement;
-        'mo-tea-cup': UsaTeaCupElement;
-        'usa-pendulum-clock': UsaPendulumClockElement;
-        'mo-pendulum-clock': UsaPendulumClockElement;
-        'usa-aquarium': UsaAquariumElement;
-        'mo-aquarium': UsaAquariumElement;
-        'usa-moon-phase': UsaMoonPhaseElement;
-        'mo-moon-phase': UsaMoonPhaseElement;
-        'usa-pinwheel': UsaPinwheelElement;
-        'mo-pinwheel': UsaPinwheelElement;
         'usa-celebrate': UsaCelebrateElement;
         'mo-celebrate': UsaCelebrateElement;
+        'usa-drop-control': UsaDropControlElement;
+        'mo-drop-control': UsaDropControlElement;
+        'usa-cable-connect': UsaCableConnectElement;
+        'mo-cable-connect': UsaCableConnectElement;
+        'usa-warm-moment': UsaWarmMomentElement;
+        'mo-warm-moment': UsaWarmMomentElement;
+        'usa-fluff-mascot': UsaFluffMascotElement;
+        'mo-fluff-mascot': UsaFluffMascotElement;
+        'usa-jelly-switch': UsaJellySwitchElement;
+        'mo-jelly-switch': UsaJellySwitchElement;
+        'usa-tick-gauge': UsaTickGaugeElement;
+        'mo-tick-gauge': UsaTickGaugeElement;
+        'usa-peel-button': UsaPeelButtonElement;
+        'mo-peel-button': UsaPeelButtonElement;
+        'usa-refract-bar': UsaRefractBarElement;
+        'mo-refract-bar': UsaRefractBarElement;
+        'usa-glance-card': UsaGlanceCardElement;
+        'mo-glance-card': UsaGlanceCardElement;
+        'usa-flow-edge': UsaFlowEdgeElement;
+        'mo-flow-edge': UsaFlowEdgeElement;
+        'usa-ribbon-player': UsaRibbonPlayerElement;
+        'mo-ribbon-player': UsaRibbonPlayerElement;
+        'usa-download-glow': UsaDownloadGlowElement;
+        'mo-download-glow': UsaDownloadGlowElement;
+        'usa-bunny-state': UsaBunnyStateElement;
+        'mo-bunny-state': UsaBunnyStateElement;
+        'usa-paw-refresh': UsaPawRefreshElement;
+        'mo-paw-refresh': UsaPawRefreshElement;
+        'usa-glass-button': UsaGlassButtonElement;
+        'mo-glass-button': UsaGlassButtonElement;
+        'usa-glass-action-button': UsaGlassActionButtonElement;
+        'mo-glass-action-button': UsaGlassActionButtonElement;
+        'usa-glass-sweep': UsaGlassSweepElement;
+        'mo-glass-sweep': UsaGlassSweepElement;
+        'usa-glass-tabs': UsaGlassTabsElement;
+        'mo-glass-tabs': UsaGlassTabsElement;
+        'usa-glass-badge': UsaGlassBadgeElement;
+        'mo-glass-badge': UsaGlassBadgeElement;
+        'usa-glass-slide-confirm': UsaGlassSlideConfirmElement;
+        'mo-glass-slide-confirm': UsaGlassSlideConfirmElement;
+        'usa-glass-card': UsaGlassCardElement;
+        'mo-glass-card': UsaGlassCardElement;
+        'usa-glass-slider': UsaGlassSliderElement;
+        'mo-glass-slider': UsaGlassSliderElement;
+        'usa-glass-switch': UsaGlassSwitchElement;
+        'mo-glass-switch': UsaGlassSwitchElement;
+        'usa-glass-checkbox': UsaGlassCheckboxElement;
+        'mo-glass-checkbox': UsaGlassCheckboxElement;
+        'usa-glass-select': UsaGlassSelectElement;
+        'mo-glass-select': UsaGlassSelectElement;
+        'usa-glass-button-group': UsaGlassButtonGroupElement;
+        'mo-glass-button-group': UsaGlassButtonGroupElement;
+        'usa-glass-dropdown': UsaGlassDropdownElement;
+        'mo-glass-dropdown': UsaGlassDropdownElement;
+        'usa-glass-popover': UsaGlassPopoverElement;
+        'mo-glass-popover': UsaGlassPopoverElement;
+        'usa-glass-menu': UsaGlassMenuElement;
+        'mo-glass-menu': UsaGlassMenuElement;
+        'usa-glass-search': UsaGlassSearchElement;
+        'mo-glass-search': UsaGlassSearchElement;
+        'usa-glass-input': UsaGlassInputElement;
+        'mo-glass-input': UsaGlassInputElement;
+        'usa-glass-dialog': UsaGlassDialogElement;
+        'mo-glass-dialog': UsaGlassDialogElement;
+        'usa-glass-accordion': UsaGlassAccordionElement;
+        'mo-glass-accordion': UsaGlassAccordionElement;
+        'usa-glass-toaster': UsaGlassToasterElement;
+        'mo-glass-toaster': UsaGlassToasterElement;
+        'usa-glass-date-reel': UsaGlassDateReelElement;
+        'mo-glass-date-reel': UsaGlassDateReelElement;
+        'usa-line-loop': UsaLineLoopElement;
+        'mo-line-loop': UsaLineLoopElement;
+        'usa-light-loader': UsaLightLoaderElement;
+        'mo-light-loader': UsaLightLoaderElement;
+        'usa-pixel-status': UsaPixelStatusElement;
+        'mo-pixel-status': UsaPixelStatusElement;
+        'usa-agent-run': UsaAgentRunElement;
+        'mo-agent-run': UsaAgentRunElement;
+        'usa-dot-matrix-gen': UsaDotMatrixGenElement;
+        'mo-dot-matrix-gen': UsaDotMatrixGenElement;
+        'usa-agent-desk': UsaAgentDeskElement;
+        'mo-agent-desk': UsaAgentDeskElement;
+        'usa-moment-tile': UsaMomentTileElement;
+        'mo-moment-tile': UsaMomentTileElement;
+        'usa-moment-grid': UsaMomentGridElement;
+        'mo-moment-grid': UsaMomentGridElement;
+        'usa-light-study': UsaLightStudyElement;
+        'mo-light-study': UsaLightStudyElement;
         'usa-squircle': UsaSquircleElement;
         'mo-squircle': UsaSquircleElement;
         'usa-gradient-editor': UsaGradientEditorElement;
@@ -11929,5 +12976,5 @@ declare global {
     }
 }
 
-export { ALIGNMENTS, ARM_END, ARM_REST, ARM_START, ASCII_RAMP, ASCII_SCENES, BACKDROP_PRESETS, CAROUSEL_EFFECTS, DEFAULT_LEVELS as CELEBRATE_LEVELS, CONFETTI_COLORS, CUE_KINDS, DIAL_DIGITS, DIAL_GAP, DIAL_STOP, DIE_FACES, DITHER_COLORS, DITHER_SHAPES, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, GLOW_COLORS, GLOW_STATES, GRADIENT_KINDS, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, JOB_STATES, KEY_ROW, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOTTIE_ICONS, MATERIALS, MENU_EFFECTS, MODAL_EFFECTS, NAV_INDICATORS, ORB_STATES, PAD_KEYS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PEEK_EDGES, PEEL_CORNERS, PHYSICS_PRESETS, PIP_CORNERS, POST_PASSES, PRESENCE_STATES, PRINT_TAIL_ROWS, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SCATTER_MAX_COLUMNS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SHOT_MOVES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWITCH_VARIANTS, SYNODIC, TAB_INDICATORS, TEAR_DISTANCE, TEAS, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, TONE_PRESETS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, abacusDigits, abacusValue, adaptiveRadius, addTags, adoptLooks, alignDigits, angleFrom, angleKind, angleTo, applyLook, arcDash, armAngle, armProgress, arrowTile, asciiFrame, asciiRows, audible, backgroundCss, badgeProgress, badgeText, bayerAt, bayerMatrix, beadTouch, beamPath, beamTilt, beatIn, beatMs, bellBadge, bellSwing, seeded$1 as benchSeeded, bitText, bitsOf, blinkGap, bodyAtRest, bpmAt, breathDepthOf, bubbleAt, bubbleDrift, burstPoints, cairn, calcFormat, calcInit, calcKey, calcRun, calcStep, canSlide, cartTotal, burstPlan as celebrateBurstPlan, parseColors as celebrateColors, dotLook as celebrateDotLook, launchPiece as celebrateLaunchPiece, levelFor as celebrateLevelFor, parseLevels as celebrateLevels, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone, rainPiece as celebrateRainPiece, seeded$2 as celebrateSeeded, stepPiece as celebrateStepPiece, clampSteps as celebrateSteps, clampValue as celebrateValue, cellMark, chainPath, changeCoins, changedSpan, charFor, chimeStep, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, clipPeaks, clipTime, clipWindow, clockAngles, clockDigits, clockFace, clockLabel, pendulumAngle$1 as clockPendulumAngle, clockTime, clusterAtRest, clusterSeed, clusterStep, coast, codeChars, coinRotation, coinSide, colorAt, luminance$1 as colorLuminance, compactCount, compareKeys, composeTables, copyText, cornerParams, cornerPoint, cornerStep, counterText, coverRadius, crackPhase, cradleClicks, cradleLift, cradleSwing, crossedTubes, cruise, curvePath, curveTable, dampedAt, dayNumber, dayText, dbText, dbToFader, dbToGain, deadZone, defineAbacus, defineActivityWall, defineAddToCart, defineAiStream, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineAquarium, defineAsciiPrint, defineAudioMixer, defineBadgeWall, defineBalanceScale, defineBarChart, defineBarRace, defineBellToggle, defineBento, defineBezierLab, defineBgGenerator, defineBloomToggle, defineBookshelf, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathGuide, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineCalculator, defineCalendarStrip, defineCandle, defineCarousel, defineCartBadge, defineCartDrawer, defineCassetteTape, defineCelebrate, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChessClock, defineChipInput, defineCircularText, defineClipTrimmer, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombinationLock, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContactSheet, defineContentsIsland, defineContextMenu, defineContextualToolbar, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiceRoll, defineDiffViewer, defineDipSwitch, defineDisclosure, defineDitherGradient, defineDock, defineDominoRow, defineDonutChart, defineDotPlot, defineDownloadButton, defineDownloadMenu, defineDrumPad, defineEclipseToggle, defineEdgeGlow, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineElasticString, defineElevatorPanel, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlashlightTabs, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFlipCoin, defineFloatBubbles, defineFluidOrb, defineFluidType, defineFollowEyes, defineFormStepper, defineFortuneCookie, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGearTrain, defineGenArt, defineGenerationQueue, defineGestureSticker, defineGlScene, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGradientEditor, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeartMonitor, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHourglass, defineHouseplant, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInkSwitch, defineInlineEdit, defineInstallButton, defineIridescentSurface, defineIrisDiaphragm, defineJellyButton, defineJellyCube, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLabelMaker, defineLavaLamp, defineLeaderboard, defineLeafTabs, defineLensStack, defineLetterSwap, defineLightbox, defineLighthouse, defineLineChart, defineLiquidGlass, defineLiquidLens, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticCluster, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMergeDrops, defineMessageList, defineMeteors, defineMeterCountdown, defineMetronome, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineMochiJump, defineModal, defineMoonPhase, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicBox, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNewtonCradle, defineNixieTube, defineNodeCanvas, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, definePaperPlane, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePebbleRating, definePeekBuddy, definePeelCard, definePegBoard, definePendulumClock, definePerfMonitor, definePhysicsPlayground, definePianoKeys, definePinchStage, definePinwheel, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePolaroidPrint, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProductStage, defineProgressRing, defineProgressTabs, definePropPanel, defineProtractor, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRadioTuner, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRideStatus, defineRippleGrid, defineRive, defineRockerSwitch, defineRotaryDial, defineRouteSparkline, defineRouteTransition, defineRubberStamp, defineSandRake, defineScatterField, defineScene, defineScoreboard, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineScrubWave, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlidingPuzzle, defineSlopeChart, defineSmoothScroll, defineSnowGlobe, defineSoftbodyPanel, defineSortableList, defineSparkline, defineSpatialCard, defineSpiritLevel, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquircle, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStopwatch, defineStories, defineStoryboard, defineStrengthMeter, defineStretchDots, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTalkBuddy, defineTapeMeasure, defineTeaCup, defineTearPad, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThermostat, defineThreeDotBounce, defineTicTacToe, defineTicketDispenser, defineTideProgress, defineTileRelay, defineTileToss, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineToneCurve, defineTour, defineTrafficLight, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineTristateCheck, defineTurntable, defineTwinTitle, defineUploadProgress, defineValidationSummary, defineVendingMachine, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWindChime, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZipper, defineZoomLens, defineZoomSlider, describeComponent, detentAt, detentRotation, developLook, deviceTilt, dialAngle, dialDelta, dialGroups, dialHole, dialPick, dialPulses, dialRest, dialReturn, dialTravel, dialTurn, dieRoll, dieTarget, dieValue, diffLines, digitsOf, ditherPick, dividerPath, dominoDelay, dominoLean, dominoRest, donutArcs, dotGrow, dropFall, dropIndex$1 as dropIndex, dropPull, dropStretch, dropsMerge, drumVoice, ecgAt, edgeKey, edgeNumber, ejectAt, elasticPath, envelope, exportComponent, faderToDb, fanPose, fillLabel, fillText, filmStops, filterEmoji, fishStep, flakeStart, flakeStep, flameLean, flapSteps, flickSpeed, flip, formatBytes, formatDistance, formatTime, frameValues, fresnel, fromOklab, frontIndex, funnelRows, fuzzyMatch, gainToDb, ganttSpan, gearPath, gearPhase, gearRadius, gearRatios, globeFloor, globeShake, glowLook, grabWeights, gradientAt, gradientCss, gridMove, gridReorder, gridSlot, gridStep, grooveAlpha, groupState, guideAt, hash01, hashText, haversine, headRest, heartAlarm, beatMs$1 as heartBeatMs, heatLevel, hexRgb, hexToHsv, hour12, hourglassFlip, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, inlineParts, invertRect, isBlack, isEmail, isLevel, isTap, islandShape, jellyLeash, jellyStretch, jellyTransform, jsonPath, jumpHeight, keyLabels, keyLayout, labelAt, labelCut, labelFeed, labelText, lapMarks, lavaInit, lavaStep, leafDroop, leafTurn, lensOffset, lensSample, letterDelay, levelFollow, levelFor$1 as levelFor, lidAt, lightOn, lightPhase, lightWords, linePath, linesHeight, linkQuietBreath, linkSize, loadRiveRuntime, lockMatch, lookAt, lookInfo, lookNames, lookRule, lookTokens, looksCss, loupeSpot, luminance, magnetPull, makesCycle, markPoints, matchNames, matchSuggestions, matchesKeys, materialOf, measure, mentionQuery, mergedRadius, meteorAt, meterStep, mixColor, mixMaterial, mixRgb, mixTables, mochiCharge, mochiHop, money, monotoneCurve, monthGrid, moonAge, moonLit, moonPhaseName, moonShadePath, moveItem, nearestIndex, nestedRadius, nextLine, nextMoon, nextStation, nextStop, niceTicks, nixieCells, nixieRoll, normalizePoints, noteFreq, noteName, numbers, openSet, orbMotion, orbNoise, orbitAngle, outlinePoints, padFall, padKey, padTear, pageAfter, pageBreath, pageWindow, panGains, panSums, panText, parseBreathPattern, parseChannels, parseChimes, parseChips, parseClockTime, parseColorList, parseControl, parseCorner, parseCorners, parseDay, parseDialOptions, parseFloors, parseGlowState, parseGraph, parseHex, parseISODate, parseItems, parseLRC, parseLight, parseLines, parseMarkers, parseNote, parseOptions, parsePads, parsePeaks, parsePlans, parsePoints, parseProps, parseRamp, parseReactions, parseRgb, parseScorePoints, parseScrub, parseSeries, parseShots, parseSide, parseSnaps, parseStations, parseStops, parseTags, parseTargets, parseTeeth, parseTimes, parseWeights, passwordScore, passwordStrength, peakStep, peekEdge, peekTransform, peelCorner, peelDrag, peelShapes, pegDecode, pegEncode, pegLine, pencilLoop, pendulumAngle, pendulumAtRest, pendulumStep, percentLabel, percentText, petalPose, pilePose, pinchDelta, pinsAt, pinsDecode, pinsEncode, pipCorner, pixelLuma, placeMenu, planeFlight, platterSpeed, platterStep, pluckBend, pointsText, precisionGain, pressParent, pressureAt, printHead, printState, project, protractorAngle, provideRiveRuntime, isSolved as puzzleSolved, queueAhead, dropIndex as queueDropIndex, moveItem$1 as queueMove, queueSummary, quietBreathAt, quietBreathMode, quietSeeded, raceRanks, radialSpots, rakeAngle, rankRows, ratingAt, ratingSummary, readProgress, reelRadius, reelSpin, relativeChange, relayOrder, repelOffset, replyCount, revealPieces, ringDash, ringRadius, ringStep, rippleAt, riseProgress, rodBeads, rovingIndex, rowDiffers, rpmOf, rubberBand, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, safeMediaUrl, sagAt, sandLevels, sanitizeCode, scatterColumns, scatterTilt, sceneLuma, scoreDigits, scoreLead, scratchRate, scrollForThumb, searchIcons, sectionAt, sectionInView, seeded, settleStep, settledText, shareUrl, sheetRest, shiftFor, shockKick, shotAt, shotMove, shotStart, shuffleBoard, shuffleOrder, signedNumbers, sipWord, slideFocus, slideOutcome, slide as slideTile, slosh, slotAt, slotAtPoint, slotStep, smoothPath, snapAngle, snapGrid, soilAfter, soilWord, solvedBoard, sortKey, sortStops, sparkPoints, spinDecay, spineLean, spineLook, splashes, splitChips, splitTime, spreadLabels, squarify, squash, squirclePath, stackLayout, stackPose, stackToast, stampPress, stampSpot, stampTilt, starFill, steamLevel, steepShade, stepDecimals, stepMs, stepRating, stepTime, stopsText, stopwatchFace, streamWords, strikeCount, stringFreq, stringPath, stringSwing, stripClips, strokeWidth, swell, swingImpulse, swingPath, swingStep, swipeOpen, tagSize, tapeClock, tapeLength, tapeMarks, tapeRetract, teaTemp, tempIn, tempoName, thermoAngle, thermoDrift, thermoMode, thermoValue, thinFilm, thumbMetrics, tickLift, ticketLabel, tideLevel, tilesHome, timeParts, timecode, tinePoints, toHex, toOklab, toolbarSpot, tossRest, tossStart, tossStep, totalDuration, tourPlace, toyFace, trackOffset, trimRange, tttBest, tttTurn, tttWinner, tunerSignal, tunerSnap, tunnelPose, turnAngle, tween, twinShift, typedCount, valueOfBits, velocityAmount, vendCheck, viewOverflow, viewToContent, viewportHeight, virtualWindow, waffleCells, watchViewport, waveBars, wavePath, wavePeaks, waxAfter, weekStartOf, weightAt, wheelAngle, wheelDrag, wheelIndex, wheelStep, wheelTilt, wire, wrapIndex, wrapOffset, zipperGap, zipperSettle, zoomAbout, zoomAt, zoomText };
-export type { AiStreamState, Alignment, AsciiScene, BellNotice, BillingPeriod, BreadcrumbItem, CalcState, CartItem, Piece as CelebratePiece, PieceShape as CelebratePieceShape, ChatMessage, Body$1 as ClusterBody, CoinSide, CornerParams, Corners, CurvePoint, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, Fish, Flake, ForceBody, FormChoice, FormIssue, FrameMark, GlobeMarker, GlowState, GradientKind, Stop as GradientStop, GraphEdge, GraphNode, GuidePhase, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, JobState, LavaBlob, LeaderRow, LightChar, LookFamily, LookInfo, LookPalette, MicroButtonState, MixChannel, OrbState, PaletteCommand, PeekEdge, PeelCorner, PerfStats, PipCorner, PlanOption, PlaneState, PresenceState, PropSpec, QueueJob, QuietBreath, RadarTarget, SearchProvider, SearchResult, Rgb as ShapeRgb, ShareTarget, Frame as SheetFrame, Shot, ShotMove, SortDirection, Pt as SpatialPoint, View as SpatialView, SpringToastOptions, StackToastOptions, Station, StickerState, Inline as StreamInline, Material$1 as SurfaceMaterial, TeaKind, TossTile, ToyFace, UsaAbacusElement, UsaActivityWallElement, UsaAddToCartElement, UsaAiStreamElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaAquariumElement, UsaAsciiPrintElement, UsaAudioMixerElement, UsaBadgeWallElement, UsaBalanceScaleElement, UsaBarChartElement, UsaBarRaceElement, UsaBellToggleElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBloomToggleElement, UsaBookshelfElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathGuideElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaCalculatorElement, UsaCalendarStripElement, UsaCandleElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCassetteTapeElement, UsaCelebrateElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChessClockElement, UsaChipInputElement, UsaCircularTextElement, UsaClipTrimmerElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaCombinationLockElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContactSheetElement, UsaContentsIslandElement, UsaContextMenuElement, UsaContextualToolbarElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiceRollElement, UsaDiffViewerElement, UsaDipSwitchElement, UsaDisclosureElement, UsaDitherGradientElement, UsaDockElement, UsaDominoRowElement, UsaDonutChartElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaDrumPadElement, UsaEclipseToggleElement, UsaEdgeGlowElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaElasticStringElement, UsaElevatorPanelElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlashlightTabsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFlipCoinElement, UsaFloatBubblesElement, UsaFluidOrbElement, UsaFluidTypeElement, UsaFollowEyesElement, UsaFormStepperElement, UsaFortuneCookieElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGearTrainElement, UsaGenArtElement, UsaGenerationQueueElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGradientEditorElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeartMonitorElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHourglassElement, UsaHouseplantElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInkSwitchElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIridescentSurfaceElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJellyCubeElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLabelMakerElement, UsaLavaLampElement, UsaLeaderboardElement, UsaLeafTabsElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightboxElement, UsaLighthouseElement, UsaLineChartElement, UsaLiquidGlassElement, UsaLiquidLensElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticClusterElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMergeDropsElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMetronomeElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaMochiJumpElement, UsaModalElement, UsaMoonPhaseElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicBoxElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNewtonCradleElement, UsaNixieTubeElement, UsaNodeCanvasElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaPaperPlaneElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPebbleRatingElement, UsaPeekBuddyElement, UsaPeelCardElement, UsaPegBoardElement, UsaPendulumClockElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPianoKeysElement, UsaPinchStageElement, UsaPinwheelElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPolaroidPrintElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProductStageElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaProtractorElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRadioTunerElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRockerSwitchElement, UsaRotaryDialElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaRubberStampElement, UsaSandRakeElement, UsaScatterFieldElement, UsaSceneElement, UsaScoreboardElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaScrubWaveElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlidingPuzzleElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSnowGlobeElement, UsaSoftbodyPanelElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSpiritLevelElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquircleElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStopwatchElement, UsaStoriesElement, UsaStoryboardElement, UsaStrengthMeterElement, UsaStretchDotsElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTalkBuddyElement, UsaTapeMeasureElement, UsaTeaCupElement, UsaTearPadElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThermostatElement, UsaThreeDotBounceElement, UsaTicTacToeElement, UsaTicketDispenserElement, UsaTideProgressElement, UsaTileRelayElement, UsaTileTossElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaToneCurveElement, UsaTourElement, UsaTrafficLightElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaTristateCheckElement, UsaTurntableElement, UsaTwinTitleElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVendingMachineElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWindChimeElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZipperElement, UsaZoomLensElement, UsaZoomSliderElement, VelocityMode, VendItem, WallBadge };
+export { DEFAULT_STAGES as AGENT_STAGES, ALIGNMENTS, ARM_END, ARM_REST, ARM_START, ASCII_RAMP, ASCII_SCENES, BACKDROP_PRESETS, BUNNY_STATES, CAROUSEL_EFFECTS, DEFAULT_LEVELS as CELEBRATE_LEVELS, CONFETTI_COLORS, CUE_KINDS, DIAL_DIGITS, DIAL_GAP, DIAL_STOP, DIE_FACES, DITHER_COLORS, DITHER_SHAPES, DIVIDER_SHAPES, EMOJI, EMPTY_ICONS, EQ_PRESETS, FESTIVAL_THEMES, FLUFF_MOODS, GEN_STAGES, GLANCE_CARDS, GLASS_DEMOS, GLASS_ICONS, GLOW_COLORS, GLOW_STATES, GRADIENT_KINDS, ICONS, ICON_CATEGORIES, ICON_GROUPS, ICON_MOTIONS, ICON_SVG_ATTRS, ICON_TRIGGERS, JOB_STATES, KEY_ROW, LIGHT_LOADERS, LIGHT_STUDIES, LIGHT_TINTS, LINE_LOOPS, LOOK_FAMILIES, LOOK_FEELS, LOOK_PALETTES, LOOK_TREATMENTS, LOOP_BREATH, LOTTIE_ICONS, MATERIALS, MATRIX_SCENES, MENU_EFFECTS, MODAL_EFFECTS, MOMENT_DARK, MOMENT_LIGHT, MOMENT_TILES, NAV_INDICATORS, ORB_STATES, PAD_KEYS, PARTICLE_DRAW_WGSL, PARTICLE_SIM_WGSL, PEEK_EDGES, PEEL_CORNERS, PHYSICS_PRESETS, PIP_CORNERS, PIXEL_STATES, POST_PASSES, PRESENCE_STATES, PRINT_TAIL_ROWS, PROGRESS_VARIANTS, RETRO_VARIANTS, RIVE_CDN, RIVE_PEER, RULER_MAX_STEPS, SCATTER_MAX_COLUMNS, SEGMENTED_VARIANTS, SHARE_TARGETS, SHEET_SIDES, SHOT_MOVES, SKELETON_VARIANTS, SPARK_VARIANTS, STRENGTH_WORDS, SWEEP_PALETTES, SWITCH_VARIANTS, TAB_INDICATORS, TEAR_DISTANCE, TIP_PLACEMENTS, TOAST_POSITIONS, TOGGLE_VARIANTS, TONE_PRESETS, WARM_MOMENTS, WEATHER_CONDITIONS, WIDGETS, WIDGET_TAGS, WORKER_SCENES, WORKER_SCENE_FNS, abacusDigits, abacusValue, adaptiveRadius, addTags, adoptLooks, formatSeconds as agentSeconds, seeded$3 as agentSeeded, stageAt as agentStageAt, parseStages as agentStages, totalSeconds as agentTotalSeconds, alignDigits, angleKind, angleTo, applyLook, arcDash, armAngle, armProgress, arrowTile, asciiFrame, asciiRows, audible, backgroundCss, badgeProgress, badgeText, bayerAt, bayerMatrix, beadTouch, beamPath, beamTilt, beatIn, beatMs, bellBadge, bellSwing, seeded$1 as benchSeeded, bitText, bitsOf, blinkGap, bodyAtRest, bpmAt, bubbleAt, bubbleDrift, bunnyState, burstPoints, cablePath, cairn, calcFormat, calcInit, calcKey, calcRun, calcStep, canSlide, cartTotal, burstPlan as celebrateBurstPlan, parseColors as celebrateColors, dotLook as celebrateDotLook, launchPiece as celebrateLaunchPiece, levelFor as celebrateLevelFor, parseLevels as celebrateLevels, pieceAlpha as celebratePieceAlpha, pieceDone as celebratePieceDone, rainPiece as celebrateRainPiece, seeded$2 as celebrateSeeded, stepPiece as celebrateStepPiece, clampSteps as celebrateSteps, clampValue as celebrateValue, cellMark, chainPath, changeCoins, changedSpan, charFor, circlePath, clampSplit, clampTo, clampWindow, cleanColor, cleanPathData, clearedShare, clipPeaks, clipTime, clipWindow, clockDigits, clockFace, clockLabel, clockTime, clusterAtRest, clusterSeed, clusterStep, coast, codeChars, coinRotation, coinSide, colorAt, luminance$1 as colorLuminance, compactCount, compareKeys, composeTables, copyText, cornerParams, cornerPoint, cornerStep, counterText, coverRadius, crackPhase, cradleClicks, cradleLift, cradleSwing, createPop as createGlassPop, cruise, curvePath, curveTable, dampedAt, dayNumber, dayText, dbText, dbToFader, dbToGain, deadZone, defineAbacus, defineActivityWall, defineAddToCart, defineAgentDesk, defineAgentRun, defineAiStream, defineAlignSwitch, defineAnalogStick, defineAnnouncementBar, defineAsciiPrint, defineAudioMixer, defineBadgeWall, defineBalanceScale, defineBarChart, defineBarRace, defineBellToggle, defineBento, defineBezierLab, defineBgGenerator, defineBloomToggle, defineBookshelf, defineBorderBeam, defineBounceButton, defineBreadcrumbs, defineBreathOrb, defineBulgeVolume, defineBulletChart, defineBunnyState, defineCableConnect, defineCalculator, defineCalendarStrip, defineCarousel, defineCartBadge, defineCartDrawer, defineCassetteTape, defineCelebrate, defineCenterBars, defineChapterNav, defineChatComposer, defineChatHead, defineChecklist, defineChessClock, defineChipInput, defineCircularText, defineClipTrimmer, defineClockControl, defineClothesline, defineCodeExport, defineCodeShake, defineCodeTabs, defineCoffeeTimer, defineColorPicker, defineColorSwatches, defineCombinationLock, defineCombobox, defineCommandPalette, defineCommentThread, defineCompare, defineComparisonTable, defineConnectBeam, defineConsent, defineContactSheet, defineContentsIsland, defineContextMenu, defineContextualToolbar, defineContourRelief, defineCopyButton, defineCountdown, defineCtaPopup, defineCubeGallery, defineCutReveal, defineDataTable, defineDatePicker, defineDeliveryTracker, defineDesktopWindows, defineDiceRoll, defineDiffViewer, defineDipSwitch, defineDisclosure, defineDitherGradient, defineDock, defineDominoRow, defineDonutChart, defineDotMatrixGen, defineDotPlot, defineDownloadButton, defineDownloadGlow, defineDownloadMenu, defineDropControl, defineDrumPad, defineEclipseToggle, defineEdgeGlow, defineElasticAccordion, defineElasticFrame, defineElasticMesh, defineElasticScroll, defineElasticSlider, defineElasticString, defineElevatorPanel, defineEmojiPicker, defineEmptyState, defineEqualizer, defineExpandCards, defineFanCarousel, defineFestivalBanner, defineField, defineFileDrop, defineFileTree, defineFilterChips, defineFlashlightTabs, defineFlightStatus, defineFlingDial, defineFlingMarquee, defineFlingRuler, defineFlingTabs, defineFlipCoin, defineFloatBubbles, defineFlowEdge, defineFluffMascot, defineFluidOrb, defineFluidType, defineFollowEyes, defineFormStepper, defineFortuneCookie, defineFullscreenMenu, defineFunnelChart, defineGantt, defineGauge, defineGearTrain, defineGenArt, defineGenerationQueue, defineGestureSticker, defineGlScene, defineGlanceCard, defineGlassAccordion, defineGlassActionButton, defineGlassBadge, defineGlassButton, defineGlassButtonGroup, defineGlassCard, defineGlassCheckbox, defineGlassDateReel, defineGlassDialog, defineGlassDropdown, defineGlassInput, defineGlassMenu, defineGlassPopover, defineGlassSearch, defineGlassSelect, defineGlassSlideConfirm, defineGlassSlider, defineGlassSweep, defineGlassSwitch, defineGlassTabs, defineGlassToaster, defineGlobe, defineGlucoseSparkline, defineGpuParticles, defineGradientEditor, defineGravityWell, defineGrooveToggle, defineGyroCard, defineHaloSegmented, defineHaloSlider, defineHeatmap, defineHelpfulVote, defineHeroVideo, defineHoldAction, defineHorizontalScroll, defineHotspots, defineHourglass, defineHoverCard, defineHoverRevealList, defineHudPanel, defineHueOrbit, defineHydrate, defineIcon, defineIconPicker, defineImageTrail, defineImageTunnel, defineInfiniteScroll, defineInfinityLoop, defineInkFlow, defineInkSwitch, defineInlineEdit, defineInstallButton, defineIridescentSurface, defineIrisDiaphragm, defineJellyButton, defineJellyCube, defineJellySwitch, defineJsonViewer, defineKanban, defineKeyframeEditor, defineKpi, defineLabelMaker, defineLeaderboard, defineLeafTabs, defineLensStack, defineLetterSwap, defineLightLoader, defineLightStudy, defineLightbox, defineLineChart, defineLineLoop, defineLiquidGlass, defineLiquidLens, defineLiquidMetal, defineLiquidNav, defineLocationCard, defineLottie, defineLottieIcon, defineLottiePlayer, defineLuminousSwitch, defineLyrics, defineMagnetLines, defineMagneticCluster, defineMagneticField, defineMasonryFlow, defineMegaMenu, defineMentionInput, defineMenu, defineMenuToggle, defineMergeDrops, defineMessageList, defineMeteors, defineMeterCountdown, defineMetronome, defineMicro, defineMicroButton, defineMicroCheckbox, defineMicroInput, defineMicroSegmented, defineMicroSlider, defineMicroStepper, defineMicroSwitch, defineMilestones, defineMochiJump, defineModal, defineMomentGrid, defineMomentTile, defineMorphCard, defineMotion, defineMotionInspector, defineMotionPrefs, defineMotionPrompt, defineMotionSpec, defineMultiSelect, defineMusicBox, defineMusicPlayer, defineNativePreview, defineNavFlyout, defineNavMorph, defineNewtonCradle, defineNixieTube, defineNodeCanvas, defineNotchSlider, defineNotificationBell, defineNumberStepper, defineOdometer, defineOrbitGallery, defineOrbitPass, defineOrbitProgress, defineOrbitRings, defineOrganicCard, defineOtp, definePageFlip, definePagination, definePanorama, definePaperPlane, defineParallaxLayers, defineParticleButton, defineParticleIcon, definePassword, definePathMotion, definePauseAll, definePawRefresh, definePebbleRating, definePeekBuddy, definePeelButton, definePeelCard, definePegBoard, definePerfMonitor, definePhysicsPlayground, definePianoKeys, definePinchStage, definePixelStatus, definePixelTransition, definePlanPicker, definePluginCard, definePluginStore, definePolaroidPrint, definePresence, definePricing, definePrizeWheel, defineProductGallery, defineProductStage, defineProgressRing, defineProgressTabs, definePropPanel, defineProtractor, definePullCord, defineQuarterRing, defineRaceTelemetry, defineRadar, defineRadialBars, defineRadialMenu, defineRadioTuner, defineRangeSlider, defineRatingBars, defineReactionField, defineReactions, defineReadMore, defineRedEnvelope, defineRefractBar, defineRetroButton, defineRetroGrid, defineRevealFooter, defineRevisionReveal, defineRibbonPlayer, defineRideStatus, defineRippleGrid, defineRive, defineRockerSwitch, defineRotaryDial, defineRouteSparkline, defineRouteTransition, defineRubberStamp, defineSandRake, defineScatterField, defineScene, defineScoreboard, defineScratchCard, defineScrollBg, defineScrollCue, defineScrollRing, defineScrollScene, defineScrollVelocity, defineScrollZoom, defineScrollspy, defineScrubNumber, defineScrubWave, defineSearchBar, defineSearchField, defineSegmented, defineSelect, defineShaderBackdrop, defineShapeDivider, defineShareButton, defineSheet, defineShortcut, defineShuffleGrid, defineSidebar, defineSignaturePad, defineSixDotOrbit, defineSkeletonReveal, defineSketchChart, defineSlideConfirm, defineSlidingPuzzle, defineSlopeChart, defineSmoothScroll, defineSnowGlobe, defineSoftbodyPanel, defineSortableList, defineSparkline, defineSpatialCard, defineSpiritLevel, defineSplitFlap, defineSplitPane, defineSpringAccordion, defineSpringChain, defineSpringCode, defineSpringCollapse, defineSpringCopy, defineSpringCounter, defineSpringGrid, defineSpringIsland, defineSpringLab, defineSpringLike, defineSpringList, defineSpringPager, defineSpringPeek, defineSpringPip, defineSpringRating, defineSpringScrollbar, defineSpringSheet, defineSpringStack, defineSpringSwipe, defineSpringTags, defineSpringToasts, defineSquircle, defineSquishIndicator, defineSquishKey, defineSquishStepper, defineStackSlider, defineStarRating, defineStatusPill, defineStepTrack, defineStepper, defineStickyCta, defineStickyWall, defineStopwatch, defineStories, defineStoryboard, defineStrengthMeter, defineStretchDots, defineSubscribe, defineSuggestionChips, defineSunTimeline, defineSweepLines, defineSwingSign, defineSwipeDeck, defineSwitch, defineTabBar, defineTadaButton, defineTagCloud, defineTalkBuddy, defineTapeMeasure, defineTearPad, defineTerminal, defineTextLoupe, defineTextPressure, defineTextReveal, defineTextSplitter, defineTextarea, defineThemeSurface, defineThemeSwitcher, defineThermostat, defineThreeDotBounce, defineTicTacToe, defineTickGauge, defineTicketDispenser, defineTideProgress, defineTileRelay, defineTileToss, defineTimePicker, defineTip, defineTitleSequence, defineToastStack, defineToggleGroup, defineTokenEditor, defineToneCurve, defineTour, defineTrafficLight, defineTransferButton, defineTransitProgress, defineTreemap, defineTriplePulse, defineTristateCheck, defineTurntable, defineTwinTitle, defineUploadProgress, defineValidationSummary, defineVendingMachine, defineVideoCard, defineVirtualList, defineVitalWave, defineVoiceButton, defineVolumeKnob, defineWaffleChart, defineWarmMoment, defineWeatherCard, defineWheelPicker, defineWidgets, defineWifiSignal, defineWorkerCanvas, defineWorkoutPlayer, defineXpBar, defineZipper, defineZoomLens, defineZoomSlider, describeComponent, detentAt, detentRotation, developLook, deviceTilt, dialAngle, dialDelta, dialGroups, dialHole, dialPick, dialPulses, dialRest, dialReturn, dialTravel, dialTurn, dieRoll, dieTarget, dieValue, diffLines, digitsOf, ditherPick, dividerPath, dominoDelay, dominoLean, dominoRest, donutArcs, dotGrow, downloadEase, drawMoment, dropFall, dropIndex$1 as dropIndex, dropPull, dropStretch, dropsMerge, drumVoice, edgeKey, edgeNumber, ejectAt, elasticPath, envelope, exportComponent, faderToDb, fanPose, fillLabel, fillText, filmStops, filterEmoji, flakeStart, flakeStep, flapSteps, flip, fluffMood, formatBytes, formatDistance, formatTime, frameValues, fresnel, fromOklab, frontIndex, funnelRows, furStrokes, fuzzyMatch, gainToDb, ganttSpan, gearPath, gearPhase, gearRadius, gearRatios, glanceInfo, glanceName, fillMenu as glassFillMenu, formatReel as glassFormatReel, lensSample as glassLensSample, matchScore as glassMatchScore, parseOptions as glassOptions, parseReel as glassParseReel, placePanel as glassPlace, searchLayers as glassSearchLayers, stackLook as glassStackLook, swipeDismiss as glassSwipeDismiss, glassToast, glassify, globeFloor, globeShake, glowLook, grabWeights, gradientAt, gradientCss, gridMove, gridReorder, gridSlot, gridStep, grooveAlpha, groupState, hash01, hashText, haversine, headRest, heatLevel, hexRgb, hexToHsv, hour12, hourglassFlip, hsvToHex, hueColor, iconCategory, iconCopyText, iconElement, iconNames, iconParts, iconSvg, indicatorAt, initials, inkOn, inlineParts, invertRect, isBlack, isEmail, isLevel, isTap, islandShape, jellyLeash, jellyStretch, jellyTransform, jsonPath, jumpHeight, keyLabels, keyLayout, labelAt, labelCut, labelFeed, labelText, lapMarks, leafTurn, lensOffset, lensSample$1 as lensSample, letterDelay, levelFollow, levelFor$1 as levelFor, lidAt, lightAt, glowFor as lightGlowFor, lightLoaderCaption, lightLoaderName, lightLoaderWires, lightPhase, project as lightProject, lightTint, turn3 as lightTurn3, lineLoopCaption, lineLoopMarkup, lineLoopName, lineLoopSvg, linePath, linesHeight, linkSize, loadRiveRuntime, lockMatch, lookAt, lookInfo, lookNames, lookRule, lookTokens, looksCss, loopDelay, loopPeriod, loupeSpot, luminance, magnetPull, makesCycle, markPoints, matchNames, matchSuggestions, matchesKeys, materialOf, matrixFrame, matrixScene, measure, mentionQuery, mergedRadius, meteorAt, meterStep, mixColor, mixMaterial, mixRgb, mixTables, mochiCharge, mochiHop, momentInfo, momentName, money, monotoneCurve, monthGrid, mountGlassDemo, moveItem, nearestIndex, nestedRadius, nextLine, nextStation, nextStop, niceTicks, nixieCells, nixieRoll, normalizePoints, noteFreq, noteName, numbers, openSet, orbMotion, orbNoise, orbitAngle, outlinePoints, padFall, padKey, padTear, pageAfter, pageWindow, panGains, panSums, panText, parseChannels, parseChips, parseColorList, parseControl, parseCorner, parseCorners, parseDay, parseDeskTasks, parseDialOptions, parseFloors, parseGlowState, parseGraph, parseHex, parseISODate, parseItems, parseLRC, parseLines, parseMarkers, parseNote, parseOptions$1 as parseOptions, parsePads, parsePeaks, parsePlans, parsePoints, parseProps, parseRamp, parseReactions, parseRgb, parseScorePoints, parseScrub, parseSeries, parseShots, parseSide, parseSnaps, parseStations, parseStops, parseTags, parseTargets, parseTeeth, parseTimes, parseWeights, passwordScore, passwordStrength, peakStep, peekEdge, peekTransform, peelCorner, peelDrag, peelShapes, pegDecode, pegEncode, pegLine, pencilLoop, pendulumAngle, pendulumAtRest, pendulumStep, percentLabel, percentText, petalPose, pilePose, pinchDelta, pinsAt, pinsDecode, pinsEncode, pipCorner, pixelFrame, pixelLuma, pixelState, pixelWord, placeMenu, planeFlight, platterSpeed, platterStep, formatClock as playerClock, pluckBend, pointsText, precisionGain, pressParent, pressureAt, printHead, printState, project$1 as project, protractorAngle, provideRiveRuntime, isSolved as puzzleSolved, queueAhead, dropIndex as queueDropIndex, moveItem$1 as queueMove, queueSummary, raceRanks, radialSpots, rakeAngle, rankRows, ratingAt, ratingSummary, readProgress, reelRadius, reelSpin, parseTabs as refractTabs, relativeChange, relayOrder, repelOffset, replyCount, revealPieces, ringDash, ringRadius, ringStep, rippleAt, riseProgress, rodBeads, rovingIndex, rowDiffers, rubberBand, rulerIndex, rulerRange, rulerRest, rulerValue, safeImageUrl, safeMediaUrl, sagAt, sandLevels, sanitizeCode, scatterColumns, scatterTilt, sceneLuma, scoreDigits, scoreLead, scratchRate, scrollForThumb, searchIcons, sectionAt, sectionInView, seeded, setGlassTempo, settleStep, settledText, shareUrl, sheetRest, shiftFor, shockKick, shotAt, shotMove, shotStart, shuffleBoard, shuffleOrder, signedNumbers, slideFocus, slideOutcome, slide as slideTile, slosh, slotAt, slotAtPoint, slotStep, smoothPath, snapAngle, snapGrid, solvedBoard, sortKey, sortStops, sparkPoints, spineLean, spineLook, splashes, splitChips, splitTime, spreadLabels, squarify, squash, squirclePath, stackLayout, stackPose, stackToast, stageLoop, stampPress, stampSpot, stampTilt, starFill, stepDecimals, stepMs, stepRating, stepTime, stopsText, stopwatchFace, streamWords, stringFreq, stringPath, stringSwing, stripClips, strokeWidth, sweepColors, sweepFrom, sweepPage, sweepPolygon, swell, swingImpulse, swingPath, swingStep, swipeOpen, tagSize, tapeClock, tapeLength, tapeMarks, tapeRetract, tempIn, tempoName, thermoAngle, thermoDrift, thermoMode, thermoValue, thinFilm, thumbMetrics, tickLift, ticketLabel, tideLevel, tilesHome, timeParts, timecode, tinePoints, toHex, toOklab, toolbarSpot, tossRest, tossStart, tossStep, totalDuration, tourPlace, toyFace, trackOffset, trimRange, tttBest, tttTurn, tttWinner, tunerSignal, tunerSnap, tunnelPose, turnAngle, tween, twinShift, typedCount, valueOfBits, velocityAmount, vendCheck, viewOverflow, viewToContent, viewportHeight, virtualWindow, waffleCells, warmName, watchViewport, waveBars, wavePath, wavePeaks, weekStartOf, weightAt, wheelAngle, wheelDrag, wheelIndex, wheelStep, wheelTilt, wire, wrapIndex, wrapOffset, zipperGap, zipperSettle, zoomAbout, zoomAt, zoomText };
+export type { AgentDeskTask, AgentStage, AiStreamState, Alignment, AsciiScene, BellNotice, BillingPeriod, BreadcrumbItem, BunnyState, CalcState, CartItem, Piece as CelebratePiece, PieceShape as CelebratePieceShape, ChatMessage, Body$1 as ClusterBody, CoinSide, CornerParams, Corners, CurvePoint, CutStyle, DiffLine, DividerShape, EmojiEntry, ExportFormat, ExportedNode, Flake, FluffMood, ForceBody, FormChoice, FormIssue, FrameMark, GlassDemo, GlassHandle, GlassOption, GlassOpts, Pop as GlassPop, PopOpts as GlassPopOptions, ReelParts as GlassReelParts, SearchItem as GlassSearchItem, SweepOptions as GlassSweepOptions, Tempo as GlassTempo, GlassToastFn, GlassToastOptions, GlassToastType, GlobeMarker, GlowState, GradientKind, Stop as GradientStop, GraphEdge, GraphNode, HeadSide, IconCategory, IconMotion, IconPart, IconTrigger, JobState, LeaderRow, LightLoaderName, LightStudyName, LineLoopName, LookFamily, LookInfo, LookPalette, MicroButtonState, MixChannel, MomentKind, MomentState, OrbState, PaletteCommand, PeekEdge, PeelCorner, PerfStats, PipCorner, PixelState, PlanOption, PlaneState, PresenceState, PropSpec, QueueJob, RadarTarget, SearchProvider, SearchResult, Rgb as ShapeRgb, ShareTarget, Frame as SheetFrame, Shot, ShotMove, SortDirection, Pt as SpatialPoint, View as SpatialView, SpringToastOptions, StackToastOptions, Station, StickerState, Inline as StreamInline, Material$1 as SurfaceMaterial, TossTile, ToyFace, UsaAbacusElement, UsaActivityWallElement, UsaAddToCartElement, UsaAgentDeskElement, UsaAgentRunElement, UsaAiStreamElement, UsaAlignSwitchElement, UsaAnalogStickElement, UsaAnnouncementBarElement, UsaAsciiPrintElement, UsaAudioMixerElement, UsaBadgeWallElement, UsaBalanceScaleElement, UsaBarChartElement, UsaBarRaceElement, UsaBellToggleElement, UsaBentoElement, UsaBezierLabElement, UsaBgGeneratorElement, UsaBloomToggleElement, UsaBookshelfElement, UsaBorderBeamElement, UsaBounceButtonElement, UsaBreadcrumbsElement, UsaBreathOrbElement, UsaBulgeVolumeElement, UsaBulletChartElement, UsaBunnyStateElement, UsaCableConnectElement, UsaCalculatorElement, UsaCalendarStripElement, UsaCarouselElement, UsaCartBadgeElement, UsaCartDrawerElement, UsaCassetteTapeElement, UsaCelebrateElement, UsaCenterBarsElement, UsaChapterNavElement, UsaChatComposerElement, UsaChatHeadElement, UsaChecklistElement, UsaChessClockElement, UsaChipInputElement, UsaCircularTextElement, UsaClipTrimmerElement, UsaClockControlElement, UsaClotheslineElement, UsaCodeExportElement, UsaCodeShakeElement, UsaCodeTabsElement, UsaCoffeeTimerElement, UsaColorPickerElement, UsaColorSwatchesElement, UsaCombinationLockElement, UsaComboboxElement, UsaCommandPaletteElement, UsaCommentThreadElement, UsaCompareElement, UsaComparisonTableElement, UsaConnectBeamElement, UsaConsentElement, UsaContactSheetElement, UsaContentsIslandElement, UsaContextMenuElement, UsaContextualToolbarElement, UsaContourReliefElement, UsaCopyButtonElement, UsaCountdownElement, UsaCtaPopupElement, UsaCubeGalleryElement, UsaCutRevealElement, UsaDataTableElement, UsaDatePickerElement, UsaDeliveryTrackerElement, UsaDesktopWindowsElement, UsaDiceRollElement, UsaDiffViewerElement, UsaDipSwitchElement, UsaDisclosureElement, UsaDitherGradientElement, UsaDockElement, UsaDominoRowElement, UsaDonutChartElement, UsaDotMatrixGenElement, UsaDotPlotElement, UsaDownloadButtonElement, UsaDownloadGlowElement, UsaDropControlElement, UsaDrumPadElement, UsaEclipseToggleElement, UsaEdgeGlowElement, UsaElasticAccordionElement, UsaElasticFrameElement, UsaElasticMeshElement, UsaElasticScrollElement, UsaElasticSliderElement, UsaElasticStringElement, UsaElevatorPanelElement, UsaEmojiPickerElement, UsaEmptyStateElement, UsaEqualizerElement, UsaExpandCardsElement, UsaFanCarouselElement, UsaFestivalBannerElement, UsaFieldElement, UsaFileDropElement, UsaFilterChipsElement, UsaFlashlightTabsElement, UsaFlightStatusElement, UsaFlingDialElement, UsaFlingMarqueeElement, UsaFlingRulerElement, UsaFlingTabsElement, UsaFlipCoinElement, UsaFloatBubblesElement, UsaFlowEdgeElement, UsaFluffMascotElement, UsaFluidOrbElement, UsaFluidTypeElement, UsaFollowEyesElement, UsaFormStepperElement, UsaFortuneCookieElement, UsaFullscreenMenuElement, UsaFunnelChartElement, UsaGanttElement, UsaGaugeElement, UsaGearTrainElement, UsaGenArtElement, UsaGenerationQueueElement, UsaGestureStickerElement, UsaGlSceneElement, UsaGlanceCardElement, UsaGlassAccordionElement, UsaGlassActionButtonElement, UsaGlassBadgeElement, UsaGlassButtonElement, UsaGlassButtonGroupElement, UsaGlassCardElement, UsaGlassCheckboxElement, UsaGlassDateReelElement, UsaGlassDialogElement, UsaGlassDropdownElement, UsaGlassInputElement, UsaGlassMenuElement, UsaGlassPopoverElement, UsaGlassSearchElement, UsaGlassSelectElement, UsaGlassSlideConfirmElement, UsaGlassSliderElement, UsaGlassSweepElement, UsaGlassSwitchElement, UsaGlassTabsElement, UsaGlassToasterElement, UsaGlobeElement, UsaGlucoseSparklineElement, UsaGpuParticlesElement, UsaGradientEditorElement, UsaGravityWellElement, UsaGrooveToggleElement, UsaGyroCardElement, UsaHaloSegmentedElement, UsaHaloSliderElement, UsaHeatmapElement, UsaHelpfulVoteElement, UsaHeroVideoElement, UsaHoldActionElement, UsaHorizontalScrollElement, UsaHotspotsElement, UsaHourglassElement, UsaHoverCardElement, UsaHoverRevealListElement, UsaHudPanelElement, UsaHueOrbitElement, UsaHydrateElement, UsaIconElement, UsaIconPickerElement, UsaImageTrailElement, UsaImageTunnelElement, UsaInfiniteScrollElement, UsaInfinityLoopElement, UsaInkFlowElement, UsaInkSwitchElement, UsaInlineEditElement, UsaInstallButtonElement, UsaIridescentSurfaceElement, UsaIrisDiaphragmElement, UsaJellyButtonElement, UsaJellyCubeElement, UsaJellySwitchElement, UsaJsonViewerElement, UsaKanbanElement, UsaKeyframeEditorElement, UsaKpiElement, UsaLabelMakerElement, UsaLeaderboardElement, UsaLeafTabsElement, UsaLensStackElement, UsaLetterSwapElement, UsaLightLoaderElement, UsaLightStudyElement, UsaLightboxElement, UsaLineChartElement, UsaLineLoopElement, UsaLiquidGlassElement, UsaLiquidLensElement, UsaLiquidMetalElement, UsaLiquidNavElement, UsaLocationCardElement, UsaLottieElement, UsaLottieIconElement, UsaLottiePlayerElement, UsaLuminousSwitchElement, UsaLyricsElement, UsaMagnetLinesElement, UsaMagneticClusterElement, UsaMagneticFieldElement, UsaMasonryFlowElement, UsaMegaMenuElement, UsaMentionInputElement, UsaMenuElement, UsaMenuToggleElement, UsaMergeDropsElement, UsaMessageListElement, UsaMeteorsElement, UsaMeterCountdownElement, UsaMetronomeElement, UsaMicroButtonElement, UsaMicroCheckboxElement, UsaMicroElement, UsaMicroInputElement, UsaMicroSegmentedElement, UsaMicroSliderElement, UsaMicroStepperElement, UsaMicroSwitchElement, UsaMilestonesElement, UsaMochiJumpElement, UsaModalElement, UsaMomentGridElement, UsaMomentTileElement, UsaMorphCardElement, UsaMotionElement, UsaMotionInspectorElement, UsaMotionPrefsElement, UsaMotionPromptElement, UsaMotionSpecElement, UsaMultiSelectElement, UsaMusicBoxElement, UsaMusicPlayerElement, UsaNativePreviewElement, UsaNavFlyoutElement, UsaNavMorphElement, UsaNewtonCradleElement, UsaNixieTubeElement, UsaNodeCanvasElement, UsaNotchSliderElement, UsaNotificationBellElement, UsaNumberStepperElement, UsaOdometerElement, UsaOrbitGalleryElement, UsaOrbitPassElement, UsaOrbitProgressElement, UsaOrbitRingsElement, UsaOrganicCardElement, UsaOtpElement, UsaPageFlipElement, UsaPaginationElement, UsaPanoramaElement, UsaPaperPlaneElement, UsaParallaxLayersElement, UsaParticleButtonElement, UsaParticleIconElement, UsaPasswordElement, UsaPathMotionElement, UsaPauseAllElement, UsaPawRefreshElement, UsaPebbleRatingElement, UsaPeekBuddyElement, UsaPeelButtonElement, UsaPeelCardElement, UsaPegBoardElement, UsaPerfMonitorElement, UsaPhysicsPlaygroundElement, UsaPianoKeysElement, UsaPinchStageElement, UsaPixelStatusElement, UsaPixelTransitionElement, UsaPlanPickerElement, UsaPluginCardElement, UsaPluginStoreElement, UsaPolaroidPrintElement, UsaPresenceElement, UsaPricingElement, UsaPrizeWheelElement, UsaProductGalleryElement, UsaProductStageElement, UsaProgressRingElement, UsaProgressTabsElement, UsaPropPanelElement, UsaProtractorElement, UsaPullCordElement, UsaQuarterRingElement, UsaRaceTelemetryElement, UsaRadarElement, UsaRadialBarsElement, UsaRadialMenuElement, UsaRadioTunerElement, UsaRangeSliderElement, UsaRatingBarsElement, UsaReactionFieldElement, UsaReactionsElement, UsaReadMoreElement, UsaRedEnvelopeElement, UsaRefractBarElement, UsaRetroButtonElement, UsaRetroGridElement, UsaRevealFooterElement, UsaRevisionRevealElement, UsaRibbonPlayerElement, UsaRideStatusElement, UsaRippleGridElement, UsaRiveElement, UsaRockerSwitchElement, UsaRotaryDialElement, UsaRouteSparklineElement, UsaRouteTransitionElement, UsaRubberStampElement, UsaSandRakeElement, UsaScatterFieldElement, UsaSceneElement, UsaScoreboardElement, UsaScratchCardElement, UsaScrollBgElement, UsaScrollCueElement, UsaScrollRingElement, UsaScrollSceneElement, UsaScrollVelocityElement, UsaScrollZoomElement, UsaScrollspyElement, UsaScrubNumberElement, UsaScrubWaveElement, UsaSearchBarElement, UsaSearchFieldElement, UsaSegmentedElement, UsaSelectElement, UsaShaderBackdropElement, UsaShapeDividerElement, UsaShareButtonElement, UsaSheetElement, UsaShortcutElement, UsaShuffleGridElement, UsaSidebarElement, UsaSignaturePadElement, UsaSixDotOrbitElement, UsaSkeletonRevealElement, UsaSketchChartElement, UsaSlideConfirmElement, UsaSlidingPuzzleElement, UsaSlopeChartElement, UsaSmoothScrollElement, UsaSnowGlobeElement, UsaSoftbodyPanelElement, UsaSortableListElement, UsaSparklineElement, UsaSpatialCardElement, UsaSpiritLevelElement, UsaSplitFlapElement, UsaSplitPaneElement, UsaSpringAccordionElement, UsaSpringChainElement, UsaSpringCodeElement, UsaSpringCollapseElement, UsaSpringCopyElement, UsaSpringCounterElement, UsaSpringGridElement, UsaSpringIslandElement, UsaSpringLabElement, UsaSpringLikeElement, UsaSpringListElement, UsaSpringPagerElement, UsaSpringPeekElement, UsaSpringPipElement, UsaSpringRatingElement, UsaSpringScrollbarElement, UsaSpringSheetElement, UsaSpringStackElement, UsaSpringSwipeElement, UsaSpringTagsElement, UsaSpringToastsElement, UsaSquircleElement, UsaSquishIndicatorElement, UsaSquishKeyElement, UsaSquishStepperElement, UsaStackSliderElement, UsaStarRatingElement, UsaStatusPillElement, UsaStepTrackElement, UsaStepperElement, UsaStickyCtaElement, UsaStickyWallElement, UsaStopwatchElement, UsaStoriesElement, UsaStoryboardElement, UsaStrengthMeterElement, UsaStretchDotsElement, UsaSubscribeElement, UsaSuggestionChipsElement, UsaSunTimelineElement, UsaSweepLinesElement, UsaSwingSignElement, UsaSwipeDeckElement, UsaSwitchElement, UsaTabBarElement, UsaTadaButtonElement, UsaTagCloudElement, UsaTalkBuddyElement, UsaTapeMeasureElement, UsaTearPadElement, UsaTerminalElement, UsaTextLoupeElement, UsaTextPressureElement, UsaTextRevealElement, UsaTextSplitterElement, UsaTextareaElement, UsaThemeSurfaceElement, UsaThemeSwitcherElement, UsaThermostatElement, UsaThreeDotBounceElement, UsaTicTacToeElement, UsaTickGaugeElement, UsaTicketDispenserElement, UsaTideProgressElement, UsaTileRelayElement, UsaTileTossElement, UsaTimePickerElement, UsaTipElement, UsaToastStackElement, UsaToggleGroupElement, UsaTokenEditorElement, UsaToneCurveElement, UsaTourElement, UsaTrafficLightElement, UsaTransferButtonElement, UsaTransitProgressElement, UsaTreemapElement, UsaTriplePulseElement, UsaTristateCheckElement, UsaTurntableElement, UsaTwinTitleElement, UsaUploadProgressElement, UsaValidationSummaryElement, UsaVendingMachineElement, UsaVideoCardElement, UsaVirtualListElement, UsaVitalWaveElement, UsaVoiceButtonElement, UsaVolumeKnobElement, UsaWaffleChartElement, UsaWarmMomentElement, UsaWeatherCardElement, UsaWheelPickerElement, UsaWifiSignalElement, UsaWorkerCanvasElement, UsaWorkoutPlayerElement, UsaXpBarElement, UsaZipperElement, UsaZoomLensElement, UsaZoomSliderElement, VelocityMode, VendItem, WallBadge };

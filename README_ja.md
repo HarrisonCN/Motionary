@@ -24,7 +24,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary は、スクロールして画面に入ってきたコンテンツをアニメーションで表示し、さらに <!--fact:public-->532<!--/fact--> 個の `<mo-*>` カスタム要素を提供します。ボタン、カード、フォーム、ローダー、ページブロック、物理演算、ページ遷移、ジェネレーティブ背景、Lottie、WebGL などがそろっています。素の HTML でも、React・Vue・Svelte・Solid・Angular でも、Electron・Tauri・WebView2 といったデスクトップの Web ビューでもそのまま動きます。ランタイム依存はゼロ。すべてのエントリポイントは tree-shaking でき、CI で gzip サイズが計測されます。どのアニメーションも `prefers-reduced-motion` を尊重します。
+Motionary は、スクロールして画面に入ってきたコンテンツをアニメーションで表示し、さらに <!--fact:public-->576<!--/fact--> 個の `<mo-*>` カスタム要素を提供します。ボタン、カード、フォーム、ローダー、ページブロック、物理演算、ページ遷移、ジェネレーティブ背景、Lottie、WebGL などがそろっています。素の HTML でも、React・Vue・Svelte・Solid・Angular でも、Electron・Tauri・WebView2 といったデスクトップの Web ビューでもそのまま動きます。ランタイム依存はゼロ。すべてのエントリポイントは tree-shaking でき、CI で gzip サイズが計測されます。どのアニメーションも `prefers-reduced-motion` を尊重します。
 
 各バージョンの変更点：[CHANGELOG.md](./CHANGELOG.md) · サプライチェーン：[docs/supply-chain.md](./docs/supply-chain.md) · SRI ハッシュ付き CDN：[docs/cdn-sri.md](./docs/cdn-sri.md) · AOS・GSAP・Lenis・Motion との比較：[docs/compare](./docs/compare/README.md) · オンラインで試す：[StackBlitz の例](./examples/stackblitz/README.md)。
 
@@ -38,7 +38,7 @@ Motionary は、スクロールして画面に入ってきたコンテンツを�
 |---|---|---|
 | **スクロール表示** | 14 系統・214 個のプリセット：コアに 33 個、`motionary/presets/extended` にさらに 181 個（フェード、ズーム、3D フリップ、clip-path の図形、ブラーとマスク、バウンス、グリッチ、スクロール連動の `scrub-*`）。ほかに `timeline()`、`staggerChildren()`、`parallax()` | [プリセット](./docs/presets.md) · [API](./docs/API.md) |
 | **コアコンポーネント** | `motionary/components` の <!--fact:core-->91<!--/fact--> 個の要素。テキスト、ボタン、カード、背景、トランジション、ジェスチャー、SVG、WebGL などのカテゴリ単位でインポート | [コンポーネント](#コンポーネント) |
-| **ウィジェット** | <!--fact:widgets-->441<!--/fact--> 個の要素。それぞれ独立したエントリ `motionary/widgets/<name>` を持つ：ページブロック、インターフェース部品、フォーム、データとメディア、奥行きのモーション、ローダー、触感コントロール、ライブアクティビティカード、3D インストゥルメント | [コレクション](#コレクション) |
+| **ウィジェット** | <!--fact:widgets-->485<!--/fact--> 個の要素。それぞれ独立したエントリ `motionary/widgets/<name>` を持つ：ページブロック、インターフェース部品、フォーム、データとメディア、奥行きのモーション、ローダー、触感コントロール、ライブアクティビティカード、3D インストゥルメント | [コレクション](#コレクション) |
 | **エフェクト** | <!--fact:effects-->221<!--/fact--> 個のエフェクト。それぞれ独立したエントリ `motionary/effects/<name>` を持ち、`<mo-fx>` で任意の要素にも付けられる | [アニメーションストア](https://harrisoncn.github.io/Motionary/showcase/) |
 | **スタイルバリアントとスタイルプリセット** | 6 つの組み込みスタイルバリアント（`minimal`、`neon`、`glass`、`brutalist`、`fluent`、`material`）。共通のデザイントークンで切り替え。さらにウィジェット向けの 2040 種のスタイルプリセット：40 パレット × 17 トリートメント × 3 ファミリー | [スタイルバリアント](#スタイルバリアント) · [スタイルプリセット](#スタイルプリセット) |
 | **Motion Core とランタイム** | `motionary/core` の `createMotion()`（約 2.5 KB gzip）と、`motionary/runtime` および 3 階層の <!--fact:runtimeModules-->22<!--/fact--> モジュール：スクロールシーン、スムーズスクロール、テキスト分割、SVG、スプライト、GIF / APNG / WebP、Lottie、WebGL2、glTF / OBJ、2D 物理 | [ランタイム](#ランタイムと階層) |
@@ -250,7 +250,6 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 | コレクション | 内容 | ラボ · ドキュメント |
 |---|---|---|
-| 静かな部屋（17.34） | ページの呼吸に合わせて動く静かなもの 12 点：吹き消せるろうそく、ラバランプ、呼吸ガイド（ボックス呼吸・4-7-8・ゆっくり呼吸）、心拍モニター、水やりが必要な観葉植物、なでると鳴るウインドチャイム、本物の灯質（Fl(2) W 10s など）で光る灯台、冷めていくお茶、ねじを巻くと時を打つ振り子時計、えさをやれる水槽、日付で変わる月齢、吹いて回す風車。オリジナルのデザインで、キーボードとスクリーンリーダーに対応し、視差効果を減らす設定ではループなし | [デモ](https://harrisoncn.github.io/Motionary/showcase/quiet-room.html) · [ドキュメント](./docs/quiet-room-17-34.md) |
 | 身近な機械（17.32） | 毎日出会う機械 12 台、どれも実際に使えるコントロール：パソコンのキーボードでも打てる電卓、「ただいまの番号」表示つきの番号札発券機、めくり数字のスコアボード、ラップつきストップウォッチ、本物のエレベーターのように停止階を決める操作盤、硬貨を受け取ってぴったりおつりを返す自動販売機、歩行者用カウントダウンつきの信号機、室温が設定値に近づいていく丸いサーモスタット、決して負けないコンピューターと対戦できる三目並べ、ペグボード、ドラムパッド、自分で曲を作れるオルゴール（どちらも合成音を出せます）。オリジナルのデザインで、キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では移動やめくりなし | [デモ](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [ドキュメント](./docs/everyday-machines-17-32.md) |
 | 作業台（17.31） | 作業台にある道具と計器 12 点、どれも実際に使えるコントロール：パソコンのキーボードでも弾けるピアノ鍵盤（やわらかい音つき）、数値入力になるそろばんとダイヤル錠、なぞの重りを量る天秤、歯数比で回り、はじくと惰性で回り続ける歯車、2 進・16 進・10 進で読める DIP スイッチ、必ず解けるスライドパズル、分度器、開けると中身が見えるファスナー、背表紙がタイトルから決まる本棚、秒数加算つきの対局時計、スマートフォンの傾きにも追従する水準器。オリジナルのデザインで、キーボードとスクリーンリーダーに対応し、視差効果を減らす設定では結果をすぐ表示 | [デモ](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [ドキュメント](./docs/workbench-17-31.md) |
 | 押したら応える（17.30） | `motionary/fx/actions` の 40 の操作フィードバック。押した結果をひと目でわかる比喩で見せます：コピーが浮いて離れる（コピー済み）、スロットに沈む（アーカイブ）、アイコンが紙飛行機のように飛ぶ（送信）、ラッチが落ちる（ロック）、音の弧と斜線（ミュート）、ベルが揺れてバッジが出る、スタンプが押される、半券がちぎれる、スイッチのつまみが FLIP で伸びながら移動、リストの並べ替え、さらに長押し確認・スワイプで削除・引っぱって戻る。マウス、ペン、タッチ、Enter、Space に対応し、ホバー不要。すべて CSS（Web Animations）で効果ごとに明記。視差効果を減らす設定では動きの代わりに一瞬暗くなるだけ | [デモ](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [ドキュメント](./docs/press-actions-17-30.md) |
@@ -397,14 +396,14 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/core`（`createMotion`） | 2.53 KB | 10.00 KB |
 | `import ScrollAnimate from 'motionary'`（デフォルトインスタンス） | 5.49 KB | 6.00 KB |
 | `motionary` のすべて | 9.31 KB | 9.75 KB |
-| `dist/index.umd.js`（CDN） | 9.45 KB | 9.75 KB |
+| `dist/index.umd.js`（CDN） | 9.42 KB | 9.75 KB |
 | `parallax()` のみ | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 プリセット） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（ランタイムのコア） | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.59 KB | 79.00 KB |
-| `motionary/components`（全要素 ＋ CSS） | 97.42 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN、すべて） | 121.20 KB | 115.75 KB |
+| `motionary/components/lite`（全要素、CSS はオンデマンド） | 80.72 KB | 79.00 KB |
+| `motionary/components`（全要素 ＋ CSS） | 97.56 KB | 93.75 KB |
+| `dist/components.umd.js`（CDN、すべて） | 121.29 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 既定ではスクロールリスナーを使わず（IntersectionObserver を使用）、アニメーションはコンポジタ上で動くプロパティ（`transform`、`opacity`、`filter`、`clip-path`）だけを使います。

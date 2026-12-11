@@ -1587,6 +1587,307 @@
  },
  {
   "kind": "widget",
+  "name": "line-loop",
+  "entry": "motionary/widgets/line-loop",
+  "src": "src/entries/widgets/line-loop.ts",
+  "tag": "usa-line-loop",
+  "define": "defineLineLoop",
+  "types": [
+   "UsaLineLoopElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/line-loop"
+ },
+ {
+  "kind": "widget",
+  "name": "light-loader",
+  "entry": "motionary/widgets/light-loader",
+  "src": "src/entries/widgets/light-loader.ts",
+  "tag": "usa-light-loader",
+  "define": "defineLightLoader",
+  "types": [
+   "UsaLightLoaderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/light-loader"
+ },
+ {
+  "kind": "widget",
+  "name": "pixel-status",
+  "entry": "motionary/widgets/pixel-status",
+  "src": "src/entries/widgets/pixel-status.ts",
+  "tag": "usa-pixel-status",
+  "define": "definePixelStatus",
+  "types": [
+   "UsaPixelStatusElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pixel-status"
+ },
+ {
+  "kind": "widget",
+  "name": "agent-run",
+  "entry": "motionary/widgets/agent-run",
+  "src": "src/entries/widgets/agent-run.ts",
+  "tag": "usa-agent-run",
+  "define": "defineAgentRun",
+  "types": [
+   "UsaAgentRunElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/agent-run"
+ },
+ {
+  "kind": "widget",
+  "name": "dot-matrix-gen",
+  "entry": "motionary/widgets/dot-matrix-gen",
+  "src": "src/entries/widgets/dot-matrix-gen.ts",
+  "tag": "usa-dot-matrix-gen",
+  "define": "defineDotMatrixGen",
+  "types": [
+   "UsaDotMatrixGenElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/dot-matrix-gen"
+ },
+ {
+  "kind": "widget",
+  "name": "agent-desk",
+  "entry": "motionary/widgets/agent-desk",
+  "src": "src/entries/widgets/agent-desk.ts",
+  "tag": "usa-agent-desk",
+  "define": "defineAgentDesk",
+  "types": [
+   "UsaAgentDeskElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/agent-desk"
+ },
+ {
+  "kind": "widget",
+  "name": "moment-tile",
+  "entry": "motionary/widgets/moment-tile",
+  "src": "src/entries/widgets/moment-tile.ts",
+  "tag": "usa-moment-tile",
+  "define": "defineMomentTile",
+  "types": [
+   "UsaMomentTileElement",
+   "UsaMomentGridElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/moment-tile"
+ },
+ {
+  "kind": "widget",
+  "name": "moment-grid",
+  "entry": "motionary/widgets/moment-grid",
+  "src": "src/entries/widgets/moment-grid.ts",
+  "tag": "usa-moment-grid",
+  "define": "defineMomentGrid",
+  "types": [
+   "UsaMomentTileElement",
+   "UsaMomentGridElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/moment-tile"
+ },
+ {
+  "kind": "widget",
+  "name": "light-study",
+  "entry": "motionary/widgets/light-study",
+  "src": "src/entries/widgets/light-study.ts",
+  "tag": "usa-light-study",
+  "define": "defineLightStudy",
+  "types": [
+   "UsaLightStudyElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/light-study"
+ },
+ {
+  "kind": "widget",
+  "name": "drop-control",
+  "entry": "motionary/widgets/drop-control",
+  "src": "src/entries/widgets/drop-control.ts",
+  "tag": "usa-drop-control",
+  "define": "defineDropControl",
+  "types": [
+   "UsaDropControlElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/drop-control"
+ },
+ {
+  "kind": "widget",
+  "name": "cable-connect",
+  "entry": "motionary/widgets/cable-connect",
+  "src": "src/entries/widgets/cable-connect.ts",
+  "tag": "usa-cable-connect",
+  "define": "defineCableConnect",
+  "types": [
+   "UsaCableConnectElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/cable-connect"
+ },
+ {
+  "kind": "widget",
+  "name": "warm-moment",
+  "entry": "motionary/widgets/warm-moment",
+  "src": "src/entries/widgets/warm-moment.ts",
+  "tag": "usa-warm-moment",
+  "define": "defineWarmMoment",
+  "types": [
+   "UsaWarmMomentElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/warm-moment"
+ },
+ {
+  "kind": "widget",
+  "name": "fluff-mascot",
+  "entry": "motionary/widgets/fluff-mascot",
+  "src": "src/entries/widgets/fluff-mascot.ts",
+  "tag": "usa-fluff-mascot",
+  "define": "defineFluffMascot",
+  "types": [
+   "UsaFluffMascotElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fluff-mascot"
+ },
+ {
+  "kind": "widget",
+  "name": "jelly-switch",
+  "entry": "motionary/widgets/jelly-switch",
+  "src": "src/entries/widgets/jelly-switch.ts",
+  "tag": "usa-jelly-switch",
+  "define": "defineJellySwitch",
+  "types": [
+   "UsaJellySwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/jelly-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "tick-gauge",
+  "entry": "motionary/widgets/tick-gauge",
+  "src": "src/entries/widgets/tick-gauge.ts",
+  "tag": "usa-tick-gauge",
+  "define": "defineTickGauge",
+  "types": [
+   "UsaTickGaugeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/tick-gauge"
+ },
+ {
+  "kind": "widget",
+  "name": "peel-button",
+  "entry": "motionary/widgets/peel-button",
+  "src": "src/entries/widgets/peel-button.ts",
+  "tag": "usa-peel-button",
+  "define": "definePeelButton",
+  "types": [
+   "UsaPeelButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/peel-button"
+ },
+ {
+  "kind": "widget",
+  "name": "refract-bar",
+  "entry": "motionary/widgets/refract-bar",
+  "src": "src/entries/widgets/refract-bar.ts",
+  "tag": "usa-refract-bar",
+  "define": "defineRefractBar",
+  "types": [
+   "UsaRefractBarElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/refract-bar"
+ },
+ {
+  "kind": "widget",
+  "name": "glance-card",
+  "entry": "motionary/widgets/glance-card",
+  "src": "src/entries/widgets/glance-card.ts",
+  "tag": "usa-glance-card",
+  "define": "defineGlanceCard",
+  "types": [
+   "UsaGlanceCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glance-card"
+ },
+ {
+  "kind": "widget",
+  "name": "flow-edge",
+  "entry": "motionary/widgets/flow-edge",
+  "src": "src/entries/widgets/flow-edge.ts",
+  "tag": "usa-flow-edge",
+  "define": "defineFlowEdge",
+  "types": [
+   "UsaFlowEdgeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/flow-edge"
+ },
+ {
+  "kind": "widget",
+  "name": "ribbon-player",
+  "entry": "motionary/widgets/ribbon-player",
+  "src": "src/entries/widgets/ribbon-player.ts",
+  "tag": "usa-ribbon-player",
+  "define": "defineRibbonPlayer",
+  "types": [
+   "UsaRibbonPlayerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/ribbon-player"
+ },
+ {
+  "kind": "widget",
+  "name": "download-glow",
+  "entry": "motionary/widgets/download-glow",
+  "src": "src/entries/widgets/download-glow.ts",
+  "tag": "usa-download-glow",
+  "define": "defineDownloadGlow",
+  "types": [
+   "UsaDownloadGlowElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/download-glow"
+ },
+ {
+  "kind": "widget",
+  "name": "bunny-state",
+  "entry": "motionary/widgets/bunny-state",
+  "src": "src/entries/widgets/bunny-state.ts",
+  "tag": "usa-bunny-state",
+  "define": "defineBunnyState",
+  "types": [
+   "UsaBunnyStateElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bunny-state"
+ },
+ {
+  "kind": "widget",
+  "name": "paw-refresh",
+  "entry": "motionary/widgets/paw-refresh",
+  "src": "src/entries/widgets/paw-refresh.ts",
+  "tag": "usa-paw-refresh",
+  "define": "definePawRefresh",
+  "types": [
+   "UsaPawRefreshElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/paw-refresh"
+ },
+ {
+  "kind": "widget",
   "name": "candle",
   "entry": "motionary/widgets/candle",
   "src": "src/entries/widgets/candle.ts",
@@ -1753,6 +2054,279 @@
   ],
   "dts": "../components/widgets",
   "module": "components/widgets/celebrate"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-button",
+  "entry": "motionary/widgets/glass-button",
+  "src": "src/entries/widgets/glass-button.ts",
+  "tag": "usa-glass-button",
+  "define": "defineGlassButton",
+  "types": [
+   "UsaGlassButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-button"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-action-button",
+  "entry": "motionary/widgets/glass-action-button",
+  "src": "src/entries/widgets/glass-action-button.ts",
+  "tag": "usa-glass-action-button",
+  "define": "defineGlassActionButton",
+  "types": [
+   "UsaGlassActionButtonElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-action-button"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-sweep",
+  "entry": "motionary/widgets/glass-sweep",
+  "src": "src/entries/widgets/glass-sweep.ts",
+  "tag": "usa-glass-sweep",
+  "define": "defineGlassSweep",
+  "types": [
+   "UsaGlassSweepElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-sweep"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-tabs",
+  "entry": "motionary/widgets/glass-tabs",
+  "src": "src/entries/widgets/glass-tabs.ts",
+  "tag": "usa-glass-tabs",
+  "define": "defineGlassTabs",
+  "types": [
+   "UsaGlassTabsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-tabs"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-badge",
+  "entry": "motionary/widgets/glass-badge",
+  "src": "src/entries/widgets/glass-badge.ts",
+  "tag": "usa-glass-badge",
+  "define": "defineGlassBadge",
+  "types": [
+   "UsaGlassBadgeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-badge"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-slide-confirm",
+  "entry": "motionary/widgets/glass-slide-confirm",
+  "src": "src/entries/widgets/glass-slide-confirm.ts",
+  "tag": "usa-glass-slide-confirm",
+  "define": "defineGlassSlideConfirm",
+  "types": [
+   "UsaGlassSlideConfirmElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-slide-confirm"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-card",
+  "entry": "motionary/widgets/glass-card",
+  "src": "src/entries/widgets/glass-card.ts",
+  "tag": "usa-glass-card",
+  "define": "defineGlassCard",
+  "types": [
+   "UsaGlassCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-card"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-slider",
+  "entry": "motionary/widgets/glass-slider",
+  "src": "src/entries/widgets/glass-slider.ts",
+  "tag": "usa-glass-slider",
+  "define": "defineGlassSlider",
+  "types": [
+   "UsaGlassSliderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-slider"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-switch",
+  "entry": "motionary/widgets/glass-switch",
+  "src": "src/entries/widgets/glass-switch.ts",
+  "tag": "usa-glass-switch",
+  "define": "defineGlassSwitch",
+  "types": [
+   "UsaGlassSwitchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-switch"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-checkbox",
+  "entry": "motionary/widgets/glass-checkbox",
+  "src": "src/entries/widgets/glass-checkbox.ts",
+  "tag": "usa-glass-checkbox",
+  "define": "defineGlassCheckbox",
+  "types": [
+   "UsaGlassCheckboxElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-checkbox"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-select",
+  "entry": "motionary/widgets/glass-select",
+  "src": "src/entries/widgets/glass-select.ts",
+  "tag": "usa-glass-select",
+  "define": "defineGlassSelect",
+  "types": [
+   "UsaGlassSelectElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-select"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-button-group",
+  "entry": "motionary/widgets/glass-button-group",
+  "src": "src/entries/widgets/glass-button-group.ts",
+  "tag": "usa-glass-button-group",
+  "define": "defineGlassButtonGroup",
+  "types": [
+   "UsaGlassButtonGroupElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-button-group"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-dropdown",
+  "entry": "motionary/widgets/glass-dropdown",
+  "src": "src/entries/widgets/glass-dropdown.ts",
+  "tag": "usa-glass-dropdown",
+  "define": "defineGlassDropdown",
+  "types": [
+   "UsaGlassDropdownElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-dropdown"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-popover",
+  "entry": "motionary/widgets/glass-popover",
+  "src": "src/entries/widgets/glass-popover.ts",
+  "tag": "usa-glass-popover",
+  "define": "defineGlassPopover",
+  "types": [
+   "UsaGlassPopoverElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-popover"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-menu",
+  "entry": "motionary/widgets/glass-menu",
+  "src": "src/entries/widgets/glass-menu.ts",
+  "tag": "usa-glass-menu",
+  "define": "defineGlassMenu",
+  "types": [
+   "UsaGlassMenuElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-menu"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-search",
+  "entry": "motionary/widgets/glass-search",
+  "src": "src/entries/widgets/glass-search.ts",
+  "tag": "usa-glass-search",
+  "define": "defineGlassSearch",
+  "types": [
+   "UsaGlassSearchElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-search"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-input",
+  "entry": "motionary/widgets/glass-input",
+  "src": "src/entries/widgets/glass-input.ts",
+  "tag": "usa-glass-input",
+  "define": "defineGlassInput",
+  "types": [
+   "UsaGlassInputElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-input"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-dialog",
+  "entry": "motionary/widgets/glass-dialog",
+  "src": "src/entries/widgets/glass-dialog.ts",
+  "tag": "usa-glass-dialog",
+  "define": "defineGlassDialog",
+  "types": [
+   "UsaGlassDialogElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-dialog"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-accordion",
+  "entry": "motionary/widgets/glass-accordion",
+  "src": "src/entries/widgets/glass-accordion.ts",
+  "tag": "usa-glass-accordion",
+  "define": "defineGlassAccordion",
+  "types": [
+   "UsaGlassAccordionElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-accordion"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-toaster",
+  "entry": "motionary/widgets/glass-toaster",
+  "src": "src/entries/widgets/glass-toaster.ts",
+  "tag": "usa-glass-toaster",
+  "define": "defineGlassToaster",
+  "types": [
+   "UsaGlassToasterElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-toaster"
+ },
+ {
+  "kind": "widget",
+  "name": "glass-date-reel",
+  "entry": "motionary/widgets/glass-date-reel",
+  "src": "src/entries/widgets/glass-date-reel.ts",
+  "tag": "usa-glass-date-reel",
+  "define": "defineGlassDateReel",
+  "types": [
+   "UsaGlassDateReelElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-date-reel"
  },
  {
   "kind": "widget",

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观默 18.0 动效集 · Motionary</title>
+  <meta name="description" content="Motionary 18.0：复刻自观默（@guanmo_ai）在 𝕏 上分享的 24 条动效视频。线条循环、光照线框、像素状态、AI 运行时间线、点阵生成、72 个交互小动效等，全部是原创实现。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:Inter,'SF Pro Text',system-ui,sans-serif; color:#121316; background:#F8F9FB; --cobalt:#2456E8; --line:#e4e6ec; --mute:#5f636d}
+    body {margin:0}
+    main,nav.top,footer {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.9rem}
+    a {color:var(--cobalt); text-underline-offset:.25em}
+    h1,h2,h3,p {margin:0}
+    .intro {padding:clamp(40px,7vw,80px) 0 8px}
+    h1 {font-size:clamp(34px,6vw,64px); font-weight:600; letter-spacing:-.035em; line-height:1.05}
+    h2 {font-size:clamp(22px,3vw,30px); font-weight:600; margin:72px 0 10px; letter-spacing:-.02em}
+    p {max-width:46em; line-height:1.65; color:var(--mute)}
+    .intro p {margin-top:16px}
+    nav.toc {display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
+    nav.toc a {padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; text-decoration:none; font-size:.85rem; color:#121316}
+    nav.toc a:hover {border-color:var(--cobalt); color:var(--cobalt)}
+    .stage {margin-top:18px; padding:clamp(16px,3vw,28px); border-radius:28px; background:#fff; border:1px solid var(--line)}
+    .stage.dark {background:#0b0a0d; border-color:#1d1b20; color:#f3f0ea}
+    .stage.dusk {background:radial-gradient(120% 120% at 20% 0%, #3a2f45, #191520 60%, #0d0b10); border-color:#251f2b}
+    .wall {display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:10px; justify-items:center}
+    .wall.wide {grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+    .col {display:grid; gap:12px; justify-items:start}
+    .two {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:18px; align-items:start}
+    .row {display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+    .row button, .row select {padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:.85rem; cursor:pointer; color:#121316}
+    .dark .row button {background:#1a181d; border-color:#2a272f; color:#f3f0ea}
+    output.log {display:block; min-height:1.4em; margin-top:10px; font:12px ui-monospace,'SF Mono',Menlo,monospace; color:var(--mute)}
+    button:focus-visible,a:focus-visible,select:focus-visible {outline:2px solid var(--cobalt); outline-offset:3px}
+    .credit {display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; margin-top:12px; font-size:.82rem; color:var(--mute)}
+    .credit b {font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#8a8e98}
+    .credit time {font:11px ui-monospace,monospace; color:#8a8e98}
+    pre {margin:18px 0 0; padding:16px; border-radius:16px; background:#050608; color:#e8ebf2; font:12.5px/1.6 ui-monospace,'SF Mono',Menlo,monospace; overflow-x:auto}
+    footer {margin-top:72px; margin-bottom:40px; font-size:.8rem; color:#8a8e98}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="guanmo-more.html">观默 UI Moments</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>观默 18.0 动效集</h1>
+      <p>观默（@guanmo_ai）在 𝕏 上分享的 24 段动效视频，在这里全部做成了可以直接用的 &lt;mo-*&gt; 组件。每一节下面都有原帖链接。全部是看视频后的原创实现，没有用原作的代码、素材或文字。会动的部分都跟着 18 的呼吸节奏走（5.5 秒一次），系统开了“减少动态效果”时会安静下来。</p>
+      <nav class="toc" aria-label="本页目录" data-toc>
+        <a href="#loops">42 个线条循环</a><a href="#wire">36 个光照线框</a><a href="#pixel">像素状态</a><a href="#run">AI 运行时间线</a><a href="#led">点阵生成</a><a href="#desk">Agents 三栏</a><a href="#light36">白色 36 交互</a><a href="#dark36">黑色 36 交互</a><a href="#studies">光之习作</a><a href="#drop">一滴水</a><a href="#cable">插线连接</a><a href="#warm">八格暖光</a><a href="#mascot">毛绒吉祥物和答题卡</a><a href="#jelly">果冻开关</a><a href="#gauge">刻度仪表</a><a href="#peel">撕膜按钮</a><a href="#tabbar">玻璃标签栏</a><a href="#glance">20 张手表速览卡</a><a href="#edge">流光边框</a><a href="#player">流光播放器</a><a href="#download">发光下载卡</a><a href="#bunny">小兔子状态</a><a href="#paw">猫爪下拉刷新</a>
+      </nav>
+    </header>
+
+    <section id="loops" aria-labelledby="h-loops">
+      <h2 id="h-loops">42 个线条循环</h2>
+      <p>细线小图标，每个只有一颗珊瑚色的点。一整面墙共用一个时钟，所以会一起起伏。<code>&lt;mo-line-loop name="brewing"&gt;</code></p>
+      <div class="stage dusk"><div class="wall" data-fill="line-loop"></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130259846138069012" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-08">2026-12-08</time></p>
+    </section>
+
+    <section id="wire" aria-labelledby="h-wire">
+      <h2 id="h-wire">36 个光照线框</h2>
+      <p>线框立体慢慢转，一束光绕着它走，光经过的线会亮起来，方块边缘也会被照到。<code>tint</code> 可以换成 violet、ice、rose。</p>
+      <div class="stage dark">
+        <div class="row" style="margin-bottom:14px"><button type="button" data-tint="amber">暖光</button><button type="button" data-tint="violet">紫光</button><button type="button" data-tint="ice">冰蓝</button><button type="button" data-tint="rose">玫瑰</button></div>
+        <div class="wall wide" data-fill="light-loader"></div>
+      </div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129921384818352435" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-07">2026-12-07</time></p>
+    </section>
+
+    <section id="pixel" aria-labelledby="h-pixel">
+      <h2 id="h-pixel">像素状态</h2>
+      <p>7 × 7 的像素小图标跟着状态动：思考是转圈，搜索是放大镜在找，完成是一笔画出的勾。文字上有一道光扫过。</p>
+      <div class="stage dark"><div class="two"><div class="col" data-fill="pixel-status"></div><div class="col"><mo-pixel-status id="px-live" state="thinking" pixel="5"></mo-pixel-status><div class="row"><button type="button" data-px>换下一个状态</button></div></div></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129392128258355465" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-06">2026-12-06</time></p>
+    </section>
+
+    <section id="run" aria-labelledby="h-run">
+      <h2 id="h-run">AI 运行时间线</h2>
+      <p>一次 AI 运行的七个阶段，每个阶段有自己的循环图标和计时，跑完弹出 Done 和总时长。可以用 <code>stages="名字:秒数|…"</code> 换成自己的阶段。</p>
+      <div class="stage"><div class="two">
+        <mo-agent-run id="run" prompt="帮我规划京都三日游" autoplay loop></mo-agent-run>
+        <mo-agent-run id="run2" prompt="修好那个偶尔失败的测试" stages="读代码:1.2|跑测试:1.8:charging|改代码:1.4:typing|再跑一遍:1.6:charging|提交:0.6:sending" done-label="完成"></mo-agent-run>
+      </div><div class="row" style="margin-top:12px"><button type="button" data-run>从头跑右边那个</button></div><output class="log" data-log="run"></output></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130241727214895336" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-08">2026-12-08</time></p>
+    </section>
+
+    <section id="led" aria-labelledby="h-led">
+      <h2 id="h-led">点阵生成</h2>
+      <p>8 × 8 的 LED 点阵先是噪点，慢慢聚成一张图，大约 12 秒。点一下胶囊再生成一次。</p>
+      <div class="stage dark"><div class="row" style="gap:16px">
+        <mo-dot-matrix-gen scene="heart" autoplay loop></mo-dot-matrix-gen>
+        <mo-dot-matrix-gen scene="star" duration="8" idle-label="生成星星" done-label="好了"></mo-dot-matrix-gen>
+        <mo-dot-matrix-gen scene="smile" duration="6" dot="5"></mo-dot-matrix-gen>
+      </div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129222007753445725" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-05">2026-12-05</time></p>
+    </section>
+
+    <section id="desk" aria-labelledby="h-desk">
+      <h2 id="h-desk">Agents 三栏</h2>
+      <p>左边任务，中间阶段，右边工具调用，会自己一个接一个跑。正在做的任务按 5.5 秒的节奏呼吸。勾上声音后，每次工具调用会有一声轻响（先点一下页面，浏览器才允许出声）。</p>
+      <div class="stage"><mo-agent-desk id="desk"></mo-agent-desk><div class="row" style="margin-top:12px"><label><input type="checkbox" data-sound> 打开声音</label></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2128824136134795512" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-04">2026-12-04</time></p>
+    </section>
+
+    <section id="light36" aria-labelledby="h-light36">
+      <h2 id="h-light36">白色 36 交互</h2>
+      <p>每一格都能点：有的一直在动（点了会加速一下），有的切换两种样子，有的播一次。键盘 Tab 过去按空格也行。</p>
+      <mo-moment-grid set="light" columns="6"></mo-moment-grid>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129155066925850709" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-05">2026-12-05</time></p>
+    </section>
+
+    <section id="dark36" aria-labelledby="h-dark36">
+      <h2 id="h-dark36">黑色 36 交互</h2>
+      <p>黑底发光的另一套：开关、点赞 129、播放暂停、复选框、搜索、复制、深色模式、锁……柔光跟着鼠标走。</p>
+      <mo-moment-grid set="dark" columns="6"></mo-moment-grid>
+      <output class="log" data-log="tiles">点任意一格试试</output>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2128702081917751416" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-04">2026-12-04</time><a href="https://x.com/guanmo_ai/status/2128463722331177437" target="_blank" rel="noopener noreferrer">另一条帖子</a><time datetime="2026-12-03">2026-12-03</time></p>
+    </section>
+
+    <section id="studies" aria-labelledby="h-studies">
+      <h2 id="h-studies">光之习作</h2>
+      <p>黑底上的五个光影小习作。工具栏的按钮可以点。</p>
+      <div class="two" style="margin-top:18px">
+        <mo-light-study name="capsules" text="思考中|在听|准备好了"></mo-light-study>
+        <mo-light-study name="toolbar"></mo-light-study>
+        <mo-light-study name="route"></mo-light-study>
+        <mo-light-study name="scan-type" text="Motion"></mo-light-study>
+        <mo-light-study name="waveform"></mo-light-study>
+      </div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129120337367642416" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-05">2026-12-05</time></p>
+    </section>
+
+    <section id="drop" aria-labelledby="h-drop">
+      <h2 id="h-drop">一滴水</h2>
+      <p>按一下杯子，落下一滴水，水位涨一格；满了再按会倒空。<code>&lt;mo-drop-control&gt;</code></p>
+      <div class="stage"><div class="row" style="gap:40px;justify-content:center"><mo-drop-control value="3" max="8" sound></mo-drop-control><mo-drop-control label="Coffee" unit="cups" value="1" max="4" style="--dc-water:#a0623a"></mo-drop-control></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130514020985602087" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-09">2026-12-09</time></p>
+    </section>
+
+    <section id="cable" aria-labelledby="h-cable">
+      <h2 id="h-cable">插线连接</h2>
+      <p>把插头拖进右边的插座，或者选中插头按空格。<code>&lt;mo-cable-connect&gt;</code></p>
+      <div class="stage"><div class="row" style="justify-content:center"><mo-cable-connect sound></mo-cable-connect></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130483318890090613" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-09">2026-12-09</time></p>
+    </section>
+
+    <section id="warm" aria-labelledby="h-warm">
+      <h2 id="h-warm">八格暖光</h2>
+      <p>每格都在慢慢呼吸，按一下熄灯，再按点亮。<code>&lt;mo-warm-moment&gt;</code></p>
+      <div class="stage dark"><div class="wall wide" data-fill="warm-moment"></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130452616408612902" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-09">2026-12-09</time></p>
+    </section>
+
+    <section id="mascot" aria-labelledby="h-mascot">
+      <h2 id="h-mascot">毛绒吉祥物和答题卡</h2>
+      <p>答对它会开心地跳，答错会垂头丧气。<code>&lt;mo-fluff-mascot&gt;</code></p>
+      <div class="stage"><div class="two"><div class="col" style="justify-items:center"><mo-fluff-mascot id="fm"></mo-fluff-mascot></div><div class="col"><p style="color:inherit"><b>哪个动画缓动最“弹”？</b></p><div class="row" data-quiz><button type="button" data-a="sad">linear</button><button type="button" data-a="sad">ease-in</button><button type="button" data-a="happy">spring</button></div><div class="row"><button type="button" data-mood="think">思考</button><button type="button" data-mood="cheer">欢呼</button></div></div></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130243236702904529" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-08">2026-12-08</time></p>
+    </section>
+
+    <section id="jelly" aria-labelledby="h-jelly">
+      <h2 id="h-jelly">果冻开关</h2>
+      <p>滑过去时被拉长，落下时压扁再抖几下。<code>&lt;mo-jelly-switch&gt;</code></p>
+      <div class="stage"><div class="row" style="gap:28px;justify-content:center"><mo-jelly-switch label="Wi-Fi" checked></mo-jelly-switch><mo-jelly-switch label="蓝牙"></mo-jelly-switch><mo-jelly-switch label="勿扰" style="--js-on:linear-gradient(135deg,#a78bfa,#6366f1)"></mo-jelly-switch></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130212534192128022" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-08">2026-12-08</time></p>
+    </section>
+
+    <section id="gauge" aria-labelledby="h-gauge">
+      <h2 id="h-gauge">刻度仪表</h2>
+      <p>滚到这里时刻度逐个点亮，数字数到 432，下面的柱子升起来。<code>&lt;mo-tick-gauge&gt;</code></p>
+      <div class="stage dark"><div class="row" style="justify-content:center"><mo-tick-gauge id="tg" value="432" max="600" sound></mo-tick-gauge></div><div class="row" style="justify-content:center;margin-top:12px"><button type="button" data-gauge>换个数字</button></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130105831379116212" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-08">2026-12-08</time></p>
+    </section>
+
+    <section id="peel" aria-labelledby="h-peel">
+      <h2 id="h-peel">撕膜按钮</h2>
+      <p>拖起右上角翘起的膜，或者直接按一下。<code>&lt;mo-peel-button&gt;</code></p>
+      <div class="stage"><div class="row" style="justify-content:center;gap:16px"><mo-peel-button id="pb" label="Save"></mo-peel-button><button type="button" data-peel>重新贴膜</button></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2130090480344191283" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-08">2026-12-08</time></p>
+    </section>
+
+    <section id="tabbar" aria-labelledby="h-tabbar">
+      <h2 id="h-tabbar">玻璃标签栏</h2>
+      <p>点别的标签，紫色水滴会拉长着流过去。也可以用方向键。<code>&lt;mo-refract-bar&gt;</code></p>
+      <div class="stage" style="background:linear-gradient(135deg,#fbcfe8,#c4b5fd 45%,#93c5fd);display:grid;place-items:center;min-height:200px"><mo-refract-bar tabs="首页:home|搜索:search|收藏:heart|消息:chat|我的:user"></mo-refract-bar></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129977059137237222" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-07">2026-12-07</time></p>
+    </section>
+
+    <section id="glance" aria-labelledby="h-glance">
+      <h2 id="h-glance">20 张手表速览卡</h2>
+      <p>黑底橙色，每张一个数字和一个小动图。<code>&lt;mo-glance-card&gt;</code></p>
+      <div class="stage"><div class="wall wide" data-fill="glance-card"></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129864239968116824" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-07">2026-12-07</time></p>
+    </section>
+
+    <section id="edge" aria-labelledby="h-edge">
+      <h2 id="h-edge">流光边框</h2>
+      <p>包住一个面板，边缘一圈彩虹光在流动，表示正在处理。<code>&lt;mo-flow-edge&gt;</code></p>
+      <div class="stage"><mo-flow-edge id="fe" radius="22"><div style="padding:28px;border-radius:22px;background:#fff;border:1px solid var(--line)"><b>First Cut</b><p style="margin-top:8px">正在把三段素材剪成一条 30 秒的短片……</p></div></mo-flow-edge><div class="row" style="margin-top:14px"><button type="button" data-edge>停下 / 继续</button></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129428115331989640" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-06">2026-12-06</time></p>
+    </section>
+
+    <section id="player" aria-labelledby="h-player">
+      <h2 id="h-player">流光播放器</h2>
+      <p>玻璃卡片下面是一条慢慢流动的彩带，播放时流得更快。它不出声，只是播放器界面。<code>&lt;mo-ribbon-player&gt;</code></p>
+      <div class="stage"><div class="row" style="justify-content:center"><mo-ribbon-player track="Glass Hours" artist="Lumen"></mo-ribbon-player></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129138960614215973" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-05">2026-12-05</time></p>
+    </section>
+
+    <section id="download" aria-labelledby="h-download">
+      <h2 id="h-download">发光下载卡</h2>
+      <p>按下载，计数从 0% 开始，一颗彗星沿着进度条跑。<code>&lt;mo-download-glow&gt;</code></p>
+      <div class="stage dark"><div class="row" style="justify-content:center"><mo-download-glow id="dg" file="Glass Hours.mp4" size="248 MB"></mo-download-glow></div><div class="row" style="justify-content:center;margin-top:12px"><button type="button" data-dl>重置</button></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2129085861199286280" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-05">2026-12-05</time></p>
+    </section>
+
+    <section id="bunny" aria-labelledby="h-bunny">
+      <h2 id="h-bunny">小兔子状态</h2>
+      <p>加载、失败、空状态、完成，各有一个样子。<code>&lt;mo-bunny-state&gt;</code></p>
+      <div class="stage"><div class="wall wide"><mo-bunny-state state="loading" label="加载中…"></mo-bunny-state><mo-bunny-state state="failed" label="出错了"></mo-bunny-state><mo-bunny-state state="empty" label="这里还没有东西"></mo-bunny-state><mo-bunny-state state="success" label="完成"></mo-bunny-state></div></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2128776573021196763" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-04">2026-12-04</time></p>
+    </section>
+
+    <section id="paw" aria-labelledby="h-paw">
+      <h2 id="h-paw">猫爪下拉刷新</h2>
+      <p>在列表顶部往下拉，粉色猫爪会伸下来；拉过线松手，它会拍两下。<code>&lt;mo-paw-refresh&gt;</code></p>
+      <div class="stage"><div style="width:min(100%,360px);height:360px;margin:auto;border-radius:24px;border:1px solid var(--line);background:#fff;overflow:hidden"><mo-paw-refresh id="pr"><ul style="margin:0;padding:8px 16px;list-style:none;line-height:3"><li style="border-bottom:1px solid var(--line)">牛肉面</li><li style="border-bottom:1px solid var(--line)">寿司拼盘</li><li style="border-bottom:1px solid var(--line)">番茄意面</li><li style="border-bottom:1px solid var(--line)">麻辣香锅</li><li style="border-bottom:1px solid var(--line)">芒果西米露</li><li style="border-bottom:1px solid var(--line)">照烧鸡饭</li><li style="border-bottom:1px solid var(--line)">蔬菜沙拉</li><li style="border-bottom:1px solid var(--line)">豚骨拉面</li></ul></mo-paw-refresh></div><output class="log" data-log="paw"></output></div>
+      <p class="credit"><b>灵感来源</b><strong>观默</strong><a href="https://x.com/guanmo_ai/status/2127766164717678971" target="_blank" rel="noopener noreferrer">@guanmo_ai 的帖子</a><time datetime="2026-12-01">2026-12-01</time></p>
+    </section>
+
+    <h2>代码</h2>
+    <pre><code>&lt;mo-line-loop name="brewing"&gt;&lt;/mo-line-loop&gt;
+&lt;mo-agent-run prompt="帮我规划京都三日游" autoplay&gt;&lt;/mo-agent-run&gt;
+&lt;mo-moment-grid set="dark"&gt;&lt;/mo-moment-grid&gt;
+&lt;script type="module"&gt;
+  import { defineWidgets } from 'motionary/components/widgets';
+  defineWidgets('18.0'); // 这一页所有组件
+  // 或者只要一个：import { defineLineLoop } from 'motionary/widgets/line-loop'; defineLineLoop();
+&lt;/script&gt;</code></pre>
+  </main>
+  <footer>Motionary · 原创实现，不包含第三方代码、字体或素材。来源说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/guanmo-18.md">docs/guanmo-18.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets, LINE_LOOPS, LIGHT_LOADERS, PIXEL_STATES, WARM_MOMENTS, GLANCE_CARDS } from '../dist/components/widgets.js';
+    defineMoAliases();
+    defineWidgets('18.0');
+
+    const fill = (kind, names, attrs = () => ({})) => document.querySelectorAll(`[data-fill="${kind}"]`).forEach((box) => {
+      for (const n of names) {
+        const el = document.createElement(`mo-${kind}`);
+        el.setAttribute(kind === 'pixel-status' ? 'state' : 'name', n);
+        for (const [k, v] of Object.entries(attrs(n))) el.setAttribute(k, v);
+        box.append(el);
+      }
+    });
+    fill('line-loop', LINE_LOOPS);
+    fill('light-loader', LIGHT_LOADERS, () => ({ size: '140' }));
+    fill('pixel-status', PIXEL_STATES);
+    document.querySelectorAll('[data-tint]').forEach((b) => b.addEventListener('click', () => document.querySelectorAll('mo-light-loader').forEach((el) => el.setAttribute('tint', b.dataset.tint))));
+    const live = document.getElementById('px-live');
+    let k = 0;
+    document.querySelector('[data-px]').addEventListener('click', () => { k = (k + 1) % PIXEL_STATES.length; live.setAttribute('state', PIXEL_STATES[k]); });
+    const log = document.querySelector('[data-log="run"]');
+    const run2 = document.getElementById('run2');
+    run2.addEventListener('usa:stage', (e) => { log.textContent = `第 ${e.detail.index + 1} 步：${e.detail.name}`; });
+    run2.addEventListener('usa:done', (e) => { log.textContent = `完成，用时 ${e.detail.seconds} 秒`; });
+    document.querySelector('[data-run]').addEventListener('click', () => run2.start());
+    const desk = document.getElementById('desk');
+    document.querySelector('[data-sound]').addEventListener('change', (e) => desk.toggleAttribute('sound', e.target.checked));
+    const tlog = document.querySelector('[data-log="tiles"]');
+    document.addEventListener('usa:press', (e) => { if (e.target.localName === 'mo-moment-tile') tlog.textContent = `按下：${e.detail.name}`; });
+    document.addEventListener('usa:change', (e) => { if (e.target.localName === 'mo-moment-tile') tlog.textContent = `${e.detail.name}：${e.detail.pressed ? '开' : '关'}${e.detail.count ? ` · ${e.detail.count}` : ''}`; });
+    fill('warm-moment', WARM_MOMENTS);
+    fill('glance-card', GLANCE_CARDS);
+    const fm = document.getElementById('fm');
+    document.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => fm.react(b.dataset.a)));
+    document.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('click', () => fm.react(b.dataset.mood, 2400)));
+    const tg = document.getElementById('tg');
+    document.querySelector('[data-gauge]').addEventListener('click', () => tg.setAttribute('value', String(200 + Math.round(Math.random() * 380))));
+    document.querySelector('[data-peel]').addEventListener('click', () => document.getElementById('pb').reset());
+    document.querySelector('[data-edge]').addEventListener('click', () => document.getElementById('fe').toggleAttribute('idle'));
+    document.querySelector('[data-dl]').addEventListener('click', () => document.getElementById('dg').reset());
+    const plog = document.querySelector('[data-log="paw"]');
+    const pr = document.getElementById('pr');
+    pr.addEventListener('usa:refresh', () => { plog.textContent = '刷新中…'; });
+    pr.addEventListener('usa:done', () => { plog.textContent = `已刷新 ${new Date().toLocaleTimeString()}`; });
+  </script>
+</body>
+</html>

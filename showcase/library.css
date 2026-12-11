@@ -200,3 +200,14 @@ html.wb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .lib-alive-field, .lib-alive-scale line { transition: none; }
 }
+
+/* ---------------- 18.0 · rest: the page rests when nobody is there (rest.js) ---------------- */
+.lib-rest { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: var(--shadow); font-size: 0.8rem; color: var(--muted); pointer-events: none; opacity: 0; translate: -50% 10px; transition: opacity 1.4s var(--ease-out), translate 1.4s var(--ease-out); }
+.lib-rest.is-on { opacity: 1; translate: -50% 0; }
+.lib-rest-t { color: var(--text); font-weight: 600; }
+.lib-rest-h::before { content: "·"; margin-inline-end: 10px; color: var(--line-2); }
+.lib-rest-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt); animation: lib-sleep-breath 8s cubic-bezier(0.37, 0, 0.2, 1) infinite; }
+[data-theme="dark"] .lib-rest-dot { background: var(--ice); }
+/* a sleeping breath: slower and shallower than the waking one (5.5 s), and no glow */
+@keyframes lib-sleep-breath { 0%, 100% { opacity: 0.45; scale: 0.82; } 40% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .lib-rest { transition: none; } .lib-rest-dot { animation: none; } }

@@ -42,7 +42,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->532<!--/fact--> 个开箱即用的 `<mo-*>` 动画自定义元素：按钮、卡片、表单、加载动画、页面区块、物理效果、页面转场、生成式背景、Lottie、WebGL 等等。纯 HTML、React、Vue、Svelte、Solid、Angular，以及 Electron、Tauri、WebView2 这类桌面 Web 视图都能直接使用。
+Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->576<!--/fact--> 个开箱即用的 `<mo-*>` 动画自定义元素：按钮、卡片、表单、加载动画、页面区块、物理效果、页面转场、生成式背景、Lottie、WebGL 等等。纯 HTML、React、Vue、Svelte、Solid、Angular，以及 Electron、Tauri、WebView2 这类桌面 Web 视图都能直接使用。
 
 <table>
 <tr>
@@ -83,7 +83,7 @@ Motionary 让内容在滚入视口时自然登场，并提供 <!--fact:public-->
 |---|---|---|
 | **滚动显现** | 14 个系列共 214 个预设：核心 33 个，`motionary/presets/extended` 再提供 181 个（淡入、缩放、3D 翻转、clip-path 形状、模糊与遮罩、弹跳、故障风、随滚动进度变化的 `scrub-*`）。另有 `timeline()`、`staggerChildren()`、`parallax()` | [预设](./docs/presets.md) · [API](./docs/API.md) |
 | **核心组件** | `motionary/components` 中的 <!--fact:core-->91<!--/fact--> 个元素，按分类导入：文字、按钮、卡片、背景、过渡、手势、SVG、WebGL 等 | [组件](#组件) |
-| **小部件** | <!--fact:widgets-->441<!--/fact--> 个元素，每个都有独立入口 `motionary/widgets/<name>`：页面区块、界面部件、表单、数据与媒体、纵深动效、加载动画、触感控件、实时动态卡片、3D 仪器 | [主题合集](#主题合集) |
+| **小部件** | <!--fact:widgets-->485<!--/fact--> 个元素，每个都有独立入口 `motionary/widgets/<name>`：页面区块、界面部件、表单、数据与媒体、纵深动效、加载动画、触感控件、实时动态卡片、3D 仪器 | [主题合集](#主题合集) |
 | **效果** | <!--fact:effects-->221<!--/fact--> 个效果，每个都有独立入口 `motionary/effects/<name>`，也可以通过 `<mo-fx>` 加到任意元素上 | [动画商店](https://harrisoncn.github.io/Motionary/showcase/) |
 | **风格变体与样式预设** | 六种内置风格变体（`minimal`、`neon`、`glass`、`brutalist`、`fluent`、`material`），通过共享的设计令牌切换；另有小部件专用的 2040 种样式预设：40 套配色 × 17 种效果 × 3 类 | [风格变体](#风格变体) · [样式预设](#样式预设) |
 | **Motion Core 与运行时** | `motionary/core` 的 `createMotion()`（约 2.5 KB gzip），以及 `motionary/runtime` 和分为三级的 <!--fact:runtimeModules-->22<!--/fact--> 个模块：滚动场景、平滑滚动、文字拆分、SVG、精灵图、GIF / APNG / WebP、Lottie、WebGL2、glTF / OBJ、2D 物理 | [运行时](#运行时与分级) |
@@ -320,7 +320,6 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 | 合集 | 能玩什么 | 链接 |
 |---|---|---|
-| **安静的房间** <sub>17.34</sub> | 12 件跟着页面一起呼吸的安静物件：能吹灭的蜡烛、熔岩灯、呼吸引导、按真实灯质闪烁的灯塔、会慢慢变凉的一杯茶、整点报时的摆钟 | [演示](https://harrisoncn.github.io/Motionary/showcase/quiet-room.html) · [文档](./docs/quiet-room-17-34.md) |
 | **日常机器** <sub>17.32</sub> | 12 台真能用的机器：能用键盘按的计算器、像真电梯一样安排停靠的电梯面板、能准确找零的自动售货机、能自己编曲的八音盒 | [演示](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [文档](./docs/everyday-machines-17-32.md) |
 | **工作台** <sub>17.31</sub> | 工作台上的 12 件工具：能弹的钢琴键、算盘、甩一下会继续转的齿轮组、同时显示二进制、十六进制和十进制的拨码开关 | [演示](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [文档](./docs/workbench-17-31.md) |
 | **按下就有回应** <sub>17.30</sub> | `motionary/fx/actions` 里 40 个动作反馈，每个都用一个比喻说明按下做了什么：已复制、已归档、已发送、已上锁、已静音 | [演示](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [文档](./docs/press-actions-17-30.md) |
@@ -484,14 +483,14 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/core`（`createMotion`） | 2.53 KB | 10.00 KB |
 | `import ScrollAnimate from 'motionary'`（默认实例） | 5.49 KB | 6.00 KB |
 | `motionary` 全部导出 | 9.31 KB | 9.75 KB |
-| `dist/index.umd.js`（CDN） | 9.45 KB | 9.75 KB |
+| `dist/index.umd.js`（CDN） | 9.42 KB | 9.75 KB |
 | 仅 `parallax()` | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 个预设） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（运行时核心） | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全部元素，CSS 按需） | 80.59 KB | 79.00 KB |
-| `motionary/components`（全部元素 + CSS） | 97.42 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN，全部） | 121.20 KB | 115.75 KB |
+| `motionary/components/lite`（全部元素，CSS 按需） | 80.72 KB | 79.00 KB |
+| `motionary/components`（全部元素 + CSS） | 97.56 KB | 93.75 KB |
+| `dist/components.umd.js`（CDN，全部） | 121.29 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 默认不注册滚动监听（改用 IntersectionObserver），动画只走合成层属性（`transform`、`opacity`、`filter`、`clip-path`）。
