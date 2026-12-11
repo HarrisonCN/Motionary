@@ -335,6 +335,7 @@ Every set is keyboard and screen-reader ready and calm under reduced motion.
 
 | Collection | What you can play with | Links |
 |---|---|---|
+| **A quiet room** <sub>17.34</sub> | 12 calm things that breathe with the page: a candle you blow out, a lava lamp, a breathing guide, a lighthouse that flashes real light patterns, a cup of tea that cools, a pendulum clock that strikes the hour | [Demo](https://harrisoncn.github.io/Motionary/showcase/quiet-room.html) · [Docs](./docs/quiet-room-17-34.md) |
 | **Everyday machines** <sub>17.32</sub> | 12 working machines: a calculator you type into, a lift panel that schedules its stops, a vending machine that gives exact change, a music box you write tunes for | [Demo](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [Docs](./docs/everyday-machines-17-32.md) |
 | **Workbench** <sub>17.31</sub> | 12 tools from a workbench: a playable piano, an abacus, a gear train that coasts after a flick, DIP switches read in binary, hex and decimal | [Demo](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [Docs](./docs/workbench-17-31.md) |
 | **Press actions** <sub>17.30</sub> | 40 kinds of press feedback in `motionary/fx/actions`, each a metaphor for what the press did: copied, archived, sent, locked, muted | [Demo](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [Docs](./docs/press-actions-17-30.md) |

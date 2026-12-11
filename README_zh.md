@@ -320,6 +320,7 @@ export class Settings { on = false; onChange = (e: Event) => (this.on = usaDetai
 
 | 合集 | 能玩什么 | 链接 |
 |---|---|---|
+| **安静的房间** <sub>17.34</sub> | 12 件跟着页面一起呼吸的安静物件：能吹灭的蜡烛、熔岩灯、呼吸引导、按真实灯质闪烁的灯塔、会慢慢变凉的一杯茶、整点报时的摆钟 | [演示](https://harrisoncn.github.io/Motionary/showcase/quiet-room.html) · [文档](./docs/quiet-room-17-34.md) |
 | **日常机器** <sub>17.32</sub> | 12 台真能用的机器：能用键盘按的计算器、像真电梯一样安排停靠的电梯面板、能准确找零的自动售货机、能自己编曲的八音盒 | [演示](https://harrisoncn.github.io/Motionary/showcase/everyday-machines.html) · [文档](./docs/everyday-machines-17-32.md) |
 | **工作台** <sub>17.31</sub> | 工作台上的 12 件工具：能弹的钢琴键、算盘、甩一下会继续转的齿轮组、同时显示二进制、十六进制和十进制的拨码开关 | [演示](https://harrisoncn.github.io/Motionary/showcase/workbench.html) · [文档](./docs/workbench-17-31.md) |
 | **按下就有回应** <sub>17.30</sub> | `motionary/fx/actions` 里 40 个动作反馈，每个都用一个比喻说明按下做了什么：已复制、已归档、已发送、已上锁、已静音 | [演示](https://harrisoncn.github.io/Motionary/showcase/press-actions.html) · [文档](./docs/press-actions-17-30.md) |
