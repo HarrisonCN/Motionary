@@ -605,4 +605,4 @@ exports.timecode = timecode;
 exports.toHex = toHex;
 exports.toOklab = toOklab;
 exports.totalDuration = totalDuration;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/shape-kit-28-DflzS6TI.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/shape-kit-28-DflzS6TI.cjs.map

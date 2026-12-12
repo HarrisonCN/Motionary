@@ -119,4 +119,4 @@ function registerFocusPack() {
 }
 
 export { FOCUS_FX, registerFocusPack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/fx-focus.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/fx-focus.js.map

@@ -348,4 +348,4 @@ function defineAiStream(tag = 'usa-ai-stream') {
 }
 
 exports.defineAiStream = defineAiStream;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/ai-stream.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/ai-stream.cjs.map

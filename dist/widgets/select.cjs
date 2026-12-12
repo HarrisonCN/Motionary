@@ -4,6 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var formCraft = require('../chunks/form-craft-kEFGgAXb.cjs');
 var formOptions = require('../chunks/form-options-DKi8DXDs.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 function defineSelect(tag = 'usa-select') {
     const ctor = base.defineElement(tag, Base => class Select extends Base {
@@ -50,6 +51,8 @@ function defineSelect(tag = 'usa-select') {
                     parent.append(o);
                 }
             } title.textContent = this.str('label', 'Choose an option'); hint.textContent = this.str('hint'); input.setAttribute('aria-label', title.textContent); input.name = this.str('name'); input.required = this.flag('required'); input.disabled = this.flag('disabled'); input.value = this.str('value'); };
+            // 18.1 press feel: the trigger sinks while pressed and settles on spring.alive (not on a 17 page)
+            pressFeel.pressFeel(this, () => (input.disabled ? null : input), { on: input });
             this._sync = sync;
             this.listen(input, 'change', () => { this.value = input.value; animate(input); this.emit('change', { value: this.value }); });
             formCraft.formReset(this, () => this.reset());
@@ -62,4 +65,4 @@ function defineSelect(tag = 'usa-select') {
 }
 
 exports.defineSelect = defineSelect;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/select.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/select.cjs.map

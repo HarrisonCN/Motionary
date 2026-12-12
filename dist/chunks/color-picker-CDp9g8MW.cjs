@@ -131,4 +131,4 @@ function defineColorPicker(tag = 'usa-color-picker') {
 exports.defineColorPicker = defineColorPicker;
 exports.hexToHsv = hexToHsv;
 exports.hsvToHex = hsvToHex;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/color-picker-CDp9g8MW.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/color-picker-CDp9g8MW.cjs.map

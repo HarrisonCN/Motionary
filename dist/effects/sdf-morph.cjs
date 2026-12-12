@@ -15,4 +15,4 @@ function registerSdfMorph() {
 exports.effect = effect;
 exports.register = registerSdfMorph;
 exports.registerSdfMorph = registerSdfMorph;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/sdf-morph.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/sdf-morph.cjs.map

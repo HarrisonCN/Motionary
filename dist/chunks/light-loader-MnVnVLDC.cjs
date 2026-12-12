@@ -412,4 +412,4 @@ exports.lightLoaderWires = lightLoaderWires;
 exports.lightTint = lightTint;
 exports.project = project;
 exports.turn3 = turn3;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/light-loader-MnVnVLDC.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/light-loader-MnVnVLDC.cjs.map

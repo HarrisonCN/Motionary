@@ -1040,4 +1040,4 @@ exports.saturate = saturate;
 exports.scaleOptics = scaleOptics;
 exports.sliderOptics = sliderOptics;
 exports.stepSpring = stepSpring;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/view-D8wOgYAh.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/view-D8wOgYAh.cjs.map

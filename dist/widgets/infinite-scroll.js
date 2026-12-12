@@ -115,4 +115,4 @@ function defineInfiniteScroll(tag = 'usa-infinite-scroll') {
 }
 
 export { defineInfiniteScroll };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/infinite-scroll.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/infinite-scroll.js.map

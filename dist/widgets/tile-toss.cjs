@@ -150,4 +150,4 @@ function defineTileToss(tag = 'usa-tile-toss') {
 }
 
 exports.defineTileToss = defineTileToss;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/tile-toss.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/tile-toss.cjs.map

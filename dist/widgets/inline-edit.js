@@ -113,4 +113,4 @@ function defineInlineEdit(tag = 'usa-inline-edit') {
 }
 
 export { defineInlineEdit };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/inline-edit.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/inline-edit.js.map

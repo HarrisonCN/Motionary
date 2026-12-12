@@ -2,6 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { c as css, f as formShell, n as node, a as formMotion, b as formReset } from '../chunks/form-craft-BD64kwmK.js';
 import { c as choices } from '../chunks/form-options-BG-Yv1cc.js';
+import { p as pressFeel } from '../chunks/press-feel-BtP9wjjr.js';
 
 function defineSelect(tag = 'usa-select') {
     const ctor = defineElement(tag, Base => class Select extends Base {
@@ -48,6 +49,8 @@ function defineSelect(tag = 'usa-select') {
                     parent.append(o);
                 }
             } title.textContent = this.str('label', 'Choose an option'); hint.textContent = this.str('hint'); input.setAttribute('aria-label', title.textContent); input.name = this.str('name'); input.required = this.flag('required'); input.disabled = this.flag('disabled'); input.value = this.str('value'); };
+            // 18.1 press feel: the trigger sinks while pressed and settles on spring.alive (not on a 17 page)
+            pressFeel(this, () => (input.disabled ? null : input), { on: input });
             this._sync = sync;
             this.listen(input, 'change', () => { this.value = input.value; animate(input); this.emit('change', { value: this.value }); });
             formReset(this, () => this.reset());
@@ -60,4 +63,4 @@ function defineSelect(tag = 'usa-select') {
 }
 
 export { defineSelect };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/select.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/select.js.map

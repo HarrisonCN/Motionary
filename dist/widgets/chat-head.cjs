@@ -274,4 +274,4 @@ function defineChatHead(tag = 'usa-chat-head') {
 }
 
 exports.defineChatHead = defineChatHead;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/chat-head.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/chat-head.cjs.map

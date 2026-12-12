@@ -32,4 +32,4 @@ function organicDelay(i, step, base = 0, variance = 0, seed = 1) {
 }
 
 export { organicDelay as a, organicJitter as o };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/organic-DTFh3zL1.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/organic-DTFh3zL1.js.map

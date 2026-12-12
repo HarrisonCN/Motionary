@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { o as filmStops, p as fresnel } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
 
@@ -172,4 +172,4 @@ function defineIridescentSurface(tag = 'usa-iridescent-surface') {
 }
 
 export { defineIridescentSurface };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/iridescent-surface.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/iridescent-surface.js.map

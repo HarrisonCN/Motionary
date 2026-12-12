@@ -1,8 +1,8 @@
 import { f as defineElement, C as srText, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { v as css, j as pendulumAtRest, u as swingImpulse, k as pendulumStep } from '../chunks/snap-kit-20-BlqBMzrF.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { v as css, j as pendulumAtRest, u as swingImpulse, k as pendulumStep } from '../chunks/snap-kit-20-vxw5YGla.js';
 
 function defineSwingSign(tag = 'usa-swing-sign') {
     const ctor = defineElement(tag, (Base) => class SwingSign extends Base {
@@ -250,4 +250,4 @@ function defineSwingSign(tag = 'usa-swing-sign') {
 }
 
 export { defineSwingSign };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/swing-sign.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/swing-sign.js.map

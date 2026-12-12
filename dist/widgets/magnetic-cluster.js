@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
 import { i as clusterSeed, t as isTap, j as clusterStep, h as clusterAtRest } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
@@ -313,4 +313,4 @@ function defineMagneticCluster(tag = 'usa-magnetic-cluster') {
 }
 
 export { defineMagneticCluster };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/magnetic-cluster.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/magnetic-cluster.js.map

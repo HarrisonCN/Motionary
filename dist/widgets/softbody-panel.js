@@ -1,8 +1,8 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { a as rubberBand } from '../chunks/spring-COip3Tcg.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { a as rubberBand } from '../chunks/spring-CwUQoz86.js';
 import { q as grabWeights, D as outlinePoints, S as smoothPath, N as ringStep } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
 
@@ -229,4 +229,4 @@ function defineSoftbodyPanel(tag = 'usa-softbody-panel') {
 }
 
 export { defineSoftbodyPanel };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/softbody-panel.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/softbody-panel.js.map

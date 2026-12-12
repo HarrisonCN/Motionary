@@ -1,2 +1,2 @@
 export { d as defineContextMenu } from '../chunks/context-menu-Bee24UET.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/context-menu.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/context-menu.js.map

@@ -123,4 +123,4 @@ function defineSkeletonReveal(tag = 'usa-skeleton-reveal') {
 
 exports.SKELETON_VARIANTS = SKELETON_VARIANTS;
 exports.defineSkeletonReveal = defineSkeletonReveal;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/skeleton-reveal-gq1Ri9Wz.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/skeleton-reveal-gq1Ri9Wz.cjs.map

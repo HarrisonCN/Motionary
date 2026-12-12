@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { m as micro } from '../chunks/micro-Cyx7zFOA.js';
+import { m as micro } from '../chunks/micro-B2VFp7Mg.js';
 import { c as css } from '../chunks/micro-kit-16-BqF1L40_.js';
 
 function defineMicro(tag = 'usa-micro') {
@@ -70,4 +70,4 @@ function defineMicro(tag = 'usa-micro') {
 }
 
 export { defineMicro };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/micro.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/micro.js.map

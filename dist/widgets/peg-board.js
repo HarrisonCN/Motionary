@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { r as pegDecode, s as pegEncode, t as pegLine } from '../chunks/machine-kit-32-DSiMb1KF.js';
 import { c as css } from '../chunks/machine-kit-32-iuzmq5xk.js';
 
@@ -270,4 +270,4 @@ function definePegBoard(tag = 'usa-peg-board') {
 }
 
 export { definePegBoard };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/peg-board.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/peg-board.js.map

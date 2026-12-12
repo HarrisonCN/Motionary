@@ -5,4 +5,4 @@ var widgets_globe = require('../chunks/globe-PjMxheLu.cjs');
 
 
 exports.defineGlobe = widgets_globe.defineGlobe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/globe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/globe.cjs.map

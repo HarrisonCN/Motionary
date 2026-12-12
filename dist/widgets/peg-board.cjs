@@ -272,4 +272,4 @@ function definePegBoard(tag = 'usa-peg-board') {
 }
 
 exports.definePegBoard = definePegBoard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/peg-board.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/peg-board.cjs.map

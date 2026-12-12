@@ -1,5 +1,5 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { b as bound, r as roundTo, m as make, n as notchValues, a as nearestNotch, u as uniqueId } from '../chunks/moments-D6R8lJM9.js';
 import { c as css } from '../chunks/moments-DBC_opkg.js';
@@ -119,4 +119,4 @@ function defineNotchSlider(tag = 'usa-notch-slider') {
 }
 
 export { defineNotchSlider };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/notch-slider.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/notch-slider.js.map

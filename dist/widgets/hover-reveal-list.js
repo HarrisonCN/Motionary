@@ -1,5 +1,5 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { o as ownChildren, s as safeImageUrl } from '../chunks/kit-BJWYhDYy.js';
@@ -107,4 +107,4 @@ function defineHoverRevealList(tag = 'usa-hover-reveal-list') {
 }
 
 export { defineHoverRevealList };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/hover-reveal-list.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/hover-reveal-list.js.map

@@ -1,5 +1,5 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make, u as uniqueId } from '../chunks/moments-D6R8lJM9.js';
 import { c as css } from '../chunks/moments-ui-C4mIJ5uE.js';
@@ -85,4 +85,4 @@ function defineElasticAccordion(tag = 'usa-elastic-accordion') {
 }
 
 export { defineElasticAccordion };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/elastic-accordion.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/elastic-accordion.js.map

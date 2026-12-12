@@ -165,4 +165,4 @@ function defineMochiJump(tag = 'usa-mochi-jump') {
 }
 
 exports.defineMochiJump = defineMochiJump;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/mochi-jump.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/mochi-jump.cjs.map

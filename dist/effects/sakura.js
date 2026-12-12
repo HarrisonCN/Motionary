@@ -11,4 +11,4 @@ function registerSakura() {
 }
 
 export { effect, registerSakura as register, registerSakura };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/sakura.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/sakura.js.map

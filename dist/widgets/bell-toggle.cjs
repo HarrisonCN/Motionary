@@ -187,4 +187,4 @@ function defineBellToggle(tag = 'usa-bell-toggle') {
 }
 
 exports.defineBellToggle = defineBellToggle;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/bell-toggle.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/bell-toggle.cjs.map

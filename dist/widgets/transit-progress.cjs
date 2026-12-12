@@ -26,4 +26,4 @@ function defineTransitProgress(tag = 'usa-transit-progress') {
 }
 
 exports.defineTransitProgress = defineTransitProgress;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/transit-progress.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/transit-progress.cjs.map

@@ -530,4 +530,4 @@ let seq = 0;
 const uid = (prefix) => `${prefix}-${++seq}`;
 
 export { animateIn as a, animateOut as b, control as c, layer as l, roving as r, uid as u, writeOpen as w };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/headless-BZK5s4aI.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/headless-BZK5s4aI.js.map

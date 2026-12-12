@@ -5,4 +5,4 @@ var widgets_cartDrawer = require('../chunks/cart-drawer-BZiPo2Z9.cjs');
 
 
 exports.defineCartDrawer = widgets_cartDrawer.defineCartDrawer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/cart-drawer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/cart-drawer.cjs.map

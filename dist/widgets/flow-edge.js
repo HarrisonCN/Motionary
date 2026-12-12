@@ -54,4 +54,4 @@ function defineFlowEdge(tag = 'usa-flow-edge') {
 }
 
 export { defineFlowEdge };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/flow-edge.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/flow-edge.js.map

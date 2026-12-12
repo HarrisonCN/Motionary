@@ -1731,4 +1731,4 @@ function glassPopup({ matchWidth = false, opening = 'stretch', from = 'top', tem
 }
 
 export { OVER_CENTER as O, SURFACE_CARD as S, OVER_EDGE as a, popupSurface as b, glassPopup as g, popupAnchor as p, spellLabel as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/popup-Dx_5gEGK.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/popup-Dx_5gEGK.js.map

@@ -97,4 +97,4 @@ function defineChecklist(tag = 'usa-checklist') {
 }
 
 export { defineChecklist as d, ringDash as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/checklist-C8MTqbQc.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/checklist-C8MTqbQc.js.map

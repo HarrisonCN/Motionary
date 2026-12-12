@@ -1,5 +1,5 @@
 import { p as prefersReducedMotion, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 
 /**
  * motionary/scroll-presets (17.28) — scroll-linked presets: a section, its children or its drawings move with the scroll
@@ -476,4 +476,4 @@ function applyScrollPresets(root = typeof document !== 'undefined' ? document : 
 }
 
 export { SCROLL_PRESETS, applyScrollPresets, edgeTop, mapEasing, optionsFromAttributes, parseEdge, rangeProgress, registerScrollPreset, rippleOrder, scrollPreset, staggerFrames };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/scroll-presets.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/scroll-presets.js.map

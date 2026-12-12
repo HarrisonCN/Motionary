@@ -1,2 +1,2 @@
 export { d as definePixelStatus } from '../chunks/pixel-status-eNrKYlw4.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/pixel-status.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/pixel-status.js.map

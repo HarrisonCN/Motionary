@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { h as peekEdge, i as peekTransform, b as blinkGap, f as lidAt } from '../chunks/toy-kit-24-BkEyDllu.js';
 import { t as toyFace } from '../chunks/toy-face-C5stg9jO.js';
 import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
@@ -135,4 +135,4 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
 }
 
 export { definePeekBuddy };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/peek-buddy.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/peek-buddy.js.map

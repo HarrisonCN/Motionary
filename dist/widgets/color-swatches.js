@@ -99,4 +99,4 @@ function defineColorSwatches(tag = 'usa-color-swatches') {
 }
 
 export { defineColorSwatches };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/color-swatches.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/color-swatches.js.map

@@ -87,4 +87,4 @@ function defineConnectBeam(tag = 'usa-connect-beam') {
 }
 
 export { beamPath as b, defineConnectBeam as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/connect-beam-DiRLMNRA.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/connect-beam-DiRLMNRA.js.map
