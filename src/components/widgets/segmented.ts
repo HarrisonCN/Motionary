@@ -1,5 +1,6 @@
 import { defineElement, type UsaElement } from '../base';
 import { ownChildren, arrowIndex, clampN } from './shared';
+import { pressFeel } from '../physics/press-feel';
 import css from './segmented.css?raw';
 
 /**
@@ -68,6 +69,8 @@ export function defineSegmented(tag = 'usa-segmented'): CustomElementConstructor
               this._segs[j].focus();
             });
           });
+          // 18.1 press feel: the pressed segment sinks and settles on spring.alive (not on a 17 page)
+          pressFeel(this, (e) => (e.target as Element | null)?.closest?.('.usa-seg-item') ?? null);
           this.sync(false);
           if (typeof ResizeObserver === 'function') {
             const ro = new ResizeObserver(() => this.place(false));

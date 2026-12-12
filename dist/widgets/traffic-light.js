@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { q as parseTimes } from '../chunks/machine-kit-32-DSiMb1KF.js';
 import { c as css } from '../chunks/machine-kit-32-iuzmq5xk.js';
 
@@ -149,4 +149,4 @@ function defineTrafficLight(tag = 'usa-traffic-light') {
 }
 
 export { defineTrafficLight };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/traffic-light.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/traffic-light.js.map

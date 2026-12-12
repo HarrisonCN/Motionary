@@ -3,6 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var formCraft = require('../chunks/form-craft-kEFGgAXb.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 function defineNumberStepper(tag = 'usa-number-stepper') {
     const ctor = base.defineElement(tag, Base => class NumberStepper extends Base {
@@ -31,6 +32,8 @@ function defineNumberStepper(tag = 'usa-number-stepper') {
                 input.value = String(this.value); input.name = this.str('name'); input.required = this.flag('required'); input.disabled = disabled; minus.disabled = disabled || this.value <= a; plus.disabled = disabled || this.value >= b; };
             this._sync = sync;
             const change = (direction) => { this.stepUp(direction); animate(input); this.emit('input', { value: this.value }); this.emit('change', { value: this.value }); };
+            // 18.1 press feel: a step button sinks while pressed and settles on spring.alive (not on a 17 page)
+            pressFeel.pressFeel(this, e => { const b = e.target?.closest?.('.usa-form-step-button'); return b && !b.disabled ? b : null; });
             this.listen(minus, 'click', () => change(-1));
             this.listen(plus, 'click', () => change(1));
             this.listen(input, 'input', () => { if (!Number.isFinite(input.valueAsNumber))
@@ -51,4 +54,4 @@ function defineNumberStepper(tag = 'usa-number-stepper') {
 }
 
 exports.defineNumberStepper = defineNumberStepper;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/number-stepper.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/number-stepper.cjs.map

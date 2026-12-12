@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { b as springExpand } from '../chunks/expand-BHY24hnc.js';
-import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { b as springExpand } from '../chunks/expand-CS9nB8Qb.js';
+import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css } from '../chunks/damped-kit-18-CHbc6rPF.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -100,4 +100,4 @@ function defineSpringCollapse(tag = 'usa-spring-collapse') {
 }
 
 export { defineSpringCollapse };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-collapse.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-collapse.js.map

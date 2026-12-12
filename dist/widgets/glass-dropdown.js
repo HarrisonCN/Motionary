@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { g as glassMenu, f as fillMenu } from '../chunks/glass-menu-VJkegEIO.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { g as glassMenu, f as fillMenu } from '../chunks/glass-menu-BtHt_JEi.js';
 import { B as injectLg, D as tuck, R as glassIcon, E as oneOf, F as keptElements, I as ownClass } from '../chunks/kit-CSMalWas.js';
 
 function defineGlassDropdown(tag = 'usa-glass-dropdown') {
@@ -61,4 +61,4 @@ function defineGlassDropdown(tag = 'usa-glass-dropdown') {
 }
 
 export { defineGlassDropdown };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/glass-dropdown.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/glass-dropdown.js.map

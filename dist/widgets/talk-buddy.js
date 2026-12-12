@@ -1,7 +1,7 @@
 import { f as defineElement, C as srText, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { p as parseLines, n as nextLine, y as splitChars, w as typedCount, b as blinkGap, f as lidAt, s as squash } from '../chunks/toy-kit-24-BkEyDllu.js';
 import { t as toyFace } from '../chunks/toy-face-C5stg9jO.js';
 import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
@@ -142,4 +142,4 @@ function defineTalkBuddy(tag = 'usa-talk-buddy') {
 }
 
 export { defineTalkBuddy };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/talk-buddy.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/talk-buddy.js.map

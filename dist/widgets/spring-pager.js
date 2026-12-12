@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { d as dampedAt, p as pageAfter } from '../chunks/damped-kit-18-B4ETFWbu.js';
+import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { d as dampedAt, p as pageAfter } from '../chunks/damped-kit-18-jwHraknw.js';
 import { c as css } from '../chunks/damped-kit-18-CHbc6rPF.js';
 
 function defineSpringPager(tag = 'usa-spring-pager') {
@@ -201,4 +201,4 @@ function defineSpringPager(tag = 'usa-spring-pager') {
 }
 
 export { defineSpringPager };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-pager.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-pager.js.map

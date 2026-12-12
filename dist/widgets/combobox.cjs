@@ -4,6 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var formCraft = require('../chunks/form-craft-kEFGgAXb.cjs');
 var formOptions = require('../chunks/form-options-DKi8DXDs.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 function defineCombobox(tag = 'usa-combobox') {
     const ctor = base.defineElement(tag, Base => class Combobox extends Base {
@@ -48,7 +49,9 @@ function defineCombobox(tag = 'usa-combobox') {
                 setOpen(false);
             else
                 render(); };
+            // 18.1 press feel: the field sinks while pressed and settles on spring.alive; typing keys never press it (not on a 17 page)
             this._sync = sync;
+            pressFeel.pressFeel(this, () => (input.disabled ? null : input), { on: input, keys: [] });
             this._show = on => { setOpen(on); if (on)
                 input.focus(); };
             const select = (option) => { if (!option || option.disabled || this.flag('disabled'))
@@ -128,4 +131,4 @@ function defineCombobox(tag = 'usa-combobox') {
 }
 
 exports.defineCombobox = defineCombobox;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/combobox.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/combobox.cjs.map

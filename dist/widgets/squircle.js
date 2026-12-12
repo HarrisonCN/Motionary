@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { Z as css, C as parseCorners, R as squirclePath, x as nestedRadius, b as adaptiveRadius } from '../chunks/shape-kit-28-DSp0RAFN.js';
 
 /** The squircle elements on the page share this attribute name to find each other for `nested`. */
@@ -200,4 +200,4 @@ function defineSquircle(tag = 'usa-squircle') {
 }
 
 export { defineSquircle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/squircle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/squircle.js.map

@@ -139,4 +139,4 @@ function defineCalculator(tag = 'usa-calculator') {
 }
 
 exports.defineCalculator = defineCalculator;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/calculator.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/calculator.cjs.map

@@ -161,4 +161,4 @@ function defineRibbonPlayer(tag = 'usa-ribbon-player') {
 
 exports.defineRibbonPlayer = defineRibbonPlayer;
 exports.formatClock = formatClock;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/ribbon-player-ZKG5040a.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/ribbon-player-ZKG5040a.cjs.map

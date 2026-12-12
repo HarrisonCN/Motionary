@@ -5,4 +5,4 @@ var widgets_locationCard = require('../chunks/location-card-C1sy9Iv8.cjs');
 
 
 exports.defineLocationCard = widgets_locationCard.defineLocationCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/location-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/location-card.cjs.map

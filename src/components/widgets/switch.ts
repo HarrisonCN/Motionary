@@ -1,4 +1,5 @@
 import { defineElement, type UsaElement } from '../base';
+import { pressFeel } from '../physics/press-feel';
 import css from './switch.css?raw';
 
 /**
@@ -66,6 +67,8 @@ export function defineSwitch(tag = 'usa-switch'): CustomElementConstructor | und
           this.listen(this, 'pointerdown', () => !this.reduced && this.toggleAttribute('data-press', true));
           this.listen(this, 'pointerup', () => this.removeAttribute('data-press'));
           this.listen(this, 'pointerleave', () => this.removeAttribute('data-press'));
+          // 18.1 press feel: the track sinks while pressed and settles on spring.alive (not on a 17 page)
+          pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-sw-track')));
           this.listen(this, 'click', () => this.toggle(undefined, true));
           this.listen(this, 'keydown', (e: KeyboardEvent) => {
             if (e.key === ' ' || e.key === 'Enter') {

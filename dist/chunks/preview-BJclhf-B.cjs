@@ -206,4 +206,4 @@ exports.createFixedClock = createFixedClock;
 exports.createTimelinePreview = createTimelinePreview;
 exports.interpolateValue = interpolateValue;
 exports.sampleTimelineDoc = sampleTimelineDoc;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/preview-BJclhf-B.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/preview-BJclhf-B.cjs.map

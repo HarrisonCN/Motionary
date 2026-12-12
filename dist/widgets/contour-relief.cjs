@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var instrumentPanel = require('../chunks/instrument-panel-BRzmIB6G.cjs');
+var instrumentPanel = require('../chunks/instrument-panel-DTJYceTQ.cjs');
 
 function defineContourRelief(tag = 'usa-contour-relief') {
     const ctor = base.defineElement(tag, Base => class ContourRelief extends Base {
@@ -20,4 +20,4 @@ function defineContourRelief(tag = 'usa-contour-relief') {
 }
 
 exports.defineContourRelief = defineContourRelief;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/contour-relief.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/contour-relief.cjs.map

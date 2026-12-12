@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
-var breath = require('../chunks/breath-D66tduR2.cjs');
+var breath = require('../chunks/breath-Bd2VkNFC.cjs');
 
 // GlassSlideToConfirm (glass-slide-to-confirm.tsx) for plain DOM: a slide-to-confirm track whose
 // thumb is a liquid glass lens. Drag the thumb to the end to run one deliberate action; let go
@@ -1166,4 +1166,4 @@ function defineGlassSlideConfirm(tag = 'usa-glass-slide-confirm') {
 }
 
 exports.defineGlassSlideConfirm = defineGlassSlideConfirm;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/glass-slide-confirm.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/glass-slide-confirm.cjs.map

@@ -5,4 +5,4 @@ var widgets_bgGenerator = require('../chunks/bg-generator-BmxkIksO.cjs');
 
 
 exports.defineBgGenerator = widgets_bgGenerator.defineBgGenerator;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/bg-generator.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/bg-generator.cjs.map

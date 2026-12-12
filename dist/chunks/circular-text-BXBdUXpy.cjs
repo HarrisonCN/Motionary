@@ -64,4 +64,4 @@ function defineCircularText(tag = 'usa-circular-text') {
 
 exports.circlePath = circlePath;
 exports.defineCircularText = defineCircularText;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/circular-text-BXBdUXpy.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/circular-text-BXBdUXpy.cjs.map

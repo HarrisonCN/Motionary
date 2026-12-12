@@ -217,4 +217,4 @@ function defineFlingMarquee(tag = 'usa-fling-marquee') {
 }
 
 exports.defineFlingMarquee = defineFlingMarquee;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/fling-marquee.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/fling-marquee.cjs.map

@@ -1,4 +1,4 @@
-# Motionary 18.0.0 — full component reference
+# Motionary 18.1.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -5376,7 +5376,7 @@ Decimal steps, native numeric input, bounded buttons and form reset.
 - CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
 - Attributes: `label`, `hint`, `value`, `min`, `max`, `step`, `name`, `disabled`, `required`
 - Events: `usa:input`, `usa:change`
-- Methods: `stepUp()`, `stepDown()`, `reset()`, `changed()`, `mount()`, `formReset()`
+- Methods: `stepUp()`, `stepDown()`, `reset()`, `changed()`, `mount()`, `pressFeel()`, `formReset()`
 
 ```html
 <mo-number-stepper label="Print quantity" name="quantity" value="3" min="1" max="12"></mo-number-stepper>
@@ -6959,7 +6959,7 @@ Native platform selection, optgroups, validation and form reset.
 - CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
 - Attributes: `label`, `hint`, `value`, `options`, `name`, `placeholder`, `required`, `disabled`
 - Events: `usa:change`
-- Methods: `reset()`, `changed()`, `mount()`
+- Methods: `reset()`, `changed()`, `mount()`, `pressFeel()`
 
 ```html
 <mo-select label="Project type" name="project" value="editorial" options='[{"value":"editorial","label":"Editorial"},{"value":"portrait","label":"Portrait"},{"value":"travel","label":"Travel"},{"value":"archive","label":"Archive","disabled":true}]'></mo-select>

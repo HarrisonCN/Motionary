@@ -7623,6 +7623,104 @@ function defineDoubleTap(tag = 'usa-double-tap') {
     });
 }
 
+/**
+ * 18.1 "Press feel I: form controls" — the 18 press, shared by the form controls.
+ *
+ * Rule 4 of Life & breath: a press sinks a little before it lets go and settles on `spring.alive` (about 3 %
+ * overshoot). `<usa-button>` got it in 18.0; from 18.1 the switch, checkbox, segmented control, slider thumb, number
+ * stepper buttons and the select / combobox triggers use this helper.
+ *
+ * - Pointer: the part sinks while held (70 ms ease-in) and settles on `spring.alive` after the release. A cancelled
+ *   pointer (`pointercancel`, or leaving the control while held) eases back without the overshoot: no landing.
+ * - Keyboard: the keys a control activates with (Space / Enter by default) sink on keydown and settle on keyup.
+ * - Visual only: it animates the individual `scale` property (so it composes with the control's own transforms) and
+ *   never touches values, events or their timing.
+ * - `data-mo-era="17"` keeps the 17 behaviour (nothing is added) and `prefers-reduced-motion: reduce` keeps it still.
+ * - `data-mo-press` sits on the part while it is held, for styling.
+ */
+/** `spring.alive` (stiffness 140, damping 18, mass 1: about 3 % overshoot), the same values as `MOTION_TOKENS_18`. */
+const PRESS_FEEL_SPRING = { stiffness: 140, damping: 18, mass: 1 };
+/** How long the sink takes (the same 70 ms as `<usa-button>`'s 18.0 press). */
+const PRESS_FEEL_SINK_MS = 70;
+/** The default sink for small control parts (a thumb, a box, a segment): 4 %, so a 20 px part moves visibly. */
+const PRESS_FEEL_SINK = 0.96;
+/** The attribute on a part while it is held. */
+const PRESS_FEEL_ATTR = 'data-mo-press';
+/** Whether the 18 press runs: the 18 era (the default since 18.0) with motion allowed. */
+function pressFeelActive(reduced, root) {
+    return !reduced && motionEra(root) !== '17';
+}
+/**
+ * Give `host` the 18 press. `pick(e)` returns the part to sink for an event (or `null` for none, e.g. disabled).
+ * Returns nothing; the listeners are removed with the element.
+ */
+function pressFeel(host, pick, opts = {}) {
+    const sink = String(opts.sink ?? PRESS_FEEL_SINK);
+    const keys = opts.keys ?? [' ', 'Enter'];
+    const on = opts.on ?? host;
+    let part = null;
+    let dip = null;
+    let pointer;
+    let key = '';
+    const down = (e) => {
+        const t = pick(e);
+        if (!t || !pressFeelActive(host.reduced))
+            return;
+        if (part)
+            up(false);
+        part = t;
+        part.setAttribute(PRESS_FEEL_ATTR, '');
+        dip = host.motion(t, [{ scale: '1' }, { scale: sink }], { duration: PRESS_FEEL_SINK_MS, easing: 'ease-in', fill: 'forwards' });
+    };
+    const up = (land) => {
+        const t = part;
+        const d = dip;
+        if (!t)
+            return;
+        part = dip = null;
+        pointer = undefined;
+        key = '';
+        t.removeAttribute(PRESS_FEEL_ATTR);
+        const after = () => {
+            if (part === t)
+                return; // pressed again meanwhile
+            d?.cancel();
+            if (!pressFeelActive(host.reduced))
+                return;
+            if (land)
+                host.motion(t, [{ scale: sink }, { scale: '1' }], { ...springEasing(PRESS_FEEL_SPRING) });
+            else
+                host.motion(t, [{ scale: sink }, { scale: '1' }], { duration: PRESS_FEEL_SINK_MS * 2, easing: 'ease-out' });
+        };
+        // a quick tap still shows the whole sink before it lets go
+        if (land && d && d.playState === 'running' && d.finished)
+            d.finished.then(after, after);
+        else
+            after();
+    };
+    host.listen(on, 'pointerdown', (e) => {
+        if (e.isPrimary === false || (e.button ?? 0) !== 0)
+            return;
+        down(e);
+        if (part)
+            pointer = e.pointerId;
+    });
+    host.listen(on, 'pointerup', (e) => part && !key && (pointer === undefined || e.pointerId === pointer) && up(true));
+    host.listen(on, 'pointercancel', () => part && !key && up(false));
+    host.listen(on, 'pointerleave', (e) => part && !key && (pointer === undefined || e.pointerId === pointer) && up(false));
+    if (keys.length) {
+        host.listen(on, 'keydown', (e) => {
+            if (e.repeat || !keys.includes(e.key) || part)
+                return;
+            down(e);
+            if (part)
+                key = e.key;
+        });
+        host.listen(on, 'keyup', (e) => part && key === e.key && up(true));
+        host.listen(on, 'focusout', () => part && key && up(false));
+    }
+}
+
 function defineCheckbox(tag = 'usa-checkbox') {
     return defineElement(tag, (Base) => {
         class UsaCheckbox extends Base {
@@ -7659,6 +7757,8 @@ function defineCheckbox(tag = 'usa-checkbox') {
                 if (!this.hasAttribute('tabindex'))
                     this.tabIndex = 0;
                 this.sync();
+                // 18.1 press feel: the box sinks while pressed (Space too) and settles on spring.alive (not on a 17 page)
+                pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-checkbox-box')), { keys: [' '] });
                 this.listen(this, 'click', () => this.toggle());
                 this.listen(this, 'keydown', (e) => {
                     if (e.key === ' ' && !e.repeat) {
@@ -7686,7 +7786,7 @@ function defineCheckbox(tag = 'usa-checkbox') {
                 this.sync();
                 const box = this.querySelector('.usa-checkbox-box');
                 if (box && !this.reduced)
-                    this.motion(box, [{ transform: 'scale(0.75)' }, { transform: 'scale(1)' }], springEasing('bouncy'));
+                    this.motion(box, [{ transform: 'scale(0.75)' }, { transform: 'scale(1)' }], springEasing(pressFeelActive(false) ? PRESS_FEEL_SPRING : 'bouncy'));
                 this.dispatchEvent(new Event('change', { bubbles: true }));
                 this.emit('change', { checked: next });
             }
@@ -8467,6 +8567,8 @@ function defineSlider(tag = 'usa-slider') {
                     const r = this.getBoundingClientRect();
                     return min + clamp((e.clientX - r.left) / (r.width || 1), 0, 1) * (max - min);
                 };
+                // 18.1 press feel: the thumb sinks while it is held and settles on spring.alive (not on a 17 page)
+                pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-slider-thumb')), { keys: [] });
                 this.listen(this, 'pointerdown', (e) => {
                     if (this.flag('disabled'))
                         return;
@@ -12309,4 +12411,4 @@ const STYLE_BASE = new URL('../', import.meta.url).href;
 onDemandStyles(STYLE_BASE);
 
 export { ALL_TAGS, AMBIENT_EFFECTS, ANIM_ICONS, BRIDGE_PROTOCOL_VERSION, BUILTIN_EFFECTS, BUTTON_DEFORMS, CARD_EFFECTS, CLICK_EFFECTS, COMPONENT_CATEGORIES, CURSOR_MODES, DEFAULT_MOTION_ERA, EFFECT_KINDS, EFFECT_TRIGGERS, GL_FALLBACKS, JOINING_SCRIPT, LIVE_REGION_IDS, MASK_SHAPES, MICRO_BEHAVIORS, MICRO_FEEDBACK, MICRO_FEELS, MICRO_SPRINGS, MORPH_ICONS, MOTION_ERA_ATTR, MOTION_SCALE, MOTION_SENSITIVITY, MOTION_SENSITIVITY_LEVELS, MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, PACKS, PACK_PRIMITIVES, PAGE_EFFECTS, PARTICLE_PRESETS, POST_EFFECTS, PRESS_SINK, PRESS_SINK_MS, REVEAL_EFFECTS, SENSITIVITY_CSS, SHADERS, SPINNER_VARIANTS, SPRING_ALIVE, SPRING_EFFECTS, SPRING_PRESETS, STATIC_ALTERNATIVES, STYLE_BASE, TIMELINE_PRESETS, VARIANTS, activeAnimations, adaptKeyframes, adoptVariants, animateWithMotion, animationBudget, announce, applyMicro, applyMotionTokens, applyNativeSettings, applyPack, auditMotionA11y, autoAnimate, autoDegrade, baselineReport, bindEffect, categoryForTag as categoryOf, configureComponents, connectNativeShell, countUp, createSpring, createSpringGroup, defineAccordion, defineAcrylic, defineAmbient, defineAnimIcon, defineAurora, defineAutoAnimate, defineAutoSkeleton, defineAvatarStack, defineBackToTop, defineBackgroundComponents, defineBadge, defineBlobs, defineBottomSheet, defineButton, defineCard, defineCardComponents, defineCardStack, defineCarousel3d, defineCheck, defineCheckbox, defineClick, defineClickComponents, defineComponents, defineCounter, defineCube, defineCursor, defineDepth, defineDepthComponents, defineDialog, defineDistort, defineDotNetwork, defineDoubleTap, defineDraggable, defineDraw, defineDrawer, defineFab, defineFeedbackComponents, defineFullpage, defineFx, defineFxComponents, defineGestureComponents, defineGlitch, defineGradientText, defineGrain, defineGridGlow, defineHandwriting, defineHold, defineIconMorph, defineInteractionComponents, defineLayoutComponents, defineLike, defineLiquid, defineLoadingBar, defineMagnetic, defineMarquee, defineMaskReveal, defineMasonry, defineMorph, defineMotionSwitch, defineNavbar, defineOverscroll, definePack, definePacksComponents, definePageComponents, defineParticles, definePhysicsComponents, definePinchZoom, definePopover, definePostFx, definePress, defineProgress, definePullRefresh, defineReveal, defineRevealComponents, defineRipple, defineScramble, defineScrollHighlight, defineScrollProgress, defineScrolly, defineShader, defineShimmerText, defineSkeleton, defineSlider, defineSpinner, defineSplash, defineSplitText, defineSpotlight, defineSpring, defineStagger, defineStickyStack, defineSvgComponents, defineSwipeable, defineTabs, defineTextComponents, defineTextRotate, defineTilt, defineTimeline, defineTimelineComponents, defineToaster, defineTransitionComponents, defineTypewriter, defineUiComponents, defineViewSwitch, defineWaterRipple, defineWaveText, defineWebglComponents, detectNativeHost, deviceTilt, drawLines, easeOutExpo, enableMpaTransitions, expandContentAt, exportDesignTokens, feedback, flip, flipFrames, fluentPreset, flyToCart, fragmentSource, gesture, getEffect, getMotionIntensity, getMotionLevel, getMotionSensitivity, getMotionTokens, glFallbackCss, glGovernor, glQuad, graphemes, haptic, hasEffect, importDesignTokens, importMotionTokens, interpolatePath, isExpanded, isTrustedMessage, linearEasing, listEffects, liveRegion, loadCategoryStyles, loadedStyles, loadingBar, masonryLayout, mergeMotionTokens, micro, microEasing, microOf, microSpring, microTransform, morphPath, morphTo, motionAllowed, motionEra, motionEraTokens, motionScale, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, onDemandStyles, onFrame, orientationToTilt, pageTransition, parseDuration, parseEasing, parseMicro, parseMotionEra, parseNativeSettings, pathsCompatible, pinchScale, playEffect, postFxShader, postToNative, prefersReducedMotion, projectInertia, readFeel, readScrollProgress, readSpeed, registerBuiltinEffects, registerEffect, registerEffects, requestOrientationPermission, resolveDurationToken, resolveEasingToken, resolvePosition, resolveSpring, resolveTokenAliases, restoreMotionIntensity, restoreMotionSensitivity, revealKeyframes, rubberBand, schedulerStats, scrambleFrame, scrollToTarget, setAnimationBudget, setFrameBudget, setMotionEra, setMotionIntensity, setMotionLevel, setMotionSensitivity, setVariant, settleTime, sharedTransition, smoothScroll, snapTo, splitOrder, splitText, splitTimeline, words as splitWords, spring, springAllDetails, springDetails, springEasing, springEffectKeyframes, springExpand, springFeel, springFromFeel, springSamples, springSolution, staticAlternative, stepSpring, supportsLinearEasing, supportsNativeScrub, supportsOrientation, supportsViewTransitions, supportsWebGL, swipeDirection, themeTransition, timeline, toast, validateDesignTokens, viewTransition, warnBaseline, watchPowerSaver, withoutDeprecations };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/lite.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/lite.js.map

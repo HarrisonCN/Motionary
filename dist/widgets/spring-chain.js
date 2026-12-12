@@ -1,9 +1,9 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { b as microSpring } from '../chunks/spring-solver-wgpAIqjf.js';
-import { r as readFeel, e as readSpeed } from '../chunks/micro-Cyx7zFOA.js';
-import { e as linkSize, c as chainPath, h as frameOnce } from '../chunks/fling-kit-19-BgzHSLmT.js';
+import { b as microSpring } from '../chunks/spring-solver-C8OqRWAM.js';
+import { r as readFeel, e as readSpeed } from '../chunks/micro-B2VFp7Mg.js';
+import { e as linkSize, c as chainPath, h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
 import { c as css } from '../chunks/fling-kit-19-CkngnRmX.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -143,4 +143,4 @@ function defineSpringChain(tag = 'usa-spring-chain') {
 }
 
 export { defineSpringChain };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-chain.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-chain.js.map

@@ -1,2 +1,2 @@
 export { d as defineScrollVelocity } from '../chunks/scroll-velocity-C9qXLYKu.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/scroll-velocity.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/scroll-velocity.js.map

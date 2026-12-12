@@ -3,8 +3,8 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { l as list } from '../chunks/kit-BJWYhDYy.js';
 import { r as rovingIndex } from '../chunks/kit-12-BEhib_UW.js';
-import { m as micro } from '../chunks/micro-Cyx7zFOA.js';
-import { h as hostSprings, t as tick, p as px, e as edgeSprings } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { m as micro } from '../chunks/micro-B2VFp7Mg.js';
+import { h as hostSprings, t as tick, p as px, e as edgeSprings } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css } from '../chunks/micro-kit-16-BqF1L40_.js';
 
 function defineMicroSegmented(tag = 'usa-micro-segmented') {
@@ -151,4 +151,4 @@ function defineMicroSegmented(tag = 'usa-micro-segmented') {
 }
 
 export { defineMicroSegmented };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/micro-segmented.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/micro-segmented.js.map

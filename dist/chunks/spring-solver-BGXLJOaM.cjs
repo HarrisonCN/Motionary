@@ -314,4 +314,4 @@ exports.settleTime = settleTime;
 exports.springFeel = springFeel;
 exports.springFromFeel = springFromFeel;
 exports.springSolution = springSolution;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/spring-solver-BGXLJOaM.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/spring-solver-BGXLJOaM.cjs.map

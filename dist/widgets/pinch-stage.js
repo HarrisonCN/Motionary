@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { c as createSpring, a as rubberBand } from '../chunks/spring-COip3Tcg.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { c as createSpring, a as rubberBand } from '../chunks/spring-CwUQoz86.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
 import { Y as viewOverflow, $ as zoomAbout, t as isTap, F as pinchDelta } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
@@ -306,4 +306,4 @@ function definePinchStage(tag = 'usa-pinch-stage') {
 }
 
 export { definePinchStage };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/pinch-stage.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/pinch-stage.js.map

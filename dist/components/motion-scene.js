@@ -1,4 +1,4 @@
-import { a as animate, c as control, g as group } from '../chunks/index-Bp0LKO-5.js';
+import { a as animate, c as control, g as group } from '../chunks/index-C81jj8MN.js';
 import { s as sceneToAnimation } from '../chunks/play-x6O2YTDr.js';
 
 /**
@@ -38,4 +38,4 @@ function playScene(root, doc, options = {}) {
 }
 
 export { playScene };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/motion-scene.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/motion-scene.js.map

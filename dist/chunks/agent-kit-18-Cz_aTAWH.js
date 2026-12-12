@@ -102,4 +102,4 @@ function matrixFrame(scene, p, frame) {
 }
 
 export { DEFAULT_STAGES as D, GEN_STAGES as G, MATRIX_SCENES as M, stageAt as a, matrixScene as b, stageLoop as c, formatSeconds as f, matrixFrame as m, parseStages as p, seeded as s, totalSeconds as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/agent-kit-18-Cz_aTAWH.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/agent-kit-18-Cz_aTAWH.js.map

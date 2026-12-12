@@ -260,4 +260,4 @@ function defineOdometer(tag = 'usa-odometer') {
 exports.PROGRESS_VARIANTS = PROGRESS_VARIANTS;
 exports.defineOdometer = defineOdometer;
 exports.defineProgressRing = defineProgressRing;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/progress-ring-v9V65Sbr.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/progress-ring-v9V65Sbr.cjs.map

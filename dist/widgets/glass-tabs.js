@@ -1,10 +1,10 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { d as parseOptions } from '../chunks/glass-kit-33-COicQgps.js';
 import { g as glassTabs } from '../chunks/tabs-Br8te935.js';
 import { B as injectLg, D as tuck, F as keptElements, I as ownClass, E as oneOf, R as glassIcon } from '../chunks/kit-CSMalWas.js';
-import { g as glassBreath } from '../chunks/breath-_SQuZizO.js';
+import { g as glassBreath } from '../chunks/breath-BWtyEhE2.js';
 
 function defineGlassTabs(tag = 'usa-glass-tabs') {
     const ctor = defineElement(tag, (Base) => class GlassTabs extends Base {
@@ -87,4 +87,4 @@ function defineGlassTabs(tag = 'usa-glass-tabs') {
 }
 
 export { defineGlassTabs };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/glass-tabs.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/glass-tabs.js.map
