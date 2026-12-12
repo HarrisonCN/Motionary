@@ -211,4 +211,4 @@ function defineSpringCode(tag = 'usa-spring-code') {
 }
 
 export { defineSpringCode };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-code.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/spring-code.js.map

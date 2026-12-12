@@ -200,4 +200,4 @@ function defineThermostat(tag = 'usa-thermostat') {
 }
 
 export { defineThermostat };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/thermostat.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/thermostat.js.map

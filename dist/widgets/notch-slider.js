@@ -119,4 +119,4 @@ function defineNotchSlider(tag = 'usa-notch-slider') {
 }
 
 export { defineNotchSlider };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/notch-slider.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/notch-slider.js.map

@@ -243,4 +243,4 @@ function defineSandRake(tag = 'usa-sand-rake') {
 }
 
 export { defineSandRake };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/sand-rake.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/sand-rake.js.map

@@ -3,8 +3,8 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var variants = require('../chunks/variants-WrlhzuSf.cjs');
-var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
 var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
+var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {
@@ -93,6 +93,8 @@ function defineTabs(tag = 'usa-tabs') {
                         p.tabIndex = 0;
                 }
                 this.listen(t, 'click', () => this.select(i));
+                // 18.2 press feel: each tab sinks while held and settles on spring.alive (not on a 17 page)
+                pressFeel.pressFeel(this, () => t, { on: t, sink: 0.97 });
             });
             this.listen(list, 'keydown', (e) => {
                 const n = tabs.length;
@@ -530,6 +532,9 @@ function defineFab(tag = 'usa-fab') {
             actions.forEach((a) => a.classList.add('usa-fab-action'));
             this.apply(false);
             this.listen(main, 'click', () => this.toggle());
+            // 18.2 press feel: the main button and the actions sink while held and settle on spring.alive (not on a 17 page)
+            pressFeel.pressFeel(this, () => main, { on: main });
+            actions.forEach((a) => pressFeel.pressFeel(this, () => (this.open ? a : null), { on: a }));
             this.listen(document, 'keydown', (e) => {
                 if (e.key === 'Escape' && this.open) {
                     this.toggle(false);
@@ -613,6 +618,8 @@ function defineNavbar(tag = 'usa-navbar') {
             };
             this.listen(scroller, 'scroll', on, { passive: true });
             this.listen(this, 'focusin', () => this.show());
+            // 18.2 press feel: the links and buttons in the bar sink while held and settle on spring.alive (not on a 17 page)
+            pressFeel.pressFeel(this, (e) => (e.target?.closest?.('a[href], button:not([disabled])') ?? null), { sink: 0.97, keys: [] });
             update();
         }
         unmount() {
@@ -947,4 +954,4 @@ exports.definePullRefresh = definePullRefresh;
 exports.defineSlider = defineSlider;
 exports.defineTabs = defineTabs;
 exports.defineUiComponents = defineUiComponents;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/ui.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/components/ui.cjs.map

@@ -163,4 +163,4 @@ function defineAbacus(tag = 'usa-abacus') {
 }
 
 export { defineAbacus };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/abacus.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/abacus.js.map

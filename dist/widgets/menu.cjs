@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_menu = require('../chunks/menu-DYv6-gIb.cjs');
+var widgets_menu = require('../chunks/menu-CS3x6XHP.cjs');
 
 
 
 exports.defineMenu = widgets_menu.defineMenu;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/menu.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/menu.cjs.map

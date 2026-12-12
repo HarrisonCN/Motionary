@@ -3,6 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { l as list, m as measure, f as flip } from '../chunks/kit-BJWYhDYy.js';
 import { c as css } from '../chunks/data-media-BERkFrvC.js';
+import { p as pressFeel } from '../chunks/press-feel-BtP9wjjr.js';
 
 function defineFilterChips(tag = 'usa-filter-chips') {
     const ctor = defineElement(tag, Base => class FilterChips extends Base {
@@ -39,6 +40,8 @@ function defineFilterChips(tag = 'usa-filter-chips') {
                 b.dataset.value = value;
                 b.append(make('span', 'usa-fchip-check'), make('span', 'usa-fchip-text', text));
                 row.append(b);
+                // 18.2 press feel: a chip sinks while held and settles on spring.alive (not on a 17 page)
+                pressFeel(this, () => b, { on: b, sink: 0.96 });
                 return b;
             };
             const all = chip(this.str('all-label', 'All'), '');
@@ -110,4 +113,4 @@ function defineFilterChips(tag = 'usa-filter-chips') {
 }
 
 export { defineFilterChips };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/filter-chips.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/filter-chips.js.map

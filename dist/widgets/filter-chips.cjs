@@ -5,6 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
 var dataMedia = require('../chunks/data-media-TA_akxp7.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 function defineFilterChips(tag = 'usa-filter-chips') {
     const ctor = base.defineElement(tag, Base => class FilterChips extends Base {
@@ -41,6 +42,8 @@ function defineFilterChips(tag = 'usa-filter-chips') {
                 b.dataset.value = value;
                 b.append(moments.make('span', 'usa-fchip-check'), moments.make('span', 'usa-fchip-text', text));
                 row.append(b);
+                // 18.2 press feel: a chip sinks while held and settles on spring.alive (not on a 17 page)
+                pressFeel.pressFeel(this, () => b, { on: b, sink: 0.96 });
                 return b;
             };
             const all = chip(this.str('all-label', 'All'), '');
@@ -112,4 +115,4 @@ function defineFilterChips(tag = 'usa-filter-chips') {
 }
 
 exports.defineFilterChips = defineFilterChips;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/filter-chips.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/filter-chips.cjs.map

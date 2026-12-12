@@ -104,4 +104,4 @@ function pressFeel(host, pick, opts = {}) {
 exports.PRESS_FEEL_SPRING = PRESS_FEEL_SPRING;
 exports.pressFeel = pressFeel;
 exports.pressFeelActive = pressFeelActive;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/press-feel-z4Rt9gFY.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/chunks/press-feel-z4Rt9gFY.cjs.map

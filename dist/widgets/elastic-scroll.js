@@ -126,4 +126,4 @@ function defineElasticScroll(tag = 'usa-elastic-scroll') {
 }
 
 export { defineElasticScroll };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/elastic-scroll.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/elastic-scroll.js.map

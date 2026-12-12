@@ -223,4 +223,4 @@ function defineCassetteTape(tag = 'usa-cassette-tape') {
 }
 
 export { defineCassetteTape };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/cassette-tape.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/cassette-tape.js.map

@@ -235,4 +235,4 @@ function defineGlassSweep(tag = 'usa-glass-sweep') {
 }
 
 export { defineGlassSweep };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/glass-sweep.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/glass-sweep.js.map
