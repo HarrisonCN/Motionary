@@ -50,7 +50,7 @@ const CASES: Case[] = [
   { name: 'usa-segmented', html: '<usa-segmented><button>Day</button><button>Week</button></usa-segmented>', part: (el) => el.querySelectorAll('.usa-seg-item')[1], keys: true },
   { name: 'usa-slider', html: '<usa-slider value="40"></usa-slider>', part: (el) => el.querySelector('.usa-slider-thumb')!, target: (el) => el, keys: false },
   { name: 'usa-number-stepper', html: '<usa-number-stepper label="Seats" value="2"></usa-number-stepper>', part: (el) => el.querySelectorAll('.usa-form-step-button')[1], keys: true },
-  { name: 'usa-select', html: `<usa-select label="Size" options='[{"value":"s","label":"Small"}]'></usa-select>`, part: (el) => el.querySelector('select')!, keys: true },
+  { name: 'usa-select', html: `<usa-select label="Size" options='[{"value":"s","label":"Small"}]'></usa-select>`, part: (el) => el.querySelector('select')!, keys: false },
   { name: 'usa-combobox', html: `<usa-combobox label="City" options='[{"value":"a","label":"Amsterdam"}]'></usa-combobox>`, part: (el) => el.querySelector('input[role="combobox"]')!, keys: false },
 ];
 

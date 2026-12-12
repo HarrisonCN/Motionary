@@ -70,13 +70,13 @@ test.describe('18.1 press feel: form controls', () => {
     await expectNoErrors(page);
   });
 
-  test('select: the trigger sinks on press', async ({ page }) => {
+  test('select: the native trigger sinks on pointer press; its keys stay native (no stuck state)', async ({ page }) => {
     await setup(page);
     await page.locator('#se select').focus();
     await page.keyboard.down('Enter');
-    expect(await pressesOn(page, '#se select')).toEqual(['1>0.96']);
     await page.keyboard.up('Enter');
-    await expect.poll(() => pressesOn(page, '#se select')).toEqual(['1>0.96', '0.96>1']);
+    expect(await pressesOn(page, '#se select')).toEqual([]);
+    expect(await page.locator('#se select').getAttribute('data-mo-press')).toBeNull();
   });
 
   test('data-mo-era="17": no press animation, values work as before', async ({ page }) => {
