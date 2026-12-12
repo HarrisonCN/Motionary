@@ -50,7 +50,7 @@ function defineSelect(tag = 'usa-select') {
                 }
             } title.textContent = this.str('label', 'Choose an option'); hint.textContent = this.str('hint'); input.setAttribute('aria-label', title.textContent); input.name = this.str('name'); input.required = this.flag('required'); input.disabled = this.flag('disabled'); input.value = this.str('value'); };
             // 18.1 press feel: the trigger sinks while pressed and settles on spring.alive (not on a 17 page)
-            pressFeel(this, () => (input.disabled ? null : input), { on: input });
+            pressFeel(this, () => (input.disabled ? null : input), { on: input, keys: [] });
             this._sync = sync;
             this.listen(input, 'change', () => { this.value = input.value; animate(input); this.emit('change', { value: this.value }); });
             formReset(this, () => this.reset());
