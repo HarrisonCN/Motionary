@@ -1,10 +1,10 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { d as dampedAt, p as pageAfter } from '../chunks/damped-kit-18-B4ETFWbu.js';
-import { h as frameOnce } from '../chunks/fling-kit-19-BgzHSLmT.js';
-import { v as css, i as indicatorAt } from '../chunks/snap-kit-20-BlqBMzrF.js';
+import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { d as dampedAt, p as pageAfter } from '../chunks/damped-kit-18-jwHraknw.js';
+import { h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
+import { v as css, i as indicatorAt } from '../chunks/snap-kit-20-vxw5YGla.js';
 
 function defineFlingTabs(tag = 'usa-fling-tabs') {
     const ctor = defineElement(tag, (Base) => class FlingTabs extends Base {
@@ -228,4 +228,4 @@ function defineFlingTabs(tag = 'usa-fling-tabs') {
 }
 
 export { defineFlingTabs };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/fling-tabs.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/fling-tabs.js.map

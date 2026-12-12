@@ -5,4 +5,4 @@ var widgets_bunnyState = require('../chunks/bunny-state-CJEFVPlI.cjs');
 
 
 exports.defineBunnyState = widgets_bunnyState.defineBunnyState;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/bunny-state.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/bunny-state.cjs.map

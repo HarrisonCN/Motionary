@@ -5,4 +5,4 @@ var widgets_heatmap = require('../chunks/heatmap-CgmZdlNt.cjs');
 
 
 exports.defineHeatmap = widgets_heatmap.defineHeatmap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/heatmap.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/heatmap.cjs.map

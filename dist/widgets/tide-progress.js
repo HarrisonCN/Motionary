@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { u as uid, h as hostSprings } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { u as uid, h as hostSprings } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { t as tideLevel, w as wavePath, s as slosh } from '../chunks/moments-kit-22-BVC1weQw.js';
 import { c as css } from '../chunks/moments-kit-22-BoDKeEkF.js';
 
@@ -184,4 +184,4 @@ function defineTideProgress(tag = 'usa-tide-progress') {
 }
 
 export { defineTideProgress };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/tide-progress.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/tide-progress.js.map

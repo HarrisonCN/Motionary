@@ -5,4 +5,4 @@ var widgets_glassDialog = require('../chunks/glass-dialog-Crq5H_IS.cjs');
 
 
 exports.defineGlassDialog = widgets_glassDialog.defineGlassDialog;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/glass-dialog.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/glass-dialog.cjs.map

@@ -54,4 +54,4 @@ function defineBounceButton(tag = 'usa-bounce-button') {
 }
 
 exports.defineBounceButton = defineBounceButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/bounce-button.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/bounce-button.cjs.map

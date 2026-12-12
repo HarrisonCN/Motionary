@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-C6FAuywr.cjs');
+var registry = require('../chunks/registry-D3VkyJCy.cjs');
 var runtime_gl = require('./gl.cjs');
 
 /**
@@ -227,4 +227,4 @@ exports.gltfToNode = gltfToNode;
 exports.loadGltf = loadGltf;
 exports.parseGlb = parseGlb;
 exports.readAccessor = readAccessor;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/runtime/format-gltf.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/runtime/format-gltf.cjs.map

@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { b as bound, m as make } from '../chunks/moments-D6R8lJM9.js';
-import { p as pressSpring, t as tap } from '../chunks/tactile-DJ1Lb1Uw.js';
+import { p as pressSpring, t as tap } from '../chunks/tactile-CC8qjDuM.js';
 import { c as css } from '../chunks/tactile-BkwFDbes.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -116,4 +116,4 @@ function defineTransferButton(tag = 'usa-transfer-button') {
 }
 
 export { defineTransferButton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/transfer-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/transfer-button.js.map

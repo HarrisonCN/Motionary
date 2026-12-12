@@ -88,4 +88,4 @@ function defineWarmMoment(tag = 'usa-warm-moment') {
 exports.WARM_MOMENTS = WARM_MOMENTS;
 exports.defineWarmMoment = defineWarmMoment;
 exports.warmName = warmName;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/warm-moment-jmGvS2Ip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/warm-moment-jmGvS2Ip.cjs.map

@@ -1,8 +1,8 @@
 import { f as defineElement, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { Q as css, z as parseBreathPattern, s as linkQuietBreath, j as guideAt } from '../chunks/quiet-kit-34-BWCx3Oa_.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { Q as css, z as parseBreathPattern, s as linkQuietBreath, j as guideAt } from '../chunks/quiet-kit-34-BuZSmuNw.js';
 
 const WORDS = { in: 'Breathe in', hold: 'Hold', out: 'Breathe out', rest: 'Rest', done: 'Done' };
 const PRESETS = [['box', 'Box 4·4·4·4'], ['478', '4·7·8'], ['calm', 'Calm 5.5']];
@@ -190,4 +190,4 @@ function defineBreathGuide(tag = 'usa-breath-guide') {
 }
 
 export { defineBreathGuide };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/breath-guide.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/breath-guide.js.map

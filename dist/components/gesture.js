@@ -1,5 +1,5 @@
 import { f as defineElement, d as clamp } from '../chunks/base-CyfWSCZg.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { g as gesture } from '../chunks/core-BzPZoyJL.js';
 export { p as pinchScale, s as swipeDirection } from '../chunks/core-BzPZoyJL.js';
 
@@ -203,4 +203,4 @@ function defineGestureComponents() {
 }
 
 export { defineGestureComponents, definePinchZoom, defineSwipeable, gesture };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/gesture.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/gesture.js.map

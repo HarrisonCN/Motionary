@@ -1,2 +1,2 @@
 export { a as defineMegaMenu } from '../chunks/nav-flyout-BVUj8ArK.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/mega-menu.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/mega-menu.js.map

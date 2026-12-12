@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { h as frameOnce } from '../chunks/fling-kit-19-BgzHSLmT.js';
+import { h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
 import { q as parseColorList, b as DITHER_SHAPES, t as parseRgb, g as bayerMatrix, n as gradientAt, i as ditherPick } from '../chunks/inspired-kit-21-ezAprugS.js';
 import { c as css } from '../chunks/inspired-kit-21-D298VFjy.js';
 
@@ -136,4 +136,4 @@ function defineDitherGradient(tag = 'usa-dither-gradient') {
 }
 
 export { defineDitherGradient };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/dither-gradient.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/dither-gradient.js.map

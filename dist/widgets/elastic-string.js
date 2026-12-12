@@ -1,7 +1,7 @@
 import { f as defineElement, r as raf, b as caf, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { v as css, s as stringFreq, l as pluckBend, o as stringPath, t as swingPath, q as stringSwing } from '../chunks/moments-kit-23-CmaAJsP0.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -163,4 +163,4 @@ function defineElasticString(tag = 'usa-elastic-string') {
 }
 
 export { defineElasticString };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/elastic-string.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/elastic-string.js.map

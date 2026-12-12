@@ -20,4 +20,4 @@ function defineMagneticField(tag = 'usa-magnetic-field') {
 }
 
 export { defineMagneticField };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/magnetic-field.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/magnetic-field.js.map

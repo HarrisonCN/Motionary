@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { Z as css, B as parseChannels, L as precisionGain, k as dbToGain, i as dbText, A as panText, c as audible, j as dbToFader, n as faderToDb, t as meterStep, I as peakStep } from '../chunks/shape-kit-28-DSp0RAFN.js';
 
@@ -460,4 +460,4 @@ function defineAudioMixer(tag = 'usa-audio-mixer') {
 }
 
 export { defineAudioMixer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/audio-mixer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/audio-mixer.js.map

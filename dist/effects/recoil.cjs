@@ -15,4 +15,4 @@ function registerRecoil() {
 exports.effect = effect;
 exports.register = registerRecoil;
 exports.registerRecoil = registerRecoil;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/recoil.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/recoil.cjs.map

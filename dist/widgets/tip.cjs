@@ -5,4 +5,4 @@ var widgets_tip = require('../chunks/tip-BC-haGI8.cjs');
 
 
 exports.defineTip = widgets_tip.defineTip;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/tip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/tip.cjs.map

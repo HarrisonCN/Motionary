@@ -6,7 +6,7 @@ var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var button = require('../chunks/button-kG77zm7m.cjs');
 var kit = require('../chunks/kit-C_3DI3OU.cjs');
 var headless = require('../chunks/headless-DnAUj626.cjs');
-var breath = require('../chunks/breath-D66tduR2.cjs');
+var breath = require('../chunks/breath-Bd2VkNFC.cjs');
 
 // GlassAccordion (glass-accordion.tsx) for plain DOM: a list of glass pills that each open into a
 // card (`pills`), or a block of glass tiles that part to let one open (`tiles`). The constants,
@@ -794,4 +794,4 @@ function defineGlassAccordion(tag = 'usa-glass-accordion') {
 }
 
 exports.defineGlassAccordion = defineGlassAccordion;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/glass-accordion.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/glass-accordion.cjs.map

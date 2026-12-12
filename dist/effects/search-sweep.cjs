@@ -15,4 +15,4 @@ function registerSearchSweep() {
 exports.effect = effect;
 exports.register = registerSearchSweep;
 exports.registerSearchSweep = registerSearchSweep;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/search-sweep.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/search-sweep.cjs.map

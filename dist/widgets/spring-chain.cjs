@@ -145,4 +145,4 @@ function defineSpringChain(tag = 'usa-spring-chain') {
 }
 
 exports.defineSpringChain = defineSpringChain;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-chain.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-chain.cjs.map

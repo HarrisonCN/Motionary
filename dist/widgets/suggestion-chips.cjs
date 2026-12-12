@@ -5,4 +5,4 @@ var widgets_suggestionChips = require('../chunks/suggestion-chips-D5wfY3x_.cjs')
 
 
 exports.defineSuggestionChips = widgets_suggestionChips.defineSuggestionChips;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/suggestion-chips.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/suggestion-chips.cjs.map

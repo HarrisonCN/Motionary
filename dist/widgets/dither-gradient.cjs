@@ -138,4 +138,4 @@ function defineDitherGradient(tag = 'usa-dither-gradient') {
 }
 
 exports.defineDitherGradient = defineDitherGradient;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/dither-gradient.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/dither-gradient.cjs.map

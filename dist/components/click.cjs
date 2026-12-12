@@ -4,6 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var fx = require('../chunks/fx-B0fppgSy.cjs');
 var era = require('../chunks/era-CnNTaRcw.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 var css$6 = "usa-click{position:relative;display:inline-block;overflow:hidden;isolation:isolate;border-radius:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}usa-click[block]{display:block}usa-click .usa-click-wave{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;transform:scale(0);background:radial-gradient(circle,var(--usa-wave) 0 55%,color-mix(in srgb,var(--usa-wave) 40%,transparent) 70%,transparent 72%)}";
 
@@ -831,6 +832,8 @@ function defineCheckbox(tag = 'usa-checkbox') {
                 if (!this.hasAttribute('tabindex'))
                     this.tabIndex = 0;
                 this.sync();
+                // 18.1 press feel: the box sinks while pressed (Space too) and settles on spring.alive (not on a 17 page)
+                pressFeel.pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-checkbox-box')), { keys: [' '] });
                 this.listen(this, 'click', () => this.toggle());
                 this.listen(this, 'keydown', (e) => {
                     if (e.key === ' ' && !e.repeat) {
@@ -858,7 +861,7 @@ function defineCheckbox(tag = 'usa-checkbox') {
                 this.sync();
                 const box = this.querySelector('.usa-checkbox-box');
                 if (box && !this.reduced)
-                    this.motion(box, [{ transform: 'scale(0.75)' }, { transform: 'scale(1)' }], spring.springEasing('bouncy'));
+                    this.motion(box, [{ transform: 'scale(0.75)' }, { transform: 'scale(1)' }], spring.springEasing(pressFeel.pressFeelActive(false) ? pressFeel.PRESS_FEEL_SPRING : 'bouncy'));
                 this.dispatchEvent(new Event('change', { bubbles: true }));
                 this.emit('change', { checked: next });
             }
@@ -904,4 +907,4 @@ exports.defineHold = defineHold;
 exports.defineIconMorph = defineIconMorph;
 exports.defineLike = defineLike;
 exports.morphPath = morphPath;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/click.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/click.cjs.map

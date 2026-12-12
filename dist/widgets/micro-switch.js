@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { h as hostSprings, o as overdrag, t as tick, s as stretch, p as px } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { h as hostSprings, o as overdrag, t as tick, s as stretch, p as px } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css } from '../chunks/micro-kit-16-BqF1L40_.js';
 
 const TRAVEL = { sm: 16, md: 20, lg: 26 };
@@ -158,4 +158,4 @@ function defineMicroSwitch(tag = 'usa-micro-switch') {
 }
 
 export { defineMicroSwitch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/micro-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/micro-switch.js.map

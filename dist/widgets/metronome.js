@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { I as css, H as weightAt, e as bpmAt, E as tempoName, d as beatMs, w as pendulumAngle, c as beatIn } from '../chunks/gadget-kit-26-aiZwKISY.js';
 
 let audio = null;
@@ -255,4 +255,4 @@ function defineMetronome(tag = 'usa-metronome') {
 }
 
 export { defineMetronome };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/metronome.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/metronome.js.map

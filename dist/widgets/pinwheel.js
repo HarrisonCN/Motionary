@@ -1,8 +1,8 @@
 import { f as defineElement, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { Q as css, R as qSvg, s as linkQuietBreath, G as rpmOf, a as angleFrom, i as flickSpeed, K as spinDecay } from '../chunks/quiet-kit-34-BWCx3Oa_.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { Q as css, R as qSvg, s as linkQuietBreath, G as rpmOf, a as angleFrom, i as flickSpeed, K as spinDecay } from '../chunks/quiet-kit-34-BuZSmuNw.js';
 
 const COLOURS = ['#ff6b5b', '#ffc93c', '#4cb8ff', '#6ad48a', '#c18bff', '#ff8fc1', '#ffa45b', '#5de0c8'];
 function definePinwheel(tag = 'usa-pinwheel') {
@@ -242,4 +242,4 @@ function definePinwheel(tag = 'usa-pinwheel') {
 }
 
 export { definePinwheel };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/pinwheel.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/pinwheel.js.map

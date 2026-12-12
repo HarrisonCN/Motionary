@@ -1,6 +1,7 @@
 import { defineElement, clamp, type UsaElement } from '../base';
 import { createSpring, type SpringValue } from '../physics/spring';
 import { adoptVariants } from './variants';
+import { pressFeel } from '../physics/press-feel';
 import css from './slider.css?raw';
 
 /**
@@ -93,6 +94,8 @@ export function defineSlider(tag = 'usa-slider'): CustomElementConstructor | und
             const r = this.getBoundingClientRect();
             return min + clamp((e.clientX - r.left) / (r.width || 1), 0, 1) * (max - min);
           };
+          // 18.1 press feel: the thumb sinks while it is held and settles on spring.alive (not on a 17 page)
+          pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-slider-thumb')), { keys: [] });
           this.listen(this, 'pointerdown', (e: PointerEvent) => {
             if (this.flag('disabled')) return;
             this._id = e.pointerId;

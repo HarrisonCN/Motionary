@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { d as dampedAt } from '../chunks/damped-kit-18-B4ETFWbu.js';
+import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { d as dampedAt } from '../chunks/damped-kit-18-jwHraknw.js';
 import { c as css } from '../chunks/fling-kit-19-CkngnRmX.js';
 
 function defineSpringPeek(tag = 'usa-spring-peek') {
@@ -248,4 +248,4 @@ function defineSpringPeek(tag = 'usa-spring-peek') {
 }
 
 export { defineSpringPeek };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-peek.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-peek.js.map

@@ -488,4 +488,4 @@ exports.registerScrollPreset = registerScrollPreset;
 exports.rippleOrder = rippleOrder;
 exports.scrollPreset = scrollPreset;
 exports.staggerFrames = staggerFrames;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/scroll-presets.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/scroll-presets.cjs.map

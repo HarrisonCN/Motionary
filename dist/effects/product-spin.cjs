@@ -15,4 +15,4 @@ function registerProductSpin() {
 exports.effect = effect;
 exports.register = registerProductSpin;
 exports.registerProductSpin = registerProductSpin;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/product-spin.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/product-spin.cjs.map

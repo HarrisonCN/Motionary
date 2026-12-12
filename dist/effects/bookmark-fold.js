@@ -11,4 +11,4 @@ function registerBookmarkFold() {
 }
 
 export { effect, registerBookmarkFold as register, registerBookmarkFold };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/bookmark-fold.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/bookmark-fold.js.map

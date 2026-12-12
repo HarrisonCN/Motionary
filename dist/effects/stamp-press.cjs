@@ -15,4 +15,4 @@ function registerStampPress() {
 exports.effect = effect;
 exports.register = registerStampPress;
 exports.registerStampPress = registerStampPress;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/stamp-press.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/stamp-press.cjs.map

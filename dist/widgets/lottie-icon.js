@@ -1,2 +1,2 @@
 export { d as defineLottieIcon } from '../chunks/lottie-icon-CrAKOX1G.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/lottie-icon.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/lottie-icon.js.map

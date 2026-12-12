@@ -1,8 +1,8 @@
 import { f as defineElement, I as queryAttr } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { h as frameOnce } from '../chunks/fling-kit-19-BgzHSLmT.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
 import { l as fillLabel, C as slideFocus, j as dotGrow, p as nearestIndex } from '../chunks/inspired-kit-21-ezAprugS.js';
 import { c as css } from '../chunks/inspired-kit-21-D298VFjy.js';
 
@@ -154,4 +154,4 @@ function defineStretchDots(tag = 'usa-stretch-dots') {
 }
 
 export { defineStretchDots };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/stretch-dots.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/stretch-dots.js.map

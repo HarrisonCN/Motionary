@@ -1,2 +1,2 @@
 export { d as defineScrollZoom } from '../chunks/scroll-zoom-CvF3K_uc.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/scroll-zoom.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/scroll-zoom.js.map

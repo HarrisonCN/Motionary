@@ -15,4 +15,4 @@ function registerAddItem() {
 exports.effect = effect;
 exports.register = registerAddItem;
 exports.registerAddItem = registerAddItem;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/add-item.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/add-item.cjs.map

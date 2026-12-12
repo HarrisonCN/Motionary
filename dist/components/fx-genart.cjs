@@ -133,4 +133,4 @@ exports.PALETTES = PALETTES;
 exports.meshGradient = meshGradient;
 exports.registerGenArtPack = registerGenArtPack;
 exports.seededRandom = seededRandom;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/fx-genart.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/fx-genart.cjs.map

@@ -15,4 +15,4 @@ function registerVineGrow() {
 exports.effect = effect;
 exports.register = registerVineGrow;
 exports.registerVineGrow = registerVineGrow;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/vine-grow.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/vine-grow.cjs.map

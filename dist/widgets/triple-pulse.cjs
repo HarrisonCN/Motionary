@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-Cy-f5Y5k.cjs');
+var loaders = require('../chunks/loaders-DbBd72zH.cjs');
 
 function defineTriplePulse(tag = 'usa-triple-pulse') {
     const ctor = base.defineElement(tag, Base => class TriplePulse extends Base {
@@ -20,4 +20,4 @@ function defineTriplePulse(tag = 'usa-triple-pulse') {
 }
 
 exports.defineTriplePulse = defineTriplePulse;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/triple-pulse.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/triple-pulse.cjs.map

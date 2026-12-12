@@ -387,4 +387,4 @@ exports.wheelDrag = wheelDrag;
 exports.wheelStep = wheelStep;
 exports.zipperGap = zipperGap;
 exports.zipperSettle = zipperSettle;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/chunks/bench-kit-31-DAB5m6G6.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/chunks/bench-kit-31-DAB5m6G6.cjs.map

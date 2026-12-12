@@ -93,4 +93,4 @@ function defineSlopeChart(tag = 'usa-slope-chart') {
 }
 
 export { defineSlopeChart };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/slope-chart.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/slope-chart.js.map

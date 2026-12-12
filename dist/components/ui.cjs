@@ -4,6 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var variants = require('../chunks/variants-WrlhzuSf.cjs');
 var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {
@@ -709,6 +710,8 @@ function defineSlider(tag = 'usa-slider') {
                     const r = this.getBoundingClientRect();
                     return min + base.clamp((e.clientX - r.left) / (r.width || 1), 0, 1) * (max - min);
                 };
+                // 18.1 press feel: the thumb sinks while it is held and settles on spring.alive (not on a 17 page)
+                pressFeel.pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-slider-thumb')), { keys: [] });
                 this.listen(this, 'pointerdown', (e) => {
                     if (this.flag('disabled'))
                         return;
@@ -944,4 +947,4 @@ exports.definePullRefresh = definePullRefresh;
 exports.defineSlider = defineSlider;
 exports.defineTabs = defineTabs;
 exports.defineUiComponents = defineUiComponents;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/ui.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/ui.cjs.map

@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-B0KDPinM.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-B7R-qByJ.cjs');
 
 const COLOURS = ['#ff8a3c', '#ffd23c', '#4cc3ff', '#ff5d8f', '#9be15d', '#c49bff', '#ff6f4c', '#5de0c8', '#ffb3d1', '#f2f2f2'];
 function defineAquarium(tag = 'usa-aquarium') {
@@ -211,4 +211,4 @@ function defineAquarium(tag = 'usa-aquarium') {
 }
 
 exports.defineAquarium = defineAquarium;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/aquarium.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/aquarium.cjs.map

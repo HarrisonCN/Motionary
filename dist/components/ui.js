@@ -1,8 +1,9 @@
 import { f as defineElement, d as clamp, G as FOCUSABLE, I as queryAttr, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
-import { d as springEasing, c as createSpring, p as projectInertia, s as snapTo, a as rubberBand } from '../chunks/spring-COip3Tcg.js';
+import { s as springEasing, c as createSpring, p as projectInertia, b as snapTo, a as rubberBand } from '../chunks/spring-CwUQoz86.js';
 import { a as adoptVariants } from '../chunks/variants-Dftjr4Oh.js';
 export { V as VARIANTS, s as setVariant } from '../chunks/variants-Dftjr4Oh.js';
 import { v as viewportHeight, f as followPanel } from '../chunks/viewport-CcxjOhV6.js';
+import { p as pressFeel } from '../chunks/press-feel-BtP9wjjr.js';
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {
@@ -708,6 +709,8 @@ function defineSlider(tag = 'usa-slider') {
                     const r = this.getBoundingClientRect();
                     return min + clamp((e.clientX - r.left) / (r.width || 1), 0, 1) * (max - min);
                 };
+                // 18.1 press feel: the thumb sinks while it is held and settles on spring.alive (not on a 17 page)
+                pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-slider-thumb')), { keys: [] });
                 this.listen(this, 'pointerdown', (e) => {
                     if (this.flag('disabled'))
                         return;
@@ -930,4 +933,4 @@ function defineUiComponents() {
 }
 
 export { adoptVariants, defineAvatarStack, defineBadge, defineBottomSheet, defineDrawer, defineFab, defineNavbar, definePopover, definePullRefresh, defineSlider, defineTabs, defineUiComponents };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/ui.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/ui.js.map

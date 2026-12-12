@@ -5,4 +5,4 @@ var widgets_horizontalScroll = require('../chunks/horizontal-scroll-Ry6yJ8cj.cjs
 
 
 exports.defineHorizontalScroll = widgets_horizontalScroll.defineHorizontalScroll;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/horizontal-scroll.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/horizontal-scroll.cjs.map

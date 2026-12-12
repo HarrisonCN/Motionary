@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { w as css, t as stampSpot, q as stampPress, u as stampTilt } from '../chunks/desk-kit-25-DSxl0c8P.js';
 
 function defineRubberStamp(tag = 'usa-rubber-stamp') {
@@ -129,4 +129,4 @@ function defineRubberStamp(tag = 'usa-rubber-stamp') {
 }
 
 export { defineRubberStamp };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/rubber-stamp.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/rubber-stamp.js.map

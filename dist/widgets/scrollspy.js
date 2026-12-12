@@ -147,4 +147,4 @@ function defineScrollspy(tag = 'usa-scrollspy') {
 }
 
 export { defineScrollspy };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/scrollspy.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/scrollspy.js.map

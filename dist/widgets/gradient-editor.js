@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { Z as css, H as parseStops, U as stopsText, D as parseHex, G as GRADIENT_KINDS, T as TEAR_DISTANCE, M as rubberBand, W as toHex, Q as sortStops, q as gradientCss, l as luminance, d as colorAt } from '../chunks/shape-kit-28-DSp0RAFN.js';
 
@@ -466,4 +466,4 @@ function defineGradientEditor(tag = 'usa-gradient-editor') {
 }
 
 export { defineGradientEditor };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/gradient-editor.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/gradient-editor.js.map

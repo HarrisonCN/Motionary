@@ -15,4 +15,4 @@ function registerGooglyEyes() {
 exports.effect = effect;
 exports.register = registerGooglyEyes;
 exports.registerGooglyEyes = registerGooglyEyes;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/googly-eyes.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/googly-eyes.cjs.map

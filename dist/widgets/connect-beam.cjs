@@ -5,4 +5,4 @@ var widgets_connectBeam = require('../chunks/connect-beam-CVaOuWVY.cjs');
 
 
 exports.defineConnectBeam = widgets_connectBeam.defineConnectBeam;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/connect-beam.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/connect-beam.cjs.map

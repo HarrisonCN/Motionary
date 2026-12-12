@@ -6,13 +6,13 @@
 
 Decimal steps, native numeric input, bounded buttons and form reset.
 
-- **Category:** ui · **since** 17.7
+- **Category:** ui · **since** 17.7 · **changed in** 18.1
 - **Import:** `import { defineNumberStepper } from 'motionary/components/widgets'` then `defineNumberStepper();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `label`, `hint`, `value`, `min`, `max`, `step`, `name`, `disabled`, `required`
 - **Events:** `usa:input`, `usa:change`
 - **Slots:** —
-- **Methods:** `stepUp()`, `stepDown()`, `reset()`, `changed()`, `mount()`, `formReset()`
+- **Methods:** `stepUp()`, `stepDown()`, `reset()`, `changed()`, `mount()`, `pressFeel()`, `formReset()`
 - **Source:** [src/components/widgets/number-stepper.ts](../../src/components/widgets/number-stepper.ts)
 
 ## Minimal example

@@ -26,4 +26,4 @@ function defineRideStatus(tag = 'usa-ride-status') {
 }
 
 exports.defineRideStatus = defineRideStatus;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/ride-status.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/ride-status.cjs.map

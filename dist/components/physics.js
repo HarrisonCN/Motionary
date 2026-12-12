@@ -1,7 +1,7 @@
 import { f as defineElement, d as clamp } from '../chunks/base-CyfWSCZg.js';
-import { d as springEasing, c as createSpring, s as snapTo, a as rubberBand, p as projectInertia } from '../chunks/spring-COip3Tcg.js';
-export { S as SPRING_PRESETS, l as linearEasing, r as resolveSpring, b as spring, e as springSamples, f as stepSpring, g as supportsLinearEasing } from '../chunks/spring-COip3Tcg.js';
-export { M as MICRO_FEELS, a as MICRO_SPRINGS, c as createSpringGroup, m as microEasing, b as microSpring, s as settleTime, d as springFeel, e as springFromFeel, f as springSolution } from '../chunks/spring-solver-wgpAIqjf.js';
+import { s as springEasing, c as createSpring, b as snapTo, a as rubberBand, p as projectInertia } from '../chunks/spring-CwUQoz86.js';
+export { S as SPRING_PRESETS, l as linearEasing, r as resolveSpring, d as spring, e as springSamples, f as stepSpring, g as supportsLinearEasing } from '../chunks/spring-CwUQoz86.js';
+export { M as MICRO_FEELS, a as MICRO_SPRINGS, c as createSpringGroup, m as microEasing, b as microSpring, s as settleTime, d as springFeel, e as springFromFeel, f as springSolution } from '../chunks/spring-solver-C8OqRWAM.js';
 
 var css$2 = "usa-spring{display:inline-block;transform-origin:50% 70%}usa-spring[block]{display:block}usa-spring[effect=\"drop\"]{transform-origin:50% 100%}usa-spring[data-state=\"hidden\"]{opacity:0}usa-spring[trigger=\"click\"],usa-spring[trigger=\"hover\"]{cursor:pointer;-webkit-tap-highlight-color:transparent}";
 
@@ -431,4 +431,4 @@ function definePhysicsComponents() {
 }
 
 export { SPRING_EFFECTS, createSpring, defineDraggable, defineOverscroll, definePhysicsComponents, defineSpring, projectInertia, rubberBand, snapTo, springEasing, springEffectKeyframes };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/physics.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/physics.js.map

@@ -11,4 +11,4 @@ function registerBuzz() {
 }
 
 export { effect, registerBuzz as register, registerBuzz };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/effects/buzz.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/effects/buzz.js.map

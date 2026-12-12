@@ -1,13 +1,13 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
-import { c as createSpring } from '../chunks/spring-COip3Tcg.js';
+import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
+import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
-import { r as runtimeModule } from '../chunks/runtime-link-B1Pj_Fqj.js';
+import { r as runtimeModule } from '../chunks/runtime-link-C66BjJXT.js';
 import { x as materialOf, M as MATERIALS, y as mixMaterial, n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
-import { h as hasModule } from '../chunks/registry-CTkvscWM.js';
+import { h as hasModule } from '../chunks/registry-f3Fxbavh.js';
 
 const MODELS = ['vessel', 'puck', 'knob'];
 const deg = (r) => Math.round(((((r * 180) / Math.PI) % 360) + 360) % 360);
@@ -499,4 +499,4 @@ function defineProductStage(tag = 'usa-product-stage') {
 }
 
 export { defineProductStage };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/product-stage.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/product-stage.js.map

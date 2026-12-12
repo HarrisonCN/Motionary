@@ -20,4 +20,4 @@ function defineLiquidMetal(tag = 'usa-liquid-metal') {
 }
 
 export { defineLiquidMetal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/liquid-metal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/liquid-metal.js.map

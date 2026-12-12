@@ -995,4 +995,4 @@ exports.snapLines = snapLines;
 exports.snapRect = snapRect;
 exports.snapToGrid = snapToGrid;
 exports.snapValue = snapValue;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/components/studio-canvas.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/components/studio-canvas.cjs.map

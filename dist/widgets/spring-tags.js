@@ -1,8 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { f as feedback } from '../chunks/micro-Cyx7zFOA.js';
-import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-CRhlGtE0.js';
+import { f as feedback } from '../chunks/micro-B2VFp7Mg.js';
+import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { p as parseTags, a as addTags } from '../chunks/spring-kit-17-BW5430Q3.js';
 import { c as css } from '../chunks/spring-kit-17-BV1FI4zu.js';
 
@@ -249,4 +249,4 @@ function defineSpringTags(tag = 'usa-spring-tags') {
 }
 
 export { defineSpringTags };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.0.0/dist/widgets/spring-tags.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-tags.js.map
