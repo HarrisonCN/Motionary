@@ -132,4 +132,4 @@ function defineFortuneCookie(tag = 'usa-fortune-cookie') {
 }
 
 export { defineFortuneCookie };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/fortune-cookie.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/fortune-cookie.js.map

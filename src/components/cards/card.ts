@@ -1,5 +1,6 @@
 import { defineElement, raf, caf, clamp, EASE_OUT, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
+import { pressFeel } from '../physics/press-feel';
 import css from './card.css?raw';
 
 export const CARD_EFFECTS = ['flip', 'holo', 'glass', 'border-glow', 'conic-border', 'lift', 'spotlight', 'sheen', 'parallax-layers', 'expand'] as const;
@@ -111,6 +112,8 @@ export function defineCard(tag = 'usa-card'): CustomElementConstructor | undefin
               }
             });
           }
+          // 18.2 press feel: a card that acts on a press (click-flip, expand) sinks while held and settles on spring.alive
+          pressFeel(this, (e) => (interactive(e.target, this) || this.expanded || this._busy || !(this.has('expand') || (this.has('flip') && this.str('trigger', 'hover') === 'click')) ? null : this), { sink: 0.985, keys: [] });
           if (!this.effects.some((e) => TRACKING.has(e)) || this.reduced) return;
           let rect: DOMRect | null = null;
           let px = 0.5;

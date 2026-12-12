@@ -120,4 +120,4 @@ function defineTicketDispenser(tag = 'usa-ticket-dispenser') {
 }
 
 export { defineTicketDispenser };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/ticket-dispenser.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/ticket-dispenser.js.map

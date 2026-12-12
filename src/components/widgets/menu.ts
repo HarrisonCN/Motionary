@@ -1,5 +1,6 @@
 import { defineElement, type UsaElement } from '../base';
 import { ownChildren, part, nextId } from './shared';
+import { pressFeel } from '../physics/press-feel';
 import css from './menu.css?raw';
 
 /**
@@ -63,6 +64,8 @@ export function defineMenu(tag = 'usa-menu'): CustomElementConstructor | undefin
             it.setAttribute('role', 'menuitem');
             it.tabIndex = -1;
             if (it.localName === 'button' && !it.hasAttribute('type')) it.setAttribute('type', 'button');
+            // 18.2 press feel: an item sinks while held and settles on spring.alive (not on a 17 page)
+            pressFeel(this, () => (it.hasAttribute('disabled') || it.getAttribute('aria-disabled') === 'true' ? null : it), { on: it, sink: 0.97 });
             this.listen(it, 'click', () => {
               this.emit('select', { index: i, value: it.dataset.value || (it.textContent || '').trim(), item: it });
               this.close(true);

@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-DbBd72zH.cjs');
+var loaders = require('../chunks/loaders-BCKIShbC.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 /** The figure-eight drawing: a faint track and a moving dash on the same path. */
@@ -36,4 +36,4 @@ function defineInfinityLoop(tag = 'usa-infinity-loop') {
 }
 
 exports.defineInfinityLoop = defineInfinityLoop;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/infinity-loop.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/infinity-loop.cjs.map

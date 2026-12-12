@@ -6,7 +6,7 @@
 
 Toggle chips that filter a list by data-tags; leaving items fade and the rest close the gaps.
 
-- **Category:** layout · **since** 17.10
+- **Category:** layout · **since** 17.10 · **changed in** 18.2
 - **Import:** `import { defineFilterChips } from 'motionary/components/widgets'` then `defineFilterChips();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `options`, `value`, `target`, `multiple`, `match`, `label`, `all-label`

@@ -163,4 +163,4 @@ function defineSpringAccordion(tag = 'usa-spring-accordion') {
 }
 
 export { defineSpringAccordion };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/spring-accordion.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/spring-accordion.js.map

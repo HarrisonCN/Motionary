@@ -158,4 +158,4 @@ function defineMicroSwitch(tag = 'usa-micro-switch') {
 }
 
 export { defineMicroSwitch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/micro-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/micro-switch.js.map

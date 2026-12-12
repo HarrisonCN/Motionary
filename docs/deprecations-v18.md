@@ -102,7 +102,7 @@ Pressable components (buttons, switches, cards with press feedback) sink a littl
 same. Pin `data-mo-era="17"` to keep the 17 press. In 18.0 `<usa-button>` (with `deform` squash, dent or gooey) sinks
 by 1.5 % for 70 ms after the release and then settles on `spring.alive`. In 18.1 the form controls follow (switch,
 checkbox, segmented, slider thumb, number stepper, select and combobox): the part sinks to 96 % over 70 ms while held and
-settles on `spring.alive` after the release; a cancelled pointer eases back without landing. Other families follow in 18.x.
+settles on `spring.alive` after the release; a cancelled pointer eases back without landing. In 18.2 cards, navigation and menus follow (tabs, filter chips, expand-cards panel heads, menu items, the FAB and its actions, navbar links and buttons, and cards that flip on click or expand): 96 to 98.5 % depending on the size of the part, never for a button inside a card, which keeps its own press. Other families follow in 18.x.
 
 <a id="one-breathes"></a>
 ## `one-breathes` — one thing breathes at a time

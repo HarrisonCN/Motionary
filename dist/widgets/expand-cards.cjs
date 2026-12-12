@@ -5,6 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
 var dataMedia = require('../chunks/data-media-TA_akxp7.cjs');
+var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 
 function defineExpandCards(tag = 'usa-expand-cards') {
     const ctor = base.defineElement(tag, Base => class ExpandCards extends Base {
@@ -68,6 +69,8 @@ function defineExpandCards(tag = 'usa-expand-cards') {
             const hover = this.str('trigger') !== 'click';
             panels.forEach(({ p, head }, i) => {
                 this.listen(head, 'click', () => pick(i));
+                // 18.2 press feel: the panel head sinks while held (not on a 17 page)
+                pressFeel.pressFeel(this, () => head, { on: head, sink: 0.98 });
                 if (hover)
                     this.listen(p, 'pointerenter', (e) => { if (e.pointerType === 'mouse')
                         pick(i); });
@@ -95,4 +98,4 @@ function defineExpandCards(tag = 'usa-expand-cards') {
 }
 
 exports.defineExpandCards = defineExpandCards;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/expand-cards.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/expand-cards.cjs.map

@@ -6,7 +6,7 @@
 
 Accessible tabs whose indicator slides between tabs with a spring; panels slide in from the direction you moved. Line or pill indicator.
 
-- **Category:** ui · **since** 2.6 · **changed in** 6.7
+- **Category:** ui · **since** 2.6 · **changed in** 6.7, 18.2
 - **Import:** `import { defineTabs } from 'motionary/components/ui'` then `defineTabs();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>`
 - **Attributes:** `indicator`

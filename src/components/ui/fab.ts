@@ -2,6 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
 import { adoptVariants } from './variants';
 import css from './fab.css?raw';
+import { pressFeel } from '../physics/press-feel';
 
 /**
  * `<usa-fab>` — floating action button with a speed dial. The first element
@@ -67,6 +68,9 @@ export function defineFab(tag = 'usa-fab'): CustomElementConstructor | undefined
           actions.forEach((a) => a.classList.add('usa-fab-action'));
           this.apply(false);
           this.listen(main, 'click', () => this.toggle());
+          // 18.2 press feel: the main button and the actions sink while held and settle on spring.alive (not on a 17 page)
+          pressFeel(this, () => main, { on: main });
+          actions.forEach((a) => pressFeel(this, () => (this.open ? a : null), { on: a }));
           this.listen(document, 'keydown', (e: KeyboardEvent) => {
             if (e.key === 'Escape' && this.open) {
               this.toggle(false);

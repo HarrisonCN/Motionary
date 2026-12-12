@@ -1,2 +1,2 @@
-export { d as defineMenu } from '../chunks/menu-B0K5dje3.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.1.0/dist/widgets/menu.js.map
+export { d as defineMenu } from '../chunks/menu-Cl_5tsHo.js';
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/menu.js.map
