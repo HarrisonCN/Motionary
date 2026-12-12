@@ -3,6 +3,7 @@ import { springEasing } from '../physics/spring';
 import { adoptVariants } from './variants';
 import { nextId } from './position';
 import css from './tabs.css?raw';
+import { pressFeel } from '../physics/press-feel';
 
 /**
  * `<usa-tabs>` — accessible tabs with a sliding (spring) indicator.
@@ -71,6 +72,8 @@ export function defineTabs(tag = 'usa-tabs'): CustomElementConstructor | undefin
               if (!p.hasAttribute('tabindex')) p.tabIndex = 0;
             }
             this.listen(t, 'click', () => this.select(i));
+            // 18.2 press feel: each tab sinks while held and settles on spring.alive (not on a 17 page)
+            pressFeel(this, () => t, { on: t, sink: 0.97 });
           });
           this.listen(list, 'keydown', (e: KeyboardEvent) => {
             const n = tabs.length;

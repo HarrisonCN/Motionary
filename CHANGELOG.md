@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.2.0] - 2026-12-12 — Press feel II: cards, navigation and menus
+
+Release: builds on 18.1.0 (#252). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps everything still.
+
+### Added
+- 18.2 press feel (rule 4 of Life & breath) for the next family, using the shared `pressFeel()` helper from 18.1: `<usa-tabs>` (the pressed tab, 97 %), `<usa-filter-chips>` (the chip, 96 %), `<usa-expand-cards>` (the panel head, 98 %), `<usa-menu>` (the item, 97 %; not a disabled one), `<usa-fab>` (the main button and, while open, the actions, 96 %), `<usa-navbar>` (links and buttons inside the bar, 97 %) and `<usa-card>` (only cards that act on a press: `effect="expand"`, or `flip` with `trigger="click"`; 98.5 %; a button or link inside the card keeps its own press). Each part sinks over 70 ms while held and settles on `spring.alive` after the release; dragging the pointer out of the part eases it back without landing. Pointer only: the keyboard paths of these components are unchanged. There is no icon-button component in the library, so none is touched.
+
+### Tests
+- `test/press-feel-18-2.test.ts` (36 tests): per component the pointer sink and spring.alive settle, drag-out without landing, reduced motion and a `data-mo-era="17"` regression; plus hover-only cards, buttons inside cards, FAB actions while closed and tabs selecting the same in both eras. Fail-before: 17 of 36 failed on 18.1.0.
+
+### Size
+- Budget references unchanged (`size-budget.json`; the size policy reports, it does not cap). Measured sizes are in the PR and the CI size report.
+
 ## [18.1.0] - 2026-12-12 — Press feel I: form controls
 
 Release: builds on 18.0.0 (#251). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps the controls still.

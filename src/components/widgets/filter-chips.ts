@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { make } from './moments';
 import { flip, list, measure } from './kit';
 import css from './data-media.css?raw';
+import { pressFeel } from '../physics/press-feel';
 
 /**
  * A row of filter chips that rearranges a collection. Each chip is a toggle button (`aria-pressed`); "All" clears the
@@ -46,6 +47,8 @@ export function defineFilterChips(tag = 'usa-filter-chips'): CustomElementConstr
         b.dataset.value = value;
         b.append(make('span', 'usa-fchip-check'), make('span', 'usa-fchip-text', text));
         row.append(b);
+        // 18.2 press feel: a chip sinks while held and settles on spring.alive (not on a 17 page)
+        pressFeel(this, () => b, { on: b, sink: 0.96 });
         return b;
       };
       const all = chip(this.str('all-label', 'All'), '');

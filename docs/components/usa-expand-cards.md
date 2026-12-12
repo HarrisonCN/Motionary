@@ -6,7 +6,7 @@
 
 A row of panels where the chosen one widens and shows its text; stacks on narrow screens.
 
-- **Category:** cards · **since** 17.10
+- **Category:** cards · **since** 17.10 · **changed in** 18.2
 - **Import:** `import { defineExpandCards } from 'motionary/components/widgets'` then `defineExpandCards();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `index`, `trigger`, `stack`, `label`

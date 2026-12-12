@@ -1,5 +1,6 @@
 import { defineElement, raf, caf, type UsaElement, queryAttr } from '../base';
 import { adoptVariants } from './variants';
+import { pressFeel } from '../physics/press-feel';
 import css from './navbar.css?raw';
 
 /**
@@ -52,6 +53,8 @@ export function defineNavbar(tag = 'usa-navbar'): CustomElementConstructor | und
           };
           this.listen(scroller, 'scroll', on, { passive: true });
           this.listen(this, 'focusin', () => this.show());
+          // 18.2 press feel: the links and buttons in the bar sink while held and settle on spring.alive (not on a 17 page)
+          pressFeel(this, (e) => ((e.target as Element | null)?.closest?.('a[href], button:not([disabled])') ?? null), { sink: 0.97, keys: [] });
           update();
         }
 

@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { make, uniqueId } from './moments';
 import { ownChildren, safeImageUrl } from './kit';
 import css from './data-media.css?raw';
+import { pressFeel } from '../physics/press-feel';
 
 /**
  * A row of narrow panels where one is open wide: hovering, focusing or clicking another panel makes it grow while the
@@ -71,6 +72,8 @@ export function defineExpandCards(tag = 'usa-expand-cards'): CustomElementConstr
       const hover = this.str('trigger') !== 'click';
       panels.forEach(({ p, head }, i) => {
         this.listen(head, 'click', () => pick(i));
+        // 18.2 press feel: the panel head sinks while held (not on a 17 page)
+        pressFeel(this, () => head, { on: head, sink: 0.98 });
         if (hover) this.listen(p, 'pointerenter', (e: PointerEvent) => { if (e.pointerType === 'mouse') pick(i); });
       });
       this.listen(root, 'keydown', (e: KeyboardEvent) => {

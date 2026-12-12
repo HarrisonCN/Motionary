@@ -6,7 +6,7 @@
 
 6.3: the list scales (or folds / slides) out of its button and the items cascade in. Full menu keyboard support — arrows, Home / End, Esc, Tab — and outside clicks close it.
 
-- **Category:** ui · **since** 6.3
+- **Category:** ui · **since** 6.3 · **changed in** 18.2
 - **Import:** `import { defineMenu } from 'motionary/components/widgets'` then `defineMenu();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `placement`, `effect`
