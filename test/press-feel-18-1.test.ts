@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { installComponentMocks, anims, mount, tick } from './components-setup';
 import { springEasing } from '../src/components/physics/spring';
 import { MOTION_TOKENS_18 } from '../src/components/tokens';
-import { PRESS_FEEL_SINK, PRESS_FEEL_SINK_MS, PRESS_FEEL_SPRING, PRESS_FEEL_ATTR, pressFeelActive } from '../src/components/core/press-feel';
+import { PRESS_FEEL_SINK, PRESS_FEEL_SINK_MS, PRESS_FEEL_SPRING, PRESS_FEEL_ATTR, pressFeelActive } from '../src/components/physics/press-feel';
 import { defineSwitch } from '../src/components/widgets/switch';
 import { defineSegmented } from '../src/components/widgets/segmented';
 import { defineNumberStepper } from '../src/components/widgets/number-stepper';

@@ -1,6 +1,6 @@
 import { defineElement, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
-import { pressFeel, pressFeelActive, PRESS_FEEL_SPRING } from '../core/press-feel';
+import { pressFeel, pressFeelActive, PRESS_FEEL_SPRING } from '../physics/press-feel';
 import css from './checkbox.css?raw';
 
 /**

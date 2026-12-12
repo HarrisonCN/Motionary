@@ -6,7 +6,7 @@
 
 Form-associated checkbox: the box springs and the check draws itself; indeterminate state, circle shape.
 
-- **Category:** click · **since** 2.5
+- **Category:** click · **since** 2.5 · **changed in** 18.1
 - **Import:** `import { defineCheckbox } from 'motionary/components/click'` then `defineCheckbox();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>`
 - **Attributes:** `checked`, `indeterminate`, `disabled`, `label`, `value`

@@ -13,8 +13,8 @@
  * - `data-mo-era="17"` keeps the 17 behaviour (nothing is added) and `prefers-reduced-motion: reduce` keeps it still.
  * - `data-mo-press` sits on the part while it is held, for styling.
  */
-import { motionEra } from './era';
-import { springEasing } from '../physics/spring';
+import { motionEra } from '../core/era';
+import { springEasing } from './spring';
 
 /** `spring.alive` (stiffness 140, damping 18, mass 1: about 3 % overshoot), the same values as `MOTION_TOKENS_18`. */
 export const PRESS_FEEL_SPRING = { stiffness: 140, damping: 18, mass: 1 } as const;

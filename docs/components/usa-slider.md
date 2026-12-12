@@ -6,7 +6,7 @@
 
 A form-associated range slider: spring-following thumb, value bubble, full keyboard support (arrows, Page Up/Down, Home/End).
 
-- **Category:** ui · **since** 2.6
+- **Category:** ui · **since** 2.6 · **changed in** 18.1
 - **Import:** `import { defineSlider } from 'motionary/components/ui'` then `defineSlider();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>`
 - **Attributes:** `min`, `max`, `disabled`, `label`, `step`, `value`

@@ -2,7 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { node, formShell, formReset, formMotion } from './form-craft';
 import { choices, type FormChoice } from './form-options';
-import { pressFeel } from '../core/press-feel';
+import { pressFeel } from '../physics/press-feel';
 import css from './form-craft.css?raw';
 export type { FormChoice } from './form-options';
 

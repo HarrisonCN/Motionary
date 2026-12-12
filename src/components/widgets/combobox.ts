@@ -3,7 +3,7 @@ import { defineMoName } from './mo-name';
 import { node, formShell, formReset, formMotion } from './form-craft';
 import { choices, choiceId, type FormChoice } from './form-options';
 
-import { pressFeel } from '../core/press-feel';
+import { pressFeel } from '../physics/press-feel';
 import css from './form-craft.css?raw';
 export interface UsaComboboxElement extends UsaElement { value: string; options: FormChoice[]; show(): void; hide(): void; reset(): void; }
 export function defineCombobox(tag = 'usa-combobox'): CustomElementConstructor | undefined {
@@ -22,8 +22,7 @@ export function defineCombobox(tag = 'usa-combobox'): CustomElementConstructor |
       const setOpen = (on: boolean) => { opened = on && !this.flag('disabled'); if (!opened) { query = ''; input.value = this.options.find(o => o.value === this.value)?.label || ''; } list.hidden = !opened; input.setAttribute('aria-expanded', String(opened)); render(); if (opened) animate(list); };
       const sync = () => { title.textContent = this.str('label', 'Search and choose'); hint.textContent = this.str('hint'); input.setAttribute('aria-label', title.textContent); input.placeholder = this.str('placeholder', 'Search options'); input.disabled = this.flag('disabled'); input.required = this.flag('required'); input.setCustomValidity(this.flag('required') && !this.options.some(o => o.value === this.value && !o.disabled) ? 'Choose an option from the list.' : ''); hidden.name = this.str('name'); hidden.value = this.value; hidden.disabled = input.disabled; if (!opened) input.value = this.options.find(o => o.value === this.value)?.label || ''; if (input.disabled) setOpen(false); else render(); };
       // 18.1 press feel: the field sinks while pressed and settles on spring.alive; typing keys never press it (not on a 17 page)
-      pressFeel(this, () => (input.disabled ? null : input), { on: input, keys: [] });
-      this._sync = sync; this._show = on => { setOpen(on); if (on) input.focus(); };
+      this._sync = sync; pressFeel(this, () => (input.disabled ? null : input), { on: input, keys: [] }); this._show = on => { setOpen(on); if (on) input.focus(); };
       const select = (option?: FormChoice) => { if (!option || option.disabled || this.flag('disabled')) return; this.value = option.value; setOpen(false); input.focus(); this.emit('change', { value: this.value }); };
       this.listen(input, 'input', () => { query = input.value; active = -1; setOpen(true); this.emit('query', { query }); }); this.listen(input, 'click', () => { query = ''; setOpen(true); });
       this.listen(input, 'keydown', (e: KeyboardEvent) => { if (this.flag('disabled') || e.isComposing) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const was = opened; if (!opened) { query = ''; setOpen(true); } const enabled = visible.map((o, i) => o.disabled ? -1 : i).filter(i => i >= 0); if (enabled.length && was) { const current = enabled.indexOf(active); active = enabled[(current + (e.key === 'ArrowDown' ? 1 : -1) + enabled.length) % enabled.length]; render(); document.getElementById(list.id + '-' + active)?.scrollIntoView({ block: 'nearest' }); } } else if (e.key === 'Enter' && opened) { e.preventDefault(); select(visible[active]); } else if (e.key === 'Escape' && opened) { e.preventDefault(); setOpen(false); } else if (e.key === 'Tab') setOpen(false); else if (opened && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); const indexes = visible.map((o, i) => o.disabled ? -1 : i).filter(i => i >= 0); active = e.key === 'Home' ? indexes[0] ?? -1 : indexes[indexes.length - 1] ?? -1; render(); } });

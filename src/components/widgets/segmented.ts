@@ -1,6 +1,6 @@
 import { defineElement, type UsaElement } from '../base';
 import { ownChildren, arrowIndex, clampN } from './shared';
-import { pressFeel } from '../core/press-feel';
+import { pressFeel } from '../physics/press-feel';
 import css from './segmented.css?raw';
 
 /**

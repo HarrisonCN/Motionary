@@ -1,7 +1,7 @@
 import { defineElement, clamp, type UsaElement } from '../base';
 import { createSpring, type SpringValue } from '../physics/spring';
 import { adoptVariants } from './variants';
-import { pressFeel } from '../core/press-feel';
+import { pressFeel } from '../physics/press-feel';
 import css from './slider.css?raw';
 
 /**

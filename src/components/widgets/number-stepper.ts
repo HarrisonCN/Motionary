@@ -1,7 +1,7 @@
 import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { node, numberValue, formShell, formReset, formMotion } from './form-craft';
-import { pressFeel } from '../core/press-feel';
+import { pressFeel } from '../physics/press-feel';
 import css from './form-craft.css?raw';
 
 /** Bounded native number entry with decimal-safe buttons, form submission and reset. */

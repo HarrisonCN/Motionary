@@ -1,5 +1,5 @@
 import { defineElement, type UsaElement } from '../base';
-import { pressFeel } from '../core/press-feel';
+import { pressFeel } from '../physics/press-feel';
 import css from './switch.css?raw';
 
 /**
