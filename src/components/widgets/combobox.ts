@@ -3,6 +3,7 @@ import { defineMoName } from './mo-name';
 import { node, formShell, formReset, formMotion } from './form-craft';
 import { choices, choiceId, type FormChoice } from './form-options';
 
+import { pressFeel } from '../core/press-feel';
 import css from './form-craft.css?raw';
 export interface UsaComboboxElement extends UsaElement { value: string; options: FormChoice[]; show(): void; hide(): void; reset(): void; }
 export function defineCombobox(tag = 'usa-combobox'): CustomElementConstructor | undefined {
@@ -20,6 +21,8 @@ export function defineCombobox(tag = 'usa-combobox'): CustomElementConstructor |
       const render = () => { visible = this.options.filter(o => o.label.toLocaleLowerCase().includes(query.toLocaleLowerCase())); if (active < 0 || active >= visible.length || visible[active].disabled) active = visible.findIndex(o => !o.disabled); list.replaceChildren(); visible.forEach((option, i) => { const row = node('div', 'usa-form-option', option.label); row.id = list.id + '-' + i; row.dataset.value = option.value; row.setAttribute('role', 'option'); row.setAttribute('aria-selected', String(option.value === this.value)); row.setAttribute('aria-disabled', String(!!option.disabled)); row.toggleAttribute('data-active', i === active); list.append(row); }); if (!visible.length) list.append(node('div', 'usa-form-option', 'No results')); if (opened && active >= 0) input.setAttribute('aria-activedescendant', list.id + '-' + active); else input.removeAttribute('aria-activedescendant'); };
       const setOpen = (on: boolean) => { opened = on && !this.flag('disabled'); if (!opened) { query = ''; input.value = this.options.find(o => o.value === this.value)?.label || ''; } list.hidden = !opened; input.setAttribute('aria-expanded', String(opened)); render(); if (opened) animate(list); };
       const sync = () => { title.textContent = this.str('label', 'Search and choose'); hint.textContent = this.str('hint'); input.setAttribute('aria-label', title.textContent); input.placeholder = this.str('placeholder', 'Search options'); input.disabled = this.flag('disabled'); input.required = this.flag('required'); input.setCustomValidity(this.flag('required') && !this.options.some(o => o.value === this.value && !o.disabled) ? 'Choose an option from the list.' : ''); hidden.name = this.str('name'); hidden.value = this.value; hidden.disabled = input.disabled; if (!opened) input.value = this.options.find(o => o.value === this.value)?.label || ''; if (input.disabled) setOpen(false); else render(); };
+      // 18.1 press feel: the field sinks while pressed and settles on spring.alive; typing keys never press it (not on a 17 page)
+      pressFeel(this, () => (input.disabled ? null : input), { on: input, keys: [] });
       this._sync = sync; this._show = on => { setOpen(on); if (on) input.focus(); };
       const select = (option?: FormChoice) => { if (!option || option.disabled || this.flag('disabled')) return; this.value = option.value; setOpen(false); input.focus(); this.emit('change', { value: this.value }); };
       this.listen(input, 'input', () => { query = input.value; active = -1; setOpen(true); this.emit('query', { query }); }); this.listen(input, 'click', () => { query = ''; setOpen(true); });

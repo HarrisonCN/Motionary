@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.1.0] - 2026-12-12 — Press feel I: form controls
+
+Release: builds on 18.0.0 (#251). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps the controls still.
+
+### Added
+- 18.1 press feel for the form controls (rule 4 of Life & breath, `docs/life-and-breath.md`): `<usa-switch>` (the track), `<usa-checkbox>` (the box), `<usa-segmented>` (the pressed segment), `<usa-slider>` (the thumb), `<usa-number-stepper>` (the − / + buttons), `<usa-select>` (the trigger) and `<usa-combobox>` (the field) sink to 96 % over 70 ms while held and settle on `spring.alive` (stiffness 140, damping 18, mass 1: about 3 % overshoot) after the release. Space / Enter press them too (Space only for the checkbox; none for the slider and the combobox field, whose keys move the value or type). A cancelled pointer (`pointercancel`, or leaving the control while held) eases back without the overshoot. The animation uses the individual `scale` property, so it composes with each control's own transforms; `data-mo-press` sits on the part while it is held.
+- `<usa-checkbox>`: the box's pop after a toggle settles on `spring.alive` in the 18 era (the 17 era keeps `bouncy`).
+- The shared helper behind it, `pressFeel()` / `pressFeelActive()` with `PRESS_FEEL_SPRING`, `PRESS_FEEL_SINK` (0.96), `PRESS_FEEL_SINK_MS` (70) and `PRESS_FEEL_ATTR`, in `src/components/core/press-feel.ts`, so later 18.x families use the same press.
+
+### Tests
+- `test/press-feel-18-1.test.ts` (39 tests): pointer sink and spring.alive settle, cancel without landing, Space / Enter, disabled parts, values and events unchanged, reduced motion, and a `data-mo-era="17"` regression per control. `test/browser/press-feel-18-1.spec.mjs` runs the press, the keyboard, the 17 era and reduced motion in Chromium, Firefox and WebKit.
+
+### Size
+- Budget references unchanged (`size-budget.json`; the size policy reports, it does not cap). Measured sizes are in the PR and the CI size report.
+
 ## [18.0.0] - 2026-12-11 — Life & breath
 
 Release: builds on 17.34.0 (#244). 18.0 changes how the defaults feel; nothing is removed. Every `<mo-*>` / `<usa-*>` name, API and import path from 17.x keeps working, and `<html data-mo-era="17">` keeps the 17 feel on a page. The last 17.x (17.34.0) is `v17-lts`. Each change and its switch: `docs/deprecations-v18.md`; steps: `docs/migrating-to-v18.md`.

@@ -1,5 +1,6 @@
 import { defineElement, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
+import { pressFeel, pressFeelActive, PRESS_FEEL_SPRING } from '../core/press-feel';
 import css from './checkbox.css?raw';
 
 /**
@@ -61,6 +62,8 @@ export function defineCheckbox(tag = 'usa-checkbox'): CustomElementConstructor |
           this.setAttribute('role', 'checkbox');
           if (!this.hasAttribute('tabindex')) this.tabIndex = 0;
           this.sync();
+          // 18.1 press feel: the box sinks while pressed (Space too) and settles on spring.alive (not on a 17 page)
+          pressFeel(this, () => (this.flag('disabled') ? null : this.querySelector('.usa-checkbox-box')), { keys: [' '] });
           this.listen(this, 'click', () => this.toggle());
           this.listen(this, 'keydown', (e: KeyboardEvent) => {
             if (e.key === ' ' && !e.repeat) {
@@ -88,7 +91,7 @@ export function defineCheckbox(tag = 'usa-checkbox'): CustomElementConstructor |
           this.checked = next;
           this.sync();
           const box = this.querySelector('.usa-checkbox-box');
-          if (box && !this.reduced) this.motion(box, [{ transform: 'scale(0.75)' }, { transform: 'scale(1)' }], springEasing('bouncy'));
+          if (box && !this.reduced) this.motion(box, [{ transform: 'scale(0.75)' }, { transform: 'scale(1)' }], springEasing(pressFeelActive(false) ? PRESS_FEEL_SPRING : 'bouncy'));
           this.dispatchEvent(new Event('change', { bubbles: true }));
           this.emit('change', { checked: next });
         }

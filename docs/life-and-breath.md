@@ -78,7 +78,7 @@ breath and the 18 press on `<usa-button>`. Keep the 17 feel on a page with
 
 or `setMotionEra('17')` from `motionary/components/tokens` (applies the 17 tokens and sets the attribute; returns an
 undo function). In 17.33 to 17.34, `data-mo-era="18"` previewed all this. Press anticipation for the other component
-families lands in 18.x, one family at a time.
+families lands in 18.x, one family at a time: the form controls in 18.1.
 
 ## Plan
 
@@ -86,4 +86,5 @@ families lands in 18.x, one family at a time.
 |---|---|
 | 17.33 | Opt-in: `motionary/runtime/breath`, the 18 tokens, `data-mo-era` / `setMotionEra()`, `staggerChildren({ variance })`, `doctor --v18`, `migrate --to 18`, these docs. No default changes. |
 | 18.0 | The defaults change ([deprecations-v18.md](./deprecations-v18.md)): the 18 tokens, the stagger variance, loaders on the page breath, the 18 press on `<usa-button>`; `data-mo-era="17"` keeps the 17 feel. Nothing is removed. |
-| 18.1+ | Rest states per component family. |
+| 18.1 | Press feel I: the form controls (switch, checkbox, segmented, slider thumb, number stepper, select / combobox) sink while held and settle on `spring.alive`. |
+| 18.2+ | Press feel for cards, navigation and menus; rest states per component family. |

@@ -100,7 +100,9 @@ engine's own stagger.
 Pressable components (buttons, switches, cards with press feedback) sink a little before they release and settle on
 `spring.alive`, about 3 % overshoot instead of `bouncy`'s. Visual only: events, timing of `click` and values are the
 same. Pin `data-mo-era="17"` to keep the 17 press. In 18.0 `<usa-button>` (with `deform` squash, dent or gooey) sinks
-by 1.5 % for 70 ms after the release and then settles on `spring.alive`; other families follow in 18.x.
+by 1.5 % for 70 ms after the release and then settles on `spring.alive`. In 18.1 the form controls follow (switch,
+checkbox, segmented, slider thumb, number stepper, select and combobox): the part sinks to 96 % over 70 ms while held and
+settles on `spring.alive` after the release; a cancelled pointer eases back without landing. Other families follow in 18.x.
 
 <a id="one-breathes"></a>
 ## `one-breathes` — one thing breathes at a time

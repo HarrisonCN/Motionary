@@ -18,7 +18,8 @@
 | v17.33.0 | [已完成] | 准备版，全部可选：`motionary/runtime/breath`（整页共用的呼吸）、18 token（`MOTION_TOKENS_18`）、`data-mo-era` / `setMotionEra()`、`staggerChildren({ variance })`、`doctor --v18`、`migrate --to 18`、迁移文档、设计规范新章；默认行为不变 |
 | v17.34.0 | [已完成] | 安静的房间：12 个跟随整页呼吸的小部件（默认仍为 17）；Liquid Glass 套件 |
 | v18.0.0 | [已完成] | 默认值切换：18 token、加载器跟随整页呼吸（睡眠时暂停）、错落 ±12 %、`<usa-button>` 按压蓄力后落在 `spring.alive`；闲置休息由 `motionary/runtime/breath` 负责；Liquid Glass 只有页面写明 `data-mo-era="18"` 才呼吸；观默 23 个小部件；不删除任何 API；`data-mo-era="17"` 保持 17；`v17-lts` = 17.34.0 |
-| v18.1+ | [计划] | 其他组件家族的按压蓄力、按组件家族加静止状态 |
+| v18.1.0 | [已完成] | 按压蓄力 I：表单控件（switch、checkbox、segmented、slider 拇指、number-stepper、select/combobox）按住时下沉 4 %（70 ms），松开后落在 `spring.alive`；Space/Enter 同样；指针取消不落点；`data-mo-era="17"` 不变，减少动态效果时不动 |
+| v18.2+ | [计划] | 按压蓄力 II（卡片、导航与菜单）、按组件家族加静止状态 |
 
 ### 17.3 → 17.12（2026-11-10 起规划，来源：缺口调研）
 
