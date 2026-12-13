@@ -59,4 +59,4 @@ exports.formReset = formReset;
 exports.formShell = formShell;
 exports.node = node;
 exports.numberValue = numberValue;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/form-craft-kEFGgAXb.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/form-craft-kEFGgAXb.cjs.map

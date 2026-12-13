@@ -182,4 +182,4 @@ function defineCableConnect(tag = 'usa-cable-connect') {
 }
 
 export { cablePath as c, defineCableConnect as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/cable-connect-BIp7mFAw.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/cable-connect-BIp7mFAw.js.map

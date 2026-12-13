@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-CvT_WAz0.cjs');
+var activity = require('../chunks/activity-D_IoPSUY.cjs');
 
 function defineDeliveryTracker(tag = 'usa-delivery-tracker') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineDeliveryTracker(tag = 'usa-delivery-tracker') {
 }
 
 exports.defineDeliveryTracker = defineDeliveryTracker;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/delivery-tracker.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/delivery-tracker.cjs.map

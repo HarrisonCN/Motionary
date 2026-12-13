@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-wJbV-9L9.cjs');
-var tween = require('../chunks/tween-C2vvRRqW.cjs');
+var registry = require('../chunks/registry-D9M01yV1.cjs');
+var tween = require('../chunks/tween-DhB_wSlh.cjs');
 
 /**
  * `motionary/runtime/format-sprite` (10.3) — sprite sheets and image
@@ -221,4 +221,4 @@ exports.parseSpriteSheet = parseSpriteSheet;
 exports.preloadImages = preloadImages;
 exports.sequencePlayer = sequencePlayer;
 exports.spritePlayer = spritePlayer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/runtime/format-sprite.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/runtime/format-sprite.cjs.map

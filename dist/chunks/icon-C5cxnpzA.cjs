@@ -1073,4 +1073,4 @@ exports.iconNames = iconNames;
 exports.iconParts = iconParts;
 exports.iconSvg = iconSvg;
 exports.searchIcons = searchIcons;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/icon-C5cxnpzA.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/icon-C5cxnpzA.cjs.map

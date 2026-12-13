@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make, u as uniqueId } from '../chunks/moments-D6R8lJM9.js';
 import { o as ownChildren } from '../chunks/kit-BJWYhDYy.js';
-import { r as restFeel } from '../chunks/rest-feel-CcciTPrE.js';
+import { r as restFeel } from '../chunks/rest-feel-YfGhrML3.js';
 import { c as css } from '../chunks/motion-surfaces-BbX8XCFE.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -88,4 +88,4 @@ function defineLiquidGlass(tag = 'usa-liquid-glass') {
 }
 
 export { defineLiquidGlass };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/liquid-glass.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/liquid-glass.js.map

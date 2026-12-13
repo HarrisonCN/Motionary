@@ -20,4 +20,4 @@ function defineReactionField(tag = 'usa-reaction-field') {
 }
 
 export { defineReactionField };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/reaction-field.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/reaction-field.js.map

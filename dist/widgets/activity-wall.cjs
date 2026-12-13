@@ -43,4 +43,4 @@ function defineActivityWall(tag = 'usa-activity-wall') {
 }
 
 exports.defineActivityWall = defineActivityWall;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/activity-wall.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/activity-wall.cjs.map

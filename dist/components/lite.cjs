@@ -4522,7 +4522,7 @@ function defineSkeleton(tag = 'usa-skeleton') {
  * inside Web Workers.
  */
 /** Runtime version (kept in sync with the package version by the release script). */
-const RUNTIME_VERSION = '18.4.0';
+const RUNTIME_VERSION = '18.5.0';
 const KEY$2 = /*#__PURE__*/ Symbol.for('motionary.runtime');
 /** The page-wide registry (created on first use). */
 function registry() {
@@ -12873,4 +12873,4 @@ exports.viewTransition = viewTransition;
 exports.warnBaseline = warnBaseline;
 exports.watchPowerSaver = watchPowerSaver;
 exports.withoutDeprecations = withoutDeprecations;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/lite.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/components/lite.cjs.map

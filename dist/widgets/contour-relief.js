@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, b as bounded, i as instrumentPanel } from '../chunks/instrument-panel-Bubq5OOi.js';
+import { c as css, b as bounded, i as instrumentPanel } from '../chunks/instrument-panel-DjJ0saOV.js';
 
 function defineContourRelief(tag = 'usa-contour-relief') {
     const ctor = defineElement(tag, Base => class ContourRelief extends Base {
@@ -18,4 +18,4 @@ function defineContourRelief(tag = 'usa-contour-relief') {
 }
 
 export { defineContourRelief };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/contour-relief.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/contour-relief.js.map

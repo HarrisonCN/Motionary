@@ -510,4 +510,4 @@ function defineGlassDialog(tag = 'usa-glass-dialog') {
 }
 
 export { dialogDescription as a, dialogFooter as b, dialogClose as c, dialogTitle as d, dialogIcon as e, defineGlassDialog as f, glassDialog as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/glass-dialog-DAHHcY06.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/glass-dialog-DAHHcY06.js.map

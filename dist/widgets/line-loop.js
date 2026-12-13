@@ -48,4 +48,4 @@ function defineLineLoop(tag = 'usa-line-loop') {
 }
 
 export { defineLineLoop };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/line-loop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/line-loop.js.map

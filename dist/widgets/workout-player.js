@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, w as workoutView } from '../chunks/activity-CgkNedkn.js';
+import { c as css, a as activityClass, w as workoutView } from '../chunks/activity-D1stIR5v.js';
 
 function defineWorkoutPlayer(tag = 'usa-workout-player') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineWorkoutPlayer(tag = 'usa-workout-player') {
 }
 
 export { defineWorkoutPlayer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/workout-player.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/workout-player.js.map

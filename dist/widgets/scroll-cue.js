@@ -1,2 +1,2 @@
 export { d as defineScrollCue } from '../chunks/scroll-cue-8o9GPUPa.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/scroll-cue.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/scroll-cue.js.map

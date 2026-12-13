@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_glassSlider = require('../chunks/glass-slider-ns1Z6JXx.cjs');
+var widgets_glassSlider = require('../chunks/glass-slider-aCrmN6UZ.cjs');
 
 
 
 exports.defineGlassSlider = widgets_glassSlider.defineGlassSlider;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/glass-slider.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/glass-slider.cjs.map

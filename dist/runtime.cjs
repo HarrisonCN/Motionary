@@ -1,8 +1,8 @@
 'use strict';
 
-var registry = require('./chunks/registry-wJbV-9L9.cjs');
-var ticker = require('./chunks/ticker-B0SFV8pS.cjs');
-var tween$1 = require('./chunks/tween-C2vvRRqW.cjs');
+var registry = require('./chunks/registry-D9M01yV1.cjs');
+var ticker = require('./chunks/ticker-D9f9lPOl.cjs');
+var tween$1 = require('./chunks/tween-DhB_wSlh.cjs');
 var ease = require('./chunks/ease-D4hrCgB2.cjs');
 
 /**
@@ -82,4 +82,4 @@ exports.core = core;
 exports.resolveTargets = resolveTargets;
 exports.tween = tween;
 exports.use = use;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/runtime.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/runtime.cjs.map

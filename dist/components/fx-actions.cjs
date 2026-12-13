@@ -917,4 +917,4 @@ exports.shuffleOrder = shuffleOrder;
 exports.springBack = springBack;
 exports.starPoints = starPoints;
 exports.tiltFor = tiltFor;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/fx-actions.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/components/fx-actions.cjs.map
