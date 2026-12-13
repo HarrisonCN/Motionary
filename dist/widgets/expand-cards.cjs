@@ -98,4 +98,4 @@ function defineExpandCards(tag = 'usa-expand-cards') {
 }
 
 exports.defineExpandCards = defineExpandCards;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/expand-cards.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/expand-cards.cjs.map

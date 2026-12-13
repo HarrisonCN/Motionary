@@ -234,4 +234,4 @@ function defineGearTrain(tag = 'usa-gear-train') {
 }
 
 export { defineGearTrain };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/gear-train.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/gear-train.js.map

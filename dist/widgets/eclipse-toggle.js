@@ -55,4 +55,4 @@ function defineEclipseToggle(tag = 'usa-eclipse-toggle') {
 }
 
 export { defineEclipseToggle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/eclipse-toggle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/eclipse-toggle.js.map

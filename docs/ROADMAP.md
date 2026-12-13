@@ -22,7 +22,7 @@
 | v18.2.0 | [已完成] | 按压蓄力 II：tabs、filter-chips、expand-cards 面板头、menu 菜单项、fab（主按钮与动作）、navbar 链接/按钮、点击翻转或展开的 card 按住时下沉（96–98.5 %，70 ms），松开后落在 `spring.alive`；指针拖出不落点；`data-mo-era="17"` 不变，减少动态效果时不动（仓库里没有 icon-button 组件，故未涉及） |
 | v18.3.0 | [已完成] | 静止状态 I：数据与状态家族（进度条、徽标、toast、柱状图、实时活动）里“活着”的那一个随整页呼吸，只变光、体积、阴影（±3 % / 1.5 % / 0.6 % / ±8 %）；45 秒变浅、3 分钟停、隐藏标签立刻睡；同一时间只一个（toast 只有最新一条）；`data-mo-era="17"` 不变，减少动态效果时不动 |
 | v18.4.0 | [已完成] | 静止状态 II：表面家族（`usa-aurora` 背景、`usa-carousel` 轮播、`usa-liquid-glass` 玻璃面板、卡片组里的第一张 `usa-card`）在屏幕内随整页呼吸（光 ±3 % / 体积 0.6 %）；离屏不呼吸（IntersectionObserver）；整页同时呼吸的部件最多 6 个；45 秒变浅、3 分钟停、隐藏标签立刻睡；`data-mo-era="17"` 不变，减少动态效果时不动 |
-| v18.5.0 | [计划] | 呼吸工具与交接：`mo doctor --breath`、showcase 新章节、MOTION.md/agent skill 补 18 规则 |
+| v18.5.0 | [已完成] | 呼吸工具与交接：`npx motionary doctor --breath`（列出代码里会按压、会呼吸的组件与家族、保持静止的、超过 6 个上限的页面，退出码 0）、showcase/life.html 第 08 节（真组件加实时清单）、新增 docs/MOTION.md（18 规则的交接页）、agent skill 补 18 规则 |
 
 ### 17.3 → 17.12（2026-11-10 起规划，来源：缺口调研）
 

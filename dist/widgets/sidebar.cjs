@@ -116,4 +116,4 @@ function defineSidebar(tag = 'usa-sidebar') {
 }
 
 exports.defineSidebar = defineSidebar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/sidebar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/sidebar.cjs.map

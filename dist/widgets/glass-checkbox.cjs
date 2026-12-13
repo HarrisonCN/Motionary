@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_glassCheckbox = require('../chunks/glass-checkbox-BiI4GiKZ.cjs');
+var widgets_glassCheckbox = require('../chunks/glass-checkbox-DIKO_lbj.cjs');
 
 
 
 exports.defineGlassCheckbox = widgets_glassCheckbox.defineGlassCheckbox;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/glass-checkbox.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/glass-checkbox.cjs.map

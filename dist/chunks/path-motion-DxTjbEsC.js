@@ -178,4 +178,4 @@ function definePathMotion(tag = 'usa-path-motion') {
 }
 
 export { cleanPathData as c, definePathMotion as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/path-motion-DxTjbEsC.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/path-motion-DxTjbEsC.js.map

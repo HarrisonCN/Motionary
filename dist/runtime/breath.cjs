@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-wJbV-9L9.cjs');
+var registry = require('../chunks/registry-D9M01yV1.cjs');
 var organic = require('../chunks/organic-C2sz4-RT.cjs');
 
 /**
@@ -192,7 +192,13 @@ function createBreath(opts = {}) {
             st.setProperty('--mo-breath-period', `${Math.round(cfg.period * m)}ms`);
             st.setProperty('--mo-breath-delay', `${Math.round(alignDelay(now(), cfg.period, m))}ms`);
         },
-        focus(el) { focused = el || null; },
+        focus(el) {
+            const was = focused;
+            focused = el || null;
+            // 18.5: parts that rest-breathe re-read who may breathe when the page hands the focus over
+            if (was !== focused && doc && typeof Event === 'function')
+                doc.dispatchEvent(new Event('mo-breath-focus'));
+        },
         breathes(el) { return !!el && el === api.focused && state !== 'still' && state !== 'sleep'; },
         wake() { last = now(); },
         configure(o) { cfg = normalize(o, cfg); },
@@ -242,4 +248,4 @@ exports.breathScale = breathScale;
 exports.createBreath = createBreath;
 exports.getBreath = getBreath;
 exports.restLevel = restLevel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/runtime/breath.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/runtime/breath.cjs.map

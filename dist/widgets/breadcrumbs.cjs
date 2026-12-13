@@ -142,4 +142,4 @@ function defineBreadcrumbs(tag = 'usa-breadcrumbs') {
 }
 
 exports.defineBreadcrumbs = defineBreadcrumbs;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/breadcrumbs.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/breadcrumbs.cjs.map

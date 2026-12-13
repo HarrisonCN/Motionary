@@ -151,4 +151,4 @@ function defineNixieTube(tag = 'usa-nixie-tube') {
 }
 
 export { defineNixieTube };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/nixie-tube.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/nixie-tube.js.map

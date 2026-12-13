@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, i as heartbeatView } from '../chunks/activity-CgkNedkn.js';
+import { c as css, a as activityClass, i as heartbeatView } from '../chunks/activity-D8jgtG_D.js';
 
 function defineVitalWave(tag = 'usa-vital-wave') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineVitalWave(tag = 'usa-vital-wave') {
 }
 
 export { defineVitalWave };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/vital-wave.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/vital-wave.js.map

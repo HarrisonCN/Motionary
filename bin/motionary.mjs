@@ -11,6 +11,7 @@
 //   npx motionary doctor --v16 [paths…] [--json]   everything 16.0 changes: Scene v2 data, variants in meta, exportScene() without a version, MCP 2.x shapes (15.9)
 //   npx motionary migrate --to 16 [paths…] [--dry-run] [--report f] [--json]   Scene v3 preview with a per-file loss report; --write waits for 16.0 (15.9)
 //   npx motionary doctor --v18 [paths…] [--json] / migrate --to 18 [paths…] [--write]   what 18.0 ("Life & breath") changes; pin the 17 feel (17.33)
+//   npx motionary doctor --breath [paths…] [--json]   18.5: which components press and breathe, by family (exit 0)
 //   npx motionary help
 // Old subpaths still work (removed in 13.0) and never warn at runtime; `doctor` is how a project finds them.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -79,6 +80,9 @@ const HELP = `motionary <command>
                              migrate --to 15 in scripts). Exit 1 when any is found — docs/deprecations-v17.md
   migrate --to 17 [paths…] [--write] [--report file] [--json]
                              16.9: rewrite motionary/scene/v3-preview → motionary/scene/v3 (.bak first)
+  doctor --breath [paths…] [--json]
+                             18.5: list the components in your pages and code that press (18.1, 18.2) or breathe at rest (18.3, 18.4), by
+                             family, which of them stay still, and pages over the cap of 6 breathing parts. Always exit 0 — docs/MOTION.md
   doctor --v18 [paths…] [--json]
                              17.33: everything 18.0 ("Life & breath") changes that code shows: default motion tokens,
                              loaders without duration (they follow the page breath), staggerChildren() without variance.
@@ -407,6 +411,64 @@ export function runMigrateTo17(rest) {
   return r.problems.length ? 1 : 0;
 }
 
+// ---------------------------------------------------------------- 18.5: the breath tools
+/** The page cap of 18.4 (`REST_FEEL_MAX_ACTIVE` in src/components/physics/rest-feel.ts): at most this many parts breathe at once. */
+export const BREATH_CAP = 6;
+const bp = (tag, press, rest, when) => ({ tag, press: press || null, rest: rest || null, when: when || null });
+/**
+ * Every component that presses (18.1 forms, 18.2 surfaces: `press` = the group) and/or breathes at rest (18.3, 18.4: `rest` =
+ * the restFeel() family). `when` is the attribute the rest part needs: without it the element stays still (`quiet`).
+ */
+export const BREATH_PARTS = [
+  bp('usa-switch', 'form'), bp('usa-checkbox', 'form'), bp('usa-segmented', 'form'), bp('usa-slider', 'form'),
+  bp('usa-number-stepper', 'form'), bp('usa-select', 'form'), bp('usa-combobox', 'form'),
+  bp('usa-tabs', 'surface'), bp('usa-filter-chips', 'surface'), bp('usa-expand-cards', 'surface'), bp('usa-menu', 'surface'),
+  bp('usa-fab', 'surface'), bp('usa-navbar', 'surface'), bp('usa-card', 'surface', 'card'),
+  bp('usa-progress', null, 'progress'), bp('usa-badge', null, 'badge', 'pulse'), bp('usa-toast', null, 'toast'),
+  bp('usa-bar-chart', null, 'chart', 'live'), bp('usa-activity', null, 'activity'),
+  bp('usa-aurora', null, 'background'), bp('usa-carousel', null, 'gallery'), bp('usa-liquid-glass', null, 'glass'),
+];
+const BREATH_BY_TAG = Object.fromEntries(BREATH_PARTS.map((p) => [p.tag, p]));
+const BREATH_TAG_RE = /<((?:usa|mo)-[a-z0-9-]+)\b([^>]*)/g; // 17.3: <mo-*> is the default name, <usa-*> the alias
+const SKIP_BREATH = /\.(md|mdx|json|map|css)$|\.bak(\.\d+)?$/;
+/** `doctor --breath` (18.5): every pressable / breathing component in the files → [{ file, line, tag, press, rest, when, quiet }]. Docs and JSON are skipped. */
+export function doctorBreath(paths) {
+  const found = [];
+  for (const f of v15Files(paths)) {
+    if (SKIP_BREATH.test(f)) continue;
+    let text;
+    try { text = readFileSync(f, 'utf8'); } catch { continue; }
+    text.split('\n').forEach((l, i) => {
+      for (const m of l.matchAll(BREATH_TAG_RE)) {
+        const p = BREATH_BY_TAG[m[1].replace(/^mo-/, 'usa-')];
+        if (!p) continue;
+        const has = (a) => new RegExp(`(?:^|\\s)${a}(?:[\\s=/>]|$)`).test(m[2]);
+        const quiet = !p.rest || (p.when ? !has(p.when) : false) || (p.tag === 'usa-aurora' && has('paused'));
+        found.push({ file: f, line: i + 1, tag: m[1], press: p.press, rest: p.rest, when: p.when, quiet });
+      }
+    });
+  }
+  return found;
+}
+/** Counts by group and family, and per file: how many parts can breathe, whether that is over the page cap, whether the page pins the 17 era. */
+export function breathSummary(found) {
+  const press = {}, rest = {}, byFile = new Map();
+  for (const x of found) {
+    if (x.press) press[x.press] = (press[x.press] || 0) + 1;
+    if (x.rest && !x.quiet) rest[x.rest] = (rest[x.rest] || 0) + 1;
+    const e = byFile.get(x.file) || { file: x.file, press: 0, breathing: 0 };
+    if (x.press) e.press++;
+    if (x.rest && !x.quiet) e.breathing++;
+    byFile.set(x.file, e);
+  }
+  const files = [...byFile.values()].map((e) => {
+    let era17 = false;
+    try { era17 = /\bdata-mo-era\s*=\s*["']17["']/.test(readFileSync(e.file, 'utf8')); } catch { /* unreadable */ }
+    return { ...e, era17, overCap: e.breathing > BREATH_CAP };
+  });
+  return { cap: BREATH_CAP, press, rest, files };
+}
+
 // ---------------------------------------------------------------- 17.33: v18 preparation ("Life & breath")
 const V18_DOC = 'docs/deprecations-v18.md';
 const dep18 = (id, what, fix, found) => ({ id, changesIn: '18.0', what, fix, found, doc: `${V18_DOC}#${id}` });
@@ -599,6 +661,19 @@ export function main(argv, env = {}) {
       console.log(`\n${found.length} use(s) of what 17.0 removes (${V17_DOC}). Fix: npx motionary migrate --to 17 (dry run) then --write`);
     }
     return found.length ? 1 : 0;
+  }
+  if ((cmd === 'doctor' || cmd === 'check') && rest.includes('--breath')) {
+    const found = doctorBreath(rest.filter((a) => !a.startsWith('--')));
+    const summary = breathSummary(found);
+    if (rest.includes('--json')) console.log(JSON.stringify({ breath: { parts: found, summary } }, null, 2));
+    else if (!found.length) console.log('motionary doctor --breath: nothing that presses or breathes was found (18.1–18.4 parts: usa-switch, usa-tabs, usa-progress, usa-aurora …)');
+    else {
+      for (const x of found) console.log(`${x.file}:${x.line}  ${x.tag}  ${[x.press && `press: ${x.press}`, x.rest && `rest: ${x.rest}${x.quiet ? ` (still${x.when ? ` without ${x.when}` : ''})` : ''}`].filter(Boolean).join('  ')}`);
+      console.log('');
+      for (const f of summary.files) console.log(`${f.file}: ${f.press} press part(s), ${f.breathing} that can breathe${f.overCap ? ` — over the page cap of ${summary.cap}: the rest wait for a free place` : ''}${f.era17 ? ' — data-mo-era="17": all of it stays as in 17' : ''}`);
+      console.log(`\nA page breathes at most ${summary.cap} parts at once, only on screen and only the focused one when getBreath().focus(el) is set; reduced motion keeps all still (docs/MOTION.md).`);
+    }
+    return 0;
   }
   if ((cmd === 'doctor' || cmd === 'check') && rest.includes('--v18')) {
     const found = doctorV18(rest.filter((a) => !a.startsWith('--')));

@@ -4,7 +4,7 @@ import { a as adoptVariants } from '../chunks/variants-Dftjr4Oh.js';
 export { V as VARIANTS, s as setVariant } from '../chunks/variants-Dftjr4Oh.js';
 import { p as pressFeel } from '../chunks/press-feel-BtP9wjjr.js';
 import { v as viewportHeight, f as followPanel } from '../chunks/viewport-CcxjOhV6.js';
-import { r as restFeel } from '../chunks/rest-feel-CcciTPrE.js';
+import { r as restFeel } from '../chunks/rest-feel-74ZF0A_d.js';
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {
@@ -944,4 +944,4 @@ function defineUiComponents() {
 }
 
 export { adoptVariants, defineAvatarStack, defineBadge, defineBottomSheet, defineDrawer, defineFab, defineNavbar, definePopover, definePullRefresh, defineSlider, defineTabs, defineUiComponents };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/ui.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/components/ui.js.map

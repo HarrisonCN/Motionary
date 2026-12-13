@@ -489,4 +489,4 @@ function defineClipTrimmer(tag = 'usa-clip-trimmer') {
 }
 
 export { defineClipTrimmer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/clip-trimmer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/clip-trimmer.js.map

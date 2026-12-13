@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, m as mountLoader } from '../chunks/loaders-Do2q1za0.js';
+import { c as css, m as mountLoader } from '../chunks/loaders-B9CgLAiK.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 /** The figure-eight drawing: a faint track and a moving dash on the same path. */
@@ -34,4 +34,4 @@ function defineInfinityLoop(tag = 'usa-infinity-loop') {
 }
 
 export { defineInfinityLoop };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/infinity-loop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/infinity-loop.js.map

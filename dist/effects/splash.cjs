@@ -15,4 +15,4 @@ function registerSplash() {
 exports.effect = effect;
 exports.register = registerSplash;
 exports.registerSplash = registerSplash;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/splash.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/effects/splash.cjs.map

@@ -4522,7 +4522,7 @@ function defineSkeleton(tag = 'usa-skeleton') {
  * inside Web Workers.
  */
 /** Runtime version (kept in sync with the package version by the release script). */
-const RUNTIME_VERSION = '18.4.0';
+const RUNTIME_VERSION = '18.5.0';
 const KEY$2 = /*#__PURE__*/ Symbol.for('motionary.runtime');
 /** The page-wide registry (created on first use). */
 function registry() {
@@ -4604,6 +4604,11 @@ function restFeel(host, el, family, live = () => true, opts = {}) {
         const mo = new MutationObserver(sync);
         mo.observe(html, { attributes: true, attributeFilter: ['data-mo-era'] });
         host.onCleanup(() => mo.disconnect());
+    }
+    // 18.5: the page hands the breath focus over (`getBreath().focus(el)`): re-read whether this part may breathe now
+    if (typeof document !== 'undefined') {
+        document.addEventListener('mo-breath-focus', sync);
+        host.onCleanup(() => document.removeEventListener('mo-breath-focus', sync));
     }
     if (opts.offscreen && typeof IntersectionObserver !== 'undefined') {
         const io = new IntersectionObserver((entries) => {
@@ -12873,4 +12878,4 @@ exports.viewTransition = viewTransition;
 exports.warnBaseline = warnBaseline;
 exports.watchPowerSaver = watchPowerSaver;
 exports.withoutDeprecations = withoutDeprecations;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/lite.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/components/lite.cjs.map

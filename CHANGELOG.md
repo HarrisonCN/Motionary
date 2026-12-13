@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.5.0] - 2026-12-13 — Breath tools and hand-over
+
+Release: builds on 18.4.0 (#255). Tooling and docs only: no component behaviour changes, nothing breaking; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are untouched.
+
+### Added
+- `npx motionary doctor --breath [paths…] [--json]`: lists every pressable (18.1, 18.2) and breathing (18.3, 18.4) component in HTML, JSX, Vue and Svelte source (`<mo-*>` and `<usa-*>` names) with its press group and rest family, marks those that stay still (a badge without `pulse`, a chart without `live`, a paused aurora), and says which file has more parts that can breathe than the page cap of 6 and which pins `data-mo-era="17"`. It only lists: exit code 0. Exported from `bin/motionary.mjs`: `BREATH_PARTS`, `BREATH_CAP`, `doctorBreath()`, `breathSummary()`.
+- `showcase/life.html` chapter 08: real components (switch, checkbox, progress, a pulsing badge, aurora) and a live list, read every half second, of the page elements marked `data-mo-rest`.
+- `docs/MOTION.md`: the 18 rules on one page for people and coding agents; the `skills/motionary` agent skill, `docs/life-and-breath.md`, `docs/deprecations-v18.md` and `docs/ROADMAP.md` point to it.
+
+### Fixed
+- Rest-breathing parts now re-read who may breathe when the page hands the breath over: `getBreath().focus(el)` dispatches `mo-breath-focus` on `document` when the focus changes, and the 18.3/18.4 rest feel listens. Before, a part that was held still by another focus never started when the focus came to it (found by the firefox and webkit showcase spec).
+
+### Tests
+- `test/breath-tools-18-5.test.ts` (7 tests; the 7th covers the focus hand-over, fail-before 1 of 7): the part table agrees with the families in `rest-feel.ts` and the cap; the scan (lines, conditions, docs skipped, `mo-*` names); the summary and the cap; the routing, JSON and help; the showcase chapter, MOTION.md, skill and version. Fail-before: 6 of 6 failed on 18.4.0.
+
+### Size
+- Library bundles grow by a few dozen bytes (the focus event); the rest is the CLI, the showcase and docs. The measured sizes are in `docs/size-report.json` once the distribution sync has run.
+
 ## [18.4.0] - 2026-12-13 — Rest states II: surfaces
 
 Release: builds on 18.3.0 (#254). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps everything still.

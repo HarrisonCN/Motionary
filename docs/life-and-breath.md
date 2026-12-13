@@ -90,4 +90,4 @@ families lands in 18.x, one family at a time: the form controls in 18.1, cards, 
 | 18.2 | Press feel II: tabs, filter chips, expand-cards panel heads, menu items, the FAB, navbar links and buttons, and click-flip / expand cards sink while held and settle on `spring.alive`. |
 | 18.3 | Rest states I: the live part of the progress, badge, toast, chart and live-activity families breathes with the page (light, volume or shadow only) and rests, sleeps and stops with it; one at a time. |
 | 18.4 | Rest states II: the surfaces (the `<usa-aurora>` backdrop, `<usa-carousel>`, `<usa-liquid-glass>` and the lead `<usa-card>` of a group) breathe with the page while on screen, never off screen, and at most 6 parts breathe at once. |
-| 18.5 | The breath tools and the hand-over (`mo doctor --breath`, the showcase chapter, MOTION.md). |
+| 18.5 | The breath tools and the hand-over: `npx motionary doctor --breath`, the showcase chapter (`showcase/life.html`), and [MOTION.md](./MOTION.md), the rules on one page for people and agents. |

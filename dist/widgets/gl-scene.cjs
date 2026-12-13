@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_glScene = require('../chunks/gl-scene-CAUaq0ry.cjs');
+var widgets_glScene = require('../chunks/gl-scene-Bx5iZwDq.cjs');
 
 
 
 exports.defineGlScene = widgets_glScene.defineGlScene;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/gl-scene.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/gl-scene.cjs.map
