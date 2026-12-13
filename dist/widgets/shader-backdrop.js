@@ -1,2 +1,2 @@
 export { d as defineShaderBackdrop } from '../chunks/shader-backdrop-D68MgeVF.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/shader-backdrop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/shader-backdrop.js.map

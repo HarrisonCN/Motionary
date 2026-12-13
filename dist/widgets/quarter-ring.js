@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, m as mountLoader } from '../chunks/loaders-C_LYkE2O.js';
+import { c as css, m as mountLoader } from '../chunks/loaders-Dw6fedue.js';
 
 function defineQuarterRing(tag = 'usa-quarter-ring') {
     const ctor = defineElement(tag, Base => class QuarterRing extends Base {
@@ -18,4 +18,4 @@ function defineQuarterRing(tag = 'usa-quarter-ring') {
 }
 
 export { defineQuarterRing };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/quarter-ring.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/quarter-ring.js.map

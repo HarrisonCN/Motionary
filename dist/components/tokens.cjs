@@ -475,4 +475,4 @@ exports.resolveEasingToken = resolveEasingToken;
 exports.resolveTokenAliases = resolveTokenAliases;
 exports.setMotionEra = setMotionEra;
 exports.validateDesignTokens = validateDesignTokens;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/components/tokens.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/tokens.cjs.map

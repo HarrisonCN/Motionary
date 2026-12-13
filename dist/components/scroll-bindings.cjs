@@ -278,4 +278,4 @@ exports.scrollPresetDirective = scrollPresetDirective;
 exports.toBinding = toBinding;
 exports.useScrollPresetVue = useScrollPresetVue;
 exports.vScrollPreset = vScrollPreset;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/components/scroll-bindings.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/scroll-bindings.cjs.map

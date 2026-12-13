@@ -15,4 +15,4 @@ function registerTextRoll() {
 exports.effect = effect;
 exports.register = registerTextRoll;
 exports.registerTextRoll = registerTextRoll;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/effects/text-roll.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/text-roll.cjs.map

@@ -218,4 +218,4 @@ function defineSignaturePad(tag = 'usa-signature-pad') {
 }
 
 exports.defineSignaturePad = defineSignaturePad;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/signature-pad.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/signature-pad.cjs.map

@@ -87,4 +87,4 @@ function defineVideoCard(tag = 'usa-video-card') {
 }
 
 export { defineVideoCard };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/video-card.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/video-card.js.map

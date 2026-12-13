@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-DNYQ97j0.cjs');
-var animImage = require('../chunks/anim-image-C4xuAMsD.cjs');
+var registry = require('../chunks/registry-B7O7HH_3.cjs');
+var animImage = require('../chunks/anim-image-C4l81JXM.cjs');
 
 /**
  * `motionary/runtime/format-apng` (10.4) — animated PNG (APNG) loader written
@@ -125,4 +125,4 @@ exports.formatApng = formatApng;
 exports.loadApng = loadApng;
 exports.parseApng = parseApng;
 exports.pngChunks = pngChunks;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/runtime/format-apng.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/runtime/format-apng.cjs.map

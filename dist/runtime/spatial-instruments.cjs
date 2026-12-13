@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-DNYQ97j0.cjs');
+var registry = require('../chunks/registry-B7O7HH_3.cjs');
 
 /**
  * @license
@@ -52980,4 +52980,4 @@ exports.createInstrument = createInstrument;
 exports.createOrb = createOrb;
 exports.createStage = createStage;
 exports.spatialInstruments = spatialInstruments;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/runtime/spatial-instruments.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/runtime/spatial-instruments.cjs.map

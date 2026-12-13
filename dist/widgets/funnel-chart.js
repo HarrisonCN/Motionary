@@ -63,4 +63,4 @@ function defineFunnelChart(tag = 'usa-funnel-chart') {
 }
 
 export { defineFunnelChart };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/funnel-chart.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/funnel-chart.js.map

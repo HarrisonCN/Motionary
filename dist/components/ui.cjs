@@ -5,6 +5,7 @@ var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var variants = require('../chunks/variants-WrlhzuSf.cjs');
 var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
+var restFeel = require('../chunks/rest-feel-DZtuQe5Q.cjs');
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {
@@ -834,7 +835,7 @@ function definePopover(tag = 'usa-popover') {
     }, { id: 'popover', text: css$2 });
 }
 
-var css$1 = "usa-badge{position:relative;display:inline-block}usa-badge .usa-badge-count{position:absolute;top:0;right:0;transform-origin:50% 50%;translate:45% -45%;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 11px/1 system-ui,sans-serif;color:var(--usa-accent-text,#fff);background:var(--usa-badge-color,#e5484d);box-shadow:0 0 0 2px var(--usa-badge-ring,Canvas);pointer-events:none}usa-badge[data-dot] .usa-badge-count{min-width:10px;width:10px;height:10px;padding:0}usa-badge .usa-badge-count[hidden]{display:none}usa-badge[pulse] .usa-badge-count::after{content:\"\";position:absolute;inset:0;border-radius:inherit;background:inherit;animation:usa-badge-pulse 1.6s ease-out infinite;z-index:-1}@keyframes usa-badge-pulse{from{transform:scale(1);opacity:0.6}to{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){usa-badge[pulse] .usa-badge-count::after{animation:none}}";
+var css$1 = "usa-badge{position:relative;display:inline-block}usa-badge .usa-badge-count{position:absolute;top:0;right:0;transform-origin:50% 50%;translate:45% -45%;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 11px/1 system-ui,sans-serif;color:var(--usa-accent-text,#fff);background:var(--usa-badge-color,#e5484d);box-shadow:0 0 0 2px var(--usa-badge-ring,Canvas);pointer-events:none}usa-badge[data-dot] .usa-badge-count{min-width:10px;width:10px;height:10px;padding:0}usa-badge .usa-badge-count[hidden]{display:none}usa-badge[pulse] .usa-badge-count::after{content:\"\";position:absolute;inset:0;border-radius:inherit;background:inherit;animation:usa-badge-pulse 1.6s ease-out infinite;z-index:-1}@keyframes usa-badge-pulse{from{transform:scale(1);opacity:0.6}to{transform:scale(2.4);opacity:0}}@media (prefers-reduced-motion:reduce){usa-badge[pulse] .usa-badge-count::after{animation:none}}usa-badge[data-mo-rest=\"badge\"] .usa-badge-count{animation:mo-rest-badge var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}html[data-mo-breath=\"rest\"] usa-badge[data-mo-rest]{--mo-rest-depth:0.5}html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) usa-badge[data-mo-rest]{--mo-rest-depth:0}html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) usa-badge[data-mo-rest] .usa-badge-count,html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) usa-badge[data-mo-rest] .usa-badge-count::after{animation-play-state:paused}@keyframes mo-rest-badge{0%,100%{scale:calc(1 - 0.0075 * var(--mo-rest-depth,1));animation-timing-function:cubic-bezier(0.45,0,0.55,1)}40%{scale:calc(1 + 0.0075 * var(--mo-rest-depth,1));animation-timing-function:cubic-bezier(0.3,0.2,0.1,1)}}@media (prefers-reduced-motion:reduce){usa-badge[data-mo-rest] .usa-badge-count{animation:none}}";
 
 function defineBadge(tag = 'usa-badge') {
     variants.adoptVariants();
@@ -842,9 +843,10 @@ function defineBadge(tag = 'usa-badge') {
         constructor() {
             super(...arguments);
             this._el = null;
+            this._rest = null;
         }
         static get observedAttributes() {
-            return ['value', 'max', 'dot', 'label', 'show-zero'];
+            return ['value', 'max', 'dot', 'label', 'show-zero', 'pulse'];
         }
         get value() {
             return this.str('value');
@@ -858,6 +860,7 @@ function defineBadge(tag = 'usa-badge') {
                 this._el.className = 'usa-badge-count';
                 this.append(this._el);
             }
+            this._rest ?? (this._rest = restFeel.restFeel(this, this, 'badge', () => this.hasAttribute('pulse') && !!this._el && !this._el.hidden));
             this.sync(false);
         }
         changed(name) {
@@ -867,6 +870,7 @@ function defineBadge(tag = 'usa-badge') {
             const el = this._el;
             if (!el)
                 return;
+            queueMicrotask(() => this._rest?.());
             const raw = this.value;
             const n = Number(raw);
             const max = this.num('max', 99);
@@ -954,4 +958,4 @@ exports.definePullRefresh = definePullRefresh;
 exports.defineSlider = defineSlider;
 exports.defineTabs = defineTabs;
 exports.defineUiComponents = defineUiComponents;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/components/ui.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/ui.cjs.map

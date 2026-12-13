@@ -126,7 +126,7 @@ declare function definePopover(tag?: string): CustomElementConstructor | undefin
  * spring whenever the value changes and pulses with `pulse`.
  * Attributes: `value` (number or text; 0 / empty hides it unless
  * `show-zero`), `max` (99 → "99+"), `dot`, `pulse`, `label` (accessible
- * text, default "{n} new"), `variant`. Reduced motion: no bump or pulse.
+ * text, default "{n} new"), `variant`. 18.3: a badge with `pulse` also breathes in volume (1.5 %) with the page. Reduced motion: no bump or pulse.
  */
 interface UsaBadgeElement extends UsaElement {
     value: string;

@@ -5,4 +5,4 @@ var widgets_cableConnect = require('../chunks/cable-connect-CAkJLruy.cjs');
 
 
 exports.defineCableConnect = widgets_cableConnect.defineCableConnect;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/cable-connect.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/cable-connect.cjs.map

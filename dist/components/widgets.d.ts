@@ -8085,7 +8085,7 @@ declare function defineLyrics(tag?: string): CustomElementConstructor | undefine
  * `<usa-bar-chart>` (7.2) — an animated bar chart from data: bars grow in a
  * stagger on first view, value labels count with them, and new data glides
  * every bar to its new height (bars that appear grow, bars that leave
- * shrink). Data from `data` (`[{ label, value }]`), a `values` +
+ * shrink). 18.3: with `live`, the newest (last) bar breathes in light with the page. Data from `data` (`[{ label, value }]`), a `values` +
  * `labels` attribute pair, or `<data value="…">label</data>` children.
  * `max`, `unit`, `horizontal`. Accessible as a list of "label: value"
  * items. Reduced motion: no growth or glide.

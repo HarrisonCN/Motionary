@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { g as glassActionButton } from '../chunks/action-button-BNd_7hhT.js';
 import { B as injectLg, J as keepText, K as iconOf, D as tuck, E as oneOf, I as ownClass, N as numIn } from '../chunks/kit-CSMalWas.js';
-import { g as glassBreath } from '../chunks/breath-DaXG4F1M.js';
+import { g as glassBreath } from '../chunks/breath-BLf9BQhY.js';
 
 function defineGlassActionButton(tag = 'usa-glass-action-button') {
     const ctor = defineElement(tag, (Base) => class GlassActionButton extends Base {
@@ -105,4 +105,4 @@ function defineGlassActionButton(tag = 'usa-glass-action-button') {
 }
 
 export { defineGlassActionButton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/glass-action-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/glass-action-button.js.map

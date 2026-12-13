@@ -5,4 +5,4 @@ var widgets_switch = require('../chunks/switch-DNcYeNhs.cjs');
 
 
 exports.defineSwitch = widgets_switch.defineSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/switch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/switch.cjs.map
