@@ -607,7 +607,7 @@ interface LegacyEvents {
   'usa-align-switch': { 'usa:change': CustomEvent<any> };
   'usa-ambient': {};
   'usa-analog-stick': { 'usa:move': CustomEvent<any>; 'usa:release': CustomEvent<any> };
-  'usa-anemometer': { 'usa:gust': CustomEvent<any> };
+  'usa-anemometer': { 'usa:change': CustomEvent<any>; 'usa:gust': CustomEvent<any>; 'usa:input': CustomEvent<any> };
   'usa-anim-icon': {};
   'usa-announcement-bar': { 'usa:change': CustomEvent<any>; 'usa:dismiss': CustomEvent<any> };
   'usa-aquarium': { 'usa:eat': CustomEvent<any>; 'usa:feed': CustomEvent<any>; 'usa:tap': CustomEvent<any> };
@@ -624,12 +624,12 @@ interface LegacyEvents {
   'usa-balance-scale': { 'usa:balance': CustomEvent<any>; 'usa:change': CustomEvent<any> };
   'usa-bar-chart': {};
   'usa-bar-race': { 'usa:frame': CustomEvent<any> };
-  'usa-barometer': { 'usa:set': CustomEvent<any> };
+  'usa-barometer': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any>; 'usa:set': CustomEvent<any> };
   'usa-bell-toggle': { 'usa:change': CustomEvent<any> };
   'usa-bento': {};
   'usa-bezier-lab': { 'usa:action': CustomEvent<any>; 'usa:change': CustomEvent<any> };
   'usa-bg-generator': { 'usa:change': CustomEvent<any> };
-  'usa-binoculars': { 'usa:sharp': CustomEvent<any> };
+  'usa-binoculars': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any>; 'usa:sharp': CustomEvent<any> };
   'usa-blobs': {};
   'usa-bloom-toggle': { 'usa:change': CustomEvent<any> };
   'usa-bookshelf': { 'usa:close': CustomEvent<any>; 'usa:open': CustomEvent<any> };
@@ -682,7 +682,7 @@ interface LegacyEvents {
   'usa-comment-thread': { 'usa:like': CustomEvent<any>; 'usa:reply': CustomEvent<any>; 'usa:toggle': CustomEvent<any> };
   'usa-compare': { 'usa:change': CustomEvent<any> };
   'usa-comparison-table': { 'usa:filter': CustomEvent<any> };
-  'usa-compass': {};
+  'usa-compass': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any> };
   'usa-connect-beam': {};
   'usa-consent': { 'usa:change': CustomEvent<any>; 'usa:consent': CustomEvent<any> };
   'usa-contact-sheet': { 'usa:change': CustomEvent<any>; 'usa:open': CustomEvent<any> };
@@ -848,7 +848,7 @@ interface LegacyEvents {
   'usa-kite': { 'usa:change': CustomEvent<any> };
   'usa-kpi': {};
   'usa-label-maker': { 'usa:cut': CustomEvent<any>; 'usa:print': CustomEvent<any> };
-  'usa-lantern': {};
+  'usa-lantern': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any> };
   'usa-lava-lamp': { 'usa:power': CustomEvent<any>; 'usa:warm': CustomEvent<any> };
   'usa-leaderboard': { 'usa:rank': CustomEvent<any> };
   'usa-leaf-tabs': { 'usa:change': CustomEvent<any> };
@@ -1092,7 +1092,7 @@ interface LegacyEvents {
   'usa-squish-stepper': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any> };
   'usa-stack-slider': { 'usa:change': CustomEvent<any> };
   'usa-stagger': { 'usa:complete': CustomEvent<any>; 'usa:enter': CustomEvent<any> };
-  'usa-star-finder': {};
+  'usa-star-finder': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any> };
   'usa-star-rating': { 'usa:change': CustomEvent<any> };
   'usa-status-pill': { 'usa:action': CustomEvent<any>; 'usa:change': CustomEvent<any>; 'usa:complete': CustomEvent<any>; 'usa:tick': CustomEvent<any> };
   'usa-step-track': { 'usa:change': CustomEvent<any> };
@@ -1109,7 +1109,7 @@ interface LegacyEvents {
   'usa-subscribe': { 'usa:done': CustomEvent<any>; 'usa:error': CustomEvent<any>; 'usa:subscribe': CustomEvent<any> };
   'usa-suggestion-chips': { 'usa:pick': CustomEvent<any> };
   'usa-sun-timeline': { 'usa:action': CustomEvent<any>; 'usa:change': CustomEvent<any>; 'usa:complete': CustomEvent<any>; 'usa:tick': CustomEvent<any> };
-  'usa-sundial': {};
+  'usa-sundial': { 'usa:change': CustomEvent<any>; 'usa:input': CustomEvent<any> };
   'usa-sweep-lines': {};
   'usa-swing-sign': { 'usa:flip': CustomEvent<any> };
   'usa-swipe-deck': { 'usa:empty': CustomEvent<any>; 'usa:swipe': CustomEvent<any> };
