@@ -1,4 +1,5 @@
 import { defineElement, type UsaElement } from '../base';
+import { restFeel } from '../physics/rest-feel';
 import css from './aurora.css?raw';
 
 /**
@@ -8,6 +9,7 @@ import css from './aurora.css?raw';
  *
  * Attributes: `colors` (comma-separated, default violet / cyan / pink),
  * `speed` (multiplier, 1), `intensity` (0–1 opacity, 0.7), `paused`.
+ * 18.4: the layer also breathes in light (±3 %) with the page while it is on screen and not `paused`.
  * Reduced motion: a still gradient.
  */
 export type UsaAuroraElement = UsaElement;
@@ -22,6 +24,7 @@ export function defineAurora(tag = 'usa-aurora'): CustomElementConstructor | und
         }
 
         private _layer: HTMLElement | null = null;
+        private _rest: (() => void) | null = null;
 
         mount(): void {
           if (!this._layer) {
@@ -39,6 +42,8 @@ export function defineAurora(tag = 'usa-aurora'): CustomElementConstructor | und
           this.style.setProperty('--usa-aurora-speed', `${(18 / Math.max(0.05, speed)).toFixed(2)}s`);
           this.style.setProperty('--usa-aurora-opacity', String(this.num('intensity', 0.7)));
           this.inView((v) => this.toggleAttribute('data-offscreen', !v));
+          this._rest ??= restFeel(this, this._layer, 'background', () => !this.hasAttribute('paused'), { offscreen: true });
+          this._rest();
         }
       },
     { id: 'aurora', text: css }

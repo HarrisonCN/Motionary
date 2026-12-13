@@ -1,9 +1,11 @@
 import { defineElement, type UsaElement } from '../base';
 import { clampN, ownChildren, part, dropParts } from './shared';
+import { restFeel } from '../physics/rest-feel';
 import css from './carousel.css?raw';
 
 /**
  * `<usa-carousel>` (6.2) — swipeable carousel / slider. Each child is a slide.
+ * 18.4: with more than one slide the carousel breathes in volume (0.6 %) with the page while it is on screen.
  * Attributes: `effect` (`slide` · `fade` · `scale` · `cards` — 3D coverflow),
  * `autoplay` (ms; pauses on hover, focus, when off screen and under reduced
  * motion), `loop`, `index`, `label` ("Carousel"), `no-controls`, `no-dots`.
@@ -50,7 +52,9 @@ export function defineCarousel(tag = 'usa-carousel'): CustomElementConstructor |
           return (CAROUSEL_EFFECTS as readonly string[]).includes(e) ? e : 'slide';
         }
 
+        private _rest: (() => void) | null = null;
         mount(): void {
+          this._rest ??= restFeel(this, this, 'gallery', () => this._slides.length > 1, { offscreen: true });
           this.dataset.effect = this.effect; // (not the observed attribute: no re-mount loop)
           this.toggleAttribute('data-reduced', this.reduced);
           const old = this.querySelector<HTMLElement>(':scope > .usa-carousel-viewport');
