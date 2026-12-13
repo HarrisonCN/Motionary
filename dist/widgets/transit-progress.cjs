@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-D_IoPSUY.cjs');
+var activity = require('../chunks/activity-Buo4FLH8.cjs');
 
 function defineTransitProgress(tag = 'usa-transit-progress') {
     const ctor = base.defineElement(tag, Base => {

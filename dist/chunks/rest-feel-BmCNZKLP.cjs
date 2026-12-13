@@ -78,6 +78,11 @@ function restFeel(host, el, family, live = () => true, opts = {}) {
         mo.observe(html, { attributes: true, attributeFilter: ['data-mo-era'] });
         host.onCleanup(() => mo.disconnect());
     }
+    // 18.5: the page hands the breath focus over (`getBreath().focus(el)`): re-read whether this part may breathe now
+    if (typeof document !== 'undefined') {
+        document.addEventListener('mo-breath-focus', sync);
+        host.onCleanup(() => document.removeEventListener('mo-breath-focus', sync));
+    }
     if (opts.offscreen && typeof IntersectionObserver !== 'undefined') {
         const io = new IntersectionObserver((entries) => {
             for (const e of entries)
@@ -98,4 +103,4 @@ function restFeel(host, el, family, live = () => true, opts = {}) {
 }
 
 exports.restFeel = restFeel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/rest-feel-B-OW-l9I.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/rest-feel-BmCNZKLP.cjs.map

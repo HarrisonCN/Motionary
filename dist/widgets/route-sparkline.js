@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, h as routeView } from '../chunks/activity-D1stIR5v.js';
+import { c as css, a as activityClass, h as routeView } from '../chunks/activity-D8jgtG_D.js';
 
 function defineRouteSparkline(tag = 'usa-route-sparkline') {
     const ctor = defineElement(tag, Base => {

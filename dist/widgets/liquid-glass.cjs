@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
-var restFeel = require('../chunks/rest-feel-B-OW-l9I.cjs');
+var restFeel = require('../chunks/rest-feel-BmCNZKLP.cjs');
 var motionSurfaces = require('../chunks/motion-surfaces-BM4Zby4p.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';

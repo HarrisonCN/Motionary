@@ -5,7 +5,7 @@ var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var variants = require('../chunks/variants-WrlhzuSf.cjs');
 var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
-var restFeel = require('../chunks/rest-feel-B-OW-l9I.cjs');
+var restFeel = require('../chunks/rest-feel-BmCNZKLP.cjs');
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {

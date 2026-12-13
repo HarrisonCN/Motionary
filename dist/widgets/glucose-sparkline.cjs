@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-D_IoPSUY.cjs');
+var activity = require('../chunks/activity-Buo4FLH8.cjs');
 
 function defineGlucoseSparkline(tag = 'usa-glucose-sparkline') {
     const ctor = base.defineElement(tag, Base => {
