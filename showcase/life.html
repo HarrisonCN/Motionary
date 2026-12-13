@@ -27,6 +27,13 @@
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
     .wrap { width: var(--wide); margin-inline: auto; }
 
+    /* ── 08 parts ──────────────────────────────────────────── */
+    .live-parts { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+    .parts-demo { display: grid; gap: 18px; align-content: start; }
+    .parts-aurora { position: relative; height: 120px; border-radius: 18px; overflow: hidden; background: var(--black); }
+    .parts-read ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+    @media (max-width: 760px) { .live-parts { grid-template-columns: 1fr; } }
+
     /* ── top bar ───────────────────────────────────────────── */
     .bar { position: absolute; inset: 0 0 auto; z-index: 3; color: var(--on-black); }
     .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 13px; }
@@ -406,11 +413,38 @@ b.subscribe(({ value, depth }) =&gt; {        <span class="c">// 每帧一次，
 b.focus(el);                               <span class="c">// 一次只有它在呼吸</span></pre>
       </div>
     </section>
+    <section class="chapter cool" id="parts" aria-labelledby="t-parts">
+      <div class="wrap">
+        <div class="head">
+          <span class="num">08</span>
+          <div>
+            <h2 id="t-parts">真组件，真数字：谁在按，谁在呼吸。</h2>
+            <p>18.1 到 18.4 把按压蓄力和静止呼吸放进了表单、导航、数据和表面四类组件。下面是几个真的组件。按住开关试试；右边的清单每半秒读一次页面上带 <code>data-mo-rest</code> 的元素，一页同时最多 6 个在呼吸，其余等位。用上面第 07 节的开关切到 17，清单会清空。</p>
+          </div>
+        </div>
+        <div class="live-parts">
+          <div class="bay parts-demo">
+            <usa-switch checked><span>按住我</span></usa-switch>
+            <usa-checkbox checked><span>也可以按住</span></usa-checkbox>
+            <usa-progress value="42" max="100" aria-label="进度"></usa-progress>
+            <usa-badge pulse>3</usa-badge>
+            <div class="parts-aurora"><usa-aurora></usa-aurora></div>
+          </div>
+          <div class="parts-read">
+            <div class="mono" id="parts-count">0 / 6 在呼吸</div>
+            <ul id="parts-list" class="mono" aria-live="off"></ul>
+          </div>
+        </div>
+        <pre class="code"><span class="c"># 你的项目里有哪些会按、会呼吸，按家族列出（退出码 0）</span>
+npx motionary doctor --breath src</pre>
+        <p class="note"><code>doctor --breath</code> 读你的 HTML、JSX、Vue 和 Svelte 源码，列出每个会按压或会呼吸的组件、它的家族、哪些保持静止（没有 <code>pulse</code> 的徽标、没有 <code>live</code> 的图表），以及哪一页超过 6 个。交接规则见 <a href="../docs/MOTION.md">docs/MOTION.md</a>。</p>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>Motionary · 生命与呼吸 · 18.0 设计方向，17.33 起可预览。<a href="../docs/life-and-breath.md">完整说明</a> · <a href="../docs/design-spec.md">设计规范</a></span>
+      <span>Motionary · 生命与呼吸 · 18.5 · 17.33 起可预览。<a href="../docs/life-and-breath.md">完整说明</a> · <a href="../docs/design-spec.md">设计规范</a></span>
       <span class="mono">period 5500 ms · inhale 40% · rest 45 s · sleep 180 s</span>
     </div>
   </footer>
@@ -734,6 +768,19 @@ b.focus(el);                               <span class="c">// 一次只有它在
     b.subscribe(frame);
     // first paint before the first frame arrives
     frame(b.sample());
+
+    /* ── 08: which parts of this page breathe now ───────────────────────── */
+    import('../dist/components.js').then(({ defineComponents }) => {
+      defineComponents();
+      const list = $('#parts-list'), count = $('#parts-count');
+      const read = () => {
+        const on = $$('[data-mo-rest]');
+        count.textContent = `${on.length} / 6 在呼吸`;
+        list.replaceChildren(...on.map((el) => { const li = document.createElement('li'); li.textContent = `${el.localName} · ${el.getAttribute('data-mo-rest')}`; return li; }));
+      };
+      read();
+      setInterval(read, 500);
+    }).catch(() => { $('#parts-count').textContent = '需要先构建 dist/'; });
   </script>
 </body>
 </html>

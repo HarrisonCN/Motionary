@@ -125,3 +125,13 @@ A few starting points:
   document.querySelector('mo-notch-slider').addEventListener('usa:change', (e) => console.log(e.detail.value));
 </script>
 ```
+
+## 18 rules: life and breath
+
+A project on Motionary 18 gets the 18 feel by default: pressable components sink while held and settle on `spring.alive`
+(18.1 forms, 18.2 surfaces), the live part of data and surface components breathes with the one page breath at rest
+(18.3, 18.4: marked `data-mo-rest`), only on screen, at most 6 at once, one focused element at a time
+(`getBreath().focus(el)`), and everything is still under `prefers-reduced-motion` and in a hidden tab. Keep the 17 feel
+with `<html data-mo-era="17">`. Do not add your own position-moving idle loops to these components or set `data-mo-press`
+/ `data-mo-rest` by hand. List what presses and breathes with `npx motionary doctor --breath [paths]` (exit 0, `--json`
+for tools); the one-page rules are in `docs/MOTION.md`.
