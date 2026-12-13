@@ -773,6 +773,14 @@ npx motionary doctor --breath src</pre>
     import('../dist/components.js').then(({ defineComponents }) => {
       defineComponents();
       const list = $('#parts-list'), count = $('#parts-count');
+      // the page's one breathing thing (chapter 03) hands over while this demo is on screen, so its parts can rest-breathe
+      const demo = $('.parts-demo');
+      new IntersectionObserver((es) => {
+        for (const e of es) {
+          if (e.isIntersecting) b.focus(demo);
+          else if (b.focused === demo) b.focus(cells[4]);
+        }
+      }).observe(demo);
       const read = () => {
         const on = $$('[data-mo-rest]');
         count.textContent = `${on.length} / 6 在呼吸`;
