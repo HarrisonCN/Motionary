@@ -114,4 +114,4 @@ exports.seeded = seeded;
 exports.stageAt = stageAt;
 exports.stageLoop = stageLoop;
 exports.totalSeconds = totalSeconds;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/chunks/agent-kit-18-Dt3bE7lY.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/agent-kit-18-Dt3bE7lY.cjs.map

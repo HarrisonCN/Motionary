@@ -287,4 +287,4 @@ function defineRotaryDial(tag = 'usa-rotary-dial') {
 }
 
 exports.defineRotaryDial = defineRotaryDial;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/rotary-dial.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/rotary-dial.cjs.map

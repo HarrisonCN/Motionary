@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-DJWEA5_m.cjs');
+var activity = require('../chunks/activity-BzcOJp0I.cjs');
 
 function defineRaceTelemetry(tag = 'usa-race-telemetry') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineRaceTelemetry(tag = 'usa-race-telemetry') {
 }
 
 exports.defineRaceTelemetry = defineRaceTelemetry;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/race-telemetry.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/race-telemetry.cjs.map

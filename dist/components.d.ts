@@ -1053,6 +1053,8 @@ declare function defineSkeleton(tag?: string): CustomElementConstructor | undefi
  * Attributes: `value`, `max` (100), `indeterminate`, `state`
  * (`paused` | `error` — the WinUI states), `label` (accessible name).
  * `role="progressbar"` with `aria-valuenow` when determinate.
+ * 18.3: a bar that is still filling (determinate, below 100 %, not paused or in error) breathes in light with the page
+ * (`restFeel`, family `progress`; `data-mo-era="17"` and reduced motion add nothing).
  * Reduced motion: no glide; indeterminate becomes a gentle pulse.
  */
 interface UsaProgressElement extends UsaElement {
@@ -1924,7 +1926,7 @@ declare function definePopover(tag?: string): CustomElementConstructor | undefin
  * spring whenever the value changes and pulses with `pulse`.
  * Attributes: `value` (number or text; 0 / empty hides it unless
  * `show-zero`), `max` (99 → "99+"), `dot`, `pulse`, `label` (accessible
- * text, default "{n} new"), `variant`. Reduced motion: no bump or pulse.
+ * text, default "{n} new"), `variant`. 18.3: a badge with `pulse` also breathes in volume (1.5 %) with the page. Reduced motion: no bump or pulse.
  */
 interface UsaBadgeElement extends UsaElement {
     value: string;

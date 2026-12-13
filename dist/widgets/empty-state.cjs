@@ -5,4 +5,4 @@ var widgets_emptyState = require('../chunks/empty-state-xx_Vl-Su.cjs');
 
 
 exports.defineEmptyState = widgets_emptyState.defineEmptyState;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/empty-state.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/empty-state.cjs.map

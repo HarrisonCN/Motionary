@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-DJWEA5_m.cjs');
+var activity = require('../chunks/activity-BzcOJp0I.cjs');
 
 function defineRideStatus(tag = 'usa-ride-status') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineRideStatus(tag = 'usa-ride-status') {
 }
 
 exports.defineRideStatus = defineRideStatus;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/ride-status.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/ride-status.cjs.map

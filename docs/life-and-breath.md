@@ -78,7 +78,7 @@ breath and the 18 press on `<usa-button>`. Keep the 17 feel on a page with
 
 or `setMotionEra('17')` from `motionary/components/tokens` (applies the 17 tokens and sets the attribute; returns an
 undo function). In 17.33 to 17.34, `data-mo-era="18"` previewed all this. Press anticipation for the other component
-families lands in 18.x, one family at a time: the form controls in 18.1, cards, navigation and menus in 18.2.
+families lands in 18.x, one family at a time: the form controls in 18.1, cards, navigation and menus in 18.2. Rest states follow the same way: the data and status family (progress, badge, toast, bar chart, live activity) in 18.3.
 
 ## Plan
 
@@ -88,4 +88,5 @@ families lands in 18.x, one family at a time: the form controls in 18.1, cards, 
 | 18.0 | The defaults change ([deprecations-v18.md](./deprecations-v18.md)): the 18 tokens, the stagger variance, loaders on the page breath, the 18 press on `<usa-button>`; `data-mo-era="17"` keeps the 17 feel. Nothing is removed. |
 | 18.1 | Press feel I: the form controls (switch, checkbox, segmented, slider thumb, number stepper, select / combobox) sink while held and settle on `spring.alive`. |
 | 18.2 | Press feel II: tabs, filter chips, expand-cards panel heads, menu items, the FAB, navbar links and buttons, and click-flip / expand cards sink while held and settle on `spring.alive`. |
-| 18.3+ | Rest states per component family. |
+| 18.3 | Rest states I: the live part of the progress, badge, toast, chart and live-activity families breathes with the page (light, volume or shadow only) and rests, sleeps and stops with it; one at a time. |
+| 18.4+ | Rest states for the other component families. |

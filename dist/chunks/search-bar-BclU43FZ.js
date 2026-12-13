@@ -184,4 +184,4 @@ function defineSearchBar(tag = 'usa-search-bar') {
 }
 
 export { defineSearchBar as d, matchSuggestions as m };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/chunks/search-bar-BclU43FZ.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/search-bar-BclU43FZ.js.map

@@ -1,2 +1,2 @@
 export { d as defineOrbitRings } from '../chunks/orbit-rings-BLw4b3io.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/orbit-rings.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/orbit-rings.js.map

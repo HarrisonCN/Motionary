@@ -25,3 +25,9 @@ usa-toaster .usa-toast-action { color: var(--usa-toast-accent); font-weight: 600
 usa-toaster .usa-toast-close { opacity: 0.6; line-height: 0; padding: 3px; }
 usa-toaster .usa-toast-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 usa-toaster .usa-toast-action:hover, usa-toaster .usa-toast-close:hover { background: color-mix(in srgb, currentColor 10%, transparent); opacity: 1; }
+/* 18.3 rest: the newest toast breathes in shadow (±8 %) and a 0.6 % volume with the page; resting halves it, sleep and reduced motion stop it */
+usa-toaster .usa-toast[data-mo-rest="toast"] { animation: mo-rest-toast var(--mo-rest-period, 5500ms) var(--mo-rest-delay, 0ms) infinite; }
+html[data-mo-breath="rest"] usa-toaster .usa-toast[data-mo-rest] { --mo-rest-depth: 0.5; }
+html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-toaster .usa-toast[data-mo-rest] { --mo-rest-depth: 0; animation-play-state: paused; }
+@keyframes mo-rest-toast { 0%, 100% { scale: calc(1 - 0.003 * var(--mo-rest-depth, 1)); box-shadow: 0 8px 28px -8px rgb(0 0 0 / calc(0.35 - 0.028 * var(--mo-rest-depth, 1))); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 40% { scale: calc(1 + 0.003 * var(--mo-rest-depth, 1)); box-shadow: 0 8px 28px -8px rgb(0 0 0 / calc(0.35 + 0.028 * var(--mo-rest-depth, 1))); animation-timing-function: cubic-bezier(0.3, 0.2, 0.1, 1); } }
+@media (prefers-reduced-motion: reduce) { usa-toaster .usa-toast[data-mo-rest] { animation: none; } }

@@ -15,4 +15,4 @@ function registerGlitterGlint() {
 exports.effect = effect;
 exports.register = registerGlitterGlint;
 exports.registerGlitterGlint = registerGlitterGlint;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/effects/glitter-glint.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/glitter-glint.cjs.map

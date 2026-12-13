@@ -5,4 +5,4 @@ var widgets_tagCloud = require('../chunks/tag-cloud-DOzHJF5g.cjs');
 
 
 exports.defineTagCloud = widgets_tagCloud.defineTagCloud;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/tag-cloud.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/tag-cloud.cjs.map

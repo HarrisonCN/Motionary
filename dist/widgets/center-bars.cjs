@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-BCKIShbC.cjs');
+var loaders = require('../chunks/loaders-BFLeOGGm.cjs');
 
 function defineCenterBars(tag = 'usa-center-bars') {
     const ctor = base.defineElement(tag, Base => class CenterBars extends Base {
@@ -20,4 +20,4 @@ function defineCenterBars(tag = 'usa-center-bars') {
 }
 
 exports.defineCenterBars = defineCenterBars;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/center-bars.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/center-bars.cjs.map

@@ -94,4 +94,4 @@ function defineComparisonTable(tag = 'usa-comparison-table') {
 }
 
 exports.defineComparisonTable = defineComparisonTable;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/comparison-table.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/comparison-table.cjs.map

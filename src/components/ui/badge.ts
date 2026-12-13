@@ -1,5 +1,6 @@
 import { defineElement, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
+import { restFeel } from '../physics/rest-feel';
 import { adoptVariants } from './variants';
 import css from './badge.css?raw';
 
@@ -8,7 +9,7 @@ import css from './badge.css?raw';
  * spring whenever the value changes and pulses with `pulse`.
  * Attributes: `value` (number or text; 0 / empty hides it unless
  * `show-zero`), `max` (99 → "99+"), `dot`, `pulse`, `label` (accessible
- * text, default "{n} new"), `variant`. Reduced motion: no bump or pulse.
+ * text, default "{n} new"), `variant`. 18.3: a badge with `pulse` also breathes in volume (1.5 %) with the page. Reduced motion: no bump or pulse.
  */
 export interface UsaBadgeElement extends UsaElement {
   value: string;
@@ -21,9 +22,10 @@ export function defineBadge(tag = 'usa-badge'): CustomElementConstructor | undef
     (Base) =>
       class UsaBadge extends Base {
         static get observedAttributes(): string[] {
-          return ['value', 'max', 'dot', 'label', 'show-zero'];
+          return ['value', 'max', 'dot', 'label', 'show-zero', 'pulse'];
         }
         private _el: HTMLElement | null = null;
+        private _rest: (() => void) | null = null;
         get value(): string {
           return this.str('value');
         }
@@ -37,6 +39,7 @@ export function defineBadge(tag = 'usa-badge'): CustomElementConstructor | undef
             this._el.className = 'usa-badge-count';
             this.append(this._el);
           }
+          this._rest ??= restFeel(this, this, 'badge', () => this.hasAttribute('pulse') && !!this._el && !this._el.hidden);
           this.sync(false);
         }
 
@@ -47,6 +50,7 @@ export function defineBadge(tag = 'usa-badge'): CustomElementConstructor | undef
         private sync(bump: boolean): void {
           const el = this._el;
           if (!el) return;
+          queueMicrotask(() => this._rest?.());
           const raw = this.value;
           const n = Number(raw);
           const max = this.num('max', 99);

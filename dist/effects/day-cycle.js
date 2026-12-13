@@ -11,4 +11,4 @@ function registerDayCycle() {
 }
 
 export { effect, registerDayCycle as register, registerDayCycle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/effects/day-cycle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/day-cycle.js.map

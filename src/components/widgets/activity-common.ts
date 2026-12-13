@@ -1,3 +1,4 @@
+import { restFeel } from '../physics/rest-feel';
 import { type UsaBase, type UsaElement } from '../base';
 
 export type ActivityData = Record<string, string | number | boolean | null>;
@@ -87,7 +88,10 @@ export function activityClass(Base: ActivityBase, kind: string, render: (el: Usa
       const part = document.createElement('div'); part.className = 'usa-ac-content'; part.setAttribute('data-usa-activity-part', ''); this.prepend(part);
       let visible = typeof IntersectionObserver === 'undefined', timer: ReturnType<typeof setInterval> | undefined, last = 0;
       const stop = () => { if (timer !== undefined) clearInterval(timer); timer = undefined; };
+      // 18.3: a running activity breathes with the page (shadow and volume only)
+      let rest: (() => void) | undefined;
       const sync = () => {
+        rest?.();
         this.setAttribute('aria-label', this.str('label', kind.replace(/-/g, ' ')));
         patchActivity(part, render(this));
         const active = visible && !document.hidden && !this.flag('disabled');
@@ -108,6 +112,7 @@ export function activityClass(Base: ActivityBase, kind: string, render: (el: Usa
           }
         } else stop();
       };
+      rest = restFeel(this, this, 'activity', () => visible && !document.hidden && this.flag('running') && !this.flag('disabled'));
       this._paint = sync;
       this.listen(part, 'click', (event: MouseEvent) => {
         const b = (event.target as Element).closest<HTMLButtonElement>('button[data-action]');

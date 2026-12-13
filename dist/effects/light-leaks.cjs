@@ -15,4 +15,4 @@ function registerLightLeaks() {
 exports.effect = effect;
 exports.register = registerLightLeaks;
 exports.registerLightLeaks = registerLightLeaks;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/effects/light-leaks.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/light-leaks.cjs.map

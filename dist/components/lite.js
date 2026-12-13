@@ -4510,11 +4510,91 @@ function defineSkeleton(tag = 'usa-skeleton') {
     });
 }
 
+/**
+ * Module registry shared by every copy of `motionary/runtime` on the page
+ * (ESM, CJS and the CDN IIFE builds all read the same `globalThis` slot),
+ * so a component never needs to import the runtime itself — it asks for a
+ * module with `requireModule()` and gets a clear error when it is missing.
+ * Nothing here touches `window` / `document`: safe to import during SSR and
+ * inside Web Workers.
+ */
+/** Runtime version (kept in sync with the package version by the release script). */
+const RUNTIME_VERSION = '18.3.0';
+const KEY$2 = /*#__PURE__*/ Symbol.for('motionary.runtime');
+/** The page-wide registry (created on first use). */
+function registry() {
+    const g = globalThis;
+    return (g[KEY$2] || (g[KEY$2] = { version: RUNTIME_VERSION, modules: new Map(), slots: {} }));
+}
+
+/**
+ * 18.3 "Rest states I: data and status" — one rest feel for the progress, badge, toast, chart and live-activity families.
+ *
+ * Rules 2, 3, 6 and 7 of Life & breath, for the things that stay on screen while nobody touches them: a *live* part
+ * (a bar that is still filling, a badge that pulses, the newest toast, the latest bar of a chart, a running activity)
+ * breathes with the page: only volume, light and shadow change, never position, and only by the amounts the family
+ * names (`REST_FEEL_AMOUNT`). The motion is a CSS loop lined up with the page breath, so nothing is written per frame.
+ *
+ * - After 45 s without input the page breath gets shallower (`html[data-mo-breath="rest"]`: half the depth), after
+ *   3 minutes it stops and a hidden tab sleeps at once (`"sleep"`; `"still"` is reduced motion): the loop pauses.
+ * - One thing at a time: when the page names the element that breathes (`getBreath().focus(el)`), the others in these
+ *   families stay still.
+ * - `data-mo-era="17"` and `prefers-reduced-motion: reduce` add nothing at all.
+ * - `data-mo-rest="<family>"` sits on the part while it breathes; the CSS of each component reads it.
+ */
+/** The attribute on a part while it breathes. */
+const REST_FEEL_ATTR = 'data-mo-rest';
+const PERIOD = 5500;
+/** Whether the rest feel runs for this page at all: the 18 era with motion allowed. */
+function restFeelActive(reduced, root) {
+    return !reduced && motionEra(root) !== '17';
+}
+/** The negative delay (ms) that puts a loop of `period` ms in phase with the page breath at `nowMs`. */
+function restFeelDelay(nowMs, period = PERIOD) {
+    const d = -(((nowMs % period) + period) % period);
+    return d === 0 ? 0 : Math.round(d);
+}
+/** Whether `el` may breathe now: nothing else is the page's one breathing thing. */
+function restFeelMayBreathe(el) {
+    const b = registry().slots.breath;
+    const f = b?.focused;
+    return !f || f === el || f.contains(el) || el.contains(f);
+}
+/**
+ * Let `el` (a live part of `family`) breathe at rest. `live()` says whether it is live right now.
+ * Returns the function that re-reads the state; call it when the part's own state changes. Listeners are removed with the element.
+ */
+function restFeel(host, el, family, live = () => true) {
+    const html = typeof document !== 'undefined' ? document.documentElement : null;
+    const sync = () => {
+        if (!restFeelActive(host.reduced, html) || !live() || !restFeelMayBreathe(el)) {
+            el.removeAttribute(REST_FEEL_ATTR);
+            el.style.removeProperty('--mo-rest-period');
+            el.style.removeProperty('--mo-rest-delay');
+            return;
+        }
+        const b = registry().slots.breath;
+        const period = b?.period && b.period > 0 ? b.period : PERIOD;
+        el.setAttribute(REST_FEEL_ATTR, family);
+        el.style.setProperty('--mo-rest-period', `${period}ms`);
+        el.style.setProperty('--mo-rest-delay', `${restFeelDelay(typeof performance !== 'undefined' ? performance.now() : 0, period)}ms`);
+    };
+    if (html && typeof MutationObserver !== 'undefined') {
+        const mo = new MutationObserver(sync);
+        mo.observe(html, { attributes: true, attributeFilter: ['data-mo-era'] });
+        host.onCleanup(() => mo.disconnect());
+    }
+    host.onCleanup(() => el.removeAttribute(REST_FEEL_ATTR));
+    sync();
+    return sync;
+}
+
 function defineProgress(tag = 'usa-progress') {
     return defineElement(tag, (Base) => class UsaProgress extends Base {
         constructor() {
             super(...arguments);
             this._fill = null;
+            this._rest = null;
         }
         static get observedAttributes() {
             return ['value', 'max', 'indeterminate', 'label'];
@@ -4549,9 +4629,14 @@ function defineProgress(tag = 'usa-progress') {
                 this._fill = this.firstElementChild;
             }
             this.setAttribute('role', 'progressbar');
+            this._rest ?? (this._rest = restFeel(this, this, 'progress', () => {
+                const r = this.ratio;
+                return r !== null && r > 0 && r < 1 && !this.hasAttribute('state');
+            }));
             this.sync();
         }
         sync() {
+            this._rest?.();
             const ratio = this.ratio;
             const label = this.getAttribute('label');
             if (label)
@@ -4582,6 +4667,10 @@ const ICONS = {
 };
 function defineToaster(tag = 'usa-toaster') {
     return defineElement(tag, (Base) => class UsaToaster extends Base {
+        constructor() {
+            super(...arguments);
+            this._rests = new Set();
+        }
         static get observedAttributes() {
             return ['label', 'position', 'max'];
         }
@@ -4612,6 +4701,10 @@ function defineToaster(tag = 'usa-toaster') {
             const y = pos.endsWith('center') ? (pos.startsWith('top') ? '-120%' : '120%') : '0';
             return [{ opacity: 0, transform: `translate(${x}, ${y}) scale(0.96)` }, { opacity: 1, transform: 'none' }];
         }
+        /** 18.3: only the newest toast breathes (one thing at a time); re-read after a toast comes or goes. */
+        restSync() {
+            this._rests.forEach((fn) => fn());
+        }
         show(message, options = {}) {
             const type = options.type || 'info';
             const el = document.createElement('div');
@@ -4621,17 +4714,22 @@ function defineToaster(tag = 'usa-toaster') {
             el.innerHTML = `<svg class="usa-toast-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${ICONS[type] || ICONS.info}</svg><div class="usa-toast-msg"></div>`;
             el.querySelector('.usa-toast-msg').textContent = message;
             let closed = null;
+            const disposers = [];
             let timer = 0;
             const close = () => {
                 if (closed)
                     return closed;
                 clearTimeout(timer);
                 el.setAttribute('data-leaving', '');
+                this.restSync();
                 const frames = this.enterFrames().reverse();
                 const a = el.isConnected ? this.motion(el, frames, { duration: 220, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' }) : null;
                 closed = new Promise((resolve) => {
                     const done = () => {
                         this.flip(() => el.remove());
+                        this._rests.delete(rest);
+                        disposers.forEach((d) => d());
+                        this.restSync();
                         resolve();
                     };
                     if (a)
@@ -4661,6 +4759,12 @@ function defineToaster(tag = 'usa-toaster') {
                 x.addEventListener('click', () => close());
                 el.append(x);
             }
+            const newest = () => {
+                const all = Array.from(this.querySelectorAll('.usa-toast:not([data-leaving])'));
+                return all.length > 0 && all[this.str('position', 'bottom-right').startsWith('top') ? 0 : all.length - 1] === el;
+            };
+            const rest = restFeel({ reduced: this.reduced, onCleanup: (fn) => disposers.push(fn) }, el, 'toast', newest);
+            this._rests.add(rest);
             const duration = options.duration ?? 4000;
             const arm = () => {
                 clearTimeout(timer);
@@ -4679,6 +4783,7 @@ function defineToaster(tag = 'usa-toaster') {
             const live = Array.from(this.querySelectorAll('.usa-toast:not([data-leaving])'));
             const max = Math.max(1, this.num('max', 4));
             const extra = live.length - max;
+            this.restSync();
             if (extra > 0)
                 (top ? live.slice(-extra) : live.slice(0, extra)).forEach((t) => t._close?.());
             el._close = close;
@@ -8697,9 +8802,10 @@ function defineBadge(tag = 'usa-badge') {
         constructor() {
             super(...arguments);
             this._el = null;
+            this._rest = null;
         }
         static get observedAttributes() {
-            return ['value', 'max', 'dot', 'label', 'show-zero'];
+            return ['value', 'max', 'dot', 'label', 'show-zero', 'pulse'];
         }
         get value() {
             return this.str('value');
@@ -8713,6 +8819,7 @@ function defineBadge(tag = 'usa-badge') {
                 this._el.className = 'usa-badge-count';
                 this.append(this._el);
             }
+            this._rest ?? (this._rest = restFeel(this, this, 'badge', () => this.hasAttribute('pulse') && !!this._el && !this._el.hidden));
             this.sync(false);
         }
         changed(name) {
@@ -8722,6 +8829,7 @@ function defineBadge(tag = 'usa-badge') {
             const el = this._el;
             if (!el)
                 return;
+            queueMicrotask(() => this._rest?.());
             const raw = this.value;
             const n = Number(raw);
             const max = this.num('max', 99);
@@ -12420,4 +12528,4 @@ const STYLE_BASE = new URL('../', import.meta.url).href;
 onDemandStyles(STYLE_BASE);
 
 export { ALL_TAGS, AMBIENT_EFFECTS, ANIM_ICONS, BRIDGE_PROTOCOL_VERSION, BUILTIN_EFFECTS, BUTTON_DEFORMS, CARD_EFFECTS, CLICK_EFFECTS, COMPONENT_CATEGORIES, CURSOR_MODES, DEFAULT_MOTION_ERA, EFFECT_KINDS, EFFECT_TRIGGERS, GL_FALLBACKS, JOINING_SCRIPT, LIVE_REGION_IDS, MASK_SHAPES, MICRO_BEHAVIORS, MICRO_FEEDBACK, MICRO_FEELS, MICRO_SPRINGS, MORPH_ICONS, MOTION_ERA_ATTR, MOTION_SCALE, MOTION_SENSITIVITY, MOTION_SENSITIVITY_LEVELS, MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, PACKS, PACK_PRIMITIVES, PAGE_EFFECTS, PARTICLE_PRESETS, POST_EFFECTS, PRESS_SINK, PRESS_SINK_MS, REVEAL_EFFECTS, SENSITIVITY_CSS, SHADERS, SPINNER_VARIANTS, SPRING_ALIVE, SPRING_EFFECTS, SPRING_PRESETS, STATIC_ALTERNATIVES, STYLE_BASE, TIMELINE_PRESETS, VARIANTS, activeAnimations, adaptKeyframes, adoptVariants, animateWithMotion, animationBudget, announce, applyMicro, applyMotionTokens, applyNativeSettings, applyPack, auditMotionA11y, autoAnimate, autoDegrade, baselineReport, bindEffect, categoryForTag as categoryOf, configureComponents, connectNativeShell, countUp, createSpring, createSpringGroup, defineAccordion, defineAcrylic, defineAmbient, defineAnimIcon, defineAurora, defineAutoAnimate, defineAutoSkeleton, defineAvatarStack, defineBackToTop, defineBackgroundComponents, defineBadge, defineBlobs, defineBottomSheet, defineButton, defineCard, defineCardComponents, defineCardStack, defineCarousel3d, defineCheck, defineCheckbox, defineClick, defineClickComponents, defineComponents, defineCounter, defineCube, defineCursor, defineDepth, defineDepthComponents, defineDialog, defineDistort, defineDotNetwork, defineDoubleTap, defineDraggable, defineDraw, defineDrawer, defineFab, defineFeedbackComponents, defineFullpage, defineFx, defineFxComponents, defineGestureComponents, defineGlitch, defineGradientText, defineGrain, defineGridGlow, defineHandwriting, defineHold, defineIconMorph, defineInteractionComponents, defineLayoutComponents, defineLike, defineLiquid, defineLoadingBar, defineMagnetic, defineMarquee, defineMaskReveal, defineMasonry, defineMorph, defineMotionSwitch, defineNavbar, defineOverscroll, definePack, definePacksComponents, definePageComponents, defineParticles, definePhysicsComponents, definePinchZoom, definePopover, definePostFx, definePress, defineProgress, definePullRefresh, defineReveal, defineRevealComponents, defineRipple, defineScramble, defineScrollHighlight, defineScrollProgress, defineScrolly, defineShader, defineShimmerText, defineSkeleton, defineSlider, defineSpinner, defineSplash, defineSplitText, defineSpotlight, defineSpring, defineStagger, defineStickyStack, defineSvgComponents, defineSwipeable, defineTabs, defineTextComponents, defineTextRotate, defineTilt, defineTimeline, defineTimelineComponents, defineToaster, defineTransitionComponents, defineTypewriter, defineUiComponents, defineViewSwitch, defineWaterRipple, defineWaveText, defineWebglComponents, detectNativeHost, deviceTilt, drawLines, easeOutExpo, enableMpaTransitions, expandContentAt, exportDesignTokens, feedback, flip, flipFrames, fluentPreset, flyToCart, fragmentSource, gesture, getEffect, getMotionIntensity, getMotionLevel, getMotionSensitivity, getMotionTokens, glFallbackCss, glGovernor, glQuad, graphemes, haptic, hasEffect, importDesignTokens, importMotionTokens, interpolatePath, isExpanded, isTrustedMessage, linearEasing, listEffects, liveRegion, loadCategoryStyles, loadedStyles, loadingBar, masonryLayout, mergeMotionTokens, micro, microEasing, microOf, microSpring, microTransform, morphPath, morphTo, motionAllowed, motionEra, motionEraTokens, motionScale, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, onDemandStyles, onFrame, orientationToTilt, pageTransition, parseDuration, parseEasing, parseMicro, parseMotionEra, parseNativeSettings, pathsCompatible, pinchScale, playEffect, postFxShader, postToNative, prefersReducedMotion, projectInertia, readFeel, readScrollProgress, readSpeed, registerBuiltinEffects, registerEffect, registerEffects, requestOrientationPermission, resolveDurationToken, resolveEasingToken, resolvePosition, resolveSpring, resolveTokenAliases, restoreMotionIntensity, restoreMotionSensitivity, revealKeyframes, rubberBand, schedulerStats, scrambleFrame, scrollToTarget, setAnimationBudget, setFrameBudget, setMotionEra, setMotionIntensity, setMotionLevel, setMotionSensitivity, setVariant, settleTime, sharedTransition, smoothScroll, snapTo, splitOrder, splitText, splitTimeline, words as splitWords, spring, springAllDetails, springDetails, springEasing, springEffectKeyframes, springExpand, springFeel, springFromFeel, springSamples, springSolution, staticAlternative, stepSpring, supportsLinearEasing, supportsNativeScrub, supportsOrientation, supportsViewTransitions, supportsWebGL, swipeDirection, themeTransition, timeline, toast, validateDesignTokens, viewTransition, warnBaseline, watchPowerSaver, withoutDeprecations };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/components/lite.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/lite.js.map

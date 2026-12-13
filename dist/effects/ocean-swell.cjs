@@ -15,4 +15,4 @@ function registerOceanSwell() {
 exports.effect = effect;
 exports.register = registerOceanSwell;
 exports.registerOceanSwell = registerOceanSwell;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/effects/ocean-swell.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/ocean-swell.cjs.map

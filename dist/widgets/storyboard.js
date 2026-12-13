@@ -312,4 +312,4 @@ function defineStoryboard(tag = 'usa-storyboard') {
 }
 
 export { defineStoryboard };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/storyboard.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/storyboard.js.map

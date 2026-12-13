@@ -225,4 +225,4 @@ function defineElevatorPanel(tag = 'usa-elevator-panel') {
 }
 
 exports.defineElevatorPanel = defineElevatorPanel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/elevator-panel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/elevator-panel.cjs.map

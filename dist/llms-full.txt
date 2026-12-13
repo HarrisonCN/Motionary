@@ -1,4 +1,4 @@
-# Motionary 18.2.0 — full component reference
+# Motionary 18.3.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -918,7 +918,7 @@ Count or dot badge that bumps with a spring when its value changes; 99+ capping,
 
 - Import: `import { defineBadge } from 'motionary/components/ui'; defineBadge();`
 - CDN: https://unpkg.com/motionary@18/dist/components.umd.js
-- Attributes: `value`, `max`, `dot`, `label`, `show-zero`
+- Attributes: `value`, `max`, `dot`, `label`, `show-zero`, `pulse`
 
 ```html
 <usa-badge value="3">
@@ -964,7 +964,7 @@ A pan balance with a tray of weights. Drag a weight onto a pan (or tap it to mov
 
 - Import: `import { defineBarChart } from 'motionary/components/widgets'; defineBarChart();`
 - CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
-- Attributes: `horizontal`, `unit`, `max`, `values`, `labels`, `label`
+- Attributes: `horizontal`, `unit`, `max`, `values`, `labels`, `label`, `live`
 
 ```html
 <usa-bar-chart values="12,19,8,15,22" labels="Mon,Tue,Wed,Thu,Fri" unit="k"></usa-bar-chart>

@@ -5,4 +5,4 @@ var widgets_carousel = require('../chunks/carousel-ByIjb6xW.cjs');
 
 
 exports.defineCarousel = widgets_carousel.defineCarousel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/carousel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/carousel.cjs.map

@@ -460,6 +460,8 @@ interface UsaSkeletonElement extends UsaElement {
  * Attributes: `value`, `max` (100), `indeterminate`, `state`
  * (`paused` | `error` — the WinUI states), `label` (accessible name).
  * `role="progressbar"` with `aria-valuenow` when determinate.
+ * 18.3: a bar that is still filling (determinate, below 100 %, not paused or in error) breathes in light with the page
+ * (`restFeel`, family `progress`; `data-mo-era="17"` and reduced motion add nothing).
  * Reduced motion: no glide; indeterminate becomes a gentle pulse.
  */
 interface UsaProgressElement extends UsaElement {
@@ -1153,7 +1155,7 @@ interface UsaPopoverElement extends UsaElement {
  * spring whenever the value changes and pulses with `pulse`.
  * Attributes: `value` (number or text; 0 / empty hides it unless
  * `show-zero`), `max` (99 → "99+"), `dot`, `pulse`, `label` (accessible
- * text, default "{n} new"), `variant`. Reduced motion: no bump or pulse.
+ * text, default "{n} new"), `variant`. 18.3: a badge with `pulse` also breathes in volume (1.5 %) with the page. Reduced motion: no bump or pulse.
  */
 interface UsaBadgeElement extends UsaElement {
     value: string;
@@ -1830,6 +1832,7 @@ interface LegacyAttributes {
         dot?: string | boolean | number;
         label?: string | boolean | number;
         max?: string | boolean | number;
+        pulse?: string | boolean | number;
         'show-zero'?: string | boolean | number;
         value?: string | boolean | number;
     };
@@ -1849,6 +1852,7 @@ interface LegacyAttributes {
         horizontal?: string | boolean | number;
         label?: string | boolean | number;
         labels?: string | boolean | number;
+        live?: string | boolean | number;
         max?: string | boolean | number;
         unit?: string | boolean | number;
         values?: string | boolean | number;

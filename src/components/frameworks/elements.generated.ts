@@ -26,10 +26,10 @@ interface LegacyAttributes {
   'usa-auto-skeleton': { loading?: string | boolean | number };
   'usa-avatar-stack': { label?: string | boolean | number; max?: string | boolean | number; overlap?: string | boolean | number; size?: string | boolean | number };
   'usa-back-to-top': { 'focus-target'?: string | boolean | number; label?: string | boolean | number; offset?: string | boolean | number };
-  'usa-badge': { dot?: string | boolean | number; label?: string | boolean | number; max?: string | boolean | number; 'show-zero'?: string | boolean | number; value?: string | boolean | number };
+  'usa-badge': { dot?: string | boolean | number; label?: string | boolean | number; max?: string | boolean | number; pulse?: string | boolean | number; 'show-zero'?: string | boolean | number; value?: string | boolean | number };
   'usa-badge-wall': { label?: string | boolean | number };
   'usa-balance-scale': { disabled?: string | boolean | number; haptics?: string | boolean | number; label?: string | boolean | number; 'max-tilt'?: string | boolean | number; mystery?: string | boolean | number; unit?: string | boolean | number; weights?: string | boolean | number };
-  'usa-bar-chart': { horizontal?: string | boolean | number; label?: string | boolean | number; labels?: string | boolean | number; max?: string | boolean | number; unit?: string | boolean | number; values?: string | boolean | number };
+  'usa-bar-chart': { horizontal?: string | boolean | number; label?: string | boolean | number; labels?: string | boolean | number; live?: string | boolean | number; max?: string | boolean | number; unit?: string | boolean | number; values?: string | boolean | number };
   'usa-bar-race': { colors?: string | boolean | number; 'frame-label'?: string | boolean | number; frames?: string | boolean | number; interval?: string | boolean | number; label?: string | boolean | number; labels?: string | boolean | number; 'pause-label'?: string | boolean | number; 'play-label'?: string | boolean | number; top?: string | boolean | number; unit?: string | boolean | number; values?: string | boolean | number };
   'usa-bell-toggle': { count?: string | boolean | number; disabled?: string | boolean | number; feel?: string | boolean | number; haptics?: string | boolean | number; label?: string | boolean | number; pressed?: string | boolean | number };
   'usa-bento': { collapse?: string | boolean | number; columns?: string | boolean | number; gap?: string | boolean | number; stagger?: string | boolean | number };

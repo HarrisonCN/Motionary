@@ -156,4 +156,4 @@ function defineSpringPip(tag = 'usa-spring-pip') {
 }
 
 export { defineSpringPip };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/spring-pip.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/spring-pip.js.map

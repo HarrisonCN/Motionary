@@ -293,4 +293,4 @@ function defineMusicBox(tag = 'usa-music-box') {
 }
 
 exports.defineMusicBox = defineMusicBox;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/widgets/music-box.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/music-box.cjs.map

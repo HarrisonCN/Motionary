@@ -15,4 +15,4 @@ function registerWaveHand() {
 exports.effect = effect;
 exports.register = registerWaveHand;
 exports.registerWaveHand = registerWaveHand;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.2.0/dist/effects/wave-hand.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/wave-hand.cjs.map
