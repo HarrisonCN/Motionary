@@ -16,11 +16,14 @@ Release: builds on 18.4.0 (#255). Tooling and docs only: no component behaviour 
 - `showcase/life.html` chapter 08: real components (switch, checkbox, progress, a pulsing badge, aurora) and a live list, read every half second, of the page elements marked `data-mo-rest`.
 - `docs/MOTION.md`: the 18 rules on one page for people and coding agents; the `skills/motionary` agent skill, `docs/life-and-breath.md`, `docs/deprecations-v18.md` and `docs/ROADMAP.md` point to it.
 
+### Fixed
+- Rest-breathing parts now re-read who may breathe when the page hands the breath over: `getBreath().focus(el)` dispatches `mo-breath-focus` on `document` when the focus changes, and the 18.3/18.4 rest feel listens. Before, a part that was held still by another focus never started when the focus came to it (found by the firefox and webkit showcase spec).
+
 ### Tests
-- `test/breath-tools-18-5.test.ts` (6 tests): the part table agrees with the families in `rest-feel.ts` and the cap; the scan (lines, conditions, docs skipped, `mo-*` names); the summary and the cap; the routing, JSON and help; the showcase chapter, MOTION.md, skill and version. Fail-before: 6 of 6 failed on 18.4.0.
+- `test/breath-tools-18-5.test.ts` (7 tests; the 7th covers the focus hand-over, fail-before 1 of 7): the part table agrees with the families in `rest-feel.ts` and the cap; the scan (lines, conditions, docs skipped, `mo-*` names); the summary and the cap; the routing, JSON and help; the showcase chapter, MOTION.md, skill and version. Fail-before: 6 of 6 failed on 18.4.0.
 
 ### Size
-- Library bundles are unchanged (the changes are the CLI, the showcase and docs). The measured sizes are in `docs/size-report.json` once the distribution sync has run.
+- Library bundles grow by a few dozen bytes (the focus event); the rest is the CLI, the showcase and docs. The measured sizes are in `docs/size-report.json` once the distribution sync has run.
 
 ## [18.4.0] - 2026-12-13 — Rest states II: surfaces
 

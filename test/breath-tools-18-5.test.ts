@@ -113,3 +113,29 @@ describe('18.5 showcase chapter, hand-over doc and skill', () => {
     expect(pkg.version).toBe('18.5.0');
   });
 });
+
+describe('18.5 rest feel follows the breath focus when the page hands it over', () => {
+  it('a part held still by another focus breathes once the focus moves to it, and rests again when it leaves', async () => {
+    const { installComponentMocks, mount } = await import('./components-setup');
+    const { createBreath } = await import('../src/runtime/breath');
+    const { registry } = await import('../src/runtime/registry');
+    const { REST_FEEL_ATTR } = await import('../src/components/physics/rest-feel');
+    const { defineProgress } = await import('../src/components/feedback/progress');
+    installComponentMocks();
+    defineProgress();
+    const other = document.createElement('div');
+    document.body.append(other);
+    const b = createBreath({ reduced: false, ticker: { add: () => () => {}, remove() {} } as any });
+    registry().slots.breath = b as any;
+    b.focus(other);
+    const el = mount<HTMLElement>('<usa-progress value="40"></usa-progress>');
+    const has = () => !!(el.querySelector(`[${REST_FEEL_ATTR}]`) || el.hasAttribute(REST_FEEL_ATTR));
+    expect(has()).toBe(false);
+    b.focus(el);
+    expect(has()).toBe(true);
+    b.focus(other);
+    expect(has()).toBe(false);
+    b.destroy();
+    delete (registry().slots as any).breath;
+  });
+});
