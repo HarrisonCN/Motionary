@@ -157,6 +157,7 @@ interface LegacyAttributes {
         dot?: string | boolean | number;
         label?: string | boolean | number;
         max?: string | boolean | number;
+        pulse?: string | boolean | number;
         'show-zero'?: string | boolean | number;
         value?: string | boolean | number;
     };
@@ -176,6 +177,7 @@ interface LegacyAttributes {
         horizontal?: string | boolean | number;
         label?: string | boolean | number;
         labels?: string | boolean | number;
+        live?: string | boolean | number;
         max?: string | boolean | number;
         unit?: string | boolean | number;
         values?: string | boolean | number;
