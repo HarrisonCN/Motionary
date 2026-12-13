@@ -26,6 +26,7 @@ type CardEffect = (typeof CARD_EFFECTS)[number];
  * - `expand` — click to grow into a full detail view (`[data-detail]`
  *   content is shown), FLIP + spring; Esc, `[data-close]` or the backdrop closes.
  *
+ * 18.4: the first card of a group breathes in volume (0.6 %) with the page while on screen.
  * Attributes: `effect`, `axis`, `trigger`, `depth` (parallax px, 16),
  * `color` (glow / spotlight colour), `flipped`, `expanded`, `disabled`.
  * CSS variables: `--usa-card-x/-y` (pointer %, 0–100), `--usa-card-nx/-ny` (−1…1).

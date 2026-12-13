@@ -180,4 +180,4 @@ function matterToolClass(Base, kind) {
 }
 
 exports.matterToolClass = matterToolClass;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/matter-tools-CxNa5N3-.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/matter-tools-CxNa5N3-.cjs.map

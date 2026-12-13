@@ -155,4 +155,4 @@ exports.provenanceOf = provenanceOf;
 exports.recordProvenance = recordProvenance;
 exports.validateProvenance = validateProvenance;
 exports.withProvenance = withProvenance;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/studio-provenance.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/studio-provenance.cjs.map

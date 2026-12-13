@@ -17,3 +17,9 @@ usa-aurora[paused] .usa-aurora-layer i, usa-aurora[data-offscreen] .usa-aurora-l
 @media (prefers-reduced-motion: reduce) {
   usa-aurora .usa-aurora-layer i, usa-grain .usa-grain-layer, usa-acrylic::after { animation: none !important; }
 }
+/* 18.4 rest: the backdrop breathes in light (±3 %) with the page while on screen; resting halves it, sleep and reduced motion stop it */
+usa-aurora .usa-aurora-layer[data-mo-rest="background"] { animation: mo-rest-light var(--mo-rest-period, 5500ms) var(--mo-rest-delay, 0ms) infinite; }
+html[data-mo-breath="rest"] usa-aurora .usa-aurora-layer[data-mo-rest] { --mo-rest-depth: 0.5; }
+html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-aurora .usa-aurora-layer[data-mo-rest] { --mo-rest-depth: 0; animation-play-state: paused; }
+@keyframes mo-rest-light { 0%, 100% { filter: brightness(calc(1 - 0.03 * var(--mo-rest-depth, 1))); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 40% { filter: brightness(calc(1 + 0.03 * var(--mo-rest-depth, 1))); animation-timing-function: cubic-bezier(0.3, 0.2, 0.1, 1); } }
+@media (prefers-reduced-motion: reduce) { usa-aurora .usa-aurora-layer[data-mo-rest] { animation: none; } }

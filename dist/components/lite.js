@@ -4519,7 +4519,7 @@ function defineSkeleton(tag = 'usa-skeleton') {
  * inside Web Workers.
  */
 /** Runtime version (kept in sync with the package version by the release script). */
-const RUNTIME_VERSION = '18.3.0';
+const RUNTIME_VERSION = '18.4.0';
 const KEY$2 = /*#__PURE__*/ Symbol.for('motionary.runtime');
 /** The page-wide registry (created on first use). */
 function registry() {
@@ -4542,6 +4542,10 @@ function registry() {
  * - `data-mo-era="17"` and `prefers-reduced-motion: reduce` add nothing at all.
  * - `data-mo-rest="<family>"` sits on the part while it breathes; the CSS of each component reads it.
  */
+/** 18.4: the most parts that breathe at the same time on one page (Life & breath rule 3 asks for one; the cap is the hard stop). */
+const REST_FEEL_MAX_ACTIVE = 6;
+const ACTIVE = /*#__PURE__*/ new Set();
+const WAITING = /*#__PURE__*/ new Set();
 /** The attribute on a part while it breathes. */
 const REST_FEEL_ATTR = 'data-mo-rest';
 const PERIOD = 5500;
@@ -4564,15 +4568,29 @@ function restFeelMayBreathe(el) {
  * Let `el` (a live part of `family`) breathe at rest. `live()` says whether it is live right now.
  * Returns the function that re-reads the state; call it when the part's own state changes. Listeners are removed with the element.
  */
-function restFeel(host, el, family, live = () => true) {
+function restFeel(host, el, family, live = () => true, opts = {}) {
     const html = typeof document !== 'undefined' ? document.documentElement : null;
+    // 18.4: a part that is off screen does not breathe (IntersectionObserver; without it the part counts as seen)
+    let seen = true;
+    const release = () => {
+        if (ACTIVE.delete(el))
+            WAITING.forEach((fn) => fn !== sync && fn());
+    };
     const sync = () => {
-        if (!restFeelActive(host.reduced, html) || !live() || !restFeelMayBreathe(el)) {
+        if (!restFeelActive(host.reduced, html) || !live() || !restFeelMayBreathe(el) || !seen || (!ACTIVE.has(el) && ACTIVE.size >= REST_FEEL_MAX_ACTIVE)) {
+            const waits = restFeelActive(host.reduced, html) && live() && seen && restFeelMayBreathe(el);
+            if (waits)
+                WAITING.add(sync);
+            else
+                WAITING.delete(sync);
+            release();
             el.removeAttribute(REST_FEEL_ATTR);
             el.style.removeProperty('--mo-rest-period');
             el.style.removeProperty('--mo-rest-delay');
             return;
         }
+        WAITING.delete(sync);
+        ACTIVE.add(el);
         const b = registry().slots.breath;
         const period = b?.period && b.period > 0 ? b.period : PERIOD;
         el.setAttribute(REST_FEEL_ATTR, family);
@@ -4584,7 +4602,21 @@ function restFeel(host, el, family, live = () => true) {
         mo.observe(html, { attributes: true, attributeFilter: ['data-mo-era'] });
         host.onCleanup(() => mo.disconnect());
     }
-    host.onCleanup(() => el.removeAttribute(REST_FEEL_ATTR));
+    if (opts.offscreen && typeof IntersectionObserver !== 'undefined') {
+        const io = new IntersectionObserver((entries) => {
+            for (const e of entries)
+                seen = e.isIntersecting;
+            sync();
+        });
+        io.observe(el);
+        seen = false;
+        host.onCleanup(() => io.disconnect());
+    }
+    host.onCleanup(() => {
+        el.removeAttribute(REST_FEEL_ATTR);
+        WAITING.delete(sync);
+        release();
+    });
     sync();
     return sync;
 }
@@ -4911,6 +4943,7 @@ function defineAurora(tag = 'usa-aurora') {
         constructor() {
             super(...arguments);
             this._layer = null;
+            this._rest = null;
         }
         static get observedAttributes() {
             return ['colors', 'speed', 'intensity'];
@@ -4931,6 +4964,8 @@ function defineAurora(tag = 'usa-aurora') {
             this.style.setProperty('--usa-aurora-speed', `${(18 / Math.max(0.05, speed)).toFixed(2)}s`);
             this.style.setProperty('--usa-aurora-opacity', String(this.num('intensity', 0.7)));
             this.inView((v) => this.toggleAttribute('data-offscreen', !v));
+            this._rest ?? (this._rest = restFeel(this, this._layer, 'background', () => !this.hasAttribute('paused'), { offscreen: true }));
+            this._rest();
         }
     });
 }
@@ -6520,6 +6555,7 @@ function defineCard(tag = 'usa-card') {
             this._spacer = null;
             this._backdrop = null;
             this._busy = false;
+            this._rest = null;
         }
         static get observedAttributes() {
             return ['effect', 'trigger', 'disabled', 'color', 'depth'];
@@ -6542,6 +6578,9 @@ function defineCard(tag = 'usa-card') {
         mount() {
             if (this.flag('disabled'))
                 return;
+            // 18.4: in a grid of cards the first live card breathes (one thing at a time); not while flipped, expanded or busy
+            this._rest ?? (this._rest = restFeel(this, this, 'card', () => !this.expanded && !this.flipped && !this._busy && this.parentElement?.querySelector(':scope > usa-card:not([disabled])') === this, { offscreen: true }));
+            this._rest();
             const color = this.str('color');
             if (color)
                 this.style.setProperty('--usa-card-glow', color);
@@ -12528,4 +12567,4 @@ const STYLE_BASE = new URL('../', import.meta.url).href;
 onDemandStyles(STYLE_BASE);
 
 export { ALL_TAGS, AMBIENT_EFFECTS, ANIM_ICONS, BRIDGE_PROTOCOL_VERSION, BUILTIN_EFFECTS, BUTTON_DEFORMS, CARD_EFFECTS, CLICK_EFFECTS, COMPONENT_CATEGORIES, CURSOR_MODES, DEFAULT_MOTION_ERA, EFFECT_KINDS, EFFECT_TRIGGERS, GL_FALLBACKS, JOINING_SCRIPT, LIVE_REGION_IDS, MASK_SHAPES, MICRO_BEHAVIORS, MICRO_FEEDBACK, MICRO_FEELS, MICRO_SPRINGS, MORPH_ICONS, MOTION_ERA_ATTR, MOTION_SCALE, MOTION_SENSITIVITY, MOTION_SENSITIVITY_LEVELS, MOTION_TOKENS, MOTION_TOKENS_17, MOTION_TOKENS_18, PACKS, PACK_PRIMITIVES, PAGE_EFFECTS, PARTICLE_PRESETS, POST_EFFECTS, PRESS_SINK, PRESS_SINK_MS, REVEAL_EFFECTS, SENSITIVITY_CSS, SHADERS, SPINNER_VARIANTS, SPRING_ALIVE, SPRING_EFFECTS, SPRING_PRESETS, STATIC_ALTERNATIVES, STYLE_BASE, TIMELINE_PRESETS, VARIANTS, activeAnimations, adaptKeyframes, adoptVariants, animateWithMotion, animationBudget, announce, applyMicro, applyMotionTokens, applyNativeSettings, applyPack, auditMotionA11y, autoAnimate, autoDegrade, baselineReport, bindEffect, categoryForTag as categoryOf, configureComponents, connectNativeShell, countUp, createSpring, createSpringGroup, defineAccordion, defineAcrylic, defineAmbient, defineAnimIcon, defineAurora, defineAutoAnimate, defineAutoSkeleton, defineAvatarStack, defineBackToTop, defineBackgroundComponents, defineBadge, defineBlobs, defineBottomSheet, defineButton, defineCard, defineCardComponents, defineCardStack, defineCarousel3d, defineCheck, defineCheckbox, defineClick, defineClickComponents, defineComponents, defineCounter, defineCube, defineCursor, defineDepth, defineDepthComponents, defineDialog, defineDistort, defineDotNetwork, defineDoubleTap, defineDraggable, defineDraw, defineDrawer, defineFab, defineFeedbackComponents, defineFullpage, defineFx, defineFxComponents, defineGestureComponents, defineGlitch, defineGradientText, defineGrain, defineGridGlow, defineHandwriting, defineHold, defineIconMorph, defineInteractionComponents, defineLayoutComponents, defineLike, defineLiquid, defineLoadingBar, defineMagnetic, defineMarquee, defineMaskReveal, defineMasonry, defineMorph, defineMotionSwitch, defineNavbar, defineOverscroll, definePack, definePacksComponents, definePageComponents, defineParticles, definePhysicsComponents, definePinchZoom, definePopover, definePostFx, definePress, defineProgress, definePullRefresh, defineReveal, defineRevealComponents, defineRipple, defineScramble, defineScrollHighlight, defineScrollProgress, defineScrolly, defineShader, defineShimmerText, defineSkeleton, defineSlider, defineSpinner, defineSplash, defineSplitText, defineSpotlight, defineSpring, defineStagger, defineStickyStack, defineSvgComponents, defineSwipeable, defineTabs, defineTextComponents, defineTextRotate, defineTilt, defineTimeline, defineTimelineComponents, defineToaster, defineTransitionComponents, defineTypewriter, defineUiComponents, defineViewSwitch, defineWaterRipple, defineWaveText, defineWebglComponents, detectNativeHost, deviceTilt, drawLines, easeOutExpo, enableMpaTransitions, expandContentAt, exportDesignTokens, feedback, flip, flipFrames, fluentPreset, flyToCart, fragmentSource, gesture, getEffect, getMotionIntensity, getMotionLevel, getMotionSensitivity, getMotionTokens, glFallbackCss, glGovernor, glQuad, graphemes, haptic, hasEffect, importDesignTokens, importMotionTokens, interpolatePath, isExpanded, isTrustedMessage, linearEasing, listEffects, liveRegion, loadCategoryStyles, loadedStyles, loadingBar, masonryLayout, mergeMotionTokens, micro, microEasing, microOf, microSpring, microTransform, morphPath, morphTo, motionAllowed, motionEra, motionEraTokens, motionScale, motionToken, motionTokensToCss, motionTokensToJSON, motionTokensToVars, motionVar, onDemandStyles, onFrame, orientationToTilt, pageTransition, parseDuration, parseEasing, parseMicro, parseMotionEra, parseNativeSettings, pathsCompatible, pinchScale, playEffect, postFxShader, postToNative, prefersReducedMotion, projectInertia, readFeel, readScrollProgress, readSpeed, registerBuiltinEffects, registerEffect, registerEffects, requestOrientationPermission, resolveDurationToken, resolveEasingToken, resolvePosition, resolveSpring, resolveTokenAliases, restoreMotionIntensity, restoreMotionSensitivity, revealKeyframes, rubberBand, schedulerStats, scrambleFrame, scrollToTarget, setAnimationBudget, setFrameBudget, setMotionEra, setMotionIntensity, setMotionLevel, setMotionSensitivity, setVariant, settleTime, sharedTransition, smoothScroll, snapTo, splitOrder, splitText, splitTimeline, words as splitWords, spring, springAllDetails, springDetails, springEasing, springEffectKeyframes, springExpand, springFeel, springFromFeel, springSamples, springSolution, staticAlternative, stepSpring, supportsLinearEasing, supportsNativeScrub, supportsOrientation, supportsViewTransitions, supportsWebGL, swipeDirection, themeTransition, timeline, toast, validateDesignTokens, viewTransition, warnBaseline, watchPowerSaver, withoutDeprecations };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/lite.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/lite.js.map

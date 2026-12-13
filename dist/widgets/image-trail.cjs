@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
-var motionSurfaces = require('../chunks/motion-surfaces-Dy6O4prY.cjs');
+var motionSurfaces = require('../chunks/motion-surfaces-BM4Zby4p.cjs');
 
 function defineImageTrail(tag = 'usa-image-trail') {
     const ctor = base.defineElement(tag, Base => class ImageTrail extends Base {
@@ -89,4 +89,4 @@ function defineImageTrail(tag = 'usa-image-trail') {
 }
 
 exports.defineImageTrail = defineImageTrail;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/image-trail.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/image-trail.cjs.map

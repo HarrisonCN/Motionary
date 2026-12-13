@@ -16,7 +16,7 @@
 import { motionEra } from '../core/era';
 import { registry } from '../../runtime/registry';
 
-export type RestFamily = 'progress' | 'badge' | 'toast' | 'chart' | 'activity';
+export type RestFamily = 'progress' | 'badge' | 'toast' | 'chart' | 'activity' | 'background' | 'gallery' | 'glass' | 'card';
 
 /** How much each family changes at full depth (Life & breath rule 2): scale (surfaces 0.6 %, small marks 1.5 %), light ±3 %, shadow ±8 %. */
 export const REST_FEEL_AMOUNT: Record<RestFamily, { scale?: number; light?: number; shadow?: number }> = {
@@ -25,10 +25,22 @@ export const REST_FEEL_AMOUNT: Record<RestFamily, { scale?: number; light?: numb
   toast: { scale: 0.006, shadow: 0.08 },
   chart: { light: 0.03 },
   activity: { scale: 0.006, shadow: 0.08 },
+  // 18.4 surfaces
+  background: { light: 0.03 },
+  gallery: { scale: 0.006 },
+  glass: { scale: 0.006 },
+  card: { scale: 0.006 },
 };
+/** 18.4: the most parts that breathe at the same time on one page (Life & breath rule 3 asks for one; the cap is the hard stop). */
+export const REST_FEEL_MAX_ACTIVE = 6;
+const ACTIVE = /*#__PURE__*/ new Set<Element>();
+const WAITING = /*#__PURE__*/ new Set<() => void>();
 /** The attribute on a part while it breathes. */
 export const REST_FEEL_ATTR = 'data-mo-rest';
 const PERIOD = 5500;
+
+/** How many parts breathe on this page right now (18.4; for tests and `mo doctor`). */
+export const restFeelCount = (): number => ACTIVE.size;
 
 /** The depth (1 awake, 0.5 resting, 0 asleep or still) the CSS reads from `<html data-mo-breath>`. */
 export function restFeelDepth(state: string | null | undefined): number {
@@ -64,15 +76,25 @@ export function restFeelMayBreathe(el: Element): boolean {
  * Let `el` (a live part of `family`) breathe at rest. `live()` says whether it is live right now.
  * Returns the function that re-reads the state; call it when the part's own state changes. Listeners are removed with the element.
  */
-export function restFeel(host: RestFeelHost, el: HTMLElement, family: RestFamily, live: () => boolean = () => true): () => void {
+export function restFeel(host: RestFeelHost, el: HTMLElement, family: RestFamily, live: () => boolean = () => true, opts: { offscreen?: boolean } = {}): () => void {
   const html = typeof document !== 'undefined' ? document.documentElement : null;
-  const sync = () => {
-    if (!restFeelActive(host.reduced, html) || !live() || !restFeelMayBreathe(el)) {
+  // 18.4: a part that is off screen does not breathe (IntersectionObserver; without it the part counts as seen)
+  let seen = true;
+  const release = () => {
+    if (ACTIVE.delete(el)) WAITING.forEach((fn) => fn !== sync && fn());
+  };
+  const sync = (): void => {
+    if (!restFeelActive(host.reduced, html) || !live() || !restFeelMayBreathe(el) || !seen || (!ACTIVE.has(el) && ACTIVE.size >= REST_FEEL_MAX_ACTIVE)) {
+      const waits = restFeelActive(host.reduced, html) && live() && seen && restFeelMayBreathe(el);
+      if (waits) WAITING.add(sync); else WAITING.delete(sync);
+      release();
       el.removeAttribute(REST_FEEL_ATTR);
       el.style.removeProperty('--mo-rest-period');
       el.style.removeProperty('--mo-rest-delay');
       return;
     }
+    WAITING.delete(sync);
+    ACTIVE.add(el);
     const b = registry().slots.breath as BreathSlot | undefined;
     const period = b?.period && b.period > 0 ? b.period : PERIOD;
     el.setAttribute(REST_FEEL_ATTR, family);
@@ -84,7 +106,20 @@ export function restFeel(host: RestFeelHost, el: HTMLElement, family: RestFamily
     mo.observe(html, { attributes: true, attributeFilter: ['data-mo-era'] });
     host.onCleanup(() => mo.disconnect());
   }
-  host.onCleanup(() => el.removeAttribute(REST_FEEL_ATTR));
+  if (opts.offscreen && typeof IntersectionObserver !== 'undefined') {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen = e.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    seen = false;
+    host.onCleanup(() => io.disconnect());
+  }
+  host.onCleanup(() => {
+    el.removeAttribute(REST_FEEL_ATTR);
+    WAITING.delete(sync);
+    release();
+  });
   sync();
   return sync;
 }

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.4.0] - 2026-12-13 — Rest states II: surfaces
+
+Release: builds on 18.3.0 (#254). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps everything still.
+
+- 18.4 rest states (rules 2, 3, 6 and 7 of Life & breath) for the surface families, through the shared `restFeel()` helper (`src/components/physics/rest-feel.ts`, four new families `background`, `gallery`, `glass`, `card`): the `<usa-aurora>` backdrop layer breathes in light (±3 %) unless `paused`; `<usa-carousel>` (more than one slide) and the `<usa-liquid-glass>` pane breathe in volume (0.6 %); the first `<usa-card>` of a group (not flipped, expanded or busy) breathes in volume (0.6 %; no filter, so 3D flips are untouched). Loops are CSS lined up on the page breath; rest halves them, sleep stops them.
+- New in the helper: a part that is off screen does not breathe (`opts.offscreen`, IntersectionObserver) and at most `REST_FEEL_MAX_ACTIVE` = 6 parts breathe on a page at once (a freed place goes to the next waiting part; `restFeelCount()`). The cap also covers the 18.3 families.
+- `test/rest-feel-18-4.test.ts` (27 tests): per surface the marker and alignment, off screen, reduced motion, a `data-mo-era="17"` regression, the focus rule and cleanup; quiet parts; the page cap. Fail-before: 15 of 27 failed on 18.3.0 (the others are quiet-part and cap checks). Browser spec `test/browser/rest-feel-18-4.spec.mjs` (chromium, firefox, webkit).
+- Size budget: no caps in force; the measured sizes before (18.3.0) → after (18.4.0) are in `docs/size-report.json` once the distribution sync has run.
+
 ## [18.3.0] - 2026-12-13 — Rest states I: data and status
 
 Release: builds on 18.2.0 (#253). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps everything still.

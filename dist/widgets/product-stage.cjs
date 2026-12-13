@@ -6,10 +6,10 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
-var runtimeLink = require('../chunks/runtime-link-xEaGUhd_.cjs');
+var runtimeLink = require('../chunks/runtime-link-B6BWrB7y.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
 var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
-var registry = require('../chunks/registry-B7O7HH_3.cjs');
+var registry = require('../chunks/registry-wJbV-9L9.cjs');
 
 const MODELS = ['vessel', 'puck', 'knob'];
 const deg = (r) => Math.round(((((r * 180) / Math.PI) % 360) + 360) % 360);
@@ -501,4 +501,4 @@ function defineProductStage(tag = 'usa-product-stage') {
 }
 
 exports.defineProductStage = defineProductStage;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/product-stage.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/product-stage.cjs.map

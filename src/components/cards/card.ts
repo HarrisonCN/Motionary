@@ -1,6 +1,7 @@
 import { defineElement, raf, caf, clamp, EASE_OUT, type UsaElement } from '../base';
 import { springEasing } from '../physics/spring';
 import { pressFeel } from '../physics/press-feel';
+import { restFeel } from '../physics/rest-feel';
 import css from './card.css?raw';
 
 export const CARD_EFFECTS = ['flip', 'holo', 'glass', 'border-glow', 'conic-border', 'lift', 'spotlight', 'sheen', 'parallax-layers', 'expand'] as const;
@@ -25,6 +26,7 @@ const TRACKING = /*#__PURE__*/ new Set(['holo', 'border-glow', 'spotlight', 'par
  * - `expand` — click to grow into a full detail view (`[data-detail]`
  *   content is shown), FLIP + spring; Esc, `[data-close]` or the backdrop closes.
  *
+ * 18.4: the first card of a group breathes in volume (0.6 %) with the page while on screen.
  * Attributes: `effect`, `axis`, `trigger`, `depth` (parallax px, 16),
  * `color` (glow / spotlight colour), `flipped`, `expanded`, `disabled`.
  * CSS variables: `--usa-card-x/-y` (pointer %, 0–100), `--usa-card-nx/-ny` (−1…1).
@@ -72,8 +74,12 @@ export function defineCard(tag = 'usa-card'): CustomElementConstructor | undefin
           return this.flag('expanded');
         }
 
+        private _rest: (() => void) | null = null;
         mount(): void {
           if (this.flag('disabled')) return;
+          // 18.4: in a grid of cards the first live card breathes (one thing at a time); not while flipped, expanded or busy
+          this._rest ??= restFeel(this, this, 'card', () => !this.expanded && !this.flipped && !this._busy && this.parentElement?.querySelector(':scope > usa-card:not([disabled])') === this, { offscreen: true });
+          this._rest();
           const color = this.str('color');
           if (color) this.style.setProperty('--usa-card-glow', color);
           if (this.has('sheen') && !this.querySelector(':scope > .usa-card-sheen')) this.append(deco('usa-card-sheen'));

@@ -22,4 +22,4 @@ function defineInkFlow(tag = 'usa-ink-flow') {
 }
 
 exports.defineInkFlow = defineInkFlow;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/ink-flow.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/ink-flow.cjs.map

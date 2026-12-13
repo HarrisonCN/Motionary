@@ -15,6 +15,7 @@ interface UsaElement extends HTMLElement {
  *
  * Attributes: `colors` (comma-separated, default violet / cyan / pink),
  * `speed` (multiplier, 1), `intensity` (0–1 opacity, 0.7), `paused`.
+ * 18.4: the layer also breathes in light (±3 %) with the page while it is on screen and not `paused`.
  * Reduced motion: a still gradient.
  */
 type UsaAuroraElement = UsaElement;

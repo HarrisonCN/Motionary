@@ -6,7 +6,7 @@
 
 A glass pane that blurs and bends what is behind it, catches a highlight under the pointer and squashes on press.
 
-- **Category:** depth · **since** 17.10
+- **Category:** depth · **since** 17.10 · **changed in** 18.4
 - **Import:** `import { defineLiquidGlass } from 'motionary/components/widgets'` then `defineLiquidGlass();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `strength`, `blur`, `tint`, `radius`, `pressable`

@@ -811,7 +811,7 @@ declare function defineHoverRevealList(tag?: string): CustomElementConstructor |
  * backdrop filters it falls back to a frosted tint; under reduced motion the highlight stays put.
  *
  * Attributes: `strength` (refraction, 0–100; 40), `blur` (px, 0–40; 14), `tint` (CSS colour; a faint white),
- * `radius` (px; 24), `pressable` (the squash on press).
+ * `radius` (px; 24), `pressable` (the squash on press). 18.4: the pane breathes in volume (0.6 %) with the page while it is on screen.
  */
 type UsaLiquidGlassElement = UsaElement;
 declare function defineLiquidGlass(tag?: string): CustomElementConstructor | undefined;
@@ -7426,6 +7426,7 @@ declare function defineCtaPopup(tag?: string): CustomElementConstructor | undefi
 
 /**
  * `<usa-carousel>` (6.2) — swipeable carousel / slider. Each child is a slide.
+ * 18.4: with more than one slide the carousel breathes in volume (0.6 %) with the page while it is on screen.
  * Attributes: `effect` (`slide` · `fade` · `scale` · `cards` — 3D coverflow),
  * `autoplay` (ms; pauses on hover, focus, when off screen and under reduced
  * motion), `loop`, `index`, `label` ("Carousel"), `no-controls`, `no-dots`.

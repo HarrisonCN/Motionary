@@ -243,4 +243,4 @@ function splitTimeline(el, options = {}) {
 }
 
 export { JOINING_SCRIPT as J, splitText as a, splitTimeline as b, graphemes as g, splitOrder as s, words as w };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/split-BuAVrwT-.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/split-BuAVrwT-.js.map

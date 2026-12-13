@@ -168,4 +168,4 @@ function defineLeafTabs(tag = 'usa-leaf-tabs') {
 }
 
 exports.defineLeafTabs = defineLeafTabs;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/leaf-tabs.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/leaf-tabs.cjs.map

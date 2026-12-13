@@ -206,4 +206,4 @@ function defineZoomSlider(tag = 'usa-zoom-slider') {
 }
 
 export { defineZoomSlider };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/zoom-slider.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/zoom-slider.js.map

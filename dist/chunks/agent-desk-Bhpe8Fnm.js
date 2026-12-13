@@ -154,4 +154,4 @@ function defineAgentDesk(tag = 'usa-agent-desk') {
 }
 
 export { defineAgentDesk as d, parseDeskTasks as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/agent-desk-Bhpe8Fnm.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/agent-desk-Bhpe8Fnm.js.map

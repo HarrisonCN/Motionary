@@ -1,2 +1,2 @@
-export { d as defineHorizontalScroll } from '../chunks/horizontal-scroll-BD-bxqUE.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/horizontal-scroll.js.map
+export { d as defineHorizontalScroll } from '../chunks/horizontal-scroll-BclFZ1zG.js';
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/horizontal-scroll.js.map

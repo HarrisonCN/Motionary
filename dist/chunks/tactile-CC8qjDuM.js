@@ -39,4 +39,4 @@ function tap(press) {
 }
 
 export { pressSpring as p, tap as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/tactile-CC8qjDuM.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/tactile-CC8qjDuM.js.map

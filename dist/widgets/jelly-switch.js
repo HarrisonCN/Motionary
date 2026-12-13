@@ -77,4 +77,4 @@ function defineJellySwitch(tag = 'usa-jelly-switch') {
 }
 
 export { defineJellySwitch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/jelly-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/jelly-switch.js.map

@@ -72,3 +72,9 @@ usa-card[expanded] { position: fixed; inset: 6vh max(4vw, calc(50vw - 420px)); z
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   usa-card[effect~="glass"] { background: var(--usa-card-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+/* 18.4 rest: the lead card of a group breathes in volume (0.6 %) with the page (no filter: it would flatten a 3D flip); resting halves it, sleep and reduced motion stop it */
+usa-card[data-mo-rest="card"] { animation: mo-rest-card var(--mo-rest-period, 5500ms) var(--mo-rest-delay, 0ms) infinite; }
+html[data-mo-breath="rest"] usa-card[data-mo-rest] { --mo-rest-depth: 0.5; }
+html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-card[data-mo-rest] { --mo-rest-depth: 0; animation-play-state: paused; }
+@keyframes mo-rest-card { 0%, 100% { scale: calc(1 - 0.003 * var(--mo-rest-depth, 1)); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 40% { scale: calc(1 + 0.003 * var(--mo-rest-depth, 1)); animation-timing-function: cubic-bezier(0.3, 0.2, 0.1, 1); } }
+@media (prefers-reduced-motion: reduce) { usa-card[data-mo-rest] { animation: none; } }

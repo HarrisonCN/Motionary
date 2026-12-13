@@ -729,4 +729,4 @@ function registerNarrativePresets() {
 }
 
 export { NARRATIVE_GROUPS, NARRATIVE_PRESETS, bucket, rankOrder, registerNarrativePresets, scatter };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/scroll-narrative.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/scroll-narrative.js.map

@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_glassBadge = require('../chunks/glass-badge-DXUCbwzr.cjs');
+var widgets_glassBadge = require('../chunks/glass-badge-BRXPlzyz.cjs');
 
 
 
 exports.defineGlassBadge = widgets_glassBadge.defineGlassBadge;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/glass-badge.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/glass-badge.cjs.map

@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-BzcOJp0I.cjs');
+var activity = require('../chunks/activity-CvT_WAz0.cjs');
 
 function defineTransitProgress(tag = 'usa-transit-progress') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineTransitProgress(tag = 'usa-transit-progress') {
 }
 
 exports.defineTransitProgress = defineTransitProgress;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/transit-progress.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/transit-progress.cjs.map

@@ -14,3 +14,9 @@ usa-carousel[data-dragging] .usa-carousel-track,usa-carousel[data-dragging] .usa
 .usa-carousel-dot[aria-current="true"]{width:22px;background:#fff}
 @media (prefers-reduced-motion:reduce){usa-carousel .usa-carousel-track,usa-carousel .usa-carousel-track>*,.usa-carousel-dot{transition:none!important}}
 usa-carousel[data-reduced] .usa-carousel-track,usa-carousel[data-reduced] .usa-carousel-track>*{transition:none!important}
+/* 18.4 rest: the carousel breathes in volume (0.6 %) with the page while on screen; resting halves it, sleep and reduced motion stop it */
+usa-carousel[data-mo-rest="gallery"] { animation: mo-rest-gallery var(--mo-rest-period, 5500ms) var(--mo-rest-delay, 0ms) infinite; }
+html[data-mo-breath="rest"] usa-carousel[data-mo-rest] { --mo-rest-depth: 0.5; }
+html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-carousel[data-mo-rest] { --mo-rest-depth: 0; animation-play-state: paused; }
+@keyframes mo-rest-gallery { 0%, 100% { scale: calc(1 - 0.003 * var(--mo-rest-depth, 1)); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 40% { scale: calc(1 + 0.003 * var(--mo-rest-depth, 1)); animation-timing-function: cubic-bezier(0.3, 0.2, 0.1, 1); } }
+@media (prefers-reduced-motion: reduce) { usa-carousel[data-mo-rest] { animation: none; } }

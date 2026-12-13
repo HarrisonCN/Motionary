@@ -2,7 +2,7 @@ import { f as defineElement, n as now } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { o as ownChildren, s as safeImageUrl } from '../chunks/kit-BJWYhDYy.js';
-import { c as css } from '../chunks/motion-surfaces-mpqGFAk1.js';
+import { c as css } from '../chunks/motion-surfaces-BbX8XCFE.js';
 
 function defineImageTrail(tag = 'usa-image-trail') {
     const ctor = defineElement(tag, Base => class ImageTrail extends Base {
@@ -87,4 +87,4 @@ function defineImageTrail(tag = 'usa-image-trail') {
 }
 
 export { defineImageTrail };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/image-trail.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/image-trail.js.map

@@ -87,3 +87,9 @@ mo-scroll-velocity, mo-horizontal-scroll, mo-image-trail, mo-hover-reveal-list, 
 .usa-cut-content[data-veil] {opacity:0}
 .usa-cut-layer {position:absolute; inset:0; pointer-events:none; overflow:visible}
 .usa-cut-piece {position:absolute; inset:0; will-change:transform, opacity}
+/* 18.4 rest: the pane breathes in volume (0.6 %) with the page while on screen; resting halves it, sleep and reduced motion stop it */
+.usa-glass[data-mo-rest="glass"] {animation:mo-rest-glass var(--mo-rest-period, 5500ms) var(--mo-rest-delay, 0ms) infinite}
+html[data-mo-breath="rest"] .usa-glass[data-mo-rest] {--mo-rest-depth:.5}
+html:is([data-mo-breath="sleep"],[data-mo-breath="still"]) .usa-glass[data-mo-rest] {--mo-rest-depth:0; animation-play-state:paused}
+@keyframes mo-rest-glass {0%,100%{scale:calc(1 - .003*var(--mo-rest-depth,1)); animation-timing-function:cubic-bezier(.45,0,.55,1)} 40%{scale:calc(1 + .003*var(--mo-rest-depth,1)); animation-timing-function:cubic-bezier(.3,.2,.1,1)}}
+@media (prefers-reduced-motion:reduce) {.usa-glass[data-mo-rest] {animation:none}}

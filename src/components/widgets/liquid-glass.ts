@@ -2,6 +2,7 @@ import { defineElement, type UsaElement } from '../base';
 import { defineMoName } from './mo-name';
 import { make, uniqueId } from './moments';
 import { ownChildren } from './kit';
+import { restFeel } from '../physics/rest-feel';
 import css from './motion-surfaces.css?raw';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -13,7 +14,7 @@ const SVG = 'http://www.w3.org/2000/svg';
  * backdrop filters it falls back to a frosted tint; under reduced motion the highlight stays put.
  *
  * Attributes: `strength` (refraction, 0–100; 40), `blur` (px, 0–40; 14), `tint` (CSS colour; a faint white),
- * `radius` (px; 24), `pressable` (the squash on press).
+ * `radius` (px; 24), `pressable` (the squash on press). 18.4: the pane breathes in volume (0.6 %) with the page while it is on screen.
  */
 export type UsaLiquidGlassElement = UsaElement;
 
@@ -69,6 +70,7 @@ export function defineLiquidGlass(tag = 'usa-liquid-glass'): CustomElementConstr
       root.toggleAttribute('data-pressable', this.flag('pressable'));
       root.toggleAttribute('data-static', this.reduced);
       this.append(root);
+      restFeel(this, root, 'glass', () => !root.hasAttribute('data-pressed'), { offscreen: true });
       this.listen(root, 'pointermove', (e: PointerEvent) => {
         if (this.reduced) return;
         const r = root.getBoundingClientRect();

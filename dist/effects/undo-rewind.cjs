@@ -15,4 +15,4 @@ function registerUndoRewind() {
 exports.effect = effect;
 exports.register = registerUndoRewind;
 exports.registerUndoRewind = registerUndoRewind;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/undo-rewind.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/undo-rewind.cjs.map
