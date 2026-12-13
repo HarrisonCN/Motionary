@@ -11,7 +11,7 @@ URLs. Nothing else changes: the `<usa-*>` tags, the `usa-` classes, the globals 
 
 | Tag | Points to | Install |
 |---|---|---|
-| `latest` | the newest release of the current major (<!--ver:version-->18.5.0<!--/ver--> today) | `npm i motionary` |
+| `latest` | the newest release of the current major (<!--ver:version-->18.6.0<!--/ver--> today) | `npm i motionary` |
 | `v<major>-line` | each major line from 14 on, e.g. `v14-line` → the newest 14.x release (a bare `v14` is not allowed: npm rejects tag names that are valid SemVer ranges) | `npm i motionary@v14-line` |
 | `next` | release candidates of the next major; never moves `latest` (18.5.0 today: no 19.0 candidate line is open) | `npm i motionary@next` |
 | `v17-lts` | the last 17.x release (17.34.0), security and severe fixes at least until 19.0 ships; the 17 defaults without `data-mo-era="17"` | `npm i motionary@v17-lts` |

@@ -427,6 +427,10 @@ export const BREATH_PARTS = [
   bp('usa-progress', null, 'progress'), bp('usa-badge', null, 'badge', 'pulse'), bp('usa-toast', null, 'toast'),
   bp('usa-bar-chart', null, 'chart', 'live'), bp('usa-activity', null, 'activity'),
   bp('usa-aurora', null, 'background'), bp('usa-carousel', null, 'gallery'), bp('usa-liquid-glass', null, 'glass'),
+  // 18.6 field kit: every instrument presses (group `field`); the ones that give off light breathe in light (family `glow`)
+  bp('usa-compass', 'field', 'glow'), bp('usa-barometer', 'field', 'glow'), bp('usa-rain-gauge', 'field'), bp('usa-anemometer', 'field'),
+  bp('usa-sundial', 'field'), bp('usa-campfire', 'field', 'glow'), bp('usa-star-finder', 'field', 'glow'), bp('usa-trail-map', 'field'),
+  bp('usa-lantern', 'field', 'glow'), bp('usa-kite', 'field'), bp('usa-binoculars', 'field'), bp('usa-firefly-jar', 'field', 'glow'),
 ];
 const BREATH_BY_TAG = Object.fromEntries(BREATH_PARTS.map((p) => [p.tag, p]));
 const BREATH_TAG_RE = /<((?:usa|mo)-[a-z0-9-]+)\b([^>]*)/g; // 17.3: <mo-*> is the default name, <usa-*> the alias

@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (485)
+## Widgets (497)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,18 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-compass>` | `motionary/widgets/compass` | `defineCompass()` |
+| `<usa-barometer>` | `motionary/widgets/barometer` | `defineBarometer()` |
+| `<usa-rain-gauge>` | `motionary/widgets/rain-gauge` | `defineRainGauge()` |
+| `<usa-anemometer>` | `motionary/widgets/anemometer` | `defineAnemometer()` |
+| `<usa-sundial>` | `motionary/widgets/sundial` | `defineSundial()` |
+| `<usa-campfire>` | `motionary/widgets/campfire` | `defineCampfire()` |
+| `<usa-star-finder>` | `motionary/widgets/star-finder` | `defineStarFinder()` |
+| `<usa-trail-map>` | `motionary/widgets/trail-map` | `defineTrailMap()` |
+| `<usa-lantern>` | `motionary/widgets/lantern` | `defineLantern()` |
+| `<usa-kite>` | `motionary/widgets/kite` | `defineKite()` |
+| `<usa-binoculars>` | `motionary/widgets/binoculars` | `defineBinoculars()` |
+| `<usa-firefly-jar>` | `motionary/widgets/firefly-jar` | `defineFireflyJar()` |
 | `<usa-line-loop>` | `motionary/widgets/line-loop` | `defineLineLoop()` |
 | `<usa-light-loader>` | `motionary/widgets/light-loader` | `defineLightLoader()` |
 | `<usa-pixel-status>` | `motionary/widgets/pixel-status` | `definePixelStatus()` |

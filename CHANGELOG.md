@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.6.0] - 2026-12-14 — Field kit
+
+Release: builds on 18.5.0 (#256). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.
+
+### Added
+- Field kit: twelve outdoor instruments registered with `defineWidgets('18.6')`, each a real control with its own arithmetic: `<mo-compass>` (bearing slider that snaps to the eight points), `<mo-barometer>` (950–1050 hPa with the dial words and a brass set hand for the trend), `<mo-rain-gauge>` (meter with a hold-to-repeat Shower button, overflow and Empty), `<mo-anemometer>` (cups with spin-up and coast-down inertia, Beaufort force by name, Gust), `<mo-sundial>` (true hour lines for the latitude, `now` follows the clock), `<mo-campfire>` (heat that burns down, logs, embers that cool), `<mo-star-finder>` (planisphere: local sidereal time and the constellations up for that night), `<mo-trail-map>` (stepper whose walker follows the path by length), `<mo-lantern>` (dimmer, the pool of light by the square root of the level), `<mo-kite>` (spinbutton with accelerating reel buttons; height from line and wind), `<mo-binoculars>` (focus ring, blur in dioptres, "In focus" once) and `<mo-firefly-jar>` (counter; fireflies keep their places and only glow). Demo `showcase/field-kit.html`, docs `docs/field-kit-18-6.md`, Store cards, per-entry entry points and size budget lines.
+- Built on the 18 helpers: every pressable part uses `pressFeel()` (18.1); needles, hands, shadows, water, walkers, kites and blur follow their value on `spring.alive` and then stand still; the parts that give off light use `restFeel()` with the new rest family `glow` (light ±3 %, on screen only, inside the page cap of 6). `doctor --breath` lists the twelve (press group `field`).
+
+### Tests
+- `test/field-kit-18-6.test.ts`: the arithmetic (headings, spring, Beaufort, hour lines, sidereal time, trail length, focus), and per element keyboard, pointer, events, ARIA, the press marker, the `glow` rest marker, reduced motion and a `data-mo-era="17"` regression. Browser spec `test/browser/field-kit-18-6.spec.mjs`.
+
+### Size
+- Each instrument is its own entry (`motionary/widgets/<name>`); the shared kit is one chunk. Measured sizes are in `docs/size-report.json` once the distribution sync has run.
+
 ## [18.5.0] - 2026-12-13 — Breath tools and hand-over
 
 Release: builds on 18.4.0 (#255). Tooling and docs only: no component behaviour changes, nothing breaking; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are untouched.
