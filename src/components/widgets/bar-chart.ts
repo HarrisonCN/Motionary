@@ -1,11 +1,12 @@
 import { defineElement, type UsaElement } from '../base';
+import { restFeel } from '../physics/rest-feel';
 import css from './bar-chart.css?raw';
 
 /**
  * `<usa-bar-chart>` (7.2) — an animated bar chart from data: bars grow in a
  * stagger on first view, value labels count with them, and new data glides
  * every bar to its new height (bars that appear grow, bars that leave
- * shrink). Data from `data` (`[{ label, value }]`), a `values` +
+ * shrink). 18.3: with `live`, the newest (last) bar breathes in light with the page. Data from `data` (`[{ label, value }]`), a `values` +
  * `labels` attribute pair, or `<data value="…">label</data>` children.
  * `max`, `unit`, `horizontal`. Accessible as a list of "label: value"
  * items. Reduced motion: no growth or glide.
@@ -20,10 +21,12 @@ export function defineBarChart(tag = 'usa-bar-chart'): CustomElementConstructor 
     (Base) => {
       class UsaBarChart extends Base {
         static get observedAttributes(): string[] {
-          return ['horizontal', 'unit', 'max', 'values', 'labels', 'label'];
+          return ['horizontal', 'unit', 'max', 'values', 'labels', 'label', 'live'];
         }
         private _data: { label: string; value: number }[] = [];
         private _seen = false;
+        private _rest: (() => void) | null = null;
+        private _restBar: HTMLElement | null = null;
 
         get data(): { label: string; value: number }[] {
           return this._data.map((d) => ({ ...d }));
@@ -31,6 +34,10 @@ export function defineBarChart(tag = 'usa-bar-chart'): CustomElementConstructor 
         set data(v: { label: string; value: number }[]) {
           this._data = (v || []).map((d) => ({ label: String(d.label), value: Number(d.value) || 0 }));
           if (this.isConnected) this.render(true);
+        }
+
+        changed(): void {
+          if (this.isConnected && this._restBar) this.restBar();
         }
 
         mount(): void {
@@ -46,12 +53,23 @@ export function defineBarChart(tag = 'usa-bar-chart'): CustomElementConstructor 
           this.querySelectorAll(':scope > data').forEach((d) => ((d as HTMLElement).hidden = true));
           this.dataset.dir = this.flag('horizontal') ? 'h' : 'v';
           this.render(false);
+          this.restBar();
           this.inView((vis) => {
             if (!vis || this._seen) return;
             this._seen = true;
             if (this.reduced) return;
             this.querySelectorAll<HTMLElement>('.usa-bc-bar').forEach((b, i) => this.motion(b, [{ transform: this.dataset.dir === 'h' ? 'scaleX(0)' : 'scaleY(0)' }, { transform: 'none' }], { duration: 700, delay: i * 70, easing: 'cubic-bezier(.2,.8,.3,1.1)', fill: 'backwards' }));
           });
+        }
+
+        /** 18.3: the last bar of a `live` chart is the one that breathes. */
+        private restBar(): void {
+          const last = this.querySelector<HTMLElement>('.usa-bc-item:last-child .usa-bc-bar');
+          if (last !== this._restBar) {
+            this._restBar?.removeAttribute('data-mo-rest');
+            this._rest = last ? restFeel(this, last, 'chart', () => this.flag('live')) : null;
+            this._restBar = last;
+          } else this._rest?.();
         }
 
         private render(glide: boolean): void {
@@ -96,6 +114,7 @@ export function defineBarChart(tag = 'usa-bar-chart'): CustomElementConstructor 
           if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', this.str('label', 'Bar chart'));
           list.setAttribute('role', 'list');
           next.forEach((li) => li.setAttribute('role', 'listitem'));
+          if (this._rest || this._restBar) this.restBar();
         }
       }
       return UsaBarChart as unknown as CustomElementConstructor;

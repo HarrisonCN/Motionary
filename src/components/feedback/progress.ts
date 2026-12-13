@@ -1,4 +1,5 @@
 import { defineElement, clamp, type UsaElement } from '../base';
+import { restFeel } from '../physics/rest-feel';
 import css from './progress.css?raw';
 
 /**
@@ -10,6 +11,8 @@ import css from './progress.css?raw';
  * Attributes: `value`, `max` (100), `indeterminate`, `state`
  * (`paused` | `error` — the WinUI states), `label` (accessible name).
  * `role="progressbar"` with `aria-valuenow` when determinate.
+ * 18.3: a bar that is still filling (determinate, below 100 %, not paused or in error) breathes in light with the page
+ * (`restFeel`, family `progress`; `data-mo-era="17"` and reduced motion add nothing).
  * Reduced motion: no glide; indeterminate becomes a gentle pulse.
  */
 export interface UsaProgressElement extends UsaElement {
@@ -29,6 +32,7 @@ export function defineProgress(tag = 'usa-progress'): CustomElementConstructor |
         }
 
         private _fill: HTMLElement | null = null;
+        private _rest: (() => void) | null = null;
 
         get value(): number | null {
           const v = this.getAttribute('value');
@@ -60,10 +64,15 @@ export function defineProgress(tag = 'usa-progress'): CustomElementConstructor |
             this._fill = this.firstElementChild as HTMLElement;
           }
           this.setAttribute('role', 'progressbar');
+          this._rest ??= restFeel(this, this, 'progress', () => {
+            const r = this.ratio;
+            return r !== null && r > 0 && r < 1 && !this.hasAttribute('state');
+          });
           this.sync();
         }
 
         private sync(): void {
+          this._rest?.();
           const ratio = this.ratio;
           const label = this.getAttribute('label');
           if (label) this.setAttribute('aria-label', label);

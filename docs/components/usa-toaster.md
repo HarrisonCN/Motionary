@@ -6,7 +6,7 @@
 
 toast("Saved") slides a notification in; it pauses on hover, stacks with FLIP and announces politely (errors assertively).
 
-- **Category:** feedback · **since** 2.2
+- **Category:** feedback · **since** 2.2 · **changed in** 18.3
 - **Import:** `import { defineToaster } from 'motionary/components/feedback'` then `defineToaster();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/components.umd.js"></script>`
 - **Attributes:** `label`, `position`, `max`

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.3.0] - 2026-12-13 — Rest states I: data and status
+
+Release: builds on 18.2.0 (#253). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps everything still.
+
+### Added
+- 18.3 rest states (rules 2, 3, 6 and 7 of Life & breath) for the data and status family, through the new shared helper `restFeel()` (`src/components/physics/rest-feel.ts`): the *live* part breathes with the page as a CSS loop lined up on the page breath (nothing is written per frame) and changes only volume, light or shadow: `<usa-progress>` while it is still filling (determinate, below 100 %, no `state`): light ±3 %; `<usa-badge pulse>`: volume 1.5 %; the newest toast of `<usa-toaster>`: volume 0.6 % and shadow ±8 %; the newest bar of `<usa-bar-chart live>` (new `live` attribute): light ±3 %; a running live activity (`running`, visible, not disabled): volume 0.6 % and shadow ±8 %.
+- Rest: after 45 s without input the page breath gets shallower (`html[data-mo-breath="rest"]`, half the depth), after 3 minutes or in a hidden tab it stops (`sleep`, the loop pauses) and input wakes it. One thing at a time: when the page names another element with `getBreath().focus(el)`, these parts stay still. A marked part carries `data-mo-rest="<family>"`.
+
+### Tests
+- `test/rest-feel-18-3.test.ts` (22 tests): per family the marker and alignment, reduced motion, a `data-mo-era="17"` regression and the focus rule; quiet parts (finished, paused or errored bar, plain badge, chart without `live`); the newest-toast hand-over; and the 45 s / 3 min / hidden-tab timing on a fake clock. Fail-before: 7 of 22 failed on 18.2.0 (the rest are pure-maths and quiet-part checks). Browser spec `test/browser/rest-feel-18-3.spec.mjs` (chromium, firefox, webkit).
+
+### Size
+- Budget references unchanged (`size-budget.json`; the size policy reports, it does not cap). Measured sizes are in the PR and the CI size report.
+
 ## [18.2.0] - 2026-12-12 — Press feel II: cards, navigation and menus
 
 Release: builds on 18.1.0 (#252). Visual only and not breaking: values, events and their timing are the same; `<html data-mo-era="17">` keeps the 17 behaviour and `prefers-reduced-motion: reduce` keeps everything still.

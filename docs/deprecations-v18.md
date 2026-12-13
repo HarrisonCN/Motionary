@@ -111,3 +111,4 @@ At rest, a page with many breathing elements looks restless. In 18.0 only the fo
 (`getBreath().focus(el)`; by default the element the user last used); the others stay still until they are used.
 `breathe="on"` on an element opts it out. In 18.0 the quiet room widgets and the Liquid glass parts follow it. The
 Liquid glass stays exactly the original unless the page names `data-mo-era="18"` itself or a part has `breath="page"`.
+In 18.3 the data and status family follows: only the live part of a `<usa-progress>` (still filling), `<usa-badge pulse>`, the newest `<usa-toaster>` toast, the newest bar of a `<usa-bar-chart live>` and a running live activity breathes; when the page names another element with `getBreath().focus(el)`, these stay still. Pin `data-mo-era="17"` to keep them still.

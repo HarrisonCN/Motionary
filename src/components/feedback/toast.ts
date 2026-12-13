@@ -1,4 +1,5 @@
 import { defineElement, EASE_OUT, FLUENT_DECELERATE, type UsaElement } from '../base';
+import { restFeel } from '../physics/rest-feel';
 import css from './toast.css?raw';
 
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
@@ -77,6 +78,12 @@ export function defineToaster(tag = 'usa-toaster'): CustomElementConstructor | u
           return [{ opacity: 0, transform: `translate(${x}, ${y}) scale(0.96)` }, { opacity: 1, transform: 'none' }];
         }
 
+        private _rests = new Set<() => void>();
+        /** 18.3: only the newest toast breathes (one thing at a time); re-read after a toast comes or goes. */
+        private restSync(): void {
+          this._rests.forEach((fn) => fn());
+        }
+
         show(message: string, options: ToastOptions = {}): ToastHandle {
           const type = options.type || 'info';
           const el = document.createElement('div');
@@ -86,16 +93,21 @@ export function defineToaster(tag = 'usa-toaster'): CustomElementConstructor | u
           el.innerHTML = `<svg class="usa-toast-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${ICONS[type] || ICONS.info}</svg><div class="usa-toast-msg"></div>`;
           (el.querySelector('.usa-toast-msg') as HTMLElement).textContent = message;
           let closed: Promise<void> | null = null;
+          const disposers: (() => void)[] = [];
           let timer: ReturnType<typeof setTimeout> | 0 = 0;
           const close = (): Promise<void> => {
             if (closed) return closed;
             clearTimeout(timer as ReturnType<typeof setTimeout>);
             el.setAttribute('data-leaving', '');
+            this.restSync();
             const frames = this.enterFrames().reverse();
             const a = el.isConnected ? this.motion(el, frames, { duration: 220, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' }) : null;
             closed = new Promise<void>((resolve) => {
               const done = () => {
                 this.flip(() => el.remove());
+                this._rests.delete(rest);
+                disposers.forEach((d) => d());
+                this.restSync();
                 resolve();
               };
               if (a) a.onfinish = done;
@@ -123,6 +135,12 @@ export function defineToaster(tag = 'usa-toaster'): CustomElementConstructor | u
             x.addEventListener('click', () => close());
             el.append(x);
           }
+          const newest = () => {
+            const all = Array.from(this.querySelectorAll<HTMLElement>('.usa-toast:not([data-leaving])'));
+            return all.length > 0 && all[this.str('position', 'bottom-right').startsWith('top') ? 0 : all.length - 1] === el;
+          };
+          const rest = restFeel({ reduced: this.reduced, onCleanup: (fn) => disposers.push(fn) }, el, 'toast', newest);
+          this._rests.add(rest);
           const duration = options.duration ?? 4000;
           const arm = () => {
             clearTimeout(timer as ReturnType<typeof setTimeout>);
@@ -140,6 +158,7 @@ export function defineToaster(tag = 'usa-toaster'): CustomElementConstructor | u
           const live = Array.from(this.querySelectorAll<HTMLElement>('.usa-toast:not([data-leaving])'));
           const max = Math.max(1, this.num('max', 4));
           const extra = live.length - max;
+          this.restSync();
           if (extra > 0) (top ? live.slice(-extra) : live.slice(0, extra)).forEach((t) => (t as any)._close?.());
           (el as any)._close = close;
           this.emit('toast', { element: el, message, type });

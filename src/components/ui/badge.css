@@ -6,3 +6,10 @@ usa-badge .usa-badge-count[hidden] { display: none; }
 usa-badge[pulse] .usa-badge-count::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: usa-badge-pulse 1.6s ease-out infinite; z-index: -1; }
 @keyframes usa-badge-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { usa-badge[pulse] .usa-badge-count::after { animation: none; } }
+/* 18.3 rest: a pulsing badge breathes in volume (1.5 %) with the page; resting halves it, sleep and reduced motion stop it */
+usa-badge[data-mo-rest="badge"] .usa-badge-count { animation: mo-rest-badge var(--mo-rest-period, 5500ms) var(--mo-rest-delay, 0ms) infinite; }
+html[data-mo-breath="rest"] usa-badge[data-mo-rest] { --mo-rest-depth: 0.5; }
+html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-badge[data-mo-rest] { --mo-rest-depth: 0; }
+html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-badge[data-mo-rest] .usa-badge-count, html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) usa-badge[data-mo-rest] .usa-badge-count::after { animation-play-state: paused; }
+@keyframes mo-rest-badge { 0%, 100% { scale: calc(1 - 0.0075 * var(--mo-rest-depth, 1)); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 40% { scale: calc(1 + 0.0075 * var(--mo-rest-depth, 1)); animation-timing-function: cubic-bezier(0.3, 0.2, 0.1, 1); } }
+@media (prefers-reduced-motion: reduce) { usa-badge[data-mo-rest] .usa-badge-count { animation: none; } }

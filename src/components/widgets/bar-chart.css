@@ -14,3 +14,9 @@ usa-bar-chart[data-dir="h"] .usa-bc-bar{width:calc(var(--usa-bc-k) * 100%);heigh
 usa-bar-chart[data-dir="h"] .usa-bc-item[data-glide] .usa-bc-bar{transition:width .6s cubic-bezier(.3,1.25,.5,1)}
 usa-bar-chart[data-dir="h"] .usa-bc-val{grid-row:auto;grid-column:3}
 @media (prefers-reduced-motion:reduce){.usa-bc-bar{transition:none!important}}
+/* 18.3 rest: the newest bar of a live chart breathes in light (±3 %) with the page; resting halves it, sleep and reduced motion stop it */
+.usa-bc-bar[data-mo-rest="chart"]{animation:mo-rest-light var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}
+html[data-mo-breath="rest"] .usa-bc-bar[data-mo-rest]{--mo-rest-depth:.5}
+html:is([data-mo-breath="sleep"],[data-mo-breath="still"]) .usa-bc-bar[data-mo-rest]{--mo-rest-depth:0;animation-play-state:paused}
+@keyframes mo-rest-light{0%,100%{filter:brightness(calc(1 - .03*var(--mo-rest-depth,1)));animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{filter:brightness(calc(1 + .03*var(--mo-rest-depth,1)));animation-timing-function:cubic-bezier(.3,.2,.1,1)}}
+@media (prefers-reduced-motion:reduce){.usa-bc-bar[data-mo-rest]{animation:none}}

@@ -5,3 +5,9 @@
 .usa-ac-pill>span:empty,.usa-ac-pill>small:empty{display:none}.usa-ac-pill[data-icon=plane]>.usa-ac-icon{transform:rotate(90deg)}.usa-ac-pill[data-tone=purple]>.usa-ac-icon{background:#9d6cdb;color:#fff;padding:4px;border-radius:7px;width:24px!important;height:24px}
 
 .usa-ac-dot-column>path,.usa-ac-dot-column>circle{transform-box:fill-box;transform-origin:center}.usa-activity[data-activity-animate] .usa-ac-dot-column>circle{animation:usa-activity-dot-top 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-93ms)}.usa-activity[data-activity-animate] .usa-ac-dot-column>circle:last-of-type{animation-name:usa-activity-dot-bottom}@keyframes usa-activity-dot-top{from{transform:translateY(var(--amp))}to{transform:translateY(0)}}@keyframes usa-activity-dot-bottom{from{transform:translateY(calc(var(--amp)*-1))}to{transform:translateY(0)}}
+/* 18.3 rest: a running live activity breathes in shadow (±8 %) and a 0.6 % volume with the page; resting halves it, sleep and reduced motion stop it */
+.usa-activity[data-mo-rest="activity"]{animation:mo-rest-activity var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}
+html[data-mo-breath="rest"] .usa-activity[data-mo-rest]{--mo-rest-depth:.5}
+html:is([data-mo-breath="sleep"],[data-mo-breath="still"]) .usa-activity[data-mo-rest]{--mo-rest-depth:0;animation-play-state:paused}
+@keyframes mo-rest-activity{0%,100%{scale:calc(1 - .003*var(--mo-rest-depth,1));box-shadow:0 10px 18px rgb(0 0 0/calc(.133 - .0107*var(--mo-rest-depth,1))),inset 0 1px 0 #ffffff05;animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{scale:calc(1 + .003*var(--mo-rest-depth,1));box-shadow:0 10px 18px rgb(0 0 0/calc(.133 + .0107*var(--mo-rest-depth,1))),inset 0 1px 0 #ffffff05;animation-timing-function:cubic-bezier(.3,.2,.1,1)}}
+@media (prefers-reduced-motion:reduce){.usa-activity[data-mo-rest]{animation:none}}

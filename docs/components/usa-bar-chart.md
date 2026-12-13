@@ -6,10 +6,10 @@
 
 7.2: bars grow from the baseline in a stagger on first view and new data glides every bar to its new height — bars that appear grow in, bars that leave shrink away. Data from values/labels, <data> children or the data property.
 
-- **Category:** ui · **since** 7.2
+- **Category:** ui · **since** 7.2 · **changed in** 18.3
 - **Import:** `import { defineBarChart } from 'motionary/components/widgets'` then `defineBarChart();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
-- **Attributes:** `horizontal`, `unit`, `max`, `values`, `labels`, `label`
+- **Attributes:** `horizontal`, `unit`, `max`, `values`, `labels`, `label`, `live`
 - **Events:** —
 - **Slots:** —
 - **Methods:** —
