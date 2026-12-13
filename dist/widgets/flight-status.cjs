@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-BzcOJp0I.cjs');
+var activity = require('../chunks/activity-CvT_WAz0.cjs');
 
 function defineFlightStatus(tag = 'usa-flight-status') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineFlightStatus(tag = 'usa-flight-status') {
 }
 
 exports.defineFlightStatus = defineFlightStatus;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/flight-status.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/flight-status.cjs.map

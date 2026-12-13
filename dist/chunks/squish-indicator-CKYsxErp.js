@@ -84,4 +84,4 @@ function defineSquishIndicator(tag = 'usa-squish-indicator') {
 }
 
 export { defineSquishIndicator as d, parseOptions as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/squish-indicator-CKYsxErp.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/squish-indicator-CKYsxErp.js.map

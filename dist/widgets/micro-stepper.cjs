@@ -173,4 +173,4 @@ function defineMicroStepper(tag = 'usa-micro-stepper') {
 }
 
 exports.defineMicroStepper = defineMicroStepper;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/micro-stepper.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/micro-stepper.cjs.map

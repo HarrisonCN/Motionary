@@ -104,4 +104,4 @@ function defineWorkerCanvas(tag = 'usa-worker-canvas') {
 exports.WORKER_SCENES = WORKER_SCENES;
 exports.WORKER_SCENE_FNS = WORKER_SCENE_FNS;
 exports.defineWorkerCanvas = defineWorkerCanvas;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/worker-canvas-DvcTtztC.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/worker-canvas-DvcTtztC.cjs.map

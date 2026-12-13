@@ -23,4 +23,4 @@ function defineRevisionReveal(tag = 'usa-revision-reveal') {
 }
 
 exports.defineRevisionReveal = defineRevisionReveal;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/revision-reveal.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/revision-reveal.cjs.map

@@ -15,4 +15,4 @@ function registerStarFill() {
 exports.effect = effect;
 exports.register = registerStarFill;
 exports.registerStarFill = registerStarFill;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/star-fill.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/star-fill.cjs.map

@@ -1,2 +1,2 @@
 export { d as defineMomentGrid } from '../chunks/moment-tile-rMjphm_-.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/moment-grid.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/moment-grid.js.map

@@ -15,4 +15,4 @@ function registerLiquidLevel() {
 exports.effect = effect;
 exports.register = registerLiquidLevel;
 exports.registerLiquidLevel = registerLiquidLevel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/liquid-level.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/liquid-level.cjs.map

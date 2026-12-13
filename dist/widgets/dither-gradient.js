@@ -136,4 +136,4 @@ function defineDitherGradient(tag = 'usa-dither-gradient') {
 }
 
 export { defineDitherGradient };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/dither-gradient.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/dither-gradient.js.map

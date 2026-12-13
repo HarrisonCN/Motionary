@@ -11,4 +11,4 @@ function registerSwipeDismiss() {
 }
 
 export { effect, registerSwipeDismiss as register, registerSwipeDismiss };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/swipe-dismiss.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/swipe-dismiss.js.map

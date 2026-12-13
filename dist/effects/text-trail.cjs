@@ -15,4 +15,4 @@ function registerTextTrail() {
 exports.effect = effect;
 exports.register = registerTextTrail;
 exports.registerTextTrail = registerTextTrail;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/text-trail.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/text-trail.cjs.map

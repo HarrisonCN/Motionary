@@ -217,4 +217,4 @@ function springAllDetails(root = document, opts = {}) {
 }
 
 export { springDetails as a, springExpand as b, expandContentAt as e, isExpanded as i, springAllDetails as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/expand-CS9nB8Qb.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/expand-CS9nB8Qb.js.map

@@ -4,7 +4,8 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
-var motionSurfaces = require('../chunks/motion-surfaces-Dy6O4prY.cjs');
+var restFeel = require('../chunks/rest-feel-CriMHiwQ.cjs');
+var motionSurfaces = require('../chunks/motion-surfaces-BM4Zby4p.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 function defineLiquidGlass(tag = 'usa-liquid-glass') {
@@ -63,6 +64,7 @@ function defineLiquidGlass(tag = 'usa-liquid-glass') {
             root.toggleAttribute('data-pressable', this.flag('pressable'));
             root.toggleAttribute('data-static', this.reduced);
             this.append(root);
+            restFeel.restFeel(this, root, 'glass', () => !root.hasAttribute('data-pressed'), { offscreen: true });
             this.listen(root, 'pointermove', (e) => {
                 if (this.reduced)
                     return;
@@ -88,4 +90,4 @@ function defineLiquidGlass(tag = 'usa-liquid-glass') {
 }
 
 exports.defineLiquidGlass = defineLiquidGlass;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/liquid-glass.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/liquid-glass.cjs.map

@@ -192,4 +192,4 @@ function defineMergeDrops(tag = 'usa-merge-drops') {
 }
 
 exports.defineMergeDrops = defineMergeDrops;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/merge-drops.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/merge-drops.cjs.map

@@ -5,4 +5,4 @@ var widgets_searchBar = require('../chunks/search-bar-Dz4Mm3ac.cjs');
 
 
 exports.defineSearchBar = widgets_searchBar.defineSearchBar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/search-bar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/search-bar.cjs.map

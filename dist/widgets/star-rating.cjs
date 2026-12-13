@@ -144,4 +144,4 @@ function defineStarRating(tag = 'usa-star-rating') {
 }
 
 exports.defineStarRating = defineStarRating;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/star-rating.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/star-rating.cjs.map

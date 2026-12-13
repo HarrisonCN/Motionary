@@ -1,4 +1,4 @@
-import { R as RUNTIME_VERSION, r as registry, a as requireModule } from '../chunks/registry-Iv3ekuvE.js';
+import { R as RUNTIME_VERSION, r as registry, a as requireModule } from '../chunks/registry-CQaxQ1r7.js';
 import { o as organicJitter } from '../chunks/organic-DTFh3zL1.js';
 
 /**
@@ -231,4 +231,4 @@ const breath = {
 };
 
 export { BREATH_DEFAULTS, alignDelay, breath, breathCurve, breathPhase, breathScale, createBreath, getBreath, organicJitter, restLevel };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/runtime/breath.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/runtime/breath.js.map

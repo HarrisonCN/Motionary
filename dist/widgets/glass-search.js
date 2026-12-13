@@ -1,2 +1,2 @@
 export { d as defineGlassSearch } from '../chunks/glass-search-B8DpvfwZ.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/glass-search.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/glass-search.js.map

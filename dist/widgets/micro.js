@@ -70,4 +70,4 @@ function defineMicro(tag = 'usa-micro') {
 }
 
 export { defineMicro };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/micro.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/micro.js.map

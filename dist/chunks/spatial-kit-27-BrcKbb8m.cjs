@@ -808,4 +808,4 @@ exports.viewOverflow = viewOverflow;
 exports.viewToContent = viewToContent;
 exports.wire = wire;
 exports.zoomAbout = zoomAbout;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/chunks/spatial-kit-27-BrcKbb8m.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/chunks/spatial-kit-27-BrcKbb8m.cjs.map

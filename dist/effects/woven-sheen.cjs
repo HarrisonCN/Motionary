@@ -15,4 +15,4 @@ function registerWovenSheen() {
 exports.effect = effect;
 exports.register = registerWovenSheen;
 exports.registerWovenSheen = registerWovenSheen;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/effects/woven-sheen.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/effects/woven-sheen.cjs.map

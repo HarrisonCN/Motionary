@@ -240,4 +240,4 @@ function defineTapeMeasure(tag = 'usa-tape-measure') {
 }
 
 exports.defineTapeMeasure = defineTapeMeasure;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/tape-measure.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/tape-measure.cjs.map

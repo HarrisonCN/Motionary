@@ -1,9 +1,9 @@
 'use strict';
 
-var registry = require('../chunks/registry-B7O7HH_3.cjs');
-var tween = require('../chunks/tween-vgGj1dqm.cjs');
+var registry = require('../chunks/registry-wJbV-9L9.cjs');
+var tween = require('../chunks/tween-C2vvRRqW.cjs');
 var ease = require('../chunks/ease-D4hrCgB2.cjs');
-var keyframes = require('../chunks/keyframes-Dczyrf5I.cjs');
+var keyframes = require('../chunks/keyframes-Ddv6weg8.cjs');
 
 /**
  * `motionary/runtime/format-motion` (10.1) — play Motion / Framer-style
@@ -136,4 +136,4 @@ exports.fromMotion = fromMotion;
 exports.motionEase = motionEase;
 exports.playMotion = playMotion;
 exports.springEase = springEase;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/runtime/format-motion.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/runtime/format-motion.cjs.map

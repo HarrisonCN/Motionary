@@ -215,4 +215,4 @@ function defineFlingDial(tag = 'usa-fling-dial') {
 }
 
 exports.defineFlingDial = defineFlingDial;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/fling-dial.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/fling-dial.cjs.map

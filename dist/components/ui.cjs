@@ -5,7 +5,7 @@ var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var variants = require('../chunks/variants-WrlhzuSf.cjs');
 var pressFeel = require('../chunks/press-feel-z4Rt9gFY.cjs');
 var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
-var restFeel = require('../chunks/rest-feel-DZtuQe5Q.cjs');
+var restFeel = require('../chunks/rest-feel-CriMHiwQ.cjs');
 
 /** Position a fixed `floating` element next to `anchor`, flipping when it would leave the viewport. */
 function place(floating, anchor, placement = 'top', gap = 8) {
@@ -958,4 +958,4 @@ exports.definePullRefresh = definePullRefresh;
 exports.defineSlider = defineSlider;
 exports.defineTabs = defineTabs;
 exports.defineUiComponents = defineUiComponents;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/components/ui.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/components/ui.cjs.map

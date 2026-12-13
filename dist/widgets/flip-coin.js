@@ -122,4 +122,4 @@ function defineFlipCoin(tag = 'usa-flip-coin') {
 }
 
 export { defineFlipCoin };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.3.0/dist/widgets/flip-coin.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.4.0/dist/widgets/flip-coin.js.map
