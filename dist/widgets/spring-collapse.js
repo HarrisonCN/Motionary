@@ -100,4 +100,4 @@ function defineSpringCollapse(tag = 'usa-spring-collapse') {
 }
 
 export { defineSpringCollapse };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/spring-collapse.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/spring-collapse.js.map

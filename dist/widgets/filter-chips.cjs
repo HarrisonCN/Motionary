@@ -115,4 +115,4 @@ function defineFilterChips(tag = 'usa-filter-chips') {
 }
 
 exports.defineFilterChips = defineFilterChips;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/filter-chips.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/filter-chips.cjs.map

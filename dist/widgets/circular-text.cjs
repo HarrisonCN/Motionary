@@ -5,4 +5,4 @@ var widgets_circularText = require('../chunks/circular-text-BXBdUXpy.cjs');
 
 
 exports.defineCircularText = widgets_circularText.defineCircularText;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/circular-text.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/circular-text.cjs.map

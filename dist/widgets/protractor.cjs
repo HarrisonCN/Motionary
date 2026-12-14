@@ -172,4 +172,4 @@ function defineProtractor(tag = 'usa-protractor') {
 }
 
 exports.defineProtractor = defineProtractor;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/protractor.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/protractor.cjs.map

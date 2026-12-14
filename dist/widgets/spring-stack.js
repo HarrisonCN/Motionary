@@ -136,4 +136,4 @@ function defineSpringStack(tag = 'usa-spring-stack') {
 }
 
 export { defineSpringStack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/spring-stack.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/spring-stack.js.map

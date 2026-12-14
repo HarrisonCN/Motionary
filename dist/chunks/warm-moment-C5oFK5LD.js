@@ -84,4 +84,4 @@ function defineWarmMoment(tag = 'usa-warm-moment') {
 }
 
 export { WARM_MOMENTS as W, defineWarmMoment as d, warmName as w };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/warm-moment-C5oFK5LD.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/chunks/warm-moment-C5oFK5LD.js.map

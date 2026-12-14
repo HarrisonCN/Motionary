@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-Buo4FLH8.cjs');
+var activity = require('../chunks/activity-B3Tls1bM.cjs');
 
 function defineStatusPill(tag = 'usa-status-pill') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineStatusPill(tag = 'usa-status-pill') {
 }
 
 exports.defineStatusPill = defineStatusPill;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/status-pill.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/status-pill.cjs.map

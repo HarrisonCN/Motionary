@@ -11,4 +11,4 @@ function registerVineGrow() {
 }
 
 export { effect, registerVineGrow as register, registerVineGrow };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/effects/vine-grow.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/effects/vine-grow.js.map

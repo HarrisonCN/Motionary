@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, m as meterView } from '../chunks/activity-D8jgtG_D.js';
+import { c as css, a as activityClass, m as meterView } from '../chunks/activity-DXRyQQ0l.js';
 
 function defineMeterCountdown(tag = 'usa-meter-countdown') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineMeterCountdown(tag = 'usa-meter-countdown') {
 }
 
 export { defineMeterCountdown };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/meter-countdown.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/meter-countdown.js.map

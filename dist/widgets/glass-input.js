@@ -5,7 +5,7 @@ import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { g as glassInput, a as glassInputError } from '../chunks/input-BkpBgXzp.js';
 import { g as glassButton } from '../chunks/button-CzOSZDDg.js';
 import { B as injectLg, E as oneOf, I as ownClass, R as glassIcon, h, N as numIn, t as tw, A as followGlass } from '../chunks/kit-CSMalWas.js';
-import { g as glassBreath } from '../chunks/breath-BoAPkHdp.js';
+import { g as glassBreath } from '../chunks/breath-gR2ya_Ao.js';
 
 function defineGlassInput(tag = 'usa-glass-input') {
     // contract-exempt: attr-unobserved(value) — the starting value; the element keeps the live value itself (set the property instead), so observing it would re-mount on every change
@@ -185,4 +185,4 @@ function defineGlassInput(tag = 'usa-glass-input') {
 }
 
 export { defineGlassInput };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/glass-input.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/glass-input.js.map

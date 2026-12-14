@@ -1,8 +1,8 @@
 'use strict';
 
-var widgets_physicsPlayground = require('../chunks/physics-playground-CWOMYHEY.cjs');
+var widgets_physicsPlayground = require('../chunks/physics-playground-CE8Ehd_e.cjs');
 
 
 
 exports.definePhysicsPlayground = widgets_physicsPlayground.definePhysicsPlayground;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/physics-playground.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/physics-playground.cjs.map
