@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-nJGOoKzr.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-15tj2qqr.cjs');
 
 function defineCandle(tag = 'usa-candle') {
     const ctor = base.defineElement(tag, (Base) => class Candle extends Base {
@@ -143,4 +143,4 @@ function defineCandle(tag = 'usa-candle') {
 }
 
 exports.defineCandle = defineCandle;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/candle.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/candle.cjs.map

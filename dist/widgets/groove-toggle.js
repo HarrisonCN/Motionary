@@ -46,4 +46,4 @@ function defineGrooveToggle(tag = 'usa-groove-toggle') {
 }
 
 export { defineGrooveToggle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/groove-toggle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/groove-toggle.js.map

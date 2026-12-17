@@ -198,4 +198,4 @@ function defineZipper(tag = 'usa-zipper') {
 }
 
 export { defineZipper };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/zipper.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/zipper.js.map

@@ -1,4 +1,4 @@
-# Motionary 18.5.0 — full component reference
+# Motionary 18.6.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -746,6 +746,20 @@ Drag the cap with a rubbery pull past the rim; it springs home when let go. Arro
 <mo-analog-stick label="Move"></mo-analog-stick>
 ```
 
+### <mo-anemometer> (legacy <usa-anemometer>) — Anemometer
+
+A cup anemometer. Set the wind and the three cups spin up to it with real inertia and coast down when it drops; Gust sends one through that dies away in three seconds. Speed, turns a minute and the Beaufort force by name.
+
+- Import: `import { defineAnemometer } from 'motionary/components/widgets'; defineAnemometer();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`, `usa:gust`
+- Methods: `gust()`
+
+```html
+<mo-anemometer value="6"></mo-anemometer>
+```
+
 ### <mo-anim-icon> (legacy <usa-anim-icon>) — Animated icons
 
 Stroke icons that move: the bell rings, the heart beats, the check draws, the gear turns. Hover, click, in view or loop; decorative unless labelled.
@@ -985,6 +999,20 @@ Bars glide past each other frame by frame as the ranking changes; it plays in vi
 <mo-bar-race labels="Alpha,Beta,Gamma,Delta" frames="2023|2024|2025" values="10,14,8,6; 18,15,16,9; 22,17,26,15"></mo-bar-race>
 ```
 
+### <mo-barometer> (legacy <usa-barometer>) — Barometer
+
+An aneroid barometer: turn the black hand from 950 to 1050 hPa against Stormy, Rain, Change, Fair and Very dry. Press Set and the brass hand moves onto it; from then on it says whether the pressure is rising or falling since.
+
+- Import: `import { defineBarometer } from 'motionary/components/widgets'; defineBarometer();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `set`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`, `usa:set`
+- Methods: `setHand()`
+
+```html
+<mo-barometer value="1008" set="1013"></mo-barometer>
+```
+
 ### <mo-bell-toggle> (legacy <usa-bell-toggle>) — Bell toggle
 
 A notifications switch shaped like a bell: on, it swings like a damped pendulum with the clapper lagging behind; off, a slash is drawn across it. A count badge pops in.
@@ -1037,6 +1065,19 @@ Drag control handles or edit native ranges; replay CSS timing with x inversion.
 
 ```html
 <usa-bg-generator palette="candy" style="mesh"></usa-bg-generator>
+```
+
+### <mo-binoculars> (legacy <usa-binoculars>) — Binoculars
+
+Binoculars with a focus ring: drag the ring or use the arrow keys from 2 m to infinity. The view is out of focus by dioptres, as a lens is, so the last metres matter most; when the bird comes sharp it ticks once and says so.
+
+- Import: `import { defineBinoculars } from 'motionary/components/widgets'; defineBinoculars();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `target`, `label`, `disabled`, `haptics`
+- Events: `usa:sharp`, `usa:input`, `usa:change`
+
+```html
+<mo-binoculars value="8" target="40"></mo-binoculars>
 ```
 
 ### <mo-blobs> (legacy <usa-blobs>) — Fluid blobs
@@ -1261,6 +1302,20 @@ A week of day buttons with paging, today marked and dots on busy days; arrow key
 
 ```html
 <mo-calendar-strip value="2026-03-11" marks="2026-03-10,2026-03-13"></mo-calendar-strip>
+```
+
+### <mo-campfire> (legacy <usa-campfire>) — Campfire
+
+A campfire to keep going: light it and add logs, each about a third of a full fire; left alone it burns down and goes out by itself. Put it out and the embers glow on and cool over a minute. The flames grow and shrink, never wander.
+
+- Import: `import { defineCampfire } from 'motionary/components/widgets'; defineCampfire();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `lit`, `heat`, `burn`, `label`, `disabled`, `haptics`
+- Events: `usa:light`, `usa:out`, `usa:log`
+- Methods: `light()`, `addLog()`, `putOut()`
+
+```html
+<mo-campfire lit heat="0.6" burn="5"></mo-campfire>
 ```
 
 ### <mo-candle> (legacy <usa-candle>) — Candle
@@ -1787,6 +1842,19 @@ A plain table gets check marks, a highlighted column with a badge, a sticky firs
 
 ```html
 <mo-comparison-table highlight="2"><table><thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead><tbody><tr><td>Projects</td><td>3</td><td>Unlimited</td></tr><tr><td>Export</td><td>yes</td><td>yes</td></tr><tr><td>Team seats</td><td>no</td><td>yes</td></tr></tbody></table></mo-comparison-table>
+```
+
+### <mo-compass> (legacy <usa-compass>) — Compass
+
+A compass rose for setting a bearing. Drag round the dial or use the arrow keys; the needle swings over on a spring, overshoots a little and settles, and snaps onto the eight points with a tick. The luminous tip breathes in light with the page.
+
+- Import: `import { defineCompass } from 'motionary/components/widgets'; defineCompass();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`
+
+```html
+<mo-compass value="45" label="方位"></mo-compass>
 ```
 
 ### <mo-connect-beam> (legacy <usa-connect-beam>) — Connection beams
@@ -2728,6 +2796,20 @@ Toggle chips that filter a list by data-tags; leaving items fade and the rest cl
 
 ```html
 <mo-filter-chips options="UI, Motion" multiple></mo-filter-chips><ul><li data-tags="UI">Sidebar</li><li data-tags="Motion">Path motion</li></ul>
+```
+
+### <mo-firefly-jar> (legacy <usa-firefly-jar>) — Firefly jar
+
+A jar of fireflies used as a counter: press the jar to catch one more, Let them go opens the lid and they fly off. Each firefly keeps its place and only glows, at its own point of the page breath, so the jar never flashes all at once.
+
+- Import: `import { defineFireflyJar } from 'motionary/components/widgets'; defineFireflyJar();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:release`
+- Methods: `catchOne()`, `release()`
+
+```html
+<mo-firefly-jar value="5" max="12"></mo-firefly-jar>
 ```
 
 ### <mo-flashlight-tabs> (legacy <usa-flashlight-tabs>) — Flashlight tabs
@@ -4191,6 +4273,19 @@ A keyboard-navigable tree for JSON; branches open with a soft slide and long dat
 </script>
 ```
 
+### <mo-kite> (legacy <usa-kite>) — Kite
+
+A kite on a reel: hold Let out or Reel in and the line pays out faster the longer you hold. Its height comes from the line and the wind, no lift below 2 m/s, and it climbs or sinks to it on a spring, then hangs still.
+
+- Import: `import { defineKite } from 'motionary/components/widgets'; defineKite();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `max`, `wind`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-kite value="40" wind="7"></mo-kite>
+```
+
 ### <mo-kpi> (legacy <usa-kpi>) — KPI card
 
 7.2: the value counts up keeping prefix, suffix and decimals ("$12.4k", "98.2%"), the delta chip slides in with an arrow coloured by sign, and an optional trend draws a sparkline. Setting value rolls and flashes the card.
@@ -4215,6 +4310,20 @@ An embossing label maker: type a word and press Print, and the plastic strip fee
 
 ```html
 <mo-label-maker text="CLAUDE" print-label="打印" label="标签文字"></mo-label-maker>
+```
+
+### <mo-lantern> (legacy <usa-lantern>) — Lantern
+
+A hurricane lantern used as a dimmer: drag it up and down or use the arrow keys to turn the wick, Enter turns it off and back on to where it was. The pool of light widens with the square root of the level. The lit flame breathes in light.
+
+- Import: `import { defineLantern } from 'motionary/components/widgets'; defineLantern();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`
+- Methods: `toggle()`
+
+```html
+<mo-lantern value="60"></mo-lantern>
 ```
 
 ### <mo-lava-lamp> (legacy <usa-lava-lamp>) — Lava lamp
@@ -6309,6 +6418,20 @@ An old radio's tuning dial: drag the needle along the glass and the hiss thins o
 <mo-radio-tuner stations="88.1 爵士|93.6 新闻|97.4 古典|101.7 流行|105.2 交通" value="93.6" label="调台"></mo-radio-tuner>
 ```
 
+### <mo-rain-gauge> (legacy <usa-rain-gauge>) — Rain gauge
+
+A graduated tube that collects the day's rain. Hold Shower and it rains in, faster the longer you hold; the water rises on a spring and stands still. At the top it runs over and says so; Empty pours it out. A meter with the forecaster's words.
+
+- Import: `import { defineRainGauge } from 'motionary/components/widgets'; defineRainGauge();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `max`, `shower`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:full`, `usa:empty`
+- Methods: `rain()`, `empty()`
+
+```html
+<mo-rain-gauge value="4" max="50"></mo-rain-gauge>
+```
+
 ### <mo-range-slider> (legacy <usa-range-slider>) — Interval slider
 
 Two native ranges enforce a non-crossing interval and a minimum gap.
@@ -7860,6 +7983,19 @@ Reveals direct children one after another — lists, grids, feature rows.
 </usa-stagger>
 ```
 
+### <mo-star-finder> (legacy <usa-star-finder>) — Star finder
+
+A planisphere: turn the star wheel to the hour and pick the month, and the bright constellations that are up for that night and latitude light up and are named, highest first, worked out from local sidereal time.
+
+- Import: `import { defineStarFinder } from 'motionary/components/widgets'; defineStarFinder();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `month`, `day`, `lat`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`
+
+```html
+<mo-star-finder value="1320" month="1" lat="50"></mo-star-finder>
+```
+
 ### <mo-star-rating> (legacy <usa-star-rating>) — Star rating 2.0
 
 6.4: the fill follows the pointer (half stars with step="0.5"), a click pops the chosen star with a sparkle burst while the others ripple; stars or hearts; a keyboard slider (arrows, Home / End); readonly mode.
@@ -8099,6 +8235,19 @@ Day, sunset and dusk capsules with independently supplied times.
 
 ```html
 <mo-sun-timeline ></mo-sun-timeline>
+```
+
+### <mo-sundial> (legacy <usa-sundial>) — Sundial
+
+A garden sundial worked out for its latitude: the shadow falls on the true hour lines, long in the morning and short at noon. Drag its tip or use the arrow keys to read any time from 6:00 to 18:00; with now it follows the clock.
+
+- Import: `import { defineSundial } from 'motionary/components/widgets'; defineSundial();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `lat`, `now`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`
+
+```html
+<mo-sundial value="870" lat="52"></mo-sundial>
 ```
 
 ### <mo-sweep-lines> (legacy <usa-sweep-lines>) — Sweep lines
@@ -8727,6 +8876,20 @@ A crossing: the cars' light beside a walk signal and its push button. Push to cr
 
 ```html
 <mo-traffic-light times="8 2 6"></mo-traffic-light>
+```
+
+### <mo-trail-map> (legacy <usa-trail-map>) — Trail map
+
+A trail map that works as a stepper: a walker moves from stop to stop along the path itself, not in a straight line, then stands still; the walked part is drawn solid. Next, Back, any stop directly, or the arrow keys.
+
+- Import: `import { defineTrailMap } from 'motionary/components/widgets'; defineTrailMap();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `stops`, `value`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:arrive`
+- Methods: `next()`, `back()`
+
+```html
+<mo-trail-map stops="停车场, 小桥, 湖边, 山顶"></mo-trail-map>
 ```
 
 ### <mo-transfer-button> (legacy <usa-transfer-button>) — Transfer button

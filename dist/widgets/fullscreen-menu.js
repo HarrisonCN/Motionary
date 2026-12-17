@@ -172,4 +172,4 @@ function defineFullscreenMenu(tag = 'usa-fullscreen-menu') {
 }
 
 export { defineFullscreenMenu };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/fullscreen-menu.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/fullscreen-menu.js.map

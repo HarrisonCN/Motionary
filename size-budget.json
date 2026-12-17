@@ -2517,6 +2517,66 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/compass' (per-entry, fixed)",
+    "import": "import { defineCompass } from 'pkg/widgets/compass'; console.log(defineCompass);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/barometer' (per-entry, fixed)",
+    "import": "import { defineBarometer } from 'pkg/widgets/barometer'; console.log(defineBarometer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/rain-gauge' (per-entry, fixed)",
+    "import": "import { defineRainGauge } from 'pkg/widgets/rain-gauge'; console.log(defineRainGauge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/anemometer' (per-entry, fixed)",
+    "import": "import { defineAnemometer } from 'pkg/widgets/anemometer'; console.log(defineAnemometer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/sundial' (per-entry, fixed)",
+    "import": "import { defineSundial } from 'pkg/widgets/sundial'; console.log(defineSundial);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/campfire' (per-entry, fixed)",
+    "import": "import { defineCampfire } from 'pkg/widgets/campfire'; console.log(defineCampfire);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/star-finder' (per-entry, fixed)",
+    "import": "import { defineStarFinder } from 'pkg/widgets/star-finder'; console.log(defineStarFinder);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/trail-map' (per-entry, fixed)",
+    "import": "import { defineTrailMap } from 'pkg/widgets/trail-map'; console.log(defineTrailMap);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/lantern' (per-entry, fixed)",
+    "import": "import { defineLantern } from 'pkg/widgets/lantern'; console.log(defineLantern);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/kite' (per-entry, fixed)",
+    "import": "import { defineKite } from 'pkg/widgets/kite'; console.log(defineKite);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/binoculars' (per-entry, fixed)",
+    "import": "import { defineBinoculars } from 'pkg/widgets/binoculars'; console.log(defineBinoculars);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/firefly-jar' (per-entry, fixed)",
+    "import": "import { defineFireflyJar } from 'pkg/widgets/firefly-jar'; console.log(defineFireflyJar);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/glass-button' (per-entry, fixed)",
     "import": "import { defineGlassButton } from 'pkg/widgets/glass-button'; console.log(defineGlassButton);",
     "limit": 0

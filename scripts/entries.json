@@ -1587,6 +1587,162 @@
  },
  {
   "kind": "widget",
+  "name": "compass",
+  "entry": "motionary/widgets/compass",
+  "src": "src/entries/widgets/compass.ts",
+  "tag": "usa-compass",
+  "define": "defineCompass",
+  "types": [
+   "UsaCompassElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/compass"
+ },
+ {
+  "kind": "widget",
+  "name": "barometer",
+  "entry": "motionary/widgets/barometer",
+  "src": "src/entries/widgets/barometer.ts",
+  "tag": "usa-barometer",
+  "define": "defineBarometer",
+  "types": [
+   "UsaBarometerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/barometer"
+ },
+ {
+  "kind": "widget",
+  "name": "rain-gauge",
+  "entry": "motionary/widgets/rain-gauge",
+  "src": "src/entries/widgets/rain-gauge.ts",
+  "tag": "usa-rain-gauge",
+  "define": "defineRainGauge",
+  "types": [
+   "UsaRainGaugeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/rain-gauge"
+ },
+ {
+  "kind": "widget",
+  "name": "anemometer",
+  "entry": "motionary/widgets/anemometer",
+  "src": "src/entries/widgets/anemometer.ts",
+  "tag": "usa-anemometer",
+  "define": "defineAnemometer",
+  "types": [
+   "UsaAnemometerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/anemometer"
+ },
+ {
+  "kind": "widget",
+  "name": "sundial",
+  "entry": "motionary/widgets/sundial",
+  "src": "src/entries/widgets/sundial.ts",
+  "tag": "usa-sundial",
+  "define": "defineSundial",
+  "types": [
+   "UsaSundialElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/sundial"
+ },
+ {
+  "kind": "widget",
+  "name": "campfire",
+  "entry": "motionary/widgets/campfire",
+  "src": "src/entries/widgets/campfire.ts",
+  "tag": "usa-campfire",
+  "define": "defineCampfire",
+  "types": [
+   "UsaCampfireElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/campfire"
+ },
+ {
+  "kind": "widget",
+  "name": "star-finder",
+  "entry": "motionary/widgets/star-finder",
+  "src": "src/entries/widgets/star-finder.ts",
+  "tag": "usa-star-finder",
+  "define": "defineStarFinder",
+  "types": [
+   "UsaStarFinderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/star-finder"
+ },
+ {
+  "kind": "widget",
+  "name": "trail-map",
+  "entry": "motionary/widgets/trail-map",
+  "src": "src/entries/widgets/trail-map.ts",
+  "tag": "usa-trail-map",
+  "define": "defineTrailMap",
+  "types": [
+   "UsaTrailMapElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/trail-map"
+ },
+ {
+  "kind": "widget",
+  "name": "lantern",
+  "entry": "motionary/widgets/lantern",
+  "src": "src/entries/widgets/lantern.ts",
+  "tag": "usa-lantern",
+  "define": "defineLantern",
+  "types": [
+   "UsaLanternElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/lantern"
+ },
+ {
+  "kind": "widget",
+  "name": "kite",
+  "entry": "motionary/widgets/kite",
+  "src": "src/entries/widgets/kite.ts",
+  "tag": "usa-kite",
+  "define": "defineKite",
+  "types": [
+   "UsaKiteElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/kite"
+ },
+ {
+  "kind": "widget",
+  "name": "binoculars",
+  "entry": "motionary/widgets/binoculars",
+  "src": "src/entries/widgets/binoculars.ts",
+  "tag": "usa-binoculars",
+  "define": "defineBinoculars",
+  "types": [
+   "UsaBinocularsElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/binoculars"
+ },
+ {
+  "kind": "widget",
+  "name": "firefly-jar",
+  "entry": "motionary/widgets/firefly-jar",
+  "src": "src/entries/widgets/firefly-jar.ts",
+  "tag": "usa-firefly-jar",
+  "define": "defineFireflyJar",
+  "types": [
+   "UsaFireflyJarElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/firefly-jar"
+ },
+ {
+  "kind": "widget",
   "name": "line-loop",
   "entry": "motionary/widgets/line-loop",
   "src": "src/entries/widgets/line-loop.ts",

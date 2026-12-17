@@ -1751,6 +1751,13 @@ interface LegacyAttributes {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-anemometer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-anim-icon': {
         label?: string | boolean | number;
         name?: string | boolean | number;
@@ -1872,6 +1879,13 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         values?: string | boolean | number;
     };
+    'usa-barometer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        set?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-bell-toggle': {
         count?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -1900,6 +1914,13 @@ interface LegacyAttributes {
         palette?: string | boolean | number;
         seed?: string | boolean | number;
         style?: string | boolean | number;
+    };
+    'usa-binoculars': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        target?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-blobs': {
         blur?: string | boolean | number;
@@ -2015,6 +2036,14 @@ interface LegacyAttributes {
         start?: string | boolean | number;
         value?: string | boolean | number;
         'week-start'?: string | boolean | number;
+    };
+    'usa-campfire': {
+        burn?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        heat?: string | boolean | number;
+        label?: string | boolean | number;
+        lit?: string | boolean | number;
     };
     'usa-candle': {
         breath?: string | boolean | number;
@@ -2278,6 +2307,12 @@ interface LegacyAttributes {
         differences?: string | boolean | number;
         highlight?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-compass': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-connect-beam': {
         colors?: string | boolean | number;
@@ -2714,6 +2749,13 @@ interface LegacyAttributes {
         multiple?: string | boolean | number;
         options?: string | boolean | number;
         target?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-firefly-jar': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
         value?: string | boolean | number;
     };
     'usa-flashlight-tabs': {
@@ -3562,6 +3604,14 @@ interface LegacyAttributes {
     'usa-keyframe-editor': {
         for?: string | boolean | number;
     };
+    'usa-kite': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
+        wind?: string | boolean | number;
+    };
     'usa-kpi': {
         caption?: string | boolean | number;
         delta?: string | boolean | number;
@@ -3578,6 +3628,12 @@ interface LegacyAttributes {
         placeholder?: string | boolean | number;
         'print-label'?: string | boolean | number;
         text?: string | boolean | number;
+    };
+    'usa-lantern': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-lava-lamp': {
         blobs?: string | boolean | number;
@@ -4565,6 +4621,14 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-rain-gauge': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        shower?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-range-slider': {
         disabled?: string | boolean | number;
         high?: string | boolean | number;
@@ -5385,6 +5449,15 @@ interface LegacyAttributes {
         repeat?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-star-finder': {
+        day?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        lat?: string | boolean | number;
+        month?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-star-rating': {
         icon?: string | boolean | number;
         label?: string | boolean | number;
@@ -5501,6 +5574,14 @@ interface LegacyAttributes {
         running?: string | boolean | number;
         sunset?: string | boolean | number;
         'sunset-label'?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-sundial': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        lat?: string | boolean | number;
+        now?: string | boolean | number;
         value?: string | boolean | number;
     };
     'usa-sweep-lines': {
@@ -5819,6 +5900,13 @@ interface LegacyAttributes {
         times?: string | boolean | number;
         wait?: string | boolean | number;
     };
+    'usa-trail-map': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        stops?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-transfer-button': {
         direction?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -6077,6 +6165,11 @@ interface LegacyEvents {
         'usa:move': CustomEvent<any>;
         'usa:release': CustomEvent<any>;
     };
+    'usa-anemometer': {
+        'usa:change': CustomEvent<any>;
+        'usa:gust': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
     'usa-anim-icon': {};
     'usa-announcement-bar': {
         'usa:change': CustomEvent<any>;
@@ -6114,6 +6207,11 @@ interface LegacyEvents {
     'usa-bar-race': {
         'usa:frame': CustomEvent<any>;
     };
+    'usa-barometer': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+        'usa:set': CustomEvent<any>;
+    };
     'usa-bell-toggle': {
         'usa:change': CustomEvent<any>;
     };
@@ -6124,6 +6222,11 @@ interface LegacyEvents {
     };
     'usa-bg-generator': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-binoculars': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+        'usa:sharp': CustomEvent<any>;
     };
     'usa-blobs': {};
     'usa-bloom-toggle': {
@@ -6170,6 +6273,11 @@ interface LegacyEvents {
     'usa-calendar-strip': {
         'usa:change': CustomEvent<any>;
         'usa:page': CustomEvent<any>;
+    };
+    'usa-campfire': {
+        'usa:light': CustomEvent<any>;
+        'usa:log': CustomEvent<any>;
+        'usa:out': CustomEvent<any>;
     };
     'usa-candle': {
         'usa:light': CustomEvent<any>;
@@ -6305,6 +6413,10 @@ interface LegacyEvents {
     };
     'usa-comparison-table': {
         'usa:filter': CustomEvent<any>;
+    };
+    'usa-compass': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
     };
     'usa-connect-beam': {};
     'usa-consent': {
@@ -6506,6 +6618,10 @@ interface LegacyEvents {
     'usa-file-tree': {};
     'usa-filter-chips': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-firefly-jar': {
+        'usa:change': CustomEvent<any>;
+        'usa:release': CustomEvent<any>;
     };
     'usa-flashlight-tabs': {
         'usa:change': CustomEvent<any>;
@@ -6830,10 +6946,17 @@ interface LegacyEvents {
     'usa-keyframe-editor': {
         'usa:change': CustomEvent<any>;
     };
+    'usa-kite': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-kpi': {};
     'usa-label-maker': {
         'usa:cut': CustomEvent<any>;
         'usa:print': CustomEvent<any>;
+    };
+    'usa-lantern': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
     };
     'usa-lava-lamp': {
         'usa:power': CustomEvent<any>;
@@ -7277,6 +7400,11 @@ interface LegacyEvents {
         'usa:input': CustomEvent<any>;
         'usa:tune': CustomEvent<any>;
     };
+    'usa-rain-gauge': {
+        'usa:change': CustomEvent<any>;
+        'usa:empty': CustomEvent<any>;
+        'usa:full': CustomEvent<any>;
+    };
     'usa-range-slider': {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
@@ -7615,6 +7743,10 @@ interface LegacyEvents {
         'usa:complete': CustomEvent<any>;
         'usa:enter': CustomEvent<any>;
     };
+    'usa-star-finder': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
     'usa-star-rating': {
         'usa:change': CustomEvent<any>;
     };
@@ -7675,6 +7807,10 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:complete': CustomEvent<any>;
         'usa:tick': CustomEvent<any>;
+    };
+    'usa-sundial': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
     };
     'usa-sweep-lines': {};
     'usa-swing-sign': {
@@ -7811,6 +7947,10 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:count': CustomEvent<any>;
         'usa:request': CustomEvent<any>;
+    };
+    'usa-trail-map': {
+        'usa:arrive': CustomEvent<any>;
+        'usa:change': CustomEvent<any>;
     };
     'usa-transfer-button': {
         'usa:complete': CustomEvent<any>;

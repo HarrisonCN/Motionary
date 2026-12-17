@@ -1751,6 +1751,13 @@ interface LegacyAttributes {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-anemometer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-anim-icon': {
         label?: string | boolean | number;
         name?: string | boolean | number;
@@ -1872,6 +1879,13 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         values?: string | boolean | number;
     };
+    'usa-barometer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        set?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-bell-toggle': {
         count?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -1900,6 +1914,13 @@ interface LegacyAttributes {
         palette?: string | boolean | number;
         seed?: string | boolean | number;
         style?: string | boolean | number;
+    };
+    'usa-binoculars': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        target?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-blobs': {
         blur?: string | boolean | number;
@@ -2015,6 +2036,14 @@ interface LegacyAttributes {
         start?: string | boolean | number;
         value?: string | boolean | number;
         'week-start'?: string | boolean | number;
+    };
+    'usa-campfire': {
+        burn?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        heat?: string | boolean | number;
+        label?: string | boolean | number;
+        lit?: string | boolean | number;
     };
     'usa-candle': {
         breath?: string | boolean | number;
@@ -2278,6 +2307,12 @@ interface LegacyAttributes {
         differences?: string | boolean | number;
         highlight?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-compass': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-connect-beam': {
         colors?: string | boolean | number;
@@ -2714,6 +2749,13 @@ interface LegacyAttributes {
         multiple?: string | boolean | number;
         options?: string | boolean | number;
         target?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-firefly-jar': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
         value?: string | boolean | number;
     };
     'usa-flashlight-tabs': {
@@ -3562,6 +3604,14 @@ interface LegacyAttributes {
     'usa-keyframe-editor': {
         for?: string | boolean | number;
     };
+    'usa-kite': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
+        wind?: string | boolean | number;
+    };
     'usa-kpi': {
         caption?: string | boolean | number;
         delta?: string | boolean | number;
@@ -3578,6 +3628,12 @@ interface LegacyAttributes {
         placeholder?: string | boolean | number;
         'print-label'?: string | boolean | number;
         text?: string | boolean | number;
+    };
+    'usa-lantern': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-lava-lamp': {
         blobs?: string | boolean | number;
@@ -4565,6 +4621,14 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-rain-gauge': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        shower?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-range-slider': {
         disabled?: string | boolean | number;
         high?: string | boolean | number;
@@ -5385,6 +5449,15 @@ interface LegacyAttributes {
         repeat?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-star-finder': {
+        day?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        lat?: string | boolean | number;
+        month?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-star-rating': {
         icon?: string | boolean | number;
         label?: string | boolean | number;
@@ -5501,6 +5574,14 @@ interface LegacyAttributes {
         running?: string | boolean | number;
         sunset?: string | boolean | number;
         'sunset-label'?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-sundial': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        lat?: string | boolean | number;
+        now?: string | boolean | number;
         value?: string | boolean | number;
     };
     'usa-sweep-lines': {
@@ -5818,6 +5899,13 @@ interface LegacyAttributes {
         'push-label'?: string | boolean | number;
         times?: string | boolean | number;
         wait?: string | boolean | number;
+    };
+    'usa-trail-map': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        stops?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-transfer-button': {
         direction?: string | boolean | number;

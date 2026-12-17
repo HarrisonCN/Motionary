@@ -3482,6 +3482,114 @@
       "usa:change": [
         "{name, on}"
       ]
+    },
+    "usa-anemometer": {
+      "usa:change": [
+        "{force, name, value}"
+      ],
+      "usa:gust": [
+        "{peak}"
+      ],
+      "usa:input": [
+        "{force, name, value}"
+      ]
+    },
+    "usa-barometer": {
+      "usa:change": [
+        "{trend, value, word}"
+      ],
+      "usa:input": [
+        "{trend, value, word}"
+      ],
+      "usa:set": [
+        "{value}"
+      ]
+    },
+    "usa-binoculars": {
+      "usa:change": [
+        "{blur, sharp, value}"
+      ],
+      "usa:input": [
+        "{blur, sharp, value}"
+      ],
+      "usa:sharp": [
+        "{value}"
+      ]
+    },
+    "usa-campfire": {
+      "usa:light": [
+        "{}"
+      ],
+      "usa:log": [
+        "{heat}"
+      ],
+      "usa:out": [
+        "{reason}"
+      ]
+    },
+    "usa-compass": {
+      "usa:change": [
+        "{point, value}"
+      ],
+      "usa:input": [
+        "{point, value}"
+      ]
+    },
+    "usa-firefly-jar": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:release": [
+        "{count}"
+      ]
+    },
+    "usa-kite": {
+      "usa:change": [
+        "{height, value}"
+      ]
+    },
+    "usa-lantern": {
+      "usa:change": [
+        "{on, value}"
+      ],
+      "usa:input": [
+        "{on, value}"
+      ]
+    },
+    "usa-rain-gauge": {
+      "usa:change": [
+        "{value, word}"
+      ],
+      "usa:empty": [
+        "{was}"
+      ],
+      "usa:full": [
+        "{over, value}"
+      ]
+    },
+    "usa-star-finder": {
+      "usa:change": [
+        "{month, time, up, value}"
+      ],
+      "usa:input": [
+        "{month, time, up, value}"
+      ]
+    },
+    "usa-sundial": {
+      "usa:change": [
+        "{time, value}"
+      ],
+      "usa:input": [
+        "{time, value}"
+      ]
+    },
+    "usa-trail-map": {
+      "usa:arrive": [
+        "{stop}"
+      ],
+      "usa:change": [
+        "{index, stop}"
+      ]
     }
   }
 }

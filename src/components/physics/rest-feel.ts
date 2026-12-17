@@ -16,7 +16,7 @@
 import { motionEra } from '../core/era';
 import { registry } from '../../runtime/registry';
 
-export type RestFamily = 'progress' | 'badge' | 'toast' | 'chart' | 'activity' | 'background' | 'gallery' | 'glass' | 'card';
+export type RestFamily = 'progress' | 'badge' | 'toast' | 'chart' | 'activity' | 'background' | 'gallery' | 'glass' | 'card' | 'glow';
 
 /** How much each family changes at full depth (Life & breath rule 2): scale (surfaces 0.6 %, small marks 1.5 %), light ±3 %, shadow ±8 %. */
 export const REST_FEEL_AMOUNT: Record<RestFamily, { scale?: number; light?: number; shadow?: number }> = {
@@ -30,6 +30,8 @@ export const REST_FEEL_AMOUNT: Record<RestFamily, { scale?: number; light?: numb
   gallery: { scale: 0.006 },
   glass: { scale: 0.006 },
   card: { scale: 0.006 },
+  // 18.6 field kit: a part that gives off light (a lantern flame, embers, a luminous needle, stars, fireflies)
+  glow: { light: 0.03 },
 };
 /** 18.4: the most parts that breathe at the same time on one page (Life & breath rule 3 asks for one; the cap is the hard stop). */
 export const REST_FEEL_MAX_ACTIVE = 6;

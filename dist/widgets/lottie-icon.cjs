@@ -5,4 +5,4 @@ var widgets_lottieIcon = require('../chunks/lottie-icon-BuhN8B4x.cjs');
 
 
 exports.defineLottieIcon = widgets_lottieIcon.defineLottieIcon;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/lottie-icon.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/lottie-icon.cjs.map

@@ -102,4 +102,4 @@ function defineHorizontalScroll(tag = 'usa-horizontal-scroll') {
 
 exports.defineHorizontalScroll = defineHorizontalScroll;
 exports.trackOffset = trackOffset;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/horizontal-scroll-DO19PyBD.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/chunks/horizontal-scroll-DO19PyBD.cjs.map

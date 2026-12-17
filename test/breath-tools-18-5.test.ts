@@ -110,7 +110,9 @@ describe('18.5 showcase chapter, hand-over doc and skill', () => {
     expect(read('docs/life-and-breath.md')).toMatch(/MOTION\.md/);
     expect(read('docs/ROADMAP.md')).toMatch(/v18\.5\.0 \| \[已完成\]/);
     expect(read('CHANGELOG.md')).toMatch(/## \[18\.5\.0\]/);
-    expect(pkg.version).toBe('18.5.0');
+    // 18.6: a later 18 minor keeps everything above (the version moved on)
+    const [maj, min] = String(pkg.version).split('.').map(Number);
+    expect(maj).toBe(18); expect(min).toBeGreaterThanOrEqual(5);
   });
 });
 

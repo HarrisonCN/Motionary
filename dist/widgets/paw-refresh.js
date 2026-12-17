@@ -155,4 +155,4 @@ function definePawRefresh(tag = 'usa-paw-refresh') {
 }
 
 export { definePawRefresh };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/paw-refresh.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/paw-refresh.js.map

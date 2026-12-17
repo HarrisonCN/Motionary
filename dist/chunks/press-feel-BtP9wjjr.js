@@ -100,4 +100,4 @@ function pressFeel(host, pick, opts = {}) {
 }
 
 export { PRESS_FEEL_SPRING as P, pressFeelActive as a, pressFeel as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/chunks/press-feel-BtP9wjjr.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/chunks/press-feel-BtP9wjjr.js.map

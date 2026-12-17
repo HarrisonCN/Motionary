@@ -265,6 +265,18 @@ import { definePendulumClock, type UsaPendulumClockElement } from './pendulum-cl
 import { defineAquarium, type UsaAquariumElement } from './aquarium';
 import { defineMoonPhase, type UsaMoonPhaseElement } from './moon-phase';
 import { definePinwheel, type UsaPinwheelElement } from './pinwheel';
+import { defineCompass, type UsaCompassElement } from './compass';
+import { defineBarometer, type UsaBarometerElement } from './barometer';
+import { defineRainGauge, type UsaRainGaugeElement } from './rain-gauge';
+import { defineAnemometer, type UsaAnemometerElement } from './anemometer';
+import { defineSundial, type UsaSundialElement } from './sundial';
+import { defineCampfire, type UsaCampfireElement } from './campfire';
+import { defineStarFinder, type UsaStarFinderElement } from './star-finder';
+import { defineTrailMap, type UsaTrailMapElement } from './trail-map';
+import { defineLantern, type UsaLanternElement } from './lantern';
+import { defineKite, type UsaKiteElement } from './kite';
+import { defineBinoculars, type UsaBinocularsElement } from './binoculars';
+import { defineFireflyJar, type UsaFireflyJarElement } from './firefly-jar';
 import { defineDropControl, type UsaDropControlElement } from './drop-control';
 import { defineCableConnect, type UsaCableConnectElement } from './cable-connect';
 import { defineWarmMoment, type UsaWarmMomentElement } from './warm-moment';
@@ -745,6 +757,18 @@ export { definePendulumClock, type UsaPendulumClockElement };
 export { defineAquarium, type UsaAquariumElement };
 export { defineMoonPhase, type UsaMoonPhaseElement };
 export { definePinwheel, type UsaPinwheelElement };
+export { defineCompass, type UsaCompassElement };
+export { defineBarometer, type UsaBarometerElement };
+export { defineRainGauge, type UsaRainGaugeElement };
+export { defineAnemometer, type UsaAnemometerElement };
+export { defineSundial, type UsaSundialElement };
+export { defineCampfire, type UsaCampfireElement };
+export { defineStarFinder, type UsaStarFinderElement };
+export { defineTrailMap, type UsaTrailMapElement };
+export { defineLantern, type UsaLanternElement };
+export { defineKite, type UsaKiteElement };
+export { defineBinoculars, type UsaBinocularsElement };
+export { defineFireflyJar, type UsaFireflyJarElement };
 export { type QuietBreath, pageBreath, quietBreathMode, breathDepthOf, quietBreathAt, linkQuietBreath, quietSeeded, waxAfter, flameLean, type LavaBlob, lavaInit, lavaStep, type GuidePhase, parseBreathPattern, guideAt, ecgAt, beatMs as heartBeatMs, heartAlarm, soilAfter, soilWord, leafDroop, parseChimes, chimeStep, crossedTubes, type LightChar, parseLight, lightOn, lightWords, type TeaKind, TEAS, teaTemp, steamLevel, steepShade, sipWord, parseClockTime, clockAngles, strikeCount, pendulumAngle as clockPendulumAngle, type Fish, fishStep, SYNODIC, moonAge, moonLit, moonPhaseName, nextMoon, moonShadePath, spinDecay, rpmOf, flickSpeed, angleFrom } from './quiet-kit-34';
 export { defineCelebrate, type UsaCelebrateElement };
 export { defineDropControl, type UsaDropControlElement };
@@ -1133,6 +1157,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '18.6': { 'usa-compass': defineCompass, 'usa-barometer': defineBarometer, 'usa-rain-gauge': defineRainGauge, 'usa-anemometer': defineAnemometer, 'usa-sundial': defineSundial, 'usa-campfire': defineCampfire, 'usa-star-finder': defineStarFinder, 'usa-trail-map': defineTrailMap, 'usa-lantern': defineLantern, 'usa-kite': defineKite, 'usa-binoculars': defineBinoculars, 'usa-firefly-jar': defineFireflyJar },
   '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy, 'usa-drop-control': defineDropControl, 'usa-cable-connect': defineCableConnect, 'usa-warm-moment': defineWarmMoment, 'usa-fluff-mascot': defineFluffMascot, 'usa-jelly-switch': defineJellySwitch, 'usa-tick-gauge': defineTickGauge, 'usa-peel-button': definePeelButton, 'usa-refract-bar': defineRefractBar, 'usa-glance-card': defineGlanceCard, 'usa-flow-edge': defineFlowEdge, 'usa-ribbon-player': defineRibbonPlayer, 'usa-download-glow': defineDownloadGlow, 'usa-bunny-state': defineBunnyState, 'usa-paw-refresh': definePawRefresh },
   '17.34': { 'usa-candle': defineCandle, 'usa-lava-lamp': defineLavaLamp, 'usa-breath-guide': defineBreathGuide, 'usa-heart-monitor': defineHeartMonitor, 'usa-houseplant': defineHouseplant, 'usa-wind-chime': defineWindChime, 'usa-lighthouse': defineLighthouse, 'usa-tea-cup': defineTeaCup, 'usa-pendulum-clock': definePendulumClock, 'usa-aquarium': defineAquarium, 'usa-moon-phase': defineMoonPhase, 'usa-pinwheel': definePinwheel },
   '17.33': { 'usa-celebrate': defineCelebrate, 'usa-glass-button': defineGlassButton, 'usa-glass-action-button': defineGlassActionButton, 'usa-glass-sweep': defineGlassSweep, 'usa-glass-tabs': defineGlassTabs, 'usa-glass-badge': defineGlassBadge, 'usa-glass-slide-confirm': defineGlassSlideConfirm, 'usa-glass-card': defineGlassCard, 'usa-glass-slider': defineGlassSlider, 'usa-glass-switch': defineGlassSwitch, 'usa-glass-checkbox': defineGlassCheckbox, 'usa-glass-select': defineGlassSelect, 'usa-glass-button-group': defineGlassButtonGroup, 'usa-glass-dropdown': defineGlassDropdown, 'usa-glass-popover': defineGlassPopover, 'usa-glass-menu': defineGlassMenu, 'usa-glass-search': defineGlassSearch, 'usa-glass-input': defineGlassInput, 'usa-glass-dialog': defineGlassDialog, 'usa-glass-accordion': defineGlassAccordion, 'usa-glass-toaster': defineGlassToaster, 'usa-glass-date-reel': defineGlassDateReel },
@@ -1661,6 +1686,30 @@ declare global {
     'mo-moon-phase': UsaMoonPhaseElement;
     'usa-pinwheel': UsaPinwheelElement;
     'mo-pinwheel': UsaPinwheelElement;
+    'usa-compass': UsaCompassElement;
+    'mo-compass': UsaCompassElement;
+    'usa-barometer': UsaBarometerElement;
+    'mo-barometer': UsaBarometerElement;
+    'usa-rain-gauge': UsaRainGaugeElement;
+    'mo-rain-gauge': UsaRainGaugeElement;
+    'usa-anemometer': UsaAnemometerElement;
+    'mo-anemometer': UsaAnemometerElement;
+    'usa-sundial': UsaSundialElement;
+    'mo-sundial': UsaSundialElement;
+    'usa-campfire': UsaCampfireElement;
+    'mo-campfire': UsaCampfireElement;
+    'usa-star-finder': UsaStarFinderElement;
+    'mo-star-finder': UsaStarFinderElement;
+    'usa-trail-map': UsaTrailMapElement;
+    'mo-trail-map': UsaTrailMapElement;
+    'usa-lantern': UsaLanternElement;
+    'mo-lantern': UsaLanternElement;
+    'usa-kite': UsaKiteElement;
+    'mo-kite': UsaKiteElement;
+    'usa-binoculars': UsaBinocularsElement;
+    'mo-binoculars': UsaBinocularsElement;
+    'usa-firefly-jar': UsaFireflyJarElement;
+    'mo-firefly-jar': UsaFireflyJarElement;
     'usa-celebrate': UsaCelebrateElement;
     'mo-celebrate': UsaCelebrateElement;
     'usa-drop-control': UsaDropControlElement;

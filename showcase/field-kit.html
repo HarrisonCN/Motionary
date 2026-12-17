@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN" data-mo-era="18">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>野外工具箱 · Motionary</title>
+  <meta name="description" content="Motionary 18.6：野外工具箱，十二样能拿在手里用的户外工具：指南针、气压计、雨量筒、风速计、日晷、篝火、星图盘、步道地图、提灯、风筝、望远镜和萤火虫罐，跟着 18 的整页呼吸。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#eceae6}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d2cb; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .era {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px}
+    .era button {padding:8px 16px; border-radius:999px; border:1px solid #cfcac2; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .era button[aria-pressed="true"] {background:#1d2126; color:#fff; border-color:#1d2126}
+    .dot {width:14px; height:14px; border-radius:50%; background:#8a9bb8; animation:breathe var(--mo-breath-period, 4s) var(--mo-breath-delay, 0s) ease-in-out infinite}
+    @keyframes breathe {0%, 100% {transform:scale(.8); opacity:.6} 40% {transform:scale(1.15); opacity:1}}
+    @media (prefers-reduced-motion: reduce) {.dot {animation:none}}
+    .era output {font-size:.85rem; color:#4d555f}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f7f4; border:1px solid #dcd8d0; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#efede8; border:1px dashed #cbc5bb; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="quiet-room.html">安静的房间（17.34）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>野外工具箱</h1>
+      <p>这一版做了十二样拿在手里用的户外工具：指南针、气压计、雨量筒、风速计、日晷、篝火、星图盘、步道地图、提灯、风筝、望远镜和萤火虫罐。每一样都是真能用的控件，背后是真实的算法：日晷按纬度画时刻线，星图盘按恒星时算哪些星座在天上，风速计按蒲福风级报风，望远镜按屈光度算模糊。</p>
+      <p class="note">它们从第一天就按 18 的规矩做：按下时下沉 2–4%，松开落在同一个弹簧上；静止时只有光在变（±3%），位置不动；只有在屏幕里的部分会呼吸。页面开着 <code>motionary/runtime/breath</code> 时大家共用一口 5.5 秒的气，标 <code>data-mo-era="17"</code> 时回到各自的节奏。开启“减少动态效果”后不再有循环动画，只保留状态变化。全部是 Motionary 的原创实现。</p>
+      <div class="era">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span role="group" aria-label="页面呼吸">
+          <button type="button" id="era18" aria-pressed="true">18：共用一口气</button>
+          <button type="button" id="era17" aria-pressed="false">17：各自的节奏</button>
+        </span>
+        <output id="era-note">现在：整页共用 5.5 秒的呼吸</output>
+      </div>
+    </header>
+    <h2 id="find">找方向与看天气</h2>
+    <section class="grid" aria-label="找方向与看天气">
+      <article>
+        <div class="stage"><mo-compass id="compass" value="40" label="指南针"></mo-compass></div>
+        <p>指南针：拖动表盘转方向，靠近八个主方位（北、东北、东……）3° 以内会吸附过去；键盘方向键每次 1°，按住 Shift 每次 10°，PageUp/PageDown 跳到下一个主方位，Home 回到正北。指针停下时会像真的指针那样稍微过冲再回正。</p>
+        <output class="log" data-log="compass"></output>
+        <span class="how"><b>怎么做的</b>方位 = 指针相对圆心的角度（0° 朝上、顺时针）；指针的转动是一个弹簧（刚度 140、阻尼 18），总是走较短的那一边，所以从 350° 转到 10° 只转 20°。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-barometer id="baro" value="1013" label="气压计"></mo-barometer></div>
+        <p>气压计：拖动或用方向键改变气压（950–1050 百帕），表盘上的字和老式无液气压计一样：暴风雨、雨、多变、晴、非常干燥。按“定针”把铜色的参考针放在当前位置，之后就能看出气压在升还是在降。</p>
+        <output class="log" data-log="baro"></output>
+        <span class="how"><b>怎么做的</b>指针角度 = −135° + (气压 − 950) ÷ 100 × 270°；趋势 = 当前气压减去定针时的气压，超过 0.5 百帕算上升或下降。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-rain-gauge id="rain" max="50" label="雨量筒"></mo-rain-gauge></div>
+        <p>雨量筒：按住“下雨”就一直下，松开就停（键盘按一次加一点）；水位按毫米刻度涨，满了以后多出来的会溢出。“倒掉”清空。读数按气象上的分级说是小雨、中雨还是大雨。</p>
+        <output class="log" data-log="rain"></output>
+        <span class="how"><b>怎么做的</b>每一阵雨加 0.5 毫米，满量程 50 毫米，超出部分记为溢出；分级：2.5 毫米以下小雨，10 以下中雨，30 以下大雨，以上暴雨。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-anemometer id="wind" value="6" label="风速计"></mo-anemometer></div>
+        <p>风速计：拖动滑块改风速，风杯按真实的比例转（风越大转得越快），读数给出蒲福风级的名字。按“阵风”会突然吹一阵，然后慢慢回到原来的风速。</p>
+        <output class="log" data-log="wind"></output>
+        <span class="how"><b>怎么做的</b>风杯每分钟转数 ≈ 风速 × 60 ÷（2π × 0.07 米 × 3）；蒲福风级按世界气象组织的分界（0.5、1.6、3.4、5.5 …… 32.7 米/秒）。</span>
+      </article>
+    </section>
+    <h2 id="day">白天到夜里</h2>
+    <section class="grid" aria-label="白天到夜里">
+      <article>
+        <div class="stage"><mo-sundial id="dial" value="720" lat="52" label="日晷"></mo-sundial></div>
+        <p>日晷：拖动或用方向键改变时间（早 6 点到晚 6 点），晷针的影子沿着刻度转动；正午最短，早晚最长。可以填纬度，不同纬度的时刻线角度不一样。</p>
+        <output class="log" data-log="dial"></output>
+        <span class="how"><b>怎么做的</b>水平日晷的时刻线角度 = atan(sin 纬度 × tan(15° × (时刻 − 12)))；影子长度按太阳高度角近似。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-campfire id="fire" heat="0.5" label="篝火"></mo-campfire></div>
+        <p>篝火：点一下点火，再点一下熄灭；按“添柴”火会旺起来。火会按真实时间慢慢变小（这里 10 分钟烧完），熄灭后余烬还会亮一会儿。</p>
+        <output class="log" data-log="fire"></output>
+        <span class="how"><b>怎么做的</b>热度每秒减少 1 ÷ 燃烧秒数，添一根柴加 0.34；熄灭后余烬在一分钟内冷却。火苗的跳动是 CSS 动画，周期来自页面呼吸。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-star-finder id="sky" value="1320" lat="52" label="星图盘"></mo-star-finder></div>
+        <p>星图盘：转动星盘或用方向键改时间，左右两个按钮换月份；窗口里是这个时间、这个纬度能看到的星座（高出地平线 15° 以上），从高到低列出来。</p>
+        <output class="log" data-log="sky"></output>
+        <span class="how"><b>怎么做的</b>地方恒星时 ≈ 时刻 + (年内天数 − 264.4) × 24 ÷ 365.2422；星座高度 = asin(sin 纬度 sin 赤纬 + cos 纬度 cos 赤纬 cos 时角)。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-trail-map id="trail" stops="起点,木桥,湖边,观景台,山顶" label="步道地图"></mo-trail-map></div>
+        <p>步道地图：点任一个站，或用“上一站/下一站”、方向键，小人会沿着路走过去；到达终点时会告诉你。站点可以自己填。</p>
+        <output class="log" data-log="trail"></output>
+        <span class="how"><b>怎么做的</b>小人的位置按路径的实际长度插值，而不是按点的序号，所以长的一段走得久；移动用和指南针同一个弹簧。</span>
+      </article>
+    </section>
+    <h2 id="hand">拿在手里</h2>
+    <section class="grid" aria-label="拿在手里">
+      <article>
+        <div class="stage"><mo-lantern id="lamp" value="60" label="提灯"></mo-lantern></div>
+        <p>提灯：上下拖动调亮度，点一下开关；灯亮时周围的光圈跟着亮度变大变暗。</p>
+        <output class="log" data-log="lamp"></output>
+        <span class="how"><b>怎么做的</b>光圈半径和亮度都按灯芯高度的平方根变化，因为看起来的亮度和真实亮度之间大致是平方根关系。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-kite id="kite" value="30" wind="6" label="风筝"></mo-kite></div>
+        <p>风筝：按住“放线”或“收线”，线越长风筝飞得越高；风小于 2 米/秒时飞不起来。</p>
+        <output class="log" data-log="kite"></output>
+        <span class="how"><b>怎么做的</b>高度 = 线长 × sin(仰角)，仰角 = min(60°, 20° + (风速 − 2) × 5°)。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-binoculars id="bino" value="8" target="40" label="望远镜"></mo-binoculars></div>
+        <p>望远镜：拖动对焦环或用方向键，远处的鸟从模糊变清楚；对准时会告诉你。</p>
+        <output class="log" data-log="bino"></output>
+        <span class="how"><b>怎么做的</b>对焦距离 = 2 × 250^位置（2 米到 500 米）；模糊 = 屈光度差 × 60 像素，最多 12 像素，小于 0.5 像素算清楚。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-firefly-jar id="jar" value="3" label="萤火虫罐"></mo-firefly-jar></div>
+        <p>萤火虫罐：点罐子抓一只（最多 12 只），按“放走”全部放出去。每只萤火虫在自己的位置一明一暗，起点错开。</p>
+        <output class="log" data-log="jar"></output>
+        <span class="how"><b>怎么做的</b>萤火虫的位置由序号算出来（不是随机数），所以每次打开都一样；明暗的周期跟着页面呼吸，开了“减少动态效果”就一直亮着。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 18.6 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/field-kit-18-6.md">docs/field-kit-18-6.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    import { use } from '../dist/runtime.js';
+    import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
+    // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
+    // the switch below turns it back to 17 (each widget keeps its own lap)
+    use(breathModule);
+    const breath = getBreath();
+    defineMoAliases();
+    defineWidgets('18.6');
+
+    const html = document.documentElement;
+    const dot = document.getElementById('dot');
+    const b18 = document.getElementById('era18');
+    const b17 = document.getElementById('era17');
+    const note = document.getElementById('era-note');
+    const setEra = (era) => {
+      // sync first, then the attribute: the widgets relink when data-mo-era changes
+      breath.configure({ sync: era === '18' });
+      html.setAttribute('data-mo-era', era);
+      b18.setAttribute('aria-pressed', String(era === '18'));
+      b17.setAttribute('aria-pressed', String(era === '17'));
+      if (era === '18') breath.align(dot);
+      else (dot.style.setProperty('--mo-breath-period', '4000ms'), dot.style.setProperty('--mo-breath-delay', '0ms'));
+      note.textContent = era === '18' ? '现在：整页共用 5.5 秒的呼吸' : '现在：每个组件按自己的节奏';
+    };
+    b18.addEventListener('click', () => setEra('18'));
+    b17.addEventListener('click', () => setEra('17'));
+    setEra('18');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const ZH = { north: '北', 'north-east': '东北', east: '东', 'south-east': '东南', south: '南', 'south-west': '西南', west: '西', 'north-west': '西北' };
+    on('#compass', 'change', (d) => log('compass', `${Math.round(d.value)}°，${ZH[d.point] ?? d.point}`));
+    const BARO = { Stormy: '暴风雨', Rain: '雨', Change: '多变', Fair: '晴', 'Very dry': '非常干燥' };
+    const TREND = { rising: '在升', falling: '在降', steady: '没变' };
+    on('#baro', 'change', (d) => log('baro', `${d.value} 百帕：${BARO[d.word]}，${TREND[d.trend]}`));
+    on('#baro', 'set', (d) => log('baro', `参考针定在 ${d.value} 百帕`));
+    const RAIN = { Dry: '没下', 'A light shower': '小雨', 'Moderate rain': '中雨', 'Heavy rain': '大雨', 'Very heavy rain': '暴雨' };
+    on('#rain', 'change', (d) => log('rain', `${d.value} 毫米：${RAIN[d.word]}`));
+    on('#rain', 'full', (d) => log('rain', `满了，溢出 ${d.over} 毫米`));
+    on('#rain', 'empty', (d) => log('rain', `倒掉了 ${d.was} 毫米`));
+    on('#wind', 'change', (d) => log('wind', `${d.value} 米/秒，${d.force} 级（${d.name}）`));
+    on('#wind', 'gust', (d) => log('wind', `一阵风，最大 ${d.peak} 米/秒`));
+    on('#dial', 'change', (d) => log('dial', `影子指着 ${d.time}`));
+    on('#fire', 'light', () => log('fire', '点着了'));
+    on('#fire', 'log', (d) => log('fire', `添了一根柴，火力 ${Math.round(d.heat * 100)}%`));
+    on('#fire', 'out', (d) => log('fire', d.reason === 'burnt down' ? '烧完了，只剩余烬' : '熄灭了'));
+    on('#sky', 'change', (d) => log('sky', `${d.month} 月 ${d.time}：${d.up.length ? d.up.slice(0, 4).join('、') : '没有亮星座在高处'}`));
+    on('#trail', 'change', (d) => log('trail', `走到 ${d.stop}`));
+    on('#trail', 'arrive', (d) => log('trail', `到达终点：${d.stop}`));
+    on('#lamp', 'change', (d) => log('lamp', d.on ? `亮度 ${d.value}%` : '关了'));
+    on('#kite', 'change', (d) => log('kite', `放了 ${d.value} 米线，高 ${d.height} 米`));
+    on('#bino', 'change', (d) => log('bino', `对焦 ${d.value} 米${d.sharp ? '，清楚了' : ''}`));
+    on('#bino', 'sharp', (d) => log('bino', `对准了：${d.value} 米`));
+    on('#jar', 'change', (d) => log('jar', `罐子里 ${d.value} 只`));
+    on('#jar', 'release', (d) => log('jar', `放走了 ${d.count} 只`));
+  </script>
+</body>
+</html>

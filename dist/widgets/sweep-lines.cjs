@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-C0B5IFMU.cjs');
+var loaders = require('../chunks/loaders-DV1Dd4Am.cjs');
 
 function defineSweepLines(tag = 'usa-sweep-lines') {
     const ctor = base.defineElement(tag, Base => class SweepLines extends Base {
@@ -20,4 +20,4 @@ function defineSweepLines(tag = 'usa-sweep-lines') {
 }
 
 exports.defineSweepLines = defineSweepLines;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.5.0/dist/widgets/sweep-lines.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/sweep-lines.cjs.map

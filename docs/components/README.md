@@ -1,4 +1,4 @@
-# Motionary components (576)
+# Motionary components (588)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -11,6 +11,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-agent-run>`](usa-agent-run.md) — Agent Run
 - [`<mo-ai-stream>`](usa-ai-stream.md) — AI stream
 - [`<mo-align-switch>`](usa-align-switch.md) — Align switch
+- [`<mo-anemometer>`](usa-anemometer.md) — Anemometer
 - [`<mo-announcement-bar>`](usa-announcement-bar.md) — Announcement bar
 - [`<mo-aquarium>`](usa-aquarium.md) — Aquarium
 - [`<mo-audio-mixer>`](usa-audio-mixer.md) — Audio mixer
@@ -19,8 +20,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-badge-wall>`](usa-badge-wall.md) — Badge wall
 - [`<mo-balance-scale>`](usa-balance-scale.md) — Balance scale
 - [`<mo-bar-chart>`](usa-bar-chart.md) — Animated bar chart
+- [`<mo-barometer>`](usa-barometer.md) — Barometer
 - [`<mo-bell-toggle>`](usa-bell-toggle.md) — Bell toggle
 - [`<mo-bg-generator>`](usa-bg-generator.md) — Background generator
+- [`<mo-binoculars>`](usa-binoculars.md) — Binoculars
 - [`<mo-bloom-toggle>`](usa-bloom-toggle.md) — Bloom toggle
 - [`<mo-bookshelf>`](usa-bookshelf.md) — Bookshelf
 - [`<mo-bottom-sheet>`](usa-bottom-sheet.md) — Bottom sheet
@@ -33,6 +36,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-cable-connect>`](usa-cable-connect.md) — Cable Connect
 - [`<mo-calculator>`](usa-calculator.md) — Calculator
 - [`<mo-calendar-strip>`](usa-calendar-strip.md) — Calendar strip
+- [`<mo-campfire>`](usa-campfire.md) — Campfire
 - [`<mo-candle>`](usa-candle.md) — Candle
 - [`<mo-carousel>`](usa-carousel.md) — Carousel / slider
 - [`<mo-cart-badge>`](usa-cart-badge.md) — Cart badge
@@ -58,6 +62,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-combobox>`](usa-combobox.md) — Search combobox
 - [`<mo-command-palette>`](usa-command-palette.md) — Command palette (⌘K)
 - [`<mo-comment-thread>`](usa-comment-thread.md) — Comment thread
+- [`<mo-compass>`](usa-compass.md) — Compass
 - [`<mo-consent>`](usa-consent.md) — Preference consent
 - [`<mo-contact-sheet>`](usa-contact-sheet.md) — Contact sheet
 - [`<mo-contents-island>`](usa-contents-island.md) — Contents island
@@ -91,6 +96,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-festival-banner>`](usa-festival-banner.md) — Festival banner
 - [`<mo-field>`](usa-field.md) — Animated field
 - [`<mo-file-tree>`](usa-file-tree.md) — File tree
+- [`<mo-firefly-jar>`](usa-firefly-jar.md) — Firefly jar
 - [`<mo-flashlight-tabs>`](usa-flashlight-tabs.md) — Flashlight tabs
 - [`<mo-flight-status>`](usa-flight-status.md) — Flight status
 - [`<mo-fling-dial>`](usa-fling-dial.md) — Fling dial
@@ -163,8 +169,10 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-jelly-cube>`](usa-jelly-cube.md) — Jelly cube
 - [`<mo-jelly-switch>`](usa-jelly-switch.md) — Jelly Switch
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
+- [`<mo-kite>`](usa-kite.md) — Kite
 - [`<mo-kpi>`](usa-kpi.md) — KPI card
 - [`<mo-label-maker>`](usa-label-maker.md) — Label maker
+- [`<mo-lantern>`](usa-lantern.md) — Lantern
 - [`<mo-lava-lamp>`](usa-lava-lamp.md) — Lava lamp
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
@@ -258,6 +266,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-race-telemetry>`](usa-race-telemetry.md) — Race telemetry
 - [`<mo-radar>`](usa-radar.md) — Radar scope
 - [`<mo-radio-tuner>`](usa-radio-tuner.md) — Radio tuner
+- [`<mo-rain-gauge>`](usa-rain-gauge.md) — Rain gauge
 - [`<mo-range-slider>`](usa-range-slider.md) — Interval slider
 - [`<mo-reactions>`](usa-reactions.md) — Emoji reactions
 - [`<mo-read-more>`](usa-read-more.md) — Read more
@@ -316,6 +325,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-spring-tags>`](usa-spring-tags.md) — Spring tags
 - [`<mo-spring-toasts>`](usa-spring-toasts.md) — Spring toasts
 - [`<mo-squircle>`](usa-squircle.md) — Squircle
+- [`<mo-star-finder>`](usa-star-finder.md) — Star finder
 - [`<mo-status-pill>`](usa-status-pill.md) — Status pill
 - [`<mo-step-track>`](usa-step-track.md) — Step track
 - [`<mo-stepper>`](usa-stepper.md) — Stepper / wizard
@@ -328,6 +338,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-subscribe>`](usa-subscribe.md) — Newsletter sign-up
 - [`<mo-suggestion-chips>`](usa-suggestion-chips.md) — Suggestion chips
 - [`<mo-sun-timeline>`](usa-sun-timeline.md) — Sun timeline
+- [`<mo-sundial>`](usa-sundial.md) — Sundial
 - [`<mo-sweep-lines>`](usa-sweep-lines.md) — Sweep lines
 - [`<mo-swing-sign>`](usa-swing-sign.md) — Swing sign
 - [`<mo-tab-bar>`](usa-tab-bar.md) — Tabs with animated indicator
@@ -358,6 +369,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-tone-curve>`](usa-tone-curve.md) — Tone curve
 - [`<mo-tour>`](usa-tour.md) — Product tour
 - [`<mo-traffic-light>`](usa-traffic-light.md) — Traffic light
+- [`<mo-trail-map>`](usa-trail-map.md) — Trail map
 - [`<mo-transit-progress>`](usa-transit-progress.md) — Transit progress
 - [`<mo-triple-pulse>`](usa-triple-pulse.md) — Triple pulse
 - [`<mo-tristate-check>`](usa-tristate-check.md) — Tri-state checkbox
