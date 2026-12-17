@@ -22,11 +22,14 @@ test('18.6 field kit works by keyboard and pointer, on the 18 feel', async ({ pa
   await page.keyboard.press('Home');
   await expect(logOf('compass')).toHaveText('0°，北');
 
-  // nothing moves at rest (rule 2): the needle stands still once it has settled
-  await page.waitForTimeout(1500);
-  const at = await page.locator('#compass .usa-compass-needle').boundingBox();
+  // nothing moves at rest (rule 2): the needle stands still once it has settled.
+  // Wait for the spring to land on north (an upright 8 px needle) instead of a fixed time: on a slow runner the
+  // spring's last 0.2 degrees can still be settling after 1.5 s (WebKit on CI, 18.6.1).
+  const needle = page.locator('#compass .usa-compass-needle');
+  await expect.poll(async () => (await needle.boundingBox()).width, { timeout: 10_000 }).toBeLessThan(8.05);
+  const at = await needle.boundingBox();
   await page.waitForTimeout(1200);
-  expect(await page.locator('#compass .usa-compass-needle').boundingBox()).toEqual(at);
+  expect(await needle.boundingBox()).toEqual(at);
   // the needle tip glows in light on the page breath while on screen
   await expect(page.locator('#compass .usa-compass-tip')).toHaveAttribute('data-mo-rest', 'glow');
 
