@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { w as css, x as sclamp, y as ctx2d, z as fitCanvas, b as fluteShade, c as fluteShift } from '../chunks/scenes-18-D4ZiHaAU.js';
+import { w as css, x as sclamp, y as ctx2d, z as fitCanvas, b as fluteShade, c as fluteShift } from '../chunks/scenes-18-CCZZyNLV.js';
 
 /** The built-in picture: a dusk sky, a low sun and a figure's silhouette, drawn at any size. Original art. */
 function paintScene(c, w, h) {

@@ -1,7 +1,7 @@
 import { f as defineElement, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { w as css, n as parseRail, l as parseProjects, x as sclamp, r as railKey } from '../chunks/scenes-18-D4ZiHaAU.js';
+import { w as css, n as parseRail, l as parseProjects, x as sclamp, r as railKey } from '../chunks/scenes-18-CCZZyNLV.js';
 
 const ICONS = {
     overview: '<rect x="5" y="5" width="6" height="6" rx="1.5"/><rect x="13" y="5" width="6" height="6" rx="1.5"/><rect x="5" y="13" width="6" height="6" rx="1.5"/><rect x="13" y="13" width="6" height="6" rx="1.5"/>',

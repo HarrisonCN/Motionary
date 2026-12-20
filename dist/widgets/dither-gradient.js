@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
 import { q as parseColorList, b as DITHER_SHAPES, t as parseRgb, g as bayerMatrix, n as gradientAt, i as ditherPick } from '../chunks/inspired-kit-21-ezAprugS.js';
-import { c as css } from '../chunks/inspired-kit-21-D298VFjy.js';
+import { c as css } from '../chunks/inspired-kit-21-BjGUF1jk.js';
 
 function defineDitherGradient(tag = 'usa-dither-gradient') {
     const ctor = defineElement(tag, (Base) => class DitherGradient extends Base {
