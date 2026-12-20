@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (497)
+## Widgets (503)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,12 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-glass-folder>` | `motionary/widgets/glass-folder` | `defineGlassFolder()` |
+| `<usa-sand-player>` | `motionary/widgets/sand-player` | `defineSandPlayer()` |
+| `<usa-frost-card>` | `motionary/widgets/frost-card` | `defineFrostCard()` |
+| `<usa-studio-rail>` | `motionary/widgets/studio-rail` | `defineStudioRail()` |
+| `<usa-fluted-glass>` | `motionary/widgets/fluted-glass` | `defineFlutedGlass()` |
+| `<usa-particle-orb>` | `motionary/widgets/particle-orb` | `defineParticleOrb()` |
 | `<usa-compass>` | `motionary/widgets/compass` | `defineCompass()` |
 | `<usa-barometer>` | `motionary/widgets/barometer` | `defineBarometer()` |
 | `<usa-rain-gauge>` | `motionary/widgets/rain-gauge` | `defineRainGauge()` |
