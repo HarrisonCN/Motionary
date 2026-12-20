@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { w as css, x as sclamp, m as parseQueue, q as clock, y as ctx2d, z as fitCanvas, s as sandRings } from '../chunks/scenes-18-D4ZiHaAU.js';
+import { w as css, x as sclamp, m as parseQueue, q as clock, y as ctx2d, z as fitCanvas, s as sandRings } from '../chunks/scenes-18-CCZZyNLV.js';
 
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>';

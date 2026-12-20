@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var inspiredKit21$1 = require('../chunks/inspired-kit-21-XNsaKhjX.cjs');
-var inspiredKit21 = require('../chunks/inspired-kit-21-lcIO1POW.cjs');
+var inspiredKit21 = require('../chunks/inspired-kit-21-BeaqfDc0.cjs');
 
 function defineAsciiPrint(tag = 'usa-ascii-print') {
     const ctor = base.defineElement(tag, (Base) => class AsciiPrint extends Base {
