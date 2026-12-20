@@ -15,6 +15,7 @@ const CDN = 'https://unpkg.com/motionary@18/dist/';
 const q = new URLSearchParams(location.search);
 const id = q.get('id') || '';
 const mode = q.get('mode') || 'card';
+const attempt = Math.min(Number(q.get('try')) || 0, 2);
 const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
 const T = (k) => (GSTRINGS[lang] || GSTRINGS.en)[k] ?? GSTRINGS.en[k] ?? k;
 const stage = document.getElementById('thumb-stage');
@@ -79,6 +80,14 @@ async function boot() {
   try {
     lib = await loadLibrary(item);
   } catch (err) {
+    // 18.7.1: a wall of live cards asks for many modules at once, and a busy network can drop one of them. A fresh
+    // document fetches them all again, so try twice more (a little later each time) before saying it cannot load.
+    if (attempt < 2) {
+      const next = new URL(location.href);
+      next.searchParams.set('try', String(attempt + 1));
+      setTimeout(() => location.replace(next.href), 400 + attempt * 900 + Math.random() * 500);
+      return;
+    }
     stage.innerHTML = '<p class="thumb-err">Preview unavailable offline</p>';
     console.warn(err);
     return;

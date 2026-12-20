@@ -3,6 +3,8 @@
    (cubic-bezier(.34,1.36,.5,1), about 3 % overshoot); reduced motion turns every transition off. */
 :is(usa-glass-folder, mo-glass-folder, usa-particle-orb, mo-particle-orb) {display:inline-block; vertical-align:middle; max-width:100%}
 :is(usa-sand-player, mo-sand-player, usa-frost-card, mo-frost-card, usa-studio-rail, mo-studio-rail, usa-fluted-glass, mo-fluted-glass) {display:block; min-width:0; max-width:100%}
+/* the player sizes itself from its own width (a size container), so it fills the space it is given, also when a parent centres it */
+:is(usa-sand-player, mo-sand-player) {width:100%}
 .usa-scene {--sc-spring:cubic-bezier(.34,1.36,.5,1); --sc-accent:var(--mo-kit-accent, #2f6fde); position:relative; box-sizing:border-box; font:inherit; -webkit-tap-highlight-color:transparent}
 .usa-scene *, .usa-scene *::before, .usa-scene *::after {box-sizing:border-box}
 :where(.usa-scene button) {font:inherit; color:inherit; -webkit-appearance:none; appearance:none; background:none; border:0; margin:0; padding:0; cursor:pointer}

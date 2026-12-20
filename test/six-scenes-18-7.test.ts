@@ -261,3 +261,21 @@ describe('18.7 six scenes in the catalog, the docs and the library home page', (
     expect(read('showcase/library.js')).toContain('renderReplicas');
   });
 });
+
+describe('18.7.1 home page polish', () => {
+  it('size-container widgets fill a centring parent instead of shrinking to nothing', () => {
+    expect(read('src/components/widgets/scenes-18.css')).toMatch(/:is\(usa-sand-player, mo-sand-player\) \{width:100%\}/);
+    expect(read('src/components/widgets/inspired-kit-21.css')).toMatch(/:is\(usa-ascii-print, mo-ascii-print\) \{width:100%\}/);
+  });
+
+  it('library cards keep their preview inside the column', () => {
+    expect(read('showcase/library.css')).toMatch(/\.lib-card > button \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  });
+
+  it('a live preview retries a failed load twice before giving up', () => {
+    const thumb = read('showcase/thumb.js');
+    expect(thumb).toMatch(/const attempt = Math\.min\(Number\(q\.get\('try'\)\) \|\| 0, 2\);/);
+    expect(thumb).toMatch(/if \(attempt < 2\) \{[\s\S]*searchParams\.set\('try', String\(attempt \+ 1\)\)[\s\S]*location\.replace/);
+    expect(thumb.indexOf('location.replace')).toBeLessThan(thumb.indexOf('Preview unavailable offline'));
+  });
+});

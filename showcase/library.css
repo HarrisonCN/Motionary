@@ -67,7 +67,7 @@
 /* ---------------- card wall ---------------- */
 .lib-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr)); gap: var(--gap); }
 .lib-card { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 240px; }
-.lib-card > button { display: grid; gap: 10px; width: 100%; padding: 0; border: 0; background: none; text-align: start; color: inherit; }
+.lib-card > button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; padding: 0; border: 0; background: none; text-align: start; color: inherit; }
 .lib-stage {
   position: relative; aspect-ratio: 16 / 10.5; border-radius: 18px; overflow: hidden;
   background: #ffffff; border: 1px solid rgb(5 6 8 / 0.07);
