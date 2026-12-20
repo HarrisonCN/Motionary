@@ -1,6 +1,6 @@
 # Motionary 18.6.0
 
-> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 588 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
+> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 594 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
 Install: `npm i motionary` · CDN: https://unpkg.com/motionary@18/dist/components.umd.js (+ https://unpkg.com/motionary@18/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
@@ -200,9 +200,11 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-fluff-mascot>` (legacy `<usa-fluff-mascot>`; motionary/components/widgets): A fluffy coral puff with dot eyes that breathes and blinks, and shows a mood: happy, sad, thinking or cheering. `react()` shows one for a moment; made for quiz 
 - `<mo-fluid-orb>` (legacy `<usa-fluid-orb>`; motionary/components/widgets; requires motionary/runtime/spatial-instruments): A liquid orb for a voice or AI assistant: calm when idle, rising with the voice while listening, swirling while thinking, pulsing while speaking. Feed it a live
 - `<mo-fluid-type>` (legacy `<usa-fluid-type>`; motionary/components/widgets): Supplied text becomes a halftone vessel with a tilting liquid surface.
+- `<mo-fluted-glass>` (legacy `<usa-fluted-glass>`; motionary/components/widgets): A picture seen through reeded glass: each vertical flute is a small lens that bends its strip of the picture and catches a highlight on one edge. The lenses lea
 - `<mo-follow-eyes>` (legacy `<usa-follow-eyes>`; motionary/components/widgets): Round eyes that watch the pointer wherever it goes on the page, each pupil turning on its own so they converge on things close by. They blink now and then and o
 - `<mo-form-stepper>` (legacy `<usa-form-stepper>`; motionary/components/widgets): Preserve original fields and FormData while validating steps and managing focus.
 - `<mo-fortune-cookie>` (legacy `<usa-fortune-cookie>`; motionary/components/widgets): A fortune cookie that wobbles, cracks in two and lets a paper slip slide out with a short message. Another cookie puts it back together for the next fortune.
+- `<mo-frost-card>` (legacy `<usa-frost-card>`; motionary/components/widgets): A weather card with frost on its glass: ice ferns grow in from the edges when it appears, and a pointer resting on the pane warms a clear spot that slowly frost
 - `<mo-fullpage>` (legacy `<usa-fullpage>`; motionary/components/page): Full-screen sections that snap one at a time, with keyboard paging, dot navigation and a usa:section event.
 - `<mo-fullscreen-menu>` (legacy `<usa-fullscreen-menu>`; motionary/components/widgets): 17.3: a menu button opens a full-screen overlay that grows out of the button as a circle (or drops as a curtain), then the big links rise one by one; links with
 - `<mo-funnel-chart>` (legacy `<usa-funnel-chart>`; motionary/components/widgets): Stages grow from the middle one after another with a conversion badge between them.
@@ -227,6 +229,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-glass-date-reel>` (legacy `<usa-glass-date-reel>`; motionary/components/widgets): A glass date reel: drums of months, days, years, hours and minutes you spin like a watch crown, under a glass lens that magnifies the choice. Flick to spin, pul
 - `<mo-glass-dialog>` (legacy `<usa-glass-dialog>`; motionary/components/widgets): A glass dialog that grows out of the control that opened it while the page dims and blurs, and shrinks back on close. `alert` waits for an answer; `inline` open
 - `<mo-glass-dropdown>` (legacy `<usa-glass-dropdown>`; motionary/components/widgets): A glass dropdown menu where the button itself becomes the menu: the glass grows out of the button's own shape, over it or from the edge facing the list. Rows su
+- `<mo-glass-folder>` (legacy `<usa-glass-folder>`; motionary/components/widgets): A pocket of frosted glass with papers tucked in behind it. Point at it and the papers lift and fan out like a hand of cards; press it to keep them open. Light, 
 - `<mo-glass-input>` (legacy `<usa-glass-input>`; motionary/components/widgets): A frosted glass text field with an optional joined button. A glass droplet clears the text; submitting an invalid value gives a short shake and a glass pill und
 - `<mo-glass-menu>` (legacy `<usa-glass-menu>`; motionary/components/widgets): A glass menu from a button, built from plain markup: items with icons and shortcuts, check items, radio groups, headings, dividers and submenus that pour out to
 - `<mo-glass-popover>` (legacy `<usa-glass-popover>`; motionary/components/widgets): A glass popover: the button's letters drift out and its glass grows in place into a pane holding your content, then shrinks back on close. Escape, a press outsi
@@ -383,6 +386,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-parallax-layers>` (legacy `<usa-parallax-layers>`; motionary/components/widgets): 10.4: a parallax container — children with data-depth move at different speeds while it crosses the viewport (native view() scroll timeline first, JS fallback),
 - `<mo-particle-button>` (legacy `<usa-particle-button>`; motionary/components/widgets): An action or pressed toggle button with a particle burst. Real button keyboard activation; emits usa:activate.
 - `<mo-particle-icon>` (legacy `<usa-particle-icon>`; motionary/components/widgets): Morph between eight SVG particle glyphs by changing icon. Static at rest; labelled or decorative.
+- `<mo-particle-orb>` (legacy `<usa-particle-orb>`; motionary/components/widgets): An AI working orb made of a few hundred points. They turn slowly and flow from shape to shape as the work moves on: rings while it reads, a cloud while it searc
 - `<mo-particles>` (legacy `<usa-particles>`; motionary/components/background): A canvas constellation that drifts away from the pointer. Runs only while visible, DPR ≤ 2, a still frame under reduced motion.
 - `<mo-password>` (legacy `<usa-password>`; motionary/components/widgets): Reveal and hide without losing the selection; no secret values in custom events.
 - `<mo-path-motion>` (legacy `<usa-path-motion>`; motionary/components/widgets): Things that ride an SVG path on scroll, in view, on hover or in a loop, turning with it and drawing the trail.
@@ -451,6 +455,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-route-sparkline>` (legacy `<usa-route-sparkline>`; motionary/components/widgets): A supplied route or metric curve with an action button.
 - `<mo-route-transition>` (legacy `<usa-route-transition>`; motionary/components/widgets): 10.3: View Transitions 2.0 — link clicks swap the container’s content with the target page (fetched) or an inline <template data-route>, animated with the View 
 - `<mo-rubber-stamp>` (legacy `<usa-rubber-stamp>`; motionary/components/widgets): Click the paper and a rubber stamp drops down, squashes, and lifts away leaving an inked mark that is a little crooked each time. Keyboard presses stamp near th
+- `<mo-sand-player>` (legacy `<usa-sand-player>`; motionary/components/widgets): A glass player floating over a raked sand garden with two dark stones. Time, play and skip, volume and what comes next; while it plays, a slow swell runs out th
 - `<mo-sand-rake>` (legacy `<usa-sand-rake>`; motionary/components/widgets): A little zen garden: drag across the sand and a rake leaves parallel grooves that curve with your stroke (set `fade` to let the sand smooth itself over). A few 
 - `<mo-scatter-field>` (legacy `<usa-scatter-field>`; motionary/components/widgets): A grid of icons that flee the pointer as it passes, like filings fleeing a magnet, and burst outward from a tap; every item springs back home with a soft oversh
 - `<mo-scene>` (legacy `<usa-scene>`; motionary/components/widgets): 9.1: a scroll-scrubbed cinematic shot — while the scene crosses the screen its image follows a camera move (dolly, pan, tilt, zoom, orbit) and captions fade in 
@@ -547,6 +552,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-storyboard>` (legacy `<usa-storyboard>`; motionary/components/widgets): A storyboard that plays as an animatic: each shot runs for its length with its camera move and a dissolve to the next. A timeline shows the shots in proportion 
 - `<mo-strength-meter>` (legacy `<usa-strength-meter>`; motionary/components/widgets): A password field whose four segments fill and change colour with strength.
 - `<mo-stretch-dots>` (legacy `<usa-stretch-dots>`; motionary/components/widgets): Scroll indicators that stretch with the scroll: the dot of the slide in view grows into a pill while its neighbours shrink, continuously, so the dots move with 
+- `<mo-studio-rail>` (legacy `<usa-studio-rail>`; motionary/components/widgets): An app sidebar beside a slim white rail. The section you pick turns into a white tab that reaches out into the rail and slides to your next pick on a spring; pr
 - `<mo-subscribe>` (legacy `<usa-subscribe>`; motionary/components/widgets): An email pill that shakes on a bad address and morphs its button into a drawn tick when done.
 - `<mo-suggestion-chips>` (legacy `<usa-suggestion-chips>`; motionary/components/widgets): 7.8: follow-up prompt chips that slide in one after another; picking one pulses it and (with dismiss) the others fade away. Real buttons, arrow-key navigation.
 - `<mo-sun-timeline>` (legacy `<usa-sun-timeline>`; motionary/components/widgets): Day, sunset and dusk capsules with independently supplied times.
