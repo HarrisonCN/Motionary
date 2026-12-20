@@ -85,7 +85,10 @@ test('17.34 quiet room works by keyboard and pointer, and follows the page breat
   await sound.getByRole('button', { name: 'Blow on the 风车 (hold)', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(logOf('pin')).toHaveText('转起来了，60 转/分');
-  await expect(logOf('pin')).toHaveText('停了', { timeout: 15_000 });
+  // The pinwheel slows on air drag (friction 0.9 per second): about 5 s of its own time from 60 rpm to rest. Each frame
+  // counts at most 60 ms, so it doesn't jump after a hidden tab. On a slow WebKit runner, frames come further apart than
+  // that, so its 5 s take longer than 15 s of wall time (failed on CI at 18.3.0 and 18.6.0). Allow 30 s.
+  await expect(logOf('pin')).toHaveText('停了', { timeout: 30_000 });
   await sound.getByRole('button', { name: 'Wind the clock', exact: true }).click();
   await expect(logOf('clock')).toHaveText('上了弦，100%');
   await expect(sound.locator('#clock [role="img"]')).toHaveAttribute('aria-label', /^挂钟, \d\d:\d\d$/);

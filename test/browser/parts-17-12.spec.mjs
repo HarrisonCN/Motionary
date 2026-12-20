@@ -238,7 +238,9 @@ test('the home page shows the release pages as live collections', async ({ page 
   await expect(tabs.nth(16)).toContainText('753 个图标');
 
   await page.goto('/showcase/index.html#collections-luminous');
-  await expect(page.locator('#collections .col-tabs').getByRole('tab', { name: /Luminous|发光控件/ })).toHaveAttribute('aria-selected', 'true');
+  // After walking every tab, WebKit on a slow CI runner can take longer than the default 5 s to handle the hash change
+  // (failed on CI at 18.3.0 and 18.6.0): wait as long as the panel checks around it do.
+  await expect(page.locator('#collections .col-tabs').getByRole('tab', { name: /Luminous|发光控件/ })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
   await expect(page.locator('#collections .col-panel:not([hidden]) mo-luminous-switch')).toBeAttached({ timeout: 15000 });
 
   expect(errors).toEqual([]);
