@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Six scenes: six widgets registered with `defineWidgets('18.7')`, rebuilt from a clip that Dario (@dariosolenne) shared on X on 2026-12-19 (original code, no code, art or wording from it): `<mo-glass-folder>` (a frosted glass pocket whose papers fan out on hover; light, frost and dark tones and a locked folder), `<mo-sand-player>` (a glass player over a raked sand garden whose rings swell while it plays), `<mo-frost-card>` (a weather card with ice ferns on its glass, a warm spot under the pointer and a road-surface chart you can scrub), `<mo-studio-rail>` (an app sidebar whose active item becomes a white tab joined to a slim rail, sliding on a spring; folds to icons), `<mo-fluted-glass>` (a picture through reeded glass, flutes leaning after the pointer) and `<mo-particle-orb>` (an AI orb of points that flows between six stage shapes with status chips). Helpers in `scenes-kit-18.ts`; docs in `docs/six-scenes-18-7.md`.
+- Library home page: every rebuilt piece (81 so far, any catalog item with `inspiration`) is now laid out live in a "Rebuilt" section right on `showcase/library.html`, grouped by source with a link to the original, plus a sidebar entry that jumps to it. No extra page to open; the older demo pages keep working as deep links. `replicaGroups()` / `isReplica()` in `showcase/library-data.js`.
+
+### Tests
+- `test/six-scenes-18-7.test.ts`: the kit maths (fan, rings, series, chart path, frost branches, rail parsing, flutes, orb shapes) and per element markup, ARIA, keyboard and events; `replicaGroups()` covers every rebuilt piece once.
+
 ## [18.6.0] - 2026-12-14 — Field kit
 
 Release: builds on 18.5.0 (#256). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.

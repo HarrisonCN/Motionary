@@ -277,6 +277,12 @@ import { defineLantern, type UsaLanternElement } from './lantern';
 import { defineKite, type UsaKiteElement } from './kite';
 import { defineBinoculars, type UsaBinocularsElement } from './binoculars';
 import { defineFireflyJar, type UsaFireflyJarElement } from './firefly-jar';
+import { defineGlassFolder, type UsaGlassFolderElement } from './glass-folder';
+import { defineSandPlayer, type UsaSandPlayerElement } from './sand-player';
+import { defineFrostCard, type UsaFrostCardElement } from './frost-card';
+import { defineStudioRail, type UsaStudioRailElement } from './studio-rail';
+import { defineFlutedGlass, type UsaFlutedGlassElement } from './fluted-glass';
+import { defineParticleOrb, type UsaParticleOrbElement } from './particle-orb';
 import { defineDropControl, type UsaDropControlElement } from './drop-control';
 import { defineCableConnect, type UsaCableConnectElement } from './cable-connect';
 import { defineWarmMoment, type UsaWarmMomentElement } from './warm-moment';
@@ -769,6 +775,13 @@ export { defineLantern, type UsaLanternElement };
 export { defineKite, type UsaKiteElement };
 export { defineBinoculars, type UsaBinocularsElement };
 export { defineFireflyJar, type UsaFireflyJarElement };
+export { defineGlassFolder, type UsaGlassFolderElement };
+export { defineSandPlayer, type UsaSandPlayerElement };
+export { defineFrostCard, type UsaFrostCardElement };
+export { defineStudioRail, type UsaStudioRailElement };
+export { defineFlutedGlass, type UsaFlutedGlassElement };
+export { defineParticleOrb, type UsaParticleOrbElement };
+export { folderFan, FOLDER_PHOTOS, folderTone, type FolderTone, type FanCard, clock as sceneClock, parseClock, parseQueue, type QueueItem, sandRings, parseSeries as parseFrostSeries, seriesAt, seriesPath, iceWord, hourLabel, frostBranch, parseRail, type RailItem, parseProjects, type RailProject, railKey, fluteShift, fluteShade, ORB_STAGES, ORB_WORDS, orbStage, type OrbStage, orbPoint, fibSphere, stageAfter } from './scenes-kit-18';
 export { type QuietBreath, pageBreath, quietBreathMode, breathDepthOf, quietBreathAt, linkQuietBreath, quietSeeded, waxAfter, flameLean, type LavaBlob, lavaInit, lavaStep, type GuidePhase, parseBreathPattern, guideAt, ecgAt, beatMs as heartBeatMs, heartAlarm, soilAfter, soilWord, leafDroop, parseChimes, chimeStep, crossedTubes, type LightChar, parseLight, lightOn, lightWords, type TeaKind, TEAS, teaTemp, steamLevel, steepShade, sipWord, parseClockTime, clockAngles, strikeCount, pendulumAngle as clockPendulumAngle, type Fish, fishStep, SYNODIC, moonAge, moonLit, moonPhaseName, nextMoon, moonShadePath, spinDecay, rpmOf, flickSpeed, angleFrom } from './quiet-kit-34';
 export { defineCelebrate, type UsaCelebrateElement };
 export { defineDropControl, type UsaDropControlElement };
@@ -1157,6 +1170,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '18.7': { 'usa-glass-folder': defineGlassFolder, 'usa-sand-player': defineSandPlayer, 'usa-frost-card': defineFrostCard, 'usa-studio-rail': defineStudioRail, 'usa-fluted-glass': defineFlutedGlass, 'usa-particle-orb': defineParticleOrb },
   '18.6': { 'usa-compass': defineCompass, 'usa-barometer': defineBarometer, 'usa-rain-gauge': defineRainGauge, 'usa-anemometer': defineAnemometer, 'usa-sundial': defineSundial, 'usa-campfire': defineCampfire, 'usa-star-finder': defineStarFinder, 'usa-trail-map': defineTrailMap, 'usa-lantern': defineLantern, 'usa-kite': defineKite, 'usa-binoculars': defineBinoculars, 'usa-firefly-jar': defineFireflyJar },
   '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy, 'usa-drop-control': defineDropControl, 'usa-cable-connect': defineCableConnect, 'usa-warm-moment': defineWarmMoment, 'usa-fluff-mascot': defineFluffMascot, 'usa-jelly-switch': defineJellySwitch, 'usa-tick-gauge': defineTickGauge, 'usa-peel-button': definePeelButton, 'usa-refract-bar': defineRefractBar, 'usa-glance-card': defineGlanceCard, 'usa-flow-edge': defineFlowEdge, 'usa-ribbon-player': defineRibbonPlayer, 'usa-download-glow': defineDownloadGlow, 'usa-bunny-state': defineBunnyState, 'usa-paw-refresh': definePawRefresh },
   '17.34': { 'usa-candle': defineCandle, 'usa-lava-lamp': defineLavaLamp, 'usa-breath-guide': defineBreathGuide, 'usa-heart-monitor': defineHeartMonitor, 'usa-houseplant': defineHouseplant, 'usa-wind-chime': defineWindChime, 'usa-lighthouse': defineLighthouse, 'usa-tea-cup': defineTeaCup, 'usa-pendulum-clock': definePendulumClock, 'usa-aquarium': defineAquarium, 'usa-moon-phase': defineMoonPhase, 'usa-pinwheel': definePinwheel },
@@ -1710,6 +1724,18 @@ declare global {
     'mo-binoculars': UsaBinocularsElement;
     'usa-firefly-jar': UsaFireflyJarElement;
     'mo-firefly-jar': UsaFireflyJarElement;
+    'usa-glass-folder': UsaGlassFolderElement;
+    'mo-glass-folder': UsaGlassFolderElement;
+    'usa-sand-player': UsaSandPlayerElement;
+    'mo-sand-player': UsaSandPlayerElement;
+    'usa-frost-card': UsaFrostCardElement;
+    'mo-frost-card': UsaFrostCardElement;
+    'usa-studio-rail': UsaStudioRailElement;
+    'mo-studio-rail': UsaStudioRailElement;
+    'usa-fluted-glass': UsaFlutedGlassElement;
+    'mo-fluted-glass': UsaFlutedGlassElement;
+    'usa-particle-orb': UsaParticleOrbElement;
+    'mo-particle-orb': UsaParticleOrbElement;
     'usa-celebrate': UsaCelebrateElement;
     'mo-celebrate': UsaCelebrateElement;
     'usa-drop-control': UsaDropControlElement;

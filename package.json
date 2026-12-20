@@ -1,7 +1,7 @@
 {
   "name": "motionary",
   "version": "18.6.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 588 animated Web Components (91 core, 497 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 594 animated Web Components (91 core, 503 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3308,6 +3308,66 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/glass-folder": {
+      "import": {
+        "types": "./dist/widgets/glass-folder.d.ts",
+        "default": "./dist/widgets/glass-folder.js"
+      },
+      "require": {
+        "types": "./dist/widgets/glass-folder.d.cts",
+        "default": "./dist/widgets/glass-folder.cjs"
+      }
+    },
+    "./widgets/sand-player": {
+      "import": {
+        "types": "./dist/widgets/sand-player.d.ts",
+        "default": "./dist/widgets/sand-player.js"
+      },
+      "require": {
+        "types": "./dist/widgets/sand-player.d.cts",
+        "default": "./dist/widgets/sand-player.cjs"
+      }
+    },
+    "./widgets/frost-card": {
+      "import": {
+        "types": "./dist/widgets/frost-card.d.ts",
+        "default": "./dist/widgets/frost-card.js"
+      },
+      "require": {
+        "types": "./dist/widgets/frost-card.d.cts",
+        "default": "./dist/widgets/frost-card.cjs"
+      }
+    },
+    "./widgets/studio-rail": {
+      "import": {
+        "types": "./dist/widgets/studio-rail.d.ts",
+        "default": "./dist/widgets/studio-rail.js"
+      },
+      "require": {
+        "types": "./dist/widgets/studio-rail.d.cts",
+        "default": "./dist/widgets/studio-rail.cjs"
+      }
+    },
+    "./widgets/fluted-glass": {
+      "import": {
+        "types": "./dist/widgets/fluted-glass.d.ts",
+        "default": "./dist/widgets/fluted-glass.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fluted-glass.d.cts",
+        "default": "./dist/widgets/fluted-glass.cjs"
+      }
+    },
+    "./widgets/particle-orb": {
+      "import": {
+        "types": "./dist/widgets/particle-orb.d.ts",
+        "default": "./dist/widgets/particle-orb.js"
+      },
+      "require": {
+        "types": "./dist/widgets/particle-orb.d.cts",
+        "default": "./dist/widgets/particle-orb.cjs"
       }
     },
     "./widgets/compass": {

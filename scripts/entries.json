@@ -1587,6 +1587,84 @@
  },
  {
   "kind": "widget",
+  "name": "glass-folder",
+  "entry": "motionary/widgets/glass-folder",
+  "src": "src/entries/widgets/glass-folder.ts",
+  "tag": "usa-glass-folder",
+  "define": "defineGlassFolder",
+  "types": [
+   "UsaGlassFolderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/glass-folder"
+ },
+ {
+  "kind": "widget",
+  "name": "sand-player",
+  "entry": "motionary/widgets/sand-player",
+  "src": "src/entries/widgets/sand-player.ts",
+  "tag": "usa-sand-player",
+  "define": "defineSandPlayer",
+  "types": [
+   "UsaSandPlayerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/sand-player"
+ },
+ {
+  "kind": "widget",
+  "name": "frost-card",
+  "entry": "motionary/widgets/frost-card",
+  "src": "src/entries/widgets/frost-card.ts",
+  "tag": "usa-frost-card",
+  "define": "defineFrostCard",
+  "types": [
+   "UsaFrostCardElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/frost-card"
+ },
+ {
+  "kind": "widget",
+  "name": "studio-rail",
+  "entry": "motionary/widgets/studio-rail",
+  "src": "src/entries/widgets/studio-rail.ts",
+  "tag": "usa-studio-rail",
+  "define": "defineStudioRail",
+  "types": [
+   "UsaStudioRailElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/studio-rail"
+ },
+ {
+  "kind": "widget",
+  "name": "fluted-glass",
+  "entry": "motionary/widgets/fluted-glass",
+  "src": "src/entries/widgets/fluted-glass.ts",
+  "tag": "usa-fluted-glass",
+  "define": "defineFlutedGlass",
+  "types": [
+   "UsaFlutedGlassElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fluted-glass"
+ },
+ {
+  "kind": "widget",
+  "name": "particle-orb",
+  "entry": "motionary/widgets/particle-orb",
+  "src": "src/entries/widgets/particle-orb.ts",
+  "tag": "usa-particle-orb",
+  "define": "defineParticleOrb",
+  "types": [
+   "UsaParticleOrbElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/particle-orb"
+ },
+ {
+  "kind": "widget",
   "name": "compass",
   "entry": "motionary/widgets/compass",
   "src": "src/entries/widgets/compass.ts",

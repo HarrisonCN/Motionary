@@ -77,6 +77,63 @@ export function filterLibrary(items = GALLERY, { cat = 'all', q = '' } = {}) {
   return q ? list.filter((i) => matchesComponent(i, q)) : list;
 }
 
+/**
+ * 18.7: every piece rebuilt from someone else's post or site (an item with `inspiration`), grouped by where it came
+ * from, for the "Rebuilt" section that sits right on the library home page. A source with fewer than `min` pieces joins
+ * the "Ideas on X" group. Groups are ordered newest first; inside a group, newest first and catalog order after that.
+ */
+const SOURCE_NAMES = {
+  dariosolenne: { en: 'Six scenes, after Dario', zh: '六个小场景 · Dario' },
+  guanmo_ai: { en: 'UI Moments, after 观默', zh: '观默 UI Moments' },
+  'liquidglass.onemorethink.dev': { en: 'Liquid Glass UI', zh: 'Liquid Glass 玻璃组件' },
+  'yuidot.net': { en: 'Toy motion, after yuidot.net', zh: 'yuidot.net 玩具动效' },
+  x: { en: 'Ideas on 𝕏', zh: '𝕏 上的灵感' },
+};
+export const isReplica = (item) => Array.isArray(item?.inspiration) && item.inspiration.length > 0;
+const sourceOf = (item) => {
+  const c = item.inspiration[0] || {};
+  return c.site || c.handle || c.author || 'x';
+};
+export function replicaGroups(items = GALLERY, { min = 3 } = {}) {
+  const by = new Map();
+  items.forEach((it, i) => {
+    if (!isReplica(it)) return;
+    const k = sourceOf(it);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push({ it, i });
+  });
+  const merged = new Map();
+  for (const [k, list] of by) {
+    const key = list.length < min ? 'x' : k;
+    if (!merged.has(key)) merged.set(key, []);
+    merged.get(key).push(...list);
+  }
+  const groups = [];
+  for (const [key, list] of merged) {
+    list.sort((a, b) => compareSince(b.it.since, a.it.since) || a.i - b.i);
+    const list2 = list.map((e) => e.it);
+    const credits = list2.map((it) => it.inspiration[0]);
+    const first = credits[0] || {};
+    const posts = [...new Set(credits.map((c) => c.url).filter(Boolean))];
+    const url = key === 'x' ? '' : posts.length === 1 ? posts[0] : first.site ? `https://${first.site}` : first.handle ? `https://x.com/${first.handle}` : '';
+    const name = SOURCE_NAMES[key] || { en: first.author || key, zh: first.author || key };
+    const dates = credits.map((c) => c.date).filter(Boolean).sort();
+    groups.push({
+      key,
+      name,
+      handle: key === 'x' ? '' : first.handle || '',
+      site: key === 'x' ? '' : first.site || '',
+      url,
+      authors: [...new Set(credits.map((c) => c.author).filter(Boolean))],
+      since: list2[0]?.since || '',
+      date: dates[dates.length - 1] || '',
+      note: key === 'x' || posts.length > 1 ? null : first.note || null,
+      items: list2,
+    });
+  }
+  return groups.sort((a, b) => compareSince(b.since, a.since) || (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
+}
+
 /** Light-born things (glass, paper, instruments) on white; light-emitting things (glow, particles, WebGL) on black. */
 const DARK = /(webgl|luminous|light|glow|particle|aurora|background|fx|space|neon|night|star|beam|orb|shader|meteor)/;
 export function stageTone(item) {

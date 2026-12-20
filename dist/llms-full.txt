@@ -2993,6 +2993,18 @@ Supplied text becomes a halftone vessel with a tilting liquid surface.
 <mo-fluid-type animated></mo-fluid-type>
 ```
 
+### <mo-fluted-glass> (legacy <usa-fluted-glass>) — Fluted Glass
+
+A picture seen through reeded glass: each vertical flute is a small lens that bends its strip of the picture and catches a highlight on one edge. The lenses lean after the pointer on a damped follow and settle back. Give it any image, or use the built-in dusk scene.
+
+- Import: `import { defineFlutedGlass } from 'motionary/components/widgets'; defineFlutedGlass();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `src`, `alt`, `flutes`, `bend`, `caption`
+
+```html
+<mo-fluted-glass flutes="22" caption="Through the reeded pane"></mo-fluted-glass>
+```
+
 ### <mo-follow-eyes> (legacy <usa-follow-eyes>) — Follow eyes
 
 Round eyes that watch the pointer wherever it goes on the page, each pupil turning on its own so they converge on things close by. They blink now and then and open wide when the pointer comes near.
@@ -3033,6 +3045,19 @@ A fortune cookie that wobbles, cracks in two and lets a paper slip slide out wit
 
 ```html
 <mo-fortune-cookie fortunes="今天适合早点下班。|好消息在路上。|先喝口水再说。" again-label="再来一块"></mo-fortune-cookie>
+```
+
+### <mo-frost-card> (legacy <usa-frost-card>) — Frost Card
+
+A weather card with frost on its glass: ice ferns grow in from the edges when it appears, and a pointer resting on the pane warms a clear spot that slowly frosts over again. Drag along the road-surface chart, or use the arrow keys, to read any hour and whether it is icy.
+
+- Import: `import { defineFrostCard } from 'motionary/components/widgets'; defineFrostCard();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `temp`, `feels`, `label`, `place`, `series`, `start`, `at`, `scene`
+- Events: `usa:scrub`
+
+```html
+<mo-frost-card temp="-4" feels="-9" series="-6,-6,-5,-4,-3,-1,0,1,2"></mo-frost-card>
 ```
 
 ### <mo-fullpage> (legacy <usa-fullpage>) — Full-page sections
@@ -3419,6 +3444,19 @@ A glass dropdown menu where the button itself becomes the menu: the glass grows 
 
 ```html
 <mo-glass-dropdown label="Options"><button value="edit" data-icon="edit" data-shortcut="Mod+E">Edit</button><button value="share" data-icon="share">Share</button><hr><button value="delete" data-icon="trash" data-destructive>Delete</button></mo-glass-dropdown>
+```
+
+### <mo-glass-folder> (legacy <usa-glass-folder>) — Glass Folder
+
+A pocket of frosted glass with papers tucked in behind it. Point at it and the papers lift and fan out like a hand of cards; press it to keep them open. Light, frosted and night tones, and a locked folder that shakes instead of opening.
+
+- Import: `import { defineGlassFolder } from 'motionary/components/widgets'; defineGlassFolder();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `label`, `count`, `tone`, `papers`, `open`, `locked`
+- Events: `usa:locked`, `usa:toggle`, `usa:action`
+
+```html
+<mo-glass-folder label="Field notes" count="4"></mo-glass-folder>
 ```
 
 ### <mo-glass-input> (legacy <usa-glass-input>) — Glass input
@@ -5719,6 +5757,19 @@ Morph between eight SVG particle glyphs by changing icon. Static at rest; labell
 <mo-particle-icon icon="moon" label="Night"></mo-particle-icon>
 ```
 
+### <mo-particle-orb> (legacy <usa-particle-orb>) — Particle Orb
+
+An AI working orb made of a few hundred points. They turn slowly and flow from shape to shape as the work moves on: rings while it reads, a cloud while it searches, a sphere while it weighs, a core while it shapes, a ribbon while it writes, a swelling sphere while it listens. Status chips light up around it; the dots below jump to any stage.
+
+- Import: `import { defineParticleOrb } from 'motionary/components/widgets'; defineParticleOrb();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `stage`, `autoplay`, `period`, `points`, `chips`
+- Events: `usa:stage`
+
+```html
+<mo-particle-orb autoplay></mo-particle-orb>
+```
+
 ### <mo-particles> (legacy <usa-particles>) — Particles
 
 A canvas constellation that drifts away from the pointer. Runs only while visible, DPR ≤ 2, a still frame under reduced motion.
@@ -6752,6 +6803,19 @@ Click the paper and a rubber stamp drops down, squashes, and lifts away leaving 
 
 ```html
 <mo-rubber-stamp text="已阅" shape="round"></mo-rubber-stamp>
+```
+
+### <mo-sand-player> (legacy <usa-sand-player>) — Sand Player
+
+A glass player floating over a raked sand garden with two dark stones. Time, play and skip, volume and what comes next; while it plays, a slow swell runs out through the rings round each stone. It plays no sound itself and reports what the listener does.
+
+- Import: `import { defineSandPlayer } from 'motionary/components/widgets'; defineSandPlayer();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `track`, `artist`, `duration`, `time`, `volume`, `queue`, `playing`
+- Events: `usa:ended`, `usa:seek`, `usa:skip`, `usa:volume`
+
+```html
+<mo-sand-player track="Slow Rake" artist="Stillwater"></mo-sand-player>
 ```
 
 ### <mo-sand-rake> (legacy <usa-sand-rake>) — Zen sand rake
@@ -8193,6 +8257,19 @@ Scroll indicators that stretch with the scroll: the dot of the slide in view gro
 
 ```html
 <mo-stretch-dots label="Gallery"><div style="height:140px; border-radius:16px; background:#c7d2fe"></div><div style="height:140px; border-radius:16px; background:#fbcfe8"></div><div style="height:140px; border-radius:16px; background:#bbf7d0"></div><div style="height:140px; border-radius:16px; background:#fde68a"></div><div style="height:140px; border-radius:16px; background:#bae6fd"></div></mo-stretch-dots>
+```
+
+### <mo-studio-rail> (legacy <usa-studio-rail>) — Studio Rail
+
+An app sidebar beside a slim white rail. The section you pick turns into a white tab that reaches out into the rail and slides to your next pick on a spring; projects with counts, storage with a ring and the person signed in below. Folds down to icons; arrow keys move between sections.
+
+- Import: `import { defineStudioRail } from 'motionary/components/widgets'; defineStudioRail();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `name`, `role`, `items`, `value`, `projects`, `storage`, `user`, `user-role`, `collapsed`, `backdrop`
+- Events: `usa:select`, `usa:collapse`, `usa:action`
+
+```html
+<mo-studio-rail value="shoots"></mo-studio-rail>
 ```
 
 ### <mo-subscribe> (legacy <usa-subscribe>) — Newsletter sign-up

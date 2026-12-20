@@ -276,6 +276,12 @@ var widgets_lantern = require('../widgets/lantern.cjs');
 var widgets_kite = require('../widgets/kite.cjs');
 var widgets_binoculars = require('../widgets/binoculars.cjs');
 var widgets_fireflyJar = require('../widgets/firefly-jar.cjs');
+var widgets_glassFolder = require('../widgets/glass-folder.cjs');
+var widgets_sandPlayer = require('../widgets/sand-player.cjs');
+var widgets_frostCard = require('../widgets/frost-card.cjs');
+var widgets_studioRail = require('../widgets/studio-rail.cjs');
+var widgets_flutedGlass = require('../widgets/fluted-glass.cjs');
+var widgets_particleOrb = require('../widgets/particle-orb.cjs');
 var widgets_dropControl = require('../widgets/drop-control.cjs');
 var widgets_cableConnect = require('../chunks/cable-connect-CAkJLruy.cjs');
 var widgets_warmMoment = require('../chunks/warm-moment-jmGvS2Ip.cjs');
@@ -495,6 +501,7 @@ var momentsKit22 = require('../chunks/moments-kit-22-EqdBisD4.cjs');
 var momentsKit23 = require('../chunks/moments-kit-23-Db-ZANlS.cjs');
 var toyKit24 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
 var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
+var scenes18 = require('../chunks/scenes-18-DxlD5roR.cjs');
 var quietKit34 = require('../chunks/quiet-kit-34-15tj2qqr.cjs');
 var kit$1 = require('../chunks/kit-C_3DI3OU.cjs');
 var actionButton = require('../chunks/action-button-1udXblzI.cjs');
@@ -3119,6 +3126,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
+    '18.7': { 'usa-glass-folder': widgets_glassFolder.defineGlassFolder, 'usa-sand-player': widgets_sandPlayer.defineSandPlayer, 'usa-frost-card': widgets_frostCard.defineFrostCard, 'usa-studio-rail': widgets_studioRail.defineStudioRail, 'usa-fluted-glass': widgets_flutedGlass.defineFlutedGlass, 'usa-particle-orb': widgets_particleOrb.defineParticleOrb },
     '18.6': { 'usa-compass': widgets_compass.defineCompass, 'usa-barometer': widgets_barometer.defineBarometer, 'usa-rain-gauge': widgets_rainGauge.defineRainGauge, 'usa-anemometer': widgets_anemometer.defineAnemometer, 'usa-sundial': widgets_sundial.defineSundial, 'usa-campfire': widgets_campfire.defineCampfire, 'usa-star-finder': widgets_starFinder.defineStarFinder, 'usa-trail-map': widgets_trailMap.defineTrailMap, 'usa-lantern': widgets_lantern.defineLantern, 'usa-kite': widgets_kite.defineKite, 'usa-binoculars': widgets_binoculars.defineBinoculars, 'usa-firefly-jar': widgets_fireflyJar.defineFireflyJar },
     '18.0': { 'usa-line-loop': widgets_lineLoop.defineLineLoop, 'usa-light-loader': widgets_lightLoader.defineLightLoader, 'usa-pixel-status': widgets_pixelStatus.definePixelStatus, 'usa-agent-run': widgets_agentRun.defineAgentRun, 'usa-dot-matrix-gen': widgets_dotMatrixGen.defineDotMatrixGen, 'usa-agent-desk': widgets_agentDesk.defineAgentDesk, 'usa-moment-tile': widgets_momentGrid.defineMomentTile, 'usa-moment-grid': widgets_momentGrid.defineMomentGrid, 'usa-light-study': widgets_lightStudy.defineLightStudy, 'usa-drop-control': widgets_dropControl.defineDropControl, 'usa-cable-connect': widgets_cableConnect.defineCableConnect, 'usa-warm-moment': widgets_warmMoment.defineWarmMoment, 'usa-fluff-mascot': widgets_fluffMascot.defineFluffMascot, 'usa-jelly-switch': widgets_jellySwitch.defineJellySwitch, 'usa-tick-gauge': widgets_tickGauge.defineTickGauge, 'usa-peel-button': widgets_peelButton.definePeelButton, 'usa-refract-bar': widgets_refractBar.defineRefractBar, 'usa-glance-card': widgets_glanceCard.defineGlanceCard, 'usa-flow-edge': widgets_flowEdge.defineFlowEdge, 'usa-ribbon-player': widgets_ribbonPlayer.defineRibbonPlayer, 'usa-download-glow': widgets_downloadGlow.defineDownloadGlow, 'usa-bunny-state': widgets_bunnyState.defineBunnyState, 'usa-paw-refresh': widgets_pawRefresh.definePawRefresh },
     '17.34': { 'usa-candle': widgets_candle.defineCandle, 'usa-lava-lamp': widgets_lavaLamp.defineLavaLamp, 'usa-breath-guide': widgets_breathGuide.defineBreathGuide, 'usa-heart-monitor': widgets_heartMonitor.defineHeartMonitor, 'usa-houseplant': widgets_houseplant.defineHouseplant, 'usa-wind-chime': widgets_windChime.defineWindChime, 'usa-lighthouse': widgets_lighthouse.defineLighthouse, 'usa-tea-cup': widgets_teaCup.defineTeaCup, 'usa-pendulum-clock': widgets_pendulumClock.definePendulumClock, 'usa-aquarium': widgets_aquarium.defineAquarium, 'usa-moon-phase': widgets_moonPhase.defineMoonPhase, 'usa-pinwheel': widgets_pinwheel.definePinwheel },
@@ -3531,6 +3539,12 @@ exports.defineLantern = widgets_lantern.defineLantern;
 exports.defineKite = widgets_kite.defineKite;
 exports.defineBinoculars = widgets_binoculars.defineBinoculars;
 exports.defineFireflyJar = widgets_fireflyJar.defineFireflyJar;
+exports.defineGlassFolder = widgets_glassFolder.defineGlassFolder;
+exports.defineSandPlayer = widgets_sandPlayer.defineSandPlayer;
+exports.defineFrostCard = widgets_frostCard.defineFrostCard;
+exports.defineStudioRail = widgets_studioRail.defineStudioRail;
+exports.defineFlutedGlass = widgets_flutedGlass.defineFlutedGlass;
+exports.defineParticleOrb = widgets_particleOrb.defineParticleOrb;
 exports.defineDropControl = widgets_dropControl.defineDropControl;
 exports.cablePath = widgets_cableConnect.cablePath;
 exports.defineCableConnect = widgets_cableConnect.defineCableConnect;
@@ -3924,6 +3938,30 @@ exports.tossStep = toyKit24.tossStep;
 exports.twinShift = toyKit24.twinShift;
 exports.typedCount = toyKit24.typedCount;
 exports.toyFace = toyFace.toyFace;
+exports.FOLDER_PHOTOS = scenes18.FOLDER_PHOTOS;
+exports.ORB_STAGES = scenes18.ORB_STAGES;
+exports.ORB_WORDS = scenes18.ORB_WORDS;
+exports.fibSphere = scenes18.fibSphere;
+exports.fluteShade = scenes18.fluteShade;
+exports.fluteShift = scenes18.fluteShift;
+exports.folderFan = scenes18.folderFan;
+exports.folderTone = scenes18.folderTone;
+exports.frostBranch = scenes18.frostBranch;
+exports.hourLabel = scenes18.hourLabel;
+exports.iceWord = scenes18.iceWord;
+exports.orbPoint = scenes18.orbPoint;
+exports.orbStage = scenes18.orbStage;
+exports.parseClock = scenes18.parseClock;
+exports.parseFrostSeries = scenes18.parseSeries;
+exports.parseProjects = scenes18.parseProjects;
+exports.parseQueue = scenes18.parseQueue;
+exports.parseRail = scenes18.parseRail;
+exports.railKey = scenes18.railKey;
+exports.sandRings = scenes18.sandRings;
+exports.sceneClock = scenes18.clock;
+exports.seriesAt = scenes18.seriesAt;
+exports.seriesPath = scenes18.seriesPath;
+exports.stageAfter = scenes18.stageAfter;
 exports.SYNODIC = quietKit34.SYNODIC;
 exports.TEAS = quietKit34.TEAS;
 exports.angleFrom = quietKit34.angleFrom;

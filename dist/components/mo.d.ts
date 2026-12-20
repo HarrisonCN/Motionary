@@ -1184,6 +1184,13 @@ interface LegacyAttributes {
         paused?: string | boolean | number;
         text?: string | boolean | number;
     };
+    'usa-fluted-glass': {
+        alt?: string | boolean | number;
+        bend?: string | boolean | number;
+        caption?: string | boolean | number;
+        flutes?: string | boolean | number;
+        src?: string | boolean | number;
+    };
     'usa-follow-eyes': {
         count?: string | boolean | number;
         feel?: string | boolean | number;
@@ -1206,6 +1213,16 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         label?: string | boolean | number;
         random?: string | boolean | number;
+    };
+    'usa-frost-card': {
+        at?: string | boolean | number;
+        feels?: string | boolean | number;
+        label?: string | boolean | number;
+        place?: string | boolean | number;
+        scene?: string | boolean | number;
+        series?: string | boolean | number;
+        start?: string | boolean | number;
+        temp?: string | boolean | number;
     };
     'usa-fullpage': {
         axis?: string | boolean | number;
@@ -1429,6 +1446,14 @@ interface LegacyAttributes {
         offset?: string | boolean | number;
         over?: string | boolean | number;
         tempo?: string | boolean | number;
+    };
+    'usa-glass-folder': {
+        count?: string | boolean | number;
+        label?: string | boolean | number;
+        locked?: string | boolean | number;
+        open?: string | boolean | number;
+        papers?: string | boolean | number;
+        tone?: string | boolean | number;
     };
     'usa-glass-input': {
         autocomplete?: string | boolean | number;
@@ -2621,6 +2646,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         theme?: string | boolean | number;
     };
+    'usa-particle-orb': {
+        autoplay?: string | boolean | number;
+        chips?: string | boolean | number;
+        period?: string | boolean | number;
+        points?: string | boolean | number;
+        stage?: string | boolean | number;
+    };
     'usa-particles': {
         color?: string | boolean | number;
         count?: string | boolean | number;
@@ -3127,6 +3159,15 @@ interface LegacyAttributes {
         max?: string | boolean | number;
         shape?: string | boolean | number;
         text?: string | boolean | number;
+    };
+    'usa-sand-player': {
+        artist?: string | boolean | number;
+        duration?: string | boolean | number;
+        playing?: string | boolean | number;
+        queue?: string | boolean | number;
+        time?: string | boolean | number;
+        track?: string | boolean | number;
+        volume?: string | boolean | number;
     };
     'usa-sand-rake': {
         disabled?: string | boolean | number;
@@ -3873,6 +3914,18 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         label?: string | boolean | number;
         stretch?: string | boolean | number;
+    };
+    'usa-studio-rail': {
+        backdrop?: string | boolean | number;
+        collapsed?: string | boolean | number;
+        items?: string | boolean | number;
+        name?: string | boolean | number;
+        projects?: string | boolean | number;
+        role?: string | boolean | number;
+        storage?: string | boolean | number;
+        user?: string | boolean | number;
+        'user-role'?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-subscribe': {
         'button-label'?: string | boolean | number;
