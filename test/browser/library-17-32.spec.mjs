@@ -11,6 +11,8 @@ test('17.32 library: card wall, split workbench, rebuild pack, speed and deep li
   expect(await cards.count()).toBeGreaterThan(300);
   // 18.7: the rebuilt section sits on the home page above the wall, so its live thumbnails mount first
   await expect(page.locator('#reps-groups .lib-card').first()).toBeVisible();
+  // on a short viewport the hero can push the first rebuilt cards below the fold (WebKit's text runs taller)
+  await page.locator('#reps-groups .lib-card').first().scrollIntoViewIfNeeded();
   await expect(page.locator('#reps-groups .lib-stage iframe').first()).toBeAttached({ timeout: 15000 });
   // live thumbnails mount for the wall's cards once they are on screen
   await cards.first().scrollIntoViewIfNeeded();
