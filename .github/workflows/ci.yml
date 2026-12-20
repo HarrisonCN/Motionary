@@ -22,8 +22,10 @@ jobs:
   test:
     name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
-    # Node 22 also runs the docs, package, size and playground checks: about 15 minutes with 17.14
-    timeout-minutes: 25
+    # Node 22 also runs the docs, package, size and playground checks: about 15 minutes with 17.14, 17-20 minutes with
+    # 18.6 (the build alone takes 9-13 minutes). A slower runner ran out of 25 minutes in check:playground with every
+    # check green so far (PR #259 first run, PR #260), so leave headroom.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
