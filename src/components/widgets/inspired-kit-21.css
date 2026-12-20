@@ -2,6 +2,8 @@
    Colours, radius and lines come from the look tokens; springs and per-frame work live in script. */
 :is(usa-ascii-print, mo-ascii-print, usa-flashlight-tabs, mo-flashlight-tabs, usa-contents-island, mo-contents-island, usa-stretch-dots, mo-stretch-dots) {display:block; min-width:0}
 :is(usa-dither-gradient, mo-dither-gradient, usa-edge-glow, mo-edge-glow) {display:block; position:relative; min-width:0; isolation:isolate}
+/* the print sizes its characters from its own width (a size container), so it fills the space it is given, also when a parent centres it */
+:is(usa-ascii-print, mo-ascii-print) {width:100%}
 .usa-xk {
   --xk-ink: var(--mo-kit-ink, #18181b);
   --xk-paper: var(--mo-kit-paper, #ffffff);

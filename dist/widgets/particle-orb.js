@@ -1,7 +1,7 @@
 import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { w as css, O as ORB_STAGES, j as orbStage, x as sclamp, a as ORB_WORDS, y as ctx2d, o as orbPoint, z as fitCanvas, v as stageAfter } from '../chunks/scenes-18-D4ZiHaAU.js';
+import { w as css, O as ORB_STAGES, j as orbStage, x as sclamp, a as ORB_WORDS, y as ctx2d, o as orbPoint, z as fitCanvas, v as stageAfter } from '../chunks/scenes-18-CCZZyNLV.js';
 
 const CHIPS = 'Reading your notes|Looking through files|Comparing two drafts|> outline --short|Writing the reply|Listening';
 function defineParticleOrb(tag = 'usa-particle-orb') {

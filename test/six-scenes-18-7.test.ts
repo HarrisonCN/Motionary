@@ -261,3 +261,58 @@ describe('18.7 six scenes in the catalog, the docs and the library home page', (
     expect(read('showcase/library.js')).toContain('renderReplicas');
   });
 });
+
+describe('18.7.1 home page polish', () => {
+  it('size-container widgets fill a centring parent instead of shrinking to nothing', () => {
+    expect(read('src/components/widgets/scenes-18.css')).toMatch(/:is\(usa-sand-player, mo-sand-player\) \{width:100%\}/);
+    expect(read('src/components/widgets/inspired-kit-21.css')).toMatch(/:is\(usa-ascii-print, mo-ascii-print\) \{width:100%\}/);
+  });
+
+  it('library cards keep their preview inside the column', () => {
+    expect(read('showcase/library.css')).toMatch(/\.lib-card > button \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);
+  });
+
+  it('a live preview retries a failed load twice before giving up', () => {
+    const thumb = read('showcase/thumb.js');
+    expect(thumb).toMatch(/const attempt = Math\.min\(Number\(q\.get\('try'\)\) \|\| 0, 2\);/);
+    expect(thumb).toMatch(/if \(attempt < 2\) \{[\s\S]*searchParams\.set\('try', String\(attempt \+ 1\)\)[\s\S]*location\.replace/);
+    expect(thumb.indexOf('location.replace')).toBeLessThan(thumb.indexOf('Preview unavailable offline'));
+  });
+});
+
+describe('18.7.1 home page speed', () => {
+  const thumb = read('showcase/thumb.js');
+  const lib = read('showcase/library.js');
+
+  it('a live card loads only its own entries when it can, and the whole library otherwise', () => {
+    expect(thumb).toMatch(/async function loadOwn\(item\) \{\n  if \(WIRES\[item\.id\] \|\| item\.requires\?\.length\) return null;/);
+    expect(thumb).toContain('import(`${LOCAL}widgets/${name}.js`)');
+    expect(thumb).toMatch(/if \(undefinedTags\(\)\.length\) lib = null;/);
+    expect(thumb).toMatch(/dataset\.load = lib \? 'own' : 'full'/);
+    expect(lib).toContain("&load=full");
+  });
+
+  it('a card off screen holds its frames and animations, and picks up again when it is back', () => {
+    expect(thumb).toMatch(/window\.requestAnimationFrame = \(cb\) =>/);
+    expect(thumb).toMatch(/window\.cancelAnimationFrame = \(key\) =>/);
+    expect(thumb).toContain("e.data?.type !== 'motionary:thumb-visible'");
+    expect(thumb.indexOf('const frames = (() =>')).toBeLessThan(thumb.indexOf('async function loadLibrary'));
+    expect(lib).toMatch(/postMessage\(\{ type: 'motionary:thumb-visible', visible: visible\.has\(stage\) \}, location\.origin\)/);
+  });
+
+  it('reduced motion: a card settles and then holds still', () => {
+    expect(thumb).toMatch(/prefers-reduced-motion: reduce\)'\)\.matches\) setTimeout\(\(\) => \{ still = true; frames\.pause\(\); \}/);
+  });
+
+  it('every rebuilt piece can take the light path: its demo names only components that ship as their own entry', async () => {
+    const { WIRES } = await import('../showcase/catalog/index.js');
+    const tagsOf = (html: string) => [...new Set([...String(html).matchAll(/<((?:mo|usa)-[a-z0-9-]+)/g)].map((m) => m[1].replace(/^(?:mo|usa)-/, '')))];
+    const exports = JSON.parse(read('package.json')).exports;
+    for (const g of replicaGroups()) for (const it of g.items as any[]) {
+      expect(WIRES[it.id], it.id).toBeUndefined();
+      expect(it.requires?.length ?? 0, it.id).toBe(0);
+      for (const t of tagsOf(it.demo)) expect(exports[`./widgets/${t}`], `${it.id} → widgets/${t}`).toBeTruthy();
+    }
+  });
+});
+

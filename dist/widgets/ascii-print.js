@@ -2,7 +2,7 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { s as parseRamp, a as ASCII_SCENES, d as asciiFrame, e as asciiRows, z as sceneLuma, w as printHead, v as pixelLuma } from '../chunks/inspired-kit-21-ezAprugS.js';
-import { c as css } from '../chunks/inspired-kit-21-D298VFjy.js';
+import { c as css } from '../chunks/inspired-kit-21-BjGUF1jk.js';
 
 function defineAsciiPrint(tag = 'usa-ascii-print') {
     const ctor = defineElement(tag, (Base) => class AsciiPrint extends Base {

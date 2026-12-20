@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
-var scenes18 = require('../chunks/scenes-18-DxlD5roR.cjs');
+var scenes18 = require('../chunks/scenes-18-D075h4ME.cjs');
 
 function defineFrostCard(tag = 'usa-frost-card') {
     const ctor = base.defineElement(tag, (Base) => class FrostCard extends Base {

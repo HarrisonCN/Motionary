@@ -4,7 +4,7 @@ import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
 import { y as readProgress, B as sectionInView, u as percentText } from '../chunks/inspired-kit-21-ezAprugS.js';
-import { c as css } from '../chunks/inspired-kit-21-D298VFjy.js';
+import { c as css } from '../chunks/inspired-kit-21-BjGUF1jk.js';
 
 const scrollable = (el) => {
     if (typeof getComputedStyle !== 'function')

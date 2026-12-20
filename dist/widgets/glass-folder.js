@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { w as css, e as folderTone, F as FOLDER_PHOTOS, d as folderFan } from '../chunks/scenes-18-D4ZiHaAU.js';
+import { w as css, e as folderTone, F as FOLDER_PHOTOS, d as folderFan } from '../chunks/scenes-18-CCZZyNLV.js';
 
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="11" width="11" height="8" rx="2"/><path d="M9 11V8.6a3 3 0 0 1 6 0V11"/></svg>';
