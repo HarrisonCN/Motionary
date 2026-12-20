@@ -16,6 +16,7 @@ const q = new URLSearchParams(location.search);
 const id = q.get('id') || '';
 const mode = q.get('mode') || 'card';
 const attempt = Math.min(Number(q.get('try')) || 0, 2);
+const forceFull = q.get('load') === 'full'; // for comparing against the whole-library load
 const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
 const T = (k) => (GSTRINGS[lang] || GSTRINGS.en)[k] ?? GSTRINGS.en[k] ?? k;
 const stage = document.getElementById('thumb-stage');
@@ -24,6 +25,67 @@ const W = 340; // the gallery card stage the demos are designed for
 const H = 240;
 
 document.documentElement.classList.add(mode === 'card' ? 'is-card' : 'is-detail');
+
+/*
+ * 18.7.1: a card the page has scrolled past keeps its place but stops moving. The library page tells each frame
+ * whether it is on screen (`motionary:thumb-visible`); while it is not, every requestAnimationFrame callback is held
+ * (the shared scheduler and any loop of its own) and CSS / Web Animations are paused, and both pick up where they
+ * were once the card is back. Installed before any component loads, so every loop goes through it.
+ */
+const frames = (() => {
+  const native = window.requestAnimationFrame.bind(window);
+  const cancel = window.cancelAnimationFrame.bind(window);
+  const live = new Map();
+  const held = new Set();
+  let seq = 0;
+  let paused = false;
+  const run = (key, entry) => {
+    entry.handle = native((t) => {
+      live.delete(key);
+      entry.cb(t);
+    });
+  };
+  window.requestAnimationFrame = (cb) => {
+    const key = ++seq;
+    const entry = { cb, handle: 0 };
+    live.set(key, entry);
+    if (!paused) run(key, entry);
+    return key;
+  };
+  window.cancelAnimationFrame = (key) => {
+    const entry = live.get(key);
+    if (!entry) return;
+    live.delete(key);
+    if (entry.handle) cancel(entry.handle);
+  };
+  return {
+    get paused() { return paused; },
+    pause() {
+      if (paused) return;
+      paused = true;
+      for (const entry of live.values()) if (entry.handle) { cancel(entry.handle); entry.handle = 0; }
+      for (const a of document.getAnimations?.() || []) if (a.playState === 'running') { a.pause(); held.add(a); }
+      for (const v of document.querySelectorAll('video')) if (!v.paused) { v.pause(); held.add(v); }
+      document.documentElement.dataset.paused = '';
+    },
+    resume() {
+      if (!paused) return;
+      paused = false;
+      for (const [key, entry] of live) if (!entry.handle) run(key, entry);
+      for (const a of held) a.play?.();
+      held.clear();
+      delete document.documentElement.dataset.paused;
+    },
+  };
+})();
+let still = false; // reduced motion: once a card has settled it stays still
+if (parent !== window) {
+  addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source !== parent || e.data?.type !== 'motionary:thumb-visible') return;
+    if (e.data.visible && !still) frames.resume();
+    else frames.pause();
+  });
+}
 
 // 10.1: motionary/runtime + its modules (the prerequisites of runtime-powered components)
 async function loadRuntime(base, item) {
@@ -69,6 +131,29 @@ function scaleToFit() {
   fit.style.setProperty('--ts', String(Math.round(s * 1000) / 1000));
 }
 
+/** The component names a demo uses (`<mo-x>` and `<usa-x>` both give `x`). */
+const demoTags = (html) => [...new Set([...String(html).matchAll(/<((?:mo|usa)-[a-z0-9-]+)/g)].map((m) => m[1].replace(/^(?:mo|usa)-/, '')))];
+
+/** Custom elements in the stage that are still waiting for a definition. */
+const undefinedTags = () => [...stage.querySelectorAll('*')].filter((el) => /^(?:mo|usa)-/.test(el.localName) && !customElements.get(el.localName));
+
+/*
+ * 18.7.1: most demos need nothing but their own components, and each one ships as its own entry
+ * (`dist/widgets/<name>.js`, a few tens of kB with its shared chunks). The whole library is several megabytes of
+ * modules, parsed again in every live card, which is what made a page full of cards slow. So a demo with no wiring
+ * and no runtime prerequisites loads only its own entries; anything else, or any entry that is missing, takes the
+ * whole library as before.
+ */
+async function loadOwn(item) {
+  if (WIRES[item.id] || item.requires?.length) return null;
+  const names = demoTags(item.demo);
+  if (!names.length) return null;
+  const mods = await Promise.all(names.map((name) => import(`${LOCAL}widgets/${name}.js`)));
+  const lib = Object.assign({}, ...mods);
+  for (const [key, fn] of Object.entries(lib)) if (/^define[A-Z]/.test(key) && typeof fn === 'function') fn();
+  return lib;
+}
+
 async function boot() {
   const item = findComponent(id);
   if (!item) {
@@ -76,8 +161,20 @@ async function boot() {
     return;
   }
   document.title = `${item.title.en} — Motionary live preview`;
-  let lib;
+  let lib = null;
   try {
+    lib = forceFull ? null : await loadOwn(item);
+  } catch {
+    lib = null; // an entry that is not there (or did not load): the whole library below
+  }
+  if (lib) {
+    stage.innerHTML = item.demo;
+    await new Promise((r) => requestAnimationFrame(() => r()));
+    // a component that builds other components inside it needs their entries too: take the whole library then
+    if (undefinedTags().length) lib = null;
+  }
+  document.documentElement.dataset.load = lib ? 'own' : 'full';
+  if (!lib) try {
     lib = await loadLibrary(item);
   } catch (err) {
     // 18.7.1: a wall of live cards asks for many modules at once, and a busy network can drop one of them. A fresh
@@ -92,7 +189,7 @@ async function boot() {
     console.warn(err);
     return;
   }
-  stage.innerHTML = item.demo;
+  if (!stage.firstChild || stage.querySelector('.thumb-err')) stage.innerHTML = item.demo;
   stage.dataset.id = item.id;
   if (mode === 'card') stage.querySelectorAll('a[href], button, input, select, textarea, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
   try {
@@ -104,6 +201,8 @@ async function boot() {
   new ResizeObserver(scaleToFit).observe(stage);
   addEventListener('resize', scaleToFit);
   document.documentElement.classList.add('is-ready');
+  // reduced motion: a card shows its first moments, then holds still
+  if (mode === 'card' && matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { still = true; frames.pause(); }, 1500);
   parent !== window && parent.postMessage({ type: 'motionary:thumb-ready', id }, location.origin);
 }
 

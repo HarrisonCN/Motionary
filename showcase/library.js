@@ -149,6 +149,8 @@ function renderReplicas() {
  * Live thumbnails: an iframe per visible card, at most LOADING loading at once and LIVE alive at once (the oldest
  * off-screen one is dropped first), so a 500-card wall stays light.
  */
+// `?thumbs=full` makes every live card load the whole library, as before 18.7.1 (to compare the two)
+const FULL_THUMBS = new URLSearchParams(location.search).get('thumbs') === 'full';
 const thumbs = (() => {
   const LOADING = 4;
   const LIVE = 18;
@@ -157,13 +159,20 @@ const thumbs = (() => {
   let busy = 0;
   let gen = 0; // bumped on every re-render, so a frame from the old wall never releases a slot of the new one
   const visible = new Set();
+  // 18.7.1: a live card off screen keeps its frame but stops moving (thumb.js holds its frames and animations)
+  const tell = (stage) => {
+    const f = stage.querySelector('iframe');
+    try { f?.contentWindow?.postMessage({ type: 'motionary:thumb-visible', visible: visible.has(stage) }, location.origin); } catch { /* not loaded yet */ }
+  };
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) {
         visible.add(e.target);
         if (!e.target.querySelector('iframe') && !queue.includes(e.target)) queue.push(e.target);
+        else tell(e.target);
       } else {
         visible.delete(e.target);
+        tell(e.target);
         const i = queue.indexOf(e.target);
         if (i >= 0) queue.splice(i, 1);
       }
@@ -196,11 +205,11 @@ const thumbs = (() => {
     f.tabIndex = -1;
     f.setAttribute('aria-hidden', 'true');
     f.title = '';
-    f.src = `thumb.html?id=${encodeURIComponent(stage.dataset.id)}&mode=card&theme=${stage.dataset.tone}`;
+    f.src = `thumb.html?id=${encodeURIComponent(stage.dataset.id)}&mode=card&theme=${stage.dataset.tone}${FULL_THUMBS ? '&load=full' : ''}`;
     let released = false;
     const mine = gen;
     const release = () => { if (!released && mine === gen) { released = true; busy--; pump(); } };
-    f.addEventListener('load', () => ready(f, release), { once: true });
+    f.addEventListener('load', () => { ready(f, release); if (!visible.has(stage)) tell(stage); }, { once: true });
     setTimeout(release, 8000); // a slow frame never blocks the queue
     stage.append(f);
     alive.push(stage);
