@@ -298,4 +298,4 @@ function defineSpringGrid(tag = 'usa-spring-grid') {
 }
 
 export { defineSpringGrid };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/spring-grid.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/spring-grid.js.map

@@ -5,4 +5,4 @@ var widgets_fluffMascot = require('../chunks/fluff-mascot-C_jgfXmM.cjs');
 
 
 exports.defineFluffMascot = widgets_fluffMascot.defineFluffMascot;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/fluff-mascot.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/fluff-mascot.cjs.map

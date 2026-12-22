@@ -162,4 +162,4 @@ function definePeelButton(tag = 'usa-peel-button') {
 }
 
 export { definePeelButton };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/peel-button.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/peel-button.js.map

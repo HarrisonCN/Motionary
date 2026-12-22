@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, s as sunView } from '../chunks/activity-DXRyQQ0l.js';
+import { c as css, a as activityClass, s as sunView } from '../chunks/activity-CaH07vPX.js';
 
 function defineSunTimeline(tag = 'usa-sun-timeline') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineSunTimeline(tag = 'usa-sun-timeline') {
 }
 
 export { defineSunTimeline };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/sun-timeline.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/sun-timeline.js.map

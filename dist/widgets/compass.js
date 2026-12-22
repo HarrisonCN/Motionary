@@ -1,7 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, D as normDeg, e as el, s as svgOf, l as liveNote, k as fieldFollow, E as pointOf, P as POINT_WORDS, F as headingText, b as fieldPress, m as fieldGlow, n as fieldDrag, p as ariaSlider, t as angleAt } from '../chunks/field-kit-18-BiZSrjx1.js';
+import { C as normDeg, e as el, s as svgOf, l as liveNote, j as fieldFollow, D as pointOf, P as POINT_WORDS, E as headingText, a as fieldPress, k as fieldGlow, m as fieldDrag, o as ariaSlider, r as angleAt } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineCompass(tag = 'usa-compass') {
     const ctor = defineElement(tag, (Base) => class Compass extends Base {
@@ -119,4 +120,4 @@ function defineCompass(tag = 'usa-compass') {
 }
 
 export { defineCompass };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/compass.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/compass.js.map

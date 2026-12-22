@@ -15,4 +15,4 @@ function registerSpookyFloat() {
 exports.effect = effect;
 exports.register = registerSpookyFloat;
 exports.registerSpookyFloat = registerSpookyFloat;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/effects/spooky-float.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/spooky-float.cjs.map

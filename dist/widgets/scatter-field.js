@@ -1,2 +1,2 @@
 export { d as defineScatterField } from '../chunks/scatter-field-DjtgUe38.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/scatter-field.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/scatter-field.js.map

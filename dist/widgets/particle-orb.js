@@ -191,4 +191,4 @@ function defineParticleOrb(tag = 'usa-particle-orb') {
 }
 
 export { defineParticleOrb };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/particle-orb.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/particle-orb.js.map

@@ -5,4 +5,4 @@ var widgets_voiceButton = require('../chunks/voice-button-DjzT1exA.cjs');
 
 
 exports.defineVoiceButton = widgets_voiceButton.defineVoiceButton;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/voice-button.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/voice-button.cjs.map

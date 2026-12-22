@@ -1,2 +1,2 @@
 export { d as defineSquishIndicator } from '../chunks/squish-indicator-CKYsxErp.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/squish-indicator.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/squish-indicator.js.map

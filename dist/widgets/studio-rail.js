@@ -208,4 +208,4 @@ function defineStudioRail(tag = 'usa-studio-rail') {
 }
 
 export { defineStudioRail };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/studio-rail.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/studio-rail.js.map

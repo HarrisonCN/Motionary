@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var loaders = require('../chunks/loaders-DV1Dd4Am.cjs');
+var loaders = require('../chunks/loaders-a1aIdJ_1.cjs');
 
 function defineBreathOrb(tag = 'usa-breath-orb') {
     const ctor = base.defineElement(tag, Base => class BreathOrb extends Base {
@@ -20,4 +20,4 @@ function defineBreathOrb(tag = 'usa-breath-orb') {
 }
 
 exports.defineBreathOrb = defineBreathOrb;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/breath-orb.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/breath-orb.cjs.map

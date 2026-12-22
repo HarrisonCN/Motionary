@@ -11,4 +11,4 @@ function registerMarbling() {
 }
 
 export { effect, registerMarbling as register, registerMarbling };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/effects/marbling.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/marbling.js.map

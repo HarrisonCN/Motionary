@@ -15,4 +15,4 @@ function registerPullStretch() {
 exports.effect = effect;
 exports.register = registerPullStretch;
 exports.registerPullStretch = registerPullStretch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/effects/pull-stretch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/pull-stretch.cjs.map

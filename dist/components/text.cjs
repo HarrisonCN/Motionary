@@ -722,4 +722,4 @@ exports.defineTypewriter = defineTypewriter;
 exports.defineWaveText = defineWaveText;
 exports.easeOutExpo = easeOutExpo;
 exports.scrambleFrame = scrambleFrame;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/components/text.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/components/text.cjs.map

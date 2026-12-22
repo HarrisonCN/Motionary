@@ -15,4 +15,4 @@ function registerDirectionalHover() {
 exports.effect = effect;
 exports.register = registerDirectionalHover;
 exports.registerDirectionalHover = registerDirectionalHover;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/effects/directional-hover.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/directional-hover.cjs.map
