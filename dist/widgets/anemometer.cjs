@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var fieldKit18$1 = require('../chunks/field-kit-18-CsY_0MPg.cjs');
+var fieldKit18$1 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
 var fieldKit18 = require('../chunks/field-kit-18-CkaqYhqF.cjs');
 
 function defineAnemometer(tag = 'usa-anemometer') {
@@ -137,4 +137,4 @@ function defineAnemometer(tag = 'usa-anemometer') {
 }
 
 exports.defineAnemometer = defineAnemometer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/anemometer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/anemometer.cjs.map

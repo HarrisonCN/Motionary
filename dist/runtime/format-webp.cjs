@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-c97aEnHB.cjs');
-var animImage = require('../chunks/anim-image-Cj9NpFRJ.cjs');
+var registry = require('../chunks/registry-CGM2T4Ly.cjs');
+var animImage = require('../chunks/anim-image-DGCbFFso.cjs');
 
 /**
  * `motionary/runtime/format-webp` (10.4) — animated WebP loader written for
@@ -117,4 +117,4 @@ exports.loadWebp = loadWebp;
 exports.parseWebp = parseWebp;
 exports.riffChunks = riffChunks;
 exports.webpFrameFiles = webpFrameFiles;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/runtime/format-webp.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/runtime/format-webp.cjs.map

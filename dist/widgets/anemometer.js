@@ -1,7 +1,7 @@
 import { f as defineElement, b as caf, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { f as fclamp, e as el, s as svgOf, l as liveNote, c as cupRpm, a as fieldPress, b as beaufort, B as BEAUFORT_NAMES, d as spinToward, g as gustAt } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, c as cupRpm, a as fieldPress, b as beaufort, B as BEAUFORT_NAMES, d as spinToward, g as gustAt } from '../chunks/field-kit-18-sMzxn4kt.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineAnemometer(tag = 'usa-anemometer') {
@@ -135,4 +135,4 @@ function defineAnemometer(tag = 'usa-anemometer') {
 }
 
 export { defineAnemometer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/anemometer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/anemometer.js.map

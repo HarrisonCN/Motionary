@@ -400,14 +400,14 @@ el.animate(intent.keyframes, intent.options);
 | `motionary/core`（`createMotion`） | 2.53 KB | 10.00 KB |
 | `import ScrollAnimate from 'motionary'`（デフォルトインスタンス） | 5.49 KB | 6.00 KB |
 | `motionary` のすべて | 9.41 KB | 9.75 KB |
-| `dist/index.umd.js`（CDN） | 9.52 KB | 9.75 KB |
+| `dist/index.umd.js`（CDN） | 9.55 KB | 9.75 KB |
 | `parallax()` のみ | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended`（181 プリセット） | 4.69 KB | 5.25 KB |
 | `motionary/runtime`（ランタイムのコア） | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
-| `motionary/components/lite`（全要素、CSS はオンデマンド） | 82.59 KB | 79.00 KB |
-| `motionary/components`（全要素 ＋ CSS） | 100.10 KB | 93.75 KB |
-| `dist/components.umd.js`（CDN、すべて） | 123.90 KB | 115.75 KB |
+| `motionary/components/lite`（全要素、CSS はオンデマンド） | 82.66 KB | 79.00 KB |
+| `motionary/components`（全要素 ＋ CSS） | 100.17 KB | 93.75 KB |
+| `dist/components.umd.js`（CDN、すべて） | 124.02 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - 既定ではスクロールリスナーを使わず（IntersectionObserver を使用）、アニメーションはコンポジタ上で動くプロパティ（`transform`、`opacity`、`filter`、`clip-path`）だけを使います。

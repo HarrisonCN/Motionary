@@ -11,4 +11,4 @@ function registerUndoRewind() {
 }
 
 export { effect, registerUndoRewind as register, registerUndoRewind };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/undo-rewind.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/undo-rewind.js.map

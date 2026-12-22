@@ -51,4 +51,4 @@ function defineMeteors(tag = 'usa-meteors') {
 }
 
 export { defineMeteors as d, meteorAt as m };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/chunks/meteors-CqetNuH6.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/meteors-CqetNuH6.js.map

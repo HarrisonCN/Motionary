@@ -204,4 +204,4 @@ function defineTearPad(tag = 'usa-tear-pad') {
 }
 
 exports.defineTearPad = defineTearPad;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/tear-pad.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/tear-pad.cjs.map

@@ -556,4 +556,4 @@ function structuredCloneSafe(g) {
 }
 
 export { defineNodeCanvas };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/node-canvas.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/node-canvas.js.map

@@ -135,4 +135,4 @@ function defineSpringLike(tag = 'usa-spring-like') {
 }
 
 exports.defineSpringLike = defineSpringLike;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/spring-like.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/spring-like.cjs.map

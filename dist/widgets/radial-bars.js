@@ -85,4 +85,4 @@ function defineRadialBars(tag = 'usa-radial-bars') {
 }
 
 export { defineRadialBars };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/radial-bars.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/radial-bars.js.map

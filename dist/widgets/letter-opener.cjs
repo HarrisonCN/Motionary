@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var postKit18$1 = require('../chunks/post-kit-18-BPo9RfZU.cjs');
 var postKit18 = require('../chunks/post-kit-18-Ck0PEk4D.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-CsY_0MPg.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
 
 function defineLetterOpener(tag = 'usa-letter-opener') {
     const ctor = base.defineElement(tag, (Base) => class LetterOpener extends Base {
@@ -128,4 +128,4 @@ function defineLetterOpener(tag = 'usa-letter-opener') {
 }
 
 exports.defineLetterOpener = defineLetterOpener;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/letter-opener.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/letter-opener.cjs.map

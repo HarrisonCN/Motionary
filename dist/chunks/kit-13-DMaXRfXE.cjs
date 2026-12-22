@@ -310,4 +310,4 @@ exports.tourPlace = tourPlace;
 exports.waffleCells = waffleCells;
 exports.wheelIndex = wheelIndex;
 exports.wheelTilt = wheelTilt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/chunks/kit-13-DMaXRfXE.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/kit-13-DMaXRfXE.cjs.map

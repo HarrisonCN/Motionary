@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, U as sunShadow, o as ariaSlider, T as clockText, r as angleAt } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, U as sunShadow, o as ariaSlider, T as clockText, r as angleAt } from '../chunks/field-kit-18-sMzxn4kt.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 const MIN = 360, MAX = 1080;
@@ -116,4 +116,4 @@ function defineSundial(tag = 'usa-sundial') {
 }
 
 export { defineSundial };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/sundial.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/sundial.js.map

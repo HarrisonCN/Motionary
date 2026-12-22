@@ -117,4 +117,4 @@ function defineCutReveal(tag = 'usa-cut-reveal') {
 
 exports.defineCutReveal = defineCutReveal;
 exports.stripClips = stripClips;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/chunks/cut-reveal-mt1Z25bE.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/cut-reveal-mt1Z25bE.cjs.map

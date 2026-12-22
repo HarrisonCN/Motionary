@@ -306,4 +306,4 @@ exports.sclamp = sclamp;
 exports.seriesAt = seriesAt;
 exports.seriesPath = seriesPath;
 exports.stageAfter = stageAfter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/chunks/scenes-18-D075h4ME.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/scenes-18-D075h4ME.cjs.map

@@ -1,4 +1,4 @@
-# Motionary 18.8.0 — full component reference
+# Motionary 18.9.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -1567,6 +1567,19 @@ Real checkboxes with a progress ring; the ring pops and the heading changes when
 <mo-checklist label="Get started"><span>Create a project</span><span>Invite a teammate</span><span>Publish</span></mo-checklist>
 ```
 
+### <mo-chem-thermometer> (legacy <usa-chem-thermometer>) — Developer thermometer
+
+A darkroom thermometer that works out the developing time: set the developer's temperature by dragging or with the arrow keys and the column settles on a spring; it gives the time from the time at 20 °C, about 8 % shorter a degree warmer, and warns outside 18 to 24 °C.
+
+- Import: `import { defineChemThermometer } from 'motionary/components/widgets'; defineChemThermometer();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `time`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-chem-thermometer value="21" time="540"></mo-chem-thermometer>
+```
+
 ### <mo-chess-clock> (legacy <usa-chess-clock>) — Chess clock
 
 A two-sided game clock. Press your plunger when your move is done: your time stops, gains the increment, and the other side starts. A side that runs out shows its flag. Under ten seconds it shows tenths; it keeps time off screen too.
@@ -2667,6 +2680,33 @@ An illustration that draws itself, then the heading, text and actions rise in tu
 <mo-empty-state icon="inbox" heading="No messages" description="New mail will show up here."><button type="button">Refresh</button></mo-empty-state>
 ```
 
+### <mo-enlarger-timer> (legacy <usa-enlarger-timer>) — Enlarger timer
+
+An enlarger timer that counts in f-stops: the arrow keys set the time a third of a stop at a time from a base (Page Up and Down a whole stop), Expose counts down to zero with the lamp on, Stop cuts it short. Its display breathes in light with the page.
+
+- Import: `import { defineEnlargerTimer } from 'motionary/components/widgets'; defineEnlargerTimer();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:done`, `usa:start`, `usa:cancel`
+- Methods: `expose()`, `stop()`
+
+```html
+<mo-enlarger-timer value="12"></mo-enlarger-timer>
+```
+
+### <mo-enlarging-easel> (legacy <usa-enlarging-easel>) — Enlarging easel
+
+An enlarging easel: two blades set the width and height of the picture on the paper, each a slider, and the corner drags both. The picture stays centred and it gives the border each side; a blade never leaves less than the smallest border.
+
+- Import: `import { defineEnlargingEasel } from 'motionary/components/widgets'; defineEnlargingEasel();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `paper`, `width`, `height`, `min-border`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-enlarging-easel paper="8x10"></mo-enlarging-easel>
+```
+
 ### <mo-equalizer> (legacy <usa-equalizer>) — Graphic equalizer
 
 7.1: one vertical slider per band with springy caps and a smooth response curve drawn through them; presets glide every band to its gain.
@@ -2783,6 +2823,20 @@ Expandable folders with native file links and left/right keyboard navigation.
 
 ```html
 <usa-file-tree><details open><summary>Portfolio</summary><details><summary>Portraits</summary><a href="#contact">Contact sheet</a></details></details></usa-file-tree>
+```
+
+### <mo-film-advance> (legacy <usa-film-advance>) — Film advance
+
+A camera's film advance lever and frame counter: each press swings the lever out and back on a spring and winds on one frame, S before the first and E at the end of the roll, when the lever stops. Rewind starts again.
+
+- Import: `import { defineFilmAdvance } from 'motionary/components/widgets'; defineFilmAdvance();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `frames`, `label`, `disabled`, `haptics`
+- Events: `usa:end`, `usa:advance`, `usa:rewind`
+- Methods: `advance()`, `rewind()`
+
+```html
+<mo-film-advance value="8" frames="36"></mo-film-advance>
 ```
 
 ### <mo-filter-chips> (legacy <usa-filter-chips>) — Filter chips
@@ -4424,6 +4478,19 @@ Tabs whose panels turn like book pages: a later tab folds the current page away 
 <mo-leaf-tabs label="Chapters"><div data-tab="One"><p>The first page.</p></div><div data-tab="Two"><p>Turned like a leaf.</p></div><div data-tab="Three"><p>And back again.</p></div></mo-leaf-tabs>
 ```
 
+### <mo-lens-aperture> (legacy <usa-lens-aperture>) — Lens aperture
+
+The aperture ring of an enlarging lens, a whole stop at a time: the iris opens or closes and the ring turns to the mark on a spring, then both stand still. Give it a time at one stop and it keeps the exposure, halving or doubling the time each stop.
+
+- Import: `import { defineLensAperture } from 'motionary/components/widgets'; defineLensAperture();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `time`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-lens-aperture value="8" time="12"></mo-lens-aperture>
+```
+
 ### <mo-lens-stack> (legacy <usa-lens-stack>) — Lens assembly
 
 Separate seven coaxial lens sections with a horizontal drag.
@@ -5500,6 +5567,20 @@ Hides while you scroll down, slides back on the first scroll up; shrink makes it
 </usa-navbar>
 ```
 
+### <mo-negative-carrier> (legacy <usa-negative-carrier>) — Negative carrier
+
+The frame that holds a negative in the enlarger: turn it a quarter left or right and flip it over to get the picture the right way round; it turns the shortest way on a spring and stands still. R, L and F on the keyboard.
+
+- Import: `import { defineNegativeCarrier } from 'motionary/components/widgets'; defineNegativeCarrier();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `rotate`, `flip`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+- Methods: `turn()`, `flipOver()`
+
+```html
+<mo-negative-carrier rotate="90"></mo-negative-carrier>
+```
+
 ### <mo-newton-cradle> (legacy <usa-newton-cradle>) — Newton's cradle
 
 A row of steel balls on strings. Click it and the end ball swings in, the far one flies out and the swing passes back and forth, dying down with each knock. Drag an end ball out and let go to choose how hard.
@@ -5767,6 +5848,34 @@ A send button whose paper plane takes off: it dips back, climbs away up and to t
 
 ```html
 <mo-paper-plane label="发送" sending-label="发送中…" sent-label="已发送"></mo-paper-plane>
+```
+
+### <mo-paper-safe> (legacy <usa-paper-safe>) — Paper safe
+
+The light-tight box photographic paper is kept in: the drawer is a disclosure button that slides out on a spring, and sheets only come out while it is open, until the box is empty.
+
+- Import: `import { definePaperSafe } from 'motionary/components/widgets'; definePaperSafe();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `open`, `label`, `disabled`, `haptics`
+- Events: `usa:open`, `usa:close`, `usa:take`, `usa:empty`
+- Methods: `toggle()`, `take()`
+
+```html
+<mo-paper-safe value="25"></mo-paper-safe>
+```
+
+### <mo-paper-trimmer> (legacy <usa-paper-trimmer>) — Paper trimmer
+
+A paper trimmer for cutting test strips: set the guide on the ruler to the strip width, Cut brings the arm down on a spring and back up and the sheet gets shorter. It will not cut a strip under 10 mm or wider than what is left.
+
+- Import: `import { definePaperTrimmer } from 'motionary/components/widgets'; definePaperTrimmer();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `length`, `value`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:cut`, `usa:reset`
+- Methods: `cut()`, `reset()`
+
+```html
+<mo-paper-trimmer length="254" value="40"></mo-paper-trimmer>
 ```
 
 ### <mo-parallax-layers> (legacy <usa-parallax-layers>) — Parallax layers
@@ -6373,6 +6482,20 @@ Monthly / yearly switch with a sliding thumb; prices roll to the new figure and 
 <usa-prize-wheel segments="10% off,Free ship,Try again,🎁 Gift,5% off,Jackpot"></usa-prize-wheel>
 ```
 
+### <mo-process-trays> (legacy <usa-process-trays>) — Processing trays
+
+A line of processing trays, developer, stop and fixer: the print waits out each tray's time before it can move on, and the picture comes up in the developer, quick at first and then slower. The clock runs ten times real time; bring your own baths and times.
+
+- Import: `import { defineProcessTrays } from 'motionary/components/widgets'; defineProcessTrays();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `trays`, `speed`, `label`, `disabled`, `haptics`
+- Events: `usa:ready`, `usa:finish`, `usa:move`, `usa:reset`
+- Methods: `move()`, `reset()`
+
+```html
+<mo-process-trays trays="显影:60, 停显:15, 定影:120"></mo-process-trays>
+```
+
 ### <mo-product-gallery> (legacy <usa-product-gallery>) — Product gallery
 
 7.3: product photos with a thumbnail strip — the stage cross-slides in the direction of travel, the selection ring glides between thumbnails, hover zooms under the pointer, swipe and ←/→ work.
@@ -6943,6 +7066,20 @@ Click the paper and a rubber stamp drops down, squashes, and lifts away leaving 
 
 ```html
 <mo-rubber-stamp text="已阅" shape="round"></mo-rubber-stamp>
+```
+
+### <mo-safelight> (legacy <usa-safelight>) — Safelight
+
+A darkroom safelight: a switch and a choice of amber or red filter; it says whether the filter is safe with the paper or film you are handling, from a simple guide. While it is on, the lamp breathes in light with the page.
+
+- Import: `import { defineSafelight } from 'motionary/components/widgets'; defineSafelight();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `on`, `filter`, `paper`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+- Methods: `toggle()`
+
+```html
+<mo-safelight on paper="vc"></mo-safelight>
 ```
 
 ### <mo-sand-player> (legacy <usa-sand-player>) — Sand Player
@@ -8256,6 +8393,19 @@ A bead rolls along a line of steps with back and next buttons.
 <mo-step-track steps="4" value="2"></mo-step-track>
 ```
 
+### <mo-step-wedge> (legacy <usa-step-wedge>) — Step wedge
+
+A step wedge on a light box with a densitometer probe: move the probe along the steps by dragging or with the arrow keys and it reads each step's density and the share of light it lets through. The light box breathes in light with the page.
+
+- Import: `import { defineStepWedge } from 'motionary/components/widgets'; defineStepWedge();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `steps`, `increment`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-step-wedge value="4"></mo-step-wedge>
+```
+
 ### <mo-stepper> (legacy <usa-stepper>) — Stepper / wizard
 
 6.7: the rail fills toward the current step, finished steps pop a drawn check mark and the current step pulses. Horizontal or vertical; next() / prev() / value.
@@ -8692,6 +8842,19 @@ A tear-off pad: pull the top sheet down or sideways and it rips off its binding 
   <p data-cmd>npm i motionary</p>
   <p>added 1 package in 2s</p>
 </usa-terminal>
+```
+
+### <mo-test-strip> (legacy <usa-test-strip>) — Test strip
+
+A test strip: bands of one strip given longer and longer exposures, half a stop apart or by the same step each time, each printed darker by the light it got. Pick the band that looks best (it is a radio group) and it gives you the time.
+
+- Import: `import { defineTestStrip } from 'motionary/components/widgets'; defineTestStrip();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `base`, `count`, `mode`, `value`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-test-strip base="2" count="6"></mo-test-strip>
 ```
 
 ### <mo-text-loupe> (legacy <usa-text-loupe>) — Text loupe

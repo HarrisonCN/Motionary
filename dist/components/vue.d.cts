@@ -2139,6 +2139,13 @@ interface LegacyAttributes {
         'done-label'?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-chem-thermometer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        time?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-chess-clock': {
         disabled?: string | boolean | number;
         haptics?: string | boolean | number;
@@ -2684,6 +2691,21 @@ interface LegacyAttributes {
         'heading-level'?: string | boolean | number;
         icon?: string | boolean | number;
     };
+    'usa-enlarger-timer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-enlarging-easel': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        height?: string | boolean | number;
+        label?: string | boolean | number;
+        'min-border'?: string | boolean | number;
+        paper?: string | boolean | number;
+        width?: string | boolean | number;
+    };
     'usa-equalizer': {
         bands?: string | boolean | number;
         label?: string | boolean | number;
@@ -2723,6 +2745,13 @@ interface LegacyAttributes {
         simulate?: string | boolean | number;
     };
     'usa-file-tree': {};
+    'usa-film-advance': {
+        disabled?: string | boolean | number;
+        frames?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-filter-chips': {
         'all-label'?: string | boolean | number;
         label?: string | boolean | number;
@@ -3669,6 +3698,13 @@ interface LegacyAttributes {
         index?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-lens-aperture': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        time?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-lens-stack': {
         label?: string | boolean | number;
         value?: string | boolean | number;
@@ -4166,6 +4202,13 @@ interface LegacyAttributes {
         target?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-negative-carrier': {
+        disabled?: string | boolean | number;
+        flip?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        rotate?: string | boolean | number;
+    };
     'usa-newton-cradle': {
         amp?: string | boolean | number;
         count?: string | boolean | number;
@@ -4307,6 +4350,20 @@ interface LegacyAttributes {
         reset?: string | boolean | number;
         'sending-label'?: string | boolean | number;
         'sent-label'?: string | boolean | number;
+    };
+    'usa-paper-safe': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        open?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-paper-trimmer': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        length?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-parallax-layers': {
         engine?: string | boolean | number;
@@ -4595,6 +4652,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         segments?: string | boolean | number;
         turns?: string | boolean | number;
+    };
+    'usa-process-trays': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        speed?: string | boolean | number;
+        trays?: string | boolean | number;
     };
     'usa-product-gallery': {
         index?: string | boolean | number;
@@ -4887,6 +4951,14 @@ interface LegacyAttributes {
         max?: string | boolean | number;
         shape?: string | boolean | number;
         text?: string | boolean | number;
+    };
+    'usa-safelight': {
+        disabled?: string | boolean | number;
+        filter?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        on?: string | boolean | number;
+        paper?: string | boolean | number;
     };
     'usa-sand-player': {
         artist?: string | boolean | number;
@@ -5583,6 +5655,14 @@ interface LegacyAttributes {
         steps?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-step-wedge': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        increment?: string | boolean | number;
+        label?: string | boolean | number;
+        steps?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-stepper': {
         clickable?: string | boolean | number;
         label?: string | boolean | number;
@@ -5790,6 +5870,15 @@ interface LegacyAttributes {
         speed?: string | boolean | number;
         theme?: string | boolean | number;
         title?: string | boolean | number;
+    };
+    'usa-test-strip': {
+        base?: string | boolean | number;
+        count?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        mode?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-text-loupe': {
         disabled?: string | boolean | number;
@@ -6461,6 +6550,9 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:complete': CustomEvent<any>;
     };
+    'usa-chem-thermometer': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-chess-clock': {
         'usa:flag': CustomEvent<any>;
         'usa:pause': CustomEvent<any>;
@@ -6712,6 +6804,15 @@ interface LegacyEvents {
         'usa:pick': CustomEvent<any>;
     };
     'usa-empty-state': {};
+    'usa-enlarger-timer': {
+        'usa:cancel': CustomEvent<any>;
+        'usa:change': CustomEvent<any>;
+        'usa:done': CustomEvent<any>;
+        'usa:start': CustomEvent<any>;
+    };
+    'usa-enlarging-easel': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-equalizer': {
         'usa:change': CustomEvent<any>;
     };
@@ -6735,6 +6836,11 @@ interface LegacyEvents {
         'usa:files': CustomEvent<any>;
     };
     'usa-file-tree': {};
+    'usa-film-advance': {
+        'usa:advance': CustomEvent<any>;
+        'usa:end': CustomEvent<any>;
+        'usa:rewind': CustomEvent<any>;
+    };
     'usa-filter-chips': {
         'usa:change': CustomEvent<any>;
     };
@@ -7100,6 +7206,9 @@ interface LegacyEvents {
     'usa-leaf-tabs': {
         'usa:change': CustomEvent<any>;
     };
+    'usa-lens-aperture': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-lens-stack': {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
@@ -7328,6 +7437,9 @@ interface LegacyEvents {
         'usa:hide': CustomEvent<any>;
         'usa:show': CustomEvent<any>;
     };
+    'usa-negative-carrier': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-newton-cradle': {
         'usa:settle': CustomEvent<any>;
         'usa:swing': CustomEvent<any>;
@@ -7388,6 +7500,17 @@ interface LegacyEvents {
     'usa-paper-plane': {
         'usa:send': CustomEvent<any>;
         'usa:sent': CustomEvent<any>;
+    };
+    'usa-paper-safe': {
+        'usa:close': CustomEvent<any>;
+        'usa:empty': CustomEvent<any>;
+        'usa:open': CustomEvent<any>;
+        'usa:take': CustomEvent<any>;
+    };
+    'usa-paper-trimmer': {
+        'usa:change': CustomEvent<any>;
+        'usa:cut': CustomEvent<any>;
+        'usa:reset': CustomEvent<any>;
     };
     'usa-parallax-layers': {
         'usa:progress': CustomEvent<any>;
@@ -7523,6 +7646,12 @@ interface LegacyEvents {
     'usa-prize-wheel': {
         'usa:result': CustomEvent<any>;
     };
+    'usa-process-trays': {
+        'usa:finish': CustomEvent<any>;
+        'usa:move': CustomEvent<any>;
+        'usa:ready': CustomEvent<any>;
+        'usa:reset': CustomEvent<any>;
+    };
     'usa-product-gallery': {
         'usa:change': CustomEvent<any>;
     };
@@ -7656,6 +7785,9 @@ interface LegacyEvents {
     };
     'usa-rubber-stamp': {
         'usa:stamp': CustomEvent<any>;
+    };
+    'usa-safelight': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-sand-player': {
         'usa:ended': CustomEvent<any>;
@@ -7944,6 +8076,9 @@ interface LegacyEvents {
     'usa-step-track': {
         'usa:change': CustomEvent<any>;
     };
+    'usa-step-wedge': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-stepper': {
         'usa:change': CustomEvent<any>;
     };
@@ -8048,6 +8183,9 @@ interface LegacyEvents {
     };
     'usa-terminal': {
         'usa:done': CustomEvent<any>;
+    };
+    'usa-test-strip': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-text-loupe': {
         'usa:action': CustomEvent<any>;
