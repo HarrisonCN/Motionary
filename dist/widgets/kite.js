@@ -1,7 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, f as fclamp, e as el, s as svgOf, l as liveNote, k as fieldFollow, b as fieldPress, I as fieldHold, J as kiteHeight, K as reelStep } from '../chunks/field-kit-18-BiZSrjx1.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, H as fieldHold, I as kiteHeight, J as reelStep } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineKite(tag = 'usa-kite') {
     const ctor = defineElement(tag, (Base) => class Kite extends Base {
@@ -119,4 +120,4 @@ function defineKite(tag = 'usa-kite') {
 }
 
 export { defineKite };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/kite.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/kite.js.map

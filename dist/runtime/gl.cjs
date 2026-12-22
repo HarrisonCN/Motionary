@@ -1,6 +1,6 @@
 'use strict';
 
-var registry = require('../chunks/registry-QNs0kqVG.cjs');
+var registry = require('../chunks/registry-c97aEnHB.cjs');
 
 /**
  * `motionary/runtime/gl` (10.5) — a small WebGL2 scene renderer written for
@@ -774,4 +774,4 @@ exports.standardMaterial = standardMaterial;
 exports.texture = texture;
 exports.torus = torus;
 exports.unlitMaterial = unlitMaterial;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/runtime/gl.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/runtime/gl.cjs.map

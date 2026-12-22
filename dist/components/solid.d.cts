@@ -2891,6 +2891,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         random?: string | boolean | number;
     };
+    'usa-franking-meter': {
+        currency?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-frost-card': {
         at?: string | boolean | number;
         feels?: string | boolean | number;
@@ -3685,6 +3692,12 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-letter-opener': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-letter-swap': {
         direction?: string | boolean | number;
         stagger?: string | boolean | number;
@@ -3857,6 +3870,20 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         paused?: string | boolean | number;
         strength?: string | boolean | number;
+    };
+    'usa-mail-bag': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
+        weight?: string | boolean | number;
+    };
+    'usa-mail-slot': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-marquee': {
         direction?: string | boolean | number;
@@ -4308,6 +4335,13 @@ interface LegacyAttributes {
         range?: string | boolean | number;
         strength?: string | boolean | number;
     };
+    'usa-parcel-twine': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        tied?: string | boolean | number;
+        wraps?: string | boolean | number;
+    };
     'usa-particle-button': {
         'active-icon'?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -4443,6 +4477,12 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         sound?: string | boolean | number;
     };
+    'usa-pigeonholes': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        letters?: string | boolean | number;
+    };
     'usa-pinch-stage': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -4506,6 +4546,20 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         query?: string | boolean | number;
     };
+    'usa-pneumatic-tube': {
+        at?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        stations?: string | boolean | number;
+    };
+    'usa-po-box': {
+        code?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-polaroid-print': {
         caption?: string | boolean | number;
         develop?: string | boolean | number;
@@ -4517,6 +4571,22 @@ interface LegacyAttributes {
         placement?: string | boolean | number;
     };
     'usa-post-fx': {};
+    'usa-postage-scale': {
+        currency?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        rates?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-postmark': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        town?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-presence': {
         name?: string | boolean | number;
         speaking?: string | boolean | number;
@@ -5490,6 +5560,14 @@ interface LegacyAttributes {
         repeat?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-stamp-sheet': {
+        cols?: string | boolean | number;
+        disabled?: string | boolean | number;
+        face?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        rows?: string | boolean | number;
+    };
     'usa-star-finder': {
         day?: string | boolean | number;
         disabled?: string | boolean | number;
@@ -6109,6 +6187,13 @@ interface LegacyAttributes {
         speed?: string | boolean | number;
         stagger?: string | boolean | number;
         text?: string | boolean | number;
+    };
+    'usa-wax-seal': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        hold?: string | boolean | number;
+        label?: string | boolean | number;
+        sealed?: string | boolean | number;
     };
     'usa-weather-card': {
         condition?: string | boolean | number;

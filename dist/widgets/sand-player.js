@@ -269,4 +269,4 @@ function defineSandPlayer(tag = 'usa-sand-player') {
 }
 
 export { defineSandPlayer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/sand-player.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/sand-player.js.map

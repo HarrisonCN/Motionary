@@ -3642,6 +3642,117 @@
       "usa:select": [
         "{id}"
       ]
+    },
+    "usa-franking-meter": {
+      "usa:change": [
+        "{cents, value}"
+      ],
+      "usa:print": [
+        "{cents, count, value}"
+      ]
+    },
+    "usa-letter-opener": {
+      "usa:input": [
+        "{value}"
+      ],
+      "usa:open": [
+        "{}"
+      ],
+      "usa:reset": [
+        "{}"
+      ]
+    },
+    "usa-mail-bag": {
+      "usa:change": [
+        "{kg, value}"
+      ],
+      "usa:empty": [
+        "{was}"
+      ],
+      "usa:full": [
+        "{}"
+      ]
+    },
+    "usa-mail-slot": {
+      "usa:post": [
+        "{value}"
+      ]
+    },
+    "usa-parcel-twine": {
+      "usa:tie": [
+        "{}"
+      ],
+      "usa:untie": [
+        "{}"
+      ],
+      "usa:wrap": [
+        "{wraps}"
+      ]
+    },
+    "usa-pigeonholes": {
+      "usa:done": [
+        "{sorted}"
+      ],
+      "usa:sort": [
+        "{code, correct, hole}"
+      ]
+    },
+    "usa-pneumatic-tube": {
+      "usa:arrive": [
+        "{at, station}"
+      ],
+      "usa:send": [
+        "{from, to}"
+      ]
+    },
+    "usa-po-box": {
+      "usa:fail": [
+        "{got}"
+      ],
+      "usa:input": [
+        "{value}"
+      ],
+      "usa:open": [
+        "{}"
+      ]
+    },
+    "usa-postage-scale": {
+      "usa:change": [
+        "object: detail"
+      ],
+      "usa:input": [
+        "object: detail"
+      ]
+    },
+    "usa-postmark": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:stamp": [
+        "{count, text, value}"
+      ]
+    },
+    "usa-stamp-sheet": {
+      "usa:empty": [
+        "{}"
+      ],
+      "usa:refill": [
+        "{}"
+      ],
+      "usa:tear": [
+        "{left}"
+      ]
+    },
+    "usa-wax-seal": {
+      "usa:break": [
+        "{}"
+      ],
+      "usa:input": [
+        "{progress}"
+      ],
+      "usa:seal": [
+        "{}"
+      ]
     }
   }
 }

@@ -239,4 +239,4 @@ function definePianoKeys(tag = 'usa-piano-keys') {
 }
 
 exports.definePianoKeys = definePianoKeys;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/piano-keys.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/piano-keys.cjs.map

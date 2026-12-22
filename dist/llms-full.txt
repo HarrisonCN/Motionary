@@ -1,4 +1,4 @@
-# Motionary 18.6.0 — full component reference
+# Motionary 18.8.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -3047,6 +3047,20 @@ A fortune cookie that wobbles, cracks in two and lets a paper slip slide out wit
 <mo-fortune-cookie fortunes="今天适合早点下班。|好消息在路上。|先喝口水再说。" again-label="再来一块"></mo-fortune-cookie>
 ```
 
+### <mo-franking-meter> (legacy <usa-franking-meter>) — Franking meter
+
+A franking meter: four number wheels set the postage (up and down turn a wheel, left and right move between them), Print runs a strip with the amount out of the slot. Its display breathes in light with the page.
+
+- Import: `import { defineFrankingMeter } from 'motionary/components/widgets'; defineFrankingMeter();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `currency`, `label`, `disabled`, `haptics`
+- Events: `usa:print`, `usa:change`
+- Methods: `print()`
+
+```html
+<mo-franking-meter value="2.75" currency="¥"></mo-franking-meter>
+```
+
 ### <mo-frost-card> (legacy <usa-frost-card>) — Frost Card
 
 A weather card with frost on its glass: ice ferns grow in from the edges when it appears, and a pointer resting on the pane warms a clear spot that slowly frosts over again. Drag along the road-surface chart, or use the arrow keys, to read any hour and whether it is icy.
@@ -4443,6 +4457,20 @@ defineLensStack(); // registers <usa-lens-stack> — after the prerequisites
 <mo-lens-stack value="42"></mo-lens-stack>
 ```
 
+### <mo-letter-opener> (legacy <usa-letter-opener>) — Letter opener
+
+A letter opener: run the blade along the top of the envelope by dragging or with the arrow keys. It only cuts forwards; once the slit reaches the far end the letter rises out on a spring and stands still. New letter starts over.
+
+- Import: `import { defineLetterOpener } from 'motionary/components/widgets'; defineLetterOpener();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:open`, `usa:reset`
+- Methods: `reset()`
+
+```html
+<mo-letter-opener></mo-letter-opener>
+```
+
 ### <mo-letter-swap> (legacy <usa-letter-swap>) — Letter swap
 
 Each letter rolls up and is replaced by itself on hover, one after another; screen readers get the word once.
@@ -4792,6 +4820,34 @@ Fine filings orient around a pointer-controlled magnetic dipole.
 
 ```html
 <mo-magnetic-field animated></mo-magnetic-field>
+```
+
+### <mo-mail-bag> (legacy <usa-mail-bag>) — Mail bag
+
+A mail bag on the sorting floor used as a meter: Add letter drops one in (hold for more), the contents rise on a spring and the weight shows; at its limit it says Full and takes no more. Empty tips it out.
+
+- Import: `import { defineMailBag } from 'motionary/components/widgets'; defineMailBag();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `weight`, `max`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:full`, `usa:empty`
+- Methods: `add()`, `empty()`
+
+```html
+<mo-mail-bag value="20" weight="50" max="5"></mo-mail-bag>
+```
+
+### <mo-mail-slot> (legacy <usa-mail-slot>) — Letterbox
+
+A letterbox in a front door used as a counter: post a letter and the brass flap swings in on a spring, overshoots a little and falls back shut, and the count behind the door goes up. Under reduced motion the flap stays put.
+
+- Import: `import { defineMailSlot } from 'motionary/components/widgets'; defineMailSlot();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `disabled`, `haptics`
+- Events: `usa:post`
+- Methods: `post()`
+
+```html
+<mo-mail-slot value="3"></mo-mail-slot>
 ```
 
 ### <mo-marquee> (legacy <usa-marquee>) — Marquee
@@ -5730,6 +5786,20 @@ A send button whose paper plane takes off: it dips back, climbs away up and to t
 </usa-parallax-layers>
 ```
 
+### <mo-parcel-twine> (legacy <usa-parcel-twine>) — Parcel twine
+
+Tying up a parcel: Wrap takes the twine round the box, twice along and twice across, and once it has gone round four times Tie pulls up the knot on a spring. Untie takes it all off.
+
+- Import: `import { defineParcelTwine } from 'motionary/components/widgets'; defineParcelTwine();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `wraps`, `tied`, `label`, `disabled`, `haptics`
+- Events: `usa:wrap`, `usa:tie`, `usa:untie`
+- Methods: `wrap()`, `tie()`, `untie()`
+
+```html
+<mo-parcel-twine wraps="2"></mo-parcel-twine>
+```
+
 ### <mo-particle-button> (legacy <usa-particle-button>) — Particle glass button
 
 An action or pressed toggle button with a particle burst. Real button keyboard activation; emits usa:activate.
@@ -5984,6 +6054,20 @@ A small piano keyboard. Press a key and it goes down (with a soft tone when `sou
 <mo-piano-keys from="C4" keys="13" sound label="钢琴"></mo-piano-keys>
 ```
 
+### <mo-pigeonholes> (legacy <usa-pigeonholes>) — Pigeonholes
+
+A sorting frame of nine pigeonholes, A to J: the next letter waits in the tray; drop it in the hole its code starts with (arrow keys and Enter, or click). The right hole takes it and its stack grows; the wrong one hands it back.
+
+- Import: `import { definePigeonholes } from 'motionary/components/widgets'; definePigeonholes();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `letters`, `label`, `disabled`, `haptics`
+- Events: `usa:sort`, `usa:done`
+- Methods: `drop()`
+
+```html
+<mo-pigeonholes letters="A12, F3, C7, J1, B4"></mo-pigeonholes>
+```
+
 ### <mo-pinch-stage> (legacy <usa-pinch-stage>) — Pinch stage
 
 A pan-and-zoom stage for a picture, map or diagram. Drag to pan with a gliding flick and rubber-band edges, pinch to zoom about your fingers, double-tap to zoom on a spot, Ctrl + scroll to zoom at the cursor. Keys: + − arrows 0.
@@ -6137,6 +6221,34 @@ definePluginCard(); // registers <usa-plugin-card> — after the prerequisites
 </script>
 ```
 
+### <mo-pneumatic-tube> (legacy <usa-pneumatic-tube>) — Pneumatic tube
+
+A pneumatic tube between counters: pick a station, press Send and the capsule runs along the tube on a spring; it arrives after a time set by the distance, the lamp there lights and breathes in light, and the capsule stands still.
+
+- Import: `import { definePneumaticTube } from 'motionary/components/widgets'; definePneumaticTube();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `stations`, `at`, `label`, `disabled`, `haptics`
+- Events: `usa:send`, `usa:arrive`
+- Methods: `send()`
+
+```html
+<mo-pneumatic-tube stations="柜台, 分拣, 办公室, 金库"></mo-pneumatic-tube>
+```
+
+### <mo-po-box> (legacy <usa-po-box>) — PO box
+
+A post office box door with a 40-number combination dial: turn the dial with the arrow keys or by dragging, press Set for each number; three right numbers open the box, a wrong one starts again.
+
+- Import: `import { definePoBox } from 'motionary/components/widgets'; definePoBox();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `code`, `value`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:fail`, `usa:open`
+- Methods: `enter()`, `close()`
+
+```html
+<mo-po-box code="12-30-7"></mo-po-box>
+```
+
 ### <mo-polaroid-print> (legacy <usa-polaroid-print>) — Instant camera
 
 Press the camera: it flashes and pushes a print out in small motor steps, and the picture slowly comes up through a grey-green fog, colour last. Wave the print to hurry it. Children are the picture; `caption` is written on the margin.
@@ -6178,6 +6290,34 @@ Chainable GPU passes over an image (4.8): vignette, grain, chromatic aberration,
 <usa-post-fx effects="vignette grain" intensity="0.6">
   <img src="photo.jpg" alt="…">
 </usa-post-fx>
+```
+
+### <mo-postage-scale> (legacy <usa-postage-scale>) — Postage scale
+
+A letter scale with a postage table: put weight on the pan with the arrow keys and the needle swings over on a spring and settles; the read out gives the band and the price, and turns red past the last band. Bring your own rates.
+
+- Import: `import { definePostageScale } from 'motionary/components/widgets'; definePostageScale();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `max`, `rates`, `currency`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:change`
+- Methods: `weigh()`
+
+```html
+<mo-postage-scale value="85" currency="¥"></mo-postage-scale>
+```
+
+### <mo-postmark> (legacy <usa-postmark>) — Postmark
+
+A postmark canceller: set the date on the daily wheel with the arrow keys (a day, or a week with Page Up and Down), press Cancel and the ring with the town and the date inks onto the stamp. It counts what it has cancelled.
+
+- Import: `import { definePostmark } from 'motionary/components/widgets'; definePostmark();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `town`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:stamp`
+- Methods: `stamp()`
+
+```html
+<mo-postmark value="2026-12-24" town="上海"></mo-postmark>
 ```
 
 ### <mo-presence> (legacy <usa-presence>) — Presence avatar
@@ -8047,6 +8187,20 @@ Reveals direct children one after another — lists, grids, feature rows.
 </usa-stagger>
 ```
 
+### <mo-stamp-sheet> (legacy <usa-stamp-sheet>) — Stamp sheet
+
+A sheet of stamps on perforated paper used as a counter: Tear one off takes them from the bottom right corner, the way a sheet is used, with the next one outlined; New sheet puts them all back.
+
+- Import: `import { defineStampSheet } from 'motionary/components/widgets'; defineStampSheet();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `rows`, `cols`, `face`, `label`, `disabled`, `haptics`
+- Events: `usa:tear`, `usa:empty`, `usa:refill`
+- Methods: `tear()`, `refill()`
+
+```html
+<mo-stamp-sheet rows="3" cols="4" face="1.20"></mo-stamp-sheet>
+```
+
 ### <mo-star-finder> (legacy <usa-star-finder>) — Star finder
 
 A planisphere: turn the star wheel to the hour and pick the month, and the bright constellations that are up for that night and latitude light up and are named, highest first, worked out from local sidereal time.
@@ -9261,6 +9415,20 @@ Letters bob in a travelling wave — playful headlines and loading labels.
 
 ```html
 <usa-wave-text>Loading…</usa-wave-text>
+```
+
+### <mo-wax-seal> (legacy <usa-wax-seal>) — Wax seal
+
+Sealing an envelope with wax: hold Press seal and the wax spreads under it until it sets and the mark shows; let go early and it waits. Break seal cracks it. The candle flame breathes in light with the page.
+
+- Import: `import { defineWaxSeal } from 'motionary/components/widgets'; defineWaxSeal();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `sealed`, `hold`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:seal`, `usa:break`
+- Methods: `seal()`, `break()`
+
+```html
+<mo-wax-seal></mo-wax-seal>
 ```
 
 ### <mo-weather-card> (legacy <usa-weather-card>) — Animated weather card

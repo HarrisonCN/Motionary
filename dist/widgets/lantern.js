@@ -1,7 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, f as fclamp, e as el, l as liveNote, k as fieldFollow, m as fieldGlow, b as fieldPress, n as fieldDrag, L as levelKey, p as ariaSlider, M as lanternLight } from '../chunks/field-kit-18-BiZSrjx1.js';
+import { f as fclamp, e as el, l as liveNote, j as fieldFollow, k as fieldGlow, a as fieldPress, m as fieldDrag, K as levelKey, o as ariaSlider, L as lanternLight } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineLantern(tag = 'usa-lantern') {
     const ctor = defineElement(tag, (Base) => class Lantern extends Base {
@@ -137,4 +138,4 @@ function defineLantern(tag = 'usa-lantern') {
 }
 
 export { defineLantern };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/lantern.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/lantern.js.map

@@ -5,4 +5,4 @@ var widgets_cutReveal = require('../chunks/cut-reveal-mt1Z25bE.cjs');
 
 
 exports.defineCutReveal = widgets_cutReveal.defineCutReveal;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/cut-reveal.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/cut-reveal.cjs.map

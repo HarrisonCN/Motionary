@@ -1,7 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, f as fclamp, e as el, S as SKY, s as svgOf, l as liveNote, k as fieldFollow, b as fieldPress, m as fieldGlow, n as fieldDrag, Q as siderealHours, R as dayOfYear, T as upNow, p as ariaSlider, U as clockText, t as angleAt } from '../chunks/field-kit-18-BiZSrjx1.js';
+import { f as fclamp, e as el, S as SKY, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, m as fieldDrag, O as siderealHours, Q as dayOfYear, R as upNow, o as ariaSlider, T as clockText, r as angleAt } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function defineStarFinder(tag = 'usa-star-finder') {
@@ -167,4 +168,4 @@ function defineStarFinder(tag = 'usa-star-finder') {
 }
 
 export { defineStarFinder };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/star-finder.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/star-finder.js.map

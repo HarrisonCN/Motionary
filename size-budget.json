@@ -2577,6 +2577,66 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/postage-scale' (per-entry, fixed)",
+    "import": "import { definePostageScale } from 'pkg/widgets/postage-scale'; console.log(definePostageScale);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/wax-seal' (per-entry, fixed)",
+    "import": "import { defineWaxSeal } from 'pkg/widgets/wax-seal'; console.log(defineWaxSeal);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/postmark' (per-entry, fixed)",
+    "import": "import { definePostmark } from 'pkg/widgets/postmark'; console.log(definePostmark);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/pigeonholes' (per-entry, fixed)",
+    "import": "import { definePigeonholes } from 'pkg/widgets/pigeonholes'; console.log(definePigeonholes);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/po-box' (per-entry, fixed)",
+    "import": "import { definePoBox } from 'pkg/widgets/po-box'; console.log(definePoBox);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/stamp-sheet' (per-entry, fixed)",
+    "import": "import { defineStampSheet } from 'pkg/widgets/stamp-sheet'; console.log(defineStampSheet);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/franking-meter' (per-entry, fixed)",
+    "import": "import { defineFrankingMeter } from 'pkg/widgets/franking-meter'; console.log(defineFrankingMeter);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/pneumatic-tube' (per-entry, fixed)",
+    "import": "import { definePneumaticTube } from 'pkg/widgets/pneumatic-tube'; console.log(definePneumaticTube);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/parcel-twine' (per-entry, fixed)",
+    "import": "import { defineParcelTwine } from 'pkg/widgets/parcel-twine'; console.log(defineParcelTwine);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/letter-opener' (per-entry, fixed)",
+    "import": "import { defineLetterOpener } from 'pkg/widgets/letter-opener'; console.log(defineLetterOpener);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/mail-bag' (per-entry, fixed)",
+    "import": "import { defineMailBag } from 'pkg/widgets/mail-bag'; console.log(defineMailBag);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/mail-slot' (per-entry, fixed)",
+    "import": "import { defineMailSlot } from 'pkg/widgets/mail-slot'; console.log(defineMailSlot);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/glass-folder' (per-entry, fixed)",
     "import": "import { defineGlassFolder } from 'pkg/widgets/glass-folder'; console.log(defineGlassFolder);",
     "limit": 0

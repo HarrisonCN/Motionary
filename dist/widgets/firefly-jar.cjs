@@ -3,7 +3,8 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-BsAeqAW9.cjs');
+var fieldKit18$1 = require('../chunks/field-kit-18-CsY_0MPg.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-CkaqYhqF.cjs');
 
 function defineFireflyJar(tag = 'usa-firefly-jar') {
     const ctor = base.defineElement(tag, (Base) => class FireflyJar extends Base {
@@ -32,33 +33,33 @@ function defineFireflyJar(tag = 'usa-firefly-jar') {
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Firefly jar');
-            const max = fieldKit18.fclamp(Math.round(this.num('max', 12)), 1, 40);
-            let n = fieldKit18.fclamp(Math.round(this.num('value', 3)), 0, max);
-            const root = fieldKit18.el('div', 'usa-field usa-firefly-jar');
+            const max = fieldKit18$1.fclamp(Math.round(this.num('max', 12)), 1, 40);
+            let n = fieldKit18$1.fclamp(Math.round(this.num('value', 3)), 0, max);
+            const root = fieldKit18$1.el('div', 'usa-field usa-firefly-jar');
             if (disabled)
                 root.toggleAttribute('data-disabled', true);
-            const jar = fieldKit18.el('button', 'usa-firefly-jar-jar');
+            const jar = fieldKit18$1.el('button', 'usa-firefly-jar-jar');
             jar.type = 'button';
             jar.disabled = disabled;
-            const lid = fieldKit18.el('span', 'usa-firefly-jar-lid');
-            const glass = fieldKit18.el('span', 'usa-firefly-jar-glass');
+            const lid = fieldKit18$1.el('span', 'usa-firefly-jar-lid');
+            const glass = fieldKit18$1.el('span', 'usa-firefly-jar-glass');
             lid.setAttribute('aria-hidden', 'true');
             glass.setAttribute('aria-hidden', 'true');
             jar.append(lid, glass);
-            const row = fieldKit18.el('div', 'usa-field-row');
-            const read = fieldKit18.el('span', 'usa-field-read');
-            const go = fieldKit18.el('button', 'usa-field-btn usa-firefly-jar-release', 'Let them go');
+            const row = fieldKit18$1.el('div', 'usa-field-row');
+            const read = fieldKit18$1.el('span', 'usa-field-read');
+            const go = fieldKit18$1.el('button', 'usa-field-btn usa-firefly-jar-release', 'Let them go');
             go.type = 'button';
             row.append(read, go);
-            const status = fieldKit18.liveNote();
+            const status = fieldKit18$1.liveNote();
             root.append(jar, row, status);
             this.append(root);
             const fly = (i) => {
-                const f = fieldKit18.el('i');
-                const [x, y] = fieldKit18.fireflySpot(i);
+                const f = fieldKit18$1.el('i');
+                const [x, y] = fieldKit18$1.fireflySpot(i);
                 f.style.setProperty('--x', `${x}%`);
                 f.style.setProperty('--y', `${y}%`);
-                f.style.setProperty('--ph', String(fieldKit18.fireflyPhase(i)));
+                f.style.setProperty('--ph', String(fieldKit18$1.fireflyPhase(i)));
                 return f;
             };
             let glow = () => { };
@@ -88,7 +89,7 @@ function defineFireflyJar(tag = 'usa-firefly-jar') {
                 const count = n;
                 if (!this.reduced) {
                     // they fly out of the open jar once, then are gone
-                    const out = fieldKit18.el('span', 'usa-firefly-jar-away');
+                    const out = fieldKit18$1.el('span', 'usa-firefly-jar-away');
                     out.setAttribute('aria-hidden', 'true');
                     for (const f of Array.from(glass.children))
                         out.append(f);
@@ -102,10 +103,10 @@ function defineFireflyJar(tag = 'usa-firefly-jar') {
                 this.emit('release', { count });
                 this.emit('change', { value: 0 });
             };
-            this._api = { v: () => n, set: (x) => ((n = fieldKit18.fclamp(Math.round(x), 0, max)), draw()), add, release };
-            glow = fieldKit18.fieldGlow(this, glass, () => n > 0 && !disabled);
+            this._api = { v: () => n, set: (x) => ((n = fieldKit18$1.fclamp(Math.round(x), 0, max)), draw()), add, release };
+            glow = fieldKit18$1.fieldGlow(this, glass, () => n > 0 && !disabled);
             draw();
-            fieldKit18.fieldPress(this, '.usa-firefly-jar-jar, .usa-field-btn');
+            fieldKit18$1.fieldPress(this, '.usa-firefly-jar-jar, .usa-field-btn');
             this.listen(jar, 'click', add);
             this.listen(go, 'click', release);
             this.onCleanup(() => {
@@ -119,4 +120,4 @@ function defineFireflyJar(tag = 'usa-firefly-jar') {
 }
 
 exports.defineFireflyJar = defineFireflyJar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/firefly-jar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/firefly-jar.cjs.map

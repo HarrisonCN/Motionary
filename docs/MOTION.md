@@ -20,7 +20,7 @@ reasoning is in [life-and-breath.md](./life-and-breath.md), what changed in [dep
 7. **Reduced motion keeps everything still.** Under `prefers-reduced-motion: reduce` nothing presses down and nothing
    breathes. Do not override it.
 
-## Who does what (18.1 to 18.6)
+## Who does what (18.1 to 18.8)
 
 | Group | Components | Marker |
 |---|---|---|
@@ -29,6 +29,7 @@ reasoning is in [life-and-breath.md](./life-and-breath.md), what changed in [dep
 | Rest, data and status (18.3) | progress (still filling), badge `pulse`, newest toast, bar chart `live`, live activity | `data-mo-rest="progress \| badge \| toast \| chart \| activity"` |
 | Rest, surfaces (18.4) | aurora backdrop, carousel, liquid glass, first card of a group | `data-mo-rest="background \| gallery \| glass \| card"` |
 | Field kit (18.6) | all twelve press (group `field`); compass tip, barometer glass, star-finder stars, lit lantern flame, campfire embers, firefly jar breathe in light | `data-mo-press`; `data-mo-rest="glow"` |
+| Post office (18.8) | all twelve press (group `post`); the wax seal's candle flame, the franking meter's display and the tube's lit lamp breathe in light | `data-mo-press`; `data-mo-rest="glow"` |
 
 A part that is finished, paused, errored or lacks its switch attribute (a badge without `pulse`, a chart without
 `live`) stays still. That is on purpose.

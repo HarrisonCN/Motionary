@@ -5235,4 +5235,4 @@ exports.tempoOf = tempoOf;
 exports.tuck = tuck;
 exports.tw = tw;
 exports.whenSettled = whenSettled;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/chunks/kit-C_3DI3OU.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/chunks/kit-C_3DI3OU.cjs.map

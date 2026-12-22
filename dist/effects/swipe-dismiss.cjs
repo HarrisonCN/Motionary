@@ -15,4 +15,4 @@ function registerSwipeDismiss() {
 exports.effect = effect;
 exports.register = registerSwipeDismiss;
 exports.registerSwipeDismiss = registerSwipeDismiss;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/effects/swipe-dismiss.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/swipe-dismiss.cjs.map

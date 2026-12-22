@@ -52,4 +52,4 @@ function defineNumberStepper(tag = 'usa-number-stepper') {
 }
 
 export { defineNumberStepper };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/number-stepper.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/number-stepper.js.map

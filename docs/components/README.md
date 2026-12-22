@@ -1,4 +1,4 @@
-# Motionary components (594)
+# Motionary components (606)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -112,6 +112,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fortune-cookie>`](usa-fortune-cookie.md) — Fortune cookie
+- [`<mo-franking-meter>`](usa-franking-meter.md) — Franking meter
 - [`<mo-frost-card>`](usa-frost-card.md) — Frost Card
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
@@ -179,6 +180,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-lava-lamp>`](usa-lava-lamp.md) — Lava lamp
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
+- [`<mo-letter-opener>`](usa-letter-opener.md) — Letter opener
 - [`<mo-light-loader>`](usa-light-loader.md) — Light Loader
 - [`<mo-light-study>`](usa-light-study.md) — Light Study
 - [`<mo-lighthouse>`](usa-lighthouse.md) — Lighthouse
@@ -191,6 +193,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-lottie-player>`](usa-lottie-player.md) — Lottie player (JSON + dotLottie) · Requires: motionary/runtime/vector
 - [`<mo-luminous-switch>`](usa-luminous-switch.md) — Luminous day/night switch
 - [`<mo-magnetic-cluster>`](usa-magnetic-cluster.md) — Magnetic cluster
+- [`<mo-mail-bag>`](usa-mail-bag.md) — Mail bag
+- [`<mo-mail-slot>`](usa-mail-slot.md) — Letterbox
 - [`<mo-mega-menu>`](usa-mega-menu.md) — Mega menu (morphing panels)
 - [`<mo-mention-input>`](usa-mention-input.md) — Mention input
 - [`<mo-menu>`](usa-menu.md) — Dropdown menu
@@ -234,6 +238,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-pagination>`](usa-pagination.md) — Pagination with sliding ink
 - [`<mo-panorama>`](usa-panorama.md) — 360° panorama viewer
 - [`<mo-paper-plane>`](usa-paper-plane.md) — Paper plane send
+- [`<mo-parcel-twine>`](usa-parcel-twine.md) — Parcel twine
 - [`<mo-particle-button>`](usa-particle-button.md) — Particle glass button
 - [`<mo-particle-icon>`](usa-particle-icon.md) — Morphing particle icon
 - [`<mo-particle-orb>`](usa-particle-orb.md) — Particle Orb
@@ -249,14 +254,19 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-perf-monitor>`](usa-perf-monitor.md) — Perf monitor
 - [`<mo-physics-playground>`](usa-physics-playground.md) — Physics playground · Requires: motionary/runtime/physics + motionary/runtime/format-scene
 - [`<mo-piano-keys>`](usa-piano-keys.md) — Piano keys
+- [`<mo-pigeonholes>`](usa-pigeonholes.md) — Pigeonholes
 - [`<mo-pinch-stage>`](usa-pinch-stage.md) — Pinch stage
 - [`<mo-pinwheel>`](usa-pinwheel.md) — Pinwheel
 - [`<mo-pixel-status>`](usa-pixel-status.md) — Pixel Status
 - [`<mo-plan-picker>`](usa-plan-picker.md) — Plan picker
 - [`<mo-plugin-card>`](usa-plugin-card.md) — Plugin detail card · Requires: motionary/runtime
 - [`<mo-plugin-store>`](usa-plugin-store.md) — Plugin marketplace
+- [`<mo-pneumatic-tube>`](usa-pneumatic-tube.md) — Pneumatic tube
+- [`<mo-po-box>`](usa-po-box.md) — PO box
 - [`<mo-polaroid-print>`](usa-polaroid-print.md) — Instant camera
 - [`<mo-popover>`](usa-popover.md) — Popover
+- [`<mo-postage-scale>`](usa-postage-scale.md) — Postage scale
+- [`<mo-postmark>`](usa-postmark.md) — Postmark
 - [`<mo-presence>`](usa-presence.md) — Presence avatar
 - [`<mo-pricing>`](usa-pricing.md) — Pricing table
 - [`<mo-prize-wheel>`](usa-prize-wheel.md) — Prize wheel
@@ -330,6 +340,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-spring-tags>`](usa-spring-tags.md) — Spring tags
 - [`<mo-spring-toasts>`](usa-spring-toasts.md) — Spring toasts
 - [`<mo-squircle>`](usa-squircle.md) — Squircle
+- [`<mo-stamp-sheet>`](usa-stamp-sheet.md) — Stamp sheet
 - [`<mo-star-finder>`](usa-star-finder.md) — Star finder
 - [`<mo-status-pill>`](usa-status-pill.md) — Status pill
 - [`<mo-step-track>`](usa-step-track.md) — Step track
@@ -387,6 +398,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-vital-wave>`](usa-vital-wave.md) — Vital dot wave
 - [`<mo-voice-button>`](usa-voice-button.md) — Voice button
 - [`<mo-warm-moment>`](usa-warm-moment.md) — Warm Moment
+- [`<mo-wax-seal>`](usa-wax-seal.md) — Wax seal
 - [`<mo-wifi-signal>`](usa-wifi-signal.md) — Wi-Fi signal
 - [`<mo-wind-chime>`](usa-wind-chime.md) — Wind chime
 - [`<mo-worker-canvas>`](usa-worker-canvas.md) — Worker canvas

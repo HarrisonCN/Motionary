@@ -1,2 +1,2 @@
 export { d as defineUploadProgress } from '../chunks/upload-progress-DfQV0XSE.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/upload-progress.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/upload-progress.js.map

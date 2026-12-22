@@ -1,7 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, f as fclamp, i as BARO, e as el, j as baroAngle, s as svgOf, l as liveNote, k as fieldFollow, b as fieldPress, m as fieldGlow, n as fieldDrag, o as sliderKey, p as ariaSlider, q as baroWord, r as baroTrend, t as angleAt } from '../chunks/field-kit-18-BiZSrjx1.js';
+import { f as fclamp, h as BARO, e as el, i as baroAngle, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, m as fieldDrag, n as sliderKey, o as ariaSlider, p as baroWord, q as baroTrend, r as angleAt } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineBarometer(tag = 'usa-barometer') {
     const ctor = defineElement(tag, (Base) => class Barometer extends Base {
@@ -132,4 +133,4 @@ function defineBarometer(tag = 'usa-barometer') {
 }
 
 export { defineBarometer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/barometer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/barometer.js.map

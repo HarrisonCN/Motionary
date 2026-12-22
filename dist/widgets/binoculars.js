@@ -1,7 +1,8 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, u as focusOf, v as posOf, f as fclamp, e as el, s as svgOf, l as liveNote, k as fieldFollow, b as fieldPress, n as fieldDrag, o as sliderKey, p as ariaSlider, w as isSharp, x as blurFor } from '../chunks/field-kit-18-BiZSrjx1.js';
+import { t as focusOf, u as posOf, f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider, v as isSharp, w as blurFor } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineBinoculars(tag = 'usa-binoculars') {
     const ctor = defineElement(tag, (Base) => class Binoculars extends Base {
@@ -118,4 +119,4 @@ function defineBinoculars(tag = 'usa-binoculars') {
 }
 
 export { defineBinoculars };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/binoculars.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/binoculars.js.map

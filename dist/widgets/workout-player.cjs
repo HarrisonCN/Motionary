@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-B3Tls1bM.cjs');
+var activity = require('../chunks/activity-C7ClSu4_.cjs');
 
 function defineWorkoutPlayer(tag = 'usa-workout-player') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineWorkoutPlayer(tag = 'usa-workout-player') {
 }
 
 exports.defineWorkoutPlayer = defineWorkoutPlayer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/widgets/workout-player.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/workout-player.cjs.map

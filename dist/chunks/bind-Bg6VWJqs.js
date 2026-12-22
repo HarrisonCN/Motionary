@@ -19,4 +19,4 @@ function bindUsa(el, binding = {}) {
 }
 
 export { bindUsa as b, usaEventName as u };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.6.0/dist/chunks/bind-Bg6VWJqs.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/chunks/bind-Bg6VWJqs.js.map
