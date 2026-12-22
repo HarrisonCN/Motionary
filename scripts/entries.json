@@ -1587,6 +1587,162 @@
  },
  {
   "kind": "widget",
+  "name": "enlarger-timer",
+  "entry": "motionary/widgets/enlarger-timer",
+  "src": "src/entries/widgets/enlarger-timer.ts",
+  "tag": "usa-enlarger-timer",
+  "define": "defineEnlargerTimer",
+  "types": [
+   "UsaEnlargerTimerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/enlarger-timer"
+ },
+ {
+  "kind": "widget",
+  "name": "safelight",
+  "entry": "motionary/widgets/safelight",
+  "src": "src/entries/widgets/safelight.ts",
+  "tag": "usa-safelight",
+  "define": "defineSafelight",
+  "types": [
+   "UsaSafelightElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/safelight"
+ },
+ {
+  "kind": "widget",
+  "name": "process-trays",
+  "entry": "motionary/widgets/process-trays",
+  "src": "src/entries/widgets/process-trays.ts",
+  "tag": "usa-process-trays",
+  "define": "defineProcessTrays",
+  "types": [
+   "UsaProcessTraysElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/process-trays"
+ },
+ {
+  "kind": "widget",
+  "name": "film-advance",
+  "entry": "motionary/widgets/film-advance",
+  "src": "src/entries/widgets/film-advance.ts",
+  "tag": "usa-film-advance",
+  "define": "defineFilmAdvance",
+  "types": [
+   "UsaFilmAdvanceElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/film-advance"
+ },
+ {
+  "kind": "widget",
+  "name": "step-wedge",
+  "entry": "motionary/widgets/step-wedge",
+  "src": "src/entries/widgets/step-wedge.ts",
+  "tag": "usa-step-wedge",
+  "define": "defineStepWedge",
+  "types": [
+   "UsaStepWedgeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/step-wedge"
+ },
+ {
+  "kind": "widget",
+  "name": "negative-carrier",
+  "entry": "motionary/widgets/negative-carrier",
+  "src": "src/entries/widgets/negative-carrier.ts",
+  "tag": "usa-negative-carrier",
+  "define": "defineNegativeCarrier",
+  "types": [
+   "UsaNegativeCarrierElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/negative-carrier"
+ },
+ {
+  "kind": "widget",
+  "name": "test-strip",
+  "entry": "motionary/widgets/test-strip",
+  "src": "src/entries/widgets/test-strip.ts",
+  "tag": "usa-test-strip",
+  "define": "defineTestStrip",
+  "types": [
+   "UsaTestStripElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/test-strip"
+ },
+ {
+  "kind": "widget",
+  "name": "lens-aperture",
+  "entry": "motionary/widgets/lens-aperture",
+  "src": "src/entries/widgets/lens-aperture.ts",
+  "tag": "usa-lens-aperture",
+  "define": "defineLensAperture",
+  "types": [
+   "UsaLensApertureElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/lens-aperture"
+ },
+ {
+  "kind": "widget",
+  "name": "chem-thermometer",
+  "entry": "motionary/widgets/chem-thermometer",
+  "src": "src/entries/widgets/chem-thermometer.ts",
+  "tag": "usa-chem-thermometer",
+  "define": "defineChemThermometer",
+  "types": [
+   "UsaChemThermometerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/chem-thermometer"
+ },
+ {
+  "kind": "widget",
+  "name": "enlarging-easel",
+  "entry": "motionary/widgets/enlarging-easel",
+  "src": "src/entries/widgets/enlarging-easel.ts",
+  "tag": "usa-enlarging-easel",
+  "define": "defineEnlargingEasel",
+  "types": [
+   "UsaEnlargingEaselElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/enlarging-easel"
+ },
+ {
+  "kind": "widget",
+  "name": "paper-trimmer",
+  "entry": "motionary/widgets/paper-trimmer",
+  "src": "src/entries/widgets/paper-trimmer.ts",
+  "tag": "usa-paper-trimmer",
+  "define": "definePaperTrimmer",
+  "types": [
+   "UsaPaperTrimmerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/paper-trimmer"
+ },
+ {
+  "kind": "widget",
+  "name": "paper-safe",
+  "entry": "motionary/widgets/paper-safe",
+  "src": "src/entries/widgets/paper-safe.ts",
+  "tag": "usa-paper-safe",
+  "define": "definePaperSafe",
+  "types": [
+   "UsaPaperSafeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/paper-safe"
+ },
+ {
+  "kind": "widget",
   "name": "postage-scale",
   "entry": "motionary/widgets/postage-scale",
   "src": "src/entries/widgets/postage-scale.ts",

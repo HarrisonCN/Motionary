@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "18.8.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 606 animated Web Components (91 core, 515 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "18.9.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 618 animated Web Components (91 core, 527 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3308,6 +3308,126 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/enlarger-timer": {
+      "import": {
+        "types": "./dist/widgets/enlarger-timer.d.ts",
+        "default": "./dist/widgets/enlarger-timer.js"
+      },
+      "require": {
+        "types": "./dist/widgets/enlarger-timer.d.cts",
+        "default": "./dist/widgets/enlarger-timer.cjs"
+      }
+    },
+    "./widgets/safelight": {
+      "import": {
+        "types": "./dist/widgets/safelight.d.ts",
+        "default": "./dist/widgets/safelight.js"
+      },
+      "require": {
+        "types": "./dist/widgets/safelight.d.cts",
+        "default": "./dist/widgets/safelight.cjs"
+      }
+    },
+    "./widgets/process-trays": {
+      "import": {
+        "types": "./dist/widgets/process-trays.d.ts",
+        "default": "./dist/widgets/process-trays.js"
+      },
+      "require": {
+        "types": "./dist/widgets/process-trays.d.cts",
+        "default": "./dist/widgets/process-trays.cjs"
+      }
+    },
+    "./widgets/film-advance": {
+      "import": {
+        "types": "./dist/widgets/film-advance.d.ts",
+        "default": "./dist/widgets/film-advance.js"
+      },
+      "require": {
+        "types": "./dist/widgets/film-advance.d.cts",
+        "default": "./dist/widgets/film-advance.cjs"
+      }
+    },
+    "./widgets/step-wedge": {
+      "import": {
+        "types": "./dist/widgets/step-wedge.d.ts",
+        "default": "./dist/widgets/step-wedge.js"
+      },
+      "require": {
+        "types": "./dist/widgets/step-wedge.d.cts",
+        "default": "./dist/widgets/step-wedge.cjs"
+      }
+    },
+    "./widgets/negative-carrier": {
+      "import": {
+        "types": "./dist/widgets/negative-carrier.d.ts",
+        "default": "./dist/widgets/negative-carrier.js"
+      },
+      "require": {
+        "types": "./dist/widgets/negative-carrier.d.cts",
+        "default": "./dist/widgets/negative-carrier.cjs"
+      }
+    },
+    "./widgets/test-strip": {
+      "import": {
+        "types": "./dist/widgets/test-strip.d.ts",
+        "default": "./dist/widgets/test-strip.js"
+      },
+      "require": {
+        "types": "./dist/widgets/test-strip.d.cts",
+        "default": "./dist/widgets/test-strip.cjs"
+      }
+    },
+    "./widgets/lens-aperture": {
+      "import": {
+        "types": "./dist/widgets/lens-aperture.d.ts",
+        "default": "./dist/widgets/lens-aperture.js"
+      },
+      "require": {
+        "types": "./dist/widgets/lens-aperture.d.cts",
+        "default": "./dist/widgets/lens-aperture.cjs"
+      }
+    },
+    "./widgets/chem-thermometer": {
+      "import": {
+        "types": "./dist/widgets/chem-thermometer.d.ts",
+        "default": "./dist/widgets/chem-thermometer.js"
+      },
+      "require": {
+        "types": "./dist/widgets/chem-thermometer.d.cts",
+        "default": "./dist/widgets/chem-thermometer.cjs"
+      }
+    },
+    "./widgets/enlarging-easel": {
+      "import": {
+        "types": "./dist/widgets/enlarging-easel.d.ts",
+        "default": "./dist/widgets/enlarging-easel.js"
+      },
+      "require": {
+        "types": "./dist/widgets/enlarging-easel.d.cts",
+        "default": "./dist/widgets/enlarging-easel.cjs"
+      }
+    },
+    "./widgets/paper-trimmer": {
+      "import": {
+        "types": "./dist/widgets/paper-trimmer.d.ts",
+        "default": "./dist/widgets/paper-trimmer.js"
+      },
+      "require": {
+        "types": "./dist/widgets/paper-trimmer.d.cts",
+        "default": "./dist/widgets/paper-trimmer.cjs"
+      }
+    },
+    "./widgets/paper-safe": {
+      "import": {
+        "types": "./dist/widgets/paper-safe.d.ts",
+        "default": "./dist/widgets/paper-safe.js"
+      },
+      "require": {
+        "types": "./dist/widgets/paper-safe.d.cts",
+        "default": "./dist/widgets/paper-safe.cjs"
       }
     },
     "./widgets/postage-scale": {

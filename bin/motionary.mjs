@@ -435,6 +435,10 @@ export const BREATH_PARTS = [
   bp('usa-postage-scale', 'post'), bp('usa-wax-seal', 'post', 'glow'), bp('usa-postmark', 'post'), bp('usa-pigeonholes', 'post'),
   bp('usa-po-box', 'post'), bp('usa-stamp-sheet', 'post'), bp('usa-franking-meter', 'post', 'glow'), bp('usa-pneumatic-tube', 'post', 'glow'),
   bp('usa-parcel-twine', 'post'), bp('usa-letter-opener', 'post'), bp('usa-mail-bag', 'post'), bp('usa-mail-slot', 'post'),
+  // 18.9 darkroom: every piece presses (group `darkroom`); the timer display, the safelight and the light box breathe in light
+  bp('usa-enlarger-timer', 'darkroom', 'glow'), bp('usa-safelight', 'darkroom', 'glow'), bp('usa-process-trays', 'darkroom'), bp('usa-film-advance', 'darkroom'),
+  bp('usa-step-wedge', 'darkroom', 'glow'), bp('usa-negative-carrier', 'darkroom'), bp('usa-test-strip', 'darkroom'), bp('usa-lens-aperture', 'darkroom'),
+  bp('usa-chem-thermometer', 'darkroom'), bp('usa-enlarging-easel', 'darkroom'), bp('usa-paper-trimmer', 'darkroom'), bp('usa-paper-safe', 'darkroom'),
 ];
 const BREATH_BY_TAG = Object.fromEntries(BREATH_PARTS.map((p) => [p.tag, p]));
 const BREATH_TAG_RE = /<((?:usa|mo)-[a-z0-9-]+)\b([^>]*)/g; // 17.3: <mo-*> is the default name, <usa-*> the alias

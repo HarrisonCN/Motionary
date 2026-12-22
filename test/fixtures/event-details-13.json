@@ -3753,6 +3753,105 @@
       "usa:seal": [
         "{}"
       ]
+    },
+    "usa-chem-thermometer": {
+      "usa:change": [
+        "{range, seconds, temp}"
+      ]
+    },
+    "usa-enlarger-timer": {
+      "usa:cancel": [
+        "{left}"
+      ],
+      "usa:change": [
+        "{thirds, value}"
+      ],
+      "usa:done": [
+        "{count, seconds}"
+      ],
+      "usa:start": [
+        "{seconds}"
+      ]
+    },
+    "usa-enlarging-easel": {
+      "usa:change": [
+        "{border, height, width}"
+      ]
+    },
+    "usa-film-advance": {
+      "usa:advance": [
+        "{frame}"
+      ],
+      "usa:end": [
+        "{}"
+      ],
+      "usa:rewind": [
+        "{was}"
+      ]
+    },
+    "usa-lens-aperture": {
+      "usa:change": [
+        "{f, seconds, stops}"
+      ]
+    },
+    "usa-negative-carrier": {
+      "usa:change": [
+        "{flip, rotate}"
+      ]
+    },
+    "usa-paper-safe": {
+      "usa:close": [
+        "{}"
+      ],
+      "usa:empty": [
+        "{}"
+      ],
+      "usa:open": [
+        "{}"
+      ],
+      "usa:take": [
+        "{left}"
+      ]
+    },
+    "usa-paper-trimmer": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:cut": [
+        "{count, left, width}"
+      ],
+      "usa:reset": [
+        "{}"
+      ]
+    },
+    "usa-process-trays": {
+      "usa:finish": [
+        "{}"
+      ],
+      "usa:move": [
+        "{name, tray}"
+      ],
+      "usa:ready": [
+        "{name, tray}"
+      ],
+      "usa:reset": [
+        "{}"
+      ]
+    },
+    "usa-safelight": {
+      "usa:change": [
+        "{filter, on, safe}"
+      ]
+    },
+    "usa-step-wedge": {
+      "usa:change": [
+        "{density, step, transmission}"
+      ]
+    },
+    "usa-test-strip": {
+      "usa:change": [
+        "{index, seconds}"
+      ]
     }
   }
 }

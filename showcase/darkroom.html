@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN" data-mo-era="18">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暗房 · Motionary</title>
+  <meta name="description" content="Motionary 18.9：暗房，十二样能真正操作的暗房器具：放大机定时器、安全灯、冲洗药盘、过片扳手、灰阶梯尺、底片夹、试条、镜头光圈环、药液温度计、放大尺板、裁纸刀和相纸安全箱，全部按 18 的手感做。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#eceae6}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d2cb; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .era {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px}
+    .era button {padding:8px 16px; border-radius:999px; border:1px solid #cfcac2; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .era button[aria-pressed="true"] {background:#1d2126; color:#fff; border-color:#1d2126}
+    .dot {width:14px; height:14px; border-radius:50%; background:#8a9bb8; animation:breathe var(--mo-breath-period, 4s) var(--mo-breath-delay, 0s) ease-in-out infinite}
+    @keyframes breathe {0%, 100% {transform:scale(.8); opacity:.6} 40% {transform:scale(1.15); opacity:1}}
+    @media (prefers-reduced-motion: reduce) {.dot {animation:none}}
+    .era output {font-size:.85rem; color:#4d555f}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f7f4; border:1px solid #dcd8d0; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#efede8; border:1px dashed #cbc5bb; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="post-office.html">邮局（18.8）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>暗房</h1>
+      <p>这一版做了十二样暗房里的东西：放大机定时器、安全灯、冲洗药盘、过片扳手、灰阶梯尺、底片夹、试条、镜头光圈环、药液温度计、放大尺板、裁纸刀和相纸安全箱。每一样都是能真正操作的控件，背后有自己的算法（光圈档计时、密度、温度换算、白边……），不是一张会动的图。</p>
+      <p class="note">它们从第一天就按 18 的规矩做：按下时下沉 2–4%，松开落在同一个弹簧上；静止时只有光在变（±3%），位置不动；只有在屏幕里的部件才呼吸，整页最多 6 个。打开“减少动态效果”时一切静止，切到 17 时回到各自的节奏。</p>
+      <div class="era">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span role="group" aria-label="页面呼吸">
+          <button type="button" id="era18" aria-pressed="true">18：共用一口气</button>
+          <button type="button" id="era17" aria-pressed="false">17：各自的节奏</button>
+        </span>
+        <output id="era-note">现在：整页共用 5.5 秒的呼吸</output>
+      </div>
+    </header>
+    <h2 id="expose">曝光</h2>
+    <section class="grid" aria-label="曝光">
+      <article>
+        <div class="stage"><mo-enlarger-timer id="timer" value="12" label="放大机定时器"></mo-enlarger-timer></div>
+        <p>放大机定时器：聚焦显示屏后用方向键调时间，每次 1/3 档（PageUp/PageDown 一整档，Home 回到基准）；“曝光”开灯倒数到零，再按一次“停止”提前结束。</p>
+        <output class="log" data-log="timer"></output>
+        <span class="how"><b>怎么做的</b>按光圈档计时：每加一档光量翻倍，所以时间 = 基准 × 2^(三分之一档数 ÷ 3)，四舍五入到 0.1 秒。显示屏是会发光的部件，随整页的呼吸只变亮度。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-safelight id="safe" on paper="vc" label="安全灯"></mo-safelight></div>
+        <p>安全灯：开关控制亮灭，两片滤片（琥珀、红）用方向键或点选切换；读数告诉你这片滤片对手上的材料是否安全。这里放的是多级反差相纸。</p>
+        <output class="log" data-log="safe"></output>
+        <span class="how"><b>怎么做的</b>开关是 role="switch"，滤片是一组单选；“是否安全”查一张简单的参考表（琥珀适合相纸，红色适合分级相纸和正色片），实际以相纸说明书为准。只有开着时灯才呼吸。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-test-strip id="strip" base="2" count="6" label="试条"></mo-test-strip></div>
+        <p>试条：同一条相纸分六段曝光，每段比上一段多半档。点选看着最好的那一段（或聚焦后用方向键），读数给出对应的秒数。</p>
+        <output class="log" data-log="strip"></output>
+        <span class="how"><b>怎么做的</b>半档递增：第 i 段 = 基准 × 2^(i ÷ 2)；每段的深浅按它得到的档数算，和真的试条一样越往右越黑。这是一组单选，Tab 只停一次。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-lens-aperture id="lens" value="8" time="12" label="光圈"></mo-lens-aperture></div>
+        <p>镜头光圈环：聚焦光圈环后用方向键一次转一整档（Home/End 到两头），或点“开大”“收小”。读数会把 f/8 下 12 秒换算成新光圈下同样曝光的时间。</p>
+        <output class="log" data-log="lens"></output>
+        <span class="how"><b>怎么做的</b>每收一档进光减半，时间就要加倍：新时间 = 原时间 × 2^(档数差)。光圈叶片的直径按 1/f 变，环和叶片都按弹簧到位后静止。</span>
+      </article>
+    </section>
+    <h2 id="develop">冲洗</h2>
+    <section class="grid" aria-label="冲洗">
+      <article class="wide">
+        <div class="stage block"><mo-process-trays id="trays" trays="显影:60, 停显:15, 定影:120" label="冲洗药盘"></mo-process-trays></div>
+        <p>冲洗药盘：“放进去”开始计时，每一盘都要泡够时间才能“移到下一盘”；画面在显影盘里慢慢浮现。时钟按十倍速走，一分钟显影只要 6 秒。</p>
+        <output class="log" data-log="trays"></output>
+        <span class="how"><b>怎么做的</b>画面浮现 = (1 − e^(−3t/T)) ÷ (1 − e^(−3))，先快后慢、到时间正好显完；按弹簧跟着走。时间没到之前按钮是 aria-disabled，不会让键盘焦点掉下去。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-chem-thermometer id="thermo" value="20" time="540" label="显影液温度计"></mo-chem-thermometer></div>
+        <p>药液温度计：拖动玻璃管或聚焦后用方向键调温度（每次 0.5 °C，PageUp/PageDown 2 °C）；读数按 20 °C 下 9 分钟换算出当前温度的显影时间，超出 18–24 °C 会提醒。</p>
+        <output class="log" data-log="thermo"></output>
+        <span class="how"><b>怎么做的</b>常用经验：每高 1 °C 显影时间约短 8%，即 t = t₂₀ × e^(−0.081 × (温度 − 20))。液柱按弹簧到位后静止。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-step-wedge id="wedge" value="4" label="梯尺"></mo-step-wedge></div>
+        <p>灰阶梯尺：拖动探头或聚焦后用方向键沿 21 级移动（PageUp/PageDown 每次 5 级），读出这一级的密度和透光百分比。</p>
+        <output class="log" data-log="wedge"></output>
+        <span class="how"><b>怎么做的</b>每级密度差 0.15，密度 D = log₁₀(1 ÷ 透光率)，所以 0.3 是一半的光、1.0 是十分之一。下面的灯箱是会发光的部件，随整页呼吸只变亮度。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-film-advance id="film" value="8" frames="36" label="过片扳手"></mo-film-advance></div>
+        <p>过片扳手：点扳手（或聚焦后按空格、回车）过一张片，计数窗跟着走；拍满 36 张显示 E，扳手就扳不动了，“倒片”从头开始。</p>
+        <output class="log" data-log="film"></output>
+        <span class="how"><b>怎么做的</b>扳手先按弹簧甩到 −128°，220 毫秒后按同一个弹簧回到 0°；计数窗第一张之前是 S，用完是 E。减少动态效果时扳手不动，只有数字变。</span>
+      </article>
+    </section>
+    <h2 id="bench">工作台</h2>
+    <section class="grid" aria-label="工作台">
+      <article>
+        <div class="stage"><mo-negative-carrier id="carrier" label="底片夹"></mo-negative-carrier></div>
+        <p>底片夹：“向左转”“向右转”每次 90°，“翻面”把底片正反面对调；聚焦底片后按 R、L、F 也行。</p>
+        <output class="log" data-log="carrier"></output>
+        <span class="how"><b>怎么做的</b>转动走较短的那一边（从 270° 到 0° 只转 90°），翻面是把横向缩放从 1 按弹簧走到 −1，中间会经过“侧着”的那一刻。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-enlarging-easel id="easel" paper="8x10" min-border="5" label="尺板"></mo-enlarging-easel></div>
+        <p>放大尺板：聚焦右边或下边的挡条用方向键调画面宽高（每次 1 毫米，PageUp/PageDown 1 厘米），也可以拖角落一次调两边；读数给出画面尺寸和每边白边。</p>
+        <output class="log" data-log="easel"></output>
+        <span class="how"><b>怎么做的</b>画面始终居中，白边 = (纸宽 − 画面宽) ÷ 2；挡条不会让白边窄于 min-border。两个挡条各是一个滑块，读屏能分别调。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-paper-trimmer id="trimmer" length="254" value="40" label="裁纸刀"></mo-paper-trimmer></div>
+        <p>裁纸刀：拖动红色靠线或聚焦后用方向键设试条宽度（每次 1 毫米），“裁”让刀臂落下再抬起，相纸短一截；“换一张”重新开始。</p>
+        <output class="log" data-log="trimmer"></output>
+        <span class="how"><b>怎么做的</b>剩余长度 = 原长 − 条宽；窄于 10 毫米或宽过剩下的纸时不会裁，按钮变成 aria-disabled 并说明原因。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-paper-safe id="paperbox" value="25" label="相纸箱"></mo-paper-safe></div>
+        <p>相纸安全箱：点抽屉打开或关上，只有开着时“取一张”才能用，取到空为止。开灯前记得关上。</p>
+        <output class="log" data-log="paperbox"></output>
+        <span class="how"><b>怎么做的</b>抽屉是一个展开按钮（aria-expanded），按弹簧滑出、到位后静止；取纸时数字减一，空了会说出来。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 18.9 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/darkroom-18-9.md">docs/darkroom-18-9.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    import { use } from '../dist/runtime.js';
+    import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
+    // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
+    // the switch below turns it back to 17 (each widget keeps its own lap)
+    use(breathModule);
+    const breath = getBreath();
+    defineMoAliases();
+    defineWidgets('18.9');
+
+    const html = document.documentElement;
+    const dot = document.getElementById('dot');
+    const b18 = document.getElementById('era18');
+    const b17 = document.getElementById('era17');
+    const note = document.getElementById('era-note');
+    const setEra = (era) => {
+      // sync first, then the attribute: the widgets relink when data-mo-era changes
+      breath.configure({ sync: era === '18' });
+      html.setAttribute('data-mo-era', era);
+      b18.setAttribute('aria-pressed', String(era === '18'));
+      b17.setAttribute('aria-pressed', String(era === '17'));
+      if (era === '18') breath.align(dot);
+      else (dot.style.setProperty('--mo-breath-period', '4000ms'), dot.style.setProperty('--mo-breath-delay', '0ms'));
+      note.textContent = era === '18' ? '现在：整页共用 5.5 秒的呼吸' : '现在：每个组件按自己的节奏';
+    };
+    b18.addEventListener('click', () => setEra('18'));
+    b17.addEventListener('click', () => setEra('17'));
+    setEra('18');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const s1 = (n) => `${n.toFixed(1)} 秒`;
+    on('#timer', 'change', (d) => log('timer', `设成 ${s1(d.value)}`));
+    on('#timer', 'start', (d) => log('timer', `开始曝光 ${s1(d.seconds)}`));
+    on('#timer', 'done', (d) => log('timer', `曝光完成，第 ${d.count} 次`));
+    on('#timer', 'cancel', (d) => log('timer', `提前停了，还剩 ${s1(d.left)}`));
+    on('#safe', 'change', (d) => log('safe', d.on ? `${d.filter === 'red' ? '红色' : '琥珀色'}，${d.safe ? '安全' : '不安全'}` : '关了'));
+    on('#strip', 'change', (d) => log('strip', `第 ${d.index + 1} 段：${s1(d.seconds)}`));
+    on('#lens', 'change', (d) => log('lens', `f/${d.f}：${s1(d.seconds)}`));
+    on('#trays', 'move', (d) => log('trays', `放进了${d.name}`));
+    on('#trays', 'ready', (d) => log('trays', `${d.name}时间到了`));
+    on('#trays', 'finish', () => log('trays', '照片冲好了'));
+    on('#trays', 'reset', () => log('trays', '药盘清空了'));
+    on('#thermo', 'change', (d) => log('thermo', `${d.temp.toFixed(1)} °C：显影 ${Math.floor(d.seconds / 60)} 分 ${d.seconds % 60} 秒`));
+    on('#wedge', 'change', (d) => log('wedge', `第 ${d.step} 级：密度 ${d.density.toFixed(2)}，透光 ${d.transmission}%`));
+    on('#film', 'advance', (d) => log('film', `第 ${d.frame} 张`));
+    on('#film', 'end', () => log('film', '整卷拍完了'));
+    on('#film', 'rewind', (d) => log('film', `倒片，共 ${d.was} 张`));
+    on('#carrier', 'change', (d) => log('carrier', `转到 ${d.rotate}°${d.flip ? '，翻面' : ''}`));
+    on('#easel', 'change', (d) => log('easel', `${d.width} × ${d.height} 毫米，白边 ${d.border[0]} / ${d.border[1]}`));
+    on('#trimmer', 'cut', (d) => log('trimmer', `裁下第 ${d.count} 条，剩 ${d.left} 毫米`));
+    on('#trimmer', 'reset', () => log('trimmer', '换了一张新纸'));
+    on('#paperbox', 'open', () => log('paperbox', '抽屉开了'));
+    on('#paperbox', 'close', () => log('paperbox', '抽屉关了'));
+    on('#paperbox', 'take', (d) => log('paperbox', `取出一张，还剩 ${d.left} 张`));
+  </script>
+</body>
+</html>
