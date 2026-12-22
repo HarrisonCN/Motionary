@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var flingKit19 = require('../chunks/fling-kit-19-Dn1Z-N7u.cjs');
 var inspiredKit21$1 = require('../chunks/inspired-kit-21-XNsaKhjX.cjs');
-var inspiredKit21 = require('../chunks/inspired-kit-21-lcIO1POW.cjs');
+var inspiredKit21 = require('../chunks/inspired-kit-21-BeaqfDc0.cjs');
 
 function defineStretchDots(tag = 'usa-stretch-dots') {
     const ctor = base.defineElement(tag, (Base) => class StretchDots extends Base {

@@ -7,7 +7,7 @@
  * pack, the code in five flavours and a generated design note (library-data.js). Deep link: library.html#c-<id>.
  */
 import { GALLERY, CODE_TABS, componentSnippets, categoryOf } from './components-catalog.js';
-import { filterLibrary, libraryCategories, newestSince, stageTone, rebuildPack, designNotes } from './library-data.js';
+import { filterLibrary, libraryCategories, newestSince, stageTone, rebuildPack, designNotes, replicaGroups, isReplica } from './library-data.js';
 import { installTimeWarp, SPEEDS, speedLabel } from './time-warp.js';
 import { springEase } from './damped.js';
 import { moName } from './select-tray.js';
@@ -28,6 +28,8 @@ const STR = {
     'code.kind': '写法', 'code.copy': '复制代码', copied: '已复制', copyFail: '复制没成功，请手动选中复制',
     'notes.what': '是什么', 'notes.moves': '怎么动', 'notes.promise': '保证', 'notes.facts': '资料',
     helper: '函数', since: (v) => `${v} 加入`,
+    'reps.h': '复刻作品', 'reps.jump': '按出处跳转', 'reps.lead': '在 𝕏 和其他网站上看到的好动效，我们重新做成了真组件，全部摆在这里，直接上手玩。每一组都注明了出处，点卡片进分屏工作台。',
+    'reps.side': '复刻作品', 'reps.source': '看原作', 'reps.count': (n) => `${n} 件`, 'reps.many': (names) => `来自 ${names} 等人的帖子`, 'reps.mark': '复刻',
   },
   en: {
     skip: 'Skip to components', 'nav.site': 'Site', 'nav.library': 'Library', 'nav.store': 'Animation store', 'nav.gallery': 'Gallery', 'nav.spec': 'Design spec',
@@ -44,6 +46,8 @@ const STR = {
     'code.kind': 'Flavour', 'code.copy': 'Copy code', copied: 'Copied', copyFail: 'Copy failed, please select and copy by hand',
     'notes.what': 'What it is', 'notes.moves': 'How it moves', 'notes.promise': 'Guarantees', 'notes.facts': 'Facts',
     helper: 'function', since: (v) => `since ${v}`,
+    'reps.h': 'Rebuilt', 'reps.jump': 'Jump to a source', 'reps.lead': 'Good motion we saw on 𝕏 and around the web, rebuilt as real components and laid out right here to play with. Every group names its source; open any card in the split workbench.',
+    'reps.side': 'Rebuilt', 'reps.source': 'See the original', 'reps.count': (n) => `${n} pieces`, 'reps.many': (names) => `From posts by ${names} and others`, 'reps.mark': 'rebuilt',
   },
 };
 
@@ -73,6 +77,7 @@ const T = (k, ...a) => {
   return typeof v === 'function' ? v(...a) : v;
 };
 const NEWEST = newestSince(GALLERY);
+const REPLICAS = replicaGroups(GALLERY);
 
 /* ---------------- static text ---------------- */
 function applyText() {
@@ -92,6 +97,7 @@ function renderCats() {
   $('#lib-cats').innerHTML = [
     row('all', '◻', T('all'), GALLERY.length),
     row('new', '✦', T('newest'), newCount),
+    `<li><button type="button" data-jump="replicas"><span class="ico" aria-hidden="true">↺</span><span class="name">${esc(T('reps.side'))}</span><span class="lib-count">${REPLICAS.reduce((n, g) => n + g.items.length, 0)}</span></button></li>`,
     '<li class="sep" role="presentation"></li>',
     ...cats.map((c) => row(c.id, c.icon, c[state.lang], c.count)),
   ].join('');
@@ -103,8 +109,9 @@ function cardHTML(item) {
   const name = item.kind === 'helper' ? item.fn + '()' : moName(item.tag);
   const isNew = item.since && NEWEST.includes(item.since);
   const badge = item.since ? `<span class="lib-badge${isNew ? ' is-new' : ''}">${esc(item.since)}</span>` : '';
+  const mark = isReplica(item) ? `<span class="lib-rep-mark">${esc(T('reps.mark'))}</span>` : '';
   return `<li class="lib-card"><button type="button" data-id="${esc(item.id)}" aria-label="${esc(item.title[state.lang])}">`
-    + `<div class="lib-stage" data-tone="${stageTone(item)}" data-id="${esc(item.id)}"><span class="lib-ph" aria-hidden="true">${esc(name)}</span></div>`
+    + `<div class="lib-stage" data-tone="${stageTone(item)}" data-id="${esc(item.id)}"><span class="lib-ph" aria-hidden="true">${esc(name)}</span>${mark}</div>`
     + `<div class="lib-cap"><span><b>${esc(item.title[state.lang])}</b><small>${esc(cat ? cat[state.lang] : item.category)} · ${esc(name)}</small></span>${badge}</div>`
     + '</button></li>';
 }
@@ -118,13 +125,32 @@ function renderGrid() {
   $('#lib-heading').textContent = state.cat === 'all' ? T('all') : state.cat === 'new' ? T('newest') : cat ? cat[state.lang] : state.cat;
   $('#lib-total').textContent = String(state.list.length);
   $('#lib-sub').textContent = state.cat === 'new' ? T('sub.new', NEWEST.join(' / ')) : cat ? cat.desc[state.lang] : T('sub.all');
-  for (const stage of document.querySelectorAll('#lib-grid .lib-stage')) thumbs.observe(stage);
+  for (const stage of document.querySelectorAll('#lib-grid .lib-stage, #reps-groups .lib-stage')) thumbs.observe(stage);
+}
+
+/* ---------------- 18.7: the rebuilt pieces, all of them, right on the home page ---------------- */
+function renderReplicas() {
+  const total = REPLICAS.reduce((n, g) => n + g.items.length, 0);
+  $('#reps-total').textContent = String(total);
+  $('#reps-jump').innerHTML = REPLICAS.map((g) => `<a href="#reps-${esc(g.key.replace(/[^a-z0-9]+/gi, '-'))}">${esc(g.name[state.lang])} <span class="lib-count">${g.items.length}</span></a>`).join('');
+  $('#reps-groups').innerHTML = REPLICAS.map((g) => {
+    const id = `reps-${g.key.replace(/[^a-z0-9]+/gi, '-')}`;
+    const who = g.key === 'x' ? T('reps.many', g.authors.slice(0, 4).join(', ')) : [g.handle ? '@' + g.handle : g.site, g.date].filter(Boolean).join(' · ');
+    const note = g.note ? `<p class="lib-reps-note">${esc(g.note[state.lang] || g.note.en)}</p>` : '';
+    const link = g.url ? `<a class="lib-reps-src" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(T('reps.source'))} ↗</a>` : '';
+    return `<article class="lib-reps-group" id="${esc(id)}" aria-labelledby="${esc(id)}-h">`
+      + `<header class="lib-reps-gh"><div><h3 id="${esc(id)}-h">${esc(g.name[state.lang])}</h3><p class="lib-reps-meta"><span>${esc(who)}</span><span class="lib-badge">${esc(g.since)}</span><span class="lib-count">${esc(T('reps.count', g.items.length))}</span></p>${note}</div>${link}</header>`
+      + `<ul class="lib-grid lib-reps-grid">${g.items.map(cardHTML).join('')}</ul></article>`;
+  }).join('');
+  for (const stage of document.querySelectorAll('#reps-groups .lib-stage')) thumbs.observe(stage);
 }
 
 /**
  * Live thumbnails: an iframe per visible card, at most LOADING loading at once and LIVE alive at once (the oldest
  * off-screen one is dropped first), so a 500-card wall stays light.
  */
+// `?thumbs=full` makes every live card load the whole library, as before 18.7.1 (to compare the two)
+const FULL_THUMBS = new URLSearchParams(location.search).get('thumbs') === 'full';
 const thumbs = (() => {
   const LOADING = 4;
   const LIVE = 18;
@@ -133,13 +159,20 @@ const thumbs = (() => {
   let busy = 0;
   let gen = 0; // bumped on every re-render, so a frame from the old wall never releases a slot of the new one
   const visible = new Set();
+  // 18.7.1: a live card off screen keeps its frame but stops moving (thumb.js holds its frames and animations)
+  const tell = (stage) => {
+    const f = stage.querySelector('iframe');
+    try { f?.contentWindow?.postMessage({ type: 'motionary:thumb-visible', visible: visible.has(stage) }, location.origin); } catch { /* not loaded yet */ }
+  };
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) {
         visible.add(e.target);
         if (!e.target.querySelector('iframe') && !queue.includes(e.target)) queue.push(e.target);
+        else tell(e.target);
       } else {
         visible.delete(e.target);
+        tell(e.target);
         const i = queue.indexOf(e.target);
         if (i >= 0) queue.splice(i, 1);
       }
@@ -172,11 +205,11 @@ const thumbs = (() => {
     f.tabIndex = -1;
     f.setAttribute('aria-hidden', 'true');
     f.title = '';
-    f.src = `thumb.html?id=${encodeURIComponent(stage.dataset.id)}&mode=card&theme=${stage.dataset.tone}`;
+    f.src = `thumb.html?id=${encodeURIComponent(stage.dataset.id)}&mode=card&theme=${stage.dataset.tone}${FULL_THUMBS ? '&load=full' : ''}`;
     let released = false;
     const mine = gen;
     const release = () => { if (!released && mine === gen) { released = true; busy--; pump(); } };
-    f.addEventListener('load', () => ready(f, release), { once: true });
+    f.addEventListener('load', () => { ready(f, release); if (!visible.has(stage)) tell(stage); }, { once: true });
     setTimeout(release, 8000); // a slow frame never blocks the queue
     stage.append(f);
     alive.push(stage);
@@ -344,6 +377,8 @@ async function copy(text) {
 
 /* ---------------- events ---------------- */
 $('#lib-cats').addEventListener('click', (e) => {
+  const j = e.target.closest('button[data-jump]');
+  if (j) return $('#' + j.dataset.jump)?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   const b = e.target.closest('button[data-cat]');
   if (!b) return;
   state.cat = b.dataset.cat;
@@ -352,6 +387,10 @@ $('#lib-cats').addEventListener('click', (e) => {
   $('#main').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
 });
 $('#lib-grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-id]');
+  if (b) openItem(b.dataset.id);
+});
+$('#reps-groups').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-id]');
   if (b) openItem(b.dataset.id);
 });
@@ -368,6 +407,7 @@ $('#lib-lang').addEventListener('click', () => {
   store.set('usa-showcase:lang', state.lang);
   applyText();
   renderCats();
+  renderReplicas();
   renderGrid();
   if (state.open) renderPanel(state.open);
 });
@@ -448,6 +488,7 @@ applyText();
 $('#nav-count').textContent = String(GALLERY.length);
 $('#wb-speed-out').textContent = speedLabel(SPEEDS[state.speed]);
 renderCats();
+renderReplicas();
 renderGrid();
 routeFromHash();
 

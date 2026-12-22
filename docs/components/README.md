@@ -1,4 +1,4 @@
-# Motionary components (588)
+# Motionary components (594)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -108,9 +108,11 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-flow-edge>`](usa-flow-edge.md) — Flow Edge
 - [`<mo-fluff-mascot>`](usa-fluff-mascot.md) — Fluff Mascot
 - [`<mo-fluid-orb>`](usa-fluid-orb.md) — Fluid orb · Requires: motionary/runtime/spatial-instruments
+- [`<mo-fluted-glass>`](usa-fluted-glass.md) — Fluted Glass
 - [`<mo-follow-eyes>`](usa-follow-eyes.md) — Follow eyes
 - [`<mo-form-stepper>`](usa-form-stepper.md) — Validated form steps
 - [`<mo-fortune-cookie>`](usa-fortune-cookie.md) — Fortune cookie
+- [`<mo-frost-card>`](usa-frost-card.md) — Frost Card
 - [`<mo-fullscreen-menu>`](usa-fullscreen-menu.md) — Full-screen menu (circle / curtain reveal)
 - [`<mo-gauge>`](usa-gauge.md) — Spring gauge
 - [`<mo-gear-train>`](usa-gear-train.md) — Gear train
@@ -129,6 +131,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-glass-date-reel>`](usa-glass-date-reel.md) — Glass date reel
 - [`<mo-glass-dialog>`](usa-glass-dialog.md) — Glass dialog
 - [`<mo-glass-dropdown>`](usa-glass-dropdown.md) — Glass dropdown
+- [`<mo-glass-folder>`](usa-glass-folder.md) — Glass Folder
 - [`<mo-glass-input>`](usa-glass-input.md) — Glass input
 - [`<mo-glass-menu>`](usa-glass-menu.md) — Glass menu
 - [`<mo-glass-popover>`](usa-glass-popover.md) — Glass popover
@@ -233,6 +236,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-paper-plane>`](usa-paper-plane.md) — Paper plane send
 - [`<mo-particle-button>`](usa-particle-button.md) — Particle glass button
 - [`<mo-particle-icon>`](usa-particle-icon.md) — Morphing particle icon
+- [`<mo-particle-orb>`](usa-particle-orb.md) — Particle Orb
 - [`<mo-password>`](usa-password.md) — Private password field
 - [`<mo-pause-all>`](usa-pause-all.md) — Pause all motion
 - [`<mo-paw-refresh>`](usa-paw-refresh.md) — Paw Refresh
@@ -280,6 +284,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-rotary-dial>`](usa-rotary-dial.md) — Rotary dial
 - [`<mo-route-sparkline>`](usa-route-sparkline.md) — Route sparkline
 - [`<mo-rubber-stamp>`](usa-rubber-stamp.md) — Rubber stamp
+- [`<mo-sand-player>`](usa-sand-player.md) — Sand Player
 - [`<mo-sand-rake>`](usa-sand-rake.md) — Zen sand rake
 - [`<mo-scatter-field>`](usa-scatter-field.md) — Scatter field
 - [`<mo-scene>`](usa-scene.md) — Cinematic scene
@@ -335,6 +340,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-storyboard>`](usa-storyboard.md) — Storyboard
 - [`<mo-strength-meter>`](usa-strength-meter.md) — Strength meter
 - [`<mo-stretch-dots>`](usa-stretch-dots.md) — Stretch dots
+- [`<mo-studio-rail>`](usa-studio-rail.md) — Studio Rail
 - [`<mo-subscribe>`](usa-subscribe.md) — Newsletter sign-up
 - [`<mo-suggestion-chips>`](usa-suggestion-chips.md) — Suggestion chips
 - [`<mo-sun-timeline>`](usa-sun-timeline.md) — Sun timeline

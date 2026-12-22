@@ -3590,6 +3590,58 @@
       "usa:change": [
         "{index, stop}"
       ]
+    },
+    "usa-frost-card": {
+      "usa:scrub": [
+        "{hour, ice, index, temp}"
+      ]
+    },
+    "usa-glass-folder": {
+      "usa:action": [
+        "{action}"
+      ],
+      "usa:locked": [
+        "{}"
+      ],
+      "usa:toggle": [
+        "{open}"
+      ]
+    },
+    "usa-particle-orb": {
+      "usa:stage": [
+        "{index, stage}"
+      ]
+    },
+    "usa-sand-player": {
+      "usa:ended": [
+        "{}"
+      ],
+      "usa:pause": [
+        "{time}"
+      ],
+      "usa:play": [
+        "{time}"
+      ],
+      "usa:seek": [
+        "{time}"
+      ],
+      "usa:skip": [
+        "{direction}"
+      ],
+      "usa:volume": [
+        "{volume}"
+      ]
+    },
+    "usa-studio-rail": {
+      "usa:action": [
+        "{action}"
+      ],
+      "usa:collapse": [
+        "{collapsed}"
+      ],
+      "usa:select": [
+        "{id}"
+      ]
     }
   }
 }

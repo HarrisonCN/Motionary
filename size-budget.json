@@ -2577,6 +2577,36 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/glass-folder' (per-entry, fixed)",
+    "import": "import { defineGlassFolder } from 'pkg/widgets/glass-folder'; console.log(defineGlassFolder);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/sand-player' (per-entry, fixed)",
+    "import": "import { defineSandPlayer } from 'pkg/widgets/sand-player'; console.log(defineSandPlayer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/frost-card' (per-entry, fixed)",
+    "import": "import { defineFrostCard } from 'pkg/widgets/frost-card'; console.log(defineFrostCard);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/studio-rail' (per-entry, fixed)",
+    "import": "import { defineStudioRail } from 'pkg/widgets/studio-rail'; console.log(defineStudioRail);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/fluted-glass' (per-entry, fixed)",
+    "import": "import { defineFlutedGlass } from 'pkg/widgets/fluted-glass'; console.log(defineFlutedGlass);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/particle-orb' (per-entry, fixed)",
+    "import": "import { defineParticleOrb } from 'pkg/widgets/particle-orb'; console.log(defineParticleOrb);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/glass-button' (per-entry, fixed)",
     "import": "import { defineGlassButton } from 'pkg/widgets/glass-button'; console.log(defineGlassButton);",
     "limit": 0

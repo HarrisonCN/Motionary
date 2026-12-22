@@ -349,7 +349,8 @@ describe('native bridge: message origin validation (13.3.0)', () => {
     const WORKER_ONLY = ['src/components/fx2/perf3.ts'];
     const listeners = files.filter((f) => !WORKER_ONLY.includes(f) && /addEventListener(\?\.)?\(\s*['"]message['"]|(^|[^.\w])onmessage\s*=/m.test(read(f)));
     // 16.2: studio/plugins.ts hosts sandboxed plugin iframes (listener checks e.source === iframe.contentWindow) and its own Workers.
-    expect(listeners.sort()).toEqual(['figma-plugin/ui.html', 'showcase/run.html', 'src/components/bridge/index.ts', 'src/components/studio/plugins.ts']);
+    // 18.7.1: showcase/thumb.js hears on / off screen from the library page (checks e.source === parent and the origin).
+    expect(listeners.sort()).toEqual(['figma-plugin/ui.html', 'showcase/run.html', 'showcase/thumb.js', 'src/components/bridge/index.ts', 'src/components/studio/plugins.ts']);
     for (const f of listeners) expect(read(f), f).toMatch(/\.source\b|isTrustedMessage/);
   });
 

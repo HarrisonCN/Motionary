@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Six scenes: six widgets registered with `defineWidgets('18.7')`, rebuilt from a clip that Dario (@dariosolenne) shared on X on 2026-12-19 (original code, no code, art or wording from it): `<mo-glass-folder>` (a frosted glass pocket whose papers fan out on hover; light, frost and dark tones and a locked folder), `<mo-sand-player>` (a glass player over a raked sand garden whose rings swell while it plays), `<mo-frost-card>` (a weather card with ice ferns on its glass, a warm spot under the pointer and a road-surface chart you can scrub), `<mo-studio-rail>` (an app sidebar whose active item becomes a white tab joined to a slim rail, sliding on a spring; folds to icons), `<mo-fluted-glass>` (a picture through reeded glass, flutes leaning after the pointer) and `<mo-particle-orb>` (an AI orb of points that flows between six stage shapes with status chips). Helpers in `scenes-kit-18.ts`; docs in `docs/six-scenes-18-7.md`.
+- Library home page: every rebuilt piece (81 so far, any catalog item with `inspiration`) is now laid out live in a "Rebuilt" section right on `showcase/library.html`, grouped by source with a link to the original, plus a sidebar entry that jumps to it. No extra page to open; the older demo pages keep working as deep links. `replicaGroups()` / `isReplica()` in `showcase/library-data.js`.
+
+### Fixed
+- `<mo-sand-player>` and `<mo-ascii-print>` size themselves from their own width (they are size containers), so inside a parent that centres its children, like every showcase stage and the library workbench, they shrank to a sliver. Both now fill the width they are given (`width: 100%` on the host); in normal page flow nothing changes.
+- Library cards: a long tag name under a card made the card's column wider than the card, so the live preview was cut off on the right and the cards in a row came out at different sizes. The card column is now `minmax(0, 1fr)` and the caption truncates.
+- Library home page speed: every live card used to load and parse the whole library (711 modules, 7.5 MB of JS) in its own frame, so a screen of cards parsed tens of megabytes and the page stuttered. A card whose demo needs only its own components (no wiring, no runtime prerequisites; all 81 rebuilt pieces and 445 of the 725 library cards) now loads just those entries, `dist/widgets/<name>.js` with their chunks: 108 kB at the median for the rebuilt pieces, 213 kB on average. If any component in the demo is still undefined after that, the card loads the whole library as before. `?thumbs=full` on the library page (or `&load=full` on a preview) keeps the old way, for comparison.
+- Library home page: a card scrolled off screen stops moving. The page tells each live frame whether it is on screen, and an off-screen frame holds its requestAnimationFrame callbacks and pauses its CSS / Web Animations and videos; everything resumes where it was when the card comes back. With reduced motion, a card shows its first moments and then holds still.
+- Live previews (`showcase/thumb.html`): a wall of cards asks for many modules at once and a busy connection can drop one, which left "Preview unavailable offline" on a few cards. A preview now reloads itself up to twice, a little later each time, before showing that message.
+
+### Tests
+- `test/browser/home-perf-18-7.spec.mjs` (Chromium): the home page with light cards against `?thumbs=full` (long tasks, frame rate, light-path count), an off-screen card holding still and resuming, and every rebuilt piece rendering on the light path with nothing left undefined.
+- `test/six-scenes-18-7.test.ts`: the kit maths (fan, rings, series, chart path, frost branches, rail parsing, flutes, orb shapes) and per element markup, ARIA, keyboard and events; `replicaGroups()` covers every rebuilt piece once.
+
 ## [18.6.0] - 2026-12-14 — Field kit
 
 Release: builds on 18.5.0 (#256). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.

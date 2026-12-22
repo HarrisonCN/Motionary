@@ -48,8 +48,9 @@ import * as quietRoom from './quiet-room.js';
 import * as liquidGlassKit from './liquid-glass-kit.js';
 import * as guanmo18 from './guanmo-18.js';
 import * as fieldKit from './field-kit.js';
+import * as sixScenes from './six-scenes.js';
 
-export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys, retroGadgets, spatialMaterial, shapeStudio, workbench, everydayMachines, celebrate, liquidGlassKit, quietRoom, guanmo18, fieldKit];
+export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys, retroGadgets, spatialMaterial, shapeStudio, workbench, everydayMachines, celebrate, liquidGlassKit, quietRoom, guanmo18, fieldKit, sixScenes];
 
 /** item id → (stage, lib, T) => void: live-demo wiring contributed by the extensions. */
 export const WIRES = Object.assign({}, ...EXTENSIONS.map((e) => e.wire || {}));
