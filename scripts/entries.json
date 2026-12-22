@@ -1587,6 +1587,162 @@
  },
  {
   "kind": "widget",
+  "name": "postage-scale",
+  "entry": "motionary/widgets/postage-scale",
+  "src": "src/entries/widgets/postage-scale.ts",
+  "tag": "usa-postage-scale",
+  "define": "definePostageScale",
+  "types": [
+   "UsaPostageScaleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/postage-scale"
+ },
+ {
+  "kind": "widget",
+  "name": "wax-seal",
+  "entry": "motionary/widgets/wax-seal",
+  "src": "src/entries/widgets/wax-seal.ts",
+  "tag": "usa-wax-seal",
+  "define": "defineWaxSeal",
+  "types": [
+   "UsaWaxSealElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/wax-seal"
+ },
+ {
+  "kind": "widget",
+  "name": "postmark",
+  "entry": "motionary/widgets/postmark",
+  "src": "src/entries/widgets/postmark.ts",
+  "tag": "usa-postmark",
+  "define": "definePostmark",
+  "types": [
+   "UsaPostmarkElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/postmark"
+ },
+ {
+  "kind": "widget",
+  "name": "pigeonholes",
+  "entry": "motionary/widgets/pigeonholes",
+  "src": "src/entries/widgets/pigeonholes.ts",
+  "tag": "usa-pigeonholes",
+  "define": "definePigeonholes",
+  "types": [
+   "UsaPigeonholesElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pigeonholes"
+ },
+ {
+  "kind": "widget",
+  "name": "po-box",
+  "entry": "motionary/widgets/po-box",
+  "src": "src/entries/widgets/po-box.ts",
+  "tag": "usa-po-box",
+  "define": "definePoBox",
+  "types": [
+   "UsaPoBoxElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/po-box"
+ },
+ {
+  "kind": "widget",
+  "name": "stamp-sheet",
+  "entry": "motionary/widgets/stamp-sheet",
+  "src": "src/entries/widgets/stamp-sheet.ts",
+  "tag": "usa-stamp-sheet",
+  "define": "defineStampSheet",
+  "types": [
+   "UsaStampSheetElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/stamp-sheet"
+ },
+ {
+  "kind": "widget",
+  "name": "franking-meter",
+  "entry": "motionary/widgets/franking-meter",
+  "src": "src/entries/widgets/franking-meter.ts",
+  "tag": "usa-franking-meter",
+  "define": "defineFrankingMeter",
+  "types": [
+   "UsaFrankingMeterElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/franking-meter"
+ },
+ {
+  "kind": "widget",
+  "name": "pneumatic-tube",
+  "entry": "motionary/widgets/pneumatic-tube",
+  "src": "src/entries/widgets/pneumatic-tube.ts",
+  "tag": "usa-pneumatic-tube",
+  "define": "definePneumaticTube",
+  "types": [
+   "UsaPneumaticTubeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/pneumatic-tube"
+ },
+ {
+  "kind": "widget",
+  "name": "parcel-twine",
+  "entry": "motionary/widgets/parcel-twine",
+  "src": "src/entries/widgets/parcel-twine.ts",
+  "tag": "usa-parcel-twine",
+  "define": "defineParcelTwine",
+  "types": [
+   "UsaParcelTwineElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/parcel-twine"
+ },
+ {
+  "kind": "widget",
+  "name": "letter-opener",
+  "entry": "motionary/widgets/letter-opener",
+  "src": "src/entries/widgets/letter-opener.ts",
+  "tag": "usa-letter-opener",
+  "define": "defineLetterOpener",
+  "types": [
+   "UsaLetterOpenerElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/letter-opener"
+ },
+ {
+  "kind": "widget",
+  "name": "mail-bag",
+  "entry": "motionary/widgets/mail-bag",
+  "src": "src/entries/widgets/mail-bag.ts",
+  "tag": "usa-mail-bag",
+  "define": "defineMailBag",
+  "types": [
+   "UsaMailBagElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/mail-bag"
+ },
+ {
+  "kind": "widget",
+  "name": "mail-slot",
+  "entry": "motionary/widgets/mail-slot",
+  "src": "src/entries/widgets/mail-slot.ts",
+  "tag": "usa-mail-slot",
+  "define": "defineMailSlot",
+  "types": [
+   "UsaMailSlotElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/mail-slot"
+ },
+ {
+  "kind": "widget",
   "name": "glass-folder",
   "entry": "motionary/widgets/glass-folder",
   "src": "src/entries/widgets/glass-folder.ts",

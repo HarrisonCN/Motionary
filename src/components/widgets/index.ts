@@ -265,6 +265,18 @@ import { definePendulumClock, type UsaPendulumClockElement } from './pendulum-cl
 import { defineAquarium, type UsaAquariumElement } from './aquarium';
 import { defineMoonPhase, type UsaMoonPhaseElement } from './moon-phase';
 import { definePinwheel, type UsaPinwheelElement } from './pinwheel';
+import { definePostageScale, type UsaPostageScaleElement } from './postage-scale';
+import { defineWaxSeal, type UsaWaxSealElement } from './wax-seal';
+import { definePostmark, type UsaPostmarkElement } from './postmark';
+import { definePigeonholes, type UsaPigeonholesElement } from './pigeonholes';
+import { definePoBox, type UsaPoBoxElement } from './po-box';
+import { defineStampSheet, type UsaStampSheetElement } from './stamp-sheet';
+import { defineFrankingMeter, type UsaFrankingMeterElement } from './franking-meter';
+import { definePneumaticTube, type UsaPneumaticTubeElement } from './pneumatic-tube';
+import { defineParcelTwine, type UsaParcelTwineElement } from './parcel-twine';
+import { defineLetterOpener, type UsaLetterOpenerElement } from './letter-opener';
+import { defineMailBag, type UsaMailBagElement } from './mail-bag';
+import { defineMailSlot, type UsaMailSlotElement } from './mail-slot';
 import { defineCompass, type UsaCompassElement } from './compass';
 import { defineBarometer, type UsaBarometerElement } from './barometer';
 import { defineRainGauge, type UsaRainGaugeElement } from './rain-gauge';
@@ -763,6 +775,18 @@ export { definePendulumClock, type UsaPendulumClockElement };
 export { defineAquarium, type UsaAquariumElement };
 export { defineMoonPhase, type UsaMoonPhaseElement };
 export { definePinwheel, type UsaPinwheelElement };
+export { definePostageScale, type UsaPostageScaleElement };
+export { defineWaxSeal, type UsaWaxSealElement };
+export { definePostmark, type UsaPostmarkElement };
+export { definePigeonholes, type UsaPigeonholesElement };
+export { definePoBox, type UsaPoBoxElement };
+export { defineStampSheet, type UsaStampSheetElement };
+export { defineFrankingMeter, type UsaFrankingMeterElement };
+export { definePneumaticTube, type UsaPneumaticTubeElement };
+export { defineParcelTwine, type UsaParcelTwineElement };
+export { defineLetterOpener, type UsaLetterOpenerElement };
+export { defineMailBag, type UsaMailBagElement };
+export { defineMailSlot, type UsaMailSlotElement };
 export { defineCompass, type UsaCompassElement };
 export { defineBarometer, type UsaBarometerElement };
 export { defineRainGauge, type UsaRainGaugeElement };
@@ -1170,6 +1194,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '18.8': { 'usa-postage-scale': definePostageScale, 'usa-wax-seal': defineWaxSeal, 'usa-postmark': definePostmark, 'usa-pigeonholes': definePigeonholes, 'usa-po-box': definePoBox, 'usa-stamp-sheet': defineStampSheet, 'usa-franking-meter': defineFrankingMeter, 'usa-pneumatic-tube': definePneumaticTube, 'usa-parcel-twine': defineParcelTwine, 'usa-letter-opener': defineLetterOpener, 'usa-mail-bag': defineMailBag, 'usa-mail-slot': defineMailSlot },
   '18.7': { 'usa-glass-folder': defineGlassFolder, 'usa-sand-player': defineSandPlayer, 'usa-frost-card': defineFrostCard, 'usa-studio-rail': defineStudioRail, 'usa-fluted-glass': defineFlutedGlass, 'usa-particle-orb': defineParticleOrb },
   '18.6': { 'usa-compass': defineCompass, 'usa-barometer': defineBarometer, 'usa-rain-gauge': defineRainGauge, 'usa-anemometer': defineAnemometer, 'usa-sundial': defineSundial, 'usa-campfire': defineCampfire, 'usa-star-finder': defineStarFinder, 'usa-trail-map': defineTrailMap, 'usa-lantern': defineLantern, 'usa-kite': defineKite, 'usa-binoculars': defineBinoculars, 'usa-firefly-jar': defineFireflyJar },
   '18.0': { 'usa-line-loop': defineLineLoop, 'usa-light-loader': defineLightLoader, 'usa-pixel-status': definePixelStatus, 'usa-agent-run': defineAgentRun, 'usa-dot-matrix-gen': defineDotMatrixGen, 'usa-agent-desk': defineAgentDesk, 'usa-moment-tile': defineMomentTile, 'usa-moment-grid': defineMomentGrid, 'usa-light-study': defineLightStudy, 'usa-drop-control': defineDropControl, 'usa-cable-connect': defineCableConnect, 'usa-warm-moment': defineWarmMoment, 'usa-fluff-mascot': defineFluffMascot, 'usa-jelly-switch': defineJellySwitch, 'usa-tick-gauge': defineTickGauge, 'usa-peel-button': definePeelButton, 'usa-refract-bar': defineRefractBar, 'usa-glance-card': defineGlanceCard, 'usa-flow-edge': defineFlowEdge, 'usa-ribbon-player': defineRibbonPlayer, 'usa-download-glow': defineDownloadGlow, 'usa-bunny-state': defineBunnyState, 'usa-paw-refresh': definePawRefresh },
@@ -1700,6 +1725,30 @@ declare global {
     'mo-moon-phase': UsaMoonPhaseElement;
     'usa-pinwheel': UsaPinwheelElement;
     'mo-pinwheel': UsaPinwheelElement;
+    'usa-postage-scale': UsaPostageScaleElement;
+    'mo-postage-scale': UsaPostageScaleElement;
+    'usa-wax-seal': UsaWaxSealElement;
+    'mo-wax-seal': UsaWaxSealElement;
+    'usa-postmark': UsaPostmarkElement;
+    'mo-postmark': UsaPostmarkElement;
+    'usa-pigeonholes': UsaPigeonholesElement;
+    'mo-pigeonholes': UsaPigeonholesElement;
+    'usa-po-box': UsaPoBoxElement;
+    'mo-po-box': UsaPoBoxElement;
+    'usa-stamp-sheet': UsaStampSheetElement;
+    'mo-stamp-sheet': UsaStampSheetElement;
+    'usa-franking-meter': UsaFrankingMeterElement;
+    'mo-franking-meter': UsaFrankingMeterElement;
+    'usa-pneumatic-tube': UsaPneumaticTubeElement;
+    'mo-pneumatic-tube': UsaPneumaticTubeElement;
+    'usa-parcel-twine': UsaParcelTwineElement;
+    'mo-parcel-twine': UsaParcelTwineElement;
+    'usa-letter-opener': UsaLetterOpenerElement;
+    'mo-letter-opener': UsaLetterOpenerElement;
+    'usa-mail-bag': UsaMailBagElement;
+    'mo-mail-bag': UsaMailBagElement;
+    'usa-mail-slot': UsaMailSlotElement;
+    'mo-mail-slot': UsaMailSlotElement;
     'usa-compass': UsaCompassElement;
     'mo-compass': UsaCompassElement;
     'usa-barometer': UsaBarometerElement;

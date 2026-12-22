@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN" data-mo-era="18">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邮局 · Motionary</title>
+  <meta name="description" content="Motionary 18.8：邮局，十二样能在柜台上用的器件：邮秤、火漆印、邮戳、分拣格、信箱密码锁、整版邮票、邮资机、气送管、捆包绳、拆信刀、邮袋和门上信箱口，全部按 18 的手感做。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#eceae6}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d2cb; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .era {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px}
+    .era button {padding:8px 16px; border-radius:999px; border:1px solid #cfcac2; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .era button[aria-pressed="true"] {background:#1d2126; color:#fff; border-color:#1d2126}
+    .dot {width:14px; height:14px; border-radius:50%; background:#8a9bb8; animation:breathe var(--mo-breath-period, 4s) var(--mo-breath-delay, 0s) ease-in-out infinite}
+    @keyframes breathe {0%, 100% {transform:scale(.8); opacity:.6} 40% {transform:scale(1.15); opacity:1}}
+    @media (prefers-reduced-motion: reduce) {.dot {animation:none}}
+    .era output {font-size:.85rem; color:#4d555f}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f7f4; border:1px solid #dcd8d0; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#efede8; border:1px dashed #cbc5bb; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="field-kit.html">野外工具箱（18.6）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>邮局</h1>
+      <p>这一版做了十二样邮局柜台上的东西：邮秤、火漆印、邮戳、分拣格、信箱密码锁、整版邮票、邮资机、气送管、捆包绳、拆信刀、邮袋和门上的信箱口。每一样都是能真正操作的控件，背后有自己的算法，不是一张会动的图。</p>
+      <p class="note">它们从第一天就按 18 的规矩做：按下时下沉 2–4%，松开落在同一个弹簧上；静止时只有光在变（±3%），位置不动；只有在屏幕里的部件才呼吸，整页最多 6 个。打开“减少动态效果”时一切静止，切到 17 时回到各自的节奏。</p>
+      <div class="era">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span role="group" aria-label="页面呼吸">
+          <button type="button" id="era18" aria-pressed="true">18：共用一口气</button>
+          <button type="button" id="era17" aria-pressed="false">17：各自的节奏</button>
+        </span>
+        <output id="era-note">现在：整页共用 5.5 秒的呼吸</output>
+      </div>
+    </header>
+    <h2 id="counter">称重与封口</h2>
+    <section class="grid" aria-label="称重与封口">
+      <article>
+        <div class="stage"><mo-postage-scale id="scale" value="15" currency="¥" label="邮秤"></mo-postage-scale></div>
+        <p>邮秤：聚焦秤盘后用方向键加减重量（每次 5 克，按住 Shift 每次 50 克，PageUp/PageDown 每次 100 克，Home 清空）。读数给出档位和邮资，超过最后一档会变红。</p>
+        <output class="log" data-log="scale"></output>
+        <span class="how"><b>怎么做的</b>指针角度 = −120° + 重量 / 量程 × 240°，按弹簧（刚度 140、阻尼 18）甩过去后静止；档位从一张“最大克数 : 价格”的表里查，可以用 rates 属性换成你自己的资费。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-wax-seal id="seal" hold="1200" label="火漆印"></mo-wax-seal></div>
+        <p>火漆印：按住“盖印”（鼠标、空格或回车），火漆在印章下慢慢摊开，按满 1.2 秒凝固并显出印记；中途松手会停在那里，再按接着来。“拆封”把它掰开。</p>
+        <output class="log" data-log="seal"></output>
+        <span class="how"><b>怎么做的</b>按住时每 100 毫秒累加一次进度，进度到 1 就算封好；火漆的大小按弹簧跟着进度长。旁边的蜡烛火苗是会发光的部件，随整页的呼吸只变亮度。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-postmark id="mark" value="2026-12-24" town="上海" label="邮戳"></mo-postmark></div>
+        <p>邮戳：聚焦日期轮后用方向键拨日期（每次一天，PageUp/PageDown 一周），按“盖戳”把带地名和日期的圆戳印到邮票上，会记下盖了几次。</p>
+        <output class="log" data-log="mark"></output>
+        <span class="how"><b>怎么做的</b>日期按 UTC 正午存，换时区也不会跳天；墨色的浓淡按弹簧从 0 升到 1 然后停住，减少动态效果时直接显示。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-parcel-twine id="twine" label="包裹"></mo-parcel-twine></div>
+        <p>捆包绳：“绕一圈”把绳子绕到盒子上（纵横各两圈），绕满四圈“打结”才可用，结按弹簧收紧；“解开”全部拆掉。</p>
+        <output class="log" data-log="twine"></output>
+        <span class="how"><b>怎么做的</b>是一个四步的步骤条加一个确认：每一步只有在上一步完成后才能按，按钮失效时焦点会移到下一个能按的按钮上，键盘用户不会掉焦点。</span>
+      </article>
+    </section>
+    <h2 id="sort">分拣与投递</h2>
+    <section class="grid" aria-label="分拣与投递">
+      <article class="wide">
+        <div class="stage block"><mo-pigeonholes id="holes" letters="A12, F3, C7, J1, B4, H9" label="分拣格"></mo-pigeonholes></div>
+        <p>分拣格：托盘里是下一封信的编码，把它投进编码开头那一格。方向键在九个格子间移动，回车或空格投信，也可以直接点。投对了那一格的信摞会长高，投错会退回来。</p>
+        <output class="log" data-log="holes"></output>
+        <span class="how"><b>怎么做的</b>九个格子是一组按钮，用“漫游 tabindex”：Tab 只停在一个格子上，方向键在格子之间移动，不会让键盘用户按九次 Tab。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-pneumatic-tube id="tube" stations="柜台, 分拣, 办公室, 金库" label="气送管"></mo-pneumatic-tube></div>
+        <p>气送管：选一个站（方向键或点），按“发送”，胶囊沿管道滑过去；路越远到得越晚，到站后那一站的灯亮起，胶囊停住不动。</p>
+        <output class="log" data-log="tube"></output>
+        <span class="how"><b>怎么做的</b>到站时间 = 600 毫秒 + 每隔一站 350 毫秒；胶囊的位置按弹簧走。亮着的灯随整页呼吸只变亮度，同一时间只有一盏在呼吸。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-mail-bag id="bag" value="20" weight="50" max="5" label="邮袋"></mo-mail-bag></div>
+        <p>邮袋：“放一封”往里投（按住连续投），袋子里的信按弹簧涨高并显示重量；到 5 公斤会提示满了，不再收。“倒空”全部倒出。</p>
+        <output class="log" data-log="bag"></output>
+        <span class="how"><b>怎么做的</b>能装多少封 = 上限公斤 × 1000 ÷ 每封克数，向下取整；它是一个 meter（计量条），读屏会读出封数、重量和是否已满。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-mail-slot id="slot" value="3" label="信箱口"></mo-mail-slot></div>
+        <p>门上信箱口：点挡板（或聚焦后按空格、回车）投一封信，铜挡板往里一甩、略过头再落回关上，门后的数字加一。</p>
+        <output class="log" data-log="slot"></output>
+        <span class="how"><b>怎么做的</b>挡板先按弹簧转到 −62°，260 毫秒后再按同一个弹簧回到 0°，所以会自然地略过头再停稳；减少动态效果时挡板不动，只有数字变。</span>
+      </article>
+    </section>
+    <h2 id="desk">柜台里面</h2>
+    <section class="grid" aria-label="柜台里面">
+      <article>
+        <div class="stage"><mo-po-box id="box" code="12-30-7" label="信箱"></mo-po-box></div>
+        <p>信箱密码锁：聚焦转盘后用方向键转（每次 1 格，Shift 每次 5 格），也可以拖动；回车或“确认”取当前数字。这里的密码是 12-30-7。</p>
+        <output class="log" data-log="box"></output>
+        <span class="how"><b>怎么做的</b>转盘有 40 格，转动走较短的那一边；每取一个数就和密码的前几位比，错一个就清零重来，和真的密码锁一样不告诉你错在哪。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-stamp-sheet id="stamps" rows="3" cols="4" face="1.20" label="邮票"></mo-stamp-sheet></div>
+        <p>整版邮票：“撕一张”从右下角开始撕，和真用整版邮票时一样，下一张会描边提示；“换一版”全部补回来。</p>
+        <output class="log" data-log="stamps"></output>
+        <span class="how"><b>怎么做的</b>它其实是一个计数器：剩下的张数就是值；撕的顺序固定从最后一张往前，所以看一眼就知道还剩几张。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-franking-meter id="meter" value="2.75" currency="¥" label="邮资机"></mo-franking-meter></div>
+        <p>邮资机：Tab 到数字轮上，上下键拨当前轮子，左右键换轮子；“打印”从出口送出一条印着金额的邮资条。</p>
+        <output class="log" data-log="meter"></output>
+        <span class="how"><b>怎么做的</b>四个轮子各自 0–9 循环（和真的机械轮一样不进位），金额 = 四位数 ÷ 100；显示屏是会发光的部件，随整页呼吸只变亮度。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-letter-opener id="opener" label="拆信刀"></mo-letter-opener></div>
+        <p>拆信刀：拖动刀片，或聚焦后用方向键（每次 5%，PageUp/PageDown 25%，End 到底），刀片只能往前划；划到头信纸升出来。“换一封”重新开始。</p>
+        <output class="log" data-log="opener"></output>
+        <span class="how"><b>怎么做的</b>划开的长度只增不减（往回拖不会把信封“缝”上）；划过 96% 就算拆开，信纸按弹簧升到位后停住。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 18.8 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/post-office-18-8.md">docs/post-office-18-8.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    import { use } from '../dist/runtime.js';
+    import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
+    // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
+    // the switch below turns it back to 17 (each widget keeps its own lap)
+    use(breathModule);
+    const breath = getBreath();
+    defineMoAliases();
+    defineWidgets('18.8');
+
+    const html = document.documentElement;
+    const dot = document.getElementById('dot');
+    const b18 = document.getElementById('era18');
+    const b17 = document.getElementById('era17');
+    const note = document.getElementById('era-note');
+    const setEra = (era) => {
+      // sync first, then the attribute: the widgets relink when data-mo-era changes
+      breath.configure({ sync: era === '18' });
+      html.setAttribute('data-mo-era', era);
+      b18.setAttribute('aria-pressed', String(era === '18'));
+      b17.setAttribute('aria-pressed', String(era === '17'));
+      if (era === '18') breath.align(dot);
+      else (dot.style.setProperty('--mo-breath-period', '4000ms'), dot.style.setProperty('--mo-breath-delay', '0ms'));
+      note.textContent = era === '18' ? '现在：整页共用 5.5 秒的呼吸' : '现在：每个组件按自己的节奏';
+    };
+    b18.addEventListener('click', () => setEra('18'));
+    b17.addEventListener('click', () => setEra('17'));
+    setEra('18');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    const BAND = { Letter: '平信', 'Large letter': '大信封', 'Small parcel': '小包裹', Parcel: '包裹' };
+    on('#scale', 'change', (d) => log('scale', d.band ? `${d.value} 克：${BAND[d.band] ?? d.band}，¥${d.price.toFixed(2)}` : `${d.value} 克：超重了`));
+    on('#seal', 'seal', () => log('seal', '封好了'));
+    on('#seal', 'break', () => log('seal', '拆开了'));
+    on('#mark', 'change', (d) => log('mark', `日期拨到 ${d.value}`));
+    on('#mark', 'stamp', (d) => log('mark', `盖了第 ${d.count} 个戳：${d.value}`));
+    on('#twine', 'wrap', (d) => log('twine', `绕了 ${d.wraps} 圈`));
+    on('#twine', 'tie', () => log('twine', '打好结了'));
+    on('#twine', 'untie', () => log('twine', '解开了'));
+    on('#holes', 'sort', (d) => log('holes', d.correct ? `${d.code} 投进了 ${d.hole} 格` : `${d.code} 不归 ${d.hole} 格，退回`));
+    on('#holes', 'done', (d) => log('holes', `分完了，共 ${d.sorted} 封`));
+    on('#tube', 'send', (d) => log('tube', `从${d.from}发往${d.to}`));
+    on('#tube', 'arrive', (d) => log('tube', `到站：${d.station}`));
+    on('#bag', 'change', (d) => log('bag', `${d.value} 封，${d.kg} 公斤`));
+    on('#bag', 'full', () => log('bag', '满了'));
+    on('#bag', 'empty', (d) => log('bag', `倒出了 ${d.was} 封`));
+    on('#slot', 'post', (d) => log('slot', `投进第 ${d.value} 封`));
+    on('#box', 'open', () => log('box', '打开了'));
+    on('#box', 'fail', () => log('box', '数字不对，重来'));
+    on('#stamps', 'tear', (d) => log('stamps', `撕下一张，还剩 ${d.left} 张`));
+    on('#stamps', 'refill', () => log('stamps', '换了一整版'));
+    on('#meter', 'change', (d) => log('meter', `邮资拨到 ¥${d.value.toFixed(2)}`));
+    on('#meter', 'print', (d) => log('meter', `打出第 ${d.count} 条：¥${d.value.toFixed(2)}`));
+    on('#opener', 'open', () => log('opener', '信拆开了'));
+    on('#opener', 'reset', () => log('opener', '换了一封新信'));
+  </script>
+</body>
+</html>

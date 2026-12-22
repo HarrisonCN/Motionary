@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.8.0] - 2026-12-22 — Post office
+
+Release: builds on 18.6.0 (#257) and is also the first release with the 18.7 work (#261, #262), listed under 18.7.0 below; 18.7.0 was not published on its own. New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.
+
+### Added
+- Post office: twelve counter pieces registered with `defineWidgets('18.8')`, each a real control with its own arithmetic: `<mo-postage-scale>` (a letter scale with a postage table, `rates` for your own tariff; the price turns red past the last band), `<mo-wax-seal>` (hold Press seal until the wax sets; Break seal), `<mo-postmark>` (a date wheel, a day or a week a key, and a canceller that inks the town and the date), `<mo-pigeonholes>` (nine holes A to J; drop each letter where its code starts), `<mo-po-box>` (a 40-number combination dial; three right numbers open the door), `<mo-stamp-sheet>` (tear stamps off from the bottom right, New sheet), `<mo-franking-meter>` (four number wheels and Print), `<mo-pneumatic-tube>` (pick a station and Send; the capsule arrives after 600 ms plus 350 ms a stop), `<mo-parcel-twine>` (four wraps, then the knot), `<mo-letter-opener>` (the blade only cuts forwards; at the far end the letter rises out), `<mo-mail-bag>` (a meter in letters and kilograms that says Full) and `<mo-mail-slot>` (a letterbox flap that swings in and falls back shut).
+- Built on the 18 helpers: every pressable part uses `pressFeel()` (18.1); needles, dials, flaps, capsules, knots, ink and letters follow their value on `spring.alive` and then stand still; the parts that give off light (the candle under the wax, the meter's display, the lit lamp of the tube) use `restFeel()` with the rest family `glow` (light ±3 %, on screen only, inside the page cap of six). The kit reuses the 18.6 field helpers (`fieldPress`, `fieldGlow`, `fieldFollow`, `fieldHold`) through `post-kit-18.ts`. `npx motionary doctor --breath` knows all twelve (press group `post`).
+- `showcase/post-office.html`: the twelve pieces in three groups with a live event log and a "how it's made" note each; `docs/post-office-18-8.md`; Store and gallery cards.
+
+### Tests
+- `test/post-office-18-8.test.ts`: the arithmetic (bands, rates, the seal, dates, sorting codes, the dial, the wheels, the tube's time, twine, the bag) and per element keyboard, pointer, events, ARIA, the press marker, the `glow` rest marker, reduced motion and a `data-mo-era="17"` regression. Browser spec `test/browser/post-office-18-8.spec.mjs`: every piece by keyboard and pointer, the needle standing still once it has settled, and nothing looping under reduced motion.
+
+### Size
+- Each piece is its own entry (`motionary/widgets/<name>`); the shared kit is one chunk. Measured sizes are in `docs/size-report.json` once the distribution sync has run.
+
+## [18.7.0] - 2026-12-20 — Six scenes and the rebuilt wall
+
+Not published on its own: these changes reached npm and the GitHub releases with 18.8.0.
+
 ### Added
 - Six scenes: six widgets registered with `defineWidgets('18.7')`, rebuilt from a clip that Dario (@dariosolenne) shared on X on 2026-12-19 (original code, no code, art or wording from it): `<mo-glass-folder>` (a frosted glass pocket whose papers fan out on hover; light, frost and dark tones and a locked folder), `<mo-sand-player>` (a glass player over a raked sand garden whose rings swell while it plays), `<mo-frost-card>` (a weather card with ice ferns on its glass, a warm spot under the pointer and a road-surface chart you can scrub), `<mo-studio-rail>` (an app sidebar whose active item becomes a white tab joined to a slim rail, sliding on a spring; folds to icons), `<mo-fluted-glass>` (a picture through reeded glass, flutes leaning after the pointer) and `<mo-particle-orb>` (an AI orb of points that flows between six stage shapes with status chips). Helpers in `scenes-kit-18.ts`; docs in `docs/six-scenes-18-7.md`.
 - Library home page: every rebuilt piece (81 so far, any catalog item with `inspiration`) is now laid out live in a "Rebuilt" section right on `showcase/library.html`, grouped by source with a link to the original, plus a sidebar entry that jumps to it. No extra page to open; the older demo pages keep working as deep links. `replicaGroups()` / `isReplica()` in `showcase/library-data.js`.
