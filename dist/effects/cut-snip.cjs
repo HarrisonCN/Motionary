@@ -15,4 +15,4 @@ function registerCutSnip() {
 exports.effect = effect;
 exports.register = registerCutSnip;
 exports.registerCutSnip = registerCutSnip;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/effects/cut-snip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/cut-snip.cjs.map

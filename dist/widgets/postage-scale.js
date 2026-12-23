@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { q as parseRates, P as POST_BANDS, s as scaleAngle, r as bandOf, m as money } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-sMzxn4kt.js';
 
 function definePostageScale(tag = 'usa-postage-scale') {
     const ctor = defineElement(tag, (Base) => class PostageScale extends Base {
@@ -139,4 +139,4 @@ function definePostageScale(tag = 'usa-postage-scale') {
 }
 
 export { definePostageScale };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/postage-scale.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/postage-scale.js.map

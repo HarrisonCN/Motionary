@@ -277,6 +277,18 @@ import { defineParcelTwine, type UsaParcelTwineElement } from './parcel-twine';
 import { defineLetterOpener, type UsaLetterOpenerElement } from './letter-opener';
 import { defineMailBag, type UsaMailBagElement } from './mail-bag';
 import { defineMailSlot, type UsaMailSlotElement } from './mail-slot';
+import { defineEnlargerTimer, type UsaEnlargerTimerElement } from './enlarger-timer';
+import { defineSafelight, type UsaSafelightElement } from './safelight';
+import { defineProcessTrays, type UsaProcessTraysElement } from './process-trays';
+import { defineFilmAdvance, type UsaFilmAdvanceElement } from './film-advance';
+import { defineStepWedge, type UsaStepWedgeElement } from './step-wedge';
+import { defineNegativeCarrier, type UsaNegativeCarrierElement } from './negative-carrier';
+import { defineTestStrip, type UsaTestStripElement } from './test-strip';
+import { defineLensAperture, type UsaLensApertureElement } from './lens-aperture';
+import { defineChemThermometer, type UsaChemThermometerElement } from './chem-thermometer';
+import { defineEnlargingEasel, type UsaEnlargingEaselElement } from './enlarging-easel';
+import { definePaperTrimmer, type UsaPaperTrimmerElement } from './paper-trimmer';
+import { definePaperSafe, type UsaPaperSafeElement } from './paper-safe';
 import { defineCompass, type UsaCompassElement } from './compass';
 import { defineBarometer, type UsaBarometerElement } from './barometer';
 import { defineRainGauge, type UsaRainGaugeElement } from './rain-gauge';
@@ -787,6 +799,18 @@ export { defineParcelTwine, type UsaParcelTwineElement };
 export { defineLetterOpener, type UsaLetterOpenerElement };
 export { defineMailBag, type UsaMailBagElement };
 export { defineMailSlot, type UsaMailSlotElement };
+export { defineEnlargerTimer, type UsaEnlargerTimerElement };
+export { defineSafelight, type UsaSafelightElement };
+export { defineProcessTrays, type UsaProcessTraysElement };
+export { defineFilmAdvance, type UsaFilmAdvanceElement };
+export { defineStepWedge, type UsaStepWedgeElement };
+export { defineNegativeCarrier, type UsaNegativeCarrierElement };
+export { defineTestStrip, type UsaTestStripElement };
+export { defineLensAperture, type UsaLensApertureElement };
+export { defineChemThermometer, type UsaChemThermometerElement };
+export { defineEnlargingEasel, type UsaEnlargingEaselElement };
+export { definePaperTrimmer, type UsaPaperTrimmerElement };
+export { definePaperSafe, type UsaPaperSafeElement };
 export { defineCompass, type UsaCompassElement };
 export { defineBarometer, type UsaBarometerElement };
 export { defineRainGauge, type UsaRainGaugeElement };
@@ -1194,6 +1218,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
+  '18.9': { 'usa-enlarger-timer': defineEnlargerTimer, 'usa-safelight': defineSafelight, 'usa-process-trays': defineProcessTrays, 'usa-film-advance': defineFilmAdvance, 'usa-step-wedge': defineStepWedge, 'usa-negative-carrier': defineNegativeCarrier, 'usa-test-strip': defineTestStrip, 'usa-lens-aperture': defineLensAperture, 'usa-chem-thermometer': defineChemThermometer, 'usa-enlarging-easel': defineEnlargingEasel, 'usa-paper-trimmer': definePaperTrimmer, 'usa-paper-safe': definePaperSafe },
   '18.8': { 'usa-postage-scale': definePostageScale, 'usa-wax-seal': defineWaxSeal, 'usa-postmark': definePostmark, 'usa-pigeonholes': definePigeonholes, 'usa-po-box': definePoBox, 'usa-stamp-sheet': defineStampSheet, 'usa-franking-meter': defineFrankingMeter, 'usa-pneumatic-tube': definePneumaticTube, 'usa-parcel-twine': defineParcelTwine, 'usa-letter-opener': defineLetterOpener, 'usa-mail-bag': defineMailBag, 'usa-mail-slot': defineMailSlot },
   '18.7': { 'usa-glass-folder': defineGlassFolder, 'usa-sand-player': defineSandPlayer, 'usa-frost-card': defineFrostCard, 'usa-studio-rail': defineStudioRail, 'usa-fluted-glass': defineFlutedGlass, 'usa-particle-orb': defineParticleOrb },
   '18.6': { 'usa-compass': defineCompass, 'usa-barometer': defineBarometer, 'usa-rain-gauge': defineRainGauge, 'usa-anemometer': defineAnemometer, 'usa-sundial': defineSundial, 'usa-campfire': defineCampfire, 'usa-star-finder': defineStarFinder, 'usa-trail-map': defineTrailMap, 'usa-lantern': defineLantern, 'usa-kite': defineKite, 'usa-binoculars': defineBinoculars, 'usa-firefly-jar': defineFireflyJar },
@@ -1749,6 +1774,30 @@ declare global {
     'mo-mail-bag': UsaMailBagElement;
     'usa-mail-slot': UsaMailSlotElement;
     'mo-mail-slot': UsaMailSlotElement;
+    'usa-enlarger-timer': UsaEnlargerTimerElement;
+    'mo-enlarger-timer': UsaEnlargerTimerElement;
+    'usa-safelight': UsaSafelightElement;
+    'mo-safelight': UsaSafelightElement;
+    'usa-process-trays': UsaProcessTraysElement;
+    'mo-process-trays': UsaProcessTraysElement;
+    'usa-film-advance': UsaFilmAdvanceElement;
+    'mo-film-advance': UsaFilmAdvanceElement;
+    'usa-step-wedge': UsaStepWedgeElement;
+    'mo-step-wedge': UsaStepWedgeElement;
+    'usa-negative-carrier': UsaNegativeCarrierElement;
+    'mo-negative-carrier': UsaNegativeCarrierElement;
+    'usa-test-strip': UsaTestStripElement;
+    'mo-test-strip': UsaTestStripElement;
+    'usa-lens-aperture': UsaLensApertureElement;
+    'mo-lens-aperture': UsaLensApertureElement;
+    'usa-chem-thermometer': UsaChemThermometerElement;
+    'mo-chem-thermometer': UsaChemThermometerElement;
+    'usa-enlarging-easel': UsaEnlargingEaselElement;
+    'mo-enlarging-easel': UsaEnlargingEaselElement;
+    'usa-paper-trimmer': UsaPaperTrimmerElement;
+    'mo-paper-trimmer': UsaPaperTrimmerElement;
+    'usa-paper-safe': UsaPaperSafeElement;
+    'mo-paper-safe': UsaPaperSafeElement;
     'usa-compass': UsaCompassElement;
     'mo-compass': UsaCompassElement;
     'usa-barometer': UsaBarometerElement;

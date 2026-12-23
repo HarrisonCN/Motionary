@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [18.9.0] - 2026-12-22 — Darkroom
+
+Release: builds on 18.8.0 (#263). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.
+
+### Added
+- Darkroom: twelve darkroom pieces registered with `defineWidgets('18.9')`, each a real control with its own arithmetic: `<mo-enlarger-timer>` (f-stop timing in thirds of a stop from a base time, Expose counts down, Stop cuts it short), `<mo-safelight>` (a switch and an amber or red filter; it says whether the filter is safe with the paper or film you are handling, from a simple guide), `<mo-process-trays>` (developer, stop and fixer; each tray's time must run out before the print moves on, and the picture comes up in the developer), `<mo-film-advance>` (the lever winds on a frame, S to E, then stops; Rewind), `<mo-step-wedge>` (a densitometer probe over 21 steps reads density and the light let through), `<mo-negative-carrier>` (quarter turns and a flip, the shortest way round), `<mo-test-strip>` (bands half a stop apart or by one step; pick the best for its time), `<mo-lens-aperture>` (whole stops; it keeps your exposure as the time halves or doubles), `<mo-chem-thermometer>` (the developing time for the temperature from the time at 20 °C; a warning outside 18 to 24 °C), `<mo-enlarging-easel>` (two blades and a corner set the picture size and the borders), `<mo-paper-trimmer>` (set the guide and cut strips off the sheet) and `<mo-paper-safe>` (sheets only come out while the drawer is open).
+- Built on the 18 helpers: every pressable part uses `pressFeel()` (18.1); the safelight's switch, the picture in the developer, the advance lever, the probe, the negative, the aperture ring and iris, the thermometer's column, the easel's blades, the trimmer's arm and the paper safe's drawer follow their value on `spring.alive` and then stand still; the parts that give off light (the timer's display, the safelight while it is on, the light box under the step wedge) use `restFeel()` with the rest family `glow` (light ±3 %, on screen only, inside the page cap of six). The kit reuses the 18.6 field helpers through `dark-kit-18.ts`. `npx motionary doctor --breath` knows all twelve (press group `darkroom`).
+- `showcase/darkroom.html`: the twelve pieces in three groups with a live event log and a "how it's made" note each; `docs/darkroom-18-9.md`; Store and gallery cards.
+
+### Tests
+- `test/darkroom-18-9.test.ts`: the arithmetic (f-stop timing, filters, the tray clock and the image coming up, the frame counter, densities, orientations, strip times, apertures, time and temperature, easel borders, the trimmer, the paper safe) and per element keyboard, pointer, events, ARIA, the press marker, the `glow` rest marker, reduced motion and a `data-mo-era="17"` regression. Browser spec `test/browser/darkroom-18-9.spec.mjs`: every piece by keyboard and pointer, the probe standing still once it has settled, and nothing looping under reduced motion.
+
+### Size
+- Each piece is its own entry (`motionary/widgets/<name>`); the shared kit is one chunk. Measured sizes are in `docs/size-report.json` once the distribution sync has run.
+
 ## [18.8.0] - 2026-12-22 — Post office
 
 Release: builds on 18.6.0 (#257) and is also the first release with the 18.7 work (#261, #262), listed under 18.7.0 below; 18.7.0 was not published on its own. New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.

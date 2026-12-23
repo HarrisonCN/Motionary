@@ -106,4 +106,4 @@ function definePixelTransition(tag = 'usa-pixel-transition') {
 }
 
 export { definePixelTransition };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/pixel-transition.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/pixel-transition.js.map

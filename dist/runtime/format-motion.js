@@ -1,7 +1,7 @@
-import { R as RUNTIME_VERSION } from '../chunks/registry-pC69kwPR.js';
-import { T as Timeline } from '../chunks/tween-CZQFkhVe.js';
+import { R as RUNTIME_VERSION } from '../chunks/registry-CCt-n8Pz.js';
+import { T as Timeline } from '../chunks/tween-SKDs3uuR.js';
 import { c as cubicBezier, E as EASES } from '../chunks/ease-DCKEa3qe.js';
-import { f as framesToTimeline } from '../chunks/keyframes-Dk2yAVkS.js';
+import { f as framesToTimeline } from '../chunks/keyframes-Clz0GUvw.js';
 
 /**
  * `motionary/runtime/format-motion` (10.1) — play Motion / Framer-style
@@ -130,4 +130,4 @@ function playMotion(target, def, o = {}) {
 const formatMotion = { id: 'format-motion', version: RUNTIME_VERSION, tier: 'basic', requires: ['core'], api: { fromMotion, playMotion, springEase, motionEase } };
 
 export { formatMotion, fromMotion, motionEase, playMotion, springEase };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/runtime/format-motion.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/runtime/format-motion.js.map

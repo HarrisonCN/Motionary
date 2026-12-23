@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (515)
+## Widgets (527)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,18 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-enlarger-timer>` | `motionary/widgets/enlarger-timer` | `defineEnlargerTimer()` |
+| `<usa-safelight>` | `motionary/widgets/safelight` | `defineSafelight()` |
+| `<usa-process-trays>` | `motionary/widgets/process-trays` | `defineProcessTrays()` |
+| `<usa-film-advance>` | `motionary/widgets/film-advance` | `defineFilmAdvance()` |
+| `<usa-step-wedge>` | `motionary/widgets/step-wedge` | `defineStepWedge()` |
+| `<usa-negative-carrier>` | `motionary/widgets/negative-carrier` | `defineNegativeCarrier()` |
+| `<usa-test-strip>` | `motionary/widgets/test-strip` | `defineTestStrip()` |
+| `<usa-lens-aperture>` | `motionary/widgets/lens-aperture` | `defineLensAperture()` |
+| `<usa-chem-thermometer>` | `motionary/widgets/chem-thermometer` | `defineChemThermometer()` |
+| `<usa-enlarging-easel>` | `motionary/widgets/enlarging-easel` | `defineEnlargingEasel()` |
+| `<usa-paper-trimmer>` | `motionary/widgets/paper-trimmer` | `definePaperTrimmer()` |
+| `<usa-paper-safe>` | `motionary/widgets/paper-safe` | `definePaperSafe()` |
 | `<usa-postage-scale>` | `motionary/widgets/postage-scale` | `definePostageScale()` |
 | `<usa-wax-seal>` | `motionary/widgets/wax-seal` | `defineWaxSeal()` |
 | `<usa-postmark>` | `motionary/widgets/postmark` | `definePostmark()` |

@@ -24,6 +24,7 @@ import { components as guanmo18 } from './catalog/guanmo-18.js';
 import { components as fieldKit } from './catalog/field-kit.js';
 import { components as sixScenes } from './catalog/six-scenes.js';
 import { components as postOffice } from './catalog/post-office.js';
+import { components as darkroom } from './catalog/darkroom.js';
 import { components as yuidot } from './catalog/yuidot.js';
 import { components as snap } from './catalog/snap.js';
 import { components as force } from './catalog/force.js';
@@ -52,7 +53,7 @@ const GLYPHS = { carousel: '🎠', 'tab-bar': '⇆', disclosure: '▾', stories:
 const svelte = (esm, html) => `<script>\n  ${esm.split('\n/*')[0].trim().replace(/\n/g, '\n  ')}\n</script>\n\n${html}`;
 
 /** The 17.4–18.8 release catalogs, newest first (each is also a tab of the home page Collections). */
-export const RELEASE_COMPONENTS = [...postOffice, ...sixScenes, ...fieldKit, ...guanmo18, ...quietRoom, ...liquidGlassKit, ...celebrate, ...everydayMachines, ...workbench, ...shapeStudio, ...spatialMaterial, ...retroGadgets, ...deskToys, ...yuidot, ...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
+export const RELEASE_COMPONENTS = [...darkroom, ...postOffice, ...sixScenes, ...fieldKit, ...guanmo18, ...quietRoom, ...liquidGlassKit, ...celebrate, ...everydayMachines, ...workbench, ...shapeStudio, ...spatialMaterial, ...retroGadgets, ...deskToys, ...yuidot, ...guanmoMore, ...guanmo, ...inspired, ...force, ...snap, ...fling, ...damped, ...springs, ...micro, ...toolkit, ...icons, ...studio, ...parts, ...blocks, ...kit, ...moments, ...tactile, ...forms, ...matter, ...activity, ...luminous].filter((c) => c.kind === 'element');
 
 export const COMPONENT_ITEMS = [...widgets, ...instruments, ...RELEASE_COMPONENTS].map((c) => {
   const s = componentSnippets(c);

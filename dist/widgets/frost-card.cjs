@@ -233,4 +233,4 @@ function defineFrostCard(tag = 'usa-frost-card') {
 }
 
 exports.defineFrostCard = defineFrostCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/frost-card.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/frost-card.cjs.map

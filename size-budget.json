@@ -2577,6 +2577,66 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/enlarger-timer' (per-entry, fixed)",
+    "import": "import { defineEnlargerTimer } from 'pkg/widgets/enlarger-timer'; console.log(defineEnlargerTimer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/safelight' (per-entry, fixed)",
+    "import": "import { defineSafelight } from 'pkg/widgets/safelight'; console.log(defineSafelight);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/process-trays' (per-entry, fixed)",
+    "import": "import { defineProcessTrays } from 'pkg/widgets/process-trays'; console.log(defineProcessTrays);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/film-advance' (per-entry, fixed)",
+    "import": "import { defineFilmAdvance } from 'pkg/widgets/film-advance'; console.log(defineFilmAdvance);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/step-wedge' (per-entry, fixed)",
+    "import": "import { defineStepWedge } from 'pkg/widgets/step-wedge'; console.log(defineStepWedge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/negative-carrier' (per-entry, fixed)",
+    "import": "import { defineNegativeCarrier } from 'pkg/widgets/negative-carrier'; console.log(defineNegativeCarrier);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/test-strip' (per-entry, fixed)",
+    "import": "import { defineTestStrip } from 'pkg/widgets/test-strip'; console.log(defineTestStrip);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/lens-aperture' (per-entry, fixed)",
+    "import": "import { defineLensAperture } from 'pkg/widgets/lens-aperture'; console.log(defineLensAperture);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/chem-thermometer' (per-entry, fixed)",
+    "import": "import { defineChemThermometer } from 'pkg/widgets/chem-thermometer'; console.log(defineChemThermometer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/enlarging-easel' (per-entry, fixed)",
+    "import": "import { defineEnlargingEasel } from 'pkg/widgets/enlarging-easel'; console.log(defineEnlargingEasel);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/paper-trimmer' (per-entry, fixed)",
+    "import": "import { definePaperTrimmer } from 'pkg/widgets/paper-trimmer'; console.log(definePaperTrimmer);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/paper-safe' (per-entry, fixed)",
+    "import": "import { definePaperSafe } from 'pkg/widgets/paper-safe'; console.log(definePaperSafe);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/postage-scale' (per-entry, fixed)",
     "import": "import { definePostageScale } from 'pkg/widgets/postage-scale'; console.log(definePostageScale);",
     "limit": 0

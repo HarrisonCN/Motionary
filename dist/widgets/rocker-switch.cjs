@@ -95,4 +95,4 @@ function defineRockerSwitch(tag = 'usa-rocker-switch') {
 }
 
 exports.defineRockerSwitch = defineRockerSwitch;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/rocker-switch.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/rocker-switch.cjs.map

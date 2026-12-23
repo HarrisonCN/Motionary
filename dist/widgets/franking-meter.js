@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { w as wheelsOf, c as centsOf, t as turnWheel, m as money } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow } from '../chunks/field-kit-18-s0WqyLRM.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow } from '../chunks/field-kit-18-sMzxn4kt.js';
 
 function defineFrankingMeter(tag = 'usa-franking-meter') {
     const ctor = defineElement(tag, (Base) => class FrankingMeter extends Base {
@@ -141,4 +141,4 @@ function defineFrankingMeter(tag = 'usa-franking-meter') {
 }
 
 export { defineFrankingMeter };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/franking-meter.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/franking-meter.js.map

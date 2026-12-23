@@ -159,4 +159,4 @@ function defineNewtonCradle(tag = 'usa-newton-cradle') {
 }
 
 export { defineNewtonCradle };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.8.0/dist/widgets/newton-cradle.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/newton-cradle.js.map

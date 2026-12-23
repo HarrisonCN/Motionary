@@ -1,4 +1,4 @@
-# Motionary components (606)
+# Motionary components (618)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -48,6 +48,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-chat-composer>`](usa-chat-composer.md) — AI chat composer
 - [`<mo-chat-head>`](usa-chat-head.md) — Chat head
 - [`<mo-checklist>`](usa-checklist.md) — Onboarding checklist
+- [`<mo-chem-thermometer>`](usa-chem-thermometer.md) — Developer thermometer
 - [`<mo-chess-clock>`](usa-chess-clock.md) — Chess clock
 - [`<mo-chip-input>`](usa-chip-input.md) — Chip input
 - [`<mo-clip-trimmer>`](usa-clip-trimmer.md) — Clip trimmer
@@ -92,10 +93,13 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-elastic-string>`](usa-elastic-string.md) — Elastic string
 - [`<mo-elevator-panel>`](usa-elevator-panel.md) — Elevator panel
 - [`<mo-emoji-picker>`](usa-emoji-picker.md) — Emoji picker
+- [`<mo-enlarger-timer>`](usa-enlarger-timer.md) — Enlarger timer
+- [`<mo-enlarging-easel>`](usa-enlarging-easel.md) — Enlarging easel
 - [`<mo-fab>`](usa-fab.md) — FAB speed dial
 - [`<mo-festival-banner>`](usa-festival-banner.md) — Festival banner
 - [`<mo-field>`](usa-field.md) — Animated field
 - [`<mo-file-tree>`](usa-file-tree.md) — File tree
+- [`<mo-film-advance>`](usa-film-advance.md) — Film advance
 - [`<mo-firefly-jar>`](usa-firefly-jar.md) — Firefly jar
 - [`<mo-flashlight-tabs>`](usa-flashlight-tabs.md) — Flashlight tabs
 - [`<mo-flight-status>`](usa-flight-status.md) — Flight status
@@ -180,6 +184,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-lava-lamp>`](usa-lava-lamp.md) — Lava lamp
 - [`<mo-leaderboard>`](usa-leaderboard.md) — Leaderboard
 - [`<mo-leaf-tabs>`](usa-leaf-tabs.md) — Leaf tabs
+- [`<mo-lens-aperture>`](usa-lens-aperture.md) — Lens aperture
 - [`<mo-letter-opener>`](usa-letter-opener.md) — Letter opener
 - [`<mo-light-loader>`](usa-light-loader.md) — Light Loader
 - [`<mo-light-study>`](usa-light-study.md) — Light Study
@@ -225,6 +230,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-nav-flyout>`](usa-nav-flyout.md) — Nav flyouts (shared background)
 - [`<mo-nav-morph>`](usa-nav-morph.md) — Navbar with morphing indicator
 - [`<mo-navbar>`](usa-navbar.md) — Auto-hide navbar
+- [`<mo-negative-carrier>`](usa-negative-carrier.md) — Negative carrier
 - [`<mo-newton-cradle>`](usa-newton-cradle.md) — Newton's cradle
 - [`<mo-nixie-tube>`](usa-nixie-tube.md) — Nixie tubes
 - [`<mo-node-canvas>`](usa-node-canvas.md) — Node canvas
@@ -238,6 +244,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-pagination>`](usa-pagination.md) — Pagination with sliding ink
 - [`<mo-panorama>`](usa-panorama.md) — 360° panorama viewer
 - [`<mo-paper-plane>`](usa-paper-plane.md) — Paper plane send
+- [`<mo-paper-safe>`](usa-paper-safe.md) — Paper safe
+- [`<mo-paper-trimmer>`](usa-paper-trimmer.md) — Paper trimmer
 - [`<mo-parcel-twine>`](usa-parcel-twine.md) — Parcel twine
 - [`<mo-particle-button>`](usa-particle-button.md) — Particle glass button
 - [`<mo-particle-icon>`](usa-particle-icon.md) — Morphing particle icon
@@ -270,6 +278,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-presence>`](usa-presence.md) — Presence avatar
 - [`<mo-pricing>`](usa-pricing.md) — Pricing table
 - [`<mo-prize-wheel>`](usa-prize-wheel.md) — Prize wheel
+- [`<mo-process-trays>`](usa-process-trays.md) — Processing trays
 - [`<mo-product-gallery>`](usa-product-gallery.md) — Product gallery
 - [`<mo-product-stage>`](usa-product-stage.md) — Product stage · Requires: motionary/runtime/spatial-instruments
 - [`<mo-progress-tabs>`](usa-progress-tabs.md) — Autoplay feature tabs
@@ -294,6 +303,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-rotary-dial>`](usa-rotary-dial.md) — Rotary dial
 - [`<mo-route-sparkline>`](usa-route-sparkline.md) — Route sparkline
 - [`<mo-rubber-stamp>`](usa-rubber-stamp.md) — Rubber stamp
+- [`<mo-safelight>`](usa-safelight.md) — Safelight
 - [`<mo-sand-player>`](usa-sand-player.md) — Sand Player
 - [`<mo-sand-rake>`](usa-sand-rake.md) — Zen sand rake
 - [`<mo-scatter-field>`](usa-scatter-field.md) — Scatter field
@@ -344,6 +354,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-star-finder>`](usa-star-finder.md) — Star finder
 - [`<mo-status-pill>`](usa-status-pill.md) — Status pill
 - [`<mo-step-track>`](usa-step-track.md) — Step track
+- [`<mo-step-wedge>`](usa-step-wedge.md) — Step wedge
 - [`<mo-stepper>`](usa-stepper.md) — Stepper / wizard
 - [`<mo-sticky-wall>`](usa-sticky-wall.md) — Sticky-note wall
 - [`<mo-stopwatch>`](usa-stopwatch.md) — Stopwatch
@@ -366,6 +377,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-tea-cup>`](usa-tea-cup.md) — Cup of tea
 - [`<mo-tear-pad>`](usa-tear-pad.md) — Tear-off pad
 - [`<mo-terminal>`](usa-terminal.md) — Terminal window
+- [`<mo-test-strip>`](usa-test-strip.md) — Test strip
 - [`<mo-text-reveal>`](usa-text-reveal.md) — Text reveal
 - [`<mo-textarea>`](usa-textarea.md) — Adaptive textarea
 - [`<mo-theme-surface>`](usa-theme-surface.md) — Theme surface
