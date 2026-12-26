@@ -92,7 +92,7 @@ test('18.7.1 every rebuilt piece renders on the light path with nothing left und
 });
 
 test('library cards beyond the widgets: <mo-fx>, category modules and a grid of tiles render on the light path', async ({ page }) => {
-  const ids = ['fx', 'fx-click', 'fx-holo', 'typewriter', 'card', 'spinner', 'aurora', 'tilt', 'pack-ecommerce', 'story-compare', 'moment-grid', 'reveal'];
+  const ids = ['fx', 'fx-click', 'fx-nature', 'fx-text', 'typewriter', 'card', 'spinner', 'aurora', 'tilt', 'pack-ecommerce', 'story-compare', 'moment-grid', 'reveal'];
   const bad = [];
   for (const id of ids) {
     await page.goto(`/showcase/thumb.html?id=${encodeURIComponent(id)}&mode=card`);
