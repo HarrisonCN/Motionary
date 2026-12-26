@@ -13,6 +13,19 @@ test('17.30 press actions play from pointer and keyboard and clean up after them
   await expect(page.locator('article[data-fx]')).toHaveCount(40);
   // fast, so the whole page runs quickly
   await page.locator('#ac-speed').selectOption('0.6');
+  // At this speed an effect can last under 250 ms, and expect.poll samples at 0, 100 and 350 ms: an animation that
+  // starts a frame late (WebKit on a busy runner) can begin and end between two samples. So count every animation
+  // started on or inside a target as well as the ones running when a sample is taken.
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      const target = this.closest?.('[data-target]');
+      if (target) target.__mvStarts = (target.__mvStarts || 0) + 1;
+      return animate.apply(this, args);
+    };
+  });
+  const starts = (t) => t.evaluate((el) => el.__mvStarts || 0);
+  const moved = (t, since) => t.evaluate((el, n) => (el.__mvStarts || 0) - n + el.getAnimations({ subtree: true }).length, since);
 
   const oneShots = await page.locator('article[data-fx]').evaluateAll((as) =>
     as.map((a) => a.dataset.fx).filter((n) => !['hold-fill', 'swipe-dismiss', 'pull-stretch'].includes(n)));
@@ -21,13 +34,15 @@ test('17.30 press actions play from pointer and keyboard and clean up after them
     const t = page.locator(`article[data-fx="${name}"] .stage > [data-target]`);
     await t.scrollIntoViewIfNeeded();
     const before = await t.evaluate((el) => el.outerHTML.replace(/ style=""/g, ''));
+    let since = await starts(t);
     await t.click();
-    // something moves: an animation on the target or inside it
-    await expect.poll(() => t.evaluate((el) => el.getAnimations({ subtree: true }).length), { message: name, timeout: 3000 }).toBeGreaterThan(0);
+    // something moves: an animation started on the target or inside it
+    await expect.poll(() => moved(t, since), { message: name, timeout: 3000 }).toBeGreaterThan(0);
     await expect(t.locator('[data-usa-fx-layer]'), name).toHaveCount(0, { timeout: 6000 });
     await t.focus();
+    since = await starts(t);
     await page.keyboard.press('Enter');
-    await expect.poll(() => t.evaluate((el) => el.getAnimations({ subtree: true }).length), { message: `${name} key`, timeout: 3000 }).toBeGreaterThan(0);
+    await expect.poll(() => moved(t, since), { message: `${name} key`, timeout: 3000 }).toBeGreaterThan(0);
     await expect(t.locator('[data-usa-fx-layer]'), name).toHaveCount(0, { timeout: 6000 });
     await expect.poll(() => t.evaluate((el) => el.getAnimations({ subtree: true }).length), { message: name, timeout: 6000 }).toBe(0);
     // the switch's own click handler flips its state; everything else comes back exactly as it was
