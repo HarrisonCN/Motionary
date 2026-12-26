@@ -93,7 +93,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const { WIRES } = await import('../showcase/catalog/index.js');
   const { GALLERY } = await import('../showcase/components-catalog.js');
   // what each public module exports, read by importing it (the package's own export map lists them)
-  // the lib the full load hands a wiring: these modules merged in the order thumb.js merges them
+  // the lib the full load hands a wiring: these modules merged as thumb.js merges them (the public API last, so it wins)
   // (components/widgets.js needs a document to evaluate; it exports no helper a wiring reads, so it is read for its
   // export names alone, and a wiring naming one of them stays on the whole library)
   const merged = [];
@@ -105,7 +105,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
       merged.push(Object.fromEntries(names.filter(Boolean).map((n) => [n, Symbol(`${f}#${n}`)])));
     }
   }
-  const whole = Object.assign({}, ...merged);
+  const whole = Object.assign({}, ...merged.slice(1), merged[0]); // components.js last, as thumb.js merges it
   const modules = {};
   for (const [key, target] of Object.entries(JSON.parse(readFileSync('package.json', 'utf8')).exports)) {
     const file = typeof target === 'string' ? target : target?.import?.default || target?.import || target?.default;
