@@ -125,6 +125,11 @@ export const WIRE_HELPERS = {
   },
   "countdown": {},
   "cursor": {},
+  "device-tilt": {
+    "deviceTilt": "components/depth.js",
+    "requestOrientationPermission": "components/depth.js",
+    "supportsOrientation": "components/depth.js"
+  },
   "drawer": {},
   "equalizer": {},
   "festival-banner": {},
@@ -172,7 +177,7 @@ export const WIRE_HELPERS = {
   "odometer": {},
   "otp": {},
   "page-transition": {
-    "pageTransition": "components/fx-transitions.js",
+    "pageTransition": "components/page.js",
     "themeTransition": "components/page.js"
   },
   "plugin-store": {},
