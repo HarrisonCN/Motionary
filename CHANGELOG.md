@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Library: the 18 cards that need runtime modules (scroll scenes, text splitting, smooth scrolling, the GL scenes, Lottie, physics, drag-snap and the spatial instruments) now take the light path as well. `showcase/thumb.js` loads `motionary/runtime` and only the `runtime/<id>` modules a card lists in `requires`, then its own components; the whole-library load registers every runtime module for every such card. A third-party prerequisite is fetched by its component as before.
+
+### Tests
+- `test/library-light-path.test.ts`: every runtime id a gallery card requires ships as `dist/runtime/<id>.js`, and `thumb.js` loads only those.
+- `test/browser/home-perf-18-7.spec.mjs`: each card with runtime prerequisites renders on the light path, and with no more page errors than the whole library (Chromium).
+
+### Fixed
 - Library: cards with a few lines of setup (a "wired" demo, such as Spring API, Timeline API, Loading bar or Smooth scroll) now take the light path too. `scripts/gen-light-entries.mjs` reads which helpers each wiring takes from the library and writes, into `showcase/catalog/light-entries.js` (`WIRE_HELPERS`), the smallest module that exports each very value the whole library would hand it; `thumb.js` loads those modules instead of everything. 71 of the 74 wired gallery cards qualify (Register effect keeps the whole library because it lists every registered effect; Device tilt and GL quad read helpers whose modules need a browser to inspect). A wiring that throws, or builds a component it did not load, reloads that card with the whole library.
 
 ### Tests

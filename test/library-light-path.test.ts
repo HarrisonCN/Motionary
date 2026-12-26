@@ -4,6 +4,7 @@ import { LIGHT_ENTRIES, WIRE_HELPERS } from '../showcase/catalog/light-entries.j
 import { lightEntries, wireNeeds, FULL_ONLY } from '../scripts/gen-light-entries.mjs';
 import { GALLERY } from '../showcase/components-catalog.js';
 import { WIRES } from '../showcase/catalog/index.js';
+import { PREREQS } from '../showcase/catalog/prereqs.js';
 
 const read = (f: string) => readFileSync(f, 'utf8');
 const manifest = JSON.parse(read('dist/manifest.json'));
@@ -31,7 +32,7 @@ describe('library live cards: the light path', () => {
     let light = 0;
     const cards = (GALLERY as any[]).filter((it) => it.demo);
     for (const it of cards) {
-      if ((WIRES[it.id] && !WIRE_HELPERS[it.id]) || it.requires?.length) continue;
+      if (WIRES[it.id] && !WIRE_HELPERS[it.id]) continue;
       const names = tagsOf(it.demo).filter((n) => n !== 'fx');
       if (names.every((n) => existsSync(`dist/${LIGHT_ENTRIES[n] || `widgets/${n}.js`}`))) light++;
     }
@@ -66,5 +67,20 @@ describe('library live cards: the light path', () => {
     expect(thumb).toMatch(/const helpers = wired \? WIRE_HELPERS\[item\.id\] : \{\};\s*if \(!helpers\) return null;/);
     expect(thumb).toMatch(/catch \(err\) \{\s*if \(light\) return reloadFull\(\);/);
     expect(thumb).toMatch(/if \(undefinedTags\(\)\.length\) return reloadFull\(\);/);
+  });
+
+  it('a card with runtime prerequisites loads just those: each runtime id it lists ships as dist/runtime/<id>.js', () => {
+    const cards = (GALLERY as any[]).filter((it) => it.requires?.length);
+    expect(cards.length).toBeGreaterThan(10);
+    for (const it of cards) {
+      for (const rid of it.requires) {
+        const p: any = (PREREQS as any)[rid];
+        expect(p, `${it.id} → ${rid}`).toBeTruthy();
+        if (p.kind === 'runtime' && rid !== 'core') expect(existsSync(`dist/runtime/${rid}.js`), `${it.id} → ${rid}`).toBe(true);
+      }
+    }
+    const thumb = read('showcase/thumb.js');
+    expect(thumb).toMatch(/async function loadOwnRuntime\(item\) \{\s*const ids = item\.requires\.filter\(\(rid\) => rid !== 'core' && PREREQS\[rid\]\?\.kind === 'runtime'\);/);
+    expect(thumb).toMatch(/if \(plugins\.some\(\(plugin\) => !plugin\)\) throw/);
   });
 });
