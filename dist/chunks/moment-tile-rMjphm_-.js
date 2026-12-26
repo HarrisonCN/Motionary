@@ -1106,4 +1106,4 @@ function defineMomentGrid(tag = 'usa-moment-grid') {
 }
 
 export { MOMENT_DARK as M, defineMomentTile as a, MOMENT_LIGHT as b, MOMENT_TILES as c, defineMomentGrid as d, drawMoment as e, momentName as f, momentInfo as m };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/moment-tile-rMjphm_-.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/moment-tile-rMjphm_-.js.map

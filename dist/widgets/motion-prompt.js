@@ -113,4 +113,4 @@ function defineMotionPrompt(tag = 'usa-motion-prompt') {
 }
 
 export { defineMotionPrompt };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/motion-prompt.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/motion-prompt.js.map

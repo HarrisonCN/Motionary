@@ -11,4 +11,4 @@ function registerPrismBands() {
 }
 
 export { effect, registerPrismBands as register, registerPrismBands };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/prism-bands.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/prism-bands.js.map

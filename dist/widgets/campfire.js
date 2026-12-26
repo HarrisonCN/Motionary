@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { f as fclamp, e as el, l as liveNote, k as fieldGlow, x as heatAfter, y as emberAfter, a as fieldPress, z as fireWord, A as addLog } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { f as fclamp, e as el, l as liveNote, k as fieldGlow, y as heatAfter, z as emberAfter, a as fieldPress, A as fireWord, C as addLog } from '../chunks/field-kit-18-DJyvcqGi.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineCampfire(tag = 'usa-campfire') {
@@ -136,4 +136,4 @@ function defineCampfire(tag = 'usa-campfire') {
 }
 
 export { defineCampfire };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/campfire.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/campfire.js.map

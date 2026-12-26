@@ -777,4 +777,4 @@ exports.inkDrop = inkDrop;
 exports.qualityLevel = qualityLevel;
 exports.registerFieldPack = registerFieldPack;
 exports.tineLine = tineLine;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/components/fx-field.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/fx-field.cjs.map

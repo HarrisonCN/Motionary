@@ -99,4 +99,4 @@ function checkCompat(manifest, version) {
 }
 
 export { checkCompat as c, pluginIntegrity as p, satisfies as s, verifyPlugin as v };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/sign-CnUtLhHw.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/sign-CnUtLhHw.js.map

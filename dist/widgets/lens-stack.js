@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, b as bounded, i as instrumentPanel } from '../chunks/instrument-panel-3YFz1Psw.js';
+import { c as css, b as bounded, i as instrumentPanel } from '../chunks/instrument-panel-BmXtwDns.js';
 
 function defineLensStack(tag = 'usa-lens-stack') {
     const ctor = defineElement(tag, Base => class LensStack extends Base {
@@ -18,4 +18,4 @@ function defineLensStack(tag = 'usa-lens-stack') {
 }
 
 export { defineLensStack };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/lens-stack.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/lens-stack.js.map

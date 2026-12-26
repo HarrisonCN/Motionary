@@ -228,4 +228,4 @@ function defineContextualToolbar(tag = 'usa-contextual-toolbar') {
 }
 
 exports.defineContextualToolbar = defineContextualToolbar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/contextual-toolbar.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/contextual-toolbar.cjs.map

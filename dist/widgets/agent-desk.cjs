@@ -5,4 +5,4 @@ var widgets_agentDesk = require('../chunks/agent-desk-Du2jo2DK.cjs');
 
 
 exports.defineAgentDesk = widgets_agentDesk.defineAgentDesk;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/agent-desk.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/agent-desk.cjs.map

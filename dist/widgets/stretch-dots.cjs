@@ -156,4 +156,4 @@ function defineStretchDots(tag = 'usa-stretch-dots') {
 }
 
 exports.defineStretchDots = defineStretchDots;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/stretch-dots.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/stretch-dots.cjs.map

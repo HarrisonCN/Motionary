@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, b as coffeeView } from '../chunks/activity-CiGSTnZD.js';
+import { c as css, a as activityClass, b as coffeeView } from '../chunks/activity-u0F_asBl.js';
 
 function defineCoffeeTimer(tag = 'usa-coffee-timer') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineCoffeeTimer(tag = 'usa-coffee-timer') {
 }
 
 export { defineCoffeeTimer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/coffee-timer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/coffee-timer.js.map

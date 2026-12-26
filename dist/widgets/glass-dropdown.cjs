@@ -63,4 +63,4 @@ function defineGlassDropdown(tag = 'usa-glass-dropdown') {
 }
 
 exports.defineGlassDropdown = defineGlassDropdown;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/glass-dropdown.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/glass-dropdown.cjs.map

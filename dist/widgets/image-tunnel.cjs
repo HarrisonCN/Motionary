@@ -5,4 +5,4 @@ var widgets_imageTunnel = require('../chunks/image-tunnel-XtMcUQzo.cjs');
 
 
 exports.defineImageTunnel = widgets_imageTunnel.defineImageTunnel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/image-tunnel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/image-tunnel.cjs.map

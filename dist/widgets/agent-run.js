@@ -148,4 +148,4 @@ function defineAgentRun(tag = 'usa-agent-run') {
 }
 
 export { defineAgentRun };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/agent-run.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/agent-run.js.map

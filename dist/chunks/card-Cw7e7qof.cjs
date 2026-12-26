@@ -83,4 +83,4 @@ function glassCard({ material = 'clear', tint, blur = BLUR, live = false, optics
 }
 
 exports.glassCard = glassCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/card-Cw7e7qof.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/card-Cw7e7qof.cjs.map

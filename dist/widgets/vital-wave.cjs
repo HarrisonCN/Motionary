@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-CWAfuGWp.cjs');
+var activity = require('../chunks/activity-Dukv0fcO.cjs');
 
 function defineVitalWave(tag = 'usa-vital-wave') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineVitalWave(tag = 'usa-vital-wave') {
 }
 
 exports.defineVitalWave = defineVitalWave;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/vital-wave.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/vital-wave.cjs.map

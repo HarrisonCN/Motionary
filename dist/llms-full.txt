@@ -1,4 +1,4 @@
-# Motionary 18.9.0 — full component reference
+# Motionary 18.10.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -1106,6 +1106,20 @@ A toggle shaped like a bud whose petals unfold one after another round the centr
 <mo-bloom-toggle label="Bloom"></mo-bloom-toggle>
 ```
 
+### <mo-bobbin-winder> (legacy <usa-bobbin-winder>) — Bobbin winder
+
+A bobbin winder: hold Wind and thread winds on at a set rate until the bobbin is full, when it stops by itself; how much fits depends on the thread weight. A meter in metres.
+
+- Import: `import { defineBobbinWinder } from 'motionary/components/widgets'; defineBobbinWinder();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `weight`, `rate`, `label`, `disabled`, `haptics`
+- Events: `usa:input`, `usa:full`, `usa:empty`
+- Methods: `wind()`, `empty()`
+
+```html
+<mo-bobbin-winder weight="50"></mo-bobbin-winder>
+```
+
 ### <mo-bookshelf> (legacy <usa-bookshelf>) — Bookshelf
 
 A shelf of books, one for each child. Every spine takes its height, thickness and colour from its title; tap one and it slides up and tips out while its neighbours lean into the gap, and its content opens below the shelf.
@@ -1262,6 +1276,33 @@ Spring-driven button click deformation: squash & stretch, elastic border-radius 
 </usa-button>
 <usa-button deform="gooey"><button>Gooey</button></usa-button>
 <usa-button deform="dent"><button>Dent</button></usa-button>
+```
+
+### <mo-button-gauge> (legacy <usa-button-gauge>) — Button gauge
+
+A button gauge card: holes for the usual sizes in lignes, drawn true to size. Pick the one your button fits (a radio group) and it gives the diameter in millimetres and the buttonhole to sew.
+
+- Import: `import { defineButtonGauge } from 'motionary/components/widgets'; defineButtonGauge();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `thickness`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-button-gauge value="24"></mo-button-gauge>
+```
+
+### <mo-button-sewing> (legacy <usa-button-sewing>) — Sewing on a button
+
+Sewing on a four-hole button: pick two holes for each pass; two different pairs make a cross or two parallel bars, and once each pair has its passes the button is on. A pair that would leave a hole unused is refused.
+
+- Import: `import { defineButtonSewing } from 'motionary/components/widgets'; defineButtonSewing();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `passes`, `label`, `disabled`, `haptics`
+- Events: `usa:stitch`, `usa:done`, `usa:reset`
+- Methods: `stitch()`, `reset()`
+
+```html
+<mo-button-sewing passes="3"></mo-button-sewing>
 ```
 
 ### <mo-cable-connect> (legacy <usa-cable-connect>) — Cable Connect
@@ -2653,6 +2694,20 @@ An elevator: the button panel beside a shaft that shows the car. Press floors in
 <mo-elevator-panel floors="B1 1 2 3 4 5" floor="1"></mo-elevator-panel>
 ```
 
+### <mo-embroidery-hoop> (legacy <usa-embroidery-hoop>) — Embroidery hoop
+
+Cross-stitch in an embroidery hoop: an 8 × 8 grid with the pattern marked faintly; stitch a cross on a square by click or keyboard (one tab stop). It counts the pattern done and the stitches off it, and says when the piece is finished.
+
+- Import: `import { defineEmbroideryHoop } from 'motionary/components/widgets'; defineEmbroideryHoop();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `pattern`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:complete`
+- Methods: `stitch()`
+
+```html
+<mo-embroidery-hoop></mo-embroidery-hoop>
+```
+
 ### <mo-emoji-picker> (legacy <usa-emoji-picker>) — Emoji picker
 
 Search, group tabs and a grid walked with arrow keys; a pick pops and can type into a field.
@@ -2751,6 +2806,19 @@ A floating action button whose actions fan out with a staggered spring: up, down
   <button aria-label="Photo">📷</button>
   <button aria-label="Note">📝</button>
 </usa-fab>
+```
+
+### <mo-fabric-bolt> (legacy <usa-fabric-bolt>) — Fabric bolt
+
+A bolt of fabric on the cutting table: unroll what you need and the roll thins as the cloth runs out on a spring; it quotes the way a shop does, rounding up to the next 10 cm, with the price and the area.
+
+- Import: `import { defineFabricBolt } from 'motionary/components/widgets'; defineFabricBolt();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `bolt`, `width`, `price`, `currency`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-fabric-bolt value="1.5" width="140" price="12"></mo-fabric-bolt>
 ```
 
 ### <mo-fan-carousel> (legacy <usa-fan-carousel>) — Fan carousel
@@ -3771,6 +3839,19 @@ An SVG-noise grain overlay — no image to ship. animated makes it jitter like f
 </usa-grain>
 ```
 
+### <mo-grainline> (legacy <usa-grainline>) — Grainline
+
+Laying a pattern piece on the grain: turn it on the cloth from 0° to 90°; it snaps to the straight grain, the true bias and the cross grain, and gives about how much a woven cloth stretches cut that way.
+
+- Import: `import { defineGrainline } from 'motionary/components/widgets'; defineGrainline();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-grainline value="45"></mo-grainline>
+```
+
 ### <mo-gravity-well> (legacy <usa-gravity-well>) — Gravity well
 
 Seeded orbital dust, a pointer attractor and a press-to-collapse gesture.
@@ -4390,6 +4471,20 @@ A kite on a reel: hold Let out or Reel in and the line pays out faster the longe
 
 ```html
 <mo-kite value="40" wind="7"></mo-kite>
+```
+
+### <mo-knitting-counter> (legacy <usa-knitting-counter>) — Row counter
+
+A knitting row counter that knows the pattern repeat: press Row at the end of each row and it counts the rows, the row within the repeat and the repeats done. Undo takes one back.
+
+- Import: `import { defineKnittingCounter } from 'motionary/components/widgets'; defineKnittingCounter();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `repeat`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:repeat`
+- Methods: `add()`, `undo()`
+
+```html
+<mo-knitting-counter repeat="8" value="5"></mo-knitting-counter>
 ```
 
 ### <mo-kpi> (legacy <usa-kpi>) — KPI card
@@ -7371,6 +7466,19 @@ A voice-note player whose waveform is the seek bar: it fills in as it plays, the
 <mo-scrub-wave duration="42" label="Voice note"></mo-scrub-wave>
 ```
 
+### <mo-seam-gauge> (legacy <usa-seam-gauge>) — Seam gauge
+
+A seam gauge with a sliding marker: slide it to the seam allowance you want and it snaps to the usual ones (6, 10, 15, 25 mm), says what each is for and gives the size in inches to the nearest eighth.
+
+- Import: `import { defineSeamGauge } from 'motionary/components/widgets'; defineSeamGauge();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `max`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-seam-gauge value="15"></mo-seam-gauge>
+```
+
 ### <mo-search-bar> (legacy <usa-search-bar>) — Expanding search bar
 
 A search button that widens into a field; / focuses it, suggestions follow the combobox pattern.
@@ -7427,6 +7535,20 @@ Native platform selection, optgroups, validation and form reset.
 
 ```html
 <mo-select label="Project type" name="project" value="editorial" options='[{"value":"editorial","label":"Editorial"},{"value":"portrait","label":"Portrait"},{"value":"travel","label":"Travel"},{"value":"archive","label":"Archive","disabled":true}]'></mo-select>
+```
+
+### <mo-sewing-machine> (legacy <usa-sewing-machine>) — Sewing machine
+
+A sewing machine: two dials set the stitch length and the zigzag width, and holding Sew sews a stitch every tenth of a second; it adds up the seam, gives the stitches per inch and shows the last stitches on the cloth. Its lamp breathes in light with the page.
+
+- Import: `import { defineSewingMachine } from 'motionary/components/widgets'; defineSewingMachine();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `length`, `width`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:sew`, `usa:cut`
+- Methods: `sew()`, `cut()`
+
+```html
+<mo-sewing-machine length="2.5"></mo-sewing-machine>
 ```
 
 ### <mo-shader> (legacy <usa-shader>) — Shader background
@@ -7588,6 +7710,20 @@ Six dots chase round a small circle, each trailing the leader a little smaller.
 
 ```html
 <mo-six-dot-orbit></mo-six-dot-orbit>
+```
+
+### <mo-size-chart> (legacy <usa-size-chart>) — Size chart
+
+A pattern size chart: enter bust, waist and hip and it picks the size to cut, the largest any measurement needs, and says which one decided it. Bring your own chart.
+
+- Import: `import { defineSizeChart } from 'motionary/components/widgets'; defineSizeChart();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `bust`, `waist`, `hip`, `sizes`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+- Methods: `measure()`
+
+```html
+<mo-size-chart bust="90" waist="72" hip="99"></mo-size-chart>
 ```
 
 ### <mo-skeleton> (legacy <usa-skeleton>) — Skeleton
@@ -8379,6 +8515,19 @@ A compact metric with a built-in symbol and color tone.
 <mo-status-pill value="88" icon="heart" tone="pink" unit=""></mo-status-pill>
 ```
 
+### <mo-steam-iron> (legacy <usa-steam-iron>) — Steam iron
+
+A steam iron: set the temperature and it gives the care-label dots it matches; steam only works from two dots up, and it says when the setting is too hot for the fabric. The soleplate warms on a spring and breathes in light while it is hot.
+
+- Import: `import { defineSteamIron } from 'motionary/components/widgets'; defineSteamIron();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `fabric`, `steam`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-steam-iron value="150" fabric="wool"></mo-steam-iron>
+```
+
 ### <mo-step-track> (legacy <usa-step-track>) — Step track
 
 A bead rolls along a line of steps with back and next buttons.
@@ -8999,6 +9148,19 @@ A round wall thermostat. Turn the ring to set the target (drag round it or use t
 
 ```html
 <mo-thermostat value="21" room="18"></mo-thermostat>
+```
+
+### <mo-thread-tension> (legacy <usa-thread-tension>) — Thread tension
+
+The upper-thread tension dial with a cut through the seam: turn it and the place where the two threads lock moves on a spring, in the middle of the cloth when it suits the fabric, pulled up when too tight, hanging below when too loose.
+
+- Import: `import { defineThreadTension } from 'motionary/components/widgets'; defineThreadTension();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `fabric`, `label`, `disabled`, `haptics`
+- Events: `usa:change`
+
+```html
+<mo-thread-tension value="4.5" fabric="medium"></mo-thread-tension>
 ```
 
 ### <mo-three-dot-bounce> (legacy <usa-three-dot-bounce>) — Three dot bounce

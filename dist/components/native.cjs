@@ -142,4 +142,4 @@ exports.nativeEasing = nativeEasing;
 exports.nativeTokens = nativeTokens;
 exports.toFlutter = toFlutter;
 exports.toReactNative = toReactNative;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/components/native.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/native.cjs.map

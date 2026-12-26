@@ -1,7 +1,7 @@
 'use strict';
 
-var registry = require('../chunks/registry-CGM2T4Ly.cjs');
-var tween = require('../chunks/tween-CpR3T8jZ.cjs');
+var registry = require('../chunks/registry-lNvWjM1V.cjs');
+var tween = require('../chunks/tween-BbVAgj3u.cjs');
 var ease = require('../chunks/ease-D4hrCgB2.cjs');
 
 /**
@@ -454,4 +454,4 @@ exports.pointAtLength = pointAtLength;
 exports.readSmil = readSmil;
 exports.samplePath = samplePath;
 exports.smilTime = smilTime;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/runtime/format-svg.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/runtime/format-svg.cjs.map

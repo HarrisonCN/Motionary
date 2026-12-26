@@ -121,4 +121,4 @@ function defineTabBar(tag = 'usa-tab-bar') {
 
 exports.TAB_INDICATORS = TAB_INDICATORS;
 exports.defineTabBar = defineTabBar;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/tab-bar-BimU8lM_.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/tab-bar-BimU8lM_.cjs.map

@@ -102,4 +102,4 @@ function defineChatComposer(tag = 'usa-chat-composer') {
 }
 
 export { defineChatComposer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/chat-composer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/chat-composer.js.map

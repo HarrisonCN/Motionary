@@ -1,8 +1,9 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, T as TRIM_MIN, u as afterCut } from '../chunks/dark-kit-18-BE27Hmay.js';
-import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { T as TRIM_MIN, u as afterCut } from '../chunks/dark-kit-18-sAJqepk0.js';
+import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
+import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-DJyvcqGi.js';
 
 function definePaperTrimmer(tag = 'usa-paper-trimmer') {
     const ctor = defineElement(tag, (Base) => class PaperTrimmer extends Base {
@@ -154,4 +155,4 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
 }
 
 export { definePaperTrimmer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/paper-trimmer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/paper-trimmer.js.map

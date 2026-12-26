@@ -15,4 +15,4 @@ function registerShareFan() {
 exports.effect = effect;
 exports.register = registerShareFan;
 exports.registerShareFan = registerShareFan;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/share-fan.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/share-fan.cjs.map

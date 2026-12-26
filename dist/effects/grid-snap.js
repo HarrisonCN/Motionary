@@ -11,4 +11,4 @@ function registerGridSnap() {
 }
 
 export { effect, registerGridSnap as register, registerGridSnap };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/grid-snap.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/grid-snap.js.map

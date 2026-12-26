@@ -297,4 +297,4 @@ function defineScrubWave(tag = 'usa-scrub-wave') {
 }
 
 exports.defineScrubWave = defineScrubWave;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/scrub-wave.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/scrub-wave.cjs.map

@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var fieldKit18$1 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var fieldKit18$1 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 var fieldKit18 = require('../chunks/field-kit-18-CkaqYhqF.cjs');
 
 function defineTrailMap(tag = 'usa-trail-map') {
@@ -133,4 +133,4 @@ function defineTrailMap(tag = 'usa-trail-map') {
 }
 
 exports.defineTrailMap = defineTrailMap;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/trail-map.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/trail-map.cjs.map

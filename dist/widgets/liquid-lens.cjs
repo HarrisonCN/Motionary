@@ -270,4 +270,4 @@ function defineLiquidLens(tag = 'usa-liquid-lens') {
 }
 
 exports.defineLiquidLens = defineLiquidLens;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/liquid-lens.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/liquid-lens.cjs.map

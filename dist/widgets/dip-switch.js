@@ -170,4 +170,4 @@ function defineDipSwitch(tag = 'usa-dip-switch') {
 }
 
 export { defineDipSwitch };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/dip-switch.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/dip-switch.js.map

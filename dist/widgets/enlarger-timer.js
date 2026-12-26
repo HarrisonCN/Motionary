@@ -1,8 +1,9 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, a as thirdsRange, s as stopTime, b as secText, e as stopText } from '../chunks/dark-kit-18-BE27Hmay.js';
-import { f as fclamp, e as el, l as liveNote, a as fieldPress, k as fieldGlow } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { a as thirdsRange, s as stopTime, b as secText, c as stopText } from '../chunks/dark-kit-18-sAJqepk0.js';
+import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
+import { f as fclamp, e as el, l as liveNote, a as fieldPress, k as fieldGlow } from '../chunks/field-kit-18-DJyvcqGi.js';
 
 function defineEnlargerTimer(tag = 'usa-enlarger-timer') {
     const ctor = defineElement(tag, (Base) => class EnlargerTimer extends Base {
@@ -168,4 +169,4 @@ function defineEnlargerTimer(tag = 'usa-enlarger-timer') {
 }
 
 export { defineEnlargerTimer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/enlarger-timer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/enlarger-timer.js.map

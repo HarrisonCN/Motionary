@@ -15,4 +15,4 @@ function registerRainGlass() {
 exports.effect = effect;
 exports.register = registerRainGlass;
 exports.registerRainGlass = registerRainGlass;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/rain-glass.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/rain-glass.cjs.map

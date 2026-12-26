@@ -15,4 +15,4 @@ function registerCoinToss() {
 exports.effect = effect;
 exports.register = registerCoinToss;
 exports.registerCoinToss = registerCoinToss;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/coin-toss.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/coin-toss.cjs.map

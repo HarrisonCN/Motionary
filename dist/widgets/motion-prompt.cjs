@@ -115,4 +115,4 @@ function defineMotionPrompt(tag = 'usa-motion-prompt') {
 }
 
 exports.defineMotionPrompt = defineMotionPrompt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/motion-prompt.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/motion-prompt.cjs.map
