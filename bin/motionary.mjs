@@ -439,6 +439,10 @@ export const BREATH_PARTS = [
   bp('usa-enlarger-timer', 'darkroom', 'glow'), bp('usa-safelight', 'darkroom', 'glow'), bp('usa-process-trays', 'darkroom'), bp('usa-film-advance', 'darkroom'),
   bp('usa-step-wedge', 'darkroom', 'glow'), bp('usa-negative-carrier', 'darkroom'), bp('usa-test-strip', 'darkroom'), bp('usa-lens-aperture', 'darkroom'),
   bp('usa-chem-thermometer', 'darkroom'), bp('usa-enlarging-easel', 'darkroom'), bp('usa-paper-trimmer', 'darkroom'), bp('usa-paper-safe', 'darkroom'),
+  // 18.10 sewing room: every piece presses (group `sewing`); the machine's lamp and the hot iron breathe in light
+  bp('usa-sewing-machine', 'sewing', 'glow'), bp('usa-thread-tension', 'sewing'), bp('usa-steam-iron', 'sewing', 'glow'), bp('usa-bobbin-winder', 'sewing'),
+  bp('usa-seam-gauge', 'sewing'), bp('usa-size-chart', 'sewing'), bp('usa-fabric-bolt', 'sewing'), bp('usa-embroidery-hoop', 'sewing'),
+  bp('usa-knitting-counter', 'sewing'), bp('usa-button-gauge', 'sewing'), bp('usa-grainline', 'sewing'), bp('usa-button-sewing', 'sewing'),
 ];
 const BREATH_BY_TAG = Object.fromEntries(BREATH_PARTS.map((p) => [p.tag, p]));
 const BREATH_TAG_RE = /<((?:usa|mo)-[a-z0-9-]+)\b([^>]*)/g; // 17.3: <mo-*> is the default name, <usa-*> the alias

@@ -42,7 +42,7 @@ npm i motionary
 <script type="module">import ScrollAnimate from 'motionary'; ScrollAnimate.init();</script>
 ```
 
-Motionary reveals content as it scrolls into view and gives you <!--fact:public-->618<!--/fact--> animated `<mo-*>` custom
+Motionary reveals content as it scrolls into view and gives you <!--fact:public-->630<!--/fact--> animated `<mo-*>` custom
 elements: buttons, cards, forms, loaders, page blocks, physics, page transitions, generative backgrounds, Lottie, WebGL
 and more. It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in desktop web views (Electron, Tauri, WebView2).
 
@@ -85,7 +85,7 @@ and more. It works in plain HTML, React, Vue, Svelte, Solid and Angular, and in 
 |---|---|---|
 | **Scroll reveal** | 214 presets in 14 families: 33 in the core and 181 more in `motionary/presets/extended` (fades, zooms, 3D flips, clip-path shapes, blur and mask, bounce, glitch, scroll-linked `scrub-*`). Plus `timeline()`, `staggerChildren()` and `parallax()` | [Presets](./docs/presets.md) · [API](./docs/API.md) |
 | **Core components** | <!--fact:core-->91<!--/fact--> elements in `motionary/components`, imported by category: text, buttons, cards, backgrounds, transitions, gestures, SVG, WebGL and more | [Components](#components) |
-| **Widgets** | <!--fact:widgets-->527<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
+| **Widgets** | <!--fact:widgets-->539<!--/fact--> elements, each with its own entry point `motionary/widgets/<name>`: page blocks, interface parts, forms, data and media, depth surfaces, loaders, tactile controls, live activity cards and 3D instruments | [Collections](#collections) |
 | **Effects** | <!--fact:effects-->221<!--/fact--> effects, each with its own entry point `motionary/effects/<name>`, or on any element through `<mo-fx>` | [Animation Store](https://harrisoncn.github.io/Motionary/showcase/) |
 | **Style variants and looks** | Six built-in variants (`minimal`, `neon`, `glass`, `brutalist`, `fluent`, `material`) set through shared design tokens, plus 2040 looks for the kit widgets: 40 palettes × 17 treatments × 3 families | [Style variants](#style-variants) · [Looks](#looks) |
 | **Motion Core and runtime** | `createMotion()` from `motionary/core` (about 2.5 KB gzip), and `motionary/runtime` with <!--fact:runtimeModules-->22<!--/fact--> modules in three tiers: scroll scenes, smooth scrolling, text splitting, SVG, sprites, GIF / APNG / WebP, Lottie, WebGL2, glTF / OBJ, 2D physics | [Runtime](#runtime-and-tiers) |
@@ -335,6 +335,7 @@ Every set is keyboard and screen-reader ready and calm under reduced motion.
 
 | Collection | What you can play with | Links |
 |---|---|---|
+| **Sewing room** <sub>18.10</sub> | 12 sewing-room pieces on the 18 feel: a sewing machine with stitch length and zigzag dials, a thread tension dial that shows where the threads lock, a steam iron with care-label dots, a bobbin winder that stops when full, a seam gauge in mm and inches, a pattern size chart, a fabric bolt that quotes in 10 cm steps, cross-stitch in a hoop, a knitting row counter, a button gauge in lignes, a grainline with the stretch on the bias and sewing on a button. Pointers, markers, rolls and pattern pieces land on `spring.alive` and stand still; the machine's lamp and the hot iron breathe in light | [Demo](https://harrisoncn.github.io/Motionary/showcase/sewing-room.html) · [Docs](docs/sewing-room-18-10.md) |
 | **Darkroom** <sub>18.9</sub> | 12 darkroom pieces on the 18 feel: an enlarger timer that counts in f-stops, a safelight with amber and red filters, processing trays that wait out each bath, a film advance lever, a step wedge with a densitometer probe, a negative carrier, a test strip, a lens aperture ring that keeps your exposure, a developer thermometer that works out the time, an enlarging easel, a paper trimmer and a paper safe. Probes, rings, levers and blades land on `spring.alive` and stand still; the timer display, the safelight and the light box breathe in light | [Demo](https://harrisoncn.github.io/Motionary/showcase/darkroom.html) · [Docs](docs/darkroom-18-9.md) |
 | **Post office** <sub>18.8</sub> | 12 counter pieces on the 18 feel: a postage scale with your own rates, a wax seal you hold until it sets, a postmark date wheel and canceller, nine sorting pigeonholes, a PO box combination dial, a perforated stamp sheet, a franking meter with number wheels, a pneumatic tube between stations, parcel twine and its knot, a letter opener that only cuts forwards, a mail bag that says Full and a letterbox flap. Needles, flaps and capsules land on `spring.alive` and stand still; the candle, the meter display and the tube's lamp breathe in light | [Demo](https://harrisoncn.github.io/Motionary/showcase/post-office.html) · [Docs](docs/post-office-18-8.md) |
 | **Field kit** <sub>18.6</sub> | 12 outdoor instruments on the 18 feel: a compass that snaps to the points, a barometer with a brass set hand, a rain gauge, a cup anemometer with Beaufort names, a sundial for your latitude, a campfire to feed, a planisphere, a trail-map stepper, a lantern dimmer, a kite on a reel, binoculars to focus and a firefly jar | [Demo](https://harrisoncn.github.io/Motionary/showcase/field-kit.html) · [Docs](./docs/field-kit-18-6.md) |
@@ -524,21 +525,21 @@ Component count and artifact size have no caps. [`size-budget.json`](./size-budg
 CI reports the measured sizes; going over a reference does not fail CI ([size policy](./docs/size-policy.md)).
 
 <!-- size-table:start -->
-Measured on the 18.9.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
+Measured on the 18.10.0 build (minified + gzip), generated by `scripts/size.mjs --report`:
 
 | What you import | gzip | Historical reference |
 |---|---:|---:|
 | `motionary/core` (`createMotion`) | 2.53 KB | 10.00 KB |
 | `import ScrollAnimate from 'motionary'` (default instance) | 5.49 KB | 6.00 KB |
 | Everything from `motionary` | 9.41 KB | 9.75 KB |
-| `dist/index.umd.js` (CDN) | 9.55 KB | 9.75 KB |
+| `dist/index.umd.js` (CDN) | 9.52 KB | 9.75 KB |
 | `parallax()` alone | 0.94 KB | 2.00 KB |
 | `motionary/presets/extended` (181 presets) | 4.69 KB | 5.25 KB |
 | `motionary/runtime` (runtime core) | 5.44 KB | 5.50 KB |
 | `motionary/components/reveal` | 4.47 KB | 5.00 KB |
 | `motionary/components/lite` (every element, CSS on demand) | 82.66 KB | 79.00 KB |
 | `motionary/components` (every element + CSS) | 100.17 KB | 93.75 KB |
-| `dist/components.umd.js` (CDN, everything) | 124.02 KB | 115.75 KB |
+| `dist/components.umd.js` (CDN, everything) | 123.98 KB | 115.75 KB |
 <!-- size-table:end -->
 
 - No scroll listeners by default (IntersectionObserver instead), and animations stay on the compositor (`transform`,
@@ -556,7 +557,7 @@ where it does not. `baselineReport()` checks a given browser.
 
 ## Versions and upgrading
 
-- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->18.9.0<!--/ver-->; minors move it since 14.1). Each minor also
+- **npm dist-tags:** `latest` is the newest release of the current major (<!--ver:version-->18.10.0<!--/ver-->; minors move it since 14.1). Each minor also
   gets its own tag `v<major>-<minor>` (for example `v15-0`), `v15-line` follows the 15.x line and `v14-lts` is 14.9.x.
   `motionary` and `use-scroll-animate` are published together at the same versions.
 - **CDN:** URLs pin a major (`motionary@<!--ver:major-->18<!--/ver-->`). Exact pins (`motionary@12.4.0`) keep working.

@@ -3852,6 +3852,90 @@
       "usa:change": [
         "{index, seconds}"
       ]
+    },
+    "usa-bobbin-winder": {
+      "usa:empty": [
+        "{}"
+      ],
+      "usa:full": [
+        "{metres}"
+      ],
+      "usa:input": [
+        "{metres}"
+      ]
+    },
+    "usa-button-gauge": {
+      "usa:change": [
+        "{hole, lignes, mm}"
+      ]
+    },
+    "usa-button-sewing": {
+      "usa:done": [
+        "{pattern}"
+      ],
+      "usa:reset": [
+        "{}"
+      ],
+      "usa:stitch": [
+        "{count, from, pattern, to}"
+      ]
+    },
+    "usa-embroidery-hoop": {
+      "usa:change": [
+        "{done, mistakes, total}"
+      ],
+      "usa:complete": [
+        "{}"
+      ]
+    },
+    "usa-fabric-bolt": {
+      "usa:change": [
+        "{area, cost, metres}"
+      ]
+    },
+    "usa-grainline": {
+      "usa:change": [
+        "{angle, grain, stretch}"
+      ]
+    },
+    "usa-knitting-counter": {
+      "usa:change": [
+        "{repeats, row, rows}"
+      ],
+      "usa:repeat": [
+        "{repeats}"
+      ]
+    },
+    "usa-seam-gauge": {
+      "usa:change": [
+        "{inches, mm, use}"
+      ]
+    },
+    "usa-sewing-machine": {
+      "usa:change": [
+        "{kind, length, width}"
+      ],
+      "usa:cut": [
+        "{seam, stitches}"
+      ],
+      "usa:sew": [
+        "{seam, stitches}"
+      ]
+    },
+    "usa-size-chart": {
+      "usa:change": [
+        "{bust, by, hip, size, waist}"
+      ]
+    },
+    "usa-steam-iron": {
+      "usa:change": [
+        "{dots, safe, steam, temp}"
+      ]
+    },
+    "usa-thread-tension": {
+      "usa:change": [
+        "{lock, value, word}"
+      ]
     }
   }
 }

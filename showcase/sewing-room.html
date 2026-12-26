@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN" data-mo-era="18">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缝纫间 · Motionary</title>
+  <meta name="description" content="Motionary 18.10：缝纫间，十二样能真正操作的缝纫用具：缝纫机、面线张力、蒸汽熨斗、绕线器、缝份尺、纸样尺码表、布匹、十字绣绷、织毛衣计行器、纽扣尺寸卡、布纹方向和钉纽扣，全部按 18 的手感做。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:system-ui,sans-serif; color:#1d2126; background:#eceae6}
+    body {margin:0}
+    main,nav.top {width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; border-bottom:1px solid #d6d2cb; flex-wrap:wrap}
+    a {color:#1f5fbf; text-underline-offset:.25em}
+    .intro {padding:clamp(42px,8vw,88px) 0 24px}
+    h1,h2,p {margin:0}
+    h1 {font:600 clamp(40px,7vw,84px)/1.05 system-ui,sans-serif; letter-spacing:-.045em}
+    h2 {font-size:1.1rem; font-weight:600; margin:52px 0 16px}
+    p {max-width:46em; line-height:1.65; color:#4d555f}
+    .intro p {margin-top:20px}
+    .note {margin-top:14px; font-size:.85rem}
+    .era {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px}
+    .era button {padding:8px 16px; border-radius:999px; border:1px solid #cfcac2; background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .era button[aria-pressed="true"] {background:#1d2126; color:#fff; border-color:#1d2126}
+    .dot {width:14px; height:14px; border-radius:50%; background:#8a9bb8; animation:breathe var(--mo-breath-period, 4s) var(--mo-breath-delay, 0s) ease-in-out infinite}
+    @keyframes breathe {0%, 100% {transform:scale(.8); opacity:.6} 40% {transform:scale(1.15); opacity:1}}
+    @media (prefers-reduced-motion: reduce) {.dot {animation:none}}
+    .era output {font-size:.85rem; color:#4d555f}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; min-height:210px; padding:22px; border-radius:22px; background:#f8f7f4; border:1px solid #dcd8d0; min-width:0}
+    article .stage {display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; min-height:140px; min-width:0}
+    article .stage.block {display:block}
+    article > p {font-size:.85rem}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,monospace; color:#5f6873}
+    .wide {grid-column:1/-1}
+    button:focus-visible,a:focus-visible {outline:2px solid #1f5fbf; outline-offset:4px}
+    .how {display:block; padding:12px 14px; border-radius:14px; background:#efede8; border:1px dashed #cbc5bb; font-size:.82rem; color:#4d555f; line-height:1.6}
+    .how b {display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#7b8490; margin-bottom:4px}
+    footer {width:min(1120px,calc(100% - 40px)); margin:56px auto 40px; font-size:.8rem; color:#7b8490}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="darkroom.html">暗房（18.9）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>缝纫间</h1>
+      <p>这一版做了十二样缝纫间里的东西：缝纫机、面线张力、蒸汽熨斗、绕线器、缝份尺、纸样尺码表、布匹、十字绣绷、织毛衣计行器、纽扣尺寸卡、布纹方向和钉纽扣。每一样都是能真正操作的控件，背后有自己的算法（针距、张力、洗标、缝份换算、尺码、布料报价……），不是一张会动的图。</p>
+      <p class="note">它们从第一天就按 18 的规矩做：按下时下沉 2–4%，松开落在同一个弹簧上；静止时只有光在变（±3%），位置不动；只有在屏幕里的部件才呼吸，整页最多 6 个。打开“减少动态效果”时一切静止，切到 17 时回到各自的节奏。</p>
+      <div class="era">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span role="group" aria-label="页面呼吸">
+          <button type="button" id="era18" aria-pressed="true">18：共用一口气</button>
+          <button type="button" id="era17" aria-pressed="false">17：各自的节奏</button>
+        </span>
+        <output id="era-note">现在：整页共用 5.5 秒的呼吸</output>
+      </div>
+    </header>
+    <h2 id="machine-h">缝纫机旁</h2>
+    <section class="grid" aria-label="缝纫机旁">
+      <article>
+        <div class="stage"><mo-sewing-machine id="machine" length="2.5" label="缝纫机"></mo-sewing-machine></div>
+        <p>缝纫机：聚焦“针距”“宽度”两个旋钮用方向键调（每次 0.5 毫米）；按住“缝”（鼠标、空格或回车）每十分之一秒走一针，布上显示最近的线迹。“剪线”结束这条缝。</p>
+        <output class="log" data-log="machine"></output>
+        <span class="how"><b>怎么做的</b>缝了多长是一针一针累加的：中途改针距，只影响之后的针；每英寸针数 = 25.4 ÷ 针距。机头的灯是会发光的部件，随整页的呼吸只变亮度。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-thread-tension id="tension" value="4.5" fabric="medium" label="面线张力"></mo-thread-tension></div>
+        <p>面线张力：拖动旋钮或聚焦后用方向键调 0–9（每次 0.5，PageUp/PageDown 每次 2）；下面的剖面里，上下线锁结的位置会跟着移动。</p>
+        <output class="log" data-log="tension"></output>
+        <span class="how"><b>怎么做的</b>锁结位置 = (张力 − 合适值) ÷ 2，限制在 −1 到 1；中等厚度的布合适值约 4.5，薄布 3.5，厚布 5.5。圆点按弹簧走到位后静止。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-steam-iron id="iron" value="150" fabric="wool" label="蒸汽熨斗"></mo-steam-iron></div>
+        <p>蒸汽熨斗：聚焦温度后用方向键调（每次 10 °C，PageUp/PageDown 50 °C，Home 关掉），上方显示对应的洗标圆点；两个点以上才能开蒸汽。这里放的是羊毛，超过 150 °C 会提醒。</p>
+        <output class="log" data-log="iron"></output>
+        <span class="how"><b>怎么做的</b>洗标规则：一个点不超过 110 °C，两个点不超过 150 °C，三个点更高。底板的颜色按弹簧升温，热着时随整页呼吸只变亮度，关掉就不再呼吸。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-bobbin-winder id="bobbin" weight="50" label="绕线器"></mo-bobbin-winder></div>
+        <p>绕线器：按住“绕线”，线按每秒 8 米绕上梭芯；绕满会自己停，“倒空”把线拆下来。这里是 50 号线，大约能绕 120 米。</p>
+        <output class="log" data-log="bobbin"></output>
+        <span class="how"><b>怎么做的</b>能绕多少 ≈ 线号 × 2.4 米（号数越大线越细，绕得越多）；满了按钮变成 aria-disabled，按住的空格不会落到下一个按钮上。</span>
+      </article>
+    </section>
+    <h2 id="table-h">裁剪台</h2>
+    <section class="grid" aria-label="裁剪台">
+      <article class="wide">
+        <div class="stage block"><mo-seam-gauge id="gauge" value="15" label="缝份尺"></mo-seam-gauge></div>
+        <p>缝份尺：拖动红色滑块或聚焦后用方向键调（每次 1 毫米，PageUp/PageDown 5 毫米），靠近 6、10、15、25 毫米时会吸附过去，并说明用途。</p>
+        <output class="log" data-log="gauge"></output>
+        <span class="how"><b>怎么做的</b>英寸按 1/8 取整显示（15 毫米 ≈ ⅝ 英寸）；用方向键时会跳过吸附点，不会被“拉回去”。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-size-chart id="sizes" bust="88" waist="70" hip="94" label="尺码表"></mo-size-chart></div>
+        <p>纸样尺码表：Tab 到胸围、腰围、臀围上，用方向键调（每次 1 厘米，PageUp/PageDown 5 厘米），下面的尺码会跟着选出要裁的那一码。</p>
+        <output class="log" data-log="sizes"></output>
+        <span class="how"><b>怎么做的</b>三项各自查出最小能放下的尺码，取其中最大的那个，并告诉你是哪一项决定的；超出整张表时会提示需要放码。尺码表是示例，可以用 sizes 属性换成自己的。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-fabric-bolt id="bolt" value="1.5" bolt="10" width="140" price="12" currency="¥" label="布匹"></mo-fabric-bolt></div>
+        <p>布匹：拖动布头或聚焦后用方向键拉出布料（每次 10 厘米，PageUp/PageDown 1 米），布卷跟着变细；读数按布店规矩报价。</p>
+        <output class="log" data-log="bolt"></output>
+        <span class="how"><b>怎么做的</b>长度向上取整到 10 厘米再算钱；布卷剩下的面积和半径平方成正比，所以它的直径按剩余长度的平方根变小。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-embroidery-hoop id="hoop" label="绣绷"></mo-embroidery-hoop></div>
+        <p>十字绣绷：点格子绣一个叉，或聚焦后用方向键移动、空格或回车绣/拆；淡点是图案。绣完整颗心、没有绣错的格子就完成了。</p>
+        <output class="log" data-log="hoop"></output>
+        <span class="how"><b>怎么做的</b>64 个格子是一组按钮，用“漫游 tabindex”，Tab 只停一次；统计“绣对了多少”和“绣到图案外几针”，两者都满足才算完成。</span>
+      </article>
+    </section>
+    <h2 id="box-h">针线盒</h2>
+    <section class="grid" aria-label="针线盒">
+      <article>
+        <div class="stage"><mo-knitting-counter id="rows" repeat="8" value="5" label="计行器"></mo-knitting-counter></div>
+        <p>织毛衣计行器：每织完一行按一下“行”，下面的小圆点显示在 8 行的花样循环里走到了哪一行；“撤销”退回一行。</p>
+        <output class="log" data-log="rows"></output>
+        <span class="how"><b>怎么做的</b>循环里的第几行 = (总行数 − 1) mod 循环 + 1，完成循环数 = 总行数 ÷ 循环取整；数字变化时轻轻一沉再按弹簧回位。</span>
+      </article>
+      <article class="wide">
+        <div class="stage block"><mo-button-gauge id="buttons" value="24" label="纽扣尺寸"></mo-button-gauge></div>
+        <p>纽扣尺寸卡：点和你的纽扣一样大的孔（或聚焦后用方向键），读数给出直径毫米数和要缝的扣眼长度。</p>
+        <output class="log" data-log="buttons"></output>
+        <span class="how"><b>怎么做的</b>纽扣行业用“莱尼”计尺寸，1 莱尼 = 0.635 毫米；扣眼 = 直径 + 纽扣厚度。圆孔按真实比例画出，可以直接比大小。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-grainline id="grain" value="45" label="布纹方向"></mo-grainline></div>
+        <p>布纹方向：拖动纸样或聚焦后用方向键转（每次 1°，PageUp/PageDown 15°），靠近直纱、正斜纱、横纱时会吸附过去，读数给出大约的拉伸量。</p>
+        <output class="log" data-log="grain"></output>
+        <span class="how"><b>怎么做的</b>拉伸 ≈ 2% + 13% × sin(2θ)：沿纱线方向最少，45° 正斜纱最多；纸样按弹簧转到位后静止。</span>
+      </article>
+      <article>
+        <div class="stage"><mo-button-sewing id="button" passes="3" label="纽扣"></mo-button-sewing></div>
+        <p>钉纽扣：先点一个孔再点另一个，线就从这两个孔之间穿过；每一对要缝 3 次。两对孔组成交叉或平行两道，缝够就钉好了。</p>
+        <output class="log" data-log="button"></output>
+        <span class="how"><b>怎么做的</b>只接受能用上全部四个孔的两对组合；会让某个孔没有线的那一对会被拒绝并说明原因。线越缝越粗，是按次数画的。</span>
+      </article>
+    </section>
+  </main>
+  <footer>Motionary 18.10 · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/sewing-room-18-10.md">docs/sewing-room-18-10.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWidgets } from '../dist/components/widgets.js';
+    import { use } from '../dist/runtime.js';
+    import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
+    // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
+    // the switch below turns it back to 17 (each widget keeps its own lap)
+    use(breathModule);
+    const breath = getBreath();
+    defineMoAliases();
+    defineWidgets('18.10');
+
+    const html = document.documentElement;
+    const dot = document.getElementById('dot');
+    const b18 = document.getElementById('era18');
+    const b17 = document.getElementById('era17');
+    const note = document.getElementById('era-note');
+    const setEra = (era) => {
+      // sync first, then the attribute: the widgets relink when data-mo-era changes
+      breath.configure({ sync: era === '18' });
+      html.setAttribute('data-mo-era', era);
+      b18.setAttribute('aria-pressed', String(era === '18'));
+      b17.setAttribute('aria-pressed', String(era === '17'));
+      if (era === '18') breath.align(dot);
+      else (dot.style.setProperty('--mo-breath-period', '4000ms'), dot.style.setProperty('--mo-breath-delay', '0ms'));
+      note.textContent = era === '18' ? '现在：整页共用 5.5 秒的呼吸' : '现在：每个组件按自己的节奏';
+    };
+    b18.addEventListener('click', () => setEra('18'));
+    b17.addEventListener('click', () => setEra('17'));
+    setEra('18');
+
+    const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
+    const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
+    on('#machine', 'change', (d) => log('machine', `针距 ${d.length} 毫米，${d.kind === 'zigzag' ? `之字 ${d.width} 毫米` : '直线'}`));
+    on('#machine', 'cut', (d) => log('machine', `剪线：${d.stitches} 针，${(d.seam / 10).toFixed(1)} 厘米`));
+    on('#tension', 'change', (d) => log('tension', `${d.value}：${d.word === 'balanced' ? '刚好' : d.word === 'too tight' ? '太紧' : '太松'}`));
+    on('#iron', 'change', (d) => log('iron', d.temp ? `${d.temp} °C，${d.dots} 个点${d.steam ? '，蒸汽' : ''}${d.safe ? '' : '，太烫了'}` : '关了'));
+    on('#bobbin', 'full', (d) => log('bobbin', `绕满了：${d.metres} 米`));
+    on('#bobbin', 'empty', () => log('bobbin', '倒空了'));
+    on('#gauge', 'change', (d) => log('gauge', `${d.mm} 毫米（${d.inches} 英寸）`));
+    on('#sizes', 'change', (d) => log('sizes', `裁 ${d.size} 码`));
+    on('#bolt', 'change', (d) => log('bolt', `${d.metres.toFixed(1)} 米：¥${d.cost.toFixed(2)}`));
+    on('#hoop', 'change', (d) => log('hoop', `绣了 ${d.done} / ${d.total}${d.mistakes ? `，错了 ${d.mistakes} 针` : ''}`));
+    on('#hoop', 'complete', () => log('hoop', '绣完了'));
+    on('#rows', 'change', (d) => log('rows', `第 ${d.rows} 行（循环里第 ${d.row} 行）`));
+    on('#buttons', 'change', (d) => log('buttons', `${d.lignes} 莱尼：${d.mm} 毫米，扣眼 ${d.hole} 毫米`));
+    on('#grain', 'change', (d) => log('grain', `${d.angle}°：拉伸约 ${d.stretch}%`));
+    on('#button', 'stitch', (d) => log('button', `缝了一针（第 ${d.count} 次）`));
+    on('#button', 'done', (d) => log('button', `钉好了：${d.pattern === 'cross' ? '交叉' : '平行'}`));
+  </script>
+</body>
+</html>
