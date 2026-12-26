@@ -9,7 +9,7 @@ import { findComponent } from './components-catalog.js';
 import { PREREQS } from './catalog/prereqs.js';
 import { GSTRINGS } from './gallery-i18n.js';
 import { WIRES } from './catalog/index.js';
-import { LIGHT_ENTRIES } from './catalog/light-entries.js';
+import { LIGHT_ENTRIES, WIRE_HELPERS } from './catalog/light-entries.js';
 
 const LOCAL = new URL('../dist/', import.meta.url).href;
 const CDN = 'https://unpkg.com/motionary@18/dist/';
@@ -165,10 +165,33 @@ async function defineEntries(names, item) {
 }
 
 async function loadOwn(item) {
-  if (WIRES[item.id] || item.requires?.length) return null;
+  if (item.requires?.length) return null;
+  // A card with wiring takes the light path too when the wiring's helpers are known (WIRE_HELPERS: each name
+  // it reads from the library, and the smallest module that exports that very value); any other wiring loads it all
+  const wired = Boolean(WIRES[item.id]);
+  const helpers = wired ? WIRE_HELPERS[item.id] : {};
+  if (!helpers) return null;
   const names = demoTags(item.demo);
-  if (!names.length) return null;
-  return defineEntries(names, item);
+  if (!names.length && !wired) return null;
+  const lib = names.length ? await defineEntries(names, item) : {};
+  const byModule = new Map();
+  for (const [name, path] of Object.entries(helpers)) byModule.set(path, [...(byModule.get(path) || []), name]);
+  for (const [path, keys] of byModule) {
+    const mod = await import(LOCAL + path);
+    if (path === 'components/fx.js') mod.registerBuiltinEffects(); // playEffect plays the built-in effects
+    for (const key of keys) {
+      if (!(key in mod)) throw new Error(`${path} has no ${key}`);
+      lib[key] = mod[key];
+    }
+  }
+  return lib;
+}
+
+/** A light card whose wiring failed or built a component it did not load: show it with the whole library instead. */
+function reloadFull() {
+  const next = new URL(location.href);
+  next.searchParams.set('load', 'full');
+  location.replace(next.href);
 }
 
 async function boot() {
@@ -217,10 +240,23 @@ async function boot() {
   if (!stage.firstChild || stage.querySelector('.thumb-err')) stage.innerHTML = item.demo;
   stage.dataset.id = item.id;
   if (mode === 'card') stage.querySelectorAll('a[href], button, input, select, textarea, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+  const light = document.documentElement.dataset.load === 'own';
   try {
     WIRES[item.id]?.(stage, lib, T);
   } catch (err) {
+    if (light) return reloadFull();
     console.warn(err);
+  }
+  if (light && WIRES[item.id]) {
+    await new Promise((r) => requestAnimationFrame(() => r()));
+    const built = [...new Set(undefinedTags().map((el) => el.localName.replace(/^(?:mo|usa)-/, '')))];
+    if (built.length) {
+      try {
+        await defineEntries(built, item);
+        await new Promise((r) => requestAnimationFrame(() => r()));
+      } catch { /* no entry for one of them */ }
+      if (undefinedTags().length) return reloadFull();
+    }
   }
   scaleToFit();
   new ResizeObserver(scaleToFit).observe(stage);

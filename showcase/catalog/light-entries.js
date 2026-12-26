@@ -93,3 +93,125 @@ export const LIGHT_ENTRIES = {
   "water-ripple": "components/background.js",
   "wave-text": "components/text.js"
 };
+
+/** Wired gallery card → the helpers its wiring reads from the library → the smallest module that exports each. */
+export const WIRE_HELPERS = {
+  "ambient": {},
+  "apply-pack": {
+    "flyToCart": "components/packs.js"
+  },
+  "auto-animate": {},
+  "auto-degrade": {
+    "activeAnimations": "components/perf.js",
+    "animationBudget": "components/perf.js",
+    "onFrame": "components/perf.js",
+    "schedulerStats": "components/perf.js",
+    "setAnimationBudget": "components/perf.js"
+  },
+  "auto-skeleton": {},
+  "badge": {},
+  "badge-wall": {},
+  "bar-chart": {},
+  "bottom-sheet": {},
+  "button-shape": {},
+  "button-submit": {},
+  "cart-drawer": {},
+  "chat-composer": {},
+  "clock-control": {},
+  "command-palette": {},
+  "confetti-api": {
+    "haptic": "components/click.js",
+    "playEffect": "components/fx.js"
+  },
+  "countdown": {},
+  "cursor": {},
+  "drawer": {},
+  "equalizer": {},
+  "festival-banner": {},
+  "field": {},
+  "file-drop": {},
+  "fluent-preset": {
+    "fluentPreset": "components/background.js"
+  },
+  "gauge": {},
+  "gesture-api": {
+    "createSpring": "components/physics.js",
+    "gesture": "components/gesture.js"
+  },
+  "gesture-sticker": {},
+  "globe": {},
+  "gyro-card": {},
+  "hydrate": {},
+  "kpi": {},
+  "leaderboard": {},
+  "loading-bar": {
+    "loadingBar": "components/page.js"
+  },
+  "location-card": {},
+  "lyrics": {},
+  "masonry-flow": {},
+  "message-list": {},
+  "morph-to": {
+    "morphTo": "components/svg.js"
+  },
+  "motion-sensitivity": {
+    "MOTION_SENSITIVITY": "components/a11y.js",
+    "adaptKeyframes": "components/a11y.js",
+    "announce": "components/a11y.js",
+    "auditMotionA11y": "components/a11y.js"
+  },
+  "motion-tokens": {
+    "motionToken": "components/tokens.js",
+    "timeline": "components/timeline.js"
+  },
+  "native-bridge": {
+    "detectNativeHost": "components/bridge.js",
+    "parseNativeSettings": "components/bridge.js"
+  },
+  "notification-bell": {},
+  "odometer": {},
+  "otp": {},
+  "page-transition": {
+    "pageTransition": "components/fx-transitions.js",
+    "themeTransition": "components/page.js"
+  },
+  "plugin-store": {},
+  "presence": {},
+  "progress-ring": {},
+  "pull-refresh": {},
+  "scrub-native": {
+    "timeline": "components/timeline.js"
+  },
+  "search-field": {},
+  "shared-transition": {
+    "sharedTransition": "components/layout.js"
+  },
+  "shortcut": {},
+  "skeleton-reveal": {},
+  "sketch-chart": {},
+  "smooth-scroll": {
+    "scrollToTarget": "components/page.js",
+    "smoothScroll": "components/page.js"
+  },
+  "sparkline": {},
+  "splash": {},
+  "split-text-api": {
+    "splitTimeline": "components/text.js"
+  },
+  "spring-api": {
+    "createSpring": "components/physics.js"
+  },
+  "stepper": {},
+  "sticky-wall": {},
+  "suggestion-chips": {},
+  "swipe-deck": {},
+  "timeline-api": {
+    "timeline": "components/timeline.js"
+  },
+  "transfer-button": {},
+  "upload-progress": {},
+  "validation-summary": {},
+  "variants": {},
+  "voice-button": {},
+  "xp-bar": {}
+};

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { LIGHT_ENTRIES } from '../showcase/catalog/light-entries.js';
-import { lightEntries } from '../scripts/gen-light-entries.mjs';
+import { LIGHT_ENTRIES, WIRE_HELPERS } from '../showcase/catalog/light-entries.js';
+import { lightEntries, wireNeeds, FULL_ONLY } from '../scripts/gen-light-entries.mjs';
 import { GALLERY } from '../showcase/components-catalog.js';
 import { WIRES } from '../showcase/catalog/index.js';
 
@@ -31,10 +31,40 @@ describe('library live cards: the light path', () => {
     let light = 0;
     const cards = (GALLERY as any[]).filter((it) => it.demo);
     for (const it of cards) {
-      if (WIRES[it.id] || it.requires?.length) continue;
+      if ((WIRES[it.id] && !WIRE_HELPERS[it.id]) || it.requires?.length) continue;
       const names = tagsOf(it.demo).filter((n) => n !== 'fx');
       if (names.every((n) => existsSync(`dist/${LIGHT_ENTRIES[n] || `widgets/${n}.js`}`))) light++;
     }
     expect(light / cards.length).toBeGreaterThan(0.8);
+  });
+
+  it('a wired card lists exactly the helpers its wiring reads, each from a module the package exports', () => {
+    const ids = Object.keys(WIRE_HELPERS);
+    expect(ids.length).toBeGreaterThan(60);
+    for (const id of ids) {
+      expect(WIRES[id], id).toBeTypeOf('function');
+      expect(FULL_ONLY, id).not.toContain(id);
+      expect(Object.keys(WIRE_HELPERS[id]).sort(), id).toEqual(wireNeeds(WIRES[id]));
+      for (const path of Object.values(WIRE_HELPERS[id]) as string[]) {
+        expect(existsSync(`dist/${path}`), `${id} → ${path}`).toBe(true);
+        expect(exportsMap[`./${path.replace(/\.js$/, '')}`], `${id} → ${path}`).toBeTruthy();
+        expect(['index.js', 'components.js', 'components/lite.js', 'element.js'], `${id} → ${path}`).not.toContain(path);
+      }
+    }
+  });
+
+  it('wireNeeds reads member names, and gives up on a lib it cannot follow', () => {
+    expect(wireNeeds((stage: any) => stage)).toEqual([]);
+    expect(wireNeeds((stage: any, lib: any) => { lib.timeline(); lib.playEffect?.(stage); })).toEqual(['playEffect', 'timeline']);
+    expect(wireNeeds((stage: any, lib: any) => Object.keys(lib))).toBeNull();
+    expect(wireNeeds((stage: any, { timeline }: any) => timeline)).toBeNull();
+  });
+
+  it('thumb.js loads a wired card from WIRE_HELPERS and falls back to the whole library when its wiring fails', () => {
+    const thumb = read('showcase/thumb.js');
+    expect(thumb).toContain("import { LIGHT_ENTRIES, WIRE_HELPERS } from './catalog/light-entries.js';");
+    expect(thumb).toMatch(/const helpers = wired \? WIRE_HELPERS\[item\.id\] : \{\};\s*if \(!helpers\) return null;/);
+    expect(thumb).toMatch(/catch \(err\) \{\s*if \(light\) return reloadFull\(\);/);
+    expect(thumb).toMatch(/if \(undefinedTags\(\)\.length\) return reloadFull\(\);/);
   });
 });
