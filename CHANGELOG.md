@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Library: more live cards load only their own code (the light path from #262). It now covers `<mo-fx>` (the element, its built-in effects and an entry per other effect the demo names), components that live in a category module such as `components/text.js` or `components/cards.js` (listed in the generated `showcase/catalog/light-entries.js`, `npm run gen:light-entries`), and components that build other components inside them (Moment Grid's tiles: the inner entries load in a second pass). 639 of the 749 library cards take it now, up from 469; they load 97 kB of JS on average (82 kB median) instead of the whole library's 7.5 MB. A card whose wiring needs the library's helpers, or whose effect lives only in a pack, still loads the whole library.
+
+### Tests
+- `test/library-light-path.test.ts`: `light-entries.js` matches the manifest and the package exports, and more than 80 % of library cards can take the light path; `test/browser/home-perf-18-7.spec.mjs` walks `<mo-fx>`, category-module and Moment Grid cards on it.
+- `test/widgets-6-4.test.ts`: the light & materials surface-effects test gets a 30 s budget; it took 4.5–5.1 s on Node 20 runners against vitest's 5 s default (2.2–2.8 s on Node 22/24).
+
 ## [18.10.0] - 2026-12-26 — Sewing room
 
 Release: builds on 18.9.0 (#264). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.

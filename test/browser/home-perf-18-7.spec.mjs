@@ -90,3 +90,20 @@ test('18.7.1 every rebuilt piece renders on the light path with nothing left und
   console.log('[18.7.1 light path]', JSON.stringify({ pieces: ids.length, own: ids.length - full.length, full }));
   expect(bad).toEqual([]);
 });
+
+test('library cards beyond the widgets: <mo-fx>, category modules and a grid of tiles render on the light path', async ({ page }) => {
+  const ids = ['fx', 'fx-click', 'fx-nature', 'fx-text', 'typewriter', 'card', 'spinner', 'aurora', 'tilt', 'pack-ecommerce', 'story-compare', 'moment-grid', 'reveal'];
+  const bad = [];
+  for (const id of ids) {
+    await page.goto(`/showcase/thumb.html?id=${encodeURIComponent(id)}&mode=card`);
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-ready'), null, { timeout: 15000 })
+      .catch(() => bad.push(`${id}: not ready`));
+    const state = await page.evaluate(() => ({
+      load: document.documentElement.dataset.load,
+      missing: [...document.querySelectorAll('#thumb-stage *')].filter((el) => /^(?:mo|usa)-/.test(el.localName) && !customElements.get(el.localName)).length,
+    }));
+    if (state.load !== 'own') bad.push(`${id}: ${state.load}`);
+    if (state.missing) bad.push(`${id}: ${state.missing} undefined`);
+  }
+  expect(bad).toEqual([]);
+});
