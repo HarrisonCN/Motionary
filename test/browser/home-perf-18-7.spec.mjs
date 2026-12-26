@@ -130,3 +130,38 @@ test('wired library cards (a demo with a few lines of setup) render on the light
   console.log('[light path, wired]', JSON.stringify({ cards: ids.length, bad: bad.length }));
   expect(bad).toEqual([]);
 });
+
+test('cards with runtime prerequisites load only the runtime modules they list, with no more errors than the whole library', async ({ page }) => {
+  const { GALLERY } = await import('../../showcase/components-catalog.js');
+  const ids = GALLERY.filter((it) => it.requires?.length).map((it) => it.id);
+  expect(ids.length).toBeGreaterThan(10);
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  const visit = async (id, extra) => {
+    errors.length = 0;
+    await page.goto(`/showcase/thumb.html?id=${encodeURIComponent(id)}&mode=card${extra}`);
+    const ready = await page.waitForFunction(() => document.documentElement.classList.contains('is-ready'), null, { timeout: 20000 }).then(() => true, () => false);
+    await page.waitForTimeout(400);
+    return {
+      ready,
+      errors: errors.length,
+      ...(await page.evaluate(() => ({
+        load: document.documentElement.dataset.load,
+        missing: [...document.querySelectorAll('#thumb-stage *')].filter((el) => /^(?:mo|usa)-/.test(el.localName) && !customElements.get(el.localName)).length,
+      }))),
+    };
+  };
+  const bad = [];
+  let own = 0;
+  for (const id of ids) {
+    const light = await visit(id, '');
+    const full = await visit(id, '&load=full');
+    if (light.load === 'own') own++;
+    else bad.push(`${id}: ${light.load}`);
+    if (!light.ready && full.ready) bad.push(`${id}: not ready`);
+    if (light.missing > full.missing) bad.push(`${id}: ${light.missing} undefined`);
+    if (light.errors > full.errors) bad.push(`${id}: ${light.errors} errors (whole library: ${full.errors})`);
+  }
+  console.log('[light path, runtime]', JSON.stringify({ cards: ids.length, own, bad }));
+  expect(bad).toEqual([]);
+});

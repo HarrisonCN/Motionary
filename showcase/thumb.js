@@ -164,8 +164,22 @@ async function defineEntries(names, item) {
   return lib;
 }
 
+/**
+ * The runtime modules a card lists in `requires` and nothing else: `motionary/runtime` plus each `runtime/<id>` it
+ * names, handed to `use()` as the whole-library load does with all of them. A third-party prerequisite (a `peer`,
+ * such as Rive or Draco) is fetched by its component when needed, here as in the whole-library load.
+ */
+async function loadOwnRuntime(item) {
+  const ids = item.requires.filter((rid) => rid !== 'core' && PREREQS[rid]?.kind === 'runtime');
+  const [core, ...mods] = await Promise.all([import(LOCAL + 'runtime.js'), ...ids.map((rid) => import(`${LOCAL}runtime/${rid}.js`))]);
+  const plugins = mods.map((m, i) => m[ids[i].replace(/-(\w)/g, (_, c) => c.toUpperCase())]);
+  if (plugins.some((plugin) => !plugin)) throw new Error('a runtime module has no plugin export');
+  if (plugins.length) core.use(...plugins);
+}
+
 async function loadOwn(item) {
-  if (item.requires?.length) return null;
+  // a card that needs runtime modules gets the ones it lists (the whole-library load registers every one of them)
+  if (item.requires?.length) await loadOwnRuntime(item);
   // A card with wiring takes the light path too when the wiring's helpers are known (WIRE_HELPERS: each name
   // it reads from the library, and the smallest module that exports that very value); any other wiring loads it all
   const wired = Boolean(WIRES[item.id]);

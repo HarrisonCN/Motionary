@@ -8,16 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Library: the 18 cards that need runtime modules (scroll scenes, text splitting, smooth scrolling, the GL scenes, Lottie, physics, drag-snap and the spatial instruments) now take the light path as well. `showcase/thumb.js` loads `motionary/runtime` and only the `runtime/<id>` modules a card lists in `requires`, then its own components; the whole-library load registers every runtime module for every such card. A third-party prerequisite is fetched by its component as before.
 - Library: cards with a few lines of setup (a "wired" demo, such as Spring API, Timeline API, Loading bar or Smooth scroll) now take the light path too. `scripts/gen-light-entries.mjs` reads which helpers each wiring takes from the library and writes, into `showcase/catalog/light-entries.js` (`WIRE_HELPERS`), the smallest module that exports each very value the whole library would hand it; `thumb.js` loads those modules instead of everything. 71 of the 74 wired gallery cards qualify (Register effect keeps the whole library because it lists every registered effect; Device tilt and GL quad read helpers whose modules need a browser to inspect). A wiring that throws, or builds a component it did not load, reloads that card with the whole library.
-
-### Tests
-- `test/library-light-path.test.ts`: `WIRE_HELPERS` lists exactly the names each wiring reads, from modules the package exports (never the whole-library entries); `wireNeeds` gives up on a `lib` it cannot follow; `thumb.js` falls back to the whole library when a light wiring fails.
-- `test/browser/home-perf-18-7.spec.mjs`: every card in `WIRE_HELPERS` renders on the light path (Chromium).
-
-### Fixed
 - Library: more live cards load only their own code (the light path from #262). It now covers `<mo-fx>` (the element, its built-in effects and an entry per other effect the demo names), components that live in a category module such as `components/text.js` or `components/cards.js` (listed in the generated `showcase/catalog/light-entries.js`, `npm run gen:light-entries`), and components that build other components inside them (Moment Grid's tiles: the inner entries load in a second pass). 639 of the 749 library cards take it now, up from 469; they load 97 kB of JS on average (82 kB median) instead of the whole library's 7.5 MB. A card whose wiring needs the library's helpers, or whose effect lives only in a pack, still loads the whole library.
 
 ### Tests
+- `test/library-light-path.test.ts`: every runtime id a gallery card requires ships as `dist/runtime/<id>.js`, and `thumb.js` loads only those.
+- `test/browser/home-perf-18-7.spec.mjs`: each card with runtime prerequisites renders on the light path, and with no more page errors than the whole library (Chromium).
+- `test/library-light-path.test.ts`: `WIRE_HELPERS` lists exactly the names each wiring reads, from modules the package exports (never the whole-library entries); `wireNeeds` gives up on a `lib` it cannot follow; `thumb.js` falls back to the whole library when a light wiring fails.
+- `test/browser/home-perf-18-7.spec.mjs`: every card in `WIRE_HELPERS` renders on the light path (Chromium).
 - `test/library-light-path.test.ts`: `light-entries.js` matches the manifest and the package exports, and more than 80 % of library cards can take the light path; `test/browser/home-perf-18-7.spec.mjs` walks `<mo-fx>`, category-module and Moment Grid cards on it.
 - `test/widgets-6-4.test.ts`: the light & materials surface-effects test gets a 30 s budget; it took 4.5–5.1 s on Node 20 runners against vitest's 5 s default (2.2–2.8 s on Node 22/24).
 

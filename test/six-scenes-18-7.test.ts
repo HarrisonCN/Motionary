@@ -285,7 +285,7 @@ describe('18.7.1 home page speed', () => {
   const lib = read('showcase/library.js');
 
   it('a live card loads only its own entries when it can, and the whole library otherwise', () => {
-    expect(thumb).toMatch(/async function loadOwn\(item\) \{\n  if \(item\.requires\?\.length\) return null;/);
+    expect(thumb).toMatch(/async function loadOwn\(item\) \{\n[^\n]*\n  if \(item\.requires\?\.length\) await loadOwnRuntime\(item\);/);
     expect(thumb).toMatch(/const helpers = wired \? WIRE_HELPERS\[item\.id\] : \{\};\s*if \(!helpers\) return null;/); // wired cards: known helpers only
     expect(thumb).toContain("LIGHT_ENTRIES[name] || `widgets/${name}.js`");
     expect(thumb).toMatch(/if \(undefinedTags\(\)\.length\) lib = null;/);
