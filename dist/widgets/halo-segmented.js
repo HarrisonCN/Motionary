@@ -94,4 +94,4 @@ function defineHaloSegmented(tag = 'usa-halo-segmented') {
 }
 
 export { defineHaloSegmented };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/halo-segmented.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/halo-segmented.js.map

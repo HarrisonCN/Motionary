@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (527)
+## Widgets (539)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -138,6 +138,18 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-file-tree>` | `motionary/widgets/file-tree` | `defineFileTree()` |
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
+| `<usa-sewing-machine>` | `motionary/widgets/sewing-machine` | `defineSewingMachine()` |
+| `<usa-thread-tension>` | `motionary/widgets/thread-tension` | `defineThreadTension()` |
+| `<usa-steam-iron>` | `motionary/widgets/steam-iron` | `defineSteamIron()` |
+| `<usa-bobbin-winder>` | `motionary/widgets/bobbin-winder` | `defineBobbinWinder()` |
+| `<usa-seam-gauge>` | `motionary/widgets/seam-gauge` | `defineSeamGauge()` |
+| `<usa-size-chart>` | `motionary/widgets/size-chart` | `defineSizeChart()` |
+| `<usa-fabric-bolt>` | `motionary/widgets/fabric-bolt` | `defineFabricBolt()` |
+| `<usa-embroidery-hoop>` | `motionary/widgets/embroidery-hoop` | `defineEmbroideryHoop()` |
+| `<usa-knitting-counter>` | `motionary/widgets/knitting-counter` | `defineKnittingCounter()` |
+| `<usa-button-gauge>` | `motionary/widgets/button-gauge` | `defineButtonGauge()` |
+| `<usa-grainline>` | `motionary/widgets/grainline` | `defineGrainline()` |
+| `<usa-button-sewing>` | `motionary/widgets/button-sewing` | `defineButtonSewing()` |
 | `<usa-enlarger-timer>` | `motionary/widgets/enlarger-timer` | `defineEnlargerTimer()` |
 | `<usa-safelight>` | `motionary/widgets/safelight` | `defineSafelight()` |
 | `<usa-process-trays>` | `motionary/widgets/process-trays` | `defineProcessTrays()` |

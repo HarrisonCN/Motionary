@@ -11,4 +11,4 @@ function registerSwipeHint() {
 }
 
 export { effect, registerSwipeHint as register, registerSwipeHint };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/swipe-hint.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/swipe-hint.js.map

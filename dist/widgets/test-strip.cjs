@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function defineTestStrip(tag = 'usa-test-strip') {
     const ctor = base.defineElement(tag, (Base) => class TestStrip extends Base {
@@ -16,7 +17,7 @@ function defineTestStrip(tag = 'usa-test-strip') {
             return ['base', 'count', 'mode', 'value', 'label', 'disabled', 'haptics'];
         }
         get times() {
-            return darkKit18.stripTimes(this.num('base', 2), this.num('count', 6), this.str('mode', 'stops'));
+            return darkKit18$1.stripTimes(this.num('base', 2), this.num('count', 6), this.str('mode', 'stops'));
         }
         get value() {
             return this._api?.v() ?? -1;
@@ -48,9 +49,9 @@ function defineTestStrip(tag = 'usa-test-strip') {
                 const b = fieldKit18.el('button', 'usa-test-strip-band', `${t}s`);
                 b.type = 'button';
                 b.setAttribute('role', 'radio');
-                b.setAttribute('aria-label', darkKit18.secText(t));
+                b.setAttribute('aria-label', darkKit18$1.secText(t));
                 b.disabled = disabled;
-                b.style.setProperty('--d', String(darkKit18.bandShade(t, longest)));
+                b.style.setProperty('--d', String(darkKit18$1.bandShade(t, longest)));
                 paper.append(b);
                 return b;
             });
@@ -63,7 +64,7 @@ function defineTestStrip(tag = 'usa-test-strip') {
                     b.setAttribute('aria-checked', String(i === v));
                     b.tabIndex = !disabled && (i === v || (v < 0 && i === 0)) ? 0 : -1;
                 });
-                read.textContent = v < 0 ? `${times.length} bands, ${darkKit18.secText(times[0])} to ${darkKit18.secText(longest)}` : `Band ${v + 1}: ${darkKit18.secText(times[v])}`;
+                read.textContent = v < 0 ? `${times.length} bands, ${darkKit18$1.secText(times[0])} to ${darkKit18$1.secText(longest)}` : `Band ${v + 1}: ${darkKit18$1.secText(times[v])}`;
             };
             const set = (i, why) => {
                 if (disabled && why)
@@ -75,7 +76,7 @@ function defineTestStrip(tag = 'usa-test-strip') {
                 draw();
                 if (why)
                     microKit16.tick(this, 6);
-                status.textContent = `Band ${v + 1}, ${darkKit18.secText(times[v])}`;
+                status.textContent = `Band ${v + 1}, ${darkKit18$1.secText(times[v])}`;
                 this.emit('change', { index: v, seconds: times[v] });
             };
             this._api = { v: () => v, set };
@@ -84,7 +85,7 @@ function defineTestStrip(tag = 'usa-test-strip') {
             bands.forEach((b, i) => {
                 this.listen(b, 'click', () => set(i, true));
                 this.listen(b, 'keydown', (e) => {
-                    const n = darkKit18.radioKey(i, e.key, bands.length);
+                    const n = darkKit18$1.radioKey(i, e.key, bands.length);
                     if (n === null || disabled)
                         return;
                     e.preventDefault();
@@ -103,4 +104,4 @@ function defineTestStrip(tag = 'usa-test-strip') {
 }
 
 exports.defineTestStrip = defineTestStrip;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/test-strip.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/test-strip.cjs.map

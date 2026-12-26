@@ -36,4 +36,4 @@ function defineRetroGrid(tag = 'usa-retro-grid') {
 }
 
 export { defineRetroGrid };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/retro-grid.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/retro-grid.js.map

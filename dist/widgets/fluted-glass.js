@@ -157,4 +157,4 @@ function defineFlutedGlass(tag = 'usa-fluted-glass') {
 }
 
 export { defineFlutedGlass };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/fluted-glass.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/fluted-glass.js.map

@@ -151,4 +151,4 @@ const bagFill = (n, g, maxKg) => r2(clamp((Math.max(0, fin(n, 0)) * Math.max(0, 
 const kgText = (n, g) => `${(Math.max(0, fin(n, 0)) * Math.max(0, fin(g, 0)) / 1000).toFixed(1)} kg`;
 
 export { nextStamp as A, SEAL_MS as B, sealWord as C, DIAL as D, sealAfter as E, POST_BANDS as P, SORT_CODES as S, TWINE_WRAPS as T, twineWord as a, bagFill as b, centsOf as c, canTie as d, parseStations as e, tubeMs as f, gridMove as g, holeOf as h, isSlit as i, dialStep as j, kgText as k, parseCode as l, money as m, comboFits as n, dialAngle as o, parseLetters as p, parseRates as q, bandOf as r, scaleAngle as s, turnWheel as t, isoDay as u, parseDay as v, wheelsOf as w, postmarkText as x, addDays as y, stampsLeft as z };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/post-kit-18-ntRVk1RR.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/post-kit-18-ntRVk1RR.js.map

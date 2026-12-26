@@ -119,4 +119,4 @@ function definePricing(tag = 'usa-pricing') {
 }
 
 exports.definePricing = definePricing;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/pricing.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/pricing.cjs.map

@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function defineStepWedge(tag = 'usa-step-wedge') {
     const ctor = base.defineElement(tag, (Base) => class StepWedge extends Base {
@@ -25,10 +26,10 @@ function defineStepWedge(tag = 'usa-step-wedge') {
                 this.setAttribute('value', String(n));
         }
         get density() {
-            return darkKit18.densityAt(this.value, this._api?.inc ?? this.num('increment', 0.15));
+            return darkKit18$1.densityAt(this.value, this._api?.inc ?? this.num('increment', 0.15));
         }
         get transmission() {
-            return darkKit18.transmission(this.density);
+            return darkKit18$1.transmission(this.density);
         }
         mount() {
             const disabled = this.flag('disabled');
@@ -42,11 +43,11 @@ function defineStepWedge(tag = 'usa-step-wedge') {
             const box = fieldKit18.el('div', 'usa-step-wedge-box');
             const strip = fieldKit18.el('div', 'usa-step-wedge-strip');
             strip.setAttribute('aria-hidden', 'true');
-            const top = darkKit18.densityAt(n - 1, inc);
+            const top = darkKit18$1.densityAt(n - 1, inc);
             for (let i = 0; i < n; i++) {
                 const s = fieldKit18.el('i');
                 // how dark the step looks: by the light it lets through, against the darkest step
-                s.style.setProperty('--d', String(Math.round((darkKit18.densityAt(i, inc) / Math.max(0.01, top)) * 0.92 * 1000) / 1000));
+                s.style.setProperty('--d', String(Math.round((darkKit18$1.densityAt(i, inc) / Math.max(0.01, top)) * 0.92 * 1000) / 1000));
                 strip.append(s);
             }
             const probe = fieldKit18.el('span', 'usa-step-wedge-probe');
@@ -59,10 +60,10 @@ function defineStepWedge(tag = 'usa-step-wedge') {
             root.append(box, read, status);
             this.append(root);
             const move = fieldKit18.fieldFollow(this, (x) => box.style.setProperty('--x', String(Math.round(x * 10000) / 10000)), (v + 0.5) / n);
-            const text = () => `Step ${v}, density ${darkKit18.densityAt(v, inc).toFixed(2)}, ${darkKit18.transmission(darkKit18.densityAt(v, inc))}% light`;
+            const text = () => `Step ${v}, density ${darkKit18$1.densityAt(v, inc).toFixed(2)}, ${darkKit18$1.transmission(darkKit18$1.densityAt(v, inc))}% light`;
             const draw = () => {
                 fieldKit18.ariaSlider(probe, label, v, 0, n - 1, text());
-                read.textContent = `Step ${v} · D ${darkKit18.densityAt(v, inc).toFixed(2)} · ${darkKit18.transmission(darkKit18.densityAt(v, inc))} % light`;
+                read.textContent = `Step ${v} · D ${darkKit18$1.densityAt(v, inc).toFixed(2)} · ${darkKit18$1.transmission(darkKit18$1.densityAt(v, inc))} % light`;
             };
             const set = (k, why = true) => {
                 if (disabled && why)
@@ -76,7 +77,7 @@ function defineStepWedge(tag = 'usa-step-wedge') {
                 if (why)
                     microKit16.tick(this, 4);
                 status.textContent = text();
-                this.emit('change', { step: v, density: darkKit18.densityAt(v, inc), transmission: darkKit18.transmission(darkKit18.densityAt(v, inc)) });
+                this.emit('change', { step: v, density: darkKit18$1.densityAt(v, inc), transmission: darkKit18$1.transmission(darkKit18$1.densityAt(v, inc)) });
             };
             this._api = { v: () => v, set: (k) => set(k, false), inc };
             draw();
@@ -86,7 +87,7 @@ function defineStepWedge(tag = 'usa-step-wedge') {
             fieldKit18.fieldDrag(this, box, (x, _y, phase, r) => {
                 if (phase === 'end')
                     return;
-                set(darkKit18.stepAt((x - 12) / Math.max(1, r.width - 24), n));
+                set(darkKit18$1.stepAt((x - 12) / Math.max(1, r.width - 24), n));
             }, () => !disabled);
             this.listen(probe, 'keydown', (e) => {
                 if (disabled)
@@ -108,4 +109,4 @@ function defineStepWedge(tag = 'usa-step-wedge') {
 }
 
 exports.defineStepWedge = defineStepWedge;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/step-wedge.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/step-wedge.cjs.map

@@ -5,4 +5,4 @@ var widgets_momentGrid = require('../chunks/moment-tile-CFRStp5N.cjs');
 
 
 exports.defineMomentGrid = widgets_momentGrid.defineMomentGrid;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/moment-grid.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/moment-grid.cjs.map

@@ -13,6 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Tests
 - `test/library-light-path.test.ts`: `light-entries.js` matches the manifest and the package exports, and more than 80 % of library cards can take the light path; `test/browser/home-perf-18-7.spec.mjs` walks `<mo-fx>`, category-module and Moment Grid cards on it.
 
+## [18.10.0] - 2026-12-26 — Sewing room
+
+Release: builds on 18.9.0 (#264). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.
+
+### Added
+- Sewing room: twelve sewing-room pieces registered with `defineWidgets('18.10')`, each a real control with its own arithmetic: `<mo-sewing-machine>` (stitch length and zigzag width dials, a held Sew that adds up the seam, stitches per inch, Cut thread), `<mo-thread-tension>` (a 0–9 dial; the lock moves to the middle, the top or below by fabric weight), `<mo-steam-iron>` (temperature to care-label dots, steam from two dots, a warning when too hot for the fabric), `<mo-bobbin-winder>` (hold Wind; what a bobbin holds by thread weight, and it stops when full), `<mo-seam-gauge>` (a marker that snaps to 6, 10, 15 and 25 mm, with inches to the nearest eighth), `<mo-size-chart>` (bust, waist and hip pick the size to cut and say which decided it; bring your own chart), `<mo-fabric-bolt>` (unroll and it quotes in 10 cm steps with the price and the area), `<mo-embroidery-hoop>` (cross-stitch on an 8 × 8 pattern, one tab stop; it counts mistakes and says when it is done), `<mo-knitting-counter>` (rows, the row within the pattern repeat and repeats done), `<mo-button-gauge>` (button sizes in lignes to millimetres and the buttonhole), `<mo-grainline>` (turn a pattern piece; it snaps to the straight grain, the bias and the cross grain and gives the stretch) and `<mo-button-sewing>` (two pairs of holes make a cross or parallel bars; a pair that leaves a hole bare is refused).
+- Built on the 18 helpers: every pressable part uses `pressFeel()` (18.1); the tension pointer and lock, the iron's warmth, the bobbin's thread, the gauge's marker, the fabric roll, the row count and the pattern piece follow their value on `spring.alive` and then stand still; the parts that give off light (the sewing machine's lamp, the iron's soleplate while it is hot) use `restFeel()` with the rest family `glow` (light ±3 %, on screen only, inside the page cap of six). The kit reuses the 18.6 field helpers through `sew-kit-18.ts`. `npx motionary doctor --breath` knows all twelve (press group `sewing`).
+- `showcase/sewing-room.html`: the twelve pieces in three groups with a live event log and a "how it's made" note each; `docs/sewing-room-18-10.md`; Store and gallery cards.
+
+### Tests
+- `test/sewing-room-18-10.test.ts`: the arithmetic (stitches, tension, iron dots, bobbins, allowances and inches, sizes, fabric quotes, the hoop, repeats, lignes, grain and stretch, button patterns) and per element keyboard, pointer, events, ARIA, the press marker, the `glow` rest marker, reduced motion and a `data-mo-era="17"` regression. Browser spec `test/browser/sewing-room-18-10.spec.mjs`: every piece by keyboard and pointer, the gauge's marker standing still once it has settled, and nothing looping under reduced motion.
+
+### Size
+- Each piece is its own entry (`motionary/widgets/<name>`); the shared kit is one chunk. Measured sizes are in `docs/size-report.json` once the distribution sync has run.
+
 ## [18.9.0] - 2026-12-22 — Darkroom
 
 Release: builds on 18.8.0 (#263). New widgets only, nothing breaking: no existing component changes behaviour; `<html data-mo-era="17">` and `prefers-reduced-motion: reduce` are honoured by every new piece.

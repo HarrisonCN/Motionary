@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function defineEnlargingEasel(tag = 'usa-enlarging-easel') {
     const ctor = base.defineElement(tag, (Base) => class EnlargingEasel extends Base {
@@ -22,15 +23,15 @@ function defineEnlargingEasel(tag = 'usa-enlarging-easel') {
             return this._api?.h() ?? 0;
         }
         get border() {
-            const p = this._api?.p ?? darkKit18.paperSize(this.str('paper', '8x10'));
-            return [darkKit18.borderOf(p[0], this.width), darkKit18.borderOf(p[1], this.height)];
+            const p = this._api?.p ?? darkKit18$1.paperSize(this.str('paper', '8x10'));
+            return [darkKit18$1.borderOf(p[0], this.width), darkKit18$1.borderOf(p[1], this.height)];
         }
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Easel');
-            const [pw, ph] = darkKit18.paperSize(this.str('paper', '8x10'));
+            const [pw, ph] = darkKit18$1.paperSize(this.str('paper', '8x10'));
             const minB = fieldKit18.fclamp(this.num('min-border', 5), 0, 40);
-            const maxW = darkKit18.easelMax(pw, minB), maxH = darkKit18.easelMax(ph, minB);
+            const maxW = darkKit18$1.easelMax(pw, minB), maxH = darkKit18$1.easelMax(ph, minB);
             const MIN = 40;
             let w = Math.round(fieldKit18.fclamp(this.num('width', pw - 30), MIN, maxW));
             let h = Math.round(fieldKit18.fclamp(this.num('height', ph - 30), MIN, maxH));
@@ -62,11 +63,11 @@ function defineEnlargingEasel(tag = 'usa-enlarging-easel') {
             this.append(root);
             const wTo = fieldKit18.fieldFollow(this, (x) => base.style.setProperty('--w', `${Math.round((x / pw) * 10000) / 100}%`), w);
             const hTo = fieldKit18.fieldFollow(this, (x) => base.style.setProperty('--h', `${Math.round((x / ph) * 10000) / 100}%`), h);
-            const text = () => `${w} × ${h} mm, borders ${darkKit18.borderOf(pw, w)} and ${darkKit18.borderOf(ph, h)} mm`;
+            const text = () => `${w} × ${h} mm, borders ${darkKit18$1.borderOf(pw, w)} and ${darkKit18$1.borderOf(ph, h)} mm`;
             const draw = () => {
-                fieldKit18.ariaSlider(bw, `${label}: picture width`, w, MIN, maxW, `${w} mm wide, ${darkKit18.borderOf(pw, w)} mm each side`);
-                fieldKit18.ariaSlider(bh, `${label}: picture height`, h, MIN, maxH, `${h} mm high, ${darkKit18.borderOf(ph, h)} mm top and bottom`);
-                read.textContent = `${w} × ${h} mm · border ${darkKit18.borderOf(pw, w)} / ${darkKit18.borderOf(ph, h)} mm`;
+                fieldKit18.ariaSlider(bw, `${label}: picture width`, w, MIN, maxW, `${w} mm wide, ${darkKit18$1.borderOf(pw, w)} mm each side`);
+                fieldKit18.ariaSlider(bh, `${label}: picture height`, h, MIN, maxH, `${h} mm high, ${darkKit18$1.borderOf(ph, h)} mm top and bottom`);
+                read.textContent = `${w} × ${h} mm · border ${darkKit18$1.borderOf(pw, w)} / ${darkKit18$1.borderOf(ph, h)} mm`;
             };
             const set = (nw, nh) => {
                 if (disabled)
@@ -81,7 +82,7 @@ function defineEnlargingEasel(tag = 'usa-enlarging-easel') {
                 draw();
                 microKit16.tick(this, 3);
                 status.textContent = text();
-                this.emit('change', { width: w, height: h, border: [darkKit18.borderOf(pw, w), darkKit18.borderOf(ph, h)] });
+                this.emit('change', { width: w, height: h, border: [darkKit18$1.borderOf(pw, w), darkKit18$1.borderOf(ph, h)] });
             };
             this._api = { w: () => w, h: () => h, p: [pw, ph] };
             draw();
@@ -127,4 +128,4 @@ function defineEnlargingEasel(tag = 'usa-enlarging-easel') {
 }
 
 exports.defineEnlargingEasel = defineEnlargingEasel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/enlarging-easel.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/enlarging-easel.cjs.map

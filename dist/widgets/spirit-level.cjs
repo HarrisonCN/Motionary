@@ -178,4 +178,4 @@ function defineSpiritLevel(tag = 'usa-spirit-level') {
 }
 
 exports.defineSpiritLevel = defineSpiritLevel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/spirit-level.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/spirit-level.cjs.map

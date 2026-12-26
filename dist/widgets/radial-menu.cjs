@@ -111,4 +111,4 @@ function defineRadialMenu(tag = 'usa-radial-menu') {
 }
 
 exports.defineRadialMenu = defineRadialMenu;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/radial-menu.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/radial-menu.cjs.map

@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 var postKit18 = require('../chunks/post-kit-18-Ck0PEk4D.cjs');
 
 function defineMailSlot(tag = 'usa-mail-slot') {
@@ -89,4 +89,4 @@ function defineMailSlot(tag = 'usa-mail-slot') {
 }
 
 exports.defineMailSlot = defineMailSlot;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/mail-slot.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/mail-slot.cjs.map

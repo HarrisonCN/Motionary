@@ -764,4 +764,4 @@ function registerFieldPack() {
 }
 
 export { FIELD_FX, FIELD_TECH, QUALITY as FX_QUALITY, QUALITY, QUALITY_LEVELS, edgeClip, entryEdge, qualityLevel as fxQualityLevel, inkDrop, qualityLevel, registerFieldPack, tineLine };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/components/fx-field.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/fx-field.js.map

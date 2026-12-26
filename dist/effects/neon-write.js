@@ -11,4 +11,4 @@ function registerNeonWrite() {
 }
 
 export { effect, registerNeonWrite as register, registerNeonWrite };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/neon-write.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/neon-write.js.map

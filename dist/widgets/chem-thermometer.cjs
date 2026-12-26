@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 const LO = 14, HI = 30;
 function defineChemThermometer(tag = 'usa-chem-thermometer') {
@@ -26,7 +27,7 @@ function defineChemThermometer(tag = 'usa-chem-thermometer') {
                 this.setAttribute('value', String(n));
         }
         get seconds() {
-            return darkKit18.devTimeAt(this.num('time', 540), this.value);
+            return darkKit18$1.devTimeAt(this.num('time', 540), this.value);
         }
         mount() {
             const disabled = this.flag('disabled');
@@ -55,11 +56,11 @@ function defineChemThermometer(tag = 'usa-chem-thermometer') {
             root.append(glass, read, status);
             this.append(root);
             const rise = fieldKit18.fieldFollow(this, (x) => column.style.setProperty('--h', String(Math.round(x * 10000) / 10000)), (v - LO) / (HI - LO));
-            const text = () => `${v.toFixed(1)} °C, develop ${darkKit18.mmss(darkKit18.devTimeAt(at20, v))}${darkKit18.tempWord(v) === 'in range' ? '' : `, ${darkKit18.tempWord(v)}`}`;
+            const text = () => `${v.toFixed(1)} °C, develop ${darkKit18$1.mmss(darkKit18$1.devTimeAt(at20, v))}${darkKit18$1.tempWord(v) === 'in range' ? '' : `, ${darkKit18$1.tempWord(v)}`}`;
             const draw = () => {
                 fieldKit18.ariaSlider(glass, label, v, LO, HI, text());
-                read.textContent = darkKit18.tempWord(v) === 'in range' ? `${v.toFixed(1)} °C · develop ${darkKit18.mmss(darkKit18.devTimeAt(at20, v))}` : `${v.toFixed(1)} °C · ${darkKit18.tempWord(v)} (keep ${darkKit18.WARM.lo}–${darkKit18.WARM.hi} °C)`;
-                root.toggleAttribute('data-out', darkKit18.tempWord(v) !== 'in range');
+                read.textContent = darkKit18$1.tempWord(v) === 'in range' ? `${v.toFixed(1)} °C · develop ${darkKit18$1.mmss(darkKit18$1.devTimeAt(at20, v))}` : `${v.toFixed(1)} °C · ${darkKit18$1.tempWord(v)} (keep ${darkKit18$1.WARM.lo}–${darkKit18$1.WARM.hi} °C)`;
+                root.toggleAttribute('data-out', darkKit18$1.tempWord(v) !== 'in range');
             };
             const set = (n, why) => {
                 if (disabled && why)
@@ -73,7 +74,7 @@ function defineChemThermometer(tag = 'usa-chem-thermometer') {
                 if (why)
                     microKit16.tick(this, 4);
                 status.textContent = text();
-                this.emit('change', { temp: v, seconds: darkKit18.devTimeAt(at20, v), range: darkKit18.tempWord(v) });
+                this.emit('change', { temp: v, seconds: darkKit18$1.devTimeAt(at20, v), range: darkKit18$1.tempWord(v) });
             };
             this._api = { v: () => v, set };
             draw();
@@ -104,4 +105,4 @@ function defineChemThermometer(tag = 'usa-chem-thermometer') {
 }
 
 exports.defineChemThermometer = defineChemThermometer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/chem-thermometer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/chem-thermometer.cjs.map

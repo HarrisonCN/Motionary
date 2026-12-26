@@ -4,10 +4,10 @@ import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
-import { r as runtimeModule } from '../chunks/runtime-link-CaUO7YRg.js';
+import { r as runtimeModule } from '../chunks/runtime-link-LfQ9_biF.js';
 import { x as materialOf, M as MATERIALS, y as mixMaterial, n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
-import { h as hasModule } from '../chunks/registry-CCt-n8Pz.js';
+import { h as hasModule } from '../chunks/registry-DyTUG00-.js';
 
 const MODELS = ['vessel', 'puck', 'knob'];
 const deg = (r) => Math.round(((((r * 180) / Math.PI) % 360) + 360) % 360);
@@ -499,4 +499,4 @@ function defineProductStage(tag = 'usa-product-stage') {
 }
 
 export { defineProductStage };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/product-stage.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/product-stage.js.map

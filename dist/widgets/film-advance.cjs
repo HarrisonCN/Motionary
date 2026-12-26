@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function defineFilmAdvance(tag = 'usa-film-advance') {
     const ctor = base.defineElement(tag, (Base) => class FilmAdvance extends Base {
@@ -58,7 +59,7 @@ function defineFilmAdvance(tag = 'usa-film-advance') {
             const wheel = fieldKit18.fieldFollow(this, (x) => counter.style.setProperty('--a', `${Math.round(-x * 10) / 10}deg`), 0);
             const end = () => n > max;
             const draw = () => {
-                counter.textContent = darkKit18.frameLabel(n, max);
+                counter.textContent = darkKit18$1.frameLabel(n, max);
                 lever.setAttribute('aria-label', end() ? `${label}: end of roll` : `${label}: wind on to frame ${n + 1}`);
                 lever.toggleAttribute('aria-disabled', end() && !disabled);
                 if (end() && !disabled)
@@ -77,7 +78,7 @@ function defineFilmAdvance(tag = 'usa-film-advance') {
                     back = window.setTimeout(() => swing.to(0), 220);
                 }
                 // the wheel turns a little and comes back: it only shows the next number, it does not keep spinning
-                wheel.set(darkKit18.counterAngle(1));
+                wheel.set(darkKit18$1.counterAngle(1));
                 wheel.to(0);
                 draw();
                 microKit16.tick(this, 10);
@@ -121,4 +122,4 @@ function defineFilmAdvance(tag = 'usa-film-advance') {
 }
 
 exports.defineFilmAdvance = defineFilmAdvance;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/film-advance.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/film-advance.cjs.map

@@ -266,4 +266,4 @@ function createScrollPresetStimulus(Controller) {
 }
 
 export { ScrollPresetController, attachScrollPreset, bindingKey, createScrollPresetHook, createScrollPresetStimulus, scrollPresetAction, scrollPresetAlpine, scrollPresetDirective, toBinding, useScrollPresetVue, vScrollPreset };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/components/scroll-bindings.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/scroll-bindings.js.map

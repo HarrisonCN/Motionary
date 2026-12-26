@@ -15,4 +15,4 @@ function registerVinylSpin() {
 exports.effect = effect;
 exports.register = registerVinylSpin;
 exports.registerVinylSpin = registerVinylSpin;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/vinyl-spin.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/vinyl-spin.cjs.map

@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function defineProcessTrays(tag = 'usa-process-trays') {
     const ctor = base.defineElement(tag, (Base) => class ProcessTrays extends Base {
@@ -33,7 +34,7 @@ function defineProcessTrays(tag = 'usa-process-trays') {
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Processing trays');
-            const trays = darkKit18.parseTrays(this.str('trays', ''));
+            const trays = darkKit18$1.parseTrays(this.str('trays', ''));
             const speed = fieldKit18.fclamp(this.num('speed', 10), 0.1, 100);
             let at = -1, s = 0, finished = false, timer = 0, last = 0, dev = 0;
             const root = fieldKit18.el('div', 'usa-dark usa-process-trays');
@@ -47,7 +48,7 @@ function defineProcessTrays(tag = 'usa-process-trays') {
             const cells = trays.map((t) => {
                 const c = fieldKit18.el('div', 'usa-process-trays-tray');
                 c.setAttribute('role', 'listitem');
-                c.append(fieldKit18.el('span', '', `${t.name} · ${darkKit18.mmss(t.s)}`));
+                c.append(fieldKit18.el('span', '', `${t.name} · ${darkKit18$1.mmss(t.s)}`));
                 line.append(c);
                 return c;
             });
@@ -74,13 +75,13 @@ function defineProcessTrays(tag = 'usa-process-trays') {
                     else
                         c.removeAttribute('aria-current');
                     c.toggleAttribute('data-done', i < at || (finished && i === trays.length - 1) || (i === at && ready()));
-                    c.setAttribute('aria-label', `${trays[i].name}, ${darkKit18.mmss(trays[i].s)}${i < at || finished ? ', done' : i === at ? `, ${darkKit18.mmss(s)} in` : ''}`);
+                    c.setAttribute('aria-label', `${trays[i].name}, ${darkKit18$1.mmss(trays[i].s)}${i < at || finished ? ', done' : i === at ? `, ${darkKit18$1.mmss(s)} in` : ''}`);
                 });
                 if (at >= 0 && !finished && print.parentElement !== cells[at])
                     cells[at].append(print);
                 if (at < 0)
                     print.remove();
-                time.textContent = at < 0 ? '0:00' : finished ? 'Done' : `${darkKit18.mmss(s)} / ${darkKit18.mmss(trays[at].s)}`;
+                time.textContent = at < 0 ? '0:00' : finished ? 'Done' : `${darkKit18$1.mmss(s)} / ${darkKit18$1.mmss(trays[at].s)}`;
                 const last2 = at === trays.length - 1;
                 moveBtn.textContent = at < 0 ? 'Put the print in' : last2 ? 'Take it out' : 'Move on';
                 const can = !finished && (at < 0 || ready());
@@ -88,7 +89,7 @@ function defineProcessTrays(tag = 'usa-process-trays') {
                 if (!can && !disabled)
                     moveBtn.setAttribute('aria-disabled', 'true');
                 resetBtn.disabled = disabled || (at < 0 && !finished);
-                read.textContent = finished ? 'Print finished' : at < 0 ? `${trays.length} trays, ${darkKit18.mmss(trays.reduce((a, t) => a + t.s, 0))} in all` : ready() ? `${trays[at].name}: time is up` : `${trays[at].name}: ${darkKit18.mmss(trays[at].s - s)} to go`;
+                read.textContent = finished ? 'Print finished' : at < 0 ? `${trays.length} trays, ${darkKit18$1.mmss(trays.reduce((a, t) => a + t.s, 0))} in all` : ready() ? `${trays[at].name}: time is up` : `${trays[at].name}: ${darkKit18$1.mmss(trays[at].s - s)} to go`;
                 root.toggleAttribute('data-finished', finished);
             };
             const clear = () => {
@@ -99,10 +100,10 @@ function defineProcessTrays(tag = 'usa-process-trays') {
             const run = () => {
                 const now = Date.now();
                 const was = ready();
-                s = Math.min(trays[at].s, darkKit18.bathAfter(s, now - last, speed));
+                s = Math.min(trays[at].s, darkKit18$1.bathAfter(s, now - last, speed));
                 last = now;
                 if (at === 0) {
-                    dev = darkKit18.imageUp(s, trays[0].s);
+                    dev = darkKit18$1.imageUp(s, trays[0].s);
                     img.to(this.reduced ? Math.floor(dev * 4) / 4 : dev);
                 }
                 if (!was && ready()) {
@@ -171,4 +172,4 @@ function defineProcessTrays(tag = 'usa-process-trays') {
 }
 
 exports.defineProcessTrays = defineProcessTrays;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/process-trays.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/process-trays.cjs.map

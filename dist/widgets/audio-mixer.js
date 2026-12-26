@@ -460,4 +460,4 @@ function defineAudioMixer(tag = 'usa-audio-mixer') {
 }
 
 export { defineAudioMixer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/audio-mixer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/audio-mixer.js.map

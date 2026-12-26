@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "18.9.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 618 animated Web Components (91 core, 527 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "18.10.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 630 animated Web Components (91 core, 539 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3308,6 +3308,126 @@
       "require": {
         "types": "./dist/widgets/title-sequence.d.cts",
         "default": "./dist/widgets/title-sequence.cjs"
+      }
+    },
+    "./widgets/sewing-machine": {
+      "import": {
+        "types": "./dist/widgets/sewing-machine.d.ts",
+        "default": "./dist/widgets/sewing-machine.js"
+      },
+      "require": {
+        "types": "./dist/widgets/sewing-machine.d.cts",
+        "default": "./dist/widgets/sewing-machine.cjs"
+      }
+    },
+    "./widgets/thread-tension": {
+      "import": {
+        "types": "./dist/widgets/thread-tension.d.ts",
+        "default": "./dist/widgets/thread-tension.js"
+      },
+      "require": {
+        "types": "./dist/widgets/thread-tension.d.cts",
+        "default": "./dist/widgets/thread-tension.cjs"
+      }
+    },
+    "./widgets/steam-iron": {
+      "import": {
+        "types": "./dist/widgets/steam-iron.d.ts",
+        "default": "./dist/widgets/steam-iron.js"
+      },
+      "require": {
+        "types": "./dist/widgets/steam-iron.d.cts",
+        "default": "./dist/widgets/steam-iron.cjs"
+      }
+    },
+    "./widgets/bobbin-winder": {
+      "import": {
+        "types": "./dist/widgets/bobbin-winder.d.ts",
+        "default": "./dist/widgets/bobbin-winder.js"
+      },
+      "require": {
+        "types": "./dist/widgets/bobbin-winder.d.cts",
+        "default": "./dist/widgets/bobbin-winder.cjs"
+      }
+    },
+    "./widgets/seam-gauge": {
+      "import": {
+        "types": "./dist/widgets/seam-gauge.d.ts",
+        "default": "./dist/widgets/seam-gauge.js"
+      },
+      "require": {
+        "types": "./dist/widgets/seam-gauge.d.cts",
+        "default": "./dist/widgets/seam-gauge.cjs"
+      }
+    },
+    "./widgets/size-chart": {
+      "import": {
+        "types": "./dist/widgets/size-chart.d.ts",
+        "default": "./dist/widgets/size-chart.js"
+      },
+      "require": {
+        "types": "./dist/widgets/size-chart.d.cts",
+        "default": "./dist/widgets/size-chart.cjs"
+      }
+    },
+    "./widgets/fabric-bolt": {
+      "import": {
+        "types": "./dist/widgets/fabric-bolt.d.ts",
+        "default": "./dist/widgets/fabric-bolt.js"
+      },
+      "require": {
+        "types": "./dist/widgets/fabric-bolt.d.cts",
+        "default": "./dist/widgets/fabric-bolt.cjs"
+      }
+    },
+    "./widgets/embroidery-hoop": {
+      "import": {
+        "types": "./dist/widgets/embroidery-hoop.d.ts",
+        "default": "./dist/widgets/embroidery-hoop.js"
+      },
+      "require": {
+        "types": "./dist/widgets/embroidery-hoop.d.cts",
+        "default": "./dist/widgets/embroidery-hoop.cjs"
+      }
+    },
+    "./widgets/knitting-counter": {
+      "import": {
+        "types": "./dist/widgets/knitting-counter.d.ts",
+        "default": "./dist/widgets/knitting-counter.js"
+      },
+      "require": {
+        "types": "./dist/widgets/knitting-counter.d.cts",
+        "default": "./dist/widgets/knitting-counter.cjs"
+      }
+    },
+    "./widgets/button-gauge": {
+      "import": {
+        "types": "./dist/widgets/button-gauge.d.ts",
+        "default": "./dist/widgets/button-gauge.js"
+      },
+      "require": {
+        "types": "./dist/widgets/button-gauge.d.cts",
+        "default": "./dist/widgets/button-gauge.cjs"
+      }
+    },
+    "./widgets/grainline": {
+      "import": {
+        "types": "./dist/widgets/grainline.d.ts",
+        "default": "./dist/widgets/grainline.js"
+      },
+      "require": {
+        "types": "./dist/widgets/grainline.d.cts",
+        "default": "./dist/widgets/grainline.cjs"
+      }
+    },
+    "./widgets/button-sewing": {
+      "import": {
+        "types": "./dist/widgets/button-sewing.d.ts",
+        "default": "./dist/widgets/button-sewing.js"
+      },
+      "require": {
+        "types": "./dist/widgets/button-sewing.d.cts",
+        "default": "./dist/widgets/button-sewing.cjs"
       }
     },
     "./widgets/enlarger-timer": {

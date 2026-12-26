@@ -65,4 +65,4 @@ function defineSelect(tag = 'usa-select') {
 }
 
 exports.defineSelect = defineSelect;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/select.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/select.cjs.map
