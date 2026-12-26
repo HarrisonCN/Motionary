@@ -286,7 +286,7 @@ describe('18.7.1 home page speed', () => {
 
   it('a live card loads only its own entries when it can, and the whole library otherwise', () => {
     expect(thumb).toMatch(/async function loadOwn\(item\) \{\n  if \(WIRES\[item\.id\] \|\| item\.requires\?\.length\) return null;/);
-    expect(thumb).toContain('import(`${LOCAL}widgets/${name}.js`)');
+    expect(thumb).toContain("LIGHT_ENTRIES[name] || `widgets/${name}.js`");
     expect(thumb).toMatch(/if \(undefinedTags\(\)\.length\) lib = null;/);
     expect(thumb).toMatch(/dataset\.load = lib \? 'own' : 'full'/);
     expect(lib).toContain("&load=full");

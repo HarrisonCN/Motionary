@@ -9,6 +9,7 @@ import { findComponent } from './components-catalog.js';
 import { PREREQS } from './catalog/prereqs.js';
 import { GSTRINGS } from './gallery-i18n.js';
 import { WIRES } from './catalog/index.js';
+import { LIGHT_ENTRIES } from './catalog/light-entries.js';
 
 const LOCAL = new URL('../dist/', import.meta.url).href;
 const CDN = 'https://unpkg.com/motionary@18/dist/';
@@ -144,14 +145,30 @@ const undefinedTags = () => [...stage.querySelectorAll('*')].filter((el) => /^(?
  * and no runtime prerequisites loads only its own entries; anything else, or any entry that is missing, takes the
  * whole library as before.
  */
+/** Load the entries for these component names and run what they export to define them. */
+async function defineEntries(names, item) {
+  // most components ship as dist/widgets/<name>.js; the rest live in a category module (LIGHT_ENTRIES)
+  const paths = [...new Set(names.filter((n) => n !== 'fx').map((name) => LIGHT_ENTRIES[name] || `widgets/${name}.js`))];
+  const mods = await Promise.all(paths.map((path) => import(LOCAL + path)));
+  // <mo-fx> is one element plus the effects it plays: the element, the built-in effects, and an entry per
+  // other effect the demo names (`dist/effects/<name>.js`); an effect with no entry of its own fails the import
+  if (names.includes('fx')) {
+    const fx = await import(`${LOCAL}components/fx.js`);
+    fx.registerBuiltinEffects();
+    const effects = [...new Set([...String(item.demo).matchAll(/\beffect="([^"]+)"/g)].flatMap((m) => m[1].trim().split(/\s+/)))];
+    for (const name of effects) if (!fx.hasEffect(name)) (await import(`${LOCAL}effects/${name}.js`)).register();
+    mods.push({ defineFx: fx.defineFx });
+  }
+  const lib = Object.assign({}, ...mods);
+  for (const [key, fn] of Object.entries(lib)) if (/^define[A-Z]/.test(key) && typeof fn === 'function') fn();
+  return lib;
+}
+
 async function loadOwn(item) {
   if (WIRES[item.id] || item.requires?.length) return null;
   const names = demoTags(item.demo);
   if (!names.length) return null;
-  const mods = await Promise.all(names.map((name) => import(`${LOCAL}widgets/${name}.js`)));
-  const lib = Object.assign({}, ...mods);
-  for (const [key, fn] of Object.entries(lib)) if (/^define[A-Z]/.test(key) && typeof fn === 'function') fn();
-  return lib;
+  return defineEntries(names, item);
 }
 
 async function boot() {
@@ -170,7 +187,15 @@ async function boot() {
   if (lib) {
     stage.innerHTML = item.demo;
     await new Promise((r) => requestAnimationFrame(() => r()));
-    // a component that builds other components inside it needs their entries too: take the whole library then
+    // a component that builds other components inside it (a grid of tiles) needs their entries too: load those
+    // once more, and take the whole library only if something is still undefined after that
+    const inner = [...new Set(undefinedTags().map((el) => el.localName.replace(/^(?:mo|usa)-/, '')))];
+    if (inner.length) {
+      try {
+        Object.assign(lib, await defineEntries(inner, item));
+        await new Promise((r) => requestAnimationFrame(() => r()));
+      } catch { /* no entry for one of them */ }
+    }
     if (undefinedTags().length) lib = null;
   }
   document.documentElement.dataset.load = lib ? 'own' : 'full';
