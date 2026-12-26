@@ -21,7 +21,7 @@ describe('library live cards: the light path', () => {
 
   it('thumb.js takes a component from LIGHT_ENTRIES or dist/widgets, plays <mo-fx> with only the effects the demo names, and loads inner components once more', () => {
     const thumb = read('showcase/thumb.js');
-    expect(thumb).toContain("import { LIGHT_ENTRIES } from './catalog/light-entries.js';");
+    expect(thumb).toContain("import { LIGHT_ENTRIES, WIRE_HELPERS } from './catalog/light-entries.js';");
     expect(thumb).toContain("LIGHT_ENTRIES[name] || `widgets/${name}.js`");
     expect(thumb).toMatch(/fx\.registerBuiltinEffects\(\);[\s\S]*if \(!fx\.hasEffect\(name\)\) \(await import\(`\$\{LOCAL\}effects\/\$\{name\}\.js`\)\)\.register\(\);/);
     expect(thumb).toMatch(/const inner = \[\.\.\.new Set\(undefinedTags\(\)[\s\S]*await defineEntries\(inner, item\)/);
