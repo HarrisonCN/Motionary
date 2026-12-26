@@ -107,3 +107,26 @@ test('library cards beyond the widgets: <mo-fx>, category modules and a grid of 
   }
   expect(bad).toEqual([]);
 });
+
+test('wired library cards (a demo with a few lines of setup) render on the light path with only the helpers they read', async ({ page }) => {
+  const { WIRE_HELPERS } = await import('../../showcase/catalog/light-entries.js');
+  const ids = Object.keys(WIRE_HELPERS);
+  expect(ids.length).toBeGreaterThan(60);
+  const bad = [];
+  for (const id of ids) {
+    await page.goto(`/showcase/thumb.html?id=${encodeURIComponent(id)}&mode=card`);
+    await page.waitForFunction(() => document.documentElement.classList.contains('is-ready'), null, { timeout: 15000 })
+      .catch(() => bad.push(`${id}: not ready`));
+    const state = await page.evaluate(() => ({
+      load: document.documentElement.dataset.load,
+      missing: [...document.querySelectorAll('#thumb-stage *')].filter((el) => /^(?:mo|usa)-/.test(el.localName) && !customElements.get(el.localName)).length,
+      empty: !document.querySelector('#thumb-stage')?.childElementCount,
+    }));
+    // a wiring that failed or built a component it did not load reloads with the whole library: that is a miss here
+    if (state.load !== 'own') bad.push(`${id}: ${state.load}`);
+    if (state.missing) bad.push(`${id}: ${state.missing} undefined`);
+    if (state.empty) bad.push(`${id}: empty stage`);
+  }
+  console.log('[light path, wired]', JSON.stringify({ cards: ids.length, bad: bad.length }));
+  expect(bad).toEqual([]);
+});

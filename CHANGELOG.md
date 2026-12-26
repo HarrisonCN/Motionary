@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Library: cards with a few lines of setup (a "wired" demo, such as Spring API, Timeline API, Loading bar or Smooth scroll) now take the light path too. `scripts/gen-light-entries.mjs` reads which helpers each wiring takes from the library and writes, into `showcase/catalog/light-entries.js` (`WIRE_HELPERS`), the smallest module that exports each very value the whole library would hand it; `thumb.js` loads those modules instead of everything. 71 of the 74 wired gallery cards qualify (Register effect keeps the whole library because it lists every registered effect; Device tilt and GL quad read helpers whose modules need a browser to inspect). A wiring that throws, or builds a component it did not load, reloads that card with the whole library.
+
+### Tests
+- `test/library-light-path.test.ts`: `WIRE_HELPERS` lists exactly the names each wiring reads, from modules the package exports (never the whole-library entries); `wireNeeds` gives up on a `lib` it cannot follow; `thumb.js` falls back to the whole library when a light wiring fails.
+- `test/browser/home-perf-18-7.spec.mjs`: every card in `WIRE_HELPERS` renders on the light path (Chromium).
+
+### Fixed
 - Library: more live cards load only their own code (the light path from #262). It now covers `<mo-fx>` (the element, its built-in effects and an entry per other effect the demo names), components that live in a category module such as `components/text.js` or `components/cards.js` (listed in the generated `showcase/catalog/light-entries.js`, `npm run gen:light-entries`), and components that build other components inside them (Moment Grid's tiles: the inner entries load in a second pass). 639 of the 749 library cards take it now, up from 469; they load 97 kB of JS on average (82 kB median) instead of the whole library's 7.5 MB. A card whose wiring needs the library's helpers, or whose effect lives only in a pack, still loads the whole library.
 
 ### Tests
