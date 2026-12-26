@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, o as orbitView } from '../chunks/activity-CiGSTnZD.js';
+import { c as css, a as activityClass, o as orbitView } from '../chunks/activity-u0F_asBl.js';
 
 function defineOrbitPass(tag = 'usa-orbit-pass') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineOrbitPass(tag = 'usa-orbit-pass') {
 }
 
 export { defineOrbitPass };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/orbit-pass.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/orbit-pass.js.map

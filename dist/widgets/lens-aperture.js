@@ -1,8 +1,9 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { c as css, F as F_STOPS, j as fIndex, k as sameExposure, l as fText, b as secText } from '../chunks/dark-kit-18-BE27Hmay.js';
-import { e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { F as F_STOPS, i as fIndex, j as sameExposure, k as fText, b as secText } from '../chunks/dark-kit-18-sAJqepk0.js';
+import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
+import { e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-DJyvcqGi.js';
 
 const STEP = 34;
 function defineLensAperture(tag = 'usa-lens-aperture') {
@@ -132,4 +133,4 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
 }
 
 export { defineLensAperture };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/lens-aperture.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/lens-aperture.js.map

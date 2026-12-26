@@ -446,4 +446,4 @@ exports.spring = spring;
 exports.stagger = stagger;
 exports.timeline = timeline;
 exports.toEasingFn = toEasingFn;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/index-CXmJsDaU.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/index-CXmJsDaU.cjs.map

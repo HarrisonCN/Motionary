@@ -375,4 +375,4 @@ function defineGenerationQueue(tag = 'usa-generation-queue') {
 }
 
 export { defineGenerationQueue };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/generation-queue.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/generation-queue.js.map

@@ -116,4 +116,4 @@ exports.createUsaComponents = createUsaComponents;
 exports.eventName = eventName;
 exports.kebab = kebab;
 exports.pascal = pascal;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/components/react.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/react.cjs.map

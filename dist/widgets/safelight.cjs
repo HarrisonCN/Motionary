@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function defineSafelight(tag = 'usa-safelight') {
     const ctor = base.defineElement(tag, (Base) => class Safelight extends Base {
@@ -25,16 +26,16 @@ function defineSafelight(tag = 'usa-safelight') {
                 this.toggleAttribute('on', !!b);
         }
         get filter() {
-            return darkKit18.SAFE_FILTERS[this._api?.f() ?? darkKit18.filterIndex(this.str('filter', 'amber'))].id;
+            return darkKit18$1.SAFE_FILTERS[this._api?.f() ?? darkKit18$1.filterIndex(this.str('filter', 'amber'))].id;
         }
         set filter(id) {
             if (this._api)
-                this._api.setF(darkKit18.filterIndex(id));
+                this._api.setF(darkKit18$1.filterIndex(id));
             else
                 this.setAttribute('filter', id);
         }
         get safe() {
-            return darkKit18.isSafe(this._api?.f() ?? darkKit18.filterIndex(this.str('filter', 'amber')), darkKit18.paperOf(this.str('paper', 'vc')));
+            return darkKit18$1.isSafe(this._api?.f() ?? darkKit18$1.filterIndex(this.str('filter', 'amber')), darkKit18$1.paperOf(this.str('paper', 'vc')));
         }
         toggle() {
             if (this._api)
@@ -43,9 +44,9 @@ function defineSafelight(tag = 'usa-safelight') {
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Safelight');
-            const paper = darkKit18.paperOf(this.str('paper', 'vc'));
+            const paper = darkKit18$1.paperOf(this.str('paper', 'vc'));
             let on = this.flag('on');
-            let f = darkKit18.filterIndex(this.str('filter', 'amber'));
+            let f = darkKit18$1.filterIndex(this.str('filter', 'amber'));
             const root = fieldKit18.el('div', 'usa-dark usa-safelight');
             if (disabled)
                 root.toggleAttribute('data-disabled', true);
@@ -61,7 +62,7 @@ function defineSafelight(tag = 'usa-safelight') {
             const group = fieldKit18.el('div', 'usa-safelight-filters');
             group.setAttribute('role', 'radiogroup');
             group.setAttribute('aria-label', `${label} filter`);
-            const radios = darkKit18.SAFE_FILTERS.map((x) => {
+            const radios = darkKit18$1.SAFE_FILTERS.map((x) => {
                 const b = fieldKit18.el('button', 'usa-safelight-filter', x.name);
                 b.type = 'button';
                 b.setAttribute('role', 'radio');
@@ -77,7 +78,7 @@ function defineSafelight(tag = 'usa-safelight') {
             const knob = fieldKit18.fieldFollow(this, (x) => sw.style.setProperty('--k', String(Math.round(x * 1000) / 1000)), on ? 1 : 0);
             let reglow = () => { };
             const draw = () => {
-                const safe = darkKit18.isSafe(f, paper);
+                const safe = darkKit18$1.isSafe(f, paper);
                 sw.setAttribute('aria-checked', String(on));
                 sw.setAttribute('aria-label', label);
                 radios.forEach((b, i) => {
@@ -85,17 +86,17 @@ function defineSafelight(tag = 'usa-safelight') {
                     b.tabIndex = i === f && !disabled ? 0 : -1;
                 });
                 root.toggleAttribute('data-on', on);
-                root.dataset.filter = darkKit18.SAFE_FILTERS[f].id;
+                root.dataset.filter = darkKit18$1.SAFE_FILTERS[f].id;
                 root.toggleAttribute('data-unsafe', on && !safe);
-                const what = `${darkKit18.SAFE_FILTERS[f].name}, ${safe ? 'safe' : 'not safe'} for ${darkKit18.PAPER_WORDS[paper]}`;
-                read.textContent = on ? `On · ${what}` : `Off · ${darkKit18.SAFE_FILTERS[f].name} filter`;
+                const what = `${darkKit18$1.SAFE_FILTERS[f].name}, ${safe ? 'safe' : 'not safe'} for ${darkKit18$1.PAPER_WORDS[paper]}`;
+                read.textContent = on ? `On · ${what}` : `Off · ${darkKit18$1.SAFE_FILTERS[f].name} filter`;
                 reglow();
             };
             const changed = () => {
                 draw();
-                const safe = darkKit18.isSafe(f, paper);
-                status.textContent = on ? `${label} on, ${darkKit18.SAFE_FILTERS[f].name}${safe ? '' : `, not safe for ${darkKit18.PAPER_WORDS[paper]}`}` : `${label} off`;
-                this.emit('change', { on, filter: darkKit18.SAFE_FILTERS[f].id, safe });
+                const safe = darkKit18$1.isSafe(f, paper);
+                status.textContent = on ? `${label} on, ${darkKit18$1.SAFE_FILTERS[f].name}${safe ? '' : `, not safe for ${darkKit18$1.PAPER_WORDS[paper]}`}` : `${label} off`;
+                this.emit('change', { on, filter: darkKit18$1.SAFE_FILTERS[f].id, safe });
             };
             const setOn = (b) => {
                 if (disabled || b === on)
@@ -106,7 +107,7 @@ function defineSafelight(tag = 'usa-safelight') {
                 changed();
             };
             const setF = (i) => {
-                if (disabled || i === f || !darkKit18.SAFE_FILTERS[i])
+                if (disabled || i === f || !darkKit18$1.SAFE_FILTERS[i])
                     return;
                 f = i;
                 changed();
@@ -119,7 +120,7 @@ function defineSafelight(tag = 'usa-safelight') {
             radios.forEach((b, i) => {
                 this.listen(b, 'click', () => setF(i));
                 this.listen(b, 'keydown', (e) => {
-                    const n = darkKit18.radioKey(i, e.key, radios.length);
+                    const n = darkKit18$1.radioKey(i, e.key, radios.length);
                     if (n === null || disabled)
                         return;
                     e.preventDefault();
@@ -138,4 +139,4 @@ function defineSafelight(tag = 'usa-safelight') {
 }
 
 exports.defineSafelight = defineSafelight;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/safelight.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/safelight.cjs.map

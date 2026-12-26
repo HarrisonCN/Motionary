@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, m as mountLoader } from '../chunks/loaders-CFN8sjDR.js';
+import { c as css, m as mountLoader } from '../chunks/loaders-BC3xgh9D.js';
 
 function defineSixDotOrbit(tag = 'usa-six-dot-orbit') {
     const ctor = defineElement(tag, Base => class SixDotOrbit extends Base {
@@ -18,4 +18,4 @@ function defineSixDotOrbit(tag = 'usa-six-dot-orbit') {
 }
 
 export { defineSixDotOrbit };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/six-dot-orbit.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/six-dot-orbit.js.map

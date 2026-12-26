@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function definePaperTrimmer(tag = 'usa-paper-trimmer') {
     const ctor = base.defineElement(tag, (Base) => class PaperTrimmer extends Base {
@@ -41,7 +42,7 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
             const label = this.str('label', 'Paper trimmer');
             const len = Math.round(fieldKit18.fclamp(this.num('length', 254), 40, 600));
             let left = len, count = 0, back = 0;
-            let v = Math.round(fieldKit18.fclamp(this.num('value', 40), darkKit18.TRIM_MIN, len - 1));
+            let v = Math.round(fieldKit18.fclamp(this.num('value', 40), darkKit18$1.TRIM_MIN, len - 1));
             const root = fieldKit18.el('div', 'usa-dark usa-paper-trimmer');
             if (disabled)
                 root.toggleAttribute('data-disabled', true);
@@ -73,8 +74,8 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
             const sheetTo = fieldKit18.fieldFollow(this, (x) => sheet.style.setProperty('--len', String(Math.round(x * 10000) / 10000)), 1);
             const draw = () => {
                 bed.style.setProperty('--g', String(Math.round((v / len) * 10000) / 10000));
-                fieldKit18.ariaSlider(guide, `${label}: strip width`, v, darkKit18.TRIM_MIN, len - 1, `${v} mm`);
-                const ok = darkKit18.afterCut(left, v) !== null;
+                fieldKit18.ariaSlider(guide, `${label}: strip width`, v, darkKit18$1.TRIM_MIN, len - 1, `${v} mm`);
+                const ok = darkKit18$1.afterCut(left, v) !== null;
                 cutBtn.toggleAttribute('aria-disabled', !ok && !disabled);
                 if (!ok && !disabled)
                     cutBtn.setAttribute('aria-disabled', 'true');
@@ -86,7 +87,7 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
             const set = (n, why) => {
                 if (disabled && why)
                     return;
-                const nv = Math.round(fieldKit18.fclamp(n, darkKit18.TRIM_MIN, len - 1));
+                const nv = Math.round(fieldKit18.fclamp(n, darkKit18$1.TRIM_MIN, len - 1));
                 if (nv === v)
                     return;
                 v = nv;
@@ -95,7 +96,7 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
                     this.emit('change', { value: v });
             };
             const cut = () => {
-                const rest = darkKit18.afterCut(left, v);
+                const rest = darkKit18$1.afterCut(left, v);
                 if (disabled || rest === null)
                     return false;
                 left = rest;
@@ -133,7 +134,7 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
             this.listen(guide, 'keydown', (e) => {
                 if (disabled)
                     return;
-                const n = fieldKit18.sliderKey(v, e.key, darkKit18.TRIM_MIN, len - 1, 1, 10);
+                const n = fieldKit18.sliderKey(v, e.key, darkKit18$1.TRIM_MIN, len - 1, 1, 10);
                 if (n === null)
                     return;
                 e.preventDefault();
@@ -156,4 +157,4 @@ function definePaperTrimmer(tag = 'usa-paper-trimmer') {
 }
 
 exports.definePaperTrimmer = definePaperTrimmer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/paper-trimmer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/paper-trimmer.cjs.map

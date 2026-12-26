@@ -2577,6 +2577,66 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/sewing-machine' (per-entry, fixed)",
+    "import": "import { defineSewingMachine } from 'pkg/widgets/sewing-machine'; console.log(defineSewingMachine);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/thread-tension' (per-entry, fixed)",
+    "import": "import { defineThreadTension } from 'pkg/widgets/thread-tension'; console.log(defineThreadTension);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/steam-iron' (per-entry, fixed)",
+    "import": "import { defineSteamIron } from 'pkg/widgets/steam-iron'; console.log(defineSteamIron);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/bobbin-winder' (per-entry, fixed)",
+    "import": "import { defineBobbinWinder } from 'pkg/widgets/bobbin-winder'; console.log(defineBobbinWinder);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/seam-gauge' (per-entry, fixed)",
+    "import": "import { defineSeamGauge } from 'pkg/widgets/seam-gauge'; console.log(defineSeamGauge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/size-chart' (per-entry, fixed)",
+    "import": "import { defineSizeChart } from 'pkg/widgets/size-chart'; console.log(defineSizeChart);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/fabric-bolt' (per-entry, fixed)",
+    "import": "import { defineFabricBolt } from 'pkg/widgets/fabric-bolt'; console.log(defineFabricBolt);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/embroidery-hoop' (per-entry, fixed)",
+    "import": "import { defineEmbroideryHoop } from 'pkg/widgets/embroidery-hoop'; console.log(defineEmbroideryHoop);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/knitting-counter' (per-entry, fixed)",
+    "import": "import { defineKnittingCounter } from 'pkg/widgets/knitting-counter'; console.log(defineKnittingCounter);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/button-gauge' (per-entry, fixed)",
+    "import": "import { defineButtonGauge } from 'pkg/widgets/button-gauge'; console.log(defineButtonGauge);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/grainline' (per-entry, fixed)",
+    "import": "import { defineGrainline } from 'pkg/widgets/grainline'; console.log(defineGrainline);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/button-sewing' (per-entry, fixed)",
+    "import": "import { defineButtonSewing } from 'pkg/widgets/button-sewing'; console.log(defineButtonSewing);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/enlarger-timer' (per-entry, fixed)",
     "import": "import { defineEnlargerTimer } from 'pkg/widgets/enlarger-timer'; console.log(defineEnlargerTimer);",
     "limit": 0

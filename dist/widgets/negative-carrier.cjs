@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 const DRAWING = '<rect class="shape" x="14" y="44" width="80" height="14" rx="2"/><circle class="shape" cx="30" cy="24" r="10"/><text class="mark" x="84" y="30">R</text>';
 function defineNegativeCarrier(tag = 'usa-negative-carrier') {
@@ -17,7 +18,7 @@ function defineNegativeCarrier(tag = 'usa-negative-carrier') {
             return ['rotate', 'flip', 'label', 'disabled', 'haptics'];
         }
         get rotate() {
-            return this._api?.r() ?? darkKit18.turnQuarter(this.num('rotate', 0), 0);
+            return this._api?.r() ?? darkKit18$1.turnQuarter(this.num('rotate', 0), 0);
         }
         get flip() {
             return this._api?.f() ?? this.flag('flip');
@@ -31,7 +32,7 @@ function defineNegativeCarrier(tag = 'usa-negative-carrier') {
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Negative carrier');
-            let rot = darkKit18.turnQuarter(this.num('rotate', 0), 0);
+            let rot = darkKit18$1.turnQuarter(this.num('rotate', 0), 0);
             let flip = this.flag('flip');
             const root = fieldKit18.el('div', 'usa-dark usa-negative-carrier');
             if (disabled)
@@ -59,7 +60,7 @@ function defineNegativeCarrier(tag = 'usa-negative-carrier') {
             const turnTo = fieldKit18.fieldFollow(this, (x) => neg.style.setProperty('--r', `${Math.round(x * 10) / 10}deg`), rot, 360);
             const flipTo = fieldKit18.fieldFollow(this, (x) => neg.style.setProperty('--fx', String(Math.round(x * 1000) / 1000)), flip ? -1 : 1);
             const draw = () => {
-                const t = darkKit18.orientText(rot, flip);
+                const t = darkKit18$1.orientText(rot, flip);
                 frame.setAttribute('aria-label', `${label}: ${t}`);
                 flipBtn.setAttribute('aria-pressed', String(flip));
                 read.textContent = t;
@@ -67,13 +68,13 @@ function defineNegativeCarrier(tag = 'usa-negative-carrier') {
             const changed = () => {
                 draw();
                 microKit16.tick(this, 6);
-                status.textContent = darkKit18.orientText(rot, flip);
+                status.textContent = darkKit18$1.orientText(rot, flip);
                 this.emit('change', { rotate: rot, flip });
             };
             const turn = (d) => {
                 if (disabled || !d)
                     return;
-                rot = darkKit18.turnQuarter(rot, d);
+                rot = darkKit18$1.turnQuarter(rot, d);
                 turnTo.to(rot);
                 changed();
             };
@@ -115,4 +116,4 @@ function defineNegativeCarrier(tag = 'usa-negative-carrier') {
 }
 
 exports.defineNegativeCarrier = defineNegativeCarrier;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/negative-carrier.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/negative-carrier.cjs.map

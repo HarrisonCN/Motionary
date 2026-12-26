@@ -74,4 +74,4 @@ function defineTextPressure(tag = 'usa-text-pressure') {
 }
 
 export { defineTextPressure };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/text-pressure.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/text-pressure.js.map

@@ -11,4 +11,4 @@ function registerRackFocus() {
 }
 
 export { effect, registerRackFocus as register, registerRackFocus };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/rack-focus.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/rack-focus.js.map

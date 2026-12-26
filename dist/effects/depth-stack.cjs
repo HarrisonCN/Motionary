@@ -15,4 +15,4 @@ function registerDepthStack() {
 exports.effect = effect;
 exports.register = registerDepthStack;
 exports.registerDepthStack = registerDepthStack;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/depth-stack.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/depth-stack.cjs.map

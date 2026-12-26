@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, r as raceView } from '../chunks/activity-CiGSTnZD.js';
+import { c as css, a as activityClass, r as raceView } from '../chunks/activity-u0F_asBl.js';
 
 function defineRaceTelemetry(tag = 'usa-race-telemetry') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineRaceTelemetry(tag = 'usa-race-telemetry') {
 }
 
 export { defineRaceTelemetry };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/race-telemetry.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/race-telemetry.js.map

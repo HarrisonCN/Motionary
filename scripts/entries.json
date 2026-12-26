@@ -1587,6 +1587,162 @@
  },
  {
   "kind": "widget",
+  "name": "sewing-machine",
+  "entry": "motionary/widgets/sewing-machine",
+  "src": "src/entries/widgets/sewing-machine.ts",
+  "tag": "usa-sewing-machine",
+  "define": "defineSewingMachine",
+  "types": [
+   "UsaSewingMachineElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/sewing-machine"
+ },
+ {
+  "kind": "widget",
+  "name": "thread-tension",
+  "entry": "motionary/widgets/thread-tension",
+  "src": "src/entries/widgets/thread-tension.ts",
+  "tag": "usa-thread-tension",
+  "define": "defineThreadTension",
+  "types": [
+   "UsaThreadTensionElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/thread-tension"
+ },
+ {
+  "kind": "widget",
+  "name": "steam-iron",
+  "entry": "motionary/widgets/steam-iron",
+  "src": "src/entries/widgets/steam-iron.ts",
+  "tag": "usa-steam-iron",
+  "define": "defineSteamIron",
+  "types": [
+   "UsaSteamIronElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/steam-iron"
+ },
+ {
+  "kind": "widget",
+  "name": "bobbin-winder",
+  "entry": "motionary/widgets/bobbin-winder",
+  "src": "src/entries/widgets/bobbin-winder.ts",
+  "tag": "usa-bobbin-winder",
+  "define": "defineBobbinWinder",
+  "types": [
+   "UsaBobbinWinderElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/bobbin-winder"
+ },
+ {
+  "kind": "widget",
+  "name": "seam-gauge",
+  "entry": "motionary/widgets/seam-gauge",
+  "src": "src/entries/widgets/seam-gauge.ts",
+  "tag": "usa-seam-gauge",
+  "define": "defineSeamGauge",
+  "types": [
+   "UsaSeamGaugeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/seam-gauge"
+ },
+ {
+  "kind": "widget",
+  "name": "size-chart",
+  "entry": "motionary/widgets/size-chart",
+  "src": "src/entries/widgets/size-chart.ts",
+  "tag": "usa-size-chart",
+  "define": "defineSizeChart",
+  "types": [
+   "UsaSizeChartElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/size-chart"
+ },
+ {
+  "kind": "widget",
+  "name": "fabric-bolt",
+  "entry": "motionary/widgets/fabric-bolt",
+  "src": "src/entries/widgets/fabric-bolt.ts",
+  "tag": "usa-fabric-bolt",
+  "define": "defineFabricBolt",
+  "types": [
+   "UsaFabricBoltElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/fabric-bolt"
+ },
+ {
+  "kind": "widget",
+  "name": "embroidery-hoop",
+  "entry": "motionary/widgets/embroidery-hoop",
+  "src": "src/entries/widgets/embroidery-hoop.ts",
+  "tag": "usa-embroidery-hoop",
+  "define": "defineEmbroideryHoop",
+  "types": [
+   "UsaEmbroideryHoopElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/embroidery-hoop"
+ },
+ {
+  "kind": "widget",
+  "name": "knitting-counter",
+  "entry": "motionary/widgets/knitting-counter",
+  "src": "src/entries/widgets/knitting-counter.ts",
+  "tag": "usa-knitting-counter",
+  "define": "defineKnittingCounter",
+  "types": [
+   "UsaKnittingCounterElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/knitting-counter"
+ },
+ {
+  "kind": "widget",
+  "name": "button-gauge",
+  "entry": "motionary/widgets/button-gauge",
+  "src": "src/entries/widgets/button-gauge.ts",
+  "tag": "usa-button-gauge",
+  "define": "defineButtonGauge",
+  "types": [
+   "UsaButtonGaugeElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/button-gauge"
+ },
+ {
+  "kind": "widget",
+  "name": "grainline",
+  "entry": "motionary/widgets/grainline",
+  "src": "src/entries/widgets/grainline.ts",
+  "tag": "usa-grainline",
+  "define": "defineGrainline",
+  "types": [
+   "UsaGrainlineElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/grainline"
+ },
+ {
+  "kind": "widget",
+  "name": "button-sewing",
+  "entry": "motionary/widgets/button-sewing",
+  "src": "src/entries/widgets/button-sewing.ts",
+  "tag": "usa-button-sewing",
+  "define": "defineButtonSewing",
+  "types": [
+   "UsaButtonSewingElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/button-sewing"
+ },
+ {
+  "kind": "widget",
   "name": "enlarger-timer",
   "entry": "motionary/widgets/enlarger-timer",
   "src": "src/entries/widgets/enlarger-timer.ts",

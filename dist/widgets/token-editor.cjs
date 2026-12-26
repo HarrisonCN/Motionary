@@ -146,4 +146,4 @@ function defineTokenEditor(tag = 'usa-token-editor') {
 }
 
 exports.defineTokenEditor = defineTokenEditor;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/token-editor.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/token-editor.cjs.map

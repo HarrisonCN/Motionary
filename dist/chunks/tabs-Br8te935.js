@@ -805,4 +805,4 @@ function glassTabs(o) {
 }
 
 export { glassTabs as g };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/tabs-Br8te935.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/tabs-Br8te935.js.map

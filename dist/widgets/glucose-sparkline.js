@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, g as glucoseView } from '../chunks/activity-CiGSTnZD.js';
+import { c as css, a as activityClass, g as glucoseView } from '../chunks/activity-u0F_asBl.js';
 
 function defineGlucoseSparkline(tag = 'usa-glucose-sparkline') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineGlucoseSparkline(tag = 'usa-glucose-sparkline') {
 }
 
 export { defineGlucoseSparkline };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/glucose-sparkline.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/glucose-sparkline.js.map

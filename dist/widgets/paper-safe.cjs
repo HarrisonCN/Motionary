@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 function definePaperSafe(tag = 'usa-paper-safe') {
     const ctor = base.defineElement(tag, (Base) => class PaperSafe extends Base {
@@ -16,7 +17,7 @@ function definePaperSafe(tag = 'usa-paper-safe') {
             return ['value', 'open', 'label', 'disabled', 'haptics'];
         }
         get value() {
-            return this._api?.v() ?? darkKit18.sheetsOf(this.num('value', 25));
+            return this._api?.v() ?? darkKit18$1.sheetsOf(this.num('value', 25));
         }
         get open() {
             return this._api?.o() ?? this.flag('open');
@@ -30,7 +31,7 @@ function definePaperSafe(tag = 'usa-paper-safe') {
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Paper safe');
-            let n = darkKit18.sheetsOf(this.num('value', 25));
+            let n = darkKit18$1.sheetsOf(this.num('value', 25));
             let open = this.flag('open');
             const root = fieldKit18.el('div', 'usa-dark usa-paper-safe');
             if (disabled)
@@ -54,7 +55,7 @@ function definePaperSafe(tag = 'usa-paper-safe') {
             const slide = fieldKit18.fieldFollow(this, (x) => box.style.setProperty('--o', String(Math.round(x * 1000) / 1000)), open ? 1 : 0);
             const draw = () => {
                 drawer.setAttribute('aria-expanded', String(open));
-                drawer.setAttribute('aria-label', `${label}: ${open ? 'close the drawer' : 'open the drawer'}, ${darkKit18.sheetWord(n)}`);
+                drawer.setAttribute('aria-label', `${label}: ${open ? 'close the drawer' : 'open the drawer'}, ${darkKit18$1.sheetWord(n)}`);
                 drawer.textContent = open ? 'Close' : 'Open';
                 box.style.setProperty('--n', String(Math.min(4, Math.ceil(n / 10))));
                 count.textContent = String(n);
@@ -62,7 +63,7 @@ function definePaperSafe(tag = 'usa-paper-safe') {
                 takeBtn.toggleAttribute('aria-disabled', !can && !disabled);
                 if (!can && !disabled)
                     takeBtn.setAttribute('aria-disabled', 'true');
-                read.textContent = n === 0 ? 'Empty' : open ? `Open · ${darkKit18.sheetWord(n)}` : `Closed · ${darkKit18.sheetWord(n)}`;
+                read.textContent = n === 0 ? 'Empty' : open ? `Open · ${darkKit18$1.sheetWord(n)}` : `Closed · ${darkKit18$1.sheetWord(n)}`;
                 root.toggleAttribute('data-open', open);
             };
             const toggle = () => {
@@ -84,7 +85,7 @@ function definePaperSafe(tag = 'usa-paper-safe') {
                 n--;
                 draw();
                 microKit16.tick(this, 6);
-                status.textContent = n ? `${darkKit18.sheetWord(n)} left` : `${label}: empty`;
+                status.textContent = n ? `${darkKit18$1.sheetWord(n)} left` : `${label}: empty`;
                 this.emit('take', { left: n });
                 if (!n)
                     this.emit('empty', {});
@@ -106,4 +107,4 @@ function definePaperSafe(tag = 'usa-paper-safe') {
 }
 
 exports.definePaperSafe = definePaperSafe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/paper-safe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/paper-safe.cjs.map

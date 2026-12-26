@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { f as fclamp, e as el, l as liveNote, k as fieldGlow, a as fieldPress, F as fireflyPhase, G as fireflySpot } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { f as fclamp, e as el, l as liveNote, k as fieldGlow, a as fieldPress, G as fireflyPhase, H as fireflySpot } from '../chunks/field-kit-18-DJyvcqGi.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineFireflyJar(tag = 'usa-firefly-jar') {
@@ -118,4 +118,4 @@ function defineFireflyJar(tag = 'usa-firefly-jar') {
 }
 
 export { defineFireflyJar };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/firefly-jar.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/firefly-jar.js.map

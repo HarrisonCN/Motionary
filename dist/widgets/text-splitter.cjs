@@ -1,8 +1,8 @@
 'use strict';
 
 var base = require('../chunks/base-Gf7P220y.cjs');
-var runtimeLink = require('../chunks/runtime-link-BWqVfW4Z.cjs');
-var registry = require('../chunks/registry-CGM2T4Ly.cjs');
+var runtimeLink = require('../chunks/runtime-link-CkxfkqkB.cjs');
+var registry = require('../chunks/registry-lNvWjM1V.cjs');
 
 var css = "usa-text-splitter{display:block;max-width:100%}usa-text-splitter .usa-split-word{white-space:nowrap}usa-text-splitter .usa-split-char,usa-text-splitter .usa-split-word,usa-text-splitter .usa-split-line{will-change:transform,opacity}usa-text-splitter .usa-rt-missing{margin:0 0 8px;padding:8px;border-radius:8px;background:#fef2f2;color:#991b1b;font:11px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}";
 
@@ -84,4 +84,4 @@ function defineTextSplitter(tag = 'usa-text-splitter') {
 }
 
 exports.defineTextSplitter = defineTextSplitter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/text-splitter.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/text-splitter.cjs.map

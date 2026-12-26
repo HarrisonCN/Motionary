@@ -11,4 +11,4 @@ function registerFlyToCart() {
 }
 
 export { effect, registerFlyToCart as register, registerFlyToCart };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/fly-to-cart.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/fly-to-cart.js.map

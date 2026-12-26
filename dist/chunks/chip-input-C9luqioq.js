@@ -108,4 +108,4 @@ function defineChipInput(tag = 'usa-chip-input') {
 }
 
 export { defineChipInput as d, splitChips as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/chip-input-C9luqioq.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/chip-input-C9luqioq.js.map

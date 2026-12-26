@@ -11,4 +11,4 @@ function registerMosaicFlip() {
 }
 
 export { effect, registerMosaicFlip as register, registerMosaicFlip };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/mosaic-flip.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/mosaic-flip.js.map

@@ -1,8 +1,8 @@
 'use strict';
 
 var base = require('../chunks/base-Gf7P220y.cjs');
-var runtimeLink = require('../chunks/runtime-link-BWqVfW4Z.cjs');
-var widgets_glScene = require('../chunks/gl-scene-CTqXbR23.cjs');
+var runtimeLink = require('../chunks/runtime-link-CkxfkqkB.cjs');
+var widgets_glScene = require('../chunks/gl-scene-Bd4o8RkO.cjs');
 
 function defineGlModel(tag = 'usa-gl-model') {
     return base.defineElement(tag, () => {
@@ -24,4 +24,4 @@ function defineGlModel(tag = 'usa-gl-model') {
 }
 
 exports.defineGlModel = defineGlModel;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/components/gl-model.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/gl-model.cjs.map

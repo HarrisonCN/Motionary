@@ -3,8 +3,9 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var darkKit18 = require('../chunks/dark-kit-18-Bq6DKYvd.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DOxWaO2T.cjs');
+var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
+var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
 
 const STEP = 34;
 function defineLensAperture(tag = 'usa-lens-aperture') {
@@ -17,11 +18,11 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
             return ['value', 'time', 'label', 'disabled', 'haptics'];
         }
         get value() {
-            return darkKit18.F_STOPS[this._api?.i() ?? darkKit18.fIndex(this.num('value', 8))];
+            return darkKit18$1.F_STOPS[this._api?.i() ?? darkKit18$1.fIndex(this.num('value', 8))];
         }
         set value(f) {
             if (this._api)
-                this._api.set(darkKit18.fIndex(f), false);
+                this._api.set(darkKit18$1.fIndex(f), false);
             else
                 this.setAttribute('value', String(f));
         }
@@ -31,7 +32,7 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
         mount() {
             const disabled = this.flag('disabled');
             const label = this.str('label', 'Lens aperture');
-            const from = darkKit18.fIndex(this.num('value', 8));
+            const from = darkKit18$1.fIndex(this.num('value', 8));
             const time = Math.max(0.1, this.num('time', 12));
             let i = from;
             const root = fieldKit18.el('div', 'usa-dark usa-lens-aperture');
@@ -44,7 +45,7 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
             if (disabled)
                 ring.setAttribute('aria-disabled', 'true');
             // the numbers sit round the ring STEP degrees apart; the ring turns so the chosen one is under the red mark
-            const marks = darkKit18.F_STOPS.map((f, k) => {
+            const marks = darkKit18$1.F_STOPS.map((f, k) => {
                 const a = (k * STEP * Math.PI) / 180;
                 return `<text x="${(75 + 62 * Math.sin(a)).toFixed(1)}" y="${(78 - 62 * Math.cos(a)).toFixed(1)}">${f}</text>`;
             }).join('');
@@ -67,34 +68,34 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
             this.append(root);
             const turnTo = fieldKit18.fieldFollow(this, (x) => ring.style.setProperty('--a', `${Math.round(-x * STEP * 10) / 10}deg`), i);
             // the iris: its diameter goes as 1 / f, against the widest stop
-            const irisTo = fieldKit18.fieldFollow(this, (x) => iris.style.setProperty('--i', String(Math.round(x * 1000) / 1000)), darkKit18.F_STOPS[0] / darkKit18.F_STOPS[i]);
-            const secs = () => darkKit18.sameExposure(time, from, i);
+            const irisTo = fieldKit18.fieldFollow(this, (x) => iris.style.setProperty('--i', String(Math.round(x * 1000) / 1000)), darkKit18$1.F_STOPS[0] / darkKit18$1.F_STOPS[i]);
+            const secs = () => darkKit18$1.sameExposure(time, from, i);
             const draw = () => {
                 const s = secs();
                 ring.setAttribute('aria-label', label);
-                ring.setAttribute('aria-valuemin', String(darkKit18.F_STOPS[0]));
-                ring.setAttribute('aria-valuemax', String(darkKit18.F_STOPS[darkKit18.F_STOPS.length - 1]));
-                ring.setAttribute('aria-valuenow', String(darkKit18.F_STOPS[i]));
-                ring.setAttribute('aria-valuetext', `${darkKit18.fText(i)}, ${darkKit18.secText(s)} for the same print`);
-                fLine.textContent = darkKit18.fText(i);
+                ring.setAttribute('aria-valuemin', String(darkKit18$1.F_STOPS[0]));
+                ring.setAttribute('aria-valuemax', String(darkKit18$1.F_STOPS[darkKit18$1.F_STOPS.length - 1]));
+                ring.setAttribute('aria-valuenow', String(darkKit18$1.F_STOPS[i]));
+                ring.setAttribute('aria-valuetext', `${darkKit18$1.fText(i)}, ${darkKit18$1.secText(s)} for the same print`);
+                fLine.textContent = darkKit18$1.fText(i);
                 open.disabled = disabled || i === 0;
-                close.disabled = disabled || i === darkKit18.F_STOPS.length - 1;
-                read.textContent = i === from ? `${darkKit18.fText(i)} · ${darkKit18.secText(s)}` : `${darkKit18.fText(i)} · ${darkKit18.secText(s)} (${darkKit18.secText(time)} at ${darkKit18.fText(from)})`;
+                close.disabled = disabled || i === darkKit18$1.F_STOPS.length - 1;
+                read.textContent = i === from ? `${darkKit18$1.fText(i)} · ${darkKit18$1.secText(s)}` : `${darkKit18$1.fText(i)} · ${darkKit18$1.secText(s)} (${darkKit18$1.secText(time)} at ${darkKit18$1.fText(from)})`;
             };
             const set = (k, why) => {
                 if (disabled && why)
                     return;
-                const n = Math.max(0, Math.min(darkKit18.F_STOPS.length - 1, Math.round(k)));
+                const n = Math.max(0, Math.min(darkKit18$1.F_STOPS.length - 1, Math.round(k)));
                 if (n === i)
                     return;
                 i = n;
                 turnTo.to(i);
-                irisTo.to(darkKit18.F_STOPS[0] / darkKit18.F_STOPS[i]);
+                irisTo.to(darkKit18$1.F_STOPS[0] / darkKit18$1.F_STOPS[i]);
                 draw();
                 if (why)
                     microKit16.tick(this, 8);
-                status.textContent = `${darkKit18.fText(i)}, ${darkKit18.secText(secs())}`;
-                this.emit('change', { f: darkKit18.F_STOPS[i], stops: i - from, seconds: secs() });
+                status.textContent = `${darkKit18$1.fText(i)}, ${darkKit18$1.secText(secs())}`;
+                this.emit('change', { f: darkKit18$1.F_STOPS[i], stops: i - from, seconds: secs() });
             };
             this._api = { i: () => i, set, s: secs };
             draw();
@@ -117,7 +118,7 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
                 if (e.key === 'Home')
                     n = 0;
                 if (e.key === 'End')
-                    n = darkKit18.F_STOPS.length - 1;
+                    n = darkKit18$1.F_STOPS.length - 1;
                 if (n === null)
                     return;
                 e.preventDefault();
@@ -134,4 +135,4 @@ function defineLensAperture(tag = 'usa-lens-aperture') {
 }
 
 exports.defineLensAperture = defineLensAperture;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/lens-aperture.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/lens-aperture.cjs.map

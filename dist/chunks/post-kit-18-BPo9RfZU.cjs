@@ -186,4 +186,4 @@ exports.tubeMs = tubeMs;
 exports.turnWheel = turnWheel;
 exports.twineWord = twineWord;
 exports.wheelsOf = wheelsOf;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/post-kit-18-BPo9RfZU.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/post-kit-18-BPo9RfZU.cjs.map

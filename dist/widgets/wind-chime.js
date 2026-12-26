@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { b as machineBell } from '../chunks/machine-audio-32-Dd91DaWf.js';
-import { Q as css, A as parseChimes, F as quietSeeded, s as linkQuietBreath, e as crossedTubes, c as chimeStep } from '../chunks/quiet-kit-34-t6xG4Pli.js';
+import { Q as css, A as parseChimes, F as quietSeeded, s as linkQuietBreath, e as crossedTubes, c as chimeStep } from '../chunks/quiet-kit-34-CaFOlSLm.js';
 
 function defineWindChime(tag = 'usa-wind-chime') {
     const ctor = defineElement(tag, (Base) => class WindChime extends Base {
@@ -187,4 +187,4 @@ function defineWindChime(tag = 'usa-wind-chime') {
 }
 
 export { defineWindChime };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/wind-chime.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/wind-chime.js.map

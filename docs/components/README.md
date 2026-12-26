@@ -1,4 +1,4 @@
-# Motionary components (618)
+# Motionary components (630)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -25,6 +25,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-bg-generator>`](usa-bg-generator.md) — Background generator
 - [`<mo-binoculars>`](usa-binoculars.md) — Binoculars
 - [`<mo-bloom-toggle>`](usa-bloom-toggle.md) — Bloom toggle
+- [`<mo-bobbin-winder>`](usa-bobbin-winder.md) — Bobbin winder
 - [`<mo-bookshelf>`](usa-bookshelf.md) — Bookshelf
 - [`<mo-bottom-sheet>`](usa-bottom-sheet.md) — Bottom sheet
 - [`<mo-bounce-button>`](usa-bounce-button.md) — Bounce button
@@ -33,6 +34,8 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-breath-orb>`](usa-breath-orb.md) — Breath orb
 - [`<mo-bulge-volume>`](usa-bulge-volume.md) — Bulge volume
 - [`<mo-bunny-state>`](usa-bunny-state.md) — Bunny State
+- [`<mo-button-gauge>`](usa-button-gauge.md) — Button gauge
+- [`<mo-button-sewing>`](usa-button-sewing.md) — Sewing on a button
 - [`<mo-cable-connect>`](usa-cable-connect.md) — Cable Connect
 - [`<mo-calculator>`](usa-calculator.md) — Calculator
 - [`<mo-calendar-strip>`](usa-calendar-strip.md) — Calendar strip
@@ -92,10 +95,12 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-elastic-slider>`](usa-elastic-slider.md) — Elastic slider
 - [`<mo-elastic-string>`](usa-elastic-string.md) — Elastic string
 - [`<mo-elevator-panel>`](usa-elevator-panel.md) — Elevator panel
+- [`<mo-embroidery-hoop>`](usa-embroidery-hoop.md) — Embroidery hoop
 - [`<mo-emoji-picker>`](usa-emoji-picker.md) — Emoji picker
 - [`<mo-enlarger-timer>`](usa-enlarger-timer.md) — Enlarger timer
 - [`<mo-enlarging-easel>`](usa-enlarging-easel.md) — Enlarging easel
 - [`<mo-fab>`](usa-fab.md) — FAB speed dial
+- [`<mo-fabric-bolt>`](usa-fabric-bolt.md) — Fabric bolt
 - [`<mo-festival-banner>`](usa-festival-banner.md) — Festival banner
 - [`<mo-field>`](usa-field.md) — Animated field
 - [`<mo-file-tree>`](usa-file-tree.md) — File tree
@@ -152,6 +157,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-glucose-sparkline>`](usa-glucose-sparkline.md) — Glucose sparkline
 - [`<mo-gpu-particles>`](usa-gpu-particles.md) — GPU particle canvas
 - [`<mo-gradient-editor>`](usa-gradient-editor.md) — Gradient editor
+- [`<mo-grainline>`](usa-grainline.md) — Grainline
 - [`<mo-groove-toggle>`](usa-groove-toggle.md) — Groove toggle
 - [`<mo-gyro-card>`](usa-gyro-card.md) — Gyro 3D card
 - [`<mo-halo-segmented>`](usa-halo-segmented.md) — Halo segmented control
@@ -178,6 +184,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-jelly-switch>`](usa-jelly-switch.md) — Jelly Switch
 - [`<mo-json-viewer>`](usa-json-viewer.md) — JSON viewer
 - [`<mo-kite>`](usa-kite.md) — Kite
+- [`<mo-knitting-counter>`](usa-knitting-counter.md) — Row counter
 - [`<mo-kpi>`](usa-kpi.md) — KPI card
 - [`<mo-label-maker>`](usa-label-maker.md) — Label maker
 - [`<mo-lantern>`](usa-lantern.md) — Lantern
@@ -311,14 +318,17 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-scoreboard>`](usa-scoreboard.md) — Scoreboard
 - [`<mo-scrub-number>`](usa-scrub-number.md) — Scrub number
 - [`<mo-scrub-wave>`](usa-scrub-wave.md) — Scrub wave
+- [`<mo-seam-gauge>`](usa-seam-gauge.md) — Seam gauge
 - [`<mo-search-bar>`](usa-search-bar.md) — Expanding search bar
 - [`<mo-search-field>`](usa-search-field.md) — Cancelable async search
 - [`<mo-segmented>`](usa-segmented.md) — Segmented control
 - [`<mo-select>`](usa-select.md) — Native select
+- [`<mo-sewing-machine>`](usa-sewing-machine.md) — Sewing machine
 - [`<mo-shader-backdrop>`](usa-shader-backdrop.md) — Shader backdrop + post chain
 - [`<mo-shortcut>`](usa-shortcut.md) — Shortcut hint
 - [`<mo-sidebar>`](usa-sidebar.md) — Collapsible sidebar
 - [`<mo-six-dot-orbit>`](usa-six-dot-orbit.md) — Six dot orbit
+- [`<mo-size-chart>`](usa-size-chart.md) — Size chart
 - [`<mo-sketch-chart>`](usa-sketch-chart.md) — Sketch chart
 - [`<mo-slide-confirm>`](usa-slide-confirm.md) — Slide to confirm
 - [`<mo-slider>`](usa-slider.md) — Slider
@@ -353,6 +363,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-stamp-sheet>`](usa-stamp-sheet.md) — Stamp sheet
 - [`<mo-star-finder>`](usa-star-finder.md) — Star finder
 - [`<mo-status-pill>`](usa-status-pill.md) — Status pill
+- [`<mo-steam-iron>`](usa-steam-iron.md) — Steam iron
 - [`<mo-step-track>`](usa-step-track.md) — Step track
 - [`<mo-step-wedge>`](usa-step-wedge.md) — Step wedge
 - [`<mo-stepper>`](usa-stepper.md) — Stepper / wizard
@@ -383,6 +394,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-theme-surface>`](usa-theme-surface.md) — Theme surface
 - [`<mo-theme-switcher>`](usa-theme-switcher.md) — Theme switcher
 - [`<mo-thermostat>`](usa-thermostat.md) — Thermostat
+- [`<mo-thread-tension>`](usa-thread-tension.md) — Thread tension
 - [`<mo-three-dot-bounce>`](usa-three-dot-bounce.md) — Three dot bounce
 - [`<mo-tic-tac-toe>`](usa-tic-tac-toe.md) — Tic-tac-toe
 - [`<mo-tick-gauge>`](usa-tick-gauge.md) — Tick Gauge

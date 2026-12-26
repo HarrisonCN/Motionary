@@ -89,4 +89,4 @@ function defineDropControl(tag = 'usa-drop-control') {
 }
 
 export { defineDropControl };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/drop-control.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/drop-control.js.map

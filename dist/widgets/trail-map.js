@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { V as parseStops, f as fclamp, e as el, W as TRAIL, s as svgOf, X as trailPoint, l as liveNote, j as fieldFollow, a as fieldPress, Y as stopAt } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { V as parseStops, f as fclamp, e as el, W as TRAIL, s as svgOf, X as trailPoint, l as liveNote, j as fieldFollow, a as fieldPress, Y as stopAt } from '../chunks/field-kit-18-DJyvcqGi.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineTrailMap(tag = 'usa-trail-map') {
@@ -131,4 +131,4 @@ function defineTrailMap(tag = 'usa-trail-map') {
 }
 
 export { defineTrailMap };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/trail-map.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/trail-map.js.map

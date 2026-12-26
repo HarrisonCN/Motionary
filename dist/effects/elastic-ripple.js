@@ -11,4 +11,4 @@ function registerElasticRipple() {
 }
 
 export { effect, registerElasticRipple as register, registerElasticRipple };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/elastic-ripple.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/elastic-ripple.js.map

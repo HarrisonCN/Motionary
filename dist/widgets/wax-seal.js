@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { B as SEAL_MS, C as sealWord, E as sealAfter } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, H as fieldHold } from '../chunks/field-kit-18-sMzxn4kt.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, x as fieldHold } from '../chunks/field-kit-18-DJyvcqGi.js';
 
 function defineWaxSeal(tag = 'usa-wax-seal') {
     const ctor = defineElement(tag, (Base) => class WaxSeal extends Base {
@@ -139,4 +139,4 @@ function defineWaxSeal(tag = 'usa-wax-seal') {
 }
 
 export { defineWaxSeal };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/wax-seal.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/wax-seal.js.map

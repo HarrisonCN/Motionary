@@ -11,4 +11,4 @@ function registerLockShut() {
 }
 
 export { effect, registerLockShut as register, registerLockShut };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/effects/lock-shut.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/effects/lock-shut.js.map

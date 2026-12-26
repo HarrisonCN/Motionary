@@ -89,4 +89,4 @@ function defineWeatherCard(tag = 'usa-weather-card') {
 
 exports.WEATHER_CONDITIONS = WEATHER_CONDITIONS;
 exports.defineWeatherCard = defineWeatherCard;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/weather-card-BdgucLqE.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/weather-card-BdgucLqE.cjs.map

@@ -194,4 +194,4 @@ function defineTicTacToe(tag = 'usa-tic-tac-toe') {
 }
 
 exports.defineTicTacToe = defineTicTacToe;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/tic-tac-toe.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/tic-tac-toe.cjs.map

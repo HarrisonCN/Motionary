@@ -203,4 +203,4 @@ function defineSpringPager(tag = 'usa-spring-pager') {
 }
 
 exports.defineSpringPager = defineSpringPager;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/spring-pager.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/spring-pager.cjs.map

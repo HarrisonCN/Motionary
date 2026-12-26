@@ -120,4 +120,4 @@ function defineSpringCopy(tag = 'usa-spring-copy') {
 }
 
 export { defineSpringCopy };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/widgets/spring-copy.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/spring-copy.js.map

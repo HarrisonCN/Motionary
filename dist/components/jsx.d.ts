@@ -282,6 +282,14 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         petals?: string | boolean | number;
     };
+    'usa-bobbin-winder': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        rate?: string | boolean | number;
+        value?: string | boolean | number;
+        weight?: string | boolean | number;
+    };
     'usa-bookshelf': {
         haptics?: string | boolean | number;
         label?: string | boolean | number;
@@ -354,6 +362,19 @@ interface LegacyAttributes {
         reset?: string | boolean | number;
         shape?: string | boolean | number;
         state?: string | boolean | number;
+    };
+    'usa-button-gauge': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        thickness?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-button-sewing': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        passes?: string | boolean | number;
     };
     'usa-cable-connect': {
         connected?: string | boolean | number;
@@ -1040,6 +1061,12 @@ interface LegacyAttributes {
         sound?: string | boolean | number;
         'travel-ms'?: string | boolean | number;
     };
+    'usa-embroidery-hoop': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        pattern?: string | boolean | number;
+    };
     'usa-emoji-picker': {
         columns?: string | boolean | number;
         'empty-label'?: string | boolean | number;
@@ -1085,6 +1112,16 @@ interface LegacyAttributes {
     'usa-fab': {
         direction?: string | boolean | number;
         gap?: string | boolean | number;
+    };
+    'usa-fabric-bolt': {
+        bolt?: string | boolean | number;
+        currency?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        price?: string | boolean | number;
+        value?: string | boolean | number;
+        width?: string | boolean | number;
     };
     'usa-fan-carousel': {
         index?: string | boolean | number;
@@ -1727,6 +1764,12 @@ interface LegacyAttributes {
         opacity?: string | boolean | number;
         scale?: string | boolean | number;
     };
+    'usa-grainline': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-gravity-well': {
         accent?: string | boolean | number;
         animated?: string | boolean | number;
@@ -2018,6 +2061,13 @@ interface LegacyAttributes {
         max?: string | boolean | number;
         value?: string | boolean | number;
         wind?: string | boolean | number;
+    };
+    'usa-knitting-counter': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        repeat?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-kpi': {
         caption?: string | boolean | number;
@@ -3469,6 +3519,13 @@ interface LegacyAttributes {
         seed?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-seam-gauge': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        max?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-search-bar': {
         expanded?: string | boolean | number;
         label?: string | boolean | number;
@@ -3505,6 +3562,13 @@ interface LegacyAttributes {
         placeholder?: string | boolean | number;
         required?: string | boolean | number;
         value?: string | boolean | number;
+    };
+    'usa-sewing-machine': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        length?: string | boolean | number;
+        width?: string | boolean | number;
     };
     'usa-shader': {};
     'usa-shader-backdrop': {
@@ -3576,6 +3640,15 @@ interface LegacyAttributes {
         duration?: string | boolean | number;
         label?: string | boolean | number;
         paused?: string | boolean | number;
+    };
+    'usa-size-chart': {
+        bust?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        hip?: string | boolean | number;
+        label?: string | boolean | number;
+        sizes?: string | boolean | number;
+        waist?: string | boolean | number;
     };
     'usa-skeleton': {
         avatar?: string | boolean | number;
@@ -4014,6 +4087,14 @@ interface LegacyAttributes {
         unit?: string | boolean | number;
         value?: string | boolean | number;
     };
+    'usa-steam-iron': {
+        disabled?: string | boolean | number;
+        fabric?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        steam?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-step-track': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -4310,6 +4391,13 @@ interface LegacyAttributes {
         room?: string | boolean | number;
         step?: string | boolean | number;
         unit?: string | boolean | number;
+        value?: string | boolean | number;
+    };
+    'usa-thread-tension': {
+        disabled?: string | boolean | number;
+        fabric?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
         value?: string | boolean | number;
     };
     'usa-three-dot-bounce': {
@@ -4805,6 +4893,11 @@ interface LegacyEvents {
     'usa-bloom-toggle': {
         'usa:change': CustomEvent<any>;
     };
+    'usa-bobbin-winder': {
+        'usa:empty': CustomEvent<any>;
+        'usa:full': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
     'usa-bookshelf': {
         'usa:close': CustomEvent<any>;
         'usa:open': CustomEvent<any>;
@@ -4835,6 +4928,14 @@ interface LegacyEvents {
     'usa-button': {
         'usa:state': CustomEvent<any>;
         'usa:submit': CustomEvent<any>;
+    };
+    'usa-button-gauge': {
+        'usa:change': CustomEvent<any>;
+    };
+    'usa-button-sewing': {
+        'usa:done': CustomEvent<any>;
+        'usa:reset': CustomEvent<any>;
+        'usa:stitch': CustomEvent<any>;
     };
     'usa-cable-connect': {
         'usa:change': CustomEvent<any>;
@@ -5165,6 +5266,10 @@ interface LegacyEvents {
         'usa:call': CustomEvent<any>;
         'usa:door': CustomEvent<any>;
     };
+    'usa-embroidery-hoop': {
+        'usa:change': CustomEvent<any>;
+        'usa:complete': CustomEvent<any>;
+    };
     'usa-emoji-picker': {
         'usa:pick': CustomEvent<any>;
     };
@@ -5186,6 +5291,9 @@ interface LegacyEvents {
     };
     'usa-fab': {
         'usa:toggle': CustomEvent<any>;
+    };
+    'usa-fabric-bolt': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-fan-carousel': {
         'usa:change': CustomEvent<any>;
@@ -5417,6 +5525,9 @@ interface LegacyEvents {
     };
     'usa-gradient-text': {};
     'usa-grain': {};
+    'usa-grainline': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-gravity-well': {
         'usa:action': CustomEvent<any>;
         'usa:change': CustomEvent<any>;
@@ -5551,6 +5662,10 @@ interface LegacyEvents {
     };
     'usa-kite': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-knitting-counter': {
+        'usa:change': CustomEvent<any>;
+        'usa:repeat': CustomEvent<any>;
     };
     'usa-kpi': {};
     'usa-label-maker': {
@@ -6217,6 +6332,9 @@ interface LegacyEvents {
         'usa:play': CustomEvent<any>;
         'usa:seek': CustomEvent<any>;
     };
+    'usa-seam-gauge': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-search-bar': {
         'usa:search': CustomEvent<any>;
         'usa:toggle': CustomEvent<any>;
@@ -6233,6 +6351,11 @@ interface LegacyEvents {
     };
     'usa-select': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-sewing-machine': {
+        'usa:change': CustomEvent<any>;
+        'usa:cut': CustomEvent<any>;
+        'usa:sew': CustomEvent<any>;
     };
     'usa-shader': {};
     'usa-shader-backdrop': {
@@ -6261,6 +6384,9 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
     };
     'usa-six-dot-orbit': {};
+    'usa-size-chart': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-skeleton': {
         'usa:loaded': CustomEvent<any>;
     };
@@ -6438,6 +6564,9 @@ interface LegacyEvents {
         'usa:complete': CustomEvent<any>;
         'usa:tick': CustomEvent<any>;
     };
+    'usa-steam-iron': {
+        'usa:change': CustomEvent<any>;
+    };
     'usa-step-track': {
         'usa:change': CustomEvent<any>;
     };
@@ -6580,6 +6709,9 @@ interface LegacyEvents {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
         'usa:mode': CustomEvent<any>;
+    };
+    'usa-thread-tension': {
+        'usa:change': CustomEvent<any>;
     };
     'usa-three-dot-bounce': {};
     'usa-tic-tac-toe': {

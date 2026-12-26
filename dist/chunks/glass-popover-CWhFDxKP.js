@@ -202,4 +202,4 @@ function defineGlassPopover(tag = 'usa-glass-popover') {
 }
 
 export { popoverTitle as a, popoverDescription as b, defineGlassPopover as d, glassPopover as g, popoverClose as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.9.0/dist/chunks/glass-popover-CWhFDxKP.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/glass-popover-CWhFDxKP.js.map
