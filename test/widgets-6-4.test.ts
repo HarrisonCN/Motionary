@@ -185,7 +185,9 @@ describe('6.4 light & materials', () => {
     expect(el.style.filter).toContain('drop-shadow');
     st2();
     expect(el.style.filter).toBe('');
-  });
+    // Five effects mounted and torn down on a cold jsdom: 2.2–2.8 s on Node 22/24 but 4.5–5.1 s on Node 20 runners,
+    // right at vitest's 5 s default, so it gets the explicit budget the other heavy widget tests use.
+  }, 30000);
   it('god-rays draws on a canvas behind the content', async () => {
     registerLightPack();
     const calls: string[] = [];

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 - `test/library-light-path.test.ts`: `light-entries.js` matches the manifest and the package exports, and more than 80 % of library cards can take the light path; `test/browser/home-perf-18-7.spec.mjs` walks `<mo-fx>`, category-module and Moment Grid cards on it.
+- `test/widgets-6-4.test.ts`: the light & materials surface-effects test gets a 30 s budget; it took 4.5–5.1 s on Node 20 runners against vitest's 5 s default (2.2–2.8 s on Node 22/24).
 
 ## [18.10.0] - 2026-12-26 — Sewing room
 
