@@ -133,3 +133,17 @@ for (const width of [1120, 1280, 1440]) {
     expect(r.overflow).toBe(false);
   });
 }
+
+// Round 14: the liquid lens drop is 150 px across, but its demo text is two lines tall, so the root (which clips the
+// drop to its rounded corners) cut the drop's top and bottom off. The root is now at least as tall as the drop.
+test('liquid lens shows its whole drop over short content', async ({ page }) => {
+  await page.goto('/showcase/thumb.html?id=liquid-lens&mode=detail');
+  const root = page.locator('#thumb-stage .usa-lql');
+  await expect(root).toHaveCount(1);
+  const drop = page.locator('#thumb-stage .usa-lql-drop');
+  await expect(drop).toHaveCount(1);
+  const r = await root.evaluate((el) => el.getBoundingClientRect().height);
+  const d = await drop.evaluate((el) => el.offsetHeight);
+  expect(d).toBeGreaterThan(100);
+  expect(r).toBeGreaterThanOrEqual(d - 1);
+});

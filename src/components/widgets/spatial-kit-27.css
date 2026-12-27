@@ -53,7 +53,7 @@
 .usa-soft[data-pulling] {cursor:grabbing}
 
 /* liquid-lens: a drop of glass that magnifies what is under it */
-.usa-lql {position:relative; overflow:hidden; border-radius:var(--mk-radius)}
+.usa-lql {position:relative; overflow:hidden; border-radius:var(--mk-radius); min-height:var(--size, 150px)}
 .usa-lql-drop {position:absolute; left:0; top:0; width:var(--size, 150px); height:var(--size, 150px); border-radius:50%; touch-action:none; cursor:grab; will-change:transform; z-index:2}
 .usa-lql[data-dragging] .usa-lql-drop {cursor:grabbing}
 .usa-lql-view {position:absolute; inset:0; border-radius:50%; overflow:hidden; background:var(--mk-paper)}
