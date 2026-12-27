@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-DNzAoxxq.cjs');
 
 function defineIridescentSurface(tag = 'usa-iridescent-surface') {
     const ctor = base.defineElement(tag, (Base) => class IridescentSurface extends Base {
