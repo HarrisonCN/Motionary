@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
-var scenes18 = require('../chunks/scenes-18-DQ34ROh5.cjs');
+var scenes18 = require('../chunks/scenes-18-Cqm6z6NM.cjs');
 
 /** The built-in picture: a dusk sky, a low sun and a figure's silhouette, drawn at any size. Original art. */
 function paintScene(c, w, h) {

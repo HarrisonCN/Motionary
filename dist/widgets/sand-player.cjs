@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
-var scenes18 = require('../chunks/scenes-18-DQ34ROh5.cjs');
+var scenes18 = require('../chunks/scenes-18-Cqm6z6NM.cjs');
 
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>';
@@ -47,30 +47,30 @@ function defineSandPlayer(tag = 'usa-sand-player') {
             let vol = Math.round(scenes18.sclamp(this.num('volume', 60), 0, 100));
             const track = this.str('track', 'Slow Rake');
             const queue = scenes18.parseQueue(this.str('queue', 'Pebble Hours|3:42;Low Tide Bell|4:10;Moss Room|2:55'));
-            const root = moments.make('div', 'usa-scene usa-sp');
+            const root = moments.make('div', 'usa-scene usa-sdp');
             const garden = document.createElement('canvas');
-            garden.className = 'usa-sp-sand';
+            garden.className = 'usa-sdp-sand';
             garden.setAttribute('aria-hidden', 'true');
-            const glass = moments.make('div', 'usa-sp-glass');
+            const glass = moments.make('div', 'usa-sdp-glass');
             glass.setAttribute('role', 'group');
             glass.setAttribute('aria-label', `Player: ${track}`);
             // left pane: time, scrubber, controls, volume
-            const left = moments.make('div', 'usa-sp-left');
-            const big = moments.make('span', 'usa-sp-big');
-            const scrub = moments.make('input', 'usa-sp-scrub');
+            const left = moments.make('div', 'usa-sdp-left');
+            const big = moments.make('span', 'usa-sdp-big');
+            const scrub = moments.make('input', 'usa-sdp-scrub');
             scrub.type = 'range';
             scrub.min = '0';
             scrub.max = String(Math.round(dur));
             scrub.step = '1';
             scrub.setAttribute('aria-label', 'Position');
-            const times = moments.make('div', 'usa-sp-times');
+            const times = moments.make('div', 'usa-sdp-times');
             const now = moments.make('span', '');
             const rest = moments.make('span', '');
             times.append(now, rest);
-            const ctl = moments.make('div', 'usa-sp-ctl');
-            const prev = moments.make('button', 'usa-sp-skip usa-sp-prev');
-            const play = moments.make('button', 'usa-sp-play');
-            const next = moments.make('button', 'usa-sp-skip');
+            const ctl = moments.make('div', 'usa-sdp-ctl');
+            const prev = moments.make('button', 'usa-sdp-skip usa-sdp-prev');
+            const play = moments.make('button', 'usa-sdp-play');
+            const next = moments.make('button', 'usa-sdp-skip');
             for (const b of [prev, play, next])
                 b.type = 'button';
             prev.innerHTML = SKIP;
@@ -78,7 +78,7 @@ function defineSandPlayer(tag = 'usa-sand-player') {
             prev.setAttribute('aria-label', 'Previous');
             next.setAttribute('aria-label', 'Next');
             ctl.append(prev, play, next);
-            const volRow = moments.make('label', 'usa-sp-vol');
+            const volRow = moments.make('label', 'usa-sdp-vol');
             const volText = moments.make('span', '');
             const volIn = moments.make('input', '');
             volIn.type = 'range';
@@ -88,17 +88,17 @@ function defineSandPlayer(tag = 'usa-sand-player') {
             volRow.append(volText, volIn);
             left.append(big, scrub, times, ctl, volRow);
             // right pane: title and the queue
-            const right = moments.make('div', 'usa-sp-right');
-            right.append(moments.make('small', 'usa-sp-k', 'Now playing'), moments.make('b', 'usa-sp-title', track), moments.make('span', 'usa-sp-artist', this.str('artist', 'Stillwater')));
+            const right = moments.make('div', 'usa-sdp-right');
+            right.append(moments.make('small', 'usa-sdp-k', 'Now playing'), moments.make('b', 'usa-sdp-title', track), moments.make('span', 'usa-sdp-artist', this.str('artist', 'Stillwater')));
             if (queue.length) {
-                const list = moments.make('ol', 'usa-sp-queue');
+                const list = moments.make('ol', 'usa-sdp-queue');
                 list.setAttribute('aria-label', 'Up next');
                 for (const q of queue) {
                     const li = moments.make('li', '');
                     li.append(moments.make('i', ''), moments.make('span', '', q.title), moments.make('time', '', q.length ? scenes18.clock(q.length) : ''));
                     list.append(li);
                 }
-                right.append(moments.make('small', 'usa-sp-k', 'Up next'), list);
+                right.append(moments.make('small', 'usa-sdp-k', 'Up next'), list);
             }
             glass.append(left, right);
             root.append(garden, glass);

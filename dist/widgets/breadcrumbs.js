@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 
-var css = ":is(usa-breadcrumbs,mo-breadcrumbs){display:block;--usa-bc-sep:\"/\";--usa-bc-accent:#7c5cff;font-size:.95em}.usa-bc-list{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;list-style:none;margin:0;padding:0}.usa-bc-list>li{display:inline-flex;align-items:center;gap:.35em}.usa-bc-list>li[hidden]{display:none}.usa-bc-list>li+li::before{content:var(--usa-bc-sep);content:var(--usa-bc-sep) / \"\";opacity:.45}.usa-bc-list a{color:inherit;text-decoration:none;opacity:.75;border-radius:4px}.usa-bc-list a:hover{opacity:1;text-decoration:underline;text-underline-offset:.2em}.usa-bc-list [aria-current=\"page\"]{opacity:1;font-weight:600}.usa-bc-list :focus-visible{outline:2px solid var(--usa-bc-accent);outline-offset:2px}.usa-bc-more>button{font:inherit;color:inherit;border:0;background:rgba(127,127,127,.14);border-radius:6px;padding:0 .45em;cursor:pointer;line-height:1.4}.usa-bc-out{pointer-events:none}";
+var css = ":is(usa-breadcrumbs,mo-breadcrumbs){display:block;--usa-bc-sep:\"/\";--usa-bc-accent:#7c5cff;font-size:.95em}.usa-bcr-list{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;list-style:none;margin:0;padding:0}.usa-bcr-list>li{display:inline-flex;align-items:center;gap:.35em}.usa-bcr-list>li[hidden]{display:none}.usa-bcr-list>li+li::before{content:var(--usa-bc-sep);content:var(--usa-bc-sep) / \"\";opacity:.45}.usa-bcr-list a{color:inherit;text-decoration:none;opacity:.75;border-radius:4px}.usa-bcr-list a:hover{opacity:1;text-decoration:underline;text-underline-offset:.2em}.usa-bcr-list [aria-current=\"page\"]{opacity:1;font-weight:600}.usa-bcr-list :focus-visible{outline:2px solid var(--usa-bc-accent);outline-offset:2px}.usa-bc-more>button{font:inherit;color:inherit;border:0;background:rgba(127,127,127,.14);border-radius:6px;padding:0 .45em;cursor:pointer;line-height:1.4}.usa-bc-out{pointer-events:none}";
 
 function defineBreadcrumbs(tag = 'usa-breadcrumbs') {
     const C = defineElement(tag, (Base) => {
@@ -27,10 +27,10 @@ function defineBreadcrumbs(tag = 'usa-breadcrumbs') {
             mount() {
                 this.setAttribute('role', 'navigation');
                 this.setAttribute('aria-label', this.str('label', 'Breadcrumb'));
-                let ol = this.querySelector(':scope > ol.usa-bc-list');
+                let ol = this.querySelector(':scope > ol.usa-bcr-list');
                 if (!ol) {
                     ol = document.createElement('ol');
-                    ol.className = 'usa-bc-list';
+                    ol.className = 'usa-bcr-list';
                     ol.setAttribute('data-usa-part', '');
                     for (const node of Array.from(this.childNodes)) {
                         if (node.nodeType === 1) {

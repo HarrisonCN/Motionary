@@ -1,11 +1,9 @@
-'use strict';
+import { f as defineElement, o as onFrame } from './base-CyfWSCZg.js';
+import { d as defineMoName } from './mo-name-BW3k-KHu.js';
+import { m as make } from './moments-D6R8lJM9.js';
+import { t as tick } from './micro-kit-16-DUFWn9ek.js';
 
-var base = require('./base-Gf7P220y.cjs');
-var moName = require('./mo-name-CzrokCbG.cjs');
-var moments = require('./moments-pX3vrL6a.cjs');
-var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
-
-var css = ".usa-rb{--rb-accent:#8b5cf6;display:inline-block;font:500 11px/1 system-ui,sans-serif}.usa-rb-bar{position:relative;display:flex;padding:6px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(1.8) contrast(1.05);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.22),0 18px 40px -18px rgba(20,10,60,.55)}.usa-rb-drop{--l:0;--w:.25;--s:0;position:absolute;top:6px;bottom:6px;left:calc(6px + var(--l) * (100% - 12px));width:calc(var(--w) * (100% - 12px));border-radius:999px;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--rb-accent) 55%,white),var(--rb-accent) 55%,color-mix(in srgb,var(--rb-accent) 70%,black));box-shadow:inset 0 2px 4px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18),0 8px 18px -6px var(--rb-accent);transform:scaleY(calc(1 - var(--s) * .22))}.usa-rb-tab{all:unset;position:relative;z-index:1;flex:1 1 0;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 10px 8px;border-radius:999px;cursor:pointer;color:var(--rb-ink,rgba(30,24,48,.62));transition:color .25s,transform .3s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}.usa-rb-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.usa-rb-tab[data-on]{color:#fff;transform:translateY(-1px)}.usa-rb-tab[data-on] svg{fill:rgba(255,255,255,.22)}.usa-rb-tab:focus-visible{outline:2px solid var(--rb-accent);outline-offset:2px}.usa-rb-label{white-space:nowrap}@media (prefers-reduced-motion:reduce){.usa-rb-tab{transition:color .2s}}";
+var css = ".usa-rfb{--rb-accent:#8b5cf6;display:inline-block;font:500 11px/1 system-ui,sans-serif}.usa-rfb-bar{position:relative;display:flex;padding:6px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(1.8) contrast(1.05);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.22),0 18px 40px -18px rgba(20,10,60,.55)}.usa-rfb-drop{--l:0;--w:.25;--s:0;position:absolute;top:6px;bottom:6px;left:calc(6px + var(--l) * (100% - 12px));width:calc(var(--w) * (100% - 12px));border-radius:999px;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--rb-accent) 55%,white),var(--rb-accent) 55%,color-mix(in srgb,var(--rb-accent) 70%,black));box-shadow:inset 0 2px 4px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18),0 8px 18px -6px var(--rb-accent);transform:scaleY(calc(1 - var(--s) * .22))}.usa-rfb-tab{all:unset;position:relative;z-index:1;flex:1 1 0;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 10px 8px;border-radius:999px;cursor:pointer;color:var(--rb-ink,rgba(30,24,48,.62));transition:color .25s,transform .3s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}.usa-rfb-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.usa-rfb-tab[data-on]{color:#fff;transform:translateY(-1px)}.usa-rfb-tab[data-on] svg{fill:rgba(255,255,255,.22)}.usa-rfb-tab:focus-visible{outline:2px solid var(--rb-accent);outline-offset:2px}.usa-rfb-label{white-space:nowrap}@media (prefers-reduced-motion:reduce){.usa-rfb-tab{transition:color .2s}}";
 
 const ICONS = {
     home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
@@ -26,7 +24,7 @@ function parseTabs(v) {
     return out.slice(0, 6);
 }
 function defineRefractBar(tag = 'usa-refract-bar') {
-    const ctor = base.defineElement(tag, (Base) => class RefractBar extends Base {
+    const ctor = defineElement(tag, (Base) => class RefractBar extends Base {
         constructor() {
             super(...arguments);
             this._pick = null;
@@ -47,19 +45,19 @@ function defineRefractBar(tag = 'usa-refract-bar') {
         }
         mount() {
             const tabs = parseTabs(this.getAttribute('tabs'));
-            const root = moments.make('div', 'usa-rb');
-            const bar = moments.make('div', 'usa-rb-bar');
+            const root = make('div', 'usa-rfb');
+            const bar = make('div', 'usa-rfb-bar');
             bar.setAttribute('role', 'tablist');
-            const drop = moments.make('span', 'usa-rb-drop');
+            const drop = make('span', 'usa-rfb-drop');
             drop.setAttribute('aria-hidden', 'true');
             bar.append(drop);
             const btns = tabs.map((t, i) => {
-                const b = moments.make('button', 'usa-rb-tab');
+                const b = make('button', 'usa-rfb-tab');
                 b.type = 'button';
                 b.setAttribute('role', 'tab');
                 b.setAttribute('aria-label', t.label);
                 b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg>`;
-                b.append(moments.make('span', 'usa-rb-label', t.label));
+                b.append(make('span', 'usa-rfb-label', t.label));
                 this.listen(b, 'click', () => pick(i, true));
                 bar.append(b);
                 return b;
@@ -94,7 +92,7 @@ function defineRefractBar(tag = 'usa-refract-bar') {
                     right = cur + 1;
                     return place();
                 }
-                stop = base.onFrame((_t, dt) => {
+                stop = onFrame((_t, dt) => {
                     const s = Math.min(0.05, (dt || 16) / 1000);
                     const goingRight = cur > left;
                     const kl = goingRight ? 90 : 320;
@@ -125,7 +123,7 @@ function defineRefractBar(tag = 'usa-refract-bar') {
                 run();
                 if (user) {
                     this.value = i;
-                    microKit16.tick(this, 8);
+                    tick(this, 8);
                     this.emit('change', { index: i, label: tabs[i].label });
                 }
             };
@@ -148,10 +146,9 @@ function defineRefractBar(tag = 'usa-refract-bar') {
             });
         }
     }, { id: 'refract-bar-18', text: css });
-    moName.defineMoName(tag, ctor);
+    defineMoName(tag, ctor);
     return ctor;
 }
 
-exports.defineRefractBar = defineRefractBar;
-exports.parseTabs = parseTabs;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/refract-bar-Dik7d_Pg.cjs.map
+export { defineRefractBar as d, parseTabs as p };
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/refract-bar-DXbA5uib.js.map

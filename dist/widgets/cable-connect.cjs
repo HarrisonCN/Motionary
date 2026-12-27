@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_cableConnect = require('../chunks/cable-connect-CAkJLruy.cjs');
+var widgets_cableConnect = require('../chunks/cable-connect-ycXmP151.cjs');
 
 
 
