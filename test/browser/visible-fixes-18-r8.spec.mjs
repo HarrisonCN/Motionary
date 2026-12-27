@@ -59,10 +59,19 @@ for (const width of [390, 500]) {
       const brand = bar.querySelector('.brand');
       const actions = bar.querySelector('.topbar-actions');
       const shown = [...actions.children].filter((el) => getComputedStyle(el).display !== 'none');
+      // count the line boxes of the label's text only (a range over the whole button also returns the boxes of inner
+      // elements, whose tops differ from the text's by a pixel or two in Firefox)
       const lines = (el) => {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        return new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size;
+        const tops = [];
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.textContent.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const x of range.getClientRects()) if (x.width > 0) tops.push(x.top);
+        }
+        tops.sort((a, b) => a - b);
+        return tops.filter((t, i) => i === 0 || t - tops[i - 1] > 4).length;
       };
       const name = brand.querySelector('.brand-name');
       const nameShown = getComputedStyle(name).display !== 'none';
