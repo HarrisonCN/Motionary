@@ -93,3 +93,43 @@ for (const width of [390, 500]) {
     expect(r.nameClipped).toBe(false);
   });
 }
+
+// round 11: on the library home at desktop widths the search box and buttons ran over the site links and 中文 broke in two
+for (const width of [1120, 1280, 1440]) {
+  test(`library top bar at ${width} px: links, search and buttons do not overlap`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/showcase/library.html');
+    const r = await page.evaluate(() => {
+      const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+      const lines = (el) => {
+        const tops = [];
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.textContent.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const x of range.getClientRects()) if (x.width > 0) tops.push(x.top);
+        }
+        tops.sort((a, b) => a - b);
+        return tops.filter((t, i) => i === 0 || t - tops[i - 1] > 4).length;
+      };
+      const pill = document.querySelector('.lib-pill');
+      return {
+        pillShown: getComputedStyle(pill).display !== 'none',
+        brandEnd: box('.lib-brand').right,
+        pillStart: box('.lib-pill').left,
+        pillEnd: box('.lib-pill').right,
+        toolsStart: box('.lib-tools').left,
+        pillCut: pill.scrollWidth > pill.clientWidth + 1,
+        multiLine: [...document.querySelectorAll('.lib-btn, .lib-pill a')].filter((el) => el.offsetParent && lines(el) > 1).map((el) => el.textContent.trim()),
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+      };
+    });
+    expect(r.pillShown).toBe(true);
+    expect(r.brandEnd).toBeLessThanOrEqual(r.pillStart);
+    expect(r.pillEnd).toBeLessThanOrEqual(r.toolsStart);
+    expect(r.pillCut).toBe(false);
+    expect(r.multiLine).toEqual([]);
+    expect(r.overflow).toBe(false);
+  });
+}
