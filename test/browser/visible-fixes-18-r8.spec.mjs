@@ -48,3 +48,48 @@ test('the sticky call-to-action demo stays inside its gallery card', async ({ pa
   await expect(bar).toHaveCount(1, { timeout: 60_000 });
   expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe('absolute');
 });
+
+// round 10: on phones the store's top bar hid half the brand name under its buttons and broke 中文 onto two lines
+for (const width of [390, 500]) {
+  test(`store top bar fits a ${width} px phone: one-line buttons, nothing under them`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/showcase/index.html');
+    const r = await page.evaluate(() => {
+      const bar = document.querySelector('header.topbar');
+      const brand = bar.querySelector('.brand');
+      const actions = bar.querySelector('.topbar-actions');
+      const shown = [...actions.children].filter((el) => getComputedStyle(el).display !== 'none');
+      // count the line boxes of the label's text only (a range over the whole button also returns the boxes of inner
+      // elements, whose tops differ from the text's by a pixel or two in Firefox)
+      const lines = (el) => {
+        const tops = [];
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.textContent.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const x of range.getClientRects()) if (x.width > 0) tops.push(x.top);
+        }
+        tops.sort((a, b) => a - b);
+        return tops.filter((t, i) => i === 0 || t - tops[i - 1] > 4).length;
+      };
+      const name = brand.querySelector('.brand-name');
+      const nameShown = getComputedStyle(name).display !== 'none';
+      return {
+        overflow: bar.scrollWidth > bar.clientWidth + 1,
+        rightEdge: Math.max(...shown.map((el) => el.getBoundingClientRect().right)),
+        vw: innerWidth,
+        multiLine: shown.filter((el) => el.textContent.trim() && lines(el) > 1).map((el) => el.textContent.trim()),
+        // the brand ends before the buttons start (or its name is hidden)
+        brandEnd: (nameShown ? name : brand.querySelector('.brand-mark')).getBoundingClientRect().right,
+        actionsStart: actions.getBoundingClientRect().left,
+        nameClipped: nameShown && name.scrollWidth > name.clientWidth + 1,
+      };
+    });
+    expect(r.overflow).toBe(false);
+    expect(r.rightEdge).toBeLessThanOrEqual(r.vw);
+    expect(r.multiLine).toEqual([]);
+    expect(r.brandEnd).toBeLessThanOrEqual(r.actionsStart);
+    expect(r.nameClipped).toBe(false);
+  });
+}
