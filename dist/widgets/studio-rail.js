@@ -1,7 +1,7 @@
 import { f as defineElement, r as raf } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
-import { w as css, n as parseRail, l as parseProjects, x as sclamp, r as railKey } from '../chunks/scenes-18-CCZZyNLV.js';
+import { w as css, n as parseRail, l as parseProjects, x as sclamp, r as railKey } from '../chunks/scenes-18-CQQyaQw9.js';
 
 const ICONS = {
     overview: '<rect x="5" y="5" width="6" height="6" rx="1.5"/><rect x="13" y="5" width="6" height="6" rx="1.5"/><rect x="5" y="13" width="6" height="6" rx="1.5"/><rect x="13" y="13" width="6" height="6" rx="1.5"/>',
@@ -43,7 +43,7 @@ function defineStudioRail(tag = 'usa-studio-rail') {
             const items = parseRail(this.str('items', 'overview:Overview|shoots:Shoots|edits:Edits|clients:Clients|invoices:Invoices:2'));
             const projects = parseProjects(this.str('projects', 'Lisbon lookbook:34:amber|Studio Vela:9:green|Night market:41:pink'));
             const storage = Math.round(sclamp(this.num('storage', 64), 0, 100));
-            const root = make('div', 'usa-scene usa-sr');
+            const root = make('div', 'usa-scene usa-srl');
             if (this.str('backdrop', 'bokeh') !== 'none')
                 root.dataset.backdrop = 'bokeh';
             const panel = make('nav', 'usa-sr-panel');
