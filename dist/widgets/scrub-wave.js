@@ -2,7 +2,7 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { v as css, p as parsePeaks, w as wavePeaks, c as clockTime, r as swell } from '../chunks/moments-kit-23-CmaAJsP0.js';
+import { v as css, p as parsePeaks, w as wavePeaks, c as clockTime, r as swell } from '../chunks/moments-kit-23-B33X86yj.js';
 
 const media = (host) => {
     const id = host.getAttribute('for');
@@ -70,12 +70,12 @@ function defineScrubWave(tag = 'usa-scrub-wave') {
                 const d = m && Number.isFinite(m.duration) && m.duration > 0 ? m.duration : this.num('duration', 30);
                 return Math.max(0.001, d);
             };
-            const root = make('div', 'usa-umk usa-scrub');
-            const btn = make('button', 'usa-scrub-play');
+            const root = make('div', 'usa-umk usa-scw');
+            const btn = make('button', 'usa-scw-play');
             btn.type = 'button';
             btn.disabled = disabled;
             btn.setAttribute('aria-label', playLabel);
-            btn.append(make('span', 'usa-scrub-icon'));
+            btn.append(make('span', 'usa-scw-icon'));
             const wave = make('div', 'usa-scrub-wave');
             wave.setAttribute('role', 'slider');
             wave.setAttribute('aria-label', this.str('label', 'Seek'));
@@ -85,12 +85,12 @@ function defineScrubWave(tag = 'usa-scrub-wave') {
             else
                 wave.tabIndex = 0;
             const bars = peaks.map((h) => {
-                const b = make('span', 'usa-scrub-bar');
+                const b = make('span', 'usa-scw-bar');
                 b.style.setProperty('--h', String(h));
                 wave.append(b);
                 return b;
             });
-            const time = make('span', 'usa-scrub-time');
+            const time = make('span', 'usa-scw-time');
             time.setAttribute('aria-hidden', 'true');
             root.append(btn, wave, time);
             this.append(root);

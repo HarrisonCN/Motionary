@@ -4,7 +4,7 @@ import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { m as mochiCharge, s as squash, g as mochiHop, j as jumpHeight } from '../chunks/toy-kit-24-BkEyDllu.js';
 import { t as toyFace } from '../chunks/toy-face-C5stg9jO.js';
-import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
+import { c as css } from '../chunks/toy-kit-24-Tk5-KtGt.js';
 
 function defineMochiJump(tag = 'usa-mochi-jump') {
     const ctor = defineElement(tag, (Base) => class MochiJump extends Base {

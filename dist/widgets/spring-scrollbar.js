@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { s as scrollForThumb, t as thumbMetrics, l as labelAt, h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
-import { c as css } from '../chunks/fling-kit-19-CkngnRmX.js';
+import { c as css } from '../chunks/fling-kit-19-C4QFjcxi.js';
 
 function defineSpringScrollbar(tag = 'usa-spring-scrollbar') {
     const ctor = defineElement(tag, (Base) => class SpringScrollbar extends Base {
@@ -27,21 +27,21 @@ function defineSpringScrollbar(tag = 'usa-spring-scrollbar') {
                 this._source = [...this.childNodes];
                 this._source.forEach((n) => n.parentNode === this && this.removeChild(n));
             }
-            const root = make('div', 'usa-fkit usa-sbar');
-            const box = make('div', 'usa-sbar-box');
+            const root = make('div', 'usa-fkit usa-ssb');
+            const box = make('div', 'usa-ssb-box');
             box.tabIndex = 0;
             box.setAttribute('role', 'region');
             box.setAttribute('aria-label', this.str('label', 'Scrollable content'));
             const h = this.str('height', '');
             if (h)
                 box.style.height = /^\d+(\.\d+)?$/.test(h) ? `${h}px` : h;
-            const content = make('div', 'usa-sbar-content');
+            const content = make('div', 'usa-ssb-content');
             content.append(...this._source.map((n) => n.cloneNode(true)));
             box.append(content);
-            const track = make('div', 'usa-sbar-track');
+            const track = make('div', 'usa-ssb-track');
             track.setAttribute('aria-hidden', 'true');
-            const thumb = make('div', 'usa-sbar-thumb');
-            const bubble = make('div', 'usa-sbar-bubble');
+            const thumb = make('div', 'usa-ssb-thumb');
+            const bubble = make('div', 'usa-ssb-bubble');
             track.append(thumb, bubble);
             root.append(box, track);
             this.append(root);

@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var momentsKit23 = require('../chunks/moments-kit-23-Db-ZANlS.cjs');
+var momentsKit23 = require('../chunks/moments-kit-23-wN5G3c8z.cjs');
 
 function defineJellyCube(tag = 'usa-jelly-cube') {
     const ctor = base.defineElement(tag, (Base) => class JellyCube extends Base {
@@ -21,7 +21,7 @@ function defineJellyCube(tag = 'usa-jelly-cube') {
         mount() {
             const disabled = this.flag('disabled');
             const room = Math.max(10, this.num('room', 70));
-            const root = moments.make('div', 'usa-umk usa-jelly');
+            const root = moments.make('div', 'usa-umk usa-jcb');
             const cube = moments.make('div', 'usa-jelly-cube');
             cube.setAttribute('role', 'button');
             cube.setAttribute('aria-label', this.str('label', 'Poke the jelly'));
@@ -29,8 +29,8 @@ function defineJellyCube(tag = 'usa-jelly-cube') {
                 cube.setAttribute('aria-disabled', 'true');
             else
                 cube.tabIndex = 0;
-            cube.append(moments.make('span', 'usa-jelly-shine'));
-            root.append(cube, moments.make('span', 'usa-jelly-shadow'));
+            cube.append(moments.make('span', 'usa-jcb-shine'));
+            root.append(cube, moments.make('span', 'usa-jcb-shadow'));
             this.append(root);
             let g = null;
             const group = microKit16.hostSprings(this, { x: 0, y: 0, p: 0 }, (v) => {

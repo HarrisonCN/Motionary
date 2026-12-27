@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var dampedKit18 = require('../chunks/damped-kit-18-8i_yAX28.cjs');
-var flingKit19 = require('../chunks/fling-kit-19-DRM7l7Sh.cjs');
+var flingKit19 = require('../chunks/fling-kit-19-CIXg78Pu.cjs');
 
 function defineSpringPeek(tag = 'usa-spring-peek') {
     const ctor = base.defineElement(tag, (Base) => class SpringPeek extends Base {

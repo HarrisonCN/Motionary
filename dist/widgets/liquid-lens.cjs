@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 let seq = 0;
@@ -74,26 +74,26 @@ function defineLiquidLens(tag = 'usa-liquid-lens') {
             const ab = Math.min(6, Math.max(0, this.num('aberration', 1.5)));
             const follow = this.flag('follow');
             const id = `usa-lens-${++seq}`;
-            const root = moments.make('div', 'usa-sp usa-lens');
+            const root = moments.make('div', 'usa-sp usa-lql');
             root.style.setProperty('--size', `${size}px`);
-            const content = moments.make('div', 'usa-lens-content');
+            const content = moments.make('div', 'usa-lql-content');
             content.append(...this.childNodes);
-            const drop = moments.make('div', 'usa-lens-drop');
+            const drop = moments.make('div', 'usa-lql-drop');
             drop.tabIndex = 0;
             drop.setAttribute('role', 'slider');
             drop.setAttribute('aria-label', this.str('label', 'Magnifier'));
             drop.setAttribute('aria-roledescription', 'movable lens');
-            const view = moments.make('div', 'usa-lens-view');
+            const view = moments.make('div', 'usa-lql-view');
             view.setAttribute('aria-hidden', 'true');
-            const copy = moments.make('div', 'usa-lens-copy');
+            const copy = moments.make('div', 'usa-lql-copy');
             copy.setAttribute('inert', '');
             view.append(copy);
-            const rim = moments.make('span', 'usa-lens-rim');
+            const rim = moments.make('span', 'usa-lql-rim');
             rim.setAttribute('aria-hidden', 'true');
             drop.append(view, rim);
             // the refraction and the colour split, as an SVG filter on the copy
             const svg = document.createElementNS(SVG, 'svg');
-            svg.setAttribute('class', 'usa-lens-defs');
+            svg.setAttribute('class', 'usa-lql-defs');
             svg.setAttribute('aria-hidden', 'true');
             const map = lensMap(size, zoom);
             if (map) {

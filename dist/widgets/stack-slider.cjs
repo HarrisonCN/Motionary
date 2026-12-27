@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_stackSlider = require('../chunks/stack-slider-B-z8vlRX.cjs');
+var widgets_stackSlider = require('../chunks/stack-slider-DQJQh8V8.cjs');
 
 
 

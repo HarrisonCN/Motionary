@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
-var motionKit = require('../chunks/motion-kit-vcg1Fgyw.cjs');
+var motionKit = require('../chunks/motion-kit-DIviJ0kZ.cjs');
 
 function defineBorderBeam(tag = 'usa-border-beam') {
     const ctor = base.defineElement(tag, Base => class BorderBeam extends Base {

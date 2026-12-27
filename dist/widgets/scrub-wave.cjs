@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var momentsKit23 = require('../chunks/moments-kit-23-Db-ZANlS.cjs');
+var momentsKit23 = require('../chunks/moments-kit-23-wN5G3c8z.cjs');
 
 const media = (host) => {
     const id = host.getAttribute('for');
@@ -72,12 +72,12 @@ function defineScrubWave(tag = 'usa-scrub-wave') {
                 const d = m && Number.isFinite(m.duration) && m.duration > 0 ? m.duration : this.num('duration', 30);
                 return Math.max(0.001, d);
             };
-            const root = moments.make('div', 'usa-umk usa-scrub');
-            const btn = moments.make('button', 'usa-scrub-play');
+            const root = moments.make('div', 'usa-umk usa-scw');
+            const btn = moments.make('button', 'usa-scw-play');
             btn.type = 'button';
             btn.disabled = disabled;
             btn.setAttribute('aria-label', playLabel);
-            btn.append(moments.make('span', 'usa-scrub-icon'));
+            btn.append(moments.make('span', 'usa-scw-icon'));
             const wave = moments.make('div', 'usa-scrub-wave');
             wave.setAttribute('role', 'slider');
             wave.setAttribute('aria-label', this.str('label', 'Seek'));
@@ -87,12 +87,12 @@ function defineScrubWave(tag = 'usa-scrub-wave') {
             else
                 wave.tabIndex = 0;
             const bars = peaks.map((h) => {
-                const b = moments.make('span', 'usa-scrub-bar');
+                const b = moments.make('span', 'usa-scw-bar');
                 b.style.setProperty('--h', String(h));
                 wave.append(b);
                 return b;
             });
-            const time = moments.make('span', 'usa-scrub-time');
+            const time = moments.make('span', 'usa-scw-time');
             time.setAttribute('aria-hidden', 'true');
             root.append(btn, wave, time);
             this.append(root);

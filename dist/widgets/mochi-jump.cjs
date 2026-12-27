@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
 var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-D-2iC1ip.cjs');
 
 function defineMochiJump(tag = 'usa-mochi-jump') {
     const ctor = base.defineElement(tag, (Base) => class MochiJump extends Base {

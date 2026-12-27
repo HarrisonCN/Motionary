@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_virtualList = require('../chunks/virtual-list-BautN5rW.cjs');
+var widgets_virtualList = require('../chunks/virtual-list-BWJpnmPp.cjs');
 
 
 

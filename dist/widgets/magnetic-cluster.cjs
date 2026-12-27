@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
 
 const list = (s) => [...new Set(s.split(',').map((x) => x.trim()).filter(Boolean))].slice(0, 60);
 function defineMagneticCluster(tag = 'usa-magnetic-cluster') {

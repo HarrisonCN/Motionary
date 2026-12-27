@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var flingKit19$1 = require('../chunks/fling-kit-19-Dn1Z-N7u.cjs');
-var flingKit19 = require('../chunks/fling-kit-19-DRM7l7Sh.cjs');
+var flingKit19 = require('../chunks/fling-kit-19-CIXg78Pu.cjs');
 
 function defineSpringScrollbar(tag = 'usa-spring-scrollbar') {
     const ctor = base.defineElement(tag, (Base) => class SpringScrollbar extends Base {
@@ -29,21 +29,21 @@ function defineSpringScrollbar(tag = 'usa-spring-scrollbar') {
                 this._source = [...this.childNodes];
                 this._source.forEach((n) => n.parentNode === this && this.removeChild(n));
             }
-            const root = moments.make('div', 'usa-fkit usa-sbar');
-            const box = moments.make('div', 'usa-sbar-box');
+            const root = moments.make('div', 'usa-fkit usa-ssb');
+            const box = moments.make('div', 'usa-ssb-box');
             box.tabIndex = 0;
             box.setAttribute('role', 'region');
             box.setAttribute('aria-label', this.str('label', 'Scrollable content'));
             const h = this.str('height', '');
             if (h)
                 box.style.height = /^\d+(\.\d+)?$/.test(h) ? `${h}px` : h;
-            const content = moments.make('div', 'usa-sbar-content');
+            const content = moments.make('div', 'usa-ssb-content');
             content.append(...this._source.map((n) => n.cloneNode(true)));
             box.append(content);
-            const track = moments.make('div', 'usa-sbar-track');
+            const track = moments.make('div', 'usa-ssb-track');
             track.setAttribute('aria-hidden', 'true');
-            const thumb = moments.make('div', 'usa-sbar-thumb');
-            const bubble = moments.make('div', 'usa-sbar-bubble');
+            const thumb = moments.make('div', 'usa-ssb-thumb');
+            const bubble = moments.make('div', 'usa-ssb-bubble');
             track.append(thumb, bubble);
             root.append(box, track);
             this.append(root);

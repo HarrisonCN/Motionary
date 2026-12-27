@@ -4,7 +4,7 @@ import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { h as peekEdge, i as peekTransform, b as blinkGap, f as lidAt } from '../chunks/toy-kit-24-BkEyDllu.js';
 import { t as toyFace } from '../chunks/toy-face-C5stg9jO.js';
-import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
+import { c as css } from '../chunks/toy-kit-24-Tk5-KtGt.js';
 
 function definePeekBuddy(tag = 'usa-peek-buddy') {
     const ctor = defineElement(tag, (Base) => class PeekBuddy extends Base {
@@ -42,7 +42,7 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
             slot.setAttribute('aria-hidden', 'true');
             const face = toyFace();
             slot.append(face.el);
-            const card = make('div', 'usa-peek-card');
+            const card = make('div', 'usa-pbd-card');
             card.append(...this._source.map((n) => n.cloneNode(true)));
             root.append(slot, card);
             this.append(root);
