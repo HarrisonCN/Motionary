@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Store home page (`showcase/index.html`): the Collections section ("Try every release right here") now has tabs for the five newest release pages too, Sewing room 18.10, Darkroom 18.9, Post office 18.8, Field kit 18.6 and A quiet room 17.34, eight live widgets each. They were only in the link row under the tabs, so the newest 60 widgets could not be tried from the home page.
+
 ### Fixed
 - `<mo-studio-rail>` drew nothing: its root used the class `usa-sr`, which is also the library's screen-reader-only class, so the whole rail was clipped to 1 px. The root is now `.usa-srl` (the `.usa-sr-*` part classes are unchanged); restyle `.usa-sr[data-collapsed]` and `.usa-sr[data-backdrop]` as `.usa-srl[…]`.
 - Component gallery (`showcase/components.html`): the top bar no longer wraps labels ("组件库" stood one character per line) or cuts off Luminous and Playground; the six collection pages that sat unstyled at its end are now a row of links under the hero's platform list. The sticky call-to-action demo stays at the bottom of its own card instead of floating over the page.
@@ -16,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Library: more live cards load only their own code (the light path from #262). It now covers `<mo-fx>` (the element, its built-in effects and an entry per other effect the demo names), components that live in a category module such as `components/text.js` or `components/cards.js` (listed in the generated `showcase/catalog/light-entries.js`, `npm run gen:light-entries`), and components that build other components inside them (Moment Grid's tiles: the inner entries load in a second pass). 639 of the 749 library cards take it now, up from 469; they load 97 kB of JS on average (82 kB median) instead of the whole library's 7.5 MB. A card whose wiring needs the library's helpers, or whose effect lives only in a pack, still loads the whole library.
 
 ### Tests
+- `test/browser/parts-17-12.spec.mjs`: the five new tabs open their pages and every card's element is defined and built; the walk through the older tabs starts after them. The tab-position checks in the release tests move down by five.
 - `test/browser/visible-fixes-18-r8.spec.mjs`: the Studio Rail card has a real size, no clip and its backdrop; the gallery's top bar stays on one row with the collection links in the hero; the sticky call-to-action demo is positioned inside its card. `test/six-scenes-18-7.test.ts`: the rail root is `.usa-srl`, not `.usa-sr`.
 - `test/library-light-path.test.ts`: the public API is merged last in both whole-library loads, and the wired cards that read a shared name get the documented module.
 - `test/browser/press-actions-17-30.spec.mjs`: "something moves" now also counts animations that started on or inside the target, not only ones still running when a sample is taken. At the page's fast speed an effect can last under 250 ms, which fits between two `expect.poll` samples (0, 100, 350 ms) when it starts a frame late, as WebKit did on main for the switch knob.

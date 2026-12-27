@@ -431,7 +431,7 @@ describe('home page collections', () => {
       expect(html, page).toContain(`href="./${page}.html"`);
     expect(html).not.toContain('position:fixed');
     const { COLLECTIONS } = await import('../showcase/home-collections.js');
-    expect(COLLECTIONS.map((c: any) => c.id)).toEqual(['everyday-machines', 'workbench', 'shape-studio', 'spatial-material', 'retro-gadgets', 'desk-toys', 'yuidot', 'guanmo-more', 'guanmo', 'inspired', 'snap', 'fling', 'damped', 'springs', 'micro', 'toolkit', 'icons', 'studio', 'parts', 'blocks', 'looks', 'kit', 'moments', 'forms', 'matter', 'activity', 'luminous']);
+    expect(COLLECTIONS.map((c: any) => c.id)).toEqual(['sewing-room', 'darkroom', 'post-office', 'field-kit', 'quiet-room', 'everyday-machines', 'workbench', 'shape-studio', 'spatial-material', 'retro-gadgets', 'desk-toys', 'yuidot', 'guanmo-more', 'guanmo', 'inspired', 'snap', 'fling', 'damped', 'springs', 'micro', 'toolkit', 'icons', 'studio', 'parts', 'blocks', 'looks', 'kit', 'moments', 'forms', 'matter', 'activity', 'luminous']);
     for (const c of COLLECTIONS as any[]) {
       expect(html, c.page).toContain(`href="${c.page}"`);
       expect(c.title.en && c.title.zh, c.id).toBeTruthy();

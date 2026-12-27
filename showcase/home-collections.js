@@ -1,5 +1,5 @@
 /**
- * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab, 17.26 the retro gadgets tab, 17.27 the spatial and material tab, 17.28 the shape and studio tab).
+ * motionary showcase — the "Collections" section of the store page (17.12; 17.13 adds the studio tab, 17.14 the icons tab, 17.16 the micro-interaction tab, 17.17 the spring parts tab, 17.18 the damped parts tab, 17.19 the fling parts tab, 17.20 the snap and swing tab, 17.21 the tab of parts inspired by posts on X, each card crediting its post, 17.22 the tab of 观默's UI Moments parts, 17.23 the tab of more of them, 17.24 the tab of toy-like parts made after yuidot.net, crediting the site, 17.25 the desk toys tab, 17.26 the retro gadgets tab, 17.27 the spatial and material tab, 17.28 the shape and studio tab; round 9 adds the tabs of 17.34 and 18.6–18.10).
  *
  * Every release page (17.14 icons, 17.13 studio, 17.12 parts, 17.11 blocks, looks, 17.10 kit, 17.9 moments, 17.7 forms, 17.6 matter, 17.5 activity,
  * 17.4 luminous) gets a tab with a handful of its widgets running live, so most of them can be tried without leaving
@@ -20,6 +20,11 @@ import { components as retroGadgets } from './catalog/retro-gadgets.js';
 import { components as spatialMaterial } from './catalog/spatial-material.js';
 import { components as shapeStudio } from './catalog/shape-studio.js';
 import { components as workbench } from './catalog/workbench.js';
+import { components as sewingRoom } from './catalog/sewing-room.js';
+import { components as darkroom } from './catalog/darkroom.js';
+import { components as postOffice } from './catalog/post-office.js';
+import { components as fieldKit } from './catalog/field-kit.js';
+import { components as quietRoom } from './catalog/quiet-room.js';
 import { components as everydayMachines } from './catalog/everyday-machines.js';
 import { components as snap } from './catalog/snap.js';
 import { components as fling } from './catalog/fling.js';
@@ -47,6 +52,42 @@ const pick = (list, ids) => ids.split(' ').map((id) => list.find((c) => c.id ===
 
 /** The tabs, newest first. `page` is the full demo page each one links to. */
 export const COLLECTIONS = [
+  // round 9: the 17.34 and 18.x release pages get their tabs too (they were only in the link row below)
+  {
+    id: 'sewing-room', since: '18.10', page: './sewing-room.html',
+    title: { en: 'Sewing room', zh: '缝纫间' },
+    blurb: { en: 'Twelve things from a sewing room, each a real control with its own maths behind it: a sewing machine, thread tension, a steam iron, a bobbin winder, a seam gauge, a size chart, a fabric bolt, an embroidery hoop, a knitting counter, a button gauge, a grainline and a button to sew on. Original work.', zh: '缝纫间里的十二样东西，每一样都是能真正操作的控件，背后有自己的算法：缝纫机、面线张力、蒸汽熨斗、绕线器、缝份尺、纸样尺码表、布匹、十字绣绷、织毛衣计行器、纽扣尺寸卡、布纹方向和钉纽扣。全部原创实现。' },
+    items: pick(sewingRoom, 'sewing-machine thread-tension steam-iron bobbin-winder seam-gauge size-chart fabric-bolt embroidery-hoop'),
+    total: sewingRoom.length,
+  },
+  {
+    id: 'darkroom', since: '18.9', page: './darkroom.html',
+    title: { en: 'Darkroom', zh: '暗房' },
+    blurb: { en: 'Twelve things from a photographic darkroom, each a real control: an enlarger timer, a safelight, process trays, a film advance lever, a step wedge, a negative carrier, a test strip, a lens aperture ring, a chemistry thermometer, an enlarging easel, a paper trimmer and a paper safe. Original work.', zh: '暗房里的十二样东西，每一样都是能真正操作的控件：放大机定时器、安全灯、冲洗药盘、过片扳手、灰阶梯尺、底片夹、试条、镜头光圈环、药液温度计、放大尺板、裁纸刀和相纸安全箱。全部原创实现。' },
+    items: pick(darkroom, 'enlarger-timer safelight process-trays film-advance step-wedge negative-carrier test-strip lens-aperture'),
+    total: darkroom.length,
+  },
+  {
+    id: 'post-office', since: '18.8', page: './post-office.html',
+    title: { en: 'Post office', zh: '邮局' },
+    blurb: { en: 'Twelve things from a post office counter, each a real control: a postage scale, a wax seal, a postmark, pigeonholes, a PO box lock, a stamp sheet, a franking meter, a pneumatic tube, parcel twine, a letter opener, a mail bag and a mail slot. Original work.', zh: '邮局柜台上的十二样东西，每一样都是能真正操作的控件：邮秤、火漆印、邮戳、分拣格、信箱密码锁、整版邮票、邮资机、气送管、捆包绳、拆信刀、邮袋和门上的信箱口。全部原创实现。' },
+    items: pick(postOffice, 'postage-scale wax-seal postmark pigeonholes po-box stamp-sheet franking-meter pneumatic-tube'),
+    total: postOffice.length,
+  },
+  {
+    id: 'field-kit', since: '18.6', page: './field-kit.html',
+    title: { en: 'Field kit', zh: '野外工具箱' },
+    blurb: { en: 'Twelve outdoor tools that work for real: a compass, a barometer, a rain gauge, an anemometer, a sundial, a campfire, a star finder, a trail map, a lantern, a kite, binoculars and a firefly jar. The sundial draws its hour lines for your latitude and the star finder works out which constellations are up. Original work.', zh: '十二样拿在手里用的户外工具，每一样都真能用：指南针、气压计、雨量筒、风速计、日晷、篝火、星图盘、步道地图、提灯、风筝、望远镜和萤火虫罐。日晷按纬度画时刻线，星图盘按恒星时算哪些星座在天上。全部原创实现。' },
+    items: pick(fieldKit, 'compass barometer rain-gauge anemometer sundial campfire star-finder lantern'),
+    total: fieldKit.length,
+  },
+  {
+    id: 'quiet-room', since: '17.34', page: './quiet-room.html',
+    title: { en: 'A quiet room', zh: '安静的房间' },
+    blurb: { en: 'Twelve calm things to leave on a page, each with its own physics: a candle, a lava lamp, a breathing guide, a heart monitor, a houseplant, a wind chime, a lighthouse, a cup of tea, a pendulum clock, an aquarium, the moon phase and a pinwheel. The tea cools by Newton\'s law and the lighthouse flashes its chart character. Original work.', zh: '十二样可以安静地放在页面上的东西，每一样都有自己的物理或算法：蜡烛、熔岩灯、呼吸引导、心率监护仪、盆栽、风铃、灯塔、一杯茶、摆钟、鱼缸、月相和风车。茶按牛顿冷却定律变凉，灯塔按海图上的灯质闪光。全部原创实现。' },
+    items: pick(quietRoom, 'candle lava-lamp breath-guide houseplant wind-chime lighthouse tea-cup moon-phase'),
+    total: quietRoom.length,
+  },
   {
     id: 'everyday-machines', since: '17.32', page: './everyday-machines.html',
     title: { en: 'Everyday machines', zh: '日常机器' },

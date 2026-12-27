@@ -241,7 +241,7 @@ describe('17.32 everyday machines', () => {
     expect(page.match(/<output class="log"/g)?.length).toBe(12);
     expect(read('showcase/index.html')).toContain('./everyday-machines.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'everyday-machines');
-    expect((COLLECTIONS as any[])[0]).toBe(tab);
+    expect((COLLECTIONS as any[])[5]).toBe(tab);
     expect(tab.page).toBe('./everyday-machines.html');
     expect(tab.since).toBe('17.32');
     expect(tab.items.length).toBe(8);
