@@ -157,25 +157,25 @@ describe('18.7 six scenes widgets', () => {
 
   it('sand player: play, seek, volume and the queue', () => {
     const p = mount<any>('<mo-sand-player duration="200" queue="One|3:00;Two|4:10"></mo-sand-player>');
-    expect(q(p, '.usa-sp-big').textContent).toBe('0:00');
-    expect(p.querySelectorAll('.usa-sp-queue li')).toHaveLength(2);
+    expect(q(p, '.usa-sdp-big').textContent).toBe('0:00');
+    expect(p.querySelectorAll('.usa-sdp-queue li')).toHaveLength(2);
     const plays = events(p, 'play');
-    click(q(p, '.usa-sp-play'));
+    click(q(p, '.usa-sdp-play'));
     expect(plays).toHaveLength(1);
     expect(p.playing).toBe(true);
-    expect(q(p, '.usa-sp-play').getAttribute('aria-label')).toBe('Pause');
+    expect(q(p, '.usa-sdp-play').getAttribute('aria-label')).toBe('Pause');
     const seeks = events(p, 'seek');
-    const scrub = q<HTMLInputElement>(p, '.usa-sp-scrub');
+    const scrub = q<HTMLInputElement>(p, '.usa-sdp-scrub');
     scrub.value = '90';
     scrub.dispatchEvent(new Event('input', { bubbles: true }));
     expect(seeks.at(-1)).toEqual({ time: 90 });
-    expect(q(p, '.usa-sp-big').textContent).toBe('1:30');
+    expect(q(p, '.usa-sdp-big').textContent).toBe('1:30');
     const vols = events(p, 'volume');
-    const vol = q<HTMLInputElement>(p, '.usa-sp-vol input');
+    const vol = q<HTMLInputElement>(p, '.usa-sdp-vol input');
     vol.value = '30';
     vol.dispatchEvent(new Event('input', { bubbles: true }));
     expect(vols.at(-1)).toEqual({ volume: 30 });
-    expect(q(p, '.usa-sp-vol span').textContent).toBe('Volume 30%');
+    expect(q(p, '.usa-sdp-vol span').textContent).toBe('Volume 30%');
   });
 
   it('frost card: the chart is a slider that reads each hour', () => {

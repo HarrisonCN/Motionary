@@ -49,25 +49,25 @@ export function defineCableConnect(tag = 'usa-cable-connect'): CustomElementCons
       super.changed(name);
     }
     mount(): void {
-      const root = make('div', 'usa-cc');
+      const root = make('div', 'usa-cbc');
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 300 140');
-      svg.setAttribute('class', 'usa-cc-svg');
+      svg.setAttribute('class', 'usa-cbc-svg');
       svg.setAttribute('aria-hidden', 'true');
       const cord = document.createElementNS(NS, 'path');
-      cord.setAttribute('class', 'usa-cc-cord');
+      cord.setAttribute('class', 'usa-cbc-cord');
       const glow = document.createElementNS(NS, 'path');
-      glow.setAttribute('class', 'usa-cc-glow');
+      glow.setAttribute('class', 'usa-cbc-glow');
       svg.append(glow, cord);
-      const base = make('span', 'usa-cc-base');
-      const socket = make('span', 'usa-cc-socket');
+      const base = make('span', 'usa-cbc-base');
+      const socket = make('span', 'usa-cbc-socket');
       socket.append(make('i', ''), make('i', ''));
-      const plug = make('button', 'usa-cc-plug') as HTMLButtonElement;
+      const plug = make('button', 'usa-cbc-plug') as HTMLButtonElement;
       plug.type = 'button';
-      plug.append(make('span', 'usa-cc-pins'));
-      const status = make('span', 'usa-cc-status');
+      plug.append(make('span', 'usa-cbc-pins'));
+      const status = make('span', 'usa-cbc-status');
       status.setAttribute('aria-live', 'polite');
-      const stage = make('div', 'usa-cc-stage');
+      const stage = make('div', 'usa-cbc-stage');
       stage.append(svg, base, socket, plug);
       root.append(stage, status);
       this.append(root);
