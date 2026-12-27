@@ -58,6 +58,7 @@
 .usa-lql[data-dragging] .usa-lql-drop {cursor:grabbing}
 .usa-lql-view {position:absolute; inset:0; border-radius:50%; overflow:hidden; background:var(--mk-paper)}
 .usa-lql-copy {position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none}
+.usa-lql-content, .usa-lql-copy {display:grid; align-content:center; min-height:var(--size, 150px)}
 .usa-lql-rim {position:absolute; inset:0; border-radius:50%; pointer-events:none; background:radial-gradient(circle at 32% 26%, rgb(255 255 255 / .55), transparent 22%), radial-gradient(circle at 50% 50%, transparent 58%, color-mix(in srgb, var(--usa-lens-tint, #9fc6ff) 30%, transparent) 86%, rgb(255 255 255 / .5) 99%); box-shadow:0 14px 30px -12px rgb(0 0 0 / .45), inset 0 0 0 1.5px var(--usa-lens-rim, rgb(255 255 255 / .7)), inset 0 -6px 14px rgb(0 0 0 / .15)}
 .usa-lql-defs {position:absolute; width:0; height:0; overflow:hidden}
 
