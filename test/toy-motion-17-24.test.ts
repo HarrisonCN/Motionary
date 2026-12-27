@@ -274,7 +274,7 @@ describe('17.24 toy motion parts', () => {
     const root = el.querySelector('.usa-peek') as HTMLElement;
     expect(root.dataset.edge).toBe('bottom');
     expect(root.style.getPropertyValue('--at')).toBe('0.2');
-    expect(el.querySelector('.usa-peek-card p')!.textContent).toBe('Card link');
+    expect(el.querySelector('.usa-pbd-card p')!.textContent).toBe('Card link');
     const slot = el.querySelector('.usa-peek-slot')!;
     expect(slot.getAttribute('aria-hidden')).toBe('true');
     const face = slot.querySelector('.usa-toy-blob') as HTMLElement;

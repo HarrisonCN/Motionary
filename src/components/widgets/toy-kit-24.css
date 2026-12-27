@@ -42,7 +42,7 @@
 
 /* peek-buddy: a card with a buddy behind one edge */
 .usa-peek {position:relative; display:block; isolation:isolate}
-.usa-peek-card {position:relative; z-index:1; display:block; border-radius:var(--mk-radius); background:var(--usa-peek-card, var(--mk-paper)); border:var(--mk-bw) var(--mk-bs) var(--mk-line); min-height:calc(var(--usa-buddy-size, 56px) * .9)}
+.usa-pbd-card {position:relative; z-index:1; display:block; border-radius:var(--mk-radius); background:var(--usa-peek-card, var(--mk-paper)); border:var(--mk-bw) var(--mk-bs) var(--mk-line); min-height:calc(var(--usa-buddy-size, 56px) * .9)}
 .usa-peek-slot {position:absolute; z-index:0; width:var(--usa-buddy-size, 56px); height:var(--usa-buddy-size, 56px); pointer-events:none}
 .usa-peek[data-edge="top"] .usa-peek-slot {bottom:calc(100% - var(--usa-buddy-size, 56px)); left:calc(var(--at, .5) * (100% - var(--usa-buddy-size, 56px)))}
 .usa-peek[data-edge="bottom"] .usa-peek-slot {top:calc(100% - var(--usa-buddy-size, 56px)); left:calc(var(--at, .5) * (100% - var(--usa-buddy-size, 56px)))}

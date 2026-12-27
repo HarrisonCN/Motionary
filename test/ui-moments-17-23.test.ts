@@ -331,8 +331,8 @@ describe('17.23 UI Moments parts', () => {
     expect(wave.getAttribute('aria-valuemax')).toBe('90');
     expect(wave.getAttribute('aria-valuenow')).toBe('30');
     expect(wave.getAttribute('aria-valuetext')).toBe('0:30 of 1:30');
-    expect(el.querySelector('.usa-scrub-time')!.textContent).toBe('0:30 / 1:30');
-    const bars = [...el.querySelectorAll('.usa-scrub-bar')];
+    expect(el.querySelector('.usa-scw-time')!.textContent).toBe('0:30 / 1:30');
+    const bars = [...el.querySelectorAll('.usa-scw-bar')];
     expect(bars).toHaveLength(12);
     expect(bars.filter((b) => b.hasAttribute('data-on'))).toHaveLength(4);
     key(wave, 'ArrowRight');
@@ -365,7 +365,7 @@ describe('17.23 UI Moments parts', () => {
     Object.defineProperty(media, 'currentTime', { configurable: true, get: () => at, set: (v: number) => (at = v) });
     const play = vi.spyOn(media, 'play').mockImplementation(() => Promise.resolve());
     const linked = mount<any>('<mo-scrub-wave for="clip" duration="20" peaks="0.2, 0.8, 0.5"></mo-scrub-wave>');
-    expect(linked.querySelectorAll('.usa-scrub-bar')).toHaveLength(3);
+    expect(linked.querySelectorAll('.usa-scw-bar')).toHaveLength(3);
     linked.play();
     expect(play).toHaveBeenCalledTimes(1);
     linked.value = 5;

@@ -57,7 +57,7 @@ export function definePeekBuddy(tag = 'usa-peek-buddy'): CustomElementConstructo
       slot.setAttribute('aria-hidden', 'true');
       const face = toyFace();
       slot.append(face.el);
-      const card = make('div', 'usa-peek-card');
+      const card = make('div', 'usa-pbd-card');
       card.append(...this._source.map((n) => n.cloneNode(true)));
       root.append(slot, card);
       this.append(root);

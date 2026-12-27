@@ -61,14 +61,14 @@ mo-scroll-zoom, mo-scroll-bg, mo-image-tunnel, mo-orbit-gallery, mo-clothesline,
 .usa-tunnel:not([data-pinned]) .usa-tunnel-item {position:static; width:auto; transform:none; opacity:1}
 
 /* orbit gallery */
-.usa-orbit {position:relative; height:var(--h, 420px); perspective:1100px; overflow:hidden; touch-action:pan-y; user-select:none; cursor:grab}
-.usa-orbit[data-drag] {cursor:grabbing}
-.usa-orbit-ring {position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transform:rotateX(var(--tilt, -8deg)) rotateY(var(--rot, 0deg))}
-.usa-orbit-item {position:absolute; left:calc(var(--w, 180px) / -2); top:calc(var(--w, 180px) * -.6); width:var(--w, 180px); margin:0; padding:0; border:0; background:none; transform:rotateY(var(--a)) translateZ(var(--r, 320px)); backface-visibility:hidden; transition:filter .3s ease}
-.usa-orbit-item > :is(img, video) {display:block; width:100%; aspect-ratio:5 / 6; object-fit:cover; border-radius:var(--kit-media-radius); box-shadow:0 24px 50px -26px rgb(0 0 0 / .6); filter:var(--kit-media-filter); pointer-events:none}
-.usa-orbit-item:not([data-front]) {filter:brightness(.82)}
-.usa-orbit-item[data-front] {filter:none}
-.usa-orbit-item:focus-visible {outline:3px solid var(--kit-accent); outline-offset:4px; border-radius:16px}
+.usa-org {position:relative; height:var(--h, 420px); perspective:1100px; overflow:hidden; touch-action:pan-y; user-select:none; cursor:grab}
+.usa-org[data-drag] {cursor:grabbing}
+.usa-org-ring {position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transform:rotateX(var(--tilt, -8deg)) rotateY(var(--rot, 0deg))}
+.usa-org-item {position:absolute; left:calc(var(--w, 180px) / -2); top:calc(var(--w, 180px) * -.6); width:var(--w, 180px); margin:0; padding:0; border:0; background:none; transform:rotateY(var(--a)) translateZ(var(--r, 320px)); backface-visibility:hidden; transition:filter .3s ease}
+.usa-org-item > :is(img, video) {display:block; width:100%; aspect-ratio:5 / 6; object-fit:cover; border-radius:var(--kit-media-radius); box-shadow:0 24px 50px -26px rgb(0 0 0 / .6); filter:var(--kit-media-filter); pointer-events:none}
+.usa-org-item:not([data-front]) {filter:brightness(.82)}
+.usa-org-item[data-front] {filter:none}
+.usa-org-item:focus-visible {outline:3px solid var(--kit-accent); outline-offset:4px; border-radius:16px}
 
 /* clothesline */
 .usa-line {position:relative; padding-top:calc(var(--sag, 24px) + 20px); overflow:hidden}

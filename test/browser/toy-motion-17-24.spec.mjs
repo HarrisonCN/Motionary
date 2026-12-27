@@ -19,7 +19,7 @@ test('17.24 toy motion parts work by keyboard and pointer and credit yuidot.net'
   await expect(logOf('talk')).toHaveText('第 2 句：今天也辛苦啦。');
 
   // peek buddy: out on hover and on focus inside the card, back when you leave
-  const card = buddies.locator('#peek .usa-peek-card');
+  const card = buddies.locator('#peek .usa-pbd-card');
   await card.scrollIntoViewIfNeeded();
   await card.hover();
   await expect(logOf('peek')).toHaveText('探出头了');

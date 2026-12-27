@@ -460,20 +460,20 @@ describe('17.21 inspired parts', () => {
     const el = post.querySelector('mo-contents-island') as any;
     const toggles = events(el, 'toggle');
     const sections = events(el, 'section');
-    const pill = el.querySelector('.usa-island-pill') as HTMLButtonElement;
+    const pill = el.querySelector('.usa-cisl-pill') as HTMLButtonElement;
     const nav = el.querySelector('nav') as HTMLElement;
     expect(pill.getAttribute('aria-expanded')).toBe('false');
     expect(pill.getAttribute('aria-controls')).toBe(nav.id);
     expect(nav.getAttribute('aria-label')).toBe('On this page');
     expect(nav.hidden).toBe(true);
-    const links = [...el.querySelectorAll('.usa-island-link')] as HTMLButtonElement[];
+    const links = [...el.querySelectorAll('.usa-cisl-link')] as HTMLButtonElement[];
     expect(links.map((l) => l.lastChild!.textContent)).toEqual(['Intro', 'Setup', 'Deploy']);
     expect(links[0].querySelector('span')!.textContent).toBe('01');
     // no layout in this DOM: everything fits, so it is all read
     expect(el.progress).toBe(1);
     expect(el.section).toBe(2);
-    expect(el.querySelector('.usa-island-pct')!.textContent).toBe('100%');
-    expect(el.querySelector('.usa-island-title')!.textContent).toBe('Deploy');
+    expect(el.querySelector('.usa-cisl-pct')!.textContent).toBe('100%');
+    expect(el.querySelector('.usa-cisl-title')!.textContent).toBe('Deploy');
     expect(links[2].getAttribute('aria-current')).toBe('location');
 
     // lay the content out: 2000px tall, 400px scrolled past, the second heading just under the top
@@ -486,7 +486,7 @@ describe('17.21 inspired parts', () => {
     await frames();
     expect(el.section).toBe(1);
     expect(el.progress).toBeCloseTo(400 / (2000 - window.innerHeight), 2);
-    expect(el.querySelector('.usa-island-title')!.textContent).toBe('Setup');
+    expect(el.querySelector('.usa-cisl-title')!.textContent).toBe('Setup');
     expect(links[1].getAttribute('aria-current')).toBe('location');
     expect(links[2].hasAttribute('aria-current')).toBe(false);
     expect(sections).toEqual([{ index: 1, title: 'Setup' }]);
@@ -513,19 +513,19 @@ describe('17.21 inspired parts', () => {
     // new content: refresh() reads the headings again
     post.insertAdjacentHTML('beforeend', '<h2>FAQ</h2>');
     el.refresh();
-    expect(el.querySelectorAll('.usa-island-link')).toHaveLength(4);
+    expect(el.querySelectorAll('.usa-cisl-link')).toHaveLength(4);
     // a remount keeps it open
     el.expanded = true;
     el.setAttribute('selector', 'h3');
     expect(el.expanded).toBe(true);
-    expect(el.querySelectorAll('.usa-island-link')).toHaveLength(0);
-    expect(el.querySelector('.usa-island-title')!.textContent).toBe('On this page');
+    expect(el.querySelectorAll('.usa-cisl-link')).toHaveLength(0);
+    expect(el.querySelector('.usa-cisl-title')!.textContent).toBe('On this page');
     // an invalid selector lists nothing instead of throwing, and leaves exactly one island
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(() => el.setAttribute('selector', 'x-invalid-%')).not.toThrow();
     expect(warn).toHaveBeenCalled();
-    expect(el.querySelectorAll('.usa-island')).toHaveLength(1);
-    expect(el.querySelectorAll('.usa-island-link')).toHaveLength(0);
+    expect(el.querySelectorAll('.usa-cisl')).toHaveLength(1);
+    expect(el.querySelectorAll('.usa-cisl-link')).toHaveLength(0);
   });
 
   it('stretch-dots draws one dot per slide, keeps the slides and moves to the one asked for', () => {

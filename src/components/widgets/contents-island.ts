@@ -87,13 +87,13 @@ export function defineContentsIsland(tag = 'usa-contents-island'): CustomElement
       const forSel = this.getAttribute('for');
       const content = (forSel && queryAttr<HTMLElement>(forSel)) || this.parentElement || document.body;
 
-      const root = make('div', 'usa-xk usa-island');
-      const box = make('div', 'usa-island-box');
-      const pill = make('button', 'usa-island-pill') as HTMLButtonElement;
+      const root = make('div', 'usa-xk usa-cisl');
+      const box = make('div', 'usa-cisl-box');
+      const pill = make('button', 'usa-cisl-pill') as HTMLButtonElement;
       pill.type = 'button';
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('class', 'usa-island-ring');
+      svg.setAttribute('class', 'usa-cisl-ring');
       svg.setAttribute('viewBox', '0 0 26 26');
       svg.setAttribute('aria-hidden', 'true');
       const C = 2 * Math.PI * 10;
@@ -108,11 +108,11 @@ export function defineContentsIsland(tag = 'usa-contents-island'): CustomElement
       }
       const bar = svg.lastChild as SVGCircleElement;
       const sr = make('span', 'usa-sr', `${label}: `);
-      const title = make('span', 'usa-island-title');
-      const pct = make('span', 'usa-island-pct', '0%');
+      const title = make('span', 'usa-cisl-title');
+      const pct = make('span', 'usa-cisl-pct', '0%');
       pill.append(svg, sr, title, pct);
-      const nav = make('nav', 'usa-island-nav');
-      nav.id = uid('usa-island-nav');
+      const nav = make('nav', 'usa-cisl-nav');
+      nav.id = uid('usa-cisl-nav');
       nav.setAttribute('aria-label', label);
       const list = make('ol');
       nav.append(list);
@@ -137,7 +137,7 @@ export function defineContentsIsland(tag = 'usa-contents-island'): CustomElement
         list.replaceChildren();
         links = heads.map((h, i) => {
           const li = make('li');
-          const b = make('button', 'usa-island-link') as HTMLButtonElement;
+          const b = make('button', 'usa-cisl-link') as HTMLButtonElement;
           b.type = 'button';
           b.dataset.index = String(i);
           b.append(make('span', '', String(i + 1).padStart(2, '0')), document.createTextNode((h.textContent || '').trim().replace(/\s+/g, ' ') || `Section ${i + 1}`));
@@ -248,7 +248,7 @@ export function defineContentsIsland(tag = 'usa-contents-island'): CustomElement
 
       this.listen(pill, 'click', () => toggle(!this._open, true));
       this.listen(list, 'click', (e: MouseEvent) => {
-        const b = (e.target as Element).closest?.('.usa-island-link') as HTMLElement | null;
+        const b = (e.target as Element).closest?.('.usa-cisl-link') as HTMLElement | null;
         const h = b && heads[Number(b.dataset.index)];
         if (!h) return;
         const behavior: ScrollBehavior = this.reduced ? 'auto' : 'smooth';

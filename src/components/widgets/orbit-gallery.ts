@@ -43,7 +43,7 @@ export function defineOrbitGallery(tag = 'usa-orbit-gallery'): CustomElementCons
       const n = kids.length;
       if (!n) return;
       const w = Math.max(60, this.num('item-width', 180));
-      const root = make('div', 'usa-kit usa-orbit');
+      const root = make('div', 'usa-kit usa-org');
       root.setAttribute('role', 'region');
       root.setAttribute('aria-roledescription', 'carousel');
       root.setAttribute('aria-label', this.str('label', 'Gallery'));
@@ -51,10 +51,10 @@ export function defineOrbitGallery(tag = 'usa-orbit-gallery'): CustomElementCons
       root.style.setProperty('--w', `${w}px`);
       root.style.setProperty('--r', `${Math.max(w, ringRadius(n, w))}px`);
       root.style.setProperty('--tilt', `${this.num('tilt', -8)}deg`);
-      const ring = make('div', 'usa-orbit-ring');
+      const ring = make('div', 'usa-org-ring');
       const step = 360 / n;
       const items = kids.map((k, i) => {
-        const b = make('button', 'usa-orbit-item');
+        const b = make('button', 'usa-org-item');
         b.type = 'button';
         b.style.setProperty('--a', `${i * step}deg`);
         b.setAttribute('aria-label', k.getAttribute('alt') || k.getAttribute('aria-label') || (k.textContent || '').trim() || `${i + 1} / ${n}`);

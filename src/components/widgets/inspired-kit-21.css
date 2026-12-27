@@ -73,24 +73,24 @@
 :is(usa-contents-island, mo-contents-island)[placement="bottom"] {top:auto; bottom:var(--usa-island-offset, 12px); align-items:flex-end}
 :is(usa-contents-island, mo-contents-island)[fixed] {position:fixed; left:0; right:0; top:var(--usa-island-offset, 12px); z-index:2147482000}
 :is(usa-contents-island, mo-contents-island)[fixed][placement="bottom"] {top:auto; bottom:var(--usa-island-offset, 12px)}
-.usa-island {pointer-events:auto; height:max-content}
-.usa-island-box {position:relative; overflow:hidden; width:max-content; max-width:min(92vw, 380px); border-radius:24px; background:var(--usa-island-ground, color-mix(in srgb, var(--xk-ink) 94%, #000)); color:var(--usa-island-light, #fff); box-shadow:var(--xk-shadow); will-change:width, height}
-.usa-island-pill {display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:6px 14px 6px 8px; white-space:nowrap; text-align:start}
-.usa-island-ring {flex:none; width:26px; height:26px; transform:rotate(-90deg)}
-.usa-island-ring circle {fill:none; stroke-width:3}
-.usa-island-ring .track {stroke:color-mix(in srgb, currentColor 18%, transparent)}
-.usa-island-ring .bar {stroke:var(--usa-island-accent, #7dd3fc); stroke-linecap:round}
-.usa-island-title {min-width:0; overflow:hidden; text-overflow:ellipsis; font-weight:600; font-size:.9rem; max-width:220px}
-.usa-island-pct {margin-inline-start:auto; padding-inline-start:8px; font:600 .78rem/1 ui-monospace, Menlo, monospace; font-variant-numeric:tabular-nums; color:color-mix(in srgb, currentColor 65%, transparent)}
-.usa-island[data-open] .usa-island-box {min-width:min(300px, 92vw)}
-.usa-island-nav {padding:2px 8px 10px; max-height:min(60vh, 340px); overflow:auto; overscroll-behavior:contain}
-.usa-island-nav[hidden] {display:none}
-.usa-island-nav ol {list-style:none; margin:0; padding:0; display:grid; gap:2px}
-.usa-island-link {display:flex; gap:10px; align-items:baseline; width:100%; padding:8px 10px; border-radius:12px; text-align:start; font-size:.9rem; color:color-mix(in srgb, currentColor 72%, transparent)}
-.usa-island-link:hover {background:color-mix(in srgb, currentColor 9%, transparent)}
-.usa-island-link[aria-current] {color:currentColor; background:color-mix(in srgb, currentColor 12%, transparent)}
-.usa-island-link span {font:600 .72rem/1 ui-monospace, Menlo, monospace; opacity:.6; min-width:1.6em}
-.usa-island :focus-visible {outline-color:var(--usa-island-accent, #7dd3fc)}
+.usa-cisl {pointer-events:auto; height:max-content}
+.usa-cisl-box {position:relative; overflow:hidden; width:max-content; max-width:min(92vw, 380px); border-radius:24px; background:var(--usa-island-ground, color-mix(in srgb, var(--xk-ink) 94%, #000)); color:var(--usa-island-light, #fff); box-shadow:var(--xk-shadow); will-change:width, height}
+.usa-cisl-pill {display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:6px 14px 6px 8px; white-space:nowrap; text-align:start}
+.usa-cisl-ring {flex:none; width:26px; height:26px; transform:rotate(-90deg)}
+.usa-cisl-ring circle {fill:none; stroke-width:3}
+.usa-cisl-ring .track {stroke:color-mix(in srgb, currentColor 18%, transparent)}
+.usa-cisl-ring .bar {stroke:var(--usa-island-accent, #7dd3fc); stroke-linecap:round}
+.usa-cisl-title {min-width:0; overflow:hidden; text-overflow:ellipsis; font-weight:600; font-size:.9rem; max-width:220px}
+.usa-cisl-pct {margin-inline-start:auto; padding-inline-start:8px; font:600 .78rem/1 ui-monospace, Menlo, monospace; font-variant-numeric:tabular-nums; color:color-mix(in srgb, currentColor 65%, transparent)}
+.usa-cisl[data-open] .usa-cisl-box {min-width:min(300px, 92vw)}
+.usa-cisl-nav {padding:2px 8px 10px; max-height:min(60vh, 340px); overflow:auto; overscroll-behavior:contain}
+.usa-cisl-nav[hidden] {display:none}
+.usa-cisl-nav ol {list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.usa-cisl-link {display:flex; gap:10px; align-items:baseline; width:100%; padding:8px 10px; border-radius:12px; text-align:start; font-size:.9rem; color:color-mix(in srgb, currentColor 72%, transparent)}
+.usa-cisl-link:hover {background:color-mix(in srgb, currentColor 9%, transparent)}
+.usa-cisl-link[aria-current] {color:currentColor; background:color-mix(in srgb, currentColor 12%, transparent)}
+.usa-cisl-link span {font:600 .72rem/1 ui-monospace, Menlo, monospace; opacity:.6; min-width:1.6em}
+.usa-cisl :focus-visible {outline-color:var(--usa-island-accent, #7dd3fc)}
 
 /* stretch-dots */
 .usa-sdots {display:grid; gap:14px; min-width:0}
