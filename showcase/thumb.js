@@ -106,7 +106,9 @@ async function loadLibrary(item) {
     await loadRuntime(CDN, item);
     mods = await load(CDN);
   }
-  const lib = Object.assign({}, ...mods);
+  // the public API (components.js, mods[0]) wins: a few widget and pack helpers share a name with it — flip,
+  // deviceTilt, pageTransition, rubberBand… — and a card's wiring always means the documented one
+  const lib = Object.assign({}, ...mods.slice(1), mods[0]);
   lib.defineWidgets?.();
   lib.defineSnapCarousel?.();
   lib.defineGlModel?.();

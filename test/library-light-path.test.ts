@@ -83,4 +83,16 @@ describe('library live cards: the light path', () => {
     expect(thumb).toMatch(/async function loadOwnRuntime\(item\) \{\s*const ids = item\.requires\.filter\(\(rid\) => rid !== 'core' && PREREQS\[rid\]\?\.kind === 'runtime'\);/);
     expect(thumb).toMatch(/if \(plugins\.some\(\(plugin\) => !plugin\)\) throw/);
   });
+
+  it('the public API wins over widget and pack helpers that share its name (flip, deviceTilt, pageTransition…)', () => {
+    const thumb = read('showcase/thumb.js');
+    expect(thumb).toContain('const lib = Object.assign({}, ...mods.slice(1), mods[0]);');
+    const gallery = read('showcase/gallery.js');
+    expect(gallery.match(/\.\.\.core \};/g)?.length).toBe(2);
+    expect(gallery).not.toMatch(/lib = \{ \.\.\.\(await import\((?:LOCAL|CDN) \+ 'components\.js'\)\)/);
+    // the cards whose wiring reads one of those names get the documented one on the light path too
+    expect((WIRE_HELPERS as any)['page-transition'].pageTransition).toBe('components/page.js');
+    expect((WIRE_HELPERS as any)['device-tilt'].deviceTilt).toBe('components/depth.js');
+  });
 });
+
