@@ -38,34 +38,34 @@
 @keyframes usa-gf-shake {20% {translate:-5px 0} 40% {translate:4px 0} 60% {translate:-3px 0} 80% {translate:2px 0}}
 
 /* ---------------------------------------------------------------- sand player */
-.usa-sp {container-type:inline-size; display:grid; place-items:center; min-height:300px; padding:28px; overflow:hidden; border-radius:22px; background:#c9c0b2; color:#f5f3ef}
-.usa-sp-sand {position:absolute; inset:0; width:100%; height:100%}
-.usa-sp-glass {position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); width:min(100%, 470px); border-radius:20px; overflow:hidden;
+.usa-sdp {container-type:inline-size; display:grid; place-items:center; min-height:300px; padding:28px; overflow:hidden; border-radius:22px; background:#c9c0b2; color:#f5f3ef}
+.usa-sdp-sand {position:absolute; inset:0; width:100%; height:100%}
+.usa-sdp-glass {position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); width:min(100%, 470px); border-radius:20px; overflow:hidden;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 24px 48px -20px rgba(30,22,12,.6)}
-.usa-sp-left {display:grid; gap:8px; align-content:start; padding:18px 16px; background:rgba(14,13,12,.86)}
-.usa-sp-right {display:grid; gap:4px; align-content:start; padding:18px 16px; background:rgba(255,252,246,.16); backdrop-filter:blur(12px) saturate(1.2); -webkit-backdrop-filter:blur(12px) saturate(1.2); text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.usa-sp-big {font-size:34px; font-weight:300; letter-spacing:-.02em; color:#f2b25a; font-variant-numeric:tabular-nums}
-.usa-sp-scrub, .usa-sp-vol input {-webkit-appearance:none; appearance:none; width:100%; height:3px; margin:4px 0; border-radius:3px; background:linear-gradient(90deg, #f5f3ef calc(var(--k, 0) * 100%), rgba(255,255,255,.22) 0); cursor:pointer}
-.usa-sp-scrub::-webkit-slider-thumb, .usa-sp-vol input::-webkit-slider-thumb {-webkit-appearance:none; width:11px; height:11px; border-radius:50%; background:#fff}
-.usa-sp-scrub::-moz-range-thumb, .usa-sp-vol input::-moz-range-thumb {width:11px; height:11px; border:0; border-radius:50%; background:#fff}
-.usa-sp-times {display:flex; justify-content:space-between; font-size:10px; opacity:.6; font-variant-numeric:tabular-nums}
-.usa-sp-ctl {display:flex; align-items:center; justify-content:center; gap:16px; margin:4px 0}
-.usa-sp-skip svg {width:16px; height:16px; fill:currentColor}
-.usa-sp-prev svg {rotate:180deg}
-.usa-sp-play {width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:#f5f3ef; color:#141210; transition:transform .3s var(--sc-spring)}
-.usa-sp-play svg {width:16px; height:16px; fill:currentColor}
-.usa-sp-play:active {transform:scale(.9)}
-.usa-sp-vol {display:grid; gap:2px; font-size:10px; opacity:.85}
-.usa-sp-k {font-size:9px; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-top:6px}
-.usa-sp-title {font-size:20px; font-weight:650; letter-spacing:-.01em}
-.usa-sp-artist {font-size:12px; opacity:.8}
-.usa-sp-queue {list-style:none; margin:2px 0 0; padding:0; display:grid; gap:6px; font-size:12px}
-.usa-sp-queue li {display:grid; grid-template-columns:18px 1fr auto; align-items:center; gap:8px}
-.usa-sp-queue i {width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg, #7f8f6a, #3e4a36)}
-.usa-sp-queue li:nth-child(2) i {background:linear-gradient(135deg, #9a8f7e, #4f463b)}
-.usa-sp-queue li:nth-child(3) i {background:linear-gradient(135deg, #6c7a86, #2f3942)}
-.usa-sp-queue time {opacity:.7; font-variant-numeric:tabular-nums}
-@container (max-width:440px) {.usa-sp-glass {grid-template-columns:1fr} .usa-sp-queue, .usa-sp-queue + *, .usa-sp-right .usa-sp-k:nth-last-child(2) {display:none}}
+.usa-sdp-left {display:grid; gap:8px; align-content:start; padding:18px 16px; background:rgba(14,13,12,.86)}
+.usa-sdp-right {display:grid; gap:4px; align-content:start; padding:18px 16px; background:rgba(255,252,246,.16); backdrop-filter:blur(12px) saturate(1.2); -webkit-backdrop-filter:blur(12px) saturate(1.2); text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.usa-sdp-big {font-size:34px; font-weight:300; letter-spacing:-.02em; color:#f2b25a; font-variant-numeric:tabular-nums}
+.usa-sdp-scrub, .usa-sdp-vol input {-webkit-appearance:none; appearance:none; width:100%; height:3px; margin:4px 0; border-radius:3px; background:linear-gradient(90deg, #f5f3ef calc(var(--k, 0) * 100%), rgba(255,255,255,.22) 0); cursor:pointer}
+.usa-sdp-scrub::-webkit-slider-thumb, .usa-sdp-vol input::-webkit-slider-thumb {-webkit-appearance:none; width:11px; height:11px; border-radius:50%; background:#fff}
+.usa-sdp-scrub::-moz-range-thumb, .usa-sdp-vol input::-moz-range-thumb {width:11px; height:11px; border:0; border-radius:50%; background:#fff}
+.usa-sdp-times {display:flex; justify-content:space-between; font-size:10px; opacity:.6; font-variant-numeric:tabular-nums}
+.usa-sdp-ctl {display:flex; align-items:center; justify-content:center; gap:16px; margin:4px 0}
+.usa-sdp-skip svg {width:16px; height:16px; fill:currentColor}
+.usa-sdp-prev svg {rotate:180deg}
+.usa-sdp-play {width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:#f5f3ef; color:#141210; transition:transform .3s var(--sc-spring)}
+.usa-sdp-play svg {width:16px; height:16px; fill:currentColor}
+.usa-sdp-play:active {transform:scale(.9)}
+.usa-sdp-vol {display:grid; gap:2px; font-size:10px; opacity:.85}
+.usa-sdp-k {font-size:9px; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-top:6px}
+.usa-sdp-title {font-size:20px; font-weight:650; letter-spacing:-.01em}
+.usa-sdp-artist {font-size:12px; opacity:.8}
+.usa-sdp-queue {list-style:none; margin:2px 0 0; padding:0; display:grid; gap:6px; font-size:12px}
+.usa-sdp-queue li {display:grid; grid-template-columns:18px 1fr auto; align-items:center; gap:8px}
+.usa-sdp-queue i {width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg, #7f8f6a, #3e4a36)}
+.usa-sdp-queue li:nth-child(2) i {background:linear-gradient(135deg, #9a8f7e, #4f463b)}
+.usa-sdp-queue li:nth-child(3) i {background:linear-gradient(135deg, #6c7a86, #2f3942)}
+.usa-sdp-queue time {opacity:.7; font-variant-numeric:tabular-nums}
+@container (max-width:440px) {.usa-sdp-glass {grid-template-columns:1fr} .usa-sdp-queue, .usa-sdp-queue + *, .usa-sdp-right .usa-sdp-k:nth-last-child(2) {display:none}}
 
 /* ---------------------------------------------------------------- frost card */
 .usa-fc {display:grid; place-items:center; padding:28px 18px; border-radius:22px; color:#eef3f8}

@@ -58,19 +58,19 @@ export function defineRefractBar(tag = 'usa-refract-bar'): CustomElementConstruc
     }
     mount(): void {
       const tabs = parseTabs(this.getAttribute('tabs'));
-      const root = make('div', 'usa-rb');
-      const bar = make('div', 'usa-rb-bar');
+      const root = make('div', 'usa-rfb');
+      const bar = make('div', 'usa-rfb-bar');
       bar.setAttribute('role', 'tablist');
-      const drop = make('span', 'usa-rb-drop');
+      const drop = make('span', 'usa-rfb-drop');
       drop.setAttribute('aria-hidden', 'true');
       bar.append(drop);
       const btns = tabs.map((t, i) => {
-        const b = make('button', 'usa-rb-tab') as HTMLButtonElement;
+        const b = make('button', 'usa-rfb-tab') as HTMLButtonElement;
         b.type = 'button';
         b.setAttribute('role', 'tab');
         b.setAttribute('aria-label', t.label);
         b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg>`;
-        b.append(make('span', 'usa-rb-label', t.label));
+        b.append(make('span', 'usa-rfb-label', t.label));
         this.listen(b, 'click', () => pick(i, true));
         bar.append(b);
         return b;

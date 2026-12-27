@@ -47,10 +47,10 @@ export function defineBreadcrumbs(tag = 'usa-breadcrumbs'): CustomElementConstru
         mount(): void {
           this.setAttribute('role', 'navigation');
           this.setAttribute('aria-label', this.str('label', 'Breadcrumb'));
-          let ol = this.querySelector<HTMLOListElement>(':scope > ol.usa-bc-list');
+          let ol = this.querySelector<HTMLOListElement>(':scope > ol.usa-bcr-list');
           if (!ol) {
             ol = document.createElement('ol');
-            ol.className = 'usa-bc-list';
+            ol.className = 'usa-bcr-list';
             ol.setAttribute('data-usa-part', '');
             for (const node of Array.from(this.childNodes)) {
               if (node.nodeType === 1) {

@@ -1,10 +1,12 @@
-import { f as defineElement, o as onFrame } from './base-CyfWSCZg.js';
-import { d as defineMoName } from './mo-name-BW3k-KHu.js';
-import { m as make } from './moments-D6R8lJM9.js';
-import { t as tick } from './micro-kit-16-DUFWn9ek.js';
-import { m as machineTone } from './machine-audio-32-Dd91DaWf.js';
+'use strict';
 
-var css = ".usa-cc{--cc-on:#36d48a;display:inline-flex;flex-direction:column;align-items:center;gap:10px;font:500 14px/1.2 system-ui,sans-serif}.usa-cc-stage{position:relative;width:min(100%,320px);aspect-ratio:300 / 140}.usa-cc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.usa-cc-cord{fill:none;stroke:var(--cc-cord,#2b2b30);stroke-width:7;stroke-linecap:round}.usa-cc-glow{fill:none;stroke:var(--cc-on);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 14;opacity:0;transition:opacity .3s;animation:usa-cc-flow 1.2s linear infinite}.usa-cc[data-on] .usa-cc-glow{opacity:.9}.usa-cc-base{position:absolute;left:0;top:50%;width:9%;height:30%;translate:0 -50%;border-radius:6px;background:linear-gradient(180deg,#3a3a40,#222226)}.usa-cc-socket{position:absolute;left:87.3%;top:42.8%;width:13%;height:32%;translate:0 -50%;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;background:linear-gradient(180deg,#f6f6f8,#dcdce2);box-shadow:inset 0 0 0 2px rgba(0,0,0,.06),0 6px 14px -8px rgba(0,0,0,.4);transition:box-shadow .3s}.usa-cc-socket i{width:4px;height:12px;border-radius:2px;background:#222}.usa-cc[data-near] .usa-cc-socket,.usa-cc[data-on] .usa-cc-socket{box-shadow:inset 0 0 0 2px var(--cc-on),0 0 22px -2px var(--cc-on)}.usa-cc-plug{all:unset;position:absolute;width:34px;height:26px;translate:-100% -50%;cursor:grab;touch-action:none;border-radius:8px 4px 4px 8px;background:linear-gradient(180deg,#43434a,#26262b);box-shadow:0 6px 12px -6px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}.usa-cc-plug:active{cursor:grabbing}.usa-cc-plug:focus-visible{outline:2px solid var(--cc-on);outline-offset:3px}.usa-cc-pins{position:absolute;right:-9px;top:50%;width:9px;height:14px;translate:0 -50%;background:linear-gradient(#c9c9d0,#c9c9d0) top / 100% 4px no-repeat,linear-gradient(#c9c9d0,#c9c9d0) bottom / 100% 4px no-repeat}.usa-cc-status{opacity:.7;transition:color .3s,opacity .3s}.usa-cc[data-on] .usa-cc-status{color:var(--cc-on);opacity:1}@keyframes usa-cc-flow{to{stroke-dashoffset:-20}}@media (prefers-reduced-motion:reduce){.usa-cc-glow{animation:none}}";
+var base = require('./base-Gf7P220y.cjs');
+var moName = require('./mo-name-CzrokCbG.cjs');
+var moments = require('./moments-pX3vrL6a.cjs');
+var microKit16 = require('./micro-kit-16-mpI5HSiw.cjs');
+var machineAudio32 = require('./machine-audio-32-B7YjNI9N.cjs');
+
+var css = ".usa-cbc{--cc-on:#36d48a;display:inline-flex;flex-direction:column;align-items:center;gap:10px;font:500 14px/1.2 system-ui,sans-serif}.usa-cbc-stage{position:relative;width:min(100%,320px);aspect-ratio:300 / 140}.usa-cbc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.usa-cbc-cord{fill:none;stroke:var(--cc-cord,#2b2b30);stroke-width:7;stroke-linecap:round}.usa-cbc-glow{fill:none;stroke:var(--cc-on);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 14;opacity:0;transition:opacity .3s;animation:usa-cbc-flow 1.2s linear infinite}.usa-cbc[data-on] .usa-cbc-glow{opacity:.9}.usa-cbc-base{position:absolute;left:0;top:50%;width:9%;height:30%;translate:0 -50%;border-radius:6px;background:linear-gradient(180deg,#3a3a40,#222226)}.usa-cbc-socket{position:absolute;left:87.3%;top:42.8%;width:13%;height:32%;translate:0 -50%;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;background:linear-gradient(180deg,#f6f6f8,#dcdce2);box-shadow:inset 0 0 0 2px rgba(0,0,0,.06),0 6px 14px -8px rgba(0,0,0,.4);transition:box-shadow .3s}.usa-cbc-socket i{width:4px;height:12px;border-radius:2px;background:#222}.usa-cbc[data-near] .usa-cbc-socket,.usa-cbc[data-on] .usa-cbc-socket{box-shadow:inset 0 0 0 2px var(--cc-on),0 0 22px -2px var(--cc-on)}.usa-cbc-plug{all:unset;position:absolute;width:34px;height:26px;translate:-100% -50%;cursor:grab;touch-action:none;border-radius:8px 4px 4px 8px;background:linear-gradient(180deg,#43434a,#26262b);box-shadow:0 6px 12px -6px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}.usa-cbc-plug:active{cursor:grabbing}.usa-cbc-plug:focus-visible{outline:2px solid var(--cc-on);outline-offset:3px}.usa-cbc-pins{position:absolute;right:-9px;top:50%;width:9px;height:14px;translate:0 -50%;background:linear-gradient(#c9c9d0,#c9c9d0) top / 100% 4px no-repeat,linear-gradient(#c9c9d0,#c9c9d0) bottom / 100% 4px no-repeat}.usa-cbc-status{opacity:.7;transition:color .3s,opacity .3s}.usa-cbc[data-on] .usa-cbc-status{color:var(--cc-on);opacity:1}@keyframes usa-cbc-flow{to{stroke-dashoffset:-20}}@media (prefers-reduced-motion:reduce){.usa-cbc-glow{animation:none}}";
 
 const NS = 'http://www.w3.org/2000/svg';
 const HOME = { x: 92, y: 96 };
@@ -18,7 +20,7 @@ function cablePath(a, p, slack = 1) {
     return `M${a.x} ${a.y} C${a.x + (mx - a.x) * 0.6} ${my} ${p.x - (p.x - mx) * 0.6 - 18} ${my} ${p.x - 14} ${p.y}`;
 }
 function defineCableConnect(tag = 'usa-cable-connect') {
-    const ctor = defineElement(tag, (Base) => class CableConnect extends Base {
+    const ctor = base.defineElement(tag, (Base) => class CableConnect extends Base {
         constructor() {
             super(...arguments);
             this._go = null;
@@ -38,26 +40,26 @@ function defineCableConnect(tag = 'usa-cable-connect') {
             super.changed(name);
         }
         mount() {
-            const root = make('div', 'usa-cc');
+            const root = moments.make('div', 'usa-cbc');
             const svg = document.createElementNS(NS, 'svg');
             svg.setAttribute('viewBox', '0 0 300 140');
-            svg.setAttribute('class', 'usa-cc-svg');
+            svg.setAttribute('class', 'usa-cbc-svg');
             svg.setAttribute('aria-hidden', 'true');
             const cord = document.createElementNS(NS, 'path');
-            cord.setAttribute('class', 'usa-cc-cord');
+            cord.setAttribute('class', 'usa-cbc-cord');
             const glow = document.createElementNS(NS, 'path');
-            glow.setAttribute('class', 'usa-cc-glow');
+            glow.setAttribute('class', 'usa-cbc-glow');
             svg.append(glow, cord);
-            const base = make('span', 'usa-cc-base');
-            const socket = make('span', 'usa-cc-socket');
-            socket.append(make('i', ''), make('i', ''));
-            const plug = make('button', 'usa-cc-plug');
+            const base$1 = moments.make('span', 'usa-cbc-base');
+            const socket = moments.make('span', 'usa-cbc-socket');
+            socket.append(moments.make('i', ''), moments.make('i', ''));
+            const plug = moments.make('button', 'usa-cbc-plug');
             plug.type = 'button';
-            plug.append(make('span', 'usa-cc-pins'));
-            const status = make('span', 'usa-cc-status');
+            plug.append(moments.make('span', 'usa-cbc-pins'));
+            const status = moments.make('span', 'usa-cbc-status');
             status.setAttribute('aria-live', 'polite');
-            const stage = make('div', 'usa-cc-stage');
-            stage.append(svg, base, socket, plug);
+            const stage = moments.make('div', 'usa-cbc-stage');
+            stage.append(svg, base$1, socket, plug);
             root.append(stage, status);
             this.append(root);
             const on = this.str('label', 'Connected');
@@ -88,7 +90,7 @@ function defineCableConnect(tag = 'usa-cable-connect') {
                     pos = { ...target };
                     return draw();
                 }
-                stop = onFrame((_t, dt) => {
+                stop = base.onFrame((_t, dt) => {
                     const s = Math.min(0.05, (dt || 16) / 1000);
                     vel.x += ((target.x - pos.x) * 180 - vel.x * 14) * s;
                     vel.y += ((target.y - pos.y) * 180 - vel.y * 14) * s;
@@ -114,9 +116,9 @@ function defineCableConnect(tag = 'usa-cable-connect') {
                 if (user) {
                     if (v !== this.connected)
                         this.connected = v;
-                    tick(this, v ? [8, 30, 14] : 10);
+                    microKit16.tick(this, v ? [8, 30, 14] : 10);
                     if (this.flag('sound'))
-                        machineTone(v ? 1320 : 520, 0.12, 'square', 0.05);
+                        machineAudio32.machineTone(v ? 1320 : 520, 0.12, 'square', 0.05);
                     this.emit('change', { connected: v });
                 }
             };
@@ -177,9 +179,10 @@ function defineCableConnect(tag = 'usa-cable-connect') {
             });
         }
     }, { id: 'cable-connect-18', text: css });
-    defineMoName(tag, ctor);
+    moName.defineMoName(tag, ctor);
     return ctor;
 }
 
-export { cablePath as c, defineCableConnect as d };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/cable-connect-BIp7mFAw.js.map
+exports.cablePath = cablePath;
+exports.defineCableConnect = defineCableConnect;
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/cable-connect-ycXmP151.cjs.map

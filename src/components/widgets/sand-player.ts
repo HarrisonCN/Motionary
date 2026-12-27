@@ -56,37 +56,37 @@ export function defineSandPlayer(tag = 'usa-sand-player'): CustomElementConstruc
       let vol = Math.round(sclamp(this.num('volume', 60), 0, 100));
       const track = this.str('track', 'Slow Rake');
       const queue = parseQueue(this.str('queue', 'Pebble Hours|3:42;Low Tide Bell|4:10;Moss Room|2:55'));
-      const root = make('div', 'usa-scene usa-sp');
+      const root = make('div', 'usa-scene usa-sdp');
       const garden = document.createElement('canvas');
-      garden.className = 'usa-sp-sand';
+      garden.className = 'usa-sdp-sand';
       garden.setAttribute('aria-hidden', 'true');
-      const glass = make('div', 'usa-sp-glass');
+      const glass = make('div', 'usa-sdp-glass');
       glass.setAttribute('role', 'group');
       glass.setAttribute('aria-label', `Player: ${track}`);
       // left pane: time, scrubber, controls, volume
-      const left = make('div', 'usa-sp-left');
-      const big = make('span', 'usa-sp-big');
-      const scrub = make('input', 'usa-sp-scrub') as HTMLInputElement;
+      const left = make('div', 'usa-sdp-left');
+      const big = make('span', 'usa-sdp-big');
+      const scrub = make('input', 'usa-sdp-scrub') as HTMLInputElement;
       scrub.type = 'range';
       scrub.min = '0';
       scrub.max = String(Math.round(dur));
       scrub.step = '1';
       scrub.setAttribute('aria-label', 'Position');
-      const times = make('div', 'usa-sp-times');
+      const times = make('div', 'usa-sdp-times');
       const now = make('span', '');
       const rest = make('span', '');
       times.append(now, rest);
-      const ctl = make('div', 'usa-sp-ctl');
-      const prev = make('button', 'usa-sp-skip usa-sp-prev') as HTMLButtonElement;
-      const play = make('button', 'usa-sp-play') as HTMLButtonElement;
-      const next = make('button', 'usa-sp-skip') as HTMLButtonElement;
+      const ctl = make('div', 'usa-sdp-ctl');
+      const prev = make('button', 'usa-sdp-skip usa-sdp-prev') as HTMLButtonElement;
+      const play = make('button', 'usa-sdp-play') as HTMLButtonElement;
+      const next = make('button', 'usa-sdp-skip') as HTMLButtonElement;
       for (const b of [prev, play, next]) b.type = 'button';
       prev.innerHTML = SKIP;
       next.innerHTML = SKIP;
       prev.setAttribute('aria-label', 'Previous');
       next.setAttribute('aria-label', 'Next');
       ctl.append(prev, play, next);
-      const volRow = make('label', 'usa-sp-vol');
+      const volRow = make('label', 'usa-sdp-vol');
       const volText = make('span', '');
       const volIn = make('input', '') as HTMLInputElement;
       volIn.type = 'range';
@@ -96,17 +96,17 @@ export function defineSandPlayer(tag = 'usa-sand-player'): CustomElementConstruc
       volRow.append(volText, volIn);
       left.append(big, scrub, times, ctl, volRow);
       // right pane: title and the queue
-      const right = make('div', 'usa-sp-right');
-      right.append(make('small', 'usa-sp-k', 'Now playing'), make('b', 'usa-sp-title', track), make('span', 'usa-sp-artist', this.str('artist', 'Stillwater')));
+      const right = make('div', 'usa-sdp-right');
+      right.append(make('small', 'usa-sdp-k', 'Now playing'), make('b', 'usa-sdp-title', track), make('span', 'usa-sdp-artist', this.str('artist', 'Stillwater')));
       if (queue.length) {
-        const list = make('ol', 'usa-sp-queue');
+        const list = make('ol', 'usa-sdp-queue');
         list.setAttribute('aria-label', 'Up next');
         for (const q of queue) {
           const li = make('li', '');
           li.append(make('i', ''), make('span', '', q.title), make('time', '', q.length ? clock(q.length) : ''));
           list.append(li);
         }
-        right.append(make('small', 'usa-sp-k', 'Up next'), list);
+        right.append(make('small', 'usa-sdp-k', 'Up next'), list);
       }
       glass.append(left, right);
       root.append(garden, glass);
