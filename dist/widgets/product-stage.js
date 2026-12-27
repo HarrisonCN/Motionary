@@ -6,7 +6,7 @@ import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
 import { r as runtimeModule } from '../chunks/runtime-link-LfQ9_biF.js';
 import { x as materialOf, M as MATERIALS, y as mixMaterial, n as fillText } from '../chunks/spatial-kit-27-Ba-RTD37.js';
-import { c as css } from '../chunks/spatial-kit-27-DMc3DMgp.js';
+import { c as css } from '../chunks/spatial-kit-27-B4sbTdkr.js';
 import { h as hasModule } from '../chunks/registry-DyTUG00-.js';
 
 const MODELS = ['vessel', 'puck', 'knob'];

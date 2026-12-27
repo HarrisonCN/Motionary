@@ -4,7 +4,7 @@ import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as createSpring } from '../chunks/spring-CwUQoz86.js';
 import { P as safeMediaUrl, a as ARM_REST, Q as scratchRate, G as platterSpeed, f as clipTime, A as ARM_END, d as armProgress, b as ARM_START, H as platterStep, c as armAngle } from '../chunks/spatial-kit-27-Ba-RTD37.js';
-import { c as css } from '../chunks/spatial-kit-27-DMc3DMgp.js';
+import { c as css } from '../chunks/spatial-kit-27-B4sbTdkr.js';
 
 function defineTurntable(tag = 'usa-turntable') {
     const ctor = defineElement(tag, (Base) => class Turntable extends Base {

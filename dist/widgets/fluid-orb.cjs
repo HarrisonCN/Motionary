@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var runtimeLink = require('../chunks/runtime-link-CkxfkqkB.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-DNzAoxxq.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-DIH7teg6.cjs');
 var registry = require('../chunks/registry-lNvWjM1V.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
