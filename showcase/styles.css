@@ -108,7 +108,7 @@ code, kbd, pre { font-family: var(--mono); }
 .icon-btn {
   display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px;
   border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
-  text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  text-decoration: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
   transition: transform 0.18s var(--ease-out), opacity 0.18s;
 }
 .icon-btn:hover { transform: translateY(-1px); }
@@ -421,6 +421,14 @@ html[data-mo-damped] .detail-head { cursor: grab; touch-action: none; }
   .detail-head [data-copylink] { padding: 0 11px; }
   .detail-head h2 { font-size: 1rem; }
   .code-box pre { font-size: 0.76rem; padding-right: 16px; padding-top: 52px; }
+}
+/* round 10: on phones the store's top bar squeezed the brand ("Motio…" under the buttons) and broke 中文 onto two lines.
+   Buttons keep one line; the logo alone stands for the brand, and the hero's "Try every release" link stands in for Collections. */
+@media (max-width: 560px) {
+  .topbar .brand-name { display: none; }
+}
+@media (max-width: 440px) {
+  .topbar-actions a[href="#collections"] { display: none; }
 }
 @media (max-width: 360px) {
   .grid { grid-template-columns: 1fr; }
