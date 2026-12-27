@@ -26,9 +26,16 @@ test('gallery top bar stays on one row and the collection pages sit in the hero'
   const bar = page.locator('header.topbar');
   const h = await bar.evaluate((el) => el.getBoundingClientRect().height);
   expect(h).toBeLessThan(80);
+  // every label sits on one line (the buttons have a fixed 40 px height, so count the text's line boxes) and is not cut off
   for (const a of await page.locator('.topbar-actions .nav-link').all()) {
-    const r = await a.evaluate((el) => ({ h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).fontSize) * 2.2 }));
-    expect(r.h).toBeLessThan(r.lh);
+    const r = await a.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const lines = new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size;
+      return { lines, cut: el.scrollWidth > el.clientWidth + 1, text: el.textContent };
+    });
+    expect(r.lines, r.text).toBe(1);
+    expect(r.cut, r.text).toBe(false);
   }
   await expect(page.locator('.topbar-actions a[href*="matter"]')).toHaveCount(0);
   await expect(page.locator('.g-collections a')).toHaveCount(6);
