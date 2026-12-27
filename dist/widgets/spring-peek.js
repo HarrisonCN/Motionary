@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { d as dampedAt } from '../chunks/damped-kit-18-jwHraknw.js';
-import { c as css } from '../chunks/fling-kit-19-CkngnRmX.js';
+import { c as css } from '../chunks/fling-kit-19-C4QFjcxi.js';
 
 function defineSpringPeek(tag = 'usa-spring-peek') {
     const ctor = defineElement(tag, (Base) => class SpringPeek extends Base {

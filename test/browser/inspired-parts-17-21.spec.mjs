@@ -60,7 +60,7 @@ test('17.21 inspired parts work by keyboard and pointer and credit their posts',
   // contents island: follows the reading position and opens into the contents
   const scroll = page.locator('section[aria-label="滚动"]');
   const post = scroll.locator('#post');
-  const pill = scroll.locator('.usa-island-pill');
+  const pill = scroll.locator('.usa-cisl-pill');
   await expect(pill).toHaveAttribute('aria-expanded', 'false');
   await expect(pill).toContainText('为什么要做目录岛');
   await post.evaluate((el) => (el.scrollTop = el.scrollHeight));

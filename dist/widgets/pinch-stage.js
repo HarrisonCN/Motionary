@@ -5,7 +5,7 @@ import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as createSpring, a as rubberBand } from '../chunks/spring-CwUQoz86.js';
 import { f as flingVelocity } from '../chunks/cursor-DuWCbC1s.js';
 import { Y as viewOverflow, $ as zoomAbout, t as isTap, F as pinchDelta } from '../chunks/spatial-kit-27-Ba-RTD37.js';
-import { c as css } from '../chunks/spatial-kit-27-BUbsc9qz.js';
+import { c as css } from '../chunks/spatial-kit-27-DsyDNLqB.js';
 
 function definePinchStage(tag = 'usa-pinch-stage') {
     const ctor = defineElement(tag, (Base) => class PinchStage extends Base {

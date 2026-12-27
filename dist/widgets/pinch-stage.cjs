@@ -7,7 +7,7 @@ var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-vVjmeWcS.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
 
 function definePinchStage(tag = 'usa-pinch-stage') {
     const ctor = base.defineElement(tag, (Base) => class PinchStage extends Base {

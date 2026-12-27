@@ -407,7 +407,7 @@ describe('interface parts', () => {
     const closes = events(el, 'close');
     const opens = events(el, 'open');
     const wins = el.querySelectorAll('.usa-win');
-    const tasks = el.querySelectorAll('.usa-desk-task');
+    const tasks = el.querySelectorAll('.usa-dkw-task');
     expect(wins).toHaveLength(2);
     expect(wins[0].getAttribute('aria-labelledby')).toBe(wins[0].querySelector('h3')?.id);
     expect(tasks[0].getAttribute('aria-pressed')).toBe('true');
@@ -491,11 +491,11 @@ describe('motion and depth', () => {
     const el = mount<any>('<mo-orbit-gallery><img alt="A" src="a.jpg"><img alt="B" src="b.jpg"><img alt="C" src="c.jpg"><img alt="D" src="d.jpg"></mo-orbit-gallery>');
     const changes = events(el, 'change');
     const picks = events(el, 'select');
-    const items = Array.from(el.querySelectorAll('.usa-orbit-item')) as HTMLButtonElement[];
+    const items = Array.from(el.querySelectorAll('.usa-org-item')) as HTMLButtonElement[];
     expect(items.map((b) => b.getAttribute('aria-label'))).toEqual(['A', 'B', 'C', 'D']);
     expect(items.map((b) => b.tabIndex)).toEqual([0, -1, -1, -1]);
     expect((el.querySelector('.usa-kit-pause') as HTMLElement).hidden).toBe(true);
-    key(el.querySelector('.usa-orbit'), 'ArrowRight');
+    key(el.querySelector('.usa-org'), 'ArrowRight');
     expect(changes).toEqual([{ index: 1 }]);
     expect(items[1].tabIndex).toBe(0);
     items[1].click();

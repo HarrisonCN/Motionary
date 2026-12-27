@@ -31,14 +31,12 @@ function definers(): Map<string, Set<string>> {
 
 // Shared on purpose: one base class that several kit style sheets of the same family all build on.
 const SHARED = new Set(['usa-kit', 'usa-kit-sr', 'usa-moment', 'usa-umk', 'usa-lg-square']);
-// Known clashes between kit families, still to be renamed. Do not add to this list: give a new component its own prefix.
-const PENDING = new Set(['usa-desk', 'usa-island', 'usa-island-pill', 'usa-jelly', 'usa-lens', 'usa-orbit', 'usa-orbit-ring', 'usa-peek-card', 'usa-sbar', 'usa-scrub', 'usa-sk']);
 
 describe('component style sheets do not share class names', () => {
   const map = definers();
 
   it('no new class is defined by two style sheets', () => {
-    const clashes = [...map].filter(([c, files]) => files.size > 1 && !SHARED.has(c) && !PENDING.has(c)).map(([c, files]) => `${c}: ${[...files].sort().join(', ')}`);
+    const clashes = [...map].filter(([c, files]) => files.size > 1 && !SHARED.has(c)).map(([c, files]) => `${c}: ${[...files].sort().join(', ')}`);
     expect(clashes).toEqual([]);
   });
 
@@ -53,7 +51,18 @@ describe('component style sheets do not share class names', () => {
     expect([...(map.get('usa-bcr-list') ?? [])]).toEqual(['breadcrumbs.css']);
   });
 
-  it('the pending list only names clashes that still exist', () => {
-    for (const c of PENDING) expect(map.get(c)?.size ?? 0, c).toBeGreaterThan(1);
+  it('the round 13 renames hold: each of these classes now has one style sheet', () => {
+    const one: Record<string, string> = {
+      'usa-island': 'fling-kit-19.css', 'usa-cisl': 'inspired-kit-21.css',
+      'usa-lens': 'parts-kit-12.css', 'usa-lql': 'spatial-kit-27.css',
+      'usa-orbit': 'moments.css', 'usa-org': 'motion-kit.css',
+      'usa-peek-card': 'fling-kit-19.css', 'usa-pbd-card': 'toy-kit-24.css',
+      'usa-sbar': 'page-kit.css', 'usa-ssb': 'fling-kit-19.css',
+      'usa-scrub': 'matter.css', 'usa-scw': 'moments-kit-23.css',
+      'usa-jelly': 'moments-ui.css', 'usa-jcb': 'moments-kit-23.css',
+      'usa-desk': 'desk-kit-25.css', 'usa-dkw': 'parts-kit.css',
+      'usa-sk': 'shape-kit-28.css', 'usa-kbs': 'shortcut.css',
+    };
+    for (const [c, file] of Object.entries(one)) expect([...(map.get(c) ?? [])], c).toEqual([file]);
   });
 });

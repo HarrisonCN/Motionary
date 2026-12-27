@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_splitPane = require('../chunks/split-pane-BbY1NLbc.cjs');
+var widgets_splitPane = require('../chunks/split-pane-Zc5uED9p.cjs');
 
 
 

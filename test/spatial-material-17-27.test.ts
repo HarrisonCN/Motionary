@@ -386,7 +386,7 @@ describe('17.27 spatial & material widgets', () => {
   it('liquid-lens is a keyboard slider that moves, reports where it rests and keeps the copy out of the tab order', () => {
     const el = mount<any>('<mo-liquid-lens size="150" label="Loupe"><p>Text <a href="#a">link</a></p></mo-liquid-lens>');
     const moves = events(el, 'move');
-    const drop = el.querySelector('.usa-lens-drop') as HTMLElement;
+    const drop = el.querySelector('.usa-lql-drop') as HTMLElement;
     expect(drop.getAttribute('role')).toBe('slider');
     expect(drop.getAttribute('aria-label')).toBe('Loupe');
     expect(drop.tabIndex).toBe(0);
@@ -403,11 +403,11 @@ describe('17.27 spatial & material widgets', () => {
     el.setAttribute('x', '40');
     expect(el.x).toBe(40);
     // the magnified copy is hidden from assistive tech and its links cannot take focus
-    const copy = el.querySelector('.usa-lens-copy') as HTMLElement;
-    expect(el.querySelector('.usa-lens-view')!.getAttribute('aria-hidden')).toBe('true');
+    const copy = el.querySelector('.usa-lql-copy') as HTMLElement;
+    expect(el.querySelector('.usa-lql-view')!.getAttribute('aria-hidden')).toBe('true');
     expect(copy.hasAttribute('inert')).toBe(true);
     for (const a of copy.querySelectorAll('a')) expect(a.getAttribute('tabindex')).toBe('-1');
-    expect((el.querySelector('.usa-lens-content a') as HTMLElement).hasAttribute('tabindex')).toBe(false);
+    expect((el.querySelector('.usa-lql-content a') as HTMLElement).hasAttribute('tabindex')).toBe(false);
   });
 
   it('iridescent-surface tilts from the keyboard, clamps and settles back', () => {

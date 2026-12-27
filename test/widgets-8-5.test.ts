@@ -80,15 +80,15 @@ describe('8.5 widgets behave', () => {
     expect(c.values).toEqual([3, 7, 5]);
     expect(c.getAttribute('role')).toBe('img');
     expect(c.getAttribute('aria-label')).toBe('Sales: A 3, B 7, C 5');
-    expect(c.querySelectorAll('.usa-sk-mark').length).toBe(3);
-    expect(c.querySelector('.usa-sk').getAttribute('aria-hidden')).toBe('true');
+    expect(c.querySelectorAll('.usa-skc-mark').length).toBe(3);
+    expect(c.querySelector('.usa-skc').getAttribute('aria-hidden')).toBe('true');
     expect(c.hasAttribute('data-drawn')).toBe(true);
     const l = mount<any>('<usa-sketch-chart type="line" values="1,2,3"></usa-sketch-chart>');
-    expect(l.querySelectorAll('.usa-sk-dot').length).toBe(3);
-    expect(l.querySelectorAll('.usa-sk-mark').length).toBe(2);
+    expect(l.querySelectorAll('.usa-skc-dot').length).toBe(3);
+    expect(l.querySelectorAll('.usa-skc-mark').length).toBe(2);
     l.setValues([4, 5]);
     expect(l.values).toEqual([4, 5]);
-    expect(l.querySelectorAll('.usa-sk-dot').length).toBe(2);
+    expect(l.querySelectorAll('.usa-skc-dot').length).toBe(2);
   });
   it('paper pack: names, kinds, rough lines deterministic, reduced', async () => {
     expect(PA.map((e: any) => `${e.name}:${e.kind}`)).toEqual(['paper-unfold:enter', 'pencil-sketch:enter', 'watercolor:enter', 'crumple:attention']);

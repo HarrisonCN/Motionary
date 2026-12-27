@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_scrollBg = require('../chunks/scroll-bg-CUD2VV2a.cjs');
+var widgets_scrollBg = require('../chunks/scroll-bg-DYxlJZJP.cjs');
 
 
 

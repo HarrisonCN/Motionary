@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_clothesline = require('../chunks/clothesline-421iIPNy.cjs');
+var widgets_clothesline = require('../chunks/clothesline-BNKwxyu1.cjs');
 
 
 

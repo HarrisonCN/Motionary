@@ -53,13 +53,13 @@
 .usa-soft[data-pulling] {cursor:grabbing}
 
 /* liquid-lens: a drop of glass that magnifies what is under it */
-.usa-lens {position:relative; overflow:hidden; border-radius:var(--mk-radius)}
-.usa-lens-drop {position:absolute; left:0; top:0; width:var(--size, 150px); height:var(--size, 150px); border-radius:50%; touch-action:none; cursor:grab; will-change:transform; z-index:2}
-.usa-lens[data-dragging] .usa-lens-drop {cursor:grabbing}
-.usa-lens-view {position:absolute; inset:0; border-radius:50%; overflow:hidden; background:var(--mk-paper)}
-.usa-lens-copy {position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none}
-.usa-lens-rim {position:absolute; inset:0; border-radius:50%; pointer-events:none; background:radial-gradient(circle at 32% 26%, rgb(255 255 255 / .55), transparent 22%), radial-gradient(circle at 50% 50%, transparent 58%, color-mix(in srgb, var(--usa-lens-tint, #9fc6ff) 30%, transparent) 86%, rgb(255 255 255 / .5) 99%); box-shadow:0 14px 30px -12px rgb(0 0 0 / .45), inset 0 0 0 1.5px var(--usa-lens-rim, rgb(255 255 255 / .7)), inset 0 -6px 14px rgb(0 0 0 / .15)}
-.usa-lens-defs {position:absolute; width:0; height:0; overflow:hidden}
+.usa-lql {position:relative; overflow:hidden; border-radius:var(--mk-radius)}
+.usa-lql-drop {position:absolute; left:0; top:0; width:var(--size, 150px); height:var(--size, 150px); border-radius:50%; touch-action:none; cursor:grab; will-change:transform; z-index:2}
+.usa-lql[data-dragging] .usa-lql-drop {cursor:grabbing}
+.usa-lql-view {position:absolute; inset:0; border-radius:50%; overflow:hidden; background:var(--mk-paper)}
+.usa-lql-copy {position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none}
+.usa-lql-rim {position:absolute; inset:0; border-radius:50%; pointer-events:none; background:radial-gradient(circle at 32% 26%, rgb(255 255 255 / .55), transparent 22%), radial-gradient(circle at 50% 50%, transparent 58%, color-mix(in srgb, var(--usa-lens-tint, #9fc6ff) 30%, transparent) 86%, rgb(255 255 255 / .5) 99%); box-shadow:0 14px 30px -12px rgb(0 0 0 / .45), inset 0 0 0 1.5px var(--usa-lens-rim, rgb(255 255 255 / .7)), inset 0 -6px 14px rgb(0 0 0 / .15)}
+.usa-lql-defs {position:absolute; width:0; height:0; overflow:hidden}
 
 /* iridescent-surface: a thin-film sheet that shifts colour with the angle */
 .usa-iris {position:relative; isolation:isolate; overflow:hidden; border-radius:var(--mk-radius); padding:22px; color:var(--usa-iris-ink, var(--mk-ink)); background:var(--usa-iris-base, #f2f2f6); box-shadow:var(--mk-shadow); transform:perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style:preserve-3d; touch-action:pan-y}

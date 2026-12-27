@@ -1,2 +1,2 @@
-export { d as defineScrollBg } from '../chunks/scroll-bg-CHaqINoF.js';
+export { d as defineScrollBg } from '../chunks/scroll-bg-FnDqf6Tx.js';
 //# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/scroll-bg.js.map

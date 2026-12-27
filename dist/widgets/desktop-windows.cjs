@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_desktopWindows = require('../chunks/desktop-windows-C62Gh4XR.cjs');
+var widgets_desktopWindows = require('../chunks/desktop-windows-Cw8LpC6k.cjs');
 
 
 

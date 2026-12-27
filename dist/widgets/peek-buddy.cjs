@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var toyKit24$1 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
 var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
-var toyKit24 = require('../chunks/toy-kit-24-qWwuUzPg.cjs');
+var toyKit24 = require('../chunks/toy-kit-24-D-2iC1ip.cjs');
 
 function definePeekBuddy(tag = 'usa-peek-buddy') {
     const ctor = base.defineElement(tag, (Base) => class PeekBuddy extends Base {
@@ -44,7 +44,7 @@ function definePeekBuddy(tag = 'usa-peek-buddy') {
             slot.setAttribute('aria-hidden', 'true');
             const face = toyFace.toyFace();
             slot.append(face.el);
-            const card = moments.make('div', 'usa-peek-card');
+            const card = moments.make('div', 'usa-pbd-card');
             card.append(...this._source.map((n) => n.cloneNode(true)));
             root.append(slot, card);
             this.append(root);

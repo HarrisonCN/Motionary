@@ -51,7 +51,7 @@ test('17.11 page blocks and interface parts work by keyboard and pointer without
   const desk = page.locator('mo-desktop-windows');
   await desk.getByRole('button', { name: '关闭 便签' }).click();
   await expect(desk.locator('.usa-win').first()).toBeHidden();
-  await expect(desk.locator('.usa-desk-task').first()).toHaveAttribute('aria-pressed', 'false');
+  await expect(desk.locator('.usa-dkw-task').first()).toHaveAttribute('aria-pressed', 'false');
 
   await page.locator('mo-stack-slider').getByRole('button', { name: '下一张' }).click();
   await expect(page.locator('[data-log="stack"]')).toHaveText('card 2');
@@ -86,7 +86,7 @@ test('17.11 motion and depth surfaces run without page errors', async ({ page })
     await pause.click();
     await expect(pause).toHaveAttribute('aria-pressed', 'true');
   }
-  await orbit.locator('.usa-orbit-item[data-front]').focus();
+  await orbit.locator('.usa-org-item[data-front]').focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-log="orbit"]')).toHaveText(/front \d/);
 

@@ -37,7 +37,7 @@ export function defineShortcut(tag = 'usa-shortcut'): CustomElementConstructor |
           const text = this.str('label');
           this.insertAdjacentHTML(
             'beforeend',
-            `<span class="usa-sk" data-usa-part><span class="usa-sk-caps" role="img" aria-label="${esc(spoken)}">${labels.map((l) => `<kbd aria-hidden="true">${esc(l)}</kbd>`).join('')}</span>${text ? `<span class="usa-sk-label">${esc(text)}</span>` : ''}</span>`
+            `<span class="usa-kbs" data-usa-part><span class="usa-kbs-caps" role="img" aria-label="${esc(spoken)}">${labels.map((l) => `<kbd aria-hidden="true">${esc(l)}</kbd>`).join('')}</span>${text ? `<span class="usa-kbs-label">${esc(text)}</span>` : ''}</span>`
           );
           if (this.str('listen') !== 'false')
             this.listen(document, 'keydown', (e: KeyboardEvent) => {

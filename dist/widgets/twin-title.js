@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { h as hostSprings } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { y as splitChars, e as letterDelay, v as twinShift } from '../chunks/toy-kit-24-BkEyDllu.js';
-import { c as css } from '../chunks/toy-kit-24-jouMdglp.js';
+import { c as css } from '../chunks/toy-kit-24-Tk5-KtGt.js';
 
 function defineTwinTitle(tag = 'usa-twin-title') {
     const ctor = defineElement(tag, (Base) => class TwinTitle extends Base {

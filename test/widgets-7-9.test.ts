@@ -102,7 +102,7 @@ describe('7.9 widgets behave', () => {
     const s = mount<any>('<usa-shortcut keys="ctrl+shift+k" label="Search" for="go-btn"></usa-shortcut>');
     expect(Array.from(s.querySelectorAll('kbd')).map((k: any) => k.textContent)).toEqual(s.labels);
     expect(s.querySelector('[role=img]').getAttribute('aria-label')).toMatch(/K$/);
-    expect(s.querySelector('.usa-sk-label').textContent).toBe('Search');
+    expect(s.querySelector('.usa-kbs-label').textContent).toBe('Search');
     const trig = vi.fn();
     s.addEventListener('usa:trigger', trig);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'K', ctrlKey: true, shiftKey: true, bubbles: true }));

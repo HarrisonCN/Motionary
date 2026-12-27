@@ -30,14 +30,14 @@ export function defineJellyCube(tag = 'usa-jelly-cube'): CustomElementConstructo
     mount(): void {
       const disabled = this.flag('disabled');
       const room = Math.max(10, this.num('room', 70));
-      const root = make('div', 'usa-umk usa-jelly');
+      const root = make('div', 'usa-umk usa-jcb');
       const cube = make('div', 'usa-jelly-cube');
       cube.setAttribute('role', 'button');
       cube.setAttribute('aria-label', this.str('label', 'Poke the jelly'));
       if (disabled) cube.setAttribute('aria-disabled', 'true');
       else cube.tabIndex = 0;
-      cube.append(make('span', 'usa-jelly-shine'));
-      root.append(cube, make('span', 'usa-jelly-shadow'));
+      cube.append(make('span', 'usa-jcb-shine'));
+      root.append(cube, make('span', 'usa-jcb-shadow'));
       this.append(root);
 
       let g: ReturnType<typeof hostSprings> | null = null;

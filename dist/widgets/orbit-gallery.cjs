@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_orbitGallery = require('../chunks/orbit-gallery-C7vcy4aD.cjs');
+var widgets_orbitGallery = require('../chunks/orbit-gallery-Bs45XEbE.cjs');
 
 
 

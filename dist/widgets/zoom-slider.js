@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { v as valueAt, f as fraction, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { v as css, z as zoomText, u as tickLift } from '../chunks/moments-kit-23-CmaAJsP0.js';
+import { v as css, z as zoomText, u as tickLift } from '../chunks/moments-kit-23-B33X86yj.js';
 
 function defineZoomSlider(tag = 'usa-zoom-slider') {
     const ctor = defineElement(tag, (Base) => class ZoomSlider extends Base {

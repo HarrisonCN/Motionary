@@ -89,12 +89,12 @@ export function defineScrubWave(tag = 'usa-scrub-wave'): CustomElementConstructo
         return Math.max(0.001, d);
       };
 
-      const root = make('div', 'usa-umk usa-scrub');
-      const btn = make('button', 'usa-scrub-play') as HTMLButtonElement;
+      const root = make('div', 'usa-umk usa-scw');
+      const btn = make('button', 'usa-scw-play') as HTMLButtonElement;
       btn.type = 'button';
       btn.disabled = disabled;
       btn.setAttribute('aria-label', playLabel);
-      btn.append(make('span', 'usa-scrub-icon'));
+      btn.append(make('span', 'usa-scw-icon'));
       const wave = make('div', 'usa-scrub-wave');
       wave.setAttribute('role', 'slider');
       wave.setAttribute('aria-label', this.str('label', 'Seek'));
@@ -102,12 +102,12 @@ export function defineScrubWave(tag = 'usa-scrub-wave'): CustomElementConstructo
       if (disabled) wave.setAttribute('aria-disabled', 'true');
       else wave.tabIndex = 0;
       const bars = peaks.map((h) => {
-        const b = make('span', 'usa-scrub-bar');
+        const b = make('span', 'usa-scw-bar');
         b.style.setProperty('--h', String(h));
         wave.append(b);
         return b;
       });
-      const time = make('span', 'usa-scrub-time');
+      const time = make('span', 'usa-scw-time');
       time.setAttribute('aria-hidden', 'true');
       root.append(btn, wave, time);
       this.append(root);

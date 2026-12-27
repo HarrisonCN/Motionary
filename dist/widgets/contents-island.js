@@ -4,7 +4,7 @@ import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { u as uid, h as hostSprings, t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { h as frameOnce } from '../chunks/fling-kit-19-BQSWEP1n.js';
 import { y as readProgress, B as sectionInView, u as percentText } from '../chunks/inspired-kit-21-ezAprugS.js';
-import { c as css } from '../chunks/inspired-kit-21-BjGUF1jk.js';
+import { c as css } from '../chunks/inspired-kit-21-Dc9A7FGx.js';
 
 const scrollable = (el) => {
     if (typeof getComputedStyle !== 'function')
@@ -65,13 +65,13 @@ function defineContentsIsland(tag = 'usa-contents-island') {
             const offset = Math.max(0, this.num('offset', 80));
             const forSel = this.getAttribute('for');
             const content = (forSel && queryAttr(forSel)) || this.parentElement || document.body;
-            const root = make('div', 'usa-xk usa-island');
-            const box = make('div', 'usa-island-box');
-            const pill = make('button', 'usa-island-pill');
+            const root = make('div', 'usa-xk usa-cisl');
+            const box = make('div', 'usa-cisl-box');
+            const pill = make('button', 'usa-cisl-pill');
             pill.type = 'button';
             const ns = 'http://www.w3.org/2000/svg';
             const svg = document.createElementNS(ns, 'svg');
-            svg.setAttribute('class', 'usa-island-ring');
+            svg.setAttribute('class', 'usa-cisl-ring');
             svg.setAttribute('viewBox', '0 0 26 26');
             svg.setAttribute('aria-hidden', 'true');
             const C = 2 * Math.PI * 10;
@@ -87,11 +87,11 @@ function defineContentsIsland(tag = 'usa-contents-island') {
             }
             const bar = svg.lastChild;
             const sr = make('span', 'usa-sr', `${label}: `);
-            const title = make('span', 'usa-island-title');
-            const pct = make('span', 'usa-island-pct', '0%');
+            const title = make('span', 'usa-cisl-title');
+            const pct = make('span', 'usa-cisl-pct', '0%');
             pill.append(svg, sr, title, pct);
-            const nav = make('nav', 'usa-island-nav');
-            nav.id = uid('usa-island-nav');
+            const nav = make('nav', 'usa-cisl-nav');
+            nav.id = uid('usa-cisl-nav');
             nav.setAttribute('aria-label', label);
             const list = make('ol');
             nav.append(list);
@@ -116,7 +116,7 @@ function defineContentsIsland(tag = 'usa-contents-island') {
                 list.replaceChildren();
                 links = heads.map((h, i) => {
                     const li = make('li');
-                    const b = make('button', 'usa-island-link');
+                    const b = make('button', 'usa-cisl-link');
                     b.type = 'button';
                     b.dataset.index = String(i);
                     b.append(make('span', '', String(i + 1).padStart(2, '0')), document.createTextNode((h.textContent || '').trim().replace(/\s+/g, ' ') || `Section ${i + 1}`));
@@ -233,7 +233,7 @@ function defineContentsIsland(tag = 'usa-contents-island') {
             title.textContent = titleOf(this._section);
             this.listen(pill, 'click', () => toggle(!this._open, true));
             this.listen(list, 'click', (e) => {
-                const b = e.target.closest?.('.usa-island-link');
+                const b = e.target.closest?.('.usa-cisl-link');
                 const h = b && heads[Number(b.dataset.index)];
                 if (!h)
                     return;

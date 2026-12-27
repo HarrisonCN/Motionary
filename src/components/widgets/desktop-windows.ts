@@ -37,12 +37,12 @@ export function defineDesktopWindows(tag = 'usa-desktop-windows'): CustomElement
     close(index: number): void { this._api?.close(index); }
     mount(): void {
       const kids = ownChildren(this);
-      const root = make('div', 'usa-kit usa-desk');
+      const root = make('div', 'usa-kit usa-dkw');
       root.setAttribute('role', 'group');
       root.setAttribute('aria-label', this.str('label', 'Desktop'));
       root.style.setProperty('--h', this.str('height', '420px'));
       root.toggleAttribute('data-static', this.reduced);
-      const dock = make('div', 'usa-desk-bar');
+      const dock = make('div', 'usa-dkw-bar');
       dock.setAttribute('role', 'toolbar');
       dock.setAttribute('aria-label', this.str('label', 'Desktop'));
       let z = 1;
@@ -66,7 +66,7 @@ export function defineDesktopWindows(tag = 'usa-desktop-windows'): CustomElement
         const body = make('div', 'usa-win-body');
         body.append(k);
         win.append(bar, body);
-        const task = make('button', 'usa-desk-task', title);
+        const task = make('button', 'usa-dkw-task', title);
         task.type = 'button';
         task.setAttribute('aria-controls', win.id);
         dock.append(task);

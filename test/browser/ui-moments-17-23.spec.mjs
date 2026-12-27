@@ -61,7 +61,7 @@ test('17.23 UI Moments parts work by keyboard and pointer and credit 观默', as
   await expect(logOf('wave')).toHaveText('跳到 0:42');
   await page.keyboard.press('Home');
   await expect(logOf('wave')).toHaveText('跳到 0:00');
-  await expect(sliders.locator('#wave .usa-scrub-bar')).toHaveCount(48);
+  await expect(sliders.locator('#wave .usa-scw-bar')).toHaveCount(48);
   const playBtn = sliders.locator('#wave').getByRole('button', { name: '播放', exact: true });
   await playBtn.click();
   await expect(logOf('wave')).toHaveText('播放中');

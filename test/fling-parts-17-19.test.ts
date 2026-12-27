@@ -305,15 +305,15 @@ describe('17.19 fling parts', () => {
     expect(box.getAttribute('aria-label')).toBe('Notes');
     expect(box.tabIndex).toBe(0);
     expect(box.style.height).toBe('200px');
-    expect(box.querySelector('.usa-sbar-content')!.textContent).toContain('b');
-    const track = el.querySelector('.usa-sbar-track') as HTMLElement;
+    expect(box.querySelector('.usa-ssb-content')!.textContent).toContain('b');
+    const track = el.querySelector('.usa-ssb-track') as HTMLElement;
     expect(track.getAttribute('aria-hidden')).toBe('true');
-    expect(track.querySelector('.usa-sbar-thumb')).toBeTruthy();
+    expect(track.querySelector('.usa-ssb-thumb')).toBeTruthy();
     // jsdom lays nothing out, so every section top is 0: the last one is under the top
     expect(el.section).toBe(1);
-    expect(track.querySelector('.usa-sbar-bubble')!.textContent).toBe('Two');
+    expect(track.querySelector('.usa-ssb-bubble')!.textContent).toBe('Two');
     box.dispatchEvent(new Event('scroll'));
-    expect(el.querySelector('.usa-sbar')!.hasAttribute('data-active')).toBe(true);
+    expect(el.querySelector('.usa-ssb')!.hasAttribute('data-active')).toBe(true);
     expect(mount<any>('<mo-spring-scrollbar height="12rem"><h3>A</h3></mo-spring-scrollbar>').scroller.style.height).toBe('12rem');
   });
 
