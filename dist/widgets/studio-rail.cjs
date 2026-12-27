@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
-var scenes18 = require('../chunks/scenes-18-D075h4ME.cjs');
+var scenes18 = require('../chunks/scenes-18-DQ34ROh5.cjs');
 
 const ICONS = {
     overview: '<rect x="5" y="5" width="6" height="6" rx="1.5"/><rect x="13" y="5" width="6" height="6" rx="1.5"/><rect x="5" y="13" width="6" height="6" rx="1.5"/><rect x="13" y="13" width="6" height="6" rx="1.5"/>',
@@ -45,7 +45,7 @@ function defineStudioRail(tag = 'usa-studio-rail') {
             const items = scenes18.parseRail(this.str('items', 'overview:Overview|shoots:Shoots|edits:Edits|clients:Clients|invoices:Invoices:2'));
             const projects = scenes18.parseProjects(this.str('projects', 'Lisbon lookbook:34:amber|Studio Vela:9:green|Night market:41:pink'));
             const storage = Math.round(scenes18.sclamp(this.num('storage', 64), 0, 100));
-            const root = moments.make('div', 'usa-scene usa-sr');
+            const root = moments.make('div', 'usa-scene usa-srl');
             if (this.str('backdrop', 'bokeh') !== 'none')
                 root.dataset.backdrop = 'bokeh';
             const panel = moments.make('nav', 'usa-sr-panel');

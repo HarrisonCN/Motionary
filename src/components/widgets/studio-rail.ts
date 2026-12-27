@@ -54,7 +54,7 @@ export function defineStudioRail(tag = 'usa-studio-rail'): CustomElementConstruc
       const items = parseRail(this.str('items', 'overview:Overview|shoots:Shoots|edits:Edits|clients:Clients|invoices:Invoices:2'));
       const projects = parseProjects(this.str('projects', 'Lisbon lookbook:34:amber|Studio Vela:9:green|Night market:41:pink'));
       const storage = Math.round(sclamp(this.num('storage', 64), 0, 100));
-      const root = make('div', 'usa-scene usa-sr');
+      const root = make('div', 'usa-scene usa-srl');
       if (this.str('backdrop', 'bokeh') !== 'none') root.dataset.backdrop = 'bokeh';
       const panel = make('nav', 'usa-sr-panel');
       panel.setAttribute('aria-label', this.str('name', 'Northlight'));

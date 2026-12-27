@@ -210,7 +210,9 @@ describe('18.7 six scenes widgets', () => {
     const folds = events(r, 'collapse');
     click(q(r, '.usa-sr-fold'));
     expect(folds).toEqual([{ collapsed: true }]);
-    expect(q(r, '.usa-sr').hasAttribute('data-collapsed')).toBe(true);
+    expect(q(r, '.usa-srl').hasAttribute('data-collapsed')).toBe(true);
+    // the root is not the library's screen-reader-only class (it used to be, so the whole rail was clipped to 1px)
+    expect(r.querySelector('.usa-sr')).toBeNull();
   });
 
   it('fluted glass and particle orb render their parts', () => {

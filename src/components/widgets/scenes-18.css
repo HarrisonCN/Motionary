@@ -97,8 +97,8 @@
 .usa-fc[data-ice="ice"] .usa-fc-note::before {content:"❄ "}
 
 /* ---------------------------------------------------------------- studio rail */
-.usa-sr {display:flex; justify-content:center; padding:26px 16px; border-radius:22px; overflow:hidden; color:#f1eef8}
-.usa-sr[data-backdrop="bokeh"] {background:
+.usa-srl {display:flex; justify-content:center; padding:26px 16px; border-radius:22px; overflow:hidden; color:#f1eef8}
+.usa-srl[data-backdrop="bokeh"] {background:
   radial-gradient(70px 70px at 12% 22%, rgba(255,190,140,.45), transparent 70%),
   radial-gradient(110px 110px at 86% 30%, rgba(190,150,255,.4), transparent 70%),
   radial-gradient(90px 90px at 20% 82%, rgba(255,210,170,.35), transparent 70%),
@@ -106,9 +106,9 @@
   linear-gradient(160deg, #2a1d45, #1a1230 60%, #120c22)}
 .usa-sr-panel {--sr-w:228px; position:relative; z-index:1; width:var(--sr-w); padding:12px 10px; display:grid; gap:12px; border-radius:20px 0 0 20px;
   background:linear-gradient(175deg, rgba(92,70,150,.72), rgba(44,32,82,.86)); box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.1); transition:width .45s var(--sc-spring)}
-.usa-sr[data-collapsed] .usa-sr-panel {--sr-w:64px}
-.usa-sr[data-collapsed] :is(.usa-sr-label, .usa-sr-brand, .usa-sr-badge, .usa-sr-count, .usa-sr-k, .usa-sr-expand) {display:none}
-.usa-sr[data-collapsed] .usa-sr-fold svg {rotate:180deg}
+.usa-srl[data-collapsed] .usa-sr-panel {--sr-w:64px}
+.usa-srl[data-collapsed] :is(.usa-sr-label, .usa-sr-brand, .usa-sr-badge, .usa-sr-count, .usa-sr-k, .usa-sr-expand) {display:none}
+.usa-srl[data-collapsed] .usa-sr-fold svg {rotate:180deg}
 .usa-sr-head {display:flex; align-items:center; gap:9px; min-height:34px}
 .usa-sr-logo {flex:none; width:30px; height:30px; border-radius:50%; background:conic-gradient(from 30deg, #f4d6ff, #a88cf0, #f4d6ff); box-shadow:inset 0 0 0 6px rgba(44,32,82,.5)}
 .usa-sr-brand {display:grid; flex:1; min-width:0; font-size:13px}
@@ -123,7 +123,7 @@
 .usa-sr-label {flex:1; min-width:0; display:grid; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .usa-sr-badge {min-width:18px; height:18px; padding:0 5px; border-radius:9px; display:grid; place-items:center; font-size:10px; font-weight:700; background:#f2a24a; color:#2a1d45}
 .usa-sr-tab {position:absolute; left:0; right:-10px; top:0; height:var(--h, 34px); transform:translateY(var(--y, 0)); border-radius:10px 0 0 10px; background:#fff; box-shadow:0 6px 16px -8px rgba(10,5,30,.6); transition:transform .5s var(--sc-spring), height .3s}
-.usa-sr[data-still] .usa-sr-tab {transition:none}
+.usa-srl[data-still] .usa-sr-tab {transition:none}
 .usa-sr-projects ul {list-style:none; margin:4px 0 0; padding:0; display:grid; gap:2px}
 .usa-sr-projects li {display:flex; align-items:center; gap:10px; min-height:28px; padding:0 10px; font-size:12px; border-radius:8px}
 .usa-sr-projects i {flex:none; width:8px; height:8px; border-radius:50%}
