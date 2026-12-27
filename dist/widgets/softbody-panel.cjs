@@ -6,7 +6,7 @@ var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-DNzAoxxq.cjs');
 
 const SVG = 'http://www.w3.org/2000/svg';
 function defineSoftbodyPanel(tag = 'usa-softbody-panel') {

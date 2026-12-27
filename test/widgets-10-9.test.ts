@@ -185,7 +185,8 @@ describe('10.9 components (own entry points)', () => {
     const err = vi.spyOn(console, 'error').mockImplementation(() => {});
     rt.use(VEC.vector);
     document.body.innerHTML = '<usa-dotlottie src="x.lottie" theme="dark"></usa-dotlottie>';
-    await flush(30);
+    // the notice comes after the archive loads, which can take longer than a fixed 30 ms on a busy runner: wait for it
+    for (let i = 0; i < 100 && !document.querySelector('usa-dotlottie .usa-rt-missing'); i++) await flush(10);
     expect(document.querySelector('usa-dotlottie .usa-rt-missing')?.textContent).toMatch(/motionary\/runtime\/lottie-state/);
     expect(err).toHaveBeenCalled();
     registry().modules.clear();

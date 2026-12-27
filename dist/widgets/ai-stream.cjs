@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var moments = require('../chunks/moments-pX3vrL6a.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-DNzAoxxq.cjs');
 
 const TAGS = { text: 'span', code: 'code', strong: 'strong', em: 'em', break: 'br' };
 function defineAiStream(tag = 'usa-ai-stream') {

@@ -8,7 +8,7 @@ var spring = require('../chunks/spring-DBfvaO3n.cjs');
 var cursor = require('../chunks/cursor-CMx3d2dk.cjs');
 var runtimeLink = require('../chunks/runtime-link-CkxfkqkB.cjs');
 var spatialKit27$1 = require('../chunks/spatial-kit-27-BrcKbb8m.cjs');
-var spatialKit27 = require('../chunks/spatial-kit-27-BeTBI4o3.cjs');
+var spatialKit27 = require('../chunks/spatial-kit-27-DNzAoxxq.cjs');
 var registry = require('../chunks/registry-lNvWjM1V.cjs');
 
 const MODELS = ['vessel', 'puck', 'knob'];
