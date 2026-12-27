@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Sixteen collection pages (sewing room, darkroom, post office, field kit, quiet room, everyday machines, workbench, shape studio, spatial & material, retro gadgets, desk toys, yuidot, the two guanmo pages, inspired and celebrate) import each part from its own entry (`dist/widgets/<name>.js`) instead of the whole widget library (`dist/components/widgets.js`, about 660 files and 6.3 MB unminified). A page now loads 12 to 56 files (140 KB to 1.4 MB), so on a first visit the parts appear at once instead of after several seconds of empty cards.
 - Store home page (`showcase/index.html`): the Collections section ("Try every release right here") now has tabs for the five newest release pages too, Sewing room 18.10, Darkroom 18.9, Post office 18.8, Field kit 18.6 and A quiet room 17.34, eight live widgets each. They were only in the link row under the tabs, so the newest 60 widgets could not be tried from the home page.
 
 ### Fixed
@@ -25,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Library: more live cards load only their own code (the light path from #262). It now covers `<mo-fx>` (the element, its built-in effects and an entry per other effect the demo names), components that live in a category module such as `components/text.js` or `components/cards.js` (listed in the generated `showcase/catalog/light-entries.js`, `npm run gen:light-entries`), and components that build other components inside them (Moment Grid's tiles: the inner entries load in a second pass). 639 of the 749 library cards take it now, up from 469; they load 97 kB of JS on average (82 kB median) instead of the whole library's 7.5 MB. A card whose wiring needs the library's helpers, or whose effect lives only in a pack, still loads the whole library.
 
 ### Tests
+- `test/collection-pages-own-entries.test.ts`: no showcase page imports the whole widget library only to call `defineWidgets()`, every per-part import names a real entry and is used, and every widget a page shows is registered by that page.
 - `test/css-class-clash.test.ts`: no class is defined by two component style sheets, apart from the kit base classes that are shared on purpose and pins that each renamed class now has one style sheet.
 - `test/browser/visible-fixes-18-r8.spec.mjs`: the library top bar at 1120, 1280 and 1440 px keeps the links, search and buttons apart, on one line, with no sideways scroll.
 - `test/browser/visible-fixes-18-r8.spec.mjs`: the store's top bar fits 390 and 500 px wide screens with one-line buttons and the brand clear of them.

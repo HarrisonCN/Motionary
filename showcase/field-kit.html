@@ -142,7 +142,19 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineCompass } from '../dist/widgets/compass.js';
+    import { defineBarometer } from '../dist/widgets/barometer.js';
+    import { defineRainGauge } from '../dist/widgets/rain-gauge.js';
+    import { defineAnemometer } from '../dist/widgets/anemometer.js';
+    import { defineSundial } from '../dist/widgets/sundial.js';
+    import { defineCampfire } from '../dist/widgets/campfire.js';
+    import { defineStarFinder } from '../dist/widgets/star-finder.js';
+    import { defineTrailMap } from '../dist/widgets/trail-map.js';
+    import { defineLantern } from '../dist/widgets/lantern.js';
+    import { defineKite } from '../dist/widgets/kite.js';
+    import { defineBinoculars } from '../dist/widgets/binoculars.js';
+    import { defineFireflyJar } from '../dist/widgets/firefly-jar.js';
     import { use } from '../dist/runtime.js';
     import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
     // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
@@ -150,7 +162,7 @@
     use(breathModule);
     const breath = getBreath();
     defineMoAliases();
-    defineWidgets('18.6');
+    defineCompass(); defineBarometer(); defineRainGauge(); defineAnemometer(); defineSundial(); defineCampfire(); defineStarFinder(); defineTrailMap(); defineLantern(); defineKite(); defineBinoculars(); defineFireflyJar();
 
     const html = document.documentElement;
     const dot = document.getElementById('dot');

@@ -169,7 +169,8 @@ describe('17.22 UI Moments parts', () => {
       expect(page).toContain(`<mo-${name}`);
       expect(doc).toContain(`mo-${name}`);
     }
-    expect(page).toContain("defineWidgets('17.22')");
+    expect(page).not.toContain('dist/components/widgets.js'); // round 16: each part from its own entry
+    expect(page).toContain("from '../dist/widgets/");
     expect(page).toContain('<script type="module" src="./code-drawer.js" data-auto></script>');
     expect(page.match(/<aside class="credit"/g)?.length).toBeGreaterThanOrEqual(8);
     for (const a of page.match(/<a href="https:\/\/(x\.com|guanmo-ai\.github\.io)[^>]*>/g) || []) expect(a).toContain('rel="noopener noreferrer"');

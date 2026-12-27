@@ -493,7 +493,8 @@ describe('18.10 sewing room in the catalog, the Store, the demo page and the doc
       expect(page).toContain(`<mo-${c.id}`);
       expect(doc).toContain(`mo-${c.id}`);
     }
-    expect(page).toContain("defineWidgets('18.10')");
+    expect(page).not.toContain('dist/components/widgets.js'); // round 16: each part from its own entry
+    expect(page).toContain("from '../dist/widgets/");
     expect(page).toContain('<html lang="zh-CN" data-mo-era="18">');
     expect(page.indexOf('use(breathModule);')).toBeGreaterThan(0);
     expect(page.indexOf('use(breathModule);')).toBeLessThan(page.indexOf('getBreath();'));

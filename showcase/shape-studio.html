@@ -201,13 +201,19 @@ applyScrollPresets();</pre></article>
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineSquircle } from '../dist/widgets/squircle.js';
+    import { defineGradientEditor } from '../dist/widgets/gradient-editor.js';
+    import { defineToneCurve } from '../dist/widgets/tone-curve.js';
+    import { defineAudioMixer } from '../dist/widgets/audio-mixer.js';
+    import { defineContactSheet } from '../dist/widgets/contact-sheet.js';
+    import { defineStoryboard } from '../dist/widgets/storyboard.js';
     import { bindEffect } from '../dist/components/fx.js';
     import { registerFieldPack, FIELD_TECH, fxQualityLevel } from '../dist/components/fx-field.js';
     import { scrollPreset } from '../dist/components/scroll-presets.js';
     import { SCENES } from './catalog/shape-studio.js';
     defineMoAliases();
-    defineWidgets('17.28');
+    defineSquircle(); defineGradientEditor(); defineToneCurve(); defineAudioMixer(); defineContactSheet(); defineStoryboard();
     registerFieldPack();
 
     const $ = (sel) => document.querySelector(sel);

@@ -142,7 +142,19 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineSewingMachine } from '../dist/widgets/sewing-machine.js';
+    import { defineThreadTension } from '../dist/widgets/thread-tension.js';
+    import { defineSteamIron } from '../dist/widgets/steam-iron.js';
+    import { defineBobbinWinder } from '../dist/widgets/bobbin-winder.js';
+    import { defineSeamGauge } from '../dist/widgets/seam-gauge.js';
+    import { defineSizeChart } from '../dist/widgets/size-chart.js';
+    import { defineFabricBolt } from '../dist/widgets/fabric-bolt.js';
+    import { defineEmbroideryHoop } from '../dist/widgets/embroidery-hoop.js';
+    import { defineKnittingCounter } from '../dist/widgets/knitting-counter.js';
+    import { defineButtonGauge } from '../dist/widgets/button-gauge.js';
+    import { defineGrainline } from '../dist/widgets/grainline.js';
+    import { defineButtonSewing } from '../dist/widgets/button-sewing.js';
     import { use } from '../dist/runtime.js';
     import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
     // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
@@ -150,7 +162,7 @@
     use(breathModule);
     const breath = getBreath();
     defineMoAliases();
-    defineWidgets('18.10');
+    defineSewingMachine(); defineThreadTension(); defineSteamIron(); defineBobbinWinder(); defineSeamGauge(); defineSizeChart(); defineFabricBolt(); defineEmbroideryHoop(); defineKnittingCounter(); defineButtonGauge(); defineGrainline(); defineButtonSewing();
 
     const html = document.documentElement;
     const dot = document.getElementById('dot');

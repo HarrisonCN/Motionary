@@ -143,9 +143,21 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { definePianoKeys } from '../dist/widgets/piano-keys.js';
+    import { defineAbacus } from '../dist/widgets/abacus.js';
+    import { defineCombinationLock } from '../dist/widgets/combination-lock.js';
+    import { defineBalanceScale } from '../dist/widgets/balance-scale.js';
+    import { defineGearTrain } from '../dist/widgets/gear-train.js';
+    import { defineDipSwitch } from '../dist/widgets/dip-switch.js';
+    import { defineSlidingPuzzle } from '../dist/widgets/sliding-puzzle.js';
+    import { defineProtractor } from '../dist/widgets/protractor.js';
+    import { defineZipper } from '../dist/widgets/zipper.js';
+    import { defineBookshelf } from '../dist/widgets/bookshelf.js';
+    import { defineChessClock } from '../dist/widgets/chess-clock.js';
+    import { defineSpiritLevel } from '../dist/widgets/spirit-level.js';
     defineMoAliases();
-    defineWidgets('17.31');
+    definePianoKeys(); defineAbacus(); defineCombinationLock(); defineBalanceScale(); defineGearTrain(); defineDipSwitch(); defineSlidingPuzzle(); defineProtractor(); defineZipper(); defineBookshelf(); defineChessClock(); defineSpiritLevel();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));
