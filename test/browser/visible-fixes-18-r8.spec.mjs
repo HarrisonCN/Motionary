@@ -146,4 +146,8 @@ test('liquid lens shows its whole drop over short content', async ({ page }) => 
   const d = await drop.evaluate((el) => el.offsetHeight);
   expect(d).toBeGreaterThan(100);
   expect(r).toBeGreaterThanOrEqual(d - 1);
+  // round 15: the short text sits in the middle of the box, so the drop starts over the text, not over blank space
+  const text = await page.locator('#thumb-stage .usa-lql-content p').evaluate((el) => { const b = el.getBoundingClientRect(); return (b.top + b.bottom) / 2; });
+  const mid = await drop.evaluate((el) => { const b = el.getBoundingClientRect(); return (b.top + b.bottom) / 2; });
+  expect(Math.abs(text - mid)).toBeLessThan(12);
 });
