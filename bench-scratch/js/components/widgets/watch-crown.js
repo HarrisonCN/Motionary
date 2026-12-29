@@ -17,8 +17,8 @@ const INDICES = Array.from({ length: 12 }, (_, i) => {
     return i === 0 ? bar(-2.7) + bar(2.7) : bar(0);
 }).join('');
 // dauphine hands pointing at 12: tip, left shoulder, tail, right shoulder; two facets each
-const HOUR = { tip: '100 47', left: '96.2 99', tail: '100 110', right: '103.8 99' };
-const MIN = { tip: '100 19', left: '97.4 100', tail: '100 113', right: '102.6 100' };
+const HOUR = { tip: '100 46', left: '95.2 98', tail: '100 111', right: '104.8 98' };
+const MIN = { tip: '100 18', left: '96.6 99', tail: '100 114', right: '103.4 99' };
 const facets = (h, cls) => `<g class="usa-wcr-hand ${cls}"><polygon class="usa-wcr-f" points="${h.tip} ${h.left} ${h.tail}"/><polygon class="usa-wcr-f" points="${h.tip} ${h.tail} ${h.right}"/>` +
     `<polygon class="usa-wcr-lit" data-side="l" points="${h.tip} ${h.left} ${h.tail}"/><polygon class="usa-wcr-lit" data-side="r" points="${h.tip} ${h.tail} ${h.right}"/>` +
     `<polyline class="usa-wcr-ridge" points="${h.tip} ${h.tail}"/></g>`;
@@ -44,6 +44,7 @@ const DIAL = `
       <circle cx="100" cy="179.4" r="3.6" class="usa-wcr-moon"/><circle cx="98.4" cy="178.2" r="3.1" class="usa-wcr-night"/>
       <circle cx="94" cy="182" r=".55" class="usa-wcr-star"/><circle cx="108" cy="178" r=".5" class="usa-wcr-star"/><circle cx="105" cy="185" r=".4" class="usa-wcr-star"/>
     </g>
+    <path class="usa-wcr-winshade" d="M86 146a14 14 0 0 1 28 0"/>
   </g>
   <path class="usa-wcr-winrim" d="M86 146a14 14 0 0 1 28 0z"/>
 </g>
@@ -56,7 +57,7 @@ ${facets(MIN, 'usa-wcr-m')}
 const FOLLOW = { stiffness: 260, damping: 27, mass: 1 };
 const SETTLE = { stiffness: 140, damping: 18, mass: 1 }; // spring.alive, ~3 % overshoot
 const CROWN = { stiffness: 520, damping: 24, mass: 1 };
-const PULL = 8; // how far the crown comes out, in dial units
+let seq = 0; // each watch's own ids for its gradients and clip
 export function defineWatchCrown(tag = 'usa-watch-crown') {
     const ctor = defineElement(tag, (Base) => class WatchCrown extends Base {
         constructor() {
@@ -106,7 +107,8 @@ export function defineWatchCrown(tag = 'usa-watch-crown') {
             crown.append(el('i', 'usa-wcr-knurl'), el('i', 'usa-wcr-cap-end'));
             const kase = el('div', 'usa-wcr-case');
             const dial = el('div', 'usa-wcr-dial');
-            const face = svgOf(DIAL, 'usa-wcr-svg', '0 0 200 200');
+            const n = ++seq;
+            const face = svgOf(DIAL.replace(/usa-wcr-(sky|soft|win)\b/g, `$&-${n}`), 'usa-wcr-svg', '0 0 200 200');
             const crystal = el('div', 'usa-wcr-crystal');
             dial.append(face);
             kase.append(dial, crystal);

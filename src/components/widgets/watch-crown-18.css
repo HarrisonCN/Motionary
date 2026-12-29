@@ -17,27 +17,29 @@
 .usa-wcr[data-disabled] {opacity:.55}
 
 /* the head: case-sized box with room for the lugs and the crown around it */
-.usa-wcr-watch {--_s:min(var(--size, 220px), calc(100vw - 80px)); position:relative; width:var(--_s); height:var(--_s); font-size:calc(var(--_s) / 200); margin:24em 30em 20em}
+.usa-wcr-watch {--_s:min(var(--size, 220px), calc(100vw - 88px)); position:relative; width:var(--_s); height:var(--_s); font-size:calc(var(--_s) / 200); margin:17em 34em 19em}
 
 /* four lug horns, behind the case */
-.usa-wcr-lugs {position:absolute; left:50%; top:-24em; width:116em; height:248em; translate:-50% 0; filter:drop-shadow(0 .8em .8em rgb(18 19 22 / .16)) drop-shadow(0 10em 12em rgb(18 19 22 / .14))}
-.usa-wcr-lugs::before, .usa-wcr-lugs::after {content:""; position:absolute; top:0; bottom:0; width:27em; border-radius:11em;
-  background:linear-gradient(90deg, #a9aeb6, #f3f4f6 34%, #d4d8dd 58%, #fbfbfc 76%, #b4b9c1)}
+.usa-wcr-lugs {position:absolute; left:50%; top:-15em; width:112em; height:230em; translate:-50% 0; filter:drop-shadow(0 .6em .6em rgb(18 19 22 / .22)) drop-shadow(0 8em 10em rgb(18 19 22 / .12))}
+.usa-wcr-lugs::before, .usa-wcr-lugs::after {content:""; position:absolute; top:0; bottom:0; width:24em; border-radius:8em;
+  background:
+    linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / 0) 7%, rgb(255 255 255 / 0) 93%, rgb(18 19 22 / .25)),
+    linear-gradient(90deg, #8f959d, #e9ebee 22%, #c2c7cd 46%, #fafbfc 64%, #a2a8b0 100%)}
 .usa-wcr-lugs::before {left:0}
 .usa-wcr-lugs::after {right:0}
 
 /* the stem and the crown at 3 o'clock; --pull is 0 home, 1 out (a little below 0 as it seats) */
-.usa-wcr-stem {position:absolute; left:196em; top:95.6em; height:8.8em; width:calc(4em + max(0, var(--pull, 0)) * 8em); border-radius:0 1.5em 1.5em 0;
-  background:linear-gradient(#eef0f2, #a3a9b1 55%, #d2d6db)}
-.usa-wcr-crown {position:absolute; left:197.5em; top:81em; width:17em; height:38em; translate:calc(var(--pull, 0) * 8em) 0; cursor:grab; touch-action:none}
+.usa-wcr-stem {position:absolute; left:195em; top:95em; height:10em; width:calc(5em + max(0, var(--pull, 0)) * 11em); border-radius:0 1.5em 1.5em 0;
+  background:linear-gradient(#f1f2f4, #8d939b 55%, #c9cdd2)}
+.usa-wcr-crown {position:absolute; left:197em; top:78em; width:20em; height:44em; translate:calc(var(--pull, 0) * 11em) 0; cursor:grab; touch-action:none}
 .usa-wcr-crown::before {content:""; position:absolute; inset:-9em -14em -9em -4em} /* a bigger target for a finger */
 .usa-wcr-knurl {position:absolute; inset:0; border-radius:3em 5.5em 5.5em 3em; overflow:hidden;
   background:
     linear-gradient(rgb(255 255 255 / .78), rgb(255 255 255 / 0) 30%, rgb(18 19 22 / 0) 60%, rgb(18 19 22 / .5)),
-    repeating-linear-gradient(to bottom, #f6f7f8 0 1.2em, #959ba4 1.2em 2.4em);
+    repeating-linear-gradient(to bottom, #fafbfc 0 1.1em, #858b94 1.1em 2.4em);
   background-position:0 0, 0 var(--roll, 0em);
   box-shadow:0 .8em 1.4em rgb(18 19 22 / .26), inset -.8em 0 1em rgb(18 19 22 / .18)}
-.usa-wcr-cap-end {position:absolute; right:1.7em; top:12em; width:3.2em; height:14em; border-radius:2em; background:var(--wc-accent);
+.usa-wcr-cap-end {position:absolute; right:1.4em; top:15em; width:2.4em; height:14em; border-radius:2em; background:var(--wc-accent);
   box-shadow:inset 0 .7em .8em rgb(255 255 255 / .38), inset 0 -.8em .9em rgb(0 0 0 / .28)}
 .usa-wcr[data-setting] .usa-wcr-crown {cursor:grabbing}
 
@@ -45,20 +47,20 @@
 .usa-wcr-case {position:absolute; inset:0; border-radius:50%;
   background:
     radial-gradient(circle at 30% 20%, rgb(255 255 255 / .75), rgb(255 255 255 / 0) 46%),
-    conic-gradient(from 210deg, #e7e9ec, #fbfbfc 9%, #c3c8ce 23%, #eceef1 37%, #cdd1d7 52%, #fdfdfe 66%, #bec3ca 80%, #e7e9ec);
-  box-shadow:0 1.2em 2em rgb(18 19 22 / .16), 0 24em 34em -18em rgb(18 19 22 / .46), inset 0 0 0 .7em rgb(255 255 255 / .55), inset 0 -2em 3em rgb(18 19 22 / .12)}
-.usa-wcr-dial {position:absolute; inset:11em; border-radius:50%; outline:none; cursor:grab; touch-action:none;
+    conic-gradient(from 210deg, #dfe2e6, #fbfbfc 9%, #a9afb7 24%, #e6e9ec 38%, #b8bdc4 53%, #fdfdfe 67%, #9fa5ad 82%, #dfe2e6);
+  box-shadow:0 1em 1.6em rgb(18 19 22 / .2), 0 24em 34em -18em rgb(18 19 22 / .46), inset 0 0 0 .6em rgb(255 255 255 / .6), inset 0 -2em 3em rgb(18 19 22 / .16)}
+.usa-wcr-dial {position:absolute; inset:9.5em; border-radius:50%; outline:none; cursor:grab; touch-action:none;
   background:radial-gradient(circle at 36% 26%, #fff 0, var(--wc-dial) 52%, color-mix(in srgb, var(--wc-dial) 90%, var(--wc-ink)) 100%);
-  box-shadow:inset 0 2.6em 3.4em -1.6em rgb(18 19 22 / .3), inset 0 0 0 .5em rgb(18 19 22 / .07)}
+  box-shadow:0 0 0 .55em rgb(255 255 255 / .95), 0 0 0 1.5em rgb(18 19 22 / .14), inset 0 2.6em 3.4em -1.6em rgb(18 19 22 / .3), inset 0 0 0 .5em rgb(18 19 22 / .07)}
 .usa-wcr[data-setting] .usa-wcr-dial {cursor:grabbing}
-.usa-wcr-dial:focus-visible {outline:2px solid var(--wc-accent); outline-offset:14em}
+.usa-wcr-dial:focus-visible {outline:2px solid var(--wc-accent); outline-offset:13em}
 .usa-wcr[data-disabled] :is(.usa-wcr-dial, .usa-wcr-crown) {cursor:not-allowed}
 
 /* the crystal: a reflection with a hard edge, a soft bounce at the bottom, and the glint that runs when the crown seats */
-.usa-wcr-crystal {position:absolute; inset:11em; border-radius:50%; pointer-events:none; overflow:hidden;
+.usa-wcr-crystal {position:absolute; inset:9.5em; border-radius:50%; pointer-events:none; overflow:hidden;
   background:
-    radial-gradient(150% 104% at 24% -16%, rgb(255 255 255 / .36) 0 41%, rgb(255 255 255 / 0) 41.6%),
-    radial-gradient(circle at 72% 90%, rgb(255 255 255 / .2), rgb(255 255 255 / 0) 28%);
+    radial-gradient(150% 104% at 24% -22%, rgb(255 255 255 / .2) 0 40%, rgb(255 255 255 / 0) 40.6%),
+    radial-gradient(circle at 72% 90%, rgb(255 255 255 / .12), rgb(255 255 255 / 0) 26%);
   box-shadow:inset 0 0 0 .6em rgb(255 255 255 / .32), inset 0 -.8em 1.4em rgb(255 255 255 / .22)}
 .usa-wcr-crystal::after {content:""; position:absolute; inset:0; opacity:0;
   background:linear-gradient(112deg, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / .7) 49%, rgb(255 255 255 / 0) 58%) 140% 0 / 300% 100% no-repeat}
@@ -79,6 +81,7 @@ html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) .usa-wcr [data-mo-re
 .usa-wcr-sun {fill:#fff4d2; stroke:#ffcf73; stroke-width:.9}
 .usa-wcr-moon {fill:#e6ebf6}
 .usa-wcr-star {fill:#dfe6f6}
+.usa-wcr-winshade {fill:none; stroke:rgb(0 0 0 / .24); stroke-width:2.6}
 .usa-wcr-winrim {fill:none; stroke:color-mix(in srgb, var(--wc-ink) 34%, transparent); stroke-width:.8; stroke-linejoin:round}
 .usa-wcr-hs polygon {fill:#000; opacity:.3}
 .usa-wcr-f {fill:var(--wc-ink)}
