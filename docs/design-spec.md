@@ -142,6 +142,10 @@ ships fewer pieces rather than weaker ones. The first piece made to this bar is
    until each pose passes the lines above. What was reworked is written down with the release.
    逐帧看过：在手机和桌面两种尺寸下看关键姿态，返工到每一帧都过得了上面几条。返工了什么，随版本写下来。
 
+Older pieces are brought up to the bar a few at a time, without changing how they are used (tags, attributes, events
+and CSS variables stay). Done so far: `<mo-switch>`, `<mo-segmented>`, `<mo-progress-ring>` (18.11).
+旧组件分批按这个标准重做，用法不变（标签、属性、事件和 CSS 变量都不动）。已重做：开关、分段控件、进度环（18.11）。
+
 ## Using it with an AI · 配合 AI 使用
 
 Open a card in the [library](https://harrisoncn.github.io/Motionary/showcase/library.html), press **Copy pack**, paste it
