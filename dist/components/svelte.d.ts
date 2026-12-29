@@ -2614,6 +2614,13 @@ interface LegacyAttributes {
         size?: string | boolean | number;
     };
     'usa-download-menu': {};
+    'usa-drafting-compass': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-draggable': {
         axis?: string | boolean | number;
         bounds?: string | boolean | number;
@@ -5333,6 +5340,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-slide-rule': {
+        a?: string | boolean | number;
+        b?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+    };
     'usa-slider': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -6304,6 +6318,13 @@ interface LegacyAttributes {
         items?: string | boolean | number;
         label?: string | boolean | number;
     };
+    'usa-vernier-caliper': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        locked?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-video-card': {
         duration?: string | boolean | number;
         label?: string | boolean | number;
@@ -6883,6 +6904,11 @@ interface LegacyEvents {
         'usa:progress': CustomEvent<any>;
     };
     'usa-download-menu': {};
+    'usa-drafting-compass': {
+        'usa:change': CustomEvent<any>;
+        'usa:circle': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
     'usa-draggable': {
         'usa:drag': CustomEvent<any>;
         'usa:drag-end': CustomEvent<any>;
@@ -8062,6 +8088,10 @@ interface LegacyEvents {
         'usa:confirm': CustomEvent<any>;
         'usa:reset': CustomEvent<any>;
     };
+    'usa-slide-rule': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+    };
     'usa-slider': {
         'usa:change': CustomEvent<any>;
         'usa:input': CustomEvent<any>;
@@ -8483,6 +8513,11 @@ interface LegacyEvents {
         'usa:refuse': CustomEvent<any>;
         'usa:take': CustomEvent<any>;
         'usa:vend': CustomEvent<any>;
+    };
+    'usa-vernier-caliper': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
+        'usa:lock': CustomEvent<any>;
     };
     'usa-video-card': {
         'usa:open': CustomEvent<any>;
