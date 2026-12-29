@@ -12,6 +12,11 @@ import css from './star-rating.css?raw';
  * (7.9): with `name` the value is submitted like `<usa-rating>`'s, which it
  * replaces in 8.0. Reduced motion: no pop,
  * burst or ripple.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a choice that lands with weight. The star under the
+ * finger sinks a little on press; on release it gives way, rises past its size and settles, the stars before it lift
+ * in a short wave, and six fine rays of light glint off it instead of a burst of dots. Warmer gold, a soft shadow in
+ * place of the glow, a lighter preview while hovering. Tags, attributes, events and CSS variables are unchanged.
  */
 export interface UsaStarRatingElement extends UsaElement {
   value: number;
@@ -94,8 +99,13 @@ export function defineStarRating(tag = 'usa-star-rating'): CustomElementConstruc
           });
           this.listen(this, 'pointerleave', () => {
             this.removeAttribute('data-preview');
+            this.press(-1);
             this.paint(this._v);
           });
+          // anticipation: the star under the finger sinks a little while pressed
+          this.listen(this, 'pointerdown', (e: PointerEvent) => this.press(Math.ceil(at(e)) - 1));
+          this.listen(this, 'pointerup', () => this.press(-1));
+          this.listen(this, 'pointercancel', () => this.press(-1));
           this.listen(this, 'click', (e: MouseEvent) => this.set(at(e as PointerEvent), true));
           this.listen(this, 'keydown', (e: KeyboardEvent) => {
             const k = e.key;
@@ -117,6 +127,10 @@ export function defineStarRating(tag = 'usa-star-rating'): CustomElementConstruc
           if (this.flag('readonly')) this.setAttribute('aria-label', `${this.str('label', 'Rating')}: ${this._v} of ${this.max}`);
         }
 
+        private press(i: number): void {
+          this._stars.forEach((s, k) => s.toggleAttribute('data-pressed', k === i && !this.reduced));
+        }
+
         private paint(v: number): void {
           this._stars.forEach((s, i) => s.style.setProperty('--usa-star-fill', `${(clampN(v - i, 0, 1) * 100).toFixed(0)}%`));
         }
@@ -131,13 +145,19 @@ export function defineStarRating(tag = 'usa-star-rating'): CustomElementConstruc
           const idx = Math.ceil(nv) - 1;
           if (!this.reduced && idx >= 0) {
             const star = this._stars[idx];
-            this.motion(star, [{ transform: 'scale(1)' }, { transform: 'scale(1.45) rotate(-12deg)', offset: 0.35 }, { transform: 'scale(.92)', offset: 0.7 }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.5,1)' });
-            this._stars.slice(0, idx).forEach((s, i) => this.motion(s, [{ transform: 'none' }, { transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 320, delay: i * 45, easing: 'ease-out' }));
-            for (let k = 0; k < 8; k++) {
+            const sunk = star.hasAttribute('data-pressed');
+            this.press(-1);
+            // it gives way, rises past its size and settles (from the sunk press when there was one)
+            this.motion(star, [{ transform: `scale(${sunk ? 0.86 : 1})` }, ...(sunk ? [] : [{ transform: 'scale(.88)', offset: 0.16 }]), { transform: 'scale(1.22)', offset: 0.46 }, { transform: 'scale(.97)', offset: 0.74 }, { transform: 'none' }], { duration: 540, easing: 'cubic-bezier(.25,.7,.35,1)' });
+            // the stars before it lift in a short wave
+            this._stars.slice(0, idx).forEach((s, i) => this.motion(s, [{ transform: 'none' }, { transform: 'translateY(-3px) scale(1.06)', offset: 0.42 }, { transform: 'none' }], { duration: 360, delay: 40 + (idx - 1 - i) * 32, easing: 'cubic-bezier(.3,.7,.4,1)' }));
+            // six fine rays of light glint off it
+            for (let k = 0; k < 6; k++) {
               const sp = part('span', 'usa-star-spark', { 'aria-hidden': 'true' });
               star.append(sp);
-              const a = (k / 8) * Math.PI * 2;
-              const anim = this.motion(sp, [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${(Math.cos(a) * 22).toFixed(1)}px), calc(-50% + ${(Math.sin(a) * 22).toFixed(1)}px)) scale(.2)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+              const a = k * 60 + 30;
+              const r0 = k % 2 ? 11 : 12, r1 = k % 2 ? 17 : 20;
+              const anim = this.motion(sp, [{ transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-${r0}px) scaleY(.3)`, opacity: 0 }, { transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-${(r0 + r1) / 2}px) scaleY(1)`, opacity: 1, offset: 0.35 }, { transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-${r1}px) scaleY(.2)`, opacity: 0 }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
               const rm = () => sp.remove();
               if (anim) anim.finished.then(rm, rm);
               else rm();

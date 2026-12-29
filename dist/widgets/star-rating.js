@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { p as part, c as clampN } from '../chunks/shared-ID-NeKim.js';
 
-var css = "usa-star-rating{display:inline-flex;gap:var(--usa-star-gap,4px);--usa-star-size:28px;--usa-star-on:#fbbf24;--usa-star-off:rgba(127,127,127,.28);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:8px}usa-star-rating[readonly]{cursor:default}usa-star-rating:focus-visible{outline:2px solid var(--usa-star-on);outline-offset:4px}.usa-star{position:relative;display:inline-block;width:var(--usa-star-size);height:var(--usa-star-size);--usa-star-fill:0%}.usa-star svg{display:block;width:100%;height:100%;overflow:visible;stroke:none}.usa-star-bg{fill:var(--usa-star-off)}.usa-star-fg{position:absolute;left:0;top:0;bottom:0;width:var(--usa-star-fill);overflow:hidden;transition:width .18s ease-out}.usa-star-fg svg{width:var(--usa-star-size);height:var(--usa-star-size);fill:var(--usa-star-on);filter:drop-shadow(0 1px 3px rgba(251,191,36,.45))}usa-star-rating[data-preview] .usa-star-fg{opacity:.8}.usa-star-spark{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--usa-star-on);pointer-events:none}@media (prefers-reduced-motion:reduce){.usa-star-fg{transition:none}}";
+var css = "usa-star-rating{display:inline-flex;gap:var(--usa-star-gap,4px);--usa-star-size:28px;--usa-star-on:#F2B23E;--usa-star-off:color-mix(in srgb,currentColor 14%,transparent);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:8px}usa-star-rating[readonly]{cursor:default}usa-star-rating:focus-visible{outline:2px solid color-mix(in srgb,var(--usa-star-on) 80%,#15171b);outline-offset:4px}.usa-star{position:relative;display:inline-block;width:var(--usa-star-size);height:var(--usa-star-size);--usa-star-fill:0%;transition:transform .14s cubic-bezier(.3,.7,.4,1)}.usa-star[data-pressed]{transform:scale(.86)}.usa-star svg{display:block;width:100%;height:100%;overflow:visible;stroke:none}.usa-star-bg{fill:var(--usa-star-off)}.usa-star-fg{position:absolute;left:0;top:0;bottom:0;width:var(--usa-star-fill);overflow:hidden;transition:width .2s cubic-bezier(.2,.8,.3,1),opacity .2s}.usa-star-fg svg{width:var(--usa-star-size);height:var(--usa-star-size);fill:var(--usa-star-on);filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--usa-star-on) 30%,#5a3a00 30%))}usa-star-rating[data-preview] .usa-star-fg{opacity:.55}.usa-star-spark{position:absolute;left:50%;top:50%;width:1.6px;height:6px;border-radius:1px;background:color-mix(in srgb,var(--usa-star-on) 75%,#fff);pointer-events:none;opacity:0}@media (prefers-reduced-motion:reduce){.usa-star-fg,.usa-star{transition:none}}";
 
 const PATHS = {
     star: 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z',
@@ -75,8 +75,13 @@ function defineStarRating(tag = 'usa-star-rating') {
                 });
                 this.listen(this, 'pointerleave', () => {
                     this.removeAttribute('data-preview');
+                    this.press(-1);
                     this.paint(this._v);
                 });
+                // anticipation: the star under the finger sinks a little while pressed
+                this.listen(this, 'pointerdown', (e) => this.press(Math.ceil(at(e)) - 1));
+                this.listen(this, 'pointerup', () => this.press(-1));
+                this.listen(this, 'pointercancel', () => this.press(-1));
                 this.listen(this, 'click', (e) => this.set(at(e), true));
                 this.listen(this, 'keydown', (e) => {
                     const k = e.key;
@@ -102,6 +107,9 @@ function defineStarRating(tag = 'usa-star-rating') {
                 if (this.flag('readonly'))
                     this.setAttribute('aria-label', `${this.str('label', 'Rating')}: ${this._v} of ${this.max}`);
             }
+            press(i) {
+                this._stars.forEach((s, k) => s.toggleAttribute('data-pressed', k === i && !this.reduced));
+            }
             paint(v) {
                 this._stars.forEach((s, i) => s.style.setProperty('--usa-star-fill', `${(clampN(v - i, 0, 1) * 100).toFixed(0)}%`));
             }
@@ -116,13 +124,19 @@ function defineStarRating(tag = 'usa-star-rating') {
                 const idx = Math.ceil(nv) - 1;
                 if (!this.reduced && idx >= 0) {
                     const star = this._stars[idx];
-                    this.motion(star, [{ transform: 'scale(1)' }, { transform: 'scale(1.45) rotate(-12deg)', offset: 0.35 }, { transform: 'scale(.92)', offset: 0.7 }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.5,1)' });
-                    this._stars.slice(0, idx).forEach((s, i) => this.motion(s, [{ transform: 'none' }, { transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 320, delay: i * 45, easing: 'ease-out' }));
-                    for (let k = 0; k < 8; k++) {
+                    const sunk = star.hasAttribute('data-pressed');
+                    this.press(-1);
+                    // it gives way, rises past its size and settles (from the sunk press when there was one)
+                    this.motion(star, [{ transform: `scale(${sunk ? 0.86 : 1})` }, ...(sunk ? [] : [{ transform: 'scale(.88)', offset: 0.16 }]), { transform: 'scale(1.22)', offset: 0.46 }, { transform: 'scale(.97)', offset: 0.74 }, { transform: 'none' }], { duration: 540, easing: 'cubic-bezier(.25,.7,.35,1)' });
+                    // the stars before it lift in a short wave
+                    this._stars.slice(0, idx).forEach((s, i) => this.motion(s, [{ transform: 'none' }, { transform: 'translateY(-3px) scale(1.06)', offset: 0.42 }, { transform: 'none' }], { duration: 360, delay: 40 + (idx - 1 - i) * 32, easing: 'cubic-bezier(.3,.7,.4,1)' }));
+                    // six fine rays of light glint off it
+                    for (let k = 0; k < 6; k++) {
                         const sp = part('span', 'usa-star-spark', { 'aria-hidden': 'true' });
                         star.append(sp);
-                        const a = (k / 8) * Math.PI * 2;
-                        const anim = this.motion(sp, [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${(Math.cos(a) * 22).toFixed(1)}px), calc(-50% + ${(Math.sin(a) * 22).toFixed(1)}px)) scale(.2)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+                        const a = k * 60 + 30;
+                        const r0 = k % 2 ? 11 : 12, r1 = k % 2 ? 17 : 20;
+                        const anim = this.motion(sp, [{ transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-${r0}px) scaleY(.3)`, opacity: 0 }, { transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-${(r0 + r1) / 2}px) scaleY(1)`, opacity: 1, offset: 0.35 }, { transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-${r1}px) scaleY(.2)`, opacity: 0 }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
                         const rm = () => sp.remove();
                         if (anim)
                             anim.finished.then(rm, rm);
