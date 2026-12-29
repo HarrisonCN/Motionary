@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_tabBar = require('../chunks/tab-bar-BimU8lM_.cjs');
+var widgets_tabBar = require('../chunks/tab-bar-BgLBx1ae.cjs');
 
 
 
