@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>bench</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F8F9FB;color:#121316}.g{display:flex;flex-wrap:wrap;gap:24px;padding:24px;justify-content:center}.c{background:#fff;border:1px solid #e4e6ec;border-radius:22px;padding:18px;display:grid;justify-items:center;gap:6px}.c.d{background:#050608}.c small{font:11px ui-monospace,monospace;color:#888}</style></head><body>
+<div class="g">
+<div class="c"><mo-watch-crown value="10:10" label="Alarm"></mo-watch-crown><small>idle 10:10</small></div>
+<div class="c"><mo-watch-crown id="pulled" value="15:00" label="Alarm"></mo-watch-crown><small>pulled 3 PM</small></div>
+<div class="c"><mo-watch-crown value="19:42" clock="24" label="Depart" style="--size:170px"></mo-watch-crown><small>24h 19:42</small></div>
+<div class="c d"><mo-watch-crown value="00:20" label="Night" style="--size:170px;--usa-watch-dial:#0e1014;--usa-watch-ink:#eef1f6"></mo-watch-crown><small>dark</small></div>
+</div>
+<script type="module">
+import { defineWatchCrown } from './js/entries/widgets/watch-crown.js';
+defineWatchCrown();
+const p=document.querySelector('#pulled .usa-wcr-crown');
+p.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerId:5,clientY:0}));
+</script></body></html>
