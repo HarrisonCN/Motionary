@@ -1,16 +1,24 @@
-usa-date-picker{--usa-dp-c:#7c5cff;display:inline-block;width:var(--usa-dp-w,280px);max-width:100%;padding:12px;border-radius:16px;background:var(--usa-dp-bg,#fff);color:#111827;box-shadow:0 10px 30px -12px rgba(0,0,0,.3);font:500 13px/1 system-ui,sans-serif;user-select:none}
-.usa-dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.usa-dp-title{font-weight:700;font-size:14px}
-.usa-dp-nav{width:30px;height:30px;border:0;border-radius:8px;background:none;color:inherit;font-size:18px;cursor:pointer}
-.usa-dp-nav:hover{background:rgba(127,127,127,.14)}
-.usa-dp-viewport{overflow:hidden}
+usa-date-picker{--usa-dp-c:#2456E8;display:inline-block;width:var(--usa-dp-w,280px);max-width:100%;padding:12px 12px 10px;border-radius:16px;background:var(--usa-dp-bg,#fff);color:#15171b;box-shadow:0 0 0 .5px rgb(18 19 22/.08),0 2px 4px rgb(18 19 22/.04),0 14px 32px -14px rgb(18 19 22/.28);font:500 13px/1 system-ui,sans-serif;user-select:none}
+.usa-dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;overflow:hidden}
+.usa-dp-title{font-weight:650;font-size:14px;letter-spacing:-.01em}
+.usa-dp-nav{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;background:none;color:color-mix(in srgb,currentColor 70%,transparent);font-size:19px;line-height:1;cursor:pointer;transition:background .18s,color .18s,transform .14s}
+.usa-dp-nav:hover{background:color-mix(in srgb,currentColor 7%,transparent);color:inherit}
+.usa-dp-nav:active{transform:scale(.92)}
+.usa-dp-nav:focus-visible{outline:2px solid var(--usa-dp-c);outline-offset:1px}
+.usa-dp-viewport{position:relative;overflow:hidden}
+.usa-dp-grid{position:relative;z-index:1}
+.usa-dp-ghost{position:absolute;inset:0 0 auto;pointer-events:none}
+.usa-dp-disc{position:absolute;left:0;top:0;z-index:0;border-radius:50%;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/0) 60%),var(--usa-dp-c);box-shadow:0 1px 1px rgb(18 19 22/.12),0 4px 10px -4px color-mix(in srgb,var(--usa-dp-c) 60%,transparent);pointer-events:none}
+.usa-dp-disc[hidden]{display:none}
 .usa-dp-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.usa-dp-dow{margin-bottom:4px;font-size:11px;opacity:.55;text-align:center}
-.usa-dp-day{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;cursor:pointer;font-variant-numeric:tabular-nums;outline:none;transition:background .2s,color .2s}
-.usa-dp-day:hover{background:rgba(124,92,255,.12)}
-.usa-dp-day[data-out]{opacity:.35}
-.usa-dp-day[data-today]{box-shadow:inset 0 0 0 1.5px var(--usa-dp-c)}
-.usa-dp-day[aria-selected="true"]{background:var(--usa-dp-c);color:#fff}
-.usa-dp-day[aria-disabled]{opacity:.2;cursor:not-allowed;text-decoration:line-through}
-.usa-dp-day:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--usa-dp-c)}
-@media (prefers-reduced-motion:reduce){.usa-dp-day{transition:none}}
+.usa-dp-dow{margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.02em;color:color-mix(in srgb,currentColor 45%,transparent);text-align:center}
+.usa-dp-day{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;cursor:pointer;font-variant-numeric:tabular-nums;outline:none;transition:background .18s,color .22s}
+.usa-dp-day:hover:not([aria-selected="true"]):not([aria-disabled]){background:color-mix(in srgb,var(--usa-dp-c) 9%,transparent)}
+.usa-dp-day[data-out]{color:color-mix(in srgb,currentColor 32%,transparent)}
+.usa-dp-day[data-today]{color:var(--usa-dp-c);font-weight:700}
+.usa-dp-day[data-today]::after{content:"";position:absolute;bottom:13%;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.usa-dp-day[aria-selected="true"],.usa-dp-ghost [data-sel]{color:#fff;font-weight:650}
+.usa-dp-ghost [data-sel]{background:var(--usa-dp-c)}
+.usa-dp-day[aria-disabled]{color:color-mix(in srgb,currentColor 22%,transparent);cursor:not-allowed;text-decoration:line-through}
+.usa-dp-day:focus-visible{box-shadow:0 0 0 2px var(--usa-dp-bg,#fff),0 0 0 4px var(--usa-dp-c)}
+@media (prefers-reduced-motion:reduce){.usa-dp-day,.usa-dp-nav{transition:none}}
