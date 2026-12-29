@@ -25,26 +25,27 @@ export interface UsaVernierCaliperElement extends UsaElement {
 }
 
 const MAX = 100;
-const K = 2.4; // drawing units a millimetre; the jaws meet at x = 40
-const X0 = 40;
+const K = 2.4; // drawing units a millimetre
+// the jaws meet at x = 40; both scales start 14 units in from the jaw faces (on the beam and on the slider alike), so the vernier sits on its plate
+const S0 = 54;
 const PITCH = VERNIER.pitch * K;
 
 /* the beam: main scale ticks rising from its lower edge, centimetre figures, the maker's line */
 const MAIN = /*#__PURE__*/ Array.from({ length: MAX + 1 }, (_, i) => {
-  const x = (X0 + i * K).toFixed(2), h = i % 10 === 0 ? 7 : i % 5 === 0 ? 5 : 3.2;
+  const x = (S0 + i * K).toFixed(2), h = i % 10 === 0 ? 7 : i % 5 === 0 ? 5 : 3.2;
   return `M${x} 56V${(56 - h).toFixed(1)}`;
 }).join('');
-const FIGS = /*#__PURE__*/ Array.from({ length: 11 }, (_, i) => `<text x="${X0 + i * 10 * K}" y="45.6">${i}</text>`).join('');
+const FIGS = /*#__PURE__*/ Array.from({ length: 11 }, (_, i) => `<text x="${S0 + i * 10 * K}" y="45.6">${i}</text>`).join('');
 /* the vernier: 20 divisions over 39 mm, falling from the slider's upper edge, figured in tenths of a millimetre */
 const VTICK = /*#__PURE__*/ Array.from({ length: VERNIER.divisions + 1 }, (_, i) => {
-  const x = (X0 + i * PITCH).toFixed(2), h = i % 4 === 0 ? 5.2 : i % 2 === 0 ? 4 : 3;
+  const x = (S0 + i * PITCH).toFixed(2), h = i % 4 === 0 ? 5.2 : i % 2 === 0 ? 4 : 3;
   return `M${x} 57V${(57 + h).toFixed(1)}`;
 }).join('');
 const VLIT = /*#__PURE__*/ Array.from({ length: VERNIER.divisions + 1 }, (_, i) => {
-  const x = (X0 + i * PITCH).toFixed(2), h = i % 4 === 0 ? 5.2 : i % 2 === 0 ? 4 : 3;
+  const x = (S0 + i * PITCH).toFixed(2), h = i % 4 === 0 ? 5.2 : i % 2 === 0 ? 4 : 3;
   return `<path class="usa-vcal-vl" d="M${x} 56.6V${(57.4 + h).toFixed(1)}"/>`;
 }).join('');
-const VFIGS = /*#__PURE__*/ [0, 2, 4, 6, 8, 10].map((t, j) => `<text x="${(X0 + j * 4 * PITCH).toFixed(2)}" y="68.4">${t}</text>`).join('');
+const VFIGS = /*#__PURE__*/ [0, 2, 4, 6, 8, 10].map((t, j) => `<text x="${(S0 + j * 4 * PITCH).toFixed(2)}" y="68.4">${t}</text>`).join('');
 const WHEEL = /*#__PURE__*/ Array.from({ length: 18 }, (_, i) => `<rect x="-0.55" y="-7.2" width="1.1" height="2.6" rx=".5" transform="rotate(${i * 20})"/>`).join('');
 
 const BASE = `
@@ -78,15 +79,15 @@ const SLIDER = `
   </radialGradient>
 </defs>
 <path class="usa-vcal-ijaw" d="M40 30V8.6L43.6 10.4 49 26Z" fill="url(#usa-vcal-g-body)"/>
-<path class="usa-vcal-body" d="M40 23.4H143.2Q146 23.4 146 26.2V30H52V56H146V70.2Q146 73 143.2 73H54L51 112 40 118Z" fill="url(#usa-vcal-g-body)"/>
-<path class="usa-vcal-plate" d="M52 56.4H145.6V72.4H52Z" fill="url(#usa-vcal-g-plate)"/>
-<path class="usa-vcal-chamfer" d="M52 56.6H145.6"/>
+<path class="usa-vcal-body" d="M40 23.4H149.2Q152 23.4 152 26.2V30H52V56H152V70.2Q152 73 149.2 73H54L51 112 40 118Z" fill="url(#usa-vcal-g-body)"/>
+<path class="usa-vcal-plate" d="M52 56.4H151.6V72.4H52Z" fill="url(#usa-vcal-g-plate)"/>
+<path class="usa-vcal-chamfer" d="M52 56.6H151.6"/>
 <path class="usa-vcal-face" d="M40.2 30V118"/>
 <path class="usa-vcal-shine" d="${VTICK}" transform="translate(.5 0)"/>
 <path class="usa-vcal-ticks" d="${VTICK}"/>
 <g class="usa-vcal-lit">${VLIT}</g>
 <g class="usa-vcal-vfigs">${VFIGS}</g>
-<g class="usa-vcal-screw" transform="translate(126 26.6)"><circle r="4.6" fill="url(#usa-vcal-g-knurl)"/><circle class="usa-vcal-screwrim" r="4.6"/><path class="usa-vcal-slot" d="M-3 0H3"/></g>
+<g class="usa-vcal-screw" transform="translate(132 26.6)"><circle r="4.6" fill="url(#usa-vcal-g-knurl)"/><circle class="usa-vcal-screwrim" r="4.6"/><path class="usa-vcal-slot" d="M-3 0H3"/></g>
 <g class="usa-vcal-wheelg" transform="translate(98 80.4)">
   <circle class="usa-vcal-wshadow" r="7.6" cy="1.2"/>
   <circle r="7.2" fill="url(#usa-vcal-g-knurl)"/>
@@ -184,7 +185,7 @@ export function defineVernierCaliper(tag = 'usa-vernier-caliper'): CustomElement
       const draw = () => {
         slider.style.translate = `${Math.round(shown * K * 1000) / 1000}em 0`;
         knurls.setAttribute('transform', `rotate(${-wheelTurn(shown)})`);
-        slot.setAttribute('transform', `translate(126 26.6) rotate(${Math.round(screwA * 10) / 10})`);
+        slot.setAttribute('transform', `translate(132 26.6) rotate(${Math.round(screwA * 10) / 10})`);
         for (let i = 0; i < lit.length; i++) {
           const w = Math.max(0, 1 - vernierMiss(shown, i) / VERNIER.resolution);
           lit[i].style.opacity = String(Math.round(w * w * 1000) / 1000);

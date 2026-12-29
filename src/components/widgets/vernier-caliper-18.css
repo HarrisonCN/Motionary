@@ -30,10 +30,10 @@
   background:linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / .7) 18%, rgb(255 255 255 / .35) 50%, rgb(255 255 255 / .75) 82%, rgb(255 255 255 / 0))}
 
 /* hit areas on the moving slider (in drawing units, at the closed position) */
-.usa-vcal-grip {position:absolute; left:36em; top:18em; width:114em; height:104em; pointer-events:auto; cursor:grab; touch-action:none}
+.usa-vcal-grip {position:absolute; left:36em; top:18em; width:120em; height:104em; pointer-events:auto; cursor:grab; touch-action:none}
 .usa-vcal[data-held] .usa-vcal-grip {cursor:grabbing}
 .usa-vcal-wheel {position:absolute; left:84em; top:68em; width:28em; height:28em; border-radius:50%; pointer-events:auto; cursor:ns-resize; touch-action:none}
-.usa-vcal-lock {position:absolute; left:114em; top:14em; width:24em; height:24em; margin:0; padding:0; border:0; border-radius:50%; background:none; pointer-events:auto; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.usa-vcal-lock {position:absolute; left:120em; top:14em; width:24em; height:24em; margin:0; padding:0; border:0; border-radius:50%; background:none; pointer-events:auto; cursor:pointer; -webkit-tap-highlight-color:transparent}
 .usa-vcal-lock:focus-visible {outline:2px solid var(--vc-accent); outline-offset:-4px}
 .usa-vcal[data-disabled] :is(.usa-vcal-grip, .usa-vcal-wheel, .usa-vcal-lock) {cursor:not-allowed}
 

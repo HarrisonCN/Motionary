@@ -89,9 +89,8 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
     await page.locator('#rule').screenshot({ path: `${DIR}/${info.project.name}-${size}-rule-held.png` });
     await page.mouse.up();
     const rule = await page.locator('#sr .usa-srul-rule').boundingBox();
-    await page.locator('#rule [data-ab="6,1.2"]').count();
     await page.locator('#sr .usa-srul-key').nth(0).focus();
-    await page.mouse.click(rule.x + rule.width * 0.05, rule.y + rule.height * 0.12);
+    await page.mouse.click(rule.x + rule.width * 0.9, rule.y + rule.height * 0.12);
     await page.waitForTimeout(400);
     await shot(`${size}-rule-off`, '#rule');
 
