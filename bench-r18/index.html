@@ -1,19 +1,19 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r18 before</title>
 <style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F8F9FB}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:22px}.c{background:#fff;border:1px solid #e4e6ec;border-radius:20px;padding:20px;display:grid;gap:14px;justify-items:center}.c small{font:11px ui-monospace,monospace;color:#888}.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}</style></head><body><div class="g">
-<div class="c"><div class="row"><mo-switch variant="ios" checked label="Wi-Fi"></mo-switch><mo-switch variant="daynight" label="Dark mode"></mo-switch><mo-switch variant="bounce" label="B"></mo-switch><mo-switch variant="liquid" checked label="L"></mo-switch></div><small>switch</small></div>
-<div class="c"><mo-segmented value="week"><button value="day">Day</button><button value="week">Week</button><button value="month">Month</button></mo-segmented><mo-segmented variant="pill" value="b"><button value="a">List</button><button value="b">Grid</button></mo-segmented><small>segmented</small></div>
-<div class="c"><mo-star-rating value="3.5" step="0.5"></mo-star-rating><mo-star-rating value="4" icon="heart"></mo-star-rating><small>star-rating</small></div>
-<div class="c"><div class="row"><mo-progress-ring value="64"></mo-progress-ring><mo-progress-ring kind="gauge" value="40"></mo-progress-ring></div><mo-progress-ring kind="bar" value="72" style="width:220px"></mo-progress-ring><small>progress-ring</small></div>
-<div class="c"><mo-stepper value="1" steps="Cart|Address|Pay|Done"></mo-stepper><small>stepper</small></div>
-<div class="c"><mo-tab-bar></mo-tab-bar><small>tab-bar</small></div>
+<div class="c"><div class="row"><usa-switch variant="ios" checked label="Wi-Fi"></usa-switch><usa-switch variant="daynight" label="Dark mode"></usa-switch><usa-switch variant="bounce" label="B"></usa-switch><usa-switch variant="liquid" checked label="L"></usa-switch></div><small>switch</small></div>
+<div class="c"><usa-segmented value="week"><button value="day">Day</button><button value="week">Week</button><button value="month">Month</button></usa-segmented><usa-segmented variant="pill" value="b"><button value="a">List</button><button value="b">Grid</button></usa-segmented><small>segmented</small></div>
+<div class="c"><usa-star-rating value="3.5" step="0.5"></usa-star-rating><usa-star-rating value="4" icon="heart"></usa-star-rating><small>star-rating</small></div>
+<div class="c"><div class="row"><usa-progress-ring value="64"></usa-progress-ring><usa-progress-ring kind="gauge" value="40"></usa-progress-ring></div><usa-progress-ring kind="bar" value="72" style="width:220px"></usa-progress-ring><small>progress-ring</small></div>
+<div class="c"><usa-stepper value="1" steps="Cart|Address|Pay|Done"></usa-stepper><small>stepper</small></div>
+<div class="c"><usa-tab-bar></usa-tab-bar><small>tab-bar</small></div>
 </div>
 <script type="module">
-import { defineMoAliases } from '../dist/components/mo.js';
+
 import { defineSwitch } from '../dist/widgets/switch.js';
 import { defineSegmented } from '../dist/widgets/segmented.js';
 import { defineStarRating } from '../dist/widgets/star-rating.js';
 import { defineProgressRing } from '../dist/widgets/progress-ring.js';
 import { defineStepper } from '../dist/widgets/stepper.js';
 import { defineTabBar } from '../dist/widgets/tab-bar.js';
-defineMoAliases(); defineSwitch(); defineSegmented(); defineStarRating(); defineProgressRing(); defineStepper(); defineTabBar();
+defineSwitch(); defineSegmented(); defineStarRating(); defineProgressRing(); defineStepper(); defineTabBar();
 </script></body></html>
