@@ -10,6 +10,11 @@ import css from './pagination.css?raw';
  * `total`, `page` (1-based), `siblings` (pages each side, 1). Prev / next
  * buttons, ellipses, `aria-current="page"`; event `usa:change` (`{ page }`).
  * Reduced motion: the ink jumps and numbers do not slide.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): the ink's two edges travel on their own springs, the edge in
+ * front stiffer, so it reaches toward the new page and the back edge catches up (sampled into one animation, no more
+ * squash of the whole pill), and numbers that enter the window slide in on the same feel. Lit cobalt pill, tabular
+ * numbers. Tags, attributes, events and CSS variables are unchanged.
  */
 export interface UsaPaginationElement extends UsaElement {
   page: number;
@@ -26,6 +31,30 @@ export function pageWindow(page: number, total: number, siblings = 1): (number |
   for (let p = lo; p <= hi; p++) out.push(p);
   if (hi < total - 1) out.push('…');
   if (total > 1) out.push(total);
+  return out;
+}
+
+/**
+ * The ink's travel from `[x0, w0]` to `[x1, w1]`: each edge on a unit-mass spring, the one in front stiffer.
+ * Returns `[left, width]` at `n + 1` even steps over `ms` (the last one exactly the target).
+ */
+export function inkTravel(x0: number, w0: number, x1: number, w1: number, ms = 520, n = 26): [number, number][] {
+  const right = x1 >= x0;
+  const lead = { k: 460, c: 36 }, trail = { k: 190, c: 25 };
+  let l = x0, r = x0 + w0, lv = 0, rv = 0;
+  const out: [number, number][] = [[x0, w0]];
+  const dt = ms / 1000 / n;
+  for (let i = 1; i <= n; i++) {
+    for (let j = 0; j < 4; j++) {
+      const h = dt / 4;
+      const sl = right ? trail : lead, sr = right ? lead : trail;
+      lv += (-sl.k * (l - x1) - sl.c * lv) * h;
+      rv += (-sr.k * (r - x1 - w1) - sr.c * rv) * h;
+      l += lv * h;
+      r += rv * h;
+    }
+    out.push(i === n ? [x1, w1] : [Math.min(l, r), Math.abs(r - l)]);
+  }
   return out;
 }
 
@@ -105,7 +134,7 @@ export function definePagination(tag = 'usa-pagination'): CustomElementConstruct
             b.dataset.page = String(p);
             if (p === this._page) b.setAttribute('aria-current', 'page');
             list.appendChild(b);
-            if (dir && !old.has(String(p)) && !this.reduced) this.motion(b, [{ transform: `translateX(${dir * 14}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'ease-out' });
+            if (dir && !old.has(String(p)) && !this.reduced) this.motion(b, [{ transform: `translateX(${dir * 12}px)`, opacity: 0 }, { transform: `translateX(${dir * -1.5}px)`, opacity: 1, offset: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.25,.7,.35,1)' });
           }
           (this.querySelector('.usa-pg-prev') as HTMLButtonElement).disabled = this._page <= 1;
           (this.querySelector('.usa-pg-next') as HTMLButtonElement).disabled = this._page >= this.total;
@@ -117,10 +146,17 @@ export function definePagination(tag = 'usa-pagination'): CustomElementConstruct
           const ink = this._ink;
           if (!cur || !ink) return;
           const from = ink.style.transform;
+          const fromW = parseFloat(ink.style.width) || cur.offsetWidth;
           const to = `translateX(${cur.offsetLeft}px)`;
           ink.style.width = cur.offsetWidth + 'px';
           ink.style.transform = to;
-          if (animate && from && from !== to && !this.reduced) this.motion(ink, [{ transform: from }, { transform: `${to} scaleX(1.35) scaleY(.8)`, offset: 0.55 }, { transform: to }], { duration: 420, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+          if (!animate || !from || from === to || this.reduced) return;
+          const x0 = parseFloat(/translateX\(([-\d.]+)px\)/.exec(from)?.[1] ?? '0');
+          this.motion(
+            ink,
+            inkTravel(x0, fromW, cur.offsetLeft, cur.offsetWidth).map(([x, w]) => ({ transform: `translateX(${x.toFixed(2)}px)`, width: `${w.toFixed(2)}px` })),
+            { duration: 520, easing: 'linear' }
+          );
         }
 
         go(p: number): void {
