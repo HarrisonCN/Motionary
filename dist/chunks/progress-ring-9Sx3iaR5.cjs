@@ -4,9 +4,27 @@ var components_offscreen = require('../components/offscreen.cjs');
 var base = require('./base-Gf7P220y.cjs');
 var shared = require('./shared-Cy83NvQG.cjs');
 
-var css = "usa-progress-ring{position:relative;display:inline-block;vertical-align:middle;width:var(--usa-pr-size,120px);aspect-ratio:1;--usa-pr-color:#7c5cff;--usa-pr-track:rgba(127,127,127,.18);--usa-pr-width:9;font:700 calc(var(--usa-pr-size,120px)*.2)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}usa-progress-ring[data-variant=\"semi\"]{aspect-ratio:100/56}.usa-pr-label{position:absolute;inset:0;display:grid;place-items:center}usa-progress-ring[data-variant=\"semi\"] .usa-pr-label{place-items:end center}usa-progress-ring[data-variant=\"bar\"]{display:inline-flex;width:var(--usa-pr-size,100%);aspect-ratio:auto;gap:10px;align-items:center;font-size:14px}usa-progress-ring[data-variant=\"bar\"]>.usa-pr-track{flex:1 1 auto;min-width:40px}usa-progress-ring[data-variant=\"bar\"] .usa-pr-label{position:static;display:inline}usa-progress-ring .usa-pr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.usa-pr-svg path{fill:none;stroke-width:var(--usa-pr-width);stroke-linecap:round}.usa-pr-svg .usa-pr-track{stroke:var(--usa-pr-track)}.usa-pr-svg .usa-pr-arc{stroke:var(--usa-pr-color)}usa-progress-ring[data-variant=\"semi\"] .usa-pr-label{padding-bottom:2%}.usa-pr-track:is(div){height:10px;border-radius:999px;background:var(--usa-pr-track);overflow:hidden}.usa-pr-fill{height:100%;border-radius:inherit;background:var(--usa-pr-color);transform-origin:0 50%;transform:scaleX(0)}usa-progress-ring[data-indeterminate] .usa-pr-svg{animation:usa-pr-spin 1.1s linear infinite}usa-progress-ring[data-indeterminate] .usa-pr-fill{width:35%;transform:none!important;animation:usa-pr-slide 1.3s ease-in-out infinite}@keyframes usa-pr-spin{to{transform:rotate(360deg)}}@keyframes usa-pr-slide{from{margin-left:-35%}to{margin-left:100%}}usa-odometer{display:inline-flex;align-items:flex-end;font-variant-numeric:tabular-nums;line-height:1.15}.usa-odo-row{display:inline-flex;align-items:flex-end}.usa-odo-col{display:inline-block;height:1.15em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}.usa-odo-strip{display:block;white-space:pre;line-height:1.15em;text-align:center}.usa-odo-sym{display:inline-block;height:1.15em}@media (prefers-reduced-motion:reduce){usa-progress-ring[data-indeterminate] .usa-pr-svg,usa-progress-ring[data-indeterminate] .usa-pr-fill{animation-duration:4s}}";
+var css = "usa-progress-ring{position:relative;display:inline-block;vertical-align:middle;width:var(--usa-pr-size,120px);aspect-ratio:1;--usa-pr-color:#2456E8;--usa-pr-track:color-mix(in srgb,#15171b 8%,transparent);--usa-pr-width:8;font:600 calc(var(--usa-pr-size,120px)*.22)/1 Inter,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}usa-progress-ring[data-variant=\"semi\"]{aspect-ratio:100/56}.usa-pr-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.usa-pr-val{white-space:nowrap}.usa-pr-pct{font-size:.5em;font-weight:600;letter-spacing:0;margin-left:.1em;opacity:.5;vertical-align:.62em}usa-progress-ring[data-variant=\"semi\"] .usa-pr-label{align-items:flex-end}usa-progress-ring[data-variant=\"bar\"]{display:inline-flex;width:var(--usa-pr-size,100%);aspect-ratio:auto;gap:12px;align-items:center;font-size:14px;letter-spacing:-.01em}usa-progress-ring[data-variant=\"bar\"]>.usa-pr-track{flex:1 1 auto;min-width:40px}usa-progress-ring[data-variant=\"bar\"] .usa-pr-label{position:static;display:inline-flex;align-items:baseline;min-width:3.2ch;justify-content:flex-end}usa-progress-ring[data-variant=\"bar\"] .usa-pr-pct{vertical-align:baseline;font-size:.8em}usa-progress-ring .usa-pr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.usa-pr-svg path{fill:none;stroke-width:var(--usa-pr-width);stroke-linecap:round}.usa-pr-svg .usa-pr-track{stroke:var(--usa-pr-track)}.usa-pr-svg .usa-pr-arc{stroke:var(--usa-pr-color)}usa-progress-ring[data-variant=\"semi\"] .usa-pr-label{padding-bottom:2%}.usa-pr-track:is(div){height:8px;border-radius:999px;background:var(--usa-pr-track);box-shadow:inset 0 1px 1px rgb(18 19 22/.08);overflow:hidden}.usa-pr-fill{height:100%;border-radius:inherit;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/0) 60%),var(--usa-pr-color);transform-origin:0 50%;transform:scaleX(0)}usa-progress-ring[data-indeterminate] .usa-pr-svg{animation:usa-pr-spin 1.1s linear infinite}usa-progress-ring[data-indeterminate] .usa-pr-fill{width:35%;transform:none!important;animation:usa-pr-slide 1.3s ease-in-out infinite}@keyframes usa-pr-spin{to{transform:rotate(360deg)}}@keyframes usa-pr-slide{from{margin-left:-35%}to{margin-left:100%}}usa-odometer{display:inline-flex;align-items:flex-end;font-variant-numeric:tabular-nums;line-height:1.15}.usa-odo-row{display:inline-flex;align-items:flex-end}.usa-odo-col{display:inline-block;height:1.15em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}.usa-odo-strip{display:block;white-space:pre;line-height:1.15em;text-align:center}.usa-odo-sym{display:inline-block;height:1.15em}@media (prefers-reduced-motion:reduce){usa-progress-ring[data-indeterminate] .usa-pr-svg,usa-progress-ring[data-indeterminate] .usa-pr-fill{animation-duration:4s}}";
 
 const PROGRESS_VARIANTS = ['ring', 'bar', 'semi'];
+/**
+ * The arc's spring as a function of time: where a damped spring (damping ratio 0.72) started at 0 with speed `v0`
+ * (in units of the whole move per second) is at `t` seconds of a move that takes `dur` seconds, 0 → 1. Settles at 1;
+ * a move that is caught mid-flight passes its speed on as `v0`.
+ */
+function ringSpring(t, dur, v0 = 0) {
+    const zeta = 0.72;
+    const w = 7.2 / Math.max(0.05, dur); // natural frequency: settled to ~0.1 % by the end of `dur`
+    const wd = w * Math.sqrt(1 - zeta * zeta);
+    const e = Math.exp(-zeta * w * t);
+    // x(t) = 1 - e^(-ζωt) (cos ωd t + ((ζω - v0) / ωd) sin ωd t), from x(0) = 0, x'(0) = v0
+    return 1 - e * (Math.cos(wd * t) + ((zeta * w - v0) / wd) * Math.sin(wd * t));
+}
+/** The spring's speed (same units as `ringSpring`'s `v0`). */
+function ringSpringV(t, dur, v0 = 0) {
+    const h = 1e-4;
+    return (ringSpring(t + h, dur, v0) - ringSpring(Math.max(0, t - h), dur, v0)) / (t > h ? 2 * h : h);
+}
 const NS = 'http://www.w3.org/2000/svg';
 function defineProgressRing(tag = 'usa-progress-ring') {
     return base.defineElement(tag, (Base) => {
@@ -14,6 +32,8 @@ function defineProgressRing(tag = 'usa-progress-ring') {
             constructor() {
                 super(...arguments);
                 this._shown = 0;
+                this._now = 0; // where the arc is drawn now (fraction), and how fast it is going (fraction / s)
+                this._vel = 0;
                 this._arc = null;
                 this._label = null;
                 this._len = 1;
@@ -83,6 +103,8 @@ function defineProgressRing(tag = 'usa-progress-ring') {
                     this._label.hidden = true;
                 this.append(this._label);
                 this._shown = 0;
+                this._now = 0;
+                this._vel = 0;
                 this.onCleanup(() => {
                     if (this._raf && typeof cancelAnimationFrame === 'function')
                         base.caf(this._raf);
@@ -110,36 +132,62 @@ function defineProgressRing(tag = 'usa-progress-ring') {
                 }
                 const target = shared.clampN(v, 0, max) / max;
                 this.setAttribute('aria-valuenow', String(shared.clampN(v, 0, max)));
-                const from = this._shown;
+                const prev = this._shown;
                 this._shown = target;
+                // the number and a smaller per-cent sign (textContent stays "25%")
                 const label = (f) => {
-                    if (this._label)
-                        this._label.textContent = `${Math.round(f * 100)}%`;
+                    const el = this._label;
+                    if (!el)
+                        return;
+                    const n = String(Math.round(shared.clampN(f, 0, 1) * 100));
+                    let val = el.firstElementChild;
+                    if (!val || !val.classList.contains('usa-pr-val') || val.firstChild?.nodeType !== 3) {
+                        el.textContent = '';
+                        val = shared.part('span', 'usa-pr-val');
+                        val.append(document.createTextNode(n), shared.part('span', 'usa-pr-pct', {}, '%'));
+                        el.append(val);
+                    }
+                    else if (val.firstChild.textContent !== n)
+                        val.firstChild.textContent = n;
                 };
                 if (this._raf && typeof cancelAnimationFrame === 'function')
                     base.caf(this._raf);
+                this._raf = 0;
                 if (this.reduced || typeof requestAnimationFrame !== 'function') {
+                    this._now = target;
+                    this._vel = 0;
                     this.paint(target);
                     label(target);
                 }
                 else {
+                    // carry on from where the arc is now and how fast it moves, so a new value mid-flight never jumps
+                    const from = this._now;
+                    const span = target - from;
+                    const dur = Math.max(60, this.num('duration', 900)) / 1000;
+                    const v0 = Math.abs(span) > 1e-6 ? this._vel / span : 0;
                     const t0 = performance.now();
-                    const dur = this.num('duration', 900);
                     const step = (now) => {
-                        const k = Math.min(1, (now - t0) / dur);
-                        // ease-out-back: a little overshoot, then settle
-                        const c = 1.4;
-                        const e = 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2);
-                        const f = from + (target - from) * e;
-                        this.paint(f);
-                        label(from + (target - from) * Math.min(1, k * 1.15));
-                        this._raf = k < 1 ? components_offscreen.raf(step) : 0;
-                        if (k >= 1)
+                        const t = Math.max(0, (now - t0) / 1000);
+                        const k = t / dur;
+                        if (k >= 1 || Math.abs(span) < 1e-6) {
+                            this._now = target;
+                            this._vel = 0;
                             this.paint(target);
+                            label(target);
+                            this._raf = 0;
+                            return;
+                        }
+                        const x = ringSpring(t, dur, v0);
+                        this._now = from + span * x;
+                        this._vel = span * ringSpringV(t, dur, v0);
+                        this.paint(this._now);
+                        // the number rides the same spring but never reads past where it is going
+                        label(span >= 0 ? Math.min(target, this._now) : Math.max(target, this._now));
+                        this._raf = components_offscreen.raf(step, this);
                     };
                     this._raf = components_offscreen.raf(step, this);
                 }
-                if (target >= 1 && from < 1)
+                if (target >= 1 && prev < 1)
                     this.emit('complete', { value: v });
             }
         }
@@ -260,4 +308,4 @@ function defineOdometer(tag = 'usa-odometer') {
 exports.PROGRESS_VARIANTS = PROGRESS_VARIANTS;
 exports.defineOdometer = defineOdometer;
 exports.defineProgressRing = defineProgressRing;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/progress-ring-v9V65Sbr.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/progress-ring-9Sx3iaR5.cjs.map

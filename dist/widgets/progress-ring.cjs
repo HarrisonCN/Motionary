@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_odometer = require('../chunks/progress-ring-v9V65Sbr.cjs');
+var widgets_odometer = require('../chunks/progress-ring-9Sx3iaR5.cjs');
 
 
 
