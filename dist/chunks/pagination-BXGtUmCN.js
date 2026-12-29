@@ -2,7 +2,7 @@ import { f as defineElement } from './base-CyfWSCZg.js';
 import { w as watchViewport } from './viewport-CcxjOhV6.js';
 import { d as dropParts, c as clampN } from './shared-ID-NeKim.js';
 
-var css = "usa-pagination{--usa-pg-c:#7c5cff;display:inline-flex;align-items:center;gap:4px;max-width:100%;font:600 14px/1 system-ui,sans-serif}.usa-pg-list{position:relative;display:inline-flex;align-items:center;gap:2px;isolation:isolate}.usa-pg-ink{position:absolute;left:0;top:0;height:100%;width:0;border-radius:10px;background:var(--usa-pg-c);z-index:-1;transition:width .3s}.usa-pg-btn{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer;transition:color .25s,background .2s}.usa-pg-btn:hover:not(:disabled):not([aria-current]){background:rgba(127,127,127,.14)}.usa-pg-btn[aria-current=\"page\"]{color:#fff}.usa-pg-btn:disabled{opacity:.35;cursor:default}.usa-pg-btn:focus-visible{outline:2px solid var(--usa-pg-c);outline-offset:2px}.usa-pg-gap{min-width:20px;text-align:center;opacity:.6}@media (max-width:420px){.usa-pg-btn{min-width:28px;height:30px;padding:0 3px}}@media (prefers-reduced-motion:reduce){.usa-pg-ink{transition:none}}";
+var css = "usa-pagination{--usa-pg-c:#2456E8;display:inline-flex;align-items:center;gap:4px;max-width:100%;font:600 14px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}.usa-pg-list{position:relative;display:inline-flex;align-items:center;gap:2px;isolation:isolate}.usa-pg-ink{position:absolute;left:0;top:0;height:100%;width:0;border-radius:10px;background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/0) 60%),var(--usa-pg-c);box-shadow:0 1px 1px rgb(18 19 22/.14),0 4px 10px -4px color-mix(in srgb,var(--usa-pg-c) 60%,transparent);z-index:-1}.usa-pg-btn{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer;transition:color .22s,background .18s,transform .14s}.usa-pg-btn:hover:not(:disabled):not([aria-current]){background:color-mix(in srgb,currentColor 8%,transparent)}.usa-pg-btn:active:not(:disabled):not([aria-current]){transform:scale(.94)}.usa-pg-btn[aria-current=\"page\"]{color:#fff}.usa-pg-prev,.usa-pg-next{font-size:19px;font-weight:500;color:color-mix(in srgb,currentColor 75%,transparent)}.usa-pg-btn:disabled{opacity:.3;cursor:default}.usa-pg-btn:focus-visible{outline:2px solid var(--usa-pg-c);outline-offset:2px}.usa-pg-gap{min-width:20px;text-align:center;opacity:.45;letter-spacing:.05em}@media (max-width:420px){.usa-pg-btn{min-width:28px;height:30px;padding:0 3px}}@media (prefers-reduced-motion:reduce){.usa-pg-btn{transition:none}}";
 
 /** The visible page list: numbers and `'…'` gaps (1-based). */
 function pageWindow(page, total, siblings = 1) {
@@ -18,6 +18,29 @@ function pageWindow(page, total, siblings = 1) {
         out.push('…');
     if (total > 1)
         out.push(total);
+    return out;
+}
+/**
+ * The ink's travel from `[x0, w0]` to `[x1, w1]`: each edge on a unit-mass spring, the one in front stiffer.
+ * Returns `[left, width]` at `n + 1` even steps over `ms` (the last one exactly the target).
+ */
+function inkTravel(x0, w0, x1, w1, ms = 520, n = 26) {
+    const right = x1 >= x0;
+    const lead = { k: 460, c: 36 }, trail = { k: 190, c: 25 };
+    let l = x0, r = x0 + w0, lv = 0, rv = 0;
+    const out = [[x0, w0]];
+    const dt = ms / 1000 / n;
+    for (let i = 1; i <= n; i++) {
+        for (let j = 0; j < 4; j++) {
+            const h = dt / 4;
+            const sl = right ? trail : lead, sr = right ? lead : trail;
+            lv += (-sl.k * (l - x1) - sl.c * lv) * h;
+            rv += (-sr.k * (r - x1 - w1) - sr.c * rv) * h;
+            l += lv * h;
+            r += rv * h;
+        }
+        out.push(i === n ? [x1, w1] : [Math.min(l, r), Math.abs(r - l)]);
+    }
     return out;
 }
 function definePagination(tag = 'usa-pagination') {
@@ -97,7 +120,7 @@ function definePagination(tag = 'usa-pagination') {
                         b.setAttribute('aria-current', 'page');
                     list.appendChild(b);
                     if (dir && !old.has(String(p)) && !this.reduced)
-                        this.motion(b, [{ transform: `translateX(${dir * 14}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'ease-out' });
+                        this.motion(b, [{ transform: `translateX(${dir * 12}px)`, opacity: 0 }, { transform: `translateX(${dir * -1.5}px)`, opacity: 1, offset: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.25,.7,.35,1)' });
                 }
                 this.querySelector('.usa-pg-prev').disabled = this._page <= 1;
                 this.querySelector('.usa-pg-next').disabled = this._page >= this.total;
@@ -109,11 +132,14 @@ function definePagination(tag = 'usa-pagination') {
                 if (!cur || !ink)
                     return;
                 const from = ink.style.transform;
+                const fromW = parseFloat(ink.style.width) || cur.offsetWidth;
                 const to = `translateX(${cur.offsetLeft}px)`;
                 ink.style.width = cur.offsetWidth + 'px';
                 ink.style.transform = to;
-                if (animate && from && from !== to && !this.reduced)
-                    this.motion(ink, [{ transform: from }, { transform: `${to} scaleX(1.35) scaleY(.8)`, offset: 0.55 }, { transform: to }], { duration: 420, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+                if (!animate || !from || from === to || this.reduced)
+                    return;
+                const x0 = parseFloat(/translateX\(([-\d.]+)px\)/.exec(from)?.[1] ?? '0');
+                this.motion(ink, inkTravel(x0, fromW, cur.offsetLeft, cur.offsetWidth).map(([x, w]) => ({ transform: `translateX(${x.toFixed(2)}px)`, width: `${w.toFixed(2)}px` })), { duration: 520, easing: 'linear' });
             }
             go(p) {
                 const v = clampN(Math.round(p), 1, this.total);
@@ -131,4 +157,4 @@ function definePagination(tag = 'usa-pagination') {
 }
 
 export { definePagination as d, pageWindow as p };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/pagination-BVsXG0lX.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/pagination-BXGtUmCN.js.map

@@ -8561,6 +8561,11 @@ declare function defineTabBar(tag?: string): CustomElementConstructor | undefine
  * `spring` (preset, default `gentle`), `variant="cards"`. API: `openAll()`,
  * `closeAll()`, `toggle(i, force?)`. Events: `usa:toggle` (`{ index, open }`).
  * Native semantics (keyboard, find-in-page) kept. Reduced motion: instant.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a drawer that opens with weight and closes cleanly. The
+ * height still rides the spring; opening, the content follows a beat behind and settles into place; closing, the
+ * content lets go first and the height follows, so text never squeezes. The chevron turns in a small round well that
+ * lights on hover and when open. Cobalt by default. Tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaDisclosureElement extends UsaElement {
     toggle(i: number, force?: boolean): void;
@@ -8750,6 +8755,11 @@ declare function defineSkeletonReveal(tag?: string): CustomElementConstructor | 
  * (7.9): with `name` the value is submitted like `<usa-rating>`'s, which it
  * replaces in 8.0. Reduced motion: no pop,
  * burst or ripple.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a choice that lands with weight. The star under the
+ * finger sinks a little on press; on release it gives way, rises past its size and settles, the stars before it lift
+ * in a short wave, and six fine rays of light glint off it instead of a burst of dots. Warmer gold, a soft shadow in
+ * place of the glow, a lighter preview while hovering. Tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaStarRatingElement extends UsaElement {
     value: number;
@@ -8910,6 +8920,11 @@ declare function defineStepper(tag?: string): CustomElementConstructor | undefin
  * `total`, `page` (1-based), `siblings` (pages each side, 1). Prev / next
  * buttons, ellipses, `aria-current="page"`; event `usa:change` (`{ page }`).
  * Reduced motion: the ink jumps and numbers do not slide.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): the ink's two edges travel on their own springs, the edge in
+ * front stiffer, so it reaches toward the new page and the back edge catches up (sampled into one animation, no more
+ * squash of the whole pill), and numbers that enter the window slide in on the same feel. Lit cobalt pill, tabular
+ * numbers. Tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaPaginationElement extends UsaElement {
     page: number;
