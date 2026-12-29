@@ -3,20 +3,21 @@
    left: drafting-compass.ts lights the two facets of each leg from it as the compass turns, and casts the shadow down and
    to the right, further the higher the hinge stands. The only accent is the reading while the legs are held. At rest
    nothing moves; only the light on the hinge breathes (±3 %) while it carries data-mo-rest="glow". */
-:is(usa-drafting-compass, mo-drafting-compass) {display:inline-block; vertical-align:middle; min-width:0; max-width:100%}
+/* the sheet is as wide as --size or as its container allows, whichever is less; container units size the drawing */
+:is(usa-drafting-compass, mo-drafting-compass) {display:inline-block; vertical-align:middle; min-width:0; width:min(var(--size, 300px), 100%); max-width:100%}
 .usa-dcmp {
   --dc-accent: var(--usa-compass-accent, var(--mo-kit-accent, #2456E8));
   --dc-ink: var(--usa-compass-ink, #17191d);
   --dc-paper: var(--usa-compass-paper, #F8F9FB);
   --dc-mute: color-mix(in srgb, currentColor 52%, transparent);
-  position:relative; box-sizing:border-box; display:inline-grid; justify-items:center; gap:12px; font:inherit;
+  position:relative; box-sizing:border-box; display:grid; width:100%; justify-items:center; gap:12px; container-type:inline-size; font:inherit;
   -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
 }
 .usa-dcmp *, .usa-dcmp *::before, .usa-dcmp *::after {box-sizing:border-box}
 .usa-dcmp .usa-field-sr {position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
 .usa-dcmp[data-disabled] {opacity:.55}
 
-.usa-dcmp-sheet {--_s:min(var(--size, 300px), calc(100vw - 32px)); position:relative; width:var(--_s); height:var(--_s); font-size:calc(var(--_s) / 300); outline:none; cursor:crosshair; touch-action:none;
+.usa-dcmp-sheet {position:relative; width:100%; height:100cqw; font-size:calc(100cqw / 300); outline:none; cursor:crosshair; touch-action:none;
   border-radius:10em; filter:drop-shadow(0 .6em .7em rgb(18 19 22 / .14)) drop-shadow(0 10em 14em rgb(18 19 22 / .1))}
 .usa-dcmp[data-held] .usa-dcmp-sheet {cursor:grabbing}
 .usa-dcmp-sheet:focus-visible {outline:2px solid var(--dc-accent); outline-offset:4px}
@@ -36,16 +37,17 @@
 @keyframes usa-dcmp-close {0% {stroke-width:1; opacity:.86} 30% {stroke-width:1.5; opacity:1} 100% {stroke-width:1; opacity:.86}}
 
 /* the compass: shadows (soft, cast from the hinge's height, and tight where the points touch), the legs, the head */
-.usa-dcmp-shade polygon, .usa-dcmp-shinge {fill:#0b0c0e; opacity:.2}
-.usa-dcmp-contact polygon {fill:#0b0c0e; opacity:.24}
-.usa-dcmp-f {fill:#8e959e}
-.usa-dcmp-lit {fill:#f7f8fa; fill-opacity:.82}
-.usa-dcmp-clamp {fill:#5b6068; stroke:rgb(255 255 255 / .35); stroke-width:.4}
+.usa-dcmp-shade polygon, .usa-dcmp-shinge {fill:#0b0c0e; opacity:.17}
+.usa-dcmp-contact ellipse {fill:#0b0c0e; opacity:.32}
+.usa-dcmp-f {fill:#878e97}
+.usa-dcmp-lit {fill:#f7f8fa; fill-opacity:.86}
+.usa-dcmp-holder {fill:#54595f; stroke:rgb(255 255 255 / .3); stroke-width:.4}
 .usa-dcmp-lead {fill:#2b2d31}
 .usa-dcmp-point {fill:#2b2d31}
+.usa-dcmp-handle {stroke:rgb(18 19 22 / .28); stroke-width:.4}
+.usa-dcmp-knurl {fill:none; stroke:rgb(18 19 22 / .22); stroke-width:.55}
 .usa-dcmp-hrim {fill:none; stroke:rgb(18 19 22 / .32); stroke-width:.45}
-.usa-dcmp-grip {stroke:rgb(18 19 22 / .25); stroke-width:.35}
-.usa-dcmp-knurl {fill:none; stroke:rgb(18 19 22 / .28); stroke-width:.7; stroke-dasharray:.55 .55}
+.usa-dcmp-pin {fill:#c9cdd3; stroke:rgb(18 19 22 / .35); stroke-width:.4}
 
 /* the light on the hinge, which breathes at rest */
 .usa-dcmp-glow {position:absolute; left:0; top:0; width:18em; height:18em; border-radius:50%; pointer-events:none; transform-origin:50% 50%;

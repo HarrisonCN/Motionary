@@ -49,6 +49,7 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
     await shot(`${size}-rule-rest`, '#rule');
 
     // caliper: held mid-drag (the vernier light between lines), then released, then locked
+    await page.locator('#vc').scrollIntoViewIfNeeded();
     const grip = await page.locator('#vc .usa-vcal-grip').boundingBox();
     await page.mouse.move(grip.x + grip.width * 0.5, grip.y + grip.height * 0.3);
     await page.mouse.down();
@@ -64,6 +65,7 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
     await page.locator('#vc .usa-vcal-lock').click();
 
     // compass: mid-swing with the lead down, then wide open, then closed
+    await page.locator('#dc').scrollIntoViewIfNeeded();
     const sheet = await page.locator('#dc .usa-dcmp-sheet').boundingBox();
     const cx = sheet.x + sheet.width / 2, cy = sheet.y + sheet.height / 2, u = sheet.width / 300;
     const R = 24 * 2 * u;
@@ -91,6 +93,7 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
     await page.locator('#rule [data-ab="4,5"]').click();
     await shot(`${size}-rule-4x5`, '#rule');
     await expect(page.locator('#sr .usa-srul-p')).toHaveText('20');
+    await page.locator('#sr').scrollIntoViewIfNeeded();
     const cur = await page.locator('#sr .usa-srul-cursor').boundingBox();
     await page.mouse.move(cur.x + cur.width / 2, cur.y + cur.height / 2);
     await page.mouse.down();

@@ -3,20 +3,21 @@
    slider and the knurls; the slider carries its own two-layer shadow so it lifts a hair when it is held. The only accent
    is the vernier line that stands on a beam line (vernier-caliper.ts sets each line's light as the jaw moves). At rest
    nothing moves; only the polish on the beam breathes (±3 %) while it carries data-mo-rest="glow". */
-:is(usa-vernier-caliper, mo-vernier-caliper) {display:inline-block; vertical-align:middle; min-width:0; max-width:100%}
+/* the tool is as wide as --size or as its container allows, whichever is less; container units size the drawing */
+:is(usa-vernier-caliper, mo-vernier-caliper) {display:inline-block; vertical-align:middle; min-width:0; width:min(var(--size, 440px), 100%); max-width:100%}
 .usa-vcal {
   --vc-accent: var(--usa-caliper-accent, var(--mo-kit-accent, #2456E8));
   --vc-ink: var(--usa-caliper-ink, #17191d);
   --vc-steel: var(--usa-caliper-steel, #d4d7dc);
   --vc-mute: color-mix(in srgb, currentColor 52%, transparent);
-  position:relative; box-sizing:border-box; display:inline-grid; justify-items:center; gap:12px; font:inherit;
+  position:relative; box-sizing:border-box; display:grid; width:100%; justify-items:center; gap:12px; container-type:inline-size; font:inherit;
   -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
 }
 .usa-vcal *, .usa-vcal *::before, .usa-vcal *::after {box-sizing:border-box}
 .usa-vcal .usa-field-sr {position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
 .usa-vcal[data-disabled] {opacity:.55}
 
-.usa-vcal-tool {--_w:min(var(--size, 440px), calc(100vw - 32px)); position:relative; width:var(--_w); height:calc(var(--_w) * .32); font-size:calc(var(--_w) / 400); outline:none; touch-action:pan-y}
+.usa-vcal-tool {position:relative; width:100%; height:32cqw; font-size:calc(100cqw / 400); outline:none; touch-action:pan-y}
 .usa-vcal-tool:focus-visible {outline:2px solid var(--vc-accent); outline-offset:6px; border-radius:8px}
 .usa-vcal-base, .usa-vcal-front {position:absolute; left:0; top:0; width:400em; height:128em; overflow:visible; pointer-events:none}
 /* contact shadow and ambient shadow, from the lamp at the top left */
@@ -44,7 +45,7 @@
 .usa-vcal-bevel {fill:none; stroke:rgb(255 255 255 / .9); stroke-width:.5}
 .usa-vcal-ticks {fill:none; stroke:var(--vc-ink); stroke-width:.42; stroke-linecap:butt}
 .usa-vcal-shine {fill:none; stroke:rgb(255 255 255 / .6); stroke-width:.4}
-.usa-vcal-figs text, .usa-vcal-vfigs text {font:600 5.4px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:var(--vc-ink); font-variant-numeric:tabular-nums}
+.usa-vcal-figs text, .usa-vcal-vfigs text {font:600 6px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:var(--vc-ink); font-variant-numeric:tabular-nums}
 .usa-vcal-vfigs text {font-size:4.1px; font-weight:500; fill:color-mix(in srgb, var(--vc-ink) 78%, transparent)}
 .usa-vcal-maker {font:600 3.6px/1 Inter, 'SF Pro Text', system-ui, sans-serif; letter-spacing:.9px; text-anchor:end; fill:color-mix(in srgb, var(--vc-ink) 46%, transparent)}
 .usa-vcal-body, .usa-vcal-ijaw {stroke:rgb(18 19 22 / .2); stroke-width:.4}
@@ -71,7 +72,7 @@ html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) .usa-vcal [data-mo-r
 .usa-vcal-num {font-size:28px; font-weight:600; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; transition:color .28s}
 .usa-vcal-unit {font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--vc-mute)}
 .usa-vcal[data-moving] .usa-vcal-num {color:var(--vc-accent)}
-.usa-vcal[data-locked] .usa-vcal-label::after {content:" · locked"}
+.usa-vcal[data-locked] .usa-vcal-unit {opacity:.6}
 
 @media (prefers-reduced-motion: reduce) {
   .usa-vcal-front, .usa-vcal-num {transition:none}

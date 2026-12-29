@@ -39,6 +39,24 @@ const figs = (y: number, small: number) => {
   return out;
 };
 
+/* the A and B scales: squares, two decades over the rule's length, more coarsely divided */
+const HALF = /*#__PURE__*/ (() => {
+  const out: [number, number][] = [];
+  for (let d = 0; d < 2; d++) {
+    for (let i = 100; i <= 1000; ) {
+      if (!(d === 1 && i === 100)) out.push([Math.round((Math.log10(i / 100) + d) * (L / 2) * 1000) / 1000, i % 100 === 0 ? 2.6 : i % 50 === 0 ? 1.8 : 1]);
+      i += i < 200 ? 5 : i < 500 ? 10 : 20;
+    }
+  }
+  return out;
+})();
+const halfTicks = (y: number, dir: 1 | -1) => HALF.map(([x, s]) => `M${(X0 + x).toFixed(2)} ${y}v${(dir * s * 2.1).toFixed(2)}`).join('');
+const halfFigs = (y: number) => {
+  let out = '';
+  for (let d = 0; d < 2; d++) for (let i = d ? 2 : 1; i <= 10; i++) out += `<text class="usa-srul-half" x="${(X0 + (Math.log10(i) + d) * (L / 2)).toFixed(2)}" y="${y}">${i === 10 ? 1 : i}</text>`;
+  return out;
+};
+
 const BODY = `
 <defs>
   <linearGradient id="usa-srul-g-stock" x1="0" y1="0" x2="0" y2="1">
@@ -48,7 +66,7 @@ const BODY = `
     <stop offset="0" stop-color="#a9afb7"/><stop offset=".4" stop-color="#eef0f2"/><stop offset="1" stop-color="#b9bec5"/>
   </linearGradient>
   <linearGradient id="usa-srul-g-groove" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#9da2a8"/><stop offset=".25" stop-color="#c9ccd0"/><stop offset="1" stop-color="#d9dbde"/>
+    <stop offset="0" stop-color="#aeb3b9"/><stop offset=".3" stop-color="#d3d6da"/><stop offset="1" stop-color="#e2e4e7"/>
   </linearGradient>
 </defs>
 <rect class="usa-srul-groove" x="12" y="34" width="396" height="52" fill="url(#usa-srul-g-groove)"/>
@@ -57,8 +75,10 @@ const BODY = `
 <path class="usa-srul-ticks" d="${ticks(86, 1)}"/>
 <g class="usa-srul-figs">${figs(104.4, 99)}</g>
 <text class="usa-srul-letter" x="17" y="96.4">D</text>
-<text class="usa-srul-maker" x="390" y="24.6">MOTIONARY</text>
-<text class="usa-srul-letter" x="17" y="24.6">×</text>
+<text class="usa-srul-maker" x="404" y="15.4">MOTIONARY</text>
+<path class="usa-srul-ticks" d="${halfTicks(34, -1)}"/>
+<g class="usa-srul-figs">${halfFigs(25.6)}</g>
+<text class="usa-srul-letter" x="17" y="29.8">A</text>
 <rect class="usa-srul-brace" x="2" y="6" width="9" height="108" rx="2.4" fill="url(#usa-srul-g-brace)"/>
 <rect class="usa-srul-brace" x="409" y="6" width="9" height="108" rx="2.4" fill="url(#usa-srul-g-brace)"/>`;
 
@@ -74,6 +94,9 @@ const SLIDE = `
     <rect class="usa-srul-slideface" x="6" y="35.4" width="408" height="49.2" rx="1.6" fill="url(#usa-srul-g-slide)"/>
     <path class="usa-srul-ticks" d="${ticks(84.6, -1)}"/>
     <g class="usa-srul-figs">${figs(72.2, 75.8)}</g>
+    <path class="usa-srul-ticks" d="${halfTicks(35.4, 1)}"/>
+    <g class="usa-srul-figs">${halfFigs(47.2)}</g>
+    <text class="usa-srul-letter" x="17" y="44.6">B</text>
     <text class="usa-srul-letter" x="17" y="80.2">C</text>
   </g>
   <rect class="usa-srul-lip" x="11" y="34" width="398" height="3.6"/>

@@ -3,20 +3,21 @@
    the upper stock casts a lip of shadow onto the slide, and the cursor glass throws its shadow down and to the right.
    The only accent is the hairline. At rest nothing moves; only the reflection on the glass breathes (±3 %) while it
    carries data-mo-rest="glow". */
-:is(usa-slide-rule, mo-slide-rule) {display:inline-block; vertical-align:middle; min-width:0; max-width:100%}
+/* the rule is as wide as --size or as its container allows, whichever is less; container units size the drawing */
+:is(usa-slide-rule, mo-slide-rule) {display:inline-block; vertical-align:middle; min-width:0; width:min(var(--size, 480px), 100%); max-width:100%}
 .usa-srul {
   --sr-accent: var(--usa-rule-accent, var(--mo-kit-accent, #2456E8));
   --sr-ink: var(--usa-rule-ink, #17191d);
   --sr-face: var(--usa-rule-face, #fbfbf9);
   --sr-mute: color-mix(in srgb, currentColor 52%, transparent);
-  position:relative; box-sizing:border-box; display:inline-grid; justify-items:center; gap:12px; font:inherit;
+  position:relative; box-sizing:border-box; display:grid; width:100%; justify-items:center; gap:12px; container-type:inline-size; font:inherit;
   -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
 }
 .usa-srul *, .usa-srul *::before, .usa-srul *::after {box-sizing:border-box}
 .usa-srul .usa-field-sr {position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
 .usa-srul[data-disabled] {opacity:.55}
 
-.usa-srul-rule {--_w:min(var(--size, 480px), calc(100vw - 24px)); position:relative; width:var(--_w); height:calc(var(--_w) * 120 / 420); font-size:calc(var(--_w) / 420); touch-action:pan-y; cursor:pointer}
+.usa-srul-rule {position:relative; width:100%; height:calc(100cqw * 120 / 420); font-size:calc(100cqw / 420); touch-action:pan-y; cursor:pointer}
 .usa-srul-body, .usa-srul-slide {position:absolute; left:0; top:0; width:420em; height:120em; overflow:visible; pointer-events:none}
 .usa-srul-body {filter:drop-shadow(0 .7em .8em rgb(18 19 22 / .18)) drop-shadow(0 9em 12em rgb(18 19 22 / .12))}
 
@@ -37,8 +38,9 @@
 .usa-srul-slideface {stroke:rgb(18 19 22 / .14); stroke-width:.4}
 .usa-srul-lip {fill:rgb(18 19 22 / .12)}
 .usa-srul-ticks {fill:none; stroke:var(--sr-ink); stroke-width:.38}
-.usa-srul-big {font:600 6px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:var(--sr-ink); font-variant-numeric:tabular-nums}
+.usa-srul-big {font:600 7px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:var(--sr-ink); font-variant-numeric:tabular-nums}
 .usa-srul-small {font:500 3.6px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:color-mix(in srgb, var(--sr-ink) 72%, transparent)}
+.usa-srul-half {font:500 4.2px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:color-mix(in srgb, var(--sr-ink) 80%, transparent); font-variant-numeric:tabular-nums}
 .usa-srul-letter {font:600 5.2px/1 Inter, 'SF Pro Text', system-ui, sans-serif; text-anchor:middle; fill:color-mix(in srgb, var(--sr-ink) 62%, transparent)}
 .usa-srul-maker {font:600 3.8px/1 Inter, 'SF Pro Text', system-ui, sans-serif; letter-spacing:1px; text-anchor:end; fill:color-mix(in srgb, var(--sr-ink) 44%, transparent)}
 

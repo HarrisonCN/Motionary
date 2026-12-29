@@ -41,18 +41,24 @@ const GRID = /*#__PURE__*/ (() => {
   return `<path class="usa-dcmp-grid" d="${thin}"/><path class="usa-dcmp-grid5" d="${bold}"/>`;
 })();
 
-/* a leg from (0, y0) to (0, y1) that narrows from w0 to w1, in two facets (left and right of its ridge) */
-const leg = (y0: number, y1: number, w0: number, w1: number) =>
-  [`0 ${y0} ${-w0} ${y0} ${-w1} ${y1} 0 ${y1}`, `0 ${y0} ${w0} ${y0} ${w1} ${y1} 0 ${y1}`];
+/* a leg from its point (ax, ay) to the hinge (bx, by), narrowing from w1 at the hinge to w0 at the point, in two facets
+   either side of its ridge; returns [left, right] as polygon points (left as you look from the point to the hinge) */
+function legFacets(ax: number, ay: number, bx: number, by: number, w0: number, w1: number): [string, string] {
+  const len = Math.hypot(bx - ax, by - ay) || 1;
+  const nx = -(by - ay) / len, ny = (bx - ax) / len; // the right-hand normal on a screen whose y grows downwards
+  const f = (n: number) => Math.round(n * 100) / 100;
+  const side = (k: number) => `${f(ax)} ${f(ay)} ${f(ax + k * nx * w0)} ${f(ay + k * ny * w0)} ${f(bx + k * nx * w1)} ${f(by + k * ny * w1)} ${f(bx)} ${f(by)}`;
+  return [side(-1), side(1)];
+}
 
 const SHEET = `
 <defs>
   <radialGradient id="usa-dcmp-g-hinge" cx=".34" cy=".3" r=".78">
     <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d9dde2"/><stop offset=".86" stop-color="#9aa1a9"/><stop offset="1" stop-color="#7d848d"/>
   </radialGradient>
-  <radialGradient id="usa-dcmp-g-grip" cx=".38" cy=".32" r=".7">
-    <stop offset="0" stop-color="#f4f5f7"/><stop offset="1" stop-color="#a7adb5"/>
-  </radialGradient>
+  <linearGradient id="usa-dcmp-g-grip" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#e9ecef"/><stop offset=".32" stop-color="#ffffff"/><stop offset=".7" stop-color="#b9bec5"/><stop offset="1" stop-color="#8c939b"/>
+  </linearGradient>
   <filter id="usa-dcmp-g-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
   <filter id="usa-dcmp-g-tight" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation=".7"/></filter>
 </defs>
@@ -61,19 +67,18 @@ ${GRID}
 <path class="usa-dcmp-mark" d="M${C - 6} ${C}H${C - 2}M${C + 2} ${C}H${C + 6}M${C} ${C - 6}V${C - 2}M${C} ${C + 2}V${C + 6}"/>
 <path class="usa-dcmp-ghost" d=""/>
 <path class="usa-dcmp-arc" d=""/>
-<g class="usa-dcmp-shade" filter="url(#usa-dcmp-g-soft)"><g class="usa-dcmp-sleg"><polygon points=""/><polygon points=""/></g><circle class="usa-dcmp-shinge" r="9"/></g>
-<g class="usa-dcmp-contact" filter="url(#usa-dcmp-g-tight)"><g class="usa-dcmp-cleg"><polygon points=""/><polygon points=""/></g></g>
-<g class="usa-dcmp-legs">
-  <g class="usa-dcmp-needle"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/></g>
-  <g class="usa-dcmp-pencil"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/>
-    <rect class="usa-dcmp-clamp" x="-3.4" y="0" width="6.8" height="5" rx="1.4"/><path class="usa-dcmp-lead" d=""/></g>
-</g>
-<circle class="usa-dcmp-point" cx="${C}" cy="${C}" r="1.2"/>
+<g class="usa-dcmp-shade" filter="url(#usa-dcmp-g-soft)"><polygon class="usa-dcmp-sn" points=""/><polygon class="usa-dcmp-sp" points=""/><polygon class="usa-dcmp-sh" points=""/><circle class="usa-dcmp-shinge" r="9"/></g>
+<g class="usa-dcmp-contact" filter="url(#usa-dcmp-g-tight)"><ellipse class="usa-dcmp-cn" rx="2.2" ry="1.4"/><ellipse class="usa-dcmp-cp" rx="2.6" ry="1.6"/></g>
+<g class="usa-dcmp-needle"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/></g>
+<g class="usa-dcmp-pencil"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/>
+  <polygon class="usa-dcmp-holder" points=""/><polygon class="usa-dcmp-lead" points=""/></g>
+<circle class="usa-dcmp-point" cx="${C}" cy="${C}" r="1.1"/>
 <g class="usa-dcmp-head">
+  <rect class="usa-dcmp-handle" x="-3.6" y="-19" width="7.2" height="19" rx="3.2" fill="url(#usa-dcmp-g-grip)"/>
+  <path class="usa-dcmp-knurl" d="M-3.6 -16.5H3.6M-3.6 -14.3H3.6M-3.6 -12.1H3.6M-3.6 -9.9H3.6M-3.6 -7.7H3.6"/>
   <circle class="usa-dcmp-hinge" r="9" fill="url(#usa-dcmp-g-hinge)"/>
   <circle class="usa-dcmp-hrim" r="9"/>
-  <circle class="usa-dcmp-grip" r="4.2" fill="url(#usa-dcmp-g-grip)"/>
-  <circle class="usa-dcmp-knurl" r="3.4"/>
+  <circle class="usa-dcmp-pin" r="2.4"/>
 </g>`;
 
 /* springs: the legs follow a hand closely and settle on spring.alive */
@@ -136,12 +141,13 @@ export function defineDraftingCompass(tag = 'usa-drafting-compass'): CustomEleme
 
       const q = <T extends Element>(s: string) => art.querySelector(s) as T;
       const arc = q<SVGPathElement>('.usa-dcmp-arc'), ghost = q<SVGPathElement>('.usa-dcmp-ghost');
-      const legs = q<SVGGElement>('.usa-dcmp-legs'), shade = q<SVGGElement>('.usa-dcmp-shade'), contact = q<SVGGElement>('.usa-dcmp-contact');
-      const sleg = [...shade.querySelectorAll('polygon')], cleg = [...contact.querySelectorAll('polygon')];
+      const shade = q<SVGGElement>('.usa-dcmp-shade');
+      const sn = q<SVGPolygonElement>('.usa-dcmp-sn'), sp = q<SVGPolygonElement>('.usa-dcmp-sp'), sh = q<SVGPolygonElement>('.usa-dcmp-sh');
       const shinge = q<SVGCircleElement>('.usa-dcmp-shinge');
+      const cn = q<SVGEllipseElement>('.usa-dcmp-cn'), cp = q<SVGEllipseElement>('.usa-dcmp-cp');
       const needle = [...q<SVGGElement>('.usa-dcmp-needle').querySelectorAll('polygon')];
-      const pencil = [...q<SVGGElement>('.usa-dcmp-pencil').querySelectorAll('polygon')];
-      const clamp = q<SVGRectElement>('.usa-dcmp-clamp'), lead = q<SVGPathElement>('.usa-dcmp-lead');
+      const pencil = [...q<SVGGElement>('.usa-dcmp-pencil').querySelectorAll<SVGPolygonElement>('polygon:not(.usa-dcmp-holder):not(.usa-dcmp-lead)')];
+      const holder = q<SVGPolygonElement>('.usa-dcmp-holder'), lead = q<SVGPolygonElement>('.usa-dcmp-lead');
       const head = q<SVGGElement>('.usa-dcmp-head');
 
       /* state: `rT` is where the radius is going (mm) and `r` where the legs are; `aT` / `a` the same for the swing (degrees,
@@ -160,45 +166,58 @@ export function defineDraftingCompass(tag = 'usa-drafting-compass'): CustomEleme
       let frame = 0, last = 0;
       let held = false;
 
-      const setLeg = (polys: SVGPolygonElement[], y0: number, y1: number, w0: number, w1: number) => {
-        const [l, rr] = leg(y0, y1, w0, w1);
-        polys[0].setAttribute('points', l);
-        polys[1].setAttribute('points', rr);
-        if (polys.length > 2) {
-          polys[2].setAttribute('points', l);
-          polys[3].setAttribute('points', rr);
-        }
+      const facets = (polys: SVGPolygonElement[], lr: [string, string], deg: number) => {
+        polys[0].setAttribute('points', lr[0]);
+        polys[1].setAttribute('points', lr[1]);
+        polys[2].setAttribute('points', lr[0]);
+        polys[3].setAttribute('points', lr[1]);
+        // the light on each facet is how far it faces the lamp at the top left (as on the watch crown's hands)
+        const fl = facetLight(deg);
+        polys[2].style.opacity = String(fl.left);
+        polys[3].style.opacity = String(fl.right);
       };
+      const r2 = (n: number) => Math.round(n * 100) / 100;
+      /* the compass stands on the paper, seen from above and a little in front: the hinge rises up the sheet by its height
+         (RISE a unit of height) and its shadow falls down and to the right (SHADOW), both from the legs' midpoint */
+      const RISE = 0.42, SX = 0.22, SY = 0.32;
       const draw = () => {
         const R = r * K;
         const pose = compassPose(r);
         const deg = ((a % 360) + 360) % 360;
-        // legs in local units: the needle at (0, 0), the hinge at (0, -R/2), the lead at (0, -R)
-        setLeg(needle, 0, -R / 2, 0.6, 3.1);
-        setLeg(pencil, -R / 2, -R + 6, 3.1, 2.3);
-        clamp.setAttribute('y', String(Math.round((-R + 4) * 100) / 100));
-        lead.setAttribute('d', `M-1.5 ${-R + 4.2}L0 ${-R}L1.5 ${-R + 4.2}Z`);
-        legs.setAttribute('transform', `translate(${C} ${C}) rotate(${Math.round(deg * 100) / 100})`);
-        const fl = facetLight(deg);
-        needle[2].style.opacity = pencil[2].style.opacity = String(fl.left);
-        needle[3].style.opacity = pencil[3].style.opacity = String(fl.right);
-        // the shadow: a soft one, cast further the higher the hinge stands, and a tight one where the points touch
-        const h = pose.shadow + 0.12 * lift;
-        const dx = 2 + 9 * h, dy = 3 + 14 * h;
-        setLeg(sleg, 0, -R / 2, 0.8, 3.4);
-        setLeg(cleg, 0, -R / 2, 0.5, 2.2);
-        const at = deg * Math.PI / 180;
-        const hx = C + (R / 2) * Math.sin(at), hy = C - (R / 2) * Math.cos(at);
-        shade.setAttribute('transform', `translate(${Math.round(dx * 100) / 100} ${Math.round(dy * 100) / 100})`);
-        sleg[0].parentElement!.setAttribute('transform', `translate(${C} ${C}) rotate(${Math.round(deg * 100) / 100}) scale(1 ${Math.round((1 + h * 0.18) * 1000) / 1000})`);
-        shinge.setAttribute('cx', String(Math.round(hx * 100) / 100));
-        shinge.setAttribute('cy', String(Math.round(hy * 100) / 100));
-        shinge.setAttribute('r', String(Math.round(9 * pose.scale * 100) / 100));
-        contact.setAttribute('transform', 'translate(.8 1.2)');
-        cleg[0].parentElement!.setAttribute('transform', `translate(${C} ${C}) rotate(${Math.round(deg * 100) / 100})`);
-        head.setAttribute('transform', `translate(${Math.round(hx * 100) / 100} ${Math.round(hy * 100) / 100}) scale(${pose.scale})`);
-        glow.style.left = `${Math.round((hx - 9) * 100) / 100}em`;
-        glow.style.top = `${Math.round((hy - 9) * 100) / 100}em`;
+        const at = (deg * Math.PI) / 180;
+        const px = C + R * Math.sin(at), py = C - R * Math.cos(at);
+        const mx = (C + px) / 2, my = (C + py) / 2;
+        const h = (pose.height + 2.5 * lift) * K; // the lead lifts a little off the paper
+        const hx = mx, hy = my - h * RISE;
+        // shadow: the legs from their points to the hinge's shadow, and the handle's beyond it
+        const shx = mx + h * SX, shy = my + h * SY;
+        sn.setAttribute('points', legFacets(C, C, shx, shy, 0.8, 3.6).join(' '));
+        sp.setAttribute('points', legFacets(px, py, shx, shy, 1.2, 3.6).join(' '));
+        sh.setAttribute('points', legFacets(shx, shy, shx + 19 * SX * 2.2, shy + 19 * SY * 2.2, 3.4, 3.2).join(' '));
+        shinge.setAttribute('cx', String(r2(shx)));
+        shinge.setAttribute('cy', String(r2(shy)));
+        shade.style.opacity = String(r2(0.72 + 0.28 * (1 - lift * 0.4)));
+        cn.setAttribute('cx', String(C + 0.6));
+        cn.setAttribute('cy', String(C + 0.8));
+        cp.setAttribute('cx', String(r2(px + 0.6)));
+        cp.setAttribute('cy', String(r2(py + 0.8)));
+        cp.style.opacity = String(r2(1 - lift));
+        // the legs, each lit by its own direction
+        facets(needle, legFacets(C, C, hx, hy, 0.7, 3.6), angleOf(C, C, hx, hy));
+        const pdeg = angleOf(px, py, hx, hy);
+        facets(pencil, legFacets(px, py, hx, hy, 2.6, 3.6), pdeg);
+        // the lead holder near the point, and the lead
+        const len = Math.hypot(hx - px, hy - py) || 1;
+        const ux = (hx - px) / len, uy = (hy - py) / len;
+        const quad = (d0: number, d1: number, w0: number, w1: number) => {
+          const x0 = px + ux * d0, y0 = py + uy * d0, x1 = px + ux * d1, y1 = py + uy * d1;
+          return `${r2(x0 + uy * w0)} ${r2(y0 - ux * w0)} ${r2(x1 + uy * w1)} ${r2(y1 - ux * w1)} ${r2(x1 - uy * w1)} ${r2(y1 + ux * w1)} ${r2(x0 - uy * w0)} ${r2(y0 + ux * w0)}`;
+        };
+        holder.setAttribute('points', quad(4.2, 14, 3, 3.3));
+        lead.setAttribute('points', `${r2(px)} ${r2(py)} ${r2(px + ux * 4.4 - uy * 1.5)} ${r2(py + uy * 4.4 + ux * 1.5)} ${r2(px + ux * 4.4 + uy * 1.5)} ${r2(py + uy * 4.4 - ux * 1.5)}`);
+        head.setAttribute('transform', `translate(${r2(hx)} ${r2(hy)}) scale(${pose.scale})`);
+        glow.style.left = `${r2(hx - 9)}em`;
+        glow.style.top = `${r2(hy - 9)}em`;
         glow.style.scale = String(pose.scale);
         arc.setAttribute('d', arcPath(C, C, lineR * K, start + lo, hi - lo));
         const shownR = Math.round(snap(r) * 10) / 10;
