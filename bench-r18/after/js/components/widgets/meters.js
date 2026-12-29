@@ -136,12 +136,15 @@ export function defineProgressRing(tag = 'usa-progress-ring') {
                     if (!el)
                         return;
                     const n = String(Math.round(clampN(f, 0, 1) * 100));
-                    if (el.firstChild?.nodeType !== 3 || !el.querySelector('.usa-pr-pct')) {
+                    let val = el.firstElementChild;
+                    if (!val || !val.classList.contains('usa-pr-val') || val.firstChild?.nodeType !== 3) {
                         el.textContent = '';
-                        el.append(document.createTextNode(n), part('span', 'usa-pr-pct', {}, '%'));
+                        val = part('span', 'usa-pr-val');
+                        val.append(document.createTextNode(n), part('span', 'usa-pr-pct', {}, '%'));
+                        el.append(val);
                     }
-                    else if (el.firstChild.textContent !== n)
-                        el.firstChild.textContent = n;
+                    else if (val.firstChild.textContent !== n)
+                        val.firstChild.textContent = n;
                 };
                 if (this._raf && typeof cancelAnimationFrame === 'function')
                     scaf(this._raf);
