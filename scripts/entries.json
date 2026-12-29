@@ -1600,6 +1600,45 @@
  },
  {
   "kind": "widget",
+  "name": "vernier-caliper",
+  "entry": "motionary/widgets/vernier-caliper",
+  "src": "src/entries/widgets/vernier-caliper.ts",
+  "tag": "usa-vernier-caliper",
+  "define": "defineVernierCaliper",
+  "types": [
+   "UsaVernierCaliperElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/vernier-caliper"
+ },
+ {
+  "kind": "widget",
+  "name": "drafting-compass",
+  "entry": "motionary/widgets/drafting-compass",
+  "src": "src/entries/widgets/drafting-compass.ts",
+  "tag": "usa-drafting-compass",
+  "define": "defineDraftingCompass",
+  "types": [
+   "UsaDraftingCompassElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/drafting-compass"
+ },
+ {
+  "kind": "widget",
+  "name": "slide-rule",
+  "entry": "motionary/widgets/slide-rule",
+  "src": "src/entries/widgets/slide-rule.ts",
+  "tag": "usa-slide-rule",
+  "define": "defineSlideRule",
+  "types": [
+   "UsaSlideRuleElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/slide-rule"
+ },
+ {
+  "kind": "widget",
   "name": "sewing-machine",
   "entry": "motionary/widgets/sewing-machine",
   "src": "src/entries/widgets/sewing-machine.ts",

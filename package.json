@@ -3320,6 +3320,36 @@
         "default": "./dist/widgets/watch-crown.cjs"
       }
     },
+    "./widgets/vernier-caliper": {
+      "import": {
+        "types": "./dist/widgets/vernier-caliper.d.ts",
+        "default": "./dist/widgets/vernier-caliper.js"
+      },
+      "require": {
+        "types": "./dist/widgets/vernier-caliper.d.cts",
+        "default": "./dist/widgets/vernier-caliper.cjs"
+      }
+    },
+    "./widgets/drafting-compass": {
+      "import": {
+        "types": "./dist/widgets/drafting-compass.d.ts",
+        "default": "./dist/widgets/drafting-compass.js"
+      },
+      "require": {
+        "types": "./dist/widgets/drafting-compass.d.cts",
+        "default": "./dist/widgets/drafting-compass.cjs"
+      }
+    },
+    "./widgets/slide-rule": {
+      "import": {
+        "types": "./dist/widgets/slide-rule.d.ts",
+        "default": "./dist/widgets/slide-rule.js"
+      },
+      "require": {
+        "types": "./dist/widgets/slide-rule.d.cts",
+        "default": "./dist/widgets/slide-rule.cjs"
+      }
+    },
     "./widgets/sewing-machine": {
       "import": {
         "types": "./dist/widgets/sewing-machine.d.ts",

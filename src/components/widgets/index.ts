@@ -300,6 +300,9 @@ import { defineEmbroideryHoop, type UsaEmbroideryHoopElement } from './embroider
 import { defineKnittingCounter, type UsaKnittingCounterElement } from './knitting-counter';
 import { defineButtonGauge, type UsaButtonGaugeElement } from './button-gauge';
 import { defineWatchCrown, type UsaWatchCrownElement } from './watch-crown';
+import { defineVernierCaliper, type UsaVernierCaliperElement } from './vernier-caliper';
+import { defineDraftingCompass, type UsaDraftingCompassElement } from './drafting-compass';
+import { defineSlideRule, type UsaSlideRuleElement } from './slide-rule';
 import { defineGrainline, type UsaGrainlineElement } from './grainline';
 import { defineButtonSewing, type UsaButtonSewingElement } from './button-sewing';
 import { defineCompass, type UsaCompassElement } from './compass';
@@ -835,6 +838,9 @@ export { defineEmbroideryHoop, type UsaEmbroideryHoopElement };
 export { defineKnittingCounter, type UsaKnittingCounterElement };
 export { defineButtonGauge, type UsaButtonGaugeElement };
 export { defineWatchCrown, type UsaWatchCrownElement };
+export { defineVernierCaliper, type UsaVernierCaliperElement };
+export { defineDraftingCompass, type UsaDraftingCompassElement };
+export { defineSlideRule, type UsaSlideRuleElement };
 export { defineGrainline, type UsaGrainlineElement };
 export { defineButtonSewing, type UsaButtonSewingElement };
 export { defineCompass, type UsaCompassElement };
@@ -1244,7 +1250,7 @@ export const WIDGETS: Record<string, Record<string, (tag?: string) => CustomElem
   '10.6': { 'usa-lottie-player': defineLottiePlayer, 'usa-rive': defineRive, 'usa-token-editor': defineTokenEditor },
   '10.7': { 'usa-physics-playground': definePhysicsPlayground, 'usa-motion-prompt': defineMotionPrompt },
   '17.3': { 'usa-mega-menu': defineMegaMenu, 'usa-nav-flyout': defineNavFlyout, 'usa-fullscreen-menu': defineFullscreenMenu, 'usa-breadcrumbs': defineBreadcrumbs, 'usa-file-tree': defineFileTree, 'usa-download-menu': defineDownloadMenu, 'usa-title-sequence': defineTitleSequence },
-  '18.11': { 'usa-watch-crown': defineWatchCrown },
+  '18.11': { 'usa-watch-crown': defineWatchCrown, 'usa-vernier-caliper': defineVernierCaliper, 'usa-drafting-compass': defineDraftingCompass, 'usa-slide-rule': defineSlideRule },
   '18.10': { 'usa-sewing-machine': defineSewingMachine, 'usa-thread-tension': defineThreadTension, 'usa-steam-iron': defineSteamIron, 'usa-bobbin-winder': defineBobbinWinder, 'usa-seam-gauge': defineSeamGauge, 'usa-size-chart': defineSizeChart, 'usa-fabric-bolt': defineFabricBolt, 'usa-embroidery-hoop': defineEmbroideryHoop, 'usa-knitting-counter': defineKnittingCounter, 'usa-button-gauge': defineButtonGauge, 'usa-grainline': defineGrainline, 'usa-button-sewing': defineButtonSewing },
   '18.9': { 'usa-enlarger-timer': defineEnlargerTimer, 'usa-safelight': defineSafelight, 'usa-process-trays': defineProcessTrays, 'usa-film-advance': defineFilmAdvance, 'usa-step-wedge': defineStepWedge, 'usa-negative-carrier': defineNegativeCarrier, 'usa-test-strip': defineTestStrip, 'usa-lens-aperture': defineLensAperture, 'usa-chem-thermometer': defineChemThermometer, 'usa-enlarging-easel': defineEnlargingEasel, 'usa-paper-trimmer': definePaperTrimmer, 'usa-paper-safe': definePaperSafe },
   '18.8': { 'usa-postage-scale': definePostageScale, 'usa-wax-seal': defineWaxSeal, 'usa-postmark': definePostmark, 'usa-pigeonholes': definePigeonholes, 'usa-po-box': definePoBox, 'usa-stamp-sheet': defineStampSheet, 'usa-franking-meter': defineFrankingMeter, 'usa-pneumatic-tube': definePneumaticTube, 'usa-parcel-twine': defineParcelTwine, 'usa-letter-opener': defineLetterOpener, 'usa-mail-bag': defineMailBag, 'usa-mail-slot': defineMailSlot },
@@ -1848,6 +1854,12 @@ declare global {
     'mo-button-gauge': UsaButtonGaugeElement;
     'usa-watch-crown': UsaWatchCrownElement;
     'mo-watch-crown': UsaWatchCrownElement;
+    'usa-vernier-caliper': UsaVernierCaliperElement;
+    'mo-vernier-caliper': UsaVernierCaliperElement;
+    'usa-drafting-compass': UsaDraftingCompassElement;
+    'mo-drafting-compass': UsaDraftingCompassElement;
+    'usa-slide-rule': UsaSlideRuleElement;
+    'mo-slide-rule': UsaSlideRuleElement;
     'usa-grainline': UsaGrainlineElement;
     'mo-grainline': UsaGrainlineElement;
     'usa-button-sewing': UsaButtonSewingElement;
