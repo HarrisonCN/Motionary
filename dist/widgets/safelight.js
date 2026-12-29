@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { S as SAFE_FILTERS, y as filterIndex, z as isSafe, A as paperOf, r as radioKey, P as PAPER_WORDS } from '../chunks/dark-kit-18-sAJqepk0.js';
 import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow } from '../chunks/field-kit-18-BAoFE98s.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow } from '../chunks/field-kit-18-D7WbRb1A.js';
 
 function defineSafelight(tag = 'usa-safelight') {
     const ctor = defineElement(tag, (Base) => class Safelight extends Base {
@@ -137,4 +137,4 @@ function defineSafelight(tag = 'usa-safelight') {
 }
 
 export { defineSafelight };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/safelight.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/safelight.js.map

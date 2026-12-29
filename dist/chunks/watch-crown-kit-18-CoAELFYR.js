@@ -88,4 +88,4 @@ function turnBy(from, to) {
 }
 
 export { DAY as D, FLING_TAU as F, angleOf as a, timeValue as b, crownRoll as c, timeText as d, timePhrase as e, facetLight as f, crownMinutes as g, handAngles as h, hoursCrossed as i, flingMinutes as j, parseTime as p, snapMinutes as s, turnBy as t };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/watch-crown-kit-18-CoAELFYR.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/watch-crown-kit-18-CoAELFYR.js.map

@@ -133,4 +133,4 @@ function scaleMarks(len = 360) {
 }
 
 export { FULL_SWEEP as F, VERNIER as V, arcPath as a, scaleMarks as b, compassPose as c, snapReading as d, ruleFor as e, ruleRead as f, figures as g, readStep as h, snapCaliper as i, caliperText as j, caliperRun as k, radiusText as r, snapRadius as s, vernierMiss as v, wheelTurn as w };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/drafting-kit-18-B2Q6v5ud.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/drafting-kit-18-B2Q6v5ud.js.map

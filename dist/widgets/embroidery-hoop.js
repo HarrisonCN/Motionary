@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, d as hoopProgress, e as HEART } from '../chunks/sew-kit-18-CZPShGcT.js';
 import { g as gridMove } from '../chunks/post-kit-18-ntRVk1RR.js';
-import { e as el, l as liveNote, a as fieldPress } from '../chunks/field-kit-18-BAoFE98s.js';
+import { e as el, l as liveNote, a as fieldPress } from '../chunks/field-kit-18-D7WbRb1A.js';
 
 const parsePattern = (s) => (/^[01]{64}$/.test(s.replace(/\s+/g, '')) ? s.replace(/\s+/g, '').split('').map(Number) : [...HEART]);
 function defineEmbroideryHoop(tag = 'usa-embroidery-hoop') {
@@ -115,4 +115,4 @@ function defineEmbroideryHoop(tag = 'usa-embroidery-hoop') {
 }
 
 export { defineEmbroideryHoop };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/embroidery-hoop.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/embroidery-hoop.js.map

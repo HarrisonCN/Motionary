@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var sewKit18 = require('../chunks/sew-kit-18-RQ5Pjujo.cjs');
 var postKit18 = require('../chunks/post-kit-18-BPo9RfZU.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-CsmTJCeO.cjs');
 
 const parsePattern = (s) => (/^[01]{64}$/.test(s.replace(/\s+/g, '')) ? s.replace(/\s+/g, '').split('').map(Number) : [...sewKit18.HEART]);
 function defineEmbroideryHoop(tag = 'usa-embroidery-hoop') {
@@ -117,4 +117,4 @@ function defineEmbroideryHoop(tag = 'usa-embroidery-hoop') {
 }
 
 exports.defineEmbroideryHoop = defineEmbroideryHoop;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/embroidery-hoop.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/embroidery-hoop.cjs.map

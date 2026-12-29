@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { d as devTimeAt, W as WARM, t as tempWord, m as mmss } from '../chunks/dark-kit-18-sAJqepk0.js';
 import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
-import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-BAoFE98s.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-D7WbRb1A.js';
 
 const LO = 14, HI = 30;
 function defineChemThermometer(tag = 'usa-chem-thermometer') {
@@ -103,4 +103,4 @@ function defineChemThermometer(tag = 'usa-chem-thermometer') {
 }
 
 export { defineChemThermometer };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/chem-thermometer.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/chem-thermometer.js.map

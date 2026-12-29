@@ -1,6 +1,6 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
-import { c as css, a as activityClass, p as pillView } from '../chunks/activity-u0F_asBl.js';
+import { c as css, a as activityClass, p as pillView } from '../chunks/activity-C_oT4qwb.js';
 
 function defineStatusPill(tag = 'usa-status-pill') {
     const ctor = defineElement(tag, Base => {
@@ -24,4 +24,4 @@ function defineStatusPill(tag = 'usa-status-pill') {
 }
 
 export { defineStatusPill };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/status-pill.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/status-pill.js.map

@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { k as kgText, b as bagFill } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, x as fieldHold } from '../chunks/field-kit-18-BAoFE98s.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, x as fieldHold } from '../chunks/field-kit-18-D7WbRb1A.js';
 
 function defineMailBag(tag = 'usa-mail-bag') {
     const ctor = defineElement(tag, (Base) => class MailBag extends Base {
@@ -126,4 +126,4 @@ function defineMailBag(tag = 'usa-mail-bag') {
 }
 
 export { defineMailBag };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/mail-bag.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/mail-bag.js.map

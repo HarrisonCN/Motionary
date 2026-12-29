@@ -199,4 +199,4 @@ function defineOrbitGallery(tag = 'usa-orbit-gallery') {
 exports.defineOrbitGallery = defineOrbitGallery;
 exports.frontIndex = frontIndex;
 exports.ringRadius = ringRadius;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/orbit-gallery-Bs45XEbE.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/orbit-gallery-Bs45XEbE.cjs.map

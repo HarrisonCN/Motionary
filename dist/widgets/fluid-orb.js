@@ -2,10 +2,10 @@ import { f as defineElement, o as onFrame } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { m as make } from '../chunks/moments-D6R8lJM9.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { r as runtimeModule } from '../chunks/runtime-link-LfQ9_biF.js';
+import { r as runtimeModule } from '../chunks/runtime-link-CkkmYQea.js';
 import { O as ORB_STATES, B as orbMotion, C as orbNoise, S as smoothPath, v as levelFollow } from '../chunks/spatial-kit-27-Ba-RTD37.js';
 import { c as css } from '../chunks/spatial-kit-27-B4sbTdkr.js';
-import { h as hasModule } from '../chunks/registry-DyTUG00-.js';
+import { h as hasModule } from '../chunks/registry-BQrzJfjz.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const WORDS = { idle: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', error: 'Something went wrong' };
@@ -263,4 +263,4 @@ function defineFluidOrb(tag = 'usa-fluid-orb') {
 }
 
 export { defineFluidOrb };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/fluid-orb.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/fluid-orb.js.map

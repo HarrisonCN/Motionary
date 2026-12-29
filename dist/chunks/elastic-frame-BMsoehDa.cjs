@@ -129,4 +129,4 @@ function defineElasticFrame(tag = 'usa-elastic-frame') {
 
 exports.defineElasticFrame = defineElasticFrame;
 exports.elasticPath = elasticPath;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/elastic-frame-BMsoehDa.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/elastic-frame-BMsoehDa.cjs.map

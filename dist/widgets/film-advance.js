@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { g as frameLabel, h as counterAngle } from '../chunks/dark-kit-18-sAJqepk0.js';
 import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
-import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-BAoFE98s.js';
+import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-D7WbRb1A.js';
 
 function defineFilmAdvance(tag = 'usa-film-advance') {
     const ctor = defineElement(tag, (Base) => class FilmAdvance extends Base {
@@ -120,4 +120,4 @@ function defineFilmAdvance(tag = 'usa-film-advance') {
 }
 
 export { defineFilmAdvance };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/film-advance.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/film-advance.js.map

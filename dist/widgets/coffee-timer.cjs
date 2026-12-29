@@ -2,7 +2,7 @@
 
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
-var activity = require('../chunks/activity-Dukv0fcO.cjs');
+var activity = require('../chunks/activity-DLPKoW8D.cjs');
 
 function defineCoffeeTimer(tag = 'usa-coffee-timer') {
     const ctor = base.defineElement(tag, Base => {
@@ -26,4 +26,4 @@ function defineCoffeeTimer(tag = 'usa-coffee-timer') {
 }
 
 exports.defineCoffeeTimer = defineCoffeeTimer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/coffee-timer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/coffee-timer.cjs.map
