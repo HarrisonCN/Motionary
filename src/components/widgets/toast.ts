@@ -18,6 +18,12 @@ import css from './toast.css?raw';
  * toast on click (`data-usa-toast-type`, `data-usa-target`). Events:
  * `usa:show`, `usa:dismiss` (`{ id, reason }`). Toasts live in a polite live
  * region. Reduced motion: no slide or swipe animation.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, cards that pile up on a desk and leave the way you throw
+ * them. A toast arrives on a sampled spring, the ones behind step back and hide their text so only their edges show,
+ * a hairline at the foot runs down the time left (and stops while you hover), a swipe follows the finger, a flick
+ * sends it off at the speed you threw it, and a short drag springs back. Frosted dark card lit from the top, drawn
+ * icons in tinted rings. Tags, attributes, events and CSS variables are unchanged.
  */
 export interface StackToastOptions {
   message?: string;
@@ -37,6 +43,30 @@ export interface UsaToastStackElement extends UsaElement {
 
 export const TOAST_POSITIONS = ['bottom-right', 'bottom-left', 'bottom-center', 'top-right', 'top-left', 'top-center'] as const;
 const ICONS: Record<string, string> = { info: 'ℹ', success: '✓', warning: '!', error: '✕' };
+const svg = (d: string) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+/** Drawn glyphs for each type (the text glyphs above stay as the fallback text of the icon). */
+const GLYPHS: Record<string, string> = {
+  info: svg('M8 7.2v4.3M8 4.6v.1'),
+  success: svg('M4.3 8.4l2.4 2.3 5-5.2'),
+  warning: svg('M8 4.4v4.4M8 11.3v.1'),
+  error: svg('M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6'),
+};
+
+/** Positions of a damped spring from 0 to 1 at `n` even steps (a small overshoot, then it settles). */
+export function toastSpring(n = 16, zeta = 0.7): number[] {
+  const w = 10;
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const out: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+  }
+  return out;
+}
+/** Does a release with offset `dx` (px) and speed `v` (px/ms) throw the toast away? */
+export function toastThrown(dx: number, v: number): boolean {
+  return Math.abs(dx) > 80 || (Math.abs(v) > 0.5 && Math.abs(dx) > 12 && Math.sign(v) === Math.sign(dx));
+}
 let tid = 0;
 
 export function defineToastStack(tag = 'usa-toast-stack'): CustomElementConstructor | undefined {
@@ -95,7 +125,9 @@ export function defineToastStack(tag = 'usa-toast-stack'): CustomElementConstruc
           const id = `usa-tstack-${++tid}`;
           const type = o.type && ICONS[o.type] ? o.type : 'info';
           const li = part('li', `usa-tstack usa-tstack-${type}`, { id, role: type === 'error' ? 'alert' : 'status' });
-          li.append(part('span', 'usa-tstack-icon', { 'aria-hidden': 'true' }, ICONS[type]));
+          const icon = part('span', 'usa-tstack-icon', { 'aria-hidden': 'true' });
+          icon.innerHTML = GLYPHS[type];
+          li.append(icon);
           const txt = part('div', 'usa-tstack-text');
           if (o.title) txt.append(Object.assign(document.createElement('strong'), { textContent: o.title }));
           if (o.message) txt.append(Object.assign(document.createElement('span'), { textContent: o.message }));
@@ -115,10 +147,21 @@ export function defineToastStack(tag = 'usa-toast-stack'): CustomElementConstruc
           this.swipe(li, id);
           this._list?.prepend(li);
           const top = this.dataset.position?.startsWith('top');
-          this.motion(li, this.reduced ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: `0 ${top ? -110 : 110}%`, scale: '0.9' }, { opacity: 1, translate: '0 0', scale: '1' }], { duration: this.reduced ? 150 : 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+          const sign = top ? -1 : 1;
+          this.motion(
+            li,
+            this.reduced
+              ? [{ opacity: 0 }, { opacity: 1 }]
+              : toastSpring().map((k, i, all) => ({ opacity: Math.min(1, (i / (all.length - 1)) * 3), translate: `0 ${(sign * 120 * (1 - k)).toFixed(2)}%`, scale: (0.92 + 0.08 * k).toFixed(4) })),
+            { duration: this.reduced ? 150 : 520, easing: 'linear' }
+          );
           this.layout();
           const dur = o.duration ?? this.num('duration', 4000);
           if (dur > 0) {
+            // the hairline at the foot runs down the time left; it stops with the timer while the stack is open
+            const line = part('span', 'usa-tstack-time', { 'aria-hidden': 'true' });
+            line.style.setProperty('--usa-tstack-d', `${dur}ms`);
+            li.append(line);
             this._timers.set(id, { left: dur, start: Date.now(), h: 0 });
             if (!this._hover) this.resume(id);
           }
@@ -134,7 +177,22 @@ export function defineToastStack(tag = 'usa-toast-stack'): CustomElementConstruc
           if (!li || li.hasAttribute('data-leaving')) return;
           li.setAttribute('data-leaving', '');
           const dx = Number(li.dataset.dx || 0);
-          const a = this.motion(li, this.reduced ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: `translateX(${dx}px)` }, { opacity: 0, transform: `translateX(${dx >= 0 ? 120 : -120}%)` }], { duration: this.reduced ? 120 : 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+          const v = Number(li.dataset.v || 0);
+          const base = li.style.transform || 'none';
+          li.style.translate = '';
+          // thrown: off at the speed it was thrown (a slow push still leaves briskly); otherwise a short drift and fade
+          const thrown = reason === 'swipe';
+          const away = thrown ? Math.sign(dx || v || 1) * Math.max(li.offsetWidth || 360, 360) * 1.15 : 24;
+          const ms = thrown ? Math.max(160, Math.min(320, Math.abs(away - dx) / Math.max(1.6, Math.abs(v)))) : 280;
+          const a = this.motion(
+            li,
+            this.reduced
+              ? [{ opacity: 1 }, { opacity: 0 }]
+              : thrown
+                ? [{ opacity: 1, translate: `${dx}px 0` }, { opacity: 0, translate: `${away}px 0` }]
+                : [{ opacity: 1, transform: base, filter: 'blur(0px)' }, { opacity: 0, transform: `${base} translateY(${this.dataset.position?.startsWith('top') ? -8 : 8}px) scale(.97)`, filter: 'blur(2px)' }],
+            { duration: this.reduced ? 120 : ms, easing: thrown ? 'cubic-bezier(.2,.6,.4,1)' : 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }
+          );
           const rm = () => {
             li.remove();
             this.layout();
@@ -162,6 +220,7 @@ export function defineToastStack(tag = 'usa-toast-stack'): CustomElementConstruc
             li.style.zIndex = String(100 - k);
             li.style.opacity = !this._hover && k >= max ? '0' : '';
             li.toggleAttribute('inert', !this._hover && k > 0);
+            li.toggleAttribute('data-behind', !this._hover && k > 0);
             y += h + 10;
           });
           this._list.style.height = this._hover && items.length ? `${y}px` : '';
@@ -169,26 +228,48 @@ export function defineToastStack(tag = 'usa-toast-stack'): CustomElementConstruc
 
         private swipe(li: HTMLElement, id: string): void {
           let x0 = NaN;
+          let last = { x: 0, t: 0 };
+          let v = 0;
+          let back: Animation | null = null;
           li.addEventListener('pointerdown', (e) => {
             if ((e.target as Element).closest('button')) return;
+            back?.cancel();
+            back = null;
             x0 = e.clientX;
+            last = { x: e.clientX, t: e.timeStamp || Date.now() };
+            v = 0;
             li.setPointerCapture?.(e.pointerId);
           });
           li.addEventListener('pointermove', (e) => {
             if (Number.isNaN(x0)) return;
             const dx = e.clientX - x0;
+            const t = e.timeStamp || Date.now();
+            const dt = Math.max(1, t - last.t);
+            // a light low-pass on the finger's speed (px/ms)
+            v = v * 0.4 + ((e.clientX - last.x) / dt) * 0.6;
+            last = { x: e.clientX, t };
             li.dataset.dx = String(dx);
+            li.dataset.v = String(v);
+            li.toggleAttribute('data-dragging', true);
             li.style.translate = `${dx}px 0`;
-            li.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
+            li.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 320));
           });
           const up = () => {
             if (Number.isNaN(x0)) return;
             x0 = NaN;
+            li.removeAttribute('data-dragging');
             const dx = Number(li.dataset.dx || 0);
+            if (toastThrown(dx, v)) {
+              li.style.opacity = '';
+              this.dismiss(id, 'swipe');
+              return;
+            }
             li.style.translate = '';
             li.style.opacity = '';
-            if (Math.abs(dx) > 80) this.dismiss(id, 'swipe');
-            else li.dataset.dx = '0';
+            li.dataset.dx = '0';
+            li.dataset.v = '0';
+            // a short drag springs back to its place
+            if (dx && !this.reduced) back = this.motion(li, toastSpring(14, 0.62).map((k) => ({ translate: `${(dx * (1 - k)).toFixed(2)}px 0` })), { duration: 420, easing: 'linear' });
           };
           li.addEventListener('pointerup', up);
           li.addEventListener('pointercancel', up);

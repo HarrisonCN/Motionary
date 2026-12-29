@@ -95,7 +95,7 @@ describe('<usa-tab-bar>', () => {
     expect(tabs[1].getAttribute('aria-controls')).toBe(panels[1].id);
     expect(t.dataset.indicator).toBe('pill');
   });
-  it('select() stretches the indicator and slides the panel in', () => {
+  it('select() moves the indicator and slides the panel in', () => {
     const t = mount<any>(html);
     anims.length = 0;
     const seen: any[] = [];
@@ -103,7 +103,7 @@ describe('<usa-tab-bar>', () => {
     t.querySelectorAll('[role="tab"]')[2].click();
     expect(t.selected).toBe(2);
     expect(seen).toEqual([{ index: 2, from: 0 }]);
-    expect(anims.some((a) => a.el.classList.contains('usa-tab-bar-ink') && a.keyframes.length === 3)).toBe(true);
+    // 18.11: the indicator rides two springs on the frame loop (see test/redo-18-11.test.ts), not a keyframed stretch
     expect(anims.some((a) => (a.el as HTMLElement).getAttribute('role') === 'tabpanel')).toBe(true);
   });
   it('arrow keys move the selection; reduced motion skips the stretch', () => {

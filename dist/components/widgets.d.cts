@@ -8539,6 +8539,12 @@ declare function defineCarousel(tag?: string): CustomElementConstructor | undefi
  * `underline` · `glow` · `gooey`), `selected` (index), `label`. Arrow keys,
  * Home/End. API: `select(i)`, `selected`. Events: `usa:change` (`{ index, from }`).
  * Panels slide in from the side of travel. Reduced motion: no stretch / slide.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): each edge of the indicator rides its own spring, the edge in front
+ * on a stiffer one, so the stretch (front edge first, back edge catching up) comes out of the physics rather than a
+ * fixed keyframe, and a new pick mid-flight carries on from where both edges are. Lit from the top left, cobalt by
+ * default, and the glow indicator is a soft halo instead of a neon ring. Tags, attributes, events and CSS variables are
+ * unchanged.
  */
 interface UsaTabBarElement extends UsaElement {
     selected: number;
@@ -8596,6 +8602,12 @@ declare function defineStories(tag?: string): CustomElementConstructor | undefin
  * toast on click (`data-usa-toast-type`, `data-usa-target`). Events:
  * `usa:show`, `usa:dismiss` (`{ id, reason }`). Toasts live in a polite live
  * region. Reduced motion: no slide or swipe animation.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, cards that pile up on a desk and leave the way you throw
+ * them. A toast arrives on a sampled spring, the ones behind step back and hide their text so only their edges show,
+ * a hairline at the foot runs down the time left (and stops while you hover), a swipe follows the finger, a flick
+ * sends it off at the speed you threw it, and a short drag springs back. Frosted dark card lit from the top, drawn
+ * icons in tinted rings. Tags, attributes, events and CSS variables are unchanged.
  */
 interface StackToastOptions {
     message?: string;
@@ -8877,6 +8889,11 @@ declare function defineTip(tag?: string): CustomElementConstructor | undefined;
  * steps. `next()` / `prev()` / `value`; event `usa:change` (`{ value }`).
  * The list is an ordered list with `aria-current="step"`. Reduced motion: no
  * pop or pulse, the rail jumps.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, ink that runs along the rail and into the next step.
+ * The rail fills on a sampled spring (a slight overshoot, then it settles) and the step it reaches lights only when the
+ * ink gets there; the finished step's check draws itself as the ink leaves it. Lit dots from the top left, cobalt by
+ * default, tabular step numbers. Tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaStepperElement extends UsaElement {
     value: number;
