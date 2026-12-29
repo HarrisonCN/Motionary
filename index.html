@@ -33,5 +33,5 @@ button.b{border:0;border-radius:9px;padding:8px 12px;background:#eceef2;font:600
 <button class="b" onclick="ts.show({message:'已删除 2 个文件',type:'error',action:{label:'撤销'}})">错误+操作</button>
 </div></section>
 <script type="module">
-import './entries/widgets/tab-bar.js';import './entries/widgets/stepper.js';import './entries/widgets/toast-stack.js';
+import {defineTabBar} from './entries/widgets/tab-bar.js';import {defineStepper} from './entries/widgets/stepper.js';import {defineToastStack} from './entries/widgets/toast-stack.js';defineTabBar();defineStepper();defineToastStack();
 </script></body></html>
