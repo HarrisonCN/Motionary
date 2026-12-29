@@ -108,9 +108,17 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineRotaryDial } from '../dist/widgets/rotary-dial.js';
+    import { defineCassetteTape } from '../dist/widgets/cassette-tape.js';
+    import { definePolaroidPrint } from '../dist/widgets/polaroid-print.js';
+    import { defineRadioTuner } from '../dist/widgets/radio-tuner.js';
+    import { defineNixieTube } from '../dist/widgets/nixie-tube.js';
+    import { defineMetronome } from '../dist/widgets/metronome.js';
+    import { defineLabelMaker } from '../dist/widgets/label-maker.js';
+    import { defineTapeMeasure } from '../dist/widgets/tape-measure.js';
     defineMoAliases();
-    defineWidgets('17.26');
+    defineRotaryDial(); defineCassetteTape(); definePolaroidPrint(); defineRadioTuner(); defineNixieTube(); defineMetronome(); defineLabelMaker(); defineTapeMeasure();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

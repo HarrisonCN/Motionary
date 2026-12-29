@@ -142,7 +142,19 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { definePostageScale } from '../dist/widgets/postage-scale.js';
+    import { defineWaxSeal } from '../dist/widgets/wax-seal.js';
+    import { definePostmark } from '../dist/widgets/postmark.js';
+    import { definePigeonholes } from '../dist/widgets/pigeonholes.js';
+    import { definePoBox } from '../dist/widgets/po-box.js';
+    import { defineStampSheet } from '../dist/widgets/stamp-sheet.js';
+    import { defineFrankingMeter } from '../dist/widgets/franking-meter.js';
+    import { definePneumaticTube } from '../dist/widgets/pneumatic-tube.js';
+    import { defineParcelTwine } from '../dist/widgets/parcel-twine.js';
+    import { defineLetterOpener } from '../dist/widgets/letter-opener.js';
+    import { defineMailBag } from '../dist/widgets/mail-bag.js';
+    import { defineMailSlot } from '../dist/widgets/mail-slot.js';
     import { use } from '../dist/runtime.js';
     import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
     // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
@@ -150,7 +162,7 @@
     use(breathModule);
     const breath = getBreath();
     defineMoAliases();
-    defineWidgets('18.8');
+    definePostageScale(); defineWaxSeal(); definePostmark(); definePigeonholes(); definePoBox(); defineStampSheet(); defineFrankingMeter(); definePneumaticTube(); defineParcelTwine(); defineLetterOpener(); defineMailBag(); defineMailSlot();
 
     const html = document.documentElement;
     const dot = document.getElementById('dot');

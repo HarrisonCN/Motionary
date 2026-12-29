@@ -210,9 +210,16 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineScatterField } from '../dist/widgets/scatter-field.js';
+    import { defineAsciiPrint } from '../dist/widgets/ascii-print.js';
+    import { defineDitherGradient } from '../dist/widgets/dither-gradient.js';
+    import { defineFlashlightTabs } from '../dist/widgets/flashlight-tabs.js';
+    import { defineEdgeGlow } from '../dist/widgets/edge-glow.js';
+    import { defineContentsIsland } from '../dist/widgets/contents-island.js';
+    import { defineStretchDots } from '../dist/widgets/stretch-dots.js';
     defineMoAliases();
-    defineWidgets('17.21');
+    defineScatterField(); defineAsciiPrint(); defineDitherGradient(); defineFlashlightTabs(); defineEdgeGlow(); defineContentsIsland(); defineStretchDots();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

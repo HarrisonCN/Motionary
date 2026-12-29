@@ -236,7 +236,8 @@ describe('17.32 everyday machines', () => {
       expect(page).toContain(`<mo-${c.id}`);
       expect(doc).toContain(`mo-${c.id}`);
     }
-    expect(page).toContain("defineWidgets('17.32')");
+    expect(page).not.toContain('dist/components/widgets.js'); // round 16: each part from its own entry
+    expect(page).toContain("from '../dist/widgets/");
     expect(page).toContain('<script type="module" src="./code-drawer.js" data-auto></script>');
     expect(page.match(/<output class="log"/g)?.length).toBe(12);
     expect(read('showcase/index.html')).toContain('./everyday-machines.html');

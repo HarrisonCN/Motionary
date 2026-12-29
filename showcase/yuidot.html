@@ -128,9 +128,17 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineTalkBuddy } from '../dist/widgets/talk-buddy.js';
+    import { definePeekBuddy } from '../dist/widgets/peek-buddy.js';
+    import { defineFloatBubbles } from '../dist/widgets/float-bubbles.js';
+    import { definePeelCard } from '../dist/widgets/peel-card.js';
+    import { defineTileToss } from '../dist/widgets/tile-toss.js';
+    import { defineMochiJump } from '../dist/widgets/mochi-jump.js';
+    import { defineTwinTitle } from '../dist/widgets/twin-title.js';
+    import { defineFollowEyes } from '../dist/widgets/follow-eyes.js';
     defineMoAliases();
-    defineWidgets('17.24');
+    defineTalkBuddy(); definePeekBuddy(); defineFloatBubbles(); definePeelCard(); defineTileToss(); defineMochiJump(); defineTwinTitle(); defineFollowEyes();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

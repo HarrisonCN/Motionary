@@ -215,7 +215,8 @@ describe('17.33 celebrate: catalog, demo page and docs', () => {
     expect((RELEASE_COMPONENTS as any[]).some((r) => r.id === 'celebrate')).toBe(true);
     const page = read('showcase/celebrate.html');
     expect(page).toContain('<mo-celebrate');
-    expect(page).toContain("defineWidgets('17.33')");
+    expect(page).not.toContain('dist/components/widgets.js'); // round 16: each part from its own entry
+    expect(page).toContain("from '../dist/widgets/");
     for (const p of c.inspiration) expect(page).toContain(p.url);
     for (const a of page.match(/<a href="https:\/\/x\.com[^>]*>/g) || []) expect(a).toContain('rel="noopener noreferrer"');
     const doc = read('docs/celebrate.md');

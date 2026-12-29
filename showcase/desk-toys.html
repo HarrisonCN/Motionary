@@ -108,9 +108,17 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineNewtonCradle } from '../dist/widgets/newton-cradle.js';
+    import { defineSnowGlobe } from '../dist/widgets/snow-globe.js';
+    import { defineRubberStamp } from '../dist/widgets/rubber-stamp.js';
+    import { defineHourglass } from '../dist/widgets/hourglass.js';
+    import { defineDiceRoll } from '../dist/widgets/dice-roll.js';
+    import { defineFortuneCookie } from '../dist/widgets/fortune-cookie.js';
+    import { defineSandRake } from '../dist/widgets/sand-rake.js';
+    import { defineTearPad } from '../dist/widgets/tear-pad.js';
     defineMoAliases();
-    defineWidgets('17.25');
+    defineNewtonCradle(); defineSnowGlobe(); defineRubberStamp(); defineHourglass(); defineDiceRoll(); defineFortuneCookie(); defineSandRake(); defineTearPad();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

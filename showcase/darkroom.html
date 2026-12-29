@@ -142,7 +142,19 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineEnlargerTimer } from '../dist/widgets/enlarger-timer.js';
+    import { defineSafelight } from '../dist/widgets/safelight.js';
+    import { defineProcessTrays } from '../dist/widgets/process-trays.js';
+    import { defineFilmAdvance } from '../dist/widgets/film-advance.js';
+    import { defineStepWedge } from '../dist/widgets/step-wedge.js';
+    import { defineNegativeCarrier } from '../dist/widgets/negative-carrier.js';
+    import { defineTestStrip } from '../dist/widgets/test-strip.js';
+    import { defineLensAperture } from '../dist/widgets/lens-aperture.js';
+    import { defineChemThermometer } from '../dist/widgets/chem-thermometer.js';
+    import { defineEnlargingEasel } from '../dist/widgets/enlarging-easel.js';
+    import { definePaperTrimmer } from '../dist/widgets/paper-trimmer.js';
+    import { definePaperSafe } from '../dist/widgets/paper-safe.js';
     import { use } from '../dist/runtime.js';
     import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
     // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
@@ -150,7 +162,7 @@
     use(breathModule);
     const breath = getBreath();
     defineMoAliases();
-    defineWidgets('18.9');
+    defineEnlargerTimer(); defineSafelight(); defineProcessTrays(); defineFilmAdvance(); defineStepWedge(); defineNegativeCarrier(); defineTestStrip(); defineLensAperture(); defineChemThermometer(); defineEnlargingEasel(); definePaperTrimmer(); definePaperSafe();
 
     const html = document.documentElement;
     const dot = document.getElementById('dot');

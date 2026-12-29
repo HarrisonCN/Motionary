@@ -244,7 +244,8 @@ describe('17.21 inspired parts', () => {
     for (const name of TAGS) expect(store.has(name), name).toBe(true);
     const page = read('showcase/inspired.html');
     for (const name of TAGS) expect(page).toContain(`<mo-${name}`);
-    expect(page).toContain("defineWidgets('17.21')");
+    expect(page).not.toContain('dist/components/widgets.js'); // round 16: each part from its own entry
+    expect(page).toContain("from '../dist/widgets/");
     expect(page).toContain('<script type="module" src="./code-drawer.js" data-auto></script>');
     expect(read('showcase/index.html')).toContain('./inspired.html');
     const tab = (COLLECTIONS as any[]).find((c) => c.id === 'inspired');

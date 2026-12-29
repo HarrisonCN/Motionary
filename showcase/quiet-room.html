@@ -149,7 +149,19 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineCandle } from '../dist/widgets/candle.js';
+    import { defineLavaLamp } from '../dist/widgets/lava-lamp.js';
+    import { defineBreathGuide } from '../dist/widgets/breath-guide.js';
+    import { defineHeartMonitor } from '../dist/widgets/heart-monitor.js';
+    import { defineHouseplant } from '../dist/widgets/houseplant.js';
+    import { defineWindChime } from '../dist/widgets/wind-chime.js';
+    import { defineLighthouse } from '../dist/widgets/lighthouse.js';
+    import { defineTeaCup } from '../dist/widgets/tea-cup.js';
+    import { definePendulumClock } from '../dist/widgets/pendulum-clock.js';
+    import { defineAquarium } from '../dist/widgets/aquarium.js';
+    import { defineMoonPhase } from '../dist/widgets/moon-phase.js';
+    import { definePinwheel } from '../dist/widgets/pinwheel.js';
     import { use } from '../dist/runtime.js';
     import { breath as breathModule, getBreath } from '../dist/runtime/breath.js';
     // 18: one breath for the whole page (the breath runs on the runtime's ticker, so register it first);
@@ -157,7 +169,7 @@
     use(breathModule);
     const breath = getBreath();
     defineMoAliases();
-    defineWidgets('17.34');
+    defineCandle(); defineLavaLamp(); defineBreathGuide(); defineHeartMonitor(); defineHouseplant(); defineWindChime(); defineLighthouse(); defineTeaCup(); definePendulumClock(); defineAquarium(); defineMoonPhase(); definePinwheel();
 
     const html = document.documentElement;
     const dot = document.getElementById('dot');

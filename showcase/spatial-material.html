@@ -159,11 +159,24 @@
     import { use } from '../dist/runtime.js';
     import { spatialInstruments } from '../dist/runtime/spatial-instruments.js';
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineMagneticCluster } from '../dist/widgets/magnetic-cluster.js';
+    import { definePinchStage } from '../dist/widgets/pinch-stage.js';
+    import { defineSoftbodyPanel } from '../dist/widgets/softbody-panel.js';
+    import { defineLiquidLens } from '../dist/widgets/liquid-lens.js';
+    import { defineIridescentSurface } from '../dist/widgets/iridescent-surface.js';
+    import { defineProductStage } from '../dist/widgets/product-stage.js';
+    import { defineFluidOrb } from '../dist/widgets/fluid-orb.js';
+    import { defineAiStream } from '../dist/widgets/ai-stream.js';
+    import { defineGenerationQueue } from '../dist/widgets/generation-queue.js';
+    import { defineNodeCanvas } from '../dist/widgets/node-canvas.js';
+    import { defineClipTrimmer } from '../dist/widgets/clip-trimmer.js';
+    import { defineContextualToolbar } from '../dist/widgets/contextual-toolbar.js';
+    import { defineTurntable } from '../dist/widgets/turntable.js';
     // the WebGL renderers of the product stage and the orb come from this module; without it both draw in CSS / SVG
     use(spatialInstruments);
     defineMoAliases();
-    defineWidgets('17.27');
+    defineMagneticCluster(); definePinchStage(); defineSoftbodyPanel(); defineLiquidLens(); defineIridescentSurface(); defineProductStage(); defineFluidOrb(); defineAiStream(); defineGenerationQueue(); defineNodeCanvas(); defineClipTrimmer(); defineContextualToolbar(); defineTurntable();
 
     const $ = (sel) => document.querySelector(sel);
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };

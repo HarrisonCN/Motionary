@@ -132,9 +132,21 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineCalculator } from '../dist/widgets/calculator.js';
+    import { defineTicketDispenser } from '../dist/widgets/ticket-dispenser.js';
+    import { defineScoreboard } from '../dist/widgets/scoreboard.js';
+    import { defineStopwatch } from '../dist/widgets/stopwatch.js';
+    import { defineElevatorPanel } from '../dist/widgets/elevator-panel.js';
+    import { defineVendingMachine } from '../dist/widgets/vending-machine.js';
+    import { defineTrafficLight } from '../dist/widgets/traffic-light.js';
+    import { defineThermostat } from '../dist/widgets/thermostat.js';
+    import { defineTicTacToe } from '../dist/widgets/tic-tac-toe.js';
+    import { definePegBoard } from '../dist/widgets/peg-board.js';
+    import { defineDrumPad } from '../dist/widgets/drum-pad.js';
+    import { defineMusicBox } from '../dist/widgets/music-box.js';
     defineMoAliases();
-    defineWidgets('17.32');
+    defineCalculator(); defineTicketDispenser(); defineScoreboard(); defineStopwatch(); defineElevatorPanel(); defineVendingMachine(); defineTrafficLight(); defineThermostat(); defineTicTacToe(); definePegBoard(); defineDrumPad(); defineMusicBox();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

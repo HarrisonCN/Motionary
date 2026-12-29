@@ -136,9 +136,17 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineInkSwitch } from '../dist/widgets/ink-switch.js';
+    import { defineBloomToggle } from '../dist/widgets/bloom-toggle.js';
+    import { defineRockerSwitch } from '../dist/widgets/rocker-switch.js';
+    import { defineLeafTabs } from '../dist/widgets/leaf-tabs.js';
+    import { defineTideProgress } from '../dist/widgets/tide-progress.js';
+    import { definePebbleRating } from '../dist/widgets/pebble-rating.js';
+    import { defineDominoRow } from '../dist/widgets/domino-row.js';
+    import { defineFlipCoin } from '../dist/widgets/flip-coin.js';
     defineMoAliases();
-    defineWidgets('17.22');
+    defineInkSwitch(); defineBloomToggle(); defineRockerSwitch(); defineLeafTabs(); defineTideProgress(); definePebbleRating(); defineDominoRow(); defineFlipCoin();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

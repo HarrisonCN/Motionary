@@ -130,9 +130,17 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineElasticString } from '../dist/widgets/elastic-string.js';
+    import { defineMergeDrops } from '../dist/widgets/merge-drops.js';
+    import { defineJellyCube } from '../dist/widgets/jelly-cube.js';
+    import { defineScrubWave } from '../dist/widgets/scrub-wave.js';
+    import { defineZoomSlider } from '../dist/widgets/zoom-slider.js';
+    import { definePaperPlane } from '../dist/widgets/paper-plane.js';
+    import { defineBellToggle } from '../dist/widgets/bell-toggle.js';
+    import { defineTristateCheck } from '../dist/widgets/tristate-check.js';
     defineMoAliases();
-    defineWidgets('17.23');
+    defineElasticString(); defineMergeDrops(); defineJellyCube(); defineScrubWave(); defineZoomSlider(); definePaperPlane(); defineBellToggle(); defineTristateCheck();
 
     const log = (name, text) => { const out = document.querySelector(`[data-log="${name}"]`); if (out) out.textContent = text; };
     const on = (sel, type, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(`usa:${type}`, (e) => fn(e.detail, el)));

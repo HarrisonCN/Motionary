@@ -363,7 +363,8 @@ describe('17.34 quiet room', () => {
       expect(page).toContain(`<mo-${c.id}`);
       expect(doc).toContain(`mo-${c.id}`);
     }
-    expect(page).toContain("defineWidgets('17.34')");
+    expect(page).not.toContain('dist/components/widgets.js'); // round 16: each part from its own entry
+    expect(page).toContain("from '../dist/widgets/");
     // the page runs the shared breath and previews 18
     expect(page).toContain('<html lang="zh-CN" data-mo-era="18">');
     // the breath needs the runtime core: use(breath) before getBreath(), or the page script throws

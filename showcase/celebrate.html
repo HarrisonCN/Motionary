@@ -88,9 +88,31 @@
   <script type="module" src="./code-drawer.js" data-auto></script>
   <script type="module">
     import { defineMoAliases } from '../dist/components/mo.js';
-    import { defineWidgets } from '../dist/components/widgets.js';
+    // only this page's parts: each from its own entry, so the page does not load the whole library
+    import { defineCelebrate } from '../dist/widgets/celebrate.js';
+    import { defineGlassButton } from '../dist/widgets/glass-button.js';
+    import { defineGlassActionButton } from '../dist/widgets/glass-action-button.js';
+    import { defineGlassSweep } from '../dist/widgets/glass-sweep.js';
+    import { defineGlassTabs } from '../dist/widgets/glass-tabs.js';
+    import { defineGlassBadge } from '../dist/widgets/glass-badge.js';
+    import { defineGlassSlideConfirm } from '../dist/widgets/glass-slide-confirm.js';
+    import { defineGlassCard } from '../dist/widgets/glass-card.js';
+    import { defineGlassSlider } from '../dist/widgets/glass-slider.js';
+    import { defineGlassSwitch } from '../dist/widgets/glass-switch.js';
+    import { defineGlassCheckbox } from '../dist/widgets/glass-checkbox.js';
+    import { defineGlassSelect } from '../dist/widgets/glass-select.js';
+    import { defineGlassButtonGroup } from '../dist/widgets/glass-button-group.js';
+    import { defineGlassDropdown } from '../dist/widgets/glass-dropdown.js';
+    import { defineGlassPopover } from '../dist/widgets/glass-popover.js';
+    import { defineGlassMenu } from '../dist/widgets/glass-menu.js';
+    import { defineGlassSearch } from '../dist/widgets/glass-search.js';
+    import { defineGlassInput } from '../dist/widgets/glass-input.js';
+    import { defineGlassDialog } from '../dist/widgets/glass-dialog.js';
+    import { defineGlassAccordion } from '../dist/widgets/glass-accordion.js';
+    import { defineGlassToaster } from '../dist/widgets/glass-toaster.js';
+    import { defineGlassDateReel } from '../dist/widgets/glass-date-reel.js';
     defineMoAliases();
-    defineWidgets('17.33');
+    defineCelebrate(); defineGlassButton(); defineGlassActionButton(); defineGlassSweep(); defineGlassTabs(); defineGlassBadge(); defineGlassSlideConfirm(); defineGlassCard(); defineGlassSlider(); defineGlassSwitch(); defineGlassCheckbox(); defineGlassSelect(); defineGlassButtonGroup(); defineGlassDropdown(); defineGlassPopover(); defineGlassMenu(); defineGlassSearch(); defineGlassInput(); defineGlassDialog(); defineGlassAccordion(); defineGlassToaster(); defineGlassDateReel();
 
     const out = document.querySelector('[data-log="main"]');
     const main = document.getElementById('main');
