@@ -298,6 +298,7 @@ var widgets_fabricBolt = require('../widgets/fabric-bolt.cjs');
 var widgets_embroideryHoop = require('../widgets/embroidery-hoop.cjs');
 var widgets_knittingCounter = require('../widgets/knitting-counter.cjs');
 var widgets_buttonGauge = require('../widgets/button-gauge.cjs');
+var widgets_watchCrown = require('../widgets/watch-crown.cjs');
 var widgets_grainline = require('../widgets/grainline.cjs');
 var widgets_buttonSewing = require('../widgets/button-sewing.cjs');
 var widgets_compass = require('../widgets/compass.cjs');
@@ -3162,6 +3163,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
+    '18.11': { 'usa-watch-crown': widgets_watchCrown.defineWatchCrown },
     '18.10': { 'usa-sewing-machine': widgets_sewingMachine.defineSewingMachine, 'usa-thread-tension': widgets_threadTension.defineThreadTension, 'usa-steam-iron': widgets_steamIron.defineSteamIron, 'usa-bobbin-winder': widgets_bobbinWinder.defineBobbinWinder, 'usa-seam-gauge': widgets_seamGauge.defineSeamGauge, 'usa-size-chart': widgets_sizeChart.defineSizeChart, 'usa-fabric-bolt': widgets_fabricBolt.defineFabricBolt, 'usa-embroidery-hoop': widgets_embroideryHoop.defineEmbroideryHoop, 'usa-knitting-counter': widgets_knittingCounter.defineKnittingCounter, 'usa-button-gauge': widgets_buttonGauge.defineButtonGauge, 'usa-grainline': widgets_grainline.defineGrainline, 'usa-button-sewing': widgets_buttonSewing.defineButtonSewing },
     '18.9': { 'usa-enlarger-timer': widgets_enlargerTimer.defineEnlargerTimer, 'usa-safelight': widgets_safelight.defineSafelight, 'usa-process-trays': widgets_processTrays.defineProcessTrays, 'usa-film-advance': widgets_filmAdvance.defineFilmAdvance, 'usa-step-wedge': widgets_stepWedge.defineStepWedge, 'usa-negative-carrier': widgets_negativeCarrier.defineNegativeCarrier, 'usa-test-strip': widgets_testStrip.defineTestStrip, 'usa-lens-aperture': widgets_lensAperture.defineLensAperture, 'usa-chem-thermometer': widgets_chemThermometer.defineChemThermometer, 'usa-enlarging-easel': widgets_enlargingEasel.defineEnlargingEasel, 'usa-paper-trimmer': widgets_paperTrimmer.definePaperTrimmer, 'usa-paper-safe': widgets_paperSafe.definePaperSafe },
     '18.8': { 'usa-postage-scale': widgets_postageScale.definePostageScale, 'usa-wax-seal': widgets_waxSeal.defineWaxSeal, 'usa-postmark': widgets_postmark.definePostmark, 'usa-pigeonholes': widgets_pigeonholes.definePigeonholes, 'usa-po-box': widgets_poBox.definePoBox, 'usa-stamp-sheet': widgets_stampSheet.defineStampSheet, 'usa-franking-meter': widgets_frankingMeter.defineFrankingMeter, 'usa-pneumatic-tube': widgets_pneumaticTube.definePneumaticTube, 'usa-parcel-twine': widgets_parcelTwine.defineParcelTwine, 'usa-letter-opener': widgets_letterOpener.defineLetterOpener, 'usa-mail-bag': widgets_mailBag.defineMailBag, 'usa-mail-slot': widgets_mailSlot.defineMailSlot },
@@ -3600,6 +3602,7 @@ exports.defineFabricBolt = widgets_fabricBolt.defineFabricBolt;
 exports.defineEmbroideryHoop = widgets_embroideryHoop.defineEmbroideryHoop;
 exports.defineKnittingCounter = widgets_knittingCounter.defineKnittingCounter;
 exports.defineButtonGauge = widgets_buttonGauge.defineButtonGauge;
+exports.defineWatchCrown = widgets_watchCrown.defineWatchCrown;
 exports.defineGrainline = widgets_grainline.defineGrainline;
 exports.defineButtonSewing = widgets_buttonSewing.defineButtonSewing;
 exports.defineCompass = widgets_compass.defineCompass;

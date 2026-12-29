@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var postKit18$1 = require('../chunks/post-kit-18-BPo9RfZU.cjs');
 var postKit18 = require('../chunks/post-kit-18-Ck0PEk4D.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
 
 function defineWaxSeal(tag = 'usa-wax-seal') {
     const ctor = base.defineElement(tag, (Base) => class WaxSeal extends Base {

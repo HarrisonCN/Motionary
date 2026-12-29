@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { D as normDeg, e as el, s as svgOf, l as liveNote, j as fieldFollow, E as pointOf, P as POINT_WORDS, F as headingText, a as fieldPress, k as fieldGlow, m as fieldDrag, o as ariaSlider, r as angleAt } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { D as normDeg, e as el, s as svgOf, l as liveNote, j as fieldFollow, E as pointOf, P as POINT_WORDS, F as headingText, a as fieldPress, k as fieldGlow, m as fieldDrag, o as ariaSlider, r as angleAt } from '../chunks/field-kit-18-Czc8SUVd.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineCompass(tag = 'usa-compass') {

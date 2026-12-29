@@ -1095,6 +1095,14 @@
         "{value}"
       ]
     },
+    "usa-watch-crown": {
+      "usa:change": [
+        "{minutes, value}"
+      ],
+      "usa:input": [
+        "{minutes, value}"
+      ]
+    },
     "usa-worker-canvas": {
       "usa:backend": [
         "{backend}"

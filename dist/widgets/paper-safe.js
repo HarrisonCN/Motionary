@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { n as sheetsOf, q as sheetWord } from '../chunks/dark-kit-18-sAJqepk0.js';
 import { c as css } from '../chunks/dark-kit-18-Bo-T6-yf.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function definePaperSafe(tag = 'usa-paper-safe') {
     const ctor = defineElement(tag, (Base) => class PaperSafe extends Base {

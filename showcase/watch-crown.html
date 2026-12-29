@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>表冠调时 Watch crown · Motionary</title>
+  <meta name="description" content="Motionary 标杆组件：像调机械表一样设时间。拉出表冠、转动它，分针扫过表盘，时针按齿轮比跟着走，6 点位的昼夜盘告诉你是上午还是下午；松手后表冠按回，水晶表镜上闪过一道光。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:Inter,'SF Pro Text',system-ui,sans-serif; color:#121316; background:#F8F9FB; --cobalt:#2456E8; --line:#e4e6ec; --mute:#5f636d}
+    body {margin:0}
+    main,nav.top,footer {width:min(1040px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.9rem}
+    a {color:var(--cobalt); text-underline-offset:.25em}
+    h1,h2,p {margin:0}
+    .intro {padding:clamp(40px,7vw,80px) 0 8px}
+    h1 {font-size:clamp(34px,6vw,64px); font-weight:600; letter-spacing:-.035em; line-height:1.05}
+    h2 {font-size:1rem; font-weight:600; margin:48px 0 14px; letter-spacing:-.01em}
+    p {max-width:44em; line-height:1.65; color:var(--mute)}
+    .intro p {margin-top:16px}
+    .hero {display:grid; place-items:center; min-height:min(70vh,600px); margin-top:28px; border-radius:28px; background:#fff; border:1px solid var(--line)}
+    .hero > div {display:grid; gap:14px; justify-items:center; padding:24px 12px}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,'SF Mono',Menlo,monospace; font-variant-numeric:tabular-nums; color:var(--mute); text-align:center}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; padding:22px; border-radius:22px; background:#fff; border:1px solid var(--line); min-width:0}
+    article.dark {background:#050608; border-color:#050608; color:#e8ebf2}
+    article.dark > p {color:#9aa0ab}
+    article .stage {display:flex; justify-content:center; padding:12px 0}
+    article > p {font-size:.85rem}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .row button:hover {border-color:var(--cobalt); color:var(--cobalt)}
+    button:focus-visible,a:focus-visible {outline:2px solid var(--cobalt); outline-offset:4px}
+    .how {display:grid; gap:10px; margin-top:12px; padding:18px 20px; border-radius:18px; background:#fff; border:1px solid var(--line); font-size:.88rem; color:var(--mute); line-height:1.65}
+    .how b {color:#121316; font-weight:600}
+    pre {margin:0; padding:16px; border-radius:16px; background:#050608; color:#e8ebf2; font:12.5px/1.6 ui-monospace,'SF Mono',Menlo,monospace; overflow-x:auto}
+    footer {margin-top:56px; margin-bottom:40px; font-size:.8rem; color:#8a8e98}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="sewing-room.html">缝纫间（18.10）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>表冠调时</h1>
+      <p>像调一块机械表那样设时间。按住右边的表冠，它先往里让一下，再弹出来；上下拨动表冠，分针扫过表盘，时针按 12 比 1 的齿轮比跟着走，6 点位的小窗是昼夜盘，告诉你现在是上午还是下午。也可以直接用手指转动指针、滚轮或方向键。松手后时间会顺着惯性再走一点，停在整分上，表冠按回去时“咔”地落座，水晶表镜上闪过一道光。</p>
+    </header>
+
+    <section class="hero" aria-label="演示">
+      <div>
+        <mo-watch-crown id="main" value="10:10" label="闹钟" haptics style="--size:300px"></mo-watch-crown>
+        <output class="log" data-log="main">按住表冠往上拨，时间往前走</output>
+      </div>
+    </section>
+
+    <div class="how">
+      <span><b>一个想法：</b>设时间这件事，本来就有一个人人摸过的实物，机械表的表冠。手感全部来自它：拔出、转动、落座。</span>
+      <span><b>光：</b>光从左上来。表壳、表冠滚花、表镜和每根指针的两个棱面都按这一盏灯打光；指针转到不同角度，亮面和暗面会自己换边。静止时只有表镜上的反光随整页呼吸（±3%），什么都不动。</span>
+      <span><b>动：</b>表冠弹出用的是同一个弹簧，先给一个反向的初速度，所以有“先让一下”的预备动作；指针跟手时用较紧的弹簧，有分量但不晃；松手后的惯性按摩擦衰减，最后落在 spring.alive 上（约 3% 回弹）。每个动作都能随时被打断。打开“减少动态效果”时一切直接到位。</span>
+    </div>
+
+    <h2>更多用法</h2>
+    <section class="grid" aria-label="更多用法">
+      <article>
+        <div class="stage"><mo-watch-crown id="h24" value="18:45" clock="24" step="5" label="出发" style="--size:170px"></mo-watch-crown></div>
+        <p>24 小时制，每次 5 分钟：<code>clock="24" step="5"</code>。<code>--size</code> 改表盘大小，所有零件一起缩放。</p>
+        <div class="row"><button type="button" data-set="07:30">设为 07:30</button><button type="button" data-set="23:55">设为 23:55</button></div>
+      </article>
+      <article class="dark">
+        <div class="stage"><mo-watch-crown value="00:20" label="Night" style="--size:170px; --usa-watch-dial:#0e1014; --usa-watch-ink:#eef1f6"></mo-watch-crown></div>
+        <p>黑色舞台上的黑盘面：<code>--usa-watch-dial</code> 和 <code>--usa-watch-ink</code> 换盘面和指针的颜色，钢壳和光不变。</p>
+      </article>
+    </section>
+
+    <h2>代码</h2>
+    <pre><code>&lt;mo-watch-crown value="10:10" label="闹钟"&gt;&lt;/mo-watch-crown&gt;
+&lt;script type="module"&gt;
+  import { defineWatchCrown } from 'motionary/widgets/watch-crown';
+  defineWatchCrown();
+  document.querySelector('mo-watch-crown')
+    .addEventListener('usa:change', (e) =&gt; console.log(e.detail)); // { value: '10:10', minutes: 610 }
+&lt;/script&gt;</code></pre>
+  </main>
+  <footer>Motionary · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/watch-crown.md">docs/watch-crown.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineWatchCrown } from '../dist/widgets/watch-crown.js';
+    defineMoAliases();
+    defineWatchCrown();
+
+    const out = document.querySelector('[data-log="main"]');
+    const main = document.getElementById('main');
+    main.addEventListener('usa:input', (e) => { out.textContent = `正在调：${e.detail.value}`; });
+    main.addEventListener('usa:change', (e) => { out.textContent = `设好了：${e.detail.value}`; });
+    const h24 = document.getElementById('h24');
+    document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => { h24.value = b.dataset.set; }));
+  </script>
+</body>
+</html>

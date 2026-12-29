@@ -4677,6 +4677,14 @@ interface LegacyAttributes {
         off?: string | boolean | number;
         size?: string | boolean | number;
     };
+    'usa-watch-crown': {
+        clock?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-water-ripple': {
         color?: string | boolean | number;
         damping?: string | boolean | number;

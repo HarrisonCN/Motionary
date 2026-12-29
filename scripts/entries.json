@@ -1587,6 +1587,19 @@
  },
  {
   "kind": "widget",
+  "name": "watch-crown",
+  "entry": "motionary/widgets/watch-crown",
+  "src": "src/entries/widgets/watch-crown.ts",
+  "tag": "usa-watch-crown",
+  "define": "defineWatchCrown",
+  "types": [
+   "UsaWatchCrownElement"
+  ],
+  "dts": "../components/widgets",
+  "module": "components/widgets/watch-crown"
+ },
+ {
+  "kind": "widget",
   "name": "sewing-machine",
   "entry": "motionary/widgets/sewing-machine",
   "src": "src/entries/widgets/sewing-machine.ts",

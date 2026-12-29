@@ -1,6 +1,6 @@
 # Motionary 18.10.0
 
-> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 630 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
+> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 631 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
 Install: `npm i motionary` · CDN: https://unpkg.com/motionary@18/dist/components.umd.js (+ https://unpkg.com/motionary@18/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
@@ -654,6 +654,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-volume-knob>` (legacy `<usa-volume-knob>`; motionary/components/widgets): 7.1: a rotary knob — drag up / down, scroll or use the keys; the value arc fills, a ring of LED ticks lights up and the pointer springs to the angle. role="slid
 - `<mo-waffle-chart>` (legacy `<usa-waffle-chart>`; motionary/components/widgets): A 10 × 10 grid where each square is one percent; squares pop in along a wave and the legend highlights a share.
 - `<mo-warm-moment>` (legacy `<usa-warm-moment>`; motionary/components/widgets): Eight small cells of warm light, a lamp, a candle, a sunrise, a kettle, a window, fireflies, a bulb and a fire, each breathing; press one to put its light out.
+- `<mo-watch-crown>` (legacy `<usa-watch-crown>`; motionary/components/widgets): A time picker you set like a mechanical watch. Take hold of the crown and it gives a little, then springs out; roll it up or down and the minute hand sweeps the
 - `<mo-water-ripple>` (legacy `<usa-water-ripple>`; motionary/components/background): Interactive water ripples on a canvas over the content: move or tap to disturb the surface.
 - `<mo-wave-text>` (legacy `<usa-wave-text>`; motionary/components/text): Letters bob in a travelling wave — playful headlines and loading labels.
 - `<mo-wax-seal>` (legacy `<usa-wax-seal>`; motionary/components/widgets): Sealing an envelope with wax: hold Press seal and the wax spreads under it until it sets and the mark shows; let go early and it waits. Break seal cracks it. Th

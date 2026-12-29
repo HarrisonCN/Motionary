@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { T as TWINE_WRAPS, a as twineWord, d as canTie } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function defineParcelTwine(tag = 'usa-parcel-twine') {
     const ctor = defineElement(tag, (Base) => class ParcelTwine extends Base {

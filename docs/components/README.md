@@ -1,4 +1,4 @@
-# Motionary components (630)
+# Motionary components (631)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -422,6 +422,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-vital-wave>`](usa-vital-wave.md) — Vital dot wave
 - [`<mo-voice-button>`](usa-voice-button.md) — Voice button
 - [`<mo-warm-moment>`](usa-warm-moment.md) — Warm Moment
+- [`<mo-watch-crown>`](usa-watch-crown.md) — Watch crown
 - [`<mo-wax-seal>`](usa-wax-seal.md) — Wax seal
 - [`<mo-wifi-signal>`](usa-wifi-signal.md) — Wi-Fi signal
 - [`<mo-wind-chime>`](usa-wind-chime.md) — Wind chime

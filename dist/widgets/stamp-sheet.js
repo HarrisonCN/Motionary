@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { z as stampsLeft, A as nextStamp } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { f as fclamp, e as el, l as liveNote, a as fieldPress } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, l as liveNote, a as fieldPress } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function defineStampSheet(tag = 'usa-stamp-sheet') {
     const ctor = defineElement(tag, (Base) => class StampSheet extends Base {

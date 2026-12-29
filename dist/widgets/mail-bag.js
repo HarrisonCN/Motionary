@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { k as kgText, b as bagFill } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, x as fieldHold } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress, x as fieldHold } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function defineMailBag(tag = 'usa-mail-bag') {
     const ctor = defineElement(tag, (Base) => class MailBag extends Base {

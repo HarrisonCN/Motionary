@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, r as repeatOf } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { f as fclamp, e as el, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function defineKnittingCounter(tag = 'usa-knitting-counter') {
     const ctor = defineElement(tag, (Base) => class KnittingCounter extends Base {
