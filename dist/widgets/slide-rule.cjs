@@ -6,7 +6,7 @@ var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
 var draftingKit18 = require('../chunks/drafting-kit-18-DO2XB6n3.cjs');
 
-var css = ":is(usa-slide-rule,mo-slide-rule){display:inline-block;vertical-align:middle;min-width:0;max-width:100%}.usa-srul{--sr-accent:var(--usa-rule-accent,var(--mo-kit-accent,#2456E8));--sr-ink:var(--usa-rule-ink,#17191d);--sr-face:var(--usa-rule-face,#fbfbf9);--sr-mute:color-mix(in srgb,currentColor 52%,transparent);position:relative;box-sizing:border-box;display:inline-grid;justify-items:center;gap:12px;font:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.usa-srul *,.usa-srul *::before,.usa-srul *::after{box-sizing:border-box}.usa-srul .usa-field-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}.usa-srul[data-disabled]{opacity:.55}.usa-srul-rule{--_w:min(var(--size,480px),calc(100vw - 24px));position:relative;width:var(--_w);height:calc(var(--_w) * 120 / 420);font-size:calc(var(--_w) / 420);touch-action:pan-y;cursor:pointer}.usa-srul-body,.usa-srul-slide{position:absolute;left:0;top:0;width:420em;height:120em;overflow:visible;pointer-events:none}.usa-srul-body{filter:drop-shadow(0 .7em .8em rgb(18 19 22 / .18)) drop-shadow(0 9em 12em rgb(18 19 22 / .12))}.usa-srul-slidehit{position:absolute;left:12em;top:36em;width:396em;height:48em;cursor:grab;touch-action:none}.usa-srul[data-held]:not([data-cursor]) .usa-srul-slidehit{cursor:grabbing}.usa-srul-cursor{position:absolute;left:0;top:0;width:28em;height:120em;margin-left:-14em;cursor:ew-resize;touch-action:none;will-change:translate}.usa-srul-cursor::before{content:\"\";position:absolute;inset:0 -8em}.usa-srul-cart{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.usa-srul-key{position:absolute;inset:0;outline:none;border-radius:3em}.usa-srul-key:focus-visible{outline:2px solid var(--sr-accent);outline-offset:2px}.usa-srul[data-disabled] :is(.usa-srul-rule,.usa-srul-slidehit,.usa-srul-cursor){cursor:not-allowed}.usa-srul-stock{stroke:rgb(18 19 22 / .13);stroke-width:.4}.usa-srul-brace{stroke:rgb(18 19 22 / .2);stroke-width:.4}.usa-srul-groove{stroke:none}.usa-srul-slideface{stroke:rgb(18 19 22 / .14);stroke-width:.4}.usa-srul-lip{fill:rgb(18 19 22 / .12)}.usa-srul-ticks{fill:none;stroke:var(--sr-ink);stroke-width:.38}.usa-srul-big{font:600 6px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:var(--sr-ink);font-variant-numeric:tabular-nums}.usa-srul-small{font:500 3.6px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:color-mix(in srgb,var(--sr-ink) 72%,transparent)}.usa-srul-letter{font:600 5.2px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:color-mix(in srgb,var(--sr-ink) 62%,transparent)}.usa-srul-maker{font:600 3.8px/1 Inter,'SF Pro Text',system-ui,sans-serif;letter-spacing:1px;text-anchor:end;fill:color-mix(in srgb,var(--sr-ink) 44%,transparent)}.usa-srul-cshadow{fill:none;stroke:rgb(18 19 22 / .07);stroke-width:2.6}.usa-srul-glass{fill:rgb(255 255 255 / .16);stroke:rgb(18 19 22 / .22);stroke-width:.45}.usa-srul-clip{fill:#c9cdd3;stroke:rgb(18 19 22 / .25);stroke-width:.4}.usa-srul-hair{stroke:var(--sr-accent);stroke-width:.55}.usa-srul[data-off] .usa-srul-hair{stroke:color-mix(in srgb,var(--sr-accent) 45%,transparent)}.usa-srul-sheen{position:absolute;left:3em;top:8em;width:7em;height:104em;border-radius:2em;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255 / .55),rgb(255 255 255 / .08) 40%,rgb(255 255 255 / .28) 72%,rgb(255 255 255 / 0))}.usa-srul [data-mo-rest=\"glow\"]{animation:usa-srul-rest var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}html[data-mo-breath=\"rest\"] .usa-srul [data-mo-rest]{--mo-rest-depth:.5}html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) .usa-srul [data-mo-rest]{--mo-rest-depth:0;animation-play-state:paused}@keyframes usa-srul-rest{0%,100%{opacity:calc(1 - .06 * var(--mo-rest-depth,1));animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{opacity:1;animation-timing-function:cubic-bezier(.3,.2,.1,1)}}.usa-srul-read{display:grid;justify-items:center;gap:2px}.usa-srul-label{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sr-mute)}.usa-srul-sum{display:flex;align-items:baseline;gap:8px;font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.usa-srul-op{font-size:18px;font-weight:500;color:var(--sr-mute)}.usa-srul-p{transition:color .28s}.usa-srul[data-held] .usa-srul-p{color:var(--sr-accent)}.usa-srul[data-off] .usa-srul-p{color:var(--sr-mute)}@media (prefers-reduced-motion:reduce){.usa-srul-p{transition:none}}";
+var css = ":is(usa-slide-rule,mo-slide-rule){display:inline-block;vertical-align:middle;min-width:0;width:min(var(--size,480px),100%);max-width:100%}.usa-srul{--sr-accent:var(--usa-rule-accent,var(--mo-kit-accent,#2456E8));--sr-ink:var(--usa-rule-ink,#17191d);--sr-face:var(--usa-rule-face,#fbfbf9);--sr-mute:color-mix(in srgb,currentColor 52%,transparent);position:relative;box-sizing:border-box;display:grid;width:100%;justify-items:center;gap:12px;container-type:inline-size;font:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.usa-srul *,.usa-srul *::before,.usa-srul *::after{box-sizing:border-box}.usa-srul .usa-field-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}.usa-srul[data-disabled]{opacity:.55}.usa-srul-rule{position:relative;width:100%;height:calc(100cqw * 120 / 420);font-size:calc(100cqw / 420);touch-action:pan-y;cursor:pointer}.usa-srul-body,.usa-srul-slide{position:absolute;left:0;top:0;width:420em;height:120em;overflow:visible;pointer-events:none}.usa-srul-body{filter:drop-shadow(0 .7em .8em rgb(18 19 22 / .18)) drop-shadow(0 9em 12em rgb(18 19 22 / .12))}.usa-srul-slidehit{position:absolute;left:12em;top:36em;width:396em;height:48em;cursor:grab;touch-action:none}.usa-srul[data-held]:not([data-cursor]) .usa-srul-slidehit{cursor:grabbing}.usa-srul-cursor{position:absolute;left:0;top:0;width:28em;height:120em;margin-left:-14em;cursor:ew-resize;touch-action:none;will-change:translate}.usa-srul-cursor::before{content:\"\";position:absolute;inset:0 -8em}.usa-srul-cart{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.usa-srul-key{position:absolute;inset:0;outline:none;border-radius:3em}.usa-srul-key:focus-visible{outline:2px solid var(--sr-accent);outline-offset:2px}.usa-srul[data-disabled] :is(.usa-srul-rule,.usa-srul-slidehit,.usa-srul-cursor){cursor:not-allowed}.usa-srul-stock{stroke:rgb(18 19 22 / .13);stroke-width:.4}.usa-srul-brace{stroke:rgb(18 19 22 / .2);stroke-width:.4}.usa-srul-groove{stroke:none}.usa-srul-slideface{stroke:rgb(18 19 22 / .14);stroke-width:.4}.usa-srul-lip{fill:rgb(18 19 22 / .12)}.usa-srul-ticks{fill:none;stroke:var(--sr-ink);stroke-width:.38}.usa-srul-big{font:600 7px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:var(--sr-ink);font-variant-numeric:tabular-nums}.usa-srul-small{font:500 3.6px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:color-mix(in srgb,var(--sr-ink) 72%,transparent)}.usa-srul-half{font:500 4.2px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:color-mix(in srgb,var(--sr-ink) 80%,transparent);font-variant-numeric:tabular-nums}.usa-srul-letter{font:600 5.2px/1 Inter,'SF Pro Text',system-ui,sans-serif;text-anchor:middle;fill:color-mix(in srgb,var(--sr-ink) 62%,transparent)}.usa-srul-maker{font:600 3.8px/1 Inter,'SF Pro Text',system-ui,sans-serif;letter-spacing:1px;text-anchor:end;fill:color-mix(in srgb,var(--sr-ink) 44%,transparent)}.usa-srul-cshadow{fill:none;stroke:rgb(18 19 22 / .07);stroke-width:2.6}.usa-srul-glass{fill:rgb(255 255 255 / .16);stroke:rgb(18 19 22 / .22);stroke-width:.45}.usa-srul-clip{fill:#c9cdd3;stroke:rgb(18 19 22 / .25);stroke-width:.4}.usa-srul-hair{stroke:var(--sr-accent);stroke-width:.55}.usa-srul[data-off] .usa-srul-hair{stroke:color-mix(in srgb,var(--sr-accent) 45%,transparent)}.usa-srul-sheen{position:absolute;left:3em;top:8em;width:7em;height:104em;border-radius:2em;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255 / .55),rgb(255 255 255 / .08) 40%,rgb(255 255 255 / .28) 72%,rgb(255 255 255 / 0))}.usa-srul [data-mo-rest=\"glow\"]{animation:usa-srul-rest var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}html[data-mo-breath=\"rest\"] .usa-srul [data-mo-rest]{--mo-rest-depth:.5}html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) .usa-srul [data-mo-rest]{--mo-rest-depth:0;animation-play-state:paused}@keyframes usa-srul-rest{0%,100%{opacity:calc(1 - .06 * var(--mo-rest-depth,1));animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{opacity:1;animation-timing-function:cubic-bezier(.3,.2,.1,1)}}.usa-srul-read{display:grid;justify-items:center;gap:2px}.usa-srul-label{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sr-mute)}.usa-srul-sum{display:flex;align-items:baseline;gap:8px;font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.usa-srul-op{font-size:18px;font-weight:500;color:var(--sr-mute)}.usa-srul-p{transition:color .28s}.usa-srul[data-held] .usa-srul-p{color:var(--sr-accent)}.usa-srul[data-off] .usa-srul-p{color:var(--sr-mute)}@media (prefers-reduced-motion:reduce){.usa-srul-p{transition:none}}";
 
 /** A number's place on C or D (0–1), to full precision (drafting-kit-18's logPlace rounds for display). */
 const lg = (n) => Math.log10(Math.min(10, Math.max(1, n)));
@@ -22,6 +22,26 @@ const figs = (y, small) => {
         out += `<text class="usa-srul-small" x="${(X0 + Math.log10(i / 10) * L).toFixed(2)}" y="${small}">${i % 10}</text>`;
     return out;
 };
+/* the A and B scales: squares, two decades over the rule's length, more coarsely divided */
+const HALF = /*#__PURE__*/ (() => {
+    const out = [];
+    for (let d = 0; d < 2; d++) {
+        for (let i = 100; i <= 1000;) {
+            if (!(d === 1 && i === 100))
+                out.push([Math.round((Math.log10(i / 100) + d) * (L / 2) * 1000) / 1000, i % 100 === 0 ? 2.6 : i % 50 === 0 ? 1.8 : 1]);
+            i += i < 200 ? 5 : i < 500 ? 10 : 20;
+        }
+    }
+    return out;
+})();
+const halfTicks = (y, dir) => HALF.map(([x, s]) => `M${(X0 + x).toFixed(2)} ${y}v${(dir * s * 2.1).toFixed(2)}`).join('');
+const halfFigs = (y) => {
+    let out = '';
+    for (let d = 0; d < 2; d++)
+        for (let i = d ? 2 : 1; i <= 10; i++)
+            out += `<text class="usa-srul-half" x="${(X0 + (Math.log10(i) + d) * (L / 2)).toFixed(2)}" y="${y}">${i === 10 ? 1 : i}</text>`;
+    return out;
+};
 const BODY = `
 <defs>
   <linearGradient id="usa-srul-g-stock" x1="0" y1="0" x2="0" y2="1">
@@ -31,7 +51,7 @@ const BODY = `
     <stop offset="0" stop-color="#a9afb7"/><stop offset=".4" stop-color="#eef0f2"/><stop offset="1" stop-color="#b9bec5"/>
   </linearGradient>
   <linearGradient id="usa-srul-g-groove" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#9da2a8"/><stop offset=".25" stop-color="#c9ccd0"/><stop offset="1" stop-color="#d9dbde"/>
+    <stop offset="0" stop-color="#aeb3b9"/><stop offset=".3" stop-color="#d3d6da"/><stop offset="1" stop-color="#e2e4e7"/>
   </linearGradient>
 </defs>
 <rect class="usa-srul-groove" x="12" y="34" width="396" height="52" fill="url(#usa-srul-g-groove)"/>
@@ -40,8 +60,10 @@ const BODY = `
 <path class="usa-srul-ticks" d="${ticks(86, 1)}"/>
 <g class="usa-srul-figs">${figs(104.4, 99)}</g>
 <text class="usa-srul-letter" x="17" y="96.4">D</text>
-<text class="usa-srul-maker" x="390" y="24.6">MOTIONARY</text>
-<text class="usa-srul-letter" x="17" y="24.6">×</text>
+<text class="usa-srul-maker" x="404" y="15.4">MOTIONARY</text>
+<path class="usa-srul-ticks" d="${halfTicks(34, -1)}"/>
+<g class="usa-srul-figs">${halfFigs(25.6)}</g>
+<text class="usa-srul-letter" x="17" y="29.8">A</text>
 <rect class="usa-srul-brace" x="2" y="6" width="9" height="108" rx="2.4" fill="url(#usa-srul-g-brace)"/>
 <rect class="usa-srul-brace" x="409" y="6" width="9" height="108" rx="2.4" fill="url(#usa-srul-g-brace)"/>`;
 const SLIDE = `
@@ -56,6 +78,9 @@ const SLIDE = `
     <rect class="usa-srul-slideface" x="6" y="35.4" width="408" height="49.2" rx="1.6" fill="url(#usa-srul-g-slide)"/>
     <path class="usa-srul-ticks" d="${ticks(84.6, -1)}"/>
     <g class="usa-srul-figs">${figs(72.2, 75.8)}</g>
+    <path class="usa-srul-ticks" d="${halfTicks(35.4, 1)}"/>
+    <g class="usa-srul-figs">${halfFigs(47.2)}</g>
+    <text class="usa-srul-letter" x="17" y="44.6">B</text>
     <text class="usa-srul-letter" x="17" y="80.2">C</text>
   </g>
   <rect class="usa-srul-lip" x="11" y="34" width="398" height="3.6"/>
