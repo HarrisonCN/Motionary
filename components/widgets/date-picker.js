@@ -61,7 +61,7 @@ export function defineDatePicker(tag = 'usa-date-picker') {
                     this._focus = this._value || new Date();
                 this._view = new Date(this._focus.getFullYear(), this._focus.getMonth(), 1);
                 this.querySelectorAll(':scope > [data-usa-part]').forEach((n) => n.remove());
-                this.insertAdjacentHTML('afterbegin', '<div class="usa-dp-head" data-usa-part><button type="button" class="usa-dp-nav" data-d="-1" aria-label="Previous month">‹</button><span class="usa-dp-title" aria-live="polite"></span><button type="button" class="usa-dp-nav" data-d="1" aria-label="Next month">›</button></div><div class="usa-dp-viewport" data-usa-part><div class="usa-dp-grid" role="grid"></div></div>');
+                this.insertAdjacentHTML('afterbegin', '<div class="usa-dp-head" data-usa-part><button type="button" class="usa-dp-nav" data-d="-1" aria-label="Previous month">‹</button><span class="usa-dp-title" aria-live="polite"></span><button type="button" class="usa-dp-nav" data-d="1" aria-label="Next month">›</button></div><div class="usa-dp-viewport" data-usa-part><span class="usa-dp-disc" aria-hidden="true" hidden></span><div class="usa-dp-grid" role="grid"></div></div>');
                 this.listen(this, 'click', (e) => {
                     const t = e.target;
                     const nav = t.closest?.('.usa-dp-nav');
@@ -149,8 +149,9 @@ export function defineDatePicker(tag = 'usa-date-picker') {
                     disc.hidden = true;
                     return;
                 }
-                const row = cell.parentElement;
-                const x = row.offsetLeft + cell.offsetLeft, y = row.offsetTop + cell.offsetTop;
+                // the day's box inside the viewport (its offset parent is the grid, which is positioned)
+                const grid = cell.offsetParent;
+                const x = (grid?.offsetLeft ?? 0) + cell.offsetLeft, y = (grid?.offsetTop ?? 0) + cell.offsetTop;
                 disc.hidden = false;
                 disc.style.width = `${cell.offsetWidth}px`;
                 disc.style.height = `${cell.offsetHeight}px`;
