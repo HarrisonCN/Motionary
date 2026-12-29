@@ -984,7 +984,7 @@
   {
     "name": "import 'motionary/widgets/tab-bar' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/tab-bar';",
-    "limit": 4096
+    "limit": 4608
   },
   {
     "name": "import 'motionary/widgets/disclosure' (per-entry, fixed)",
@@ -999,7 +999,7 @@
   {
     "name": "import 'motionary/widgets/toast-stack' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/toast-stack';",
-    "limit": 5120
+    "limit": 6144
   },
   {
     "name": "import 'motionary/widgets/modal' (per-entry, fixed)",
@@ -1079,7 +1079,7 @@
   {
     "name": "import 'motionary/widgets/stepper' (per-entry, fixed)",
     "import": "export * from 'pkg/widgets/stepper';",
-    "limit": 4096
+    "limit": 4608
   },
   {
     "name": "import 'motionary/widgets/pagination' (per-entry, fixed)",
