@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>r19 bench</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4f2;color:#15171b;padding:28px}
+section{background:#fff;border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 1px 2px rgb(0 0 0/.06)}
+h2{font-size:13px;margin:0 0 14px;color:#777;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button.b{border:0;border-radius:9px;padding:8px 12px;background:#eceef2;font:600 13px system-ui;cursor:pointer}
+.stage{position:relative;height:280px;border-radius:14px;background:linear-gradient(135deg,#e9ecf3,#f6f2ea);overflow:hidden}
+</style></head><body>
+<section><h2>usa-tab-bar</h2>
+<usa-tab-bar id="t1"><button>概览</button><button>规格参数</button><button>评价</button><button>问答</button></usa-tab-bar>
+<div style="height:16px"></div>
+<usa-tab-bar id="t2" indicator="underline"><button>概览</button><button>规格参数</button><button>评价</button><button>问答</button></usa-tab-bar>
+<div style="height:16px"></div>
+<usa-tab-bar id="t3" indicator="glow"><button>概览</button><button>规格参数</button><button>评价</button></usa-tab-bar>
+<div style="height:16px"></div>
+<usa-tab-bar id="t4" indicator="gooey"><button>日</button><button>周</button><button>月</button><button>年</button></usa-tab-bar>
+</section>
+<section><h2>usa-stepper</h2>
+<usa-stepper id="s1" value="1" clickable><span>购物车</span><span>收货地址</span><span>支付</span><span>完成</span></usa-stepper>
+<div class="row"><button class="b" onclick="s1.prev()">上一步</button><button class="b" onclick="s1.next()">下一步</button></div>
+<div style="height:20px"></div>
+<usa-stepper id="s2" value="1" orientation="vertical"><span>提交申请</span><span>审核中</span><span>已通过</span></usa-stepper>
+<div class="row"><button class="b" onclick="s2.prev()">上一步</button><button class="b" onclick="s2.next()">下一步</button></div>
+</section>
+<section><h2>usa-toast-stack</h2>
+<div class="stage" id="stage"><usa-toast-stack id="ts" contained position="bottom-right" duration="5000"></usa-toast-stack></div>
+<div class="row">
+<button class="b" onclick="ts.show({title:'已保存',message:'草稿已同步到云端',type:'success'})">成功</button>
+<button class="b" onclick="ts.show({message:'有 3 条新评论'})">信息</button>
+<button class="b" onclick="ts.show({title:'存储空间不足',message:'剩余 2% 空间',type:'warning'})">警告</button>
+<button class="b" onclick="ts.show({message:'已删除 2 个文件',type:'error',action:{label:'撤销'}})">错误+操作</button>
+</div></section>
+<script type="module">
+import './entries/widgets/tab-bar.js';import './entries/widgets/stepper.js';import './entries/widgets/toast-stack.js';
+</script></body></html>
