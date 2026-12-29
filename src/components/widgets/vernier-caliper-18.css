@@ -51,7 +51,7 @@
 .usa-vcal-body, .usa-vcal-ijaw {stroke:rgb(18 19 22 / .2); stroke-width:.4}
 .usa-vcal-plate {stroke:none}
 .usa-vcal-chamfer {fill:none; stroke:rgb(18 19 22 / .28); stroke-width:.5}
-.usa-vcal-vl {fill:none; stroke:var(--vc-accent); stroke-width:.9; stroke-linecap:round; opacity:0}
+.usa-vcal-vl {fill:none; stroke:var(--vc-accent); stroke-width:.8; stroke-linecap:round; opacity:0}
 .usa-vcal-screwrim {fill:none; stroke:rgb(18 19 22 / .3); stroke-width:.4}
 .usa-vcal-slot {stroke:rgb(18 19 22 / .55); stroke-width:.9; stroke-linecap:round}
 .usa-vcal[data-locked] .usa-vcal-slot {stroke:var(--vc-ink)}

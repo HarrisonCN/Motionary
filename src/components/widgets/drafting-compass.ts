@@ -193,10 +193,11 @@ export function defineDraftingCompass(tag = 'usa-drafting-compass'): CustomEleme
         const shx = mx + h * SX, shy = my + h * SY;
         sn.setAttribute('points', legFacets(C, C, shx, shy, 0.8, 3.6).join(' '));
         sp.setAttribute('points', legFacets(px, py, shx, shy, 1.2, 3.6).join(' '));
-        sh.setAttribute('points', legFacets(shx, shy, shx + 19 * SX * 2.2, shy + 19 * SY * 2.2, 3.4, 3.2).join(' '));
+        sh.setAttribute('points', legFacets(shx, shy, shx + 19 * SX * 1.3, shy + 19 * SY * 1.3, 3.4, 3).join(' '));
         shinge.setAttribute('cx', String(r2(shx)));
         shinge.setAttribute('cy', String(r2(shy)));
-        shade.style.opacity = String(r2(0.72 + 0.28 * (1 - lift * 0.4)));
+        // one shadow, not a stack of them: the parts are opaque and the group carries the darkness
+        shade.style.opacity = String(r2(0.17 * (1 - 0.25 * lift)));
         cn.setAttribute('cx', String(C + 0.6));
         cn.setAttribute('cy', String(C + 0.8));
         cp.setAttribute('cx', String(r2(px + 0.6)));
@@ -372,7 +373,6 @@ export function defineDraftingCompass(tag = 'usa-drafting-compass'): CustomEleme
           /* synthetic */
         }
         e.preventDefault?.();
-        sheet.focus?.({ preventScroll: true });
         auto = 0;
         autoT0 = 0;
         held = true;

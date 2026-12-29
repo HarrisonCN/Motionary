@@ -43,7 +43,8 @@ const VTICK = /*#__PURE__*/ Array.from({ length: VERNIER.divisions + 1 }, (_, i)
 }).join('');
 const VLIT = /*#__PURE__*/ Array.from({ length: VERNIER.divisions + 1 }, (_, i) => {
   const x = (S0 + i * PITCH).toFixed(2), h = i % 4 === 0 ? 5.2 : i % 2 === 0 ? 4 : 3;
-  return `<path class="usa-vcal-vl" d="M${x} 56.6V${(57.4 + h).toFixed(1)}"/>`;
+  // lit, the line runs up into the beam as far as its main-scale line, so the two read as one line
+  return `<path class="usa-vcal-vl" d="M${x} 50.6V${(57.4 + h).toFixed(1)}"/>`;
 }).join('');
 const VFIGS = /*#__PURE__*/ [0, 2, 4, 6, 8, 10].map((t, j) => `<text x="${(S0 + j * 4 * PITCH).toFixed(2)}" y="68.4">${t}</text>`).join('');
 const WHEEL = /*#__PURE__*/ Array.from({ length: 18 }, (_, i) => `<rect x="-0.55" y="-7.2" width="1.1" height="2.6" rx=".5" transform="rotate(${i * 20})"/>`).join('');
@@ -304,7 +305,6 @@ export function defineVernierCaliper(tag = 'usa-vernier-caliper'): CustomElement
       this.listen(grip, 'pointerdown', (e: PointerEvent) => {
         if (disabled || (e.button ?? 0) !== 0) return;
         hold(grip, e);
-        tool.focus?.({ preventScroll: true });
         if (locked) return nudge(1);
         dragging = true;
         moving = true;
@@ -348,7 +348,6 @@ export function defineVernierCaliper(tag = 'usa-vernier-caliper'): CustomElement
       this.listen(wheel, 'pointerdown', (e: PointerEvent) => {
         if (disabled || (e.button ?? 0) !== 0) return;
         hold(wheel, e);
-        tool.focus?.({ preventScroll: true });
         if (locked) return nudge(-1);
         rolling = true;
         moving = true;

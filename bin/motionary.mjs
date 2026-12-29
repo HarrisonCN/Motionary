@@ -443,6 +443,8 @@ export const BREATH_PARTS = [
   bp('usa-sewing-machine', 'sewing', 'glow'), bp('usa-thread-tension', 'sewing'), bp('usa-steam-iron', 'sewing', 'glow'), bp('usa-bobbin-winder', 'sewing'),
   bp('usa-seam-gauge', 'sewing'), bp('usa-size-chart', 'sewing'), bp('usa-fabric-bolt', 'sewing'), bp('usa-embroidery-hoop', 'sewing'),
   bp('usa-knitting-counter', 'sewing'), bp('usa-button-gauge', 'sewing'), bp('usa-grainline', 'sewing'), bp('usa-button-sewing', 'sewing'),
+  // 18.11 drafting table: nothing presses (each piece follows the hand); one light on each breathes
+  bp('usa-vernier-caliper', null, 'glow'), bp('usa-drafting-compass', null, 'glow'), bp('usa-slide-rule', null, 'glow'),
 ];
 const BREATH_BY_TAG = Object.fromEntries(BREATH_PARTS.map((p) => [p.tag, p]));
 const BREATH_TAG_RE = /<((?:usa|mo)-[a-z0-9-]+)\b([^>]*)/g; // 17.3: <mo-*> is the default name, <usa-*> the alias

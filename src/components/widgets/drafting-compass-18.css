@@ -37,7 +37,8 @@
 @keyframes usa-dcmp-close {0% {stroke-width:1; opacity:.86} 30% {stroke-width:1.5; opacity:1} 100% {stroke-width:1; opacity:.86}}
 
 /* the compass: shadows (soft, cast from the hinge's height, and tight where the points touch), the legs, the head */
-.usa-dcmp-shade polygon, .usa-dcmp-shinge {fill:#0b0c0e; opacity:.17}
+.usa-dcmp-shade {opacity:.17}
+.usa-dcmp-shade polygon, .usa-dcmp-shinge {fill:#0b0c0e}
 .usa-dcmp-contact ellipse {fill:#0b0c0e; opacity:.32}
 .usa-dcmp-f {fill:#878e97}
 .usa-dcmp-lit {fill:#f7f8fa; fill-opacity:.86}

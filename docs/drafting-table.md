@@ -107,6 +107,22 @@ CSS: `--size` (the rule's width, 480px), `--usa-rule-accent`, `--usa-rule-face`,
 
 ## Reworked before it shipped
 
-_Filled in after the frame-by-frame review._
+The three pieces were looked at on their key poses (rest, held mid-drag, released, locked; the compass mid-swing,
+wide open and closed; the slide rule at 2 × 3, at 4 × 5 on the right index, held, and with the hairline off the slide;
+the dark stage) at desktop and phone size, in the browser job's own pictures, and reworked:
+
+- the compass was drawn straight from above: it read as a pin with a ball on it. It now stands on the paper seen a
+  little from the front, so both legs, the hinge and the handle read, and the hinge visibly rises as the legs close;
+- its shadow was drawn part by part, so where the parts overlapped it doubled into a dark blot; it is one shadow now;
+- the slide rule's upper half was empty; it has its A and B scales (squares) as a slide rule does;
+- the slide rule and the caliper ran past the edge of their card on a phone; all three now size to their container;
+- the figures on both rules were too small on a phone; they are larger;
+- the lit vernier line was a short tick that was easy to miss; lit, it runs up into the beam to its main-scale line,
+  so the two read as one line;
+- taking hold of a piece showed a large focus ring round the whole tool; the ring is for the keys only now;
+- the caliper's scales started under the slider's upright, so the vernier's zero sat on the jaw; both scales start on
+  the plate;
+- the lock showed an English "locked" caption on a Chinese page; the screw's slot and the dimmed unit show it instead,
+  and the slider's name says it to a screen reader.
 
 Original Motionary work; no code, art or wording from elsewhere.

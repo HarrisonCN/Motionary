@@ -303,7 +303,6 @@ export function defineSlideRule(tag = 'usa-slide-rule'): CustomElementConstructo
       this.listen(slideHit, 'pointerdown', (e: PointerEvent) => {
         if (disabled || (e.button ?? 0) !== 0) return;
         capture(slideHit, e);
-        slideKey.focus?.({ preventScroll: true });
         held = 'slide';
         px0 = e.clientX;
         from = sT;
@@ -315,7 +314,6 @@ export function defineSlideRule(tag = 'usa-slide-rule'): CustomElementConstructo
         if (disabled || (e.button ?? 0) !== 0) return;
         e.stopPropagation?.();
         capture(cursor, e);
-        hairKey.focus?.({ preventScroll: true });
         held = 'cursor';
         px0 = e.clientX;
         from = xT;
