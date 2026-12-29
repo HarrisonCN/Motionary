@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 // 18.11 drafting table: the three pieces work by keys and pointer, stand still at rest, and are photographed on their key
 // poses at desktop and phone size (test-results/drafting-18-11/*.png, uploaded with the browser results) for the
-// frame-by-frame review "The bar" in docs/design-spec.md asks for.
+// frame-by-frame review "The bar" in docs/design-spec.md asks for. The chromium and webkit runs also print each picture
+// into the log as base64 JPEG lines ("MO-SHOT <name> <i>/<n> <data>"), so a reviewer can read them from the job log.
 
 const DIR = 'test-results/drafting-18-11';
 
@@ -12,9 +13,18 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
   mkdirSync(DIR, { recursive: true });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  const print = info.project.name === 'chromium' || info.project.name === 'webkit';
+  const save = async (name, sel) => {
+    const png = await page.locator(sel).screenshot();
+    writeFileSync(`${DIR}/${info.project.name}-${name}.png`, png);
+    if (!print) return;
+    const jpg = (await page.locator(sel).screenshot({ type: 'jpeg', quality: 62 })).toString('base64');
+    const parts = Math.ceil(jpg.length / 6000);
+    for (let i = 0; i < parts; i++) console.log(`MO-SHOT ${info.project.name}-${name} ${i + 1}/${parts} ${jpg.slice(i * 6000, (i + 1) * 6000)}`);
+  };
   const shot = async (name, sel) => {
     await page.waitForTimeout(900);
-    await page.locator(sel).screenshot({ path: `${DIR}/${info.project.name}-${name}.png`, animations: 'disabled' });
+    await save(name, sel);
   };
   const still = async (sel) => {
     let last = null;
@@ -44,7 +54,7 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
     await page.mouse.down();
     await page.mouse.move(grip.x + grip.width * 0.5 + w * 0.08, grip.y + grip.height * 0.3, { steps: 8 });
     await page.waitForTimeout(120);
-    await page.locator('#caliper').screenshot({ path: `${DIR}/${info.project.name}-${size}-caliper-held.png` });
+    await save(`${size}-caliper-held`, '#caliper');
     await page.mouse.up();
     await still('#vc .usa-vcal-slider svg');
     await shot(`${size}-caliper-released`, '#caliper');
@@ -64,7 +74,7 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
       await page.mouse.move(cx + R * Math.sin(a), cy - R * Math.cos(a));
     }
     await page.waitForTimeout(140);
-    await page.locator('#compass').screenshot({ path: `${DIR}/${info.project.name}-${size}-compass-swing.png` });
+    await save(`${size}-compass-swing`, '#compass');
     await page.mouse.up();
     await page.locator('#dc [role="slider"]').focus();
     await page.keyboard.press('End');
@@ -86,7 +96,7 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
     await page.mouse.down();
     await page.mouse.move(cur.x + cur.width / 2 + 20, cur.y + cur.height / 2, { steps: 5 });
     await page.waitForTimeout(120);
-    await page.locator('#rule').screenshot({ path: `${DIR}/${info.project.name}-${size}-rule-held.png` });
+    await save(`${size}-rule-held`, '#rule');
     await page.mouse.up();
     const rule = await page.locator('#sr .usa-srul-rule').boundingBox();
     await page.locator('#sr .usa-srul-key').nth(0).focus();
@@ -117,7 +127,10 @@ test('18.11 drafting table: keys, pointer, rest and the key poses', async ({ pag
   const at = await page.locator('#vc .usa-vcal-slider svg').boundingBox();
   await page.waitForTimeout(1200);
   expect(await page.locator('#vc .usa-vcal-slider svg').boundingBox()).toEqual(at);
-  for (const sel of ['#vc .usa-vcal-sheen', '#dc .usa-dcmp-glow', '#sr .usa-srul-sheen'])
+  // a part breathes only while it is on screen (18.4), so each is brought into view first
+  for (const sel of ['#vc .usa-vcal-sheen', '#dc .usa-dcmp-glow', '#sr .usa-srul-sheen']) {
+    await page.locator(sel).scrollIntoViewIfNeeded();
     await expect(page.locator(sel)).toHaveAttribute('data-mo-rest', 'glow');
+  }
   expect(errors).toEqual([]);
 });
