@@ -1,47 +1,15 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>r19 bench</title>
-<style>
-body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4f2;color:#15171b;padding:28px}
-section{background:#fff;border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 1px 2px rgb(0 0 0/.06)}
-h2{font-size:13px;margin:0 0 14px;color:#777;font-weight:600}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-button.b{border:0;border-radius:9px;padding:8px 12px;background:#eceef2;font:600 13px system-ui;cursor:pointer}
-.stage{position:relative;height:280px;border-radius:14px;background:linear-gradient(135deg,#e9ecf3,#f6f2ea);overflow:hidden}
-</style></head><body>
-<section><h2>usa-tab-bar</h2>
-<usa-tab-bar id="t1"><button>概览</button><button>规格参数</button><button>评价</button><button>问答</button></usa-tab-bar>
-<div style="height:16px"></div>
-<usa-tab-bar id="t2" indicator="underline"><button>概览</button><button>规格参数</button><button>评价</button><button>问答</button></usa-tab-bar>
-<div style="height:16px"></div>
-<usa-tab-bar id="t3" indicator="glow"><button>概览</button><button>规格参数</button><button>评价</button></usa-tab-bar>
-<div style="height:16px"></div>
-<usa-tab-bar id="t4" indicator="gooey"><button>日</button><button>周</button><button>月</button><button>年</button></usa-tab-bar>
-</section>
-<section><h2>usa-stepper</h2>
-<usa-stepper id="s1" value="1" clickable><span>购物车</span><span>收货地址</span><span>支付</span><span>完成</span></usa-stepper>
-<div class="row"><button class="b" onclick="s1.prev()">上一步</button><button class="b" onclick="s1.next()">下一步</button></div>
-<div style="height:20px"></div>
-<usa-stepper id="s2" value="1" orientation="vertical"><span>提交申请</span><span>审核中</span><span>已通过</span></usa-stepper>
-<div class="row"><button class="b" onclick="s2.prev()">上一步</button><button class="b" onclick="s2.next()">下一步</button></div>
-</section>
-<section><h2>usa-toast-stack</h2>
-<div class="stage" id="stage"><usa-toast-stack id="ts" contained position="bottom-right" duration="5000"></usa-toast-stack></div>
-<div class="row">
-<button class="b" onclick="ts.show({title:'已保存',message:'草稿已同步到云端',type:'success'})">成功</button>
-<button class="b" onclick="ts.show({message:'有 3 条新评论'})">信息</button>
-<button class="b" onclick="ts.show({title:'存储空间不足',message:'剩余 2% 空间',type:'warning'})">警告</button>
-<button class="b" onclick="ts.show({message:'已删除 2 个文件',type:'error',action:{label:'撤销'}})">错误+操作</button>
-</div></section>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r20 bench</title>
+<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4f2;color:#15171b;padding:24px}section{background:#fff;border-radius:18px;padding:22px;margin:0 0 16px;box-shadow:0 1px 2px rgb(0 0 0/.06)}h2{font-size:13px;margin:0 0 14px;color:#777;font-weight:600}.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.dark{background:#15171b;color:#f2f3f5}button.b{border:0;border-radius:9px;padding:8px 12px;background:#eceef2;font:600 13px system-ui;cursor:pointer}pre{font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;max-height:300px;overflow:auto}</style></head><body>
+<section><h2>usa-star-rating</h2><div class="row"><usa-star-rating id="r1" value="3"></usa-star-rating><usa-star-rating value="3.5" step="0.5" style="--usa-star-size:22px"></usa-star-rating><usa-star-rating icon="heart" value="2"></usa-star-rating><usa-star-rating value="4" readonly label="评分"></usa-star-rating></div></section>
+<section class="dark"><h2>dark</h2><div class="row"><usa-star-rating value="3"></usa-star-rating><usa-pagination total="12" page="4"></usa-pagination></div><usa-disclosure><details open><summary>配送方式</summary><p>下单后 24 小时内发货。</p></details><details><summary>退换政策</summary><p>7 天无理由退换。</p></details></usa-disclosure></section>
+<section><h2>usa-pagination</h2><usa-pagination id="p1" total="20" page="5"></usa-pagination><div class="row" style="margin-top:10px"><button class="b" onclick="p1.page=1">1</button><button class="b" onclick="p1.page=p1.page+1">+1</button><button class="b" onclick="p1.page=20">20</button></div></section>
+<section><h2>usa-disclosure</h2><usa-disclosure id="d1"><details><summary>配送方式与时间</summary><p>下单后 24 小时内发货，同城次日送达，偏远地区 3 到 5 天。可以在订单页随时查看物流进度。</p></details><details><summary>退换政策</summary><p>收货 7 天内可无理由退换，商品需保持完好。</p></details><details><summary>发票</summary><p>支持电子发票，下单时填写抬头即可。</p></details></usa-disclosure>
+<div style="height:14px"></div><usa-disclosure variant="cards"><details open><summary>账号与安全</summary><p>可以在设置里开启两步验证。</p></details><details><summary>隐私</summary><p>你的数据只保存在本地。</p></details></usa-disclosure></section>
+<section><h2>trace</h2><div class="row"><button class="b" id="tp">page 5→9</button><button class="b" id="tr">star 2→5</button></div><pre id="out"></pre></section>
 <script type="module">
-import {defineTabBar} from './entries/widgets/tab-bar.js';import {defineStepper} from './entries/widgets/stepper.js';import {defineToastStack} from './entries/widgets/toast-stack.js';defineTabBar();defineStepper();defineToastStack();
-</script><section><h2>trace</h2><div class="row"><button class="b" id="tr1">tab 0→3</button><button class="b" id="tr2">tab 0→3, 120ms 后改 1</button><button class="b" id="tr3">stepper next</button><button class="b" id="tr4">toast in</button></div><pre id="out" style="font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;max-height:420px;overflow:auto"></pre></section>
-<script type="module">
+import {defineStarRating} from './entries/widgets/star-rating.js';import {definePagination} from './entries/widgets/pagination.js';import {defineDisclosure} from './entries/widgets/disclosure.js';defineStarRating();definePagination();defineDisclosure();
 const out=document.getElementById('out');
-function rec(get,ms=900){return new Promise(r=>{const t0=performance.now(),rows=[];const f=n=>{rows.push([Math.round(n-t0),get()]);if(n-t0<ms)requestAnimationFrame(f);else r(rows)};requestAnimationFrame(f)})}
-const ink=()=>{const i=document.querySelector('#t1 .usa-tab-bar-ink');const m=/translateX\(([-\d.]+)px\)/.exec(i.style.transform);const l=m?+m[1]:0;const w=parseFloat(i.style.width);return [l.toFixed(1),(l+w).toFixed(1)].join('–')};
-const show=rows=>{out.textContent=rows.filter((_,i)=>i%2==0).map(r=>r[0]+'ms '+r[1]).join('\n')};
-tr1.onclick=async()=>{t1.select(0);await new Promise(r=>setTimeout(r,900));const p=rec(ink);t1.select(3);show(await p)};
-tr2.onclick=async()=>{t1.select(0);await new Promise(r=>setTimeout(r,900));const p=rec(ink,1100);t1.select(3);setTimeout(()=>t1.select(1),120);show(await p)};
-tr3.onclick=async()=>{s1.value=0;await new Promise(r=>setTimeout(r,900));const f=document.querySelector('#s1 .usa-st-fill'),d=document.querySelectorAll('#s1 .usa-st-dot')[1];const p=rec(()=>getComputedStyle(f).transform.split(',')[0].replace('matrix(','')+' dot '+getComputedStyle(d).transform+' '+getComputedStyle(d).boxShadow.slice(0,60));s1.next();show(await p)};
-tr4.onclick=async()=>{const p=rec(()=>{const l=document.querySelector('#ts .usa-tstack');return l?getComputedStyle(l).translate+' '+getComputedStyle(l).scale+' '+(+getComputedStyle(l).opacity).toFixed(2):'-'});ts.show({title:'已保存',message:'trace',type:'success'});show(await p)};
+function rec(get,ms=800){return new Promise(r=>{const t0=performance.now(),rows=[];const f=n=>{rows.push([Math.round(n-t0),get()]);if(n-t0<ms)requestAnimationFrame(f);else r(rows)};requestAnimationFrame(f)})}
+tp.onclick=async()=>{p1.page=5;await new Promise(r=>setTimeout(r,800));const ink=document.querySelector('#p1 .usa-pg-ink');const p=rec(()=>{const cs=getComputedStyle(ink);const m=new DOMMatrix(cs.transform);return m.m41.toFixed(1)+'–'+(m.m41+parseFloat(cs.width)).toFixed(1)});p1.page=9;out.textContent=(await p).filter((_,i)=>i%2==0).map(r=>r[0]+'ms '+r[1]).join('\n')};
+tr.onclick=async()=>{r1.value=2;await new Promise(r=>setTimeout(r,500));const st=document.querySelectorAll('#r1 .usa-star');const p=rec(()=>[...st].map(s=>new DOMMatrix(getComputedStyle(s).transform).a.toFixed(2)+'/'+new DOMMatrix(getComputedStyle(s).transform).m42.toFixed(1)).join(' ')+' rays '+st[4].querySelectorAll('.usa-star-spark').length);r1.dispatchEvent(new KeyboardEvent('keydown',{key:'End'}));out.textContent=(await p).filter((_,i)=>i%2==0).map(r=>r[0]+'ms '+r[1]).join('\n')};
 </script></body></html>
