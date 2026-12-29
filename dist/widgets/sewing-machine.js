@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, S as STITCH, o as stitchKind, q as perInch, t as seamMm, u as lenText } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { e as el, l as liveNote, a as fieldPress, k as fieldGlow, x as fieldHold, s as svgOf, f as fclamp } from '../chunks/field-kit-18-Czc8SUVd.js';
+import { e as el, l as liveNote, a as fieldPress, k as fieldGlow, x as fieldHold, s as svgOf, f as fclamp } from '../chunks/field-kit-18-BAoFE98s.js';
 
 const halves = (n, lo, hi) => Math.round(fclamp(n, lo, hi) * 2) / 2;
 function defineSewingMachine(tag = 'usa-sewing-machine') {

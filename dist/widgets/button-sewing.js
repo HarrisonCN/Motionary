@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, H as HOLES, a as buttonPattern, p as pairKey } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { e as el, l as liveNote, a as fieldPress, s as svgOf } from '../chunks/field-kit-18-Czc8SUVd.js';
+import { e as el, l as liveNote, a as fieldPress, s as svgOf } from '../chunks/field-kit-18-BAoFE98s.js';
 
 const XY = [[36, 36], [64, 36], [64, 64], [36, 64]];
 function defineButtonSewing(tag = 'usa-button-sewing') {
