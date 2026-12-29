@@ -151,7 +151,7 @@ export function defineTabBar(tag = 'usa-tab-bar') {
                     t.tabIndex = k === this._i ? 0 : -1;
                 });
                 this._panels.forEach((p, k) => (p.hidden = k !== this._i));
-                if (from < 0 || from === this._i || !this._ink || this.reduced || typeof requestAnimationFrame === 'undefined') {
+                if (from < 0 || from === this._i || !this._ink || this.reduced) {
                     if (this._frame)
                         caf(this._frame);
                     this._frame = 0;

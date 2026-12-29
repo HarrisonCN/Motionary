@@ -20,6 +20,8 @@ export function stepperArrival(p = 0.92, n = 60) {
 }
 /** One run of the ink along the rail, ms. */
 const RUN = 640;
+const C = 'var(--usa-st-c)';
+const mix = (p) => `color-mix(in srgb,var(--usa-st-c) ${p}%,transparent)`;
 export function defineStepper(tag = 'usa-stepper') {
     // contract-exempt: attr-unobserved(value) — state reflected by the element itself (set the property instead); observing it would re-mount on every change
     return defineElement(tag, (Base) => {
@@ -114,10 +116,10 @@ export function defineStepper(tag = 'usa-stepper') {
                 const cur = this._steps[this._v]?.querySelector('.usa-st-dot');
                 if (cur)
                     this.motion(cur, [
-                        { transform: 'scale(1)', boxShadow: '0 0 0 0 color-mix(in srgb,var(--usa-st-c) 34%,transparent)' },
-                        { transform: 'scale(1.09)', offset: 0.3 },
+                        { transform: 'scale(1)', boxShadow: `inset 0 0 0 0 ${C}, 0 0 0 0 ${mix(34)}, 0 2px 6px -2px ${mix(0)}` },
+                        { transform: 'scale(1.09)', boxShadow: `inset 0 0 0 2px ${C}, 0 0 0 7px ${mix(10)}, 0 2px 6px -2px ${mix(45)}`, offset: 0.3 },
                         { transform: 'scale(.98)', offset: 0.62 },
-                        { transform: 'scale(1)', boxShadow: '0 0 0 9px color-mix(in srgb,var(--usa-st-c) 0%,transparent)' },
+                        { transform: 'scale(1)', boxShadow: `inset 0 0 0 2px ${C}, 0 0 0 4px ${mix(12)}, 0 2px 6px -2px ${mix(45)}` },
                     ], { duration: 560, delay: arrive, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
                 if (this._v > prev) {
                     const done = this._steps[prev]?.querySelector('.usa-st-check');
