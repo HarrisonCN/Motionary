@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, C as lockAt, I as IDEAL_TENSION, D as fabricWeight, E as tensionWord } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, o as ariaSlider } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, o as ariaSlider } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 const MAX = 9;
 function defineThreadTension(tag = 'usa-thread-tension') {

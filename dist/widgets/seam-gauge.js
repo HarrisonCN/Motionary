@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, m as snapAllowance, n as inchText, A as ALLOWANCES } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 const useOf = (mm) => ALLOWANCES.find((a) => a.mm === mm)?.use ?? null;
 function defineSeamGauge(tag = 'usa-seam-gauge') {

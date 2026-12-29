@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { f as fclamp, h as BARO, e as el, i as baroAngle, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, m as fieldDrag, n as sliderKey, o as ariaSlider, p as baroWord, q as baroTrend, r as angleAt } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, h as BARO, e as el, i as baroAngle, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, m as fieldDrag, n as sliderKey, o as ariaSlider, p as baroWord, q as baroTrend, r as angleAt } from '../chunks/field-kit-18-Czc8SUVd.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 function defineBarometer(tag = 'usa-barometer') {

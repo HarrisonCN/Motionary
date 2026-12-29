@@ -6354,6 +6354,14 @@ interface LegacyAttributes {
         off?: string | boolean | number;
         size?: string | boolean | number;
     };
+    'usa-watch-crown': {
+        clock?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-water-ripple': {
         color?: string | boolean | number;
         damping?: string | boolean | number;
@@ -8501,6 +8509,10 @@ interface LegacyEvents {
     };
     'usa-warm-moment': {
         'usa:change': CustomEvent<any>;
+    };
+    'usa-watch-crown': {
+        'usa:change': CustomEvent<any>;
+        'usa:input': CustomEvent<any>;
     };
     'usa-water-ripple': {};
     'usa-wave-text': {};

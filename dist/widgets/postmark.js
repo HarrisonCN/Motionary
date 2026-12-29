@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { u as isoDay, v as parseDay, x as postmarkText, y as addDays } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { e as el, l as liveNote, j as fieldFollow, a as fieldPress } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function definePostmark(tag = 'usa-postmark') {
     const ctor = defineElement(tag, (Base) => class Postmark extends Base {

@@ -1,7 +1,7 @@
 import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
-import { f as fclamp, e as el, S as SKY, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, m as fieldDrag, O as siderealHours, Q as dayOfYear, R as upNow, o as ariaSlider, T as clockText, r as angleAt } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, S as SKY, s as svgOf, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, m as fieldDrag, O as siderealHours, Q as dayOfYear, R as upNow, o as ariaSlider, T as clockText, r as angleAt } from '../chunks/field-kit-18-Czc8SUVd.js';
 import { c as css } from '../chunks/field-kit-18-I3D_dbqM.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

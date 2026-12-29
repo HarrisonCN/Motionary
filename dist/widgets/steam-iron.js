@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, y as dotsFor, F as FABRIC_MAX, z as fabricOf, B as canSteam } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, k as fieldGlow, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 const MAX = 230;
 function defineSteamIron(tag = 'usa-steam-iron') {

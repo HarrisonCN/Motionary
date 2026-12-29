@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
 var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
 
 const LO = 14, HI = 30;
 function defineChemThermometer(tag = 'usa-chem-thermometer') {

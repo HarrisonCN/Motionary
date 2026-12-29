@@ -3,7 +3,7 @@ import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { i as isSlit } from '../chunks/post-kit-18-ntRVk1RR.js';
 import { c as css } from '../chunks/post-kit-18-CXVL_1c9.js';
-import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-DJyvcqGi.js';
+import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-Czc8SUVd.js';
 
 function defineLetterOpener(tag = 'usa-letter-opener') {
     const ctor = defineElement(tag, (Base) => class LetterOpener extends Base {

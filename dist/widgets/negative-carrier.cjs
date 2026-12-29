@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
 var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
 
 const DRAWING = '<rect class="shape" x="14" y="44" width="80" height="14" rx="2"/><circle class="shape" cx="30" cy="24" r="10"/><text class="mark" x="84" y="30">R</text>';
 function defineNegativeCarrier(tag = 'usa-negative-carrier') {

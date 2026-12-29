@@ -3,7 +3,7 @@
 var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-B5QGOqgW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
 var postKit18 = require('../chunks/post-kit-18-Ck0PEk4D.cjs');
 
 function defineMailSlot(tag = 'usa-mail-slot') {
