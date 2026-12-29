@@ -2577,6 +2577,11 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/watch-crown' (per-entry, fixed)",
+    "import": "import { defineWatchCrown } from 'pkg/widgets/watch-crown'; console.log(defineWatchCrown);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/sewing-machine' (per-entry, fixed)",
     "import": "import { defineSewingMachine } from 'pkg/widgets/sewing-machine'; console.log(defineSewingMachine);",
     "limit": 0

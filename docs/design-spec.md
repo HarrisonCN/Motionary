@@ -107,6 +107,41 @@ The direction for 18.0: a resting interface feels alive and waiting. Full guide:
 4. When it is right, ship the tuned values as the defaults, so the copy someone takes is the finished version.
    调好之后把参数定成默认值，别人拿走的就是定稿版本。
 
+## The bar · 上线标准 (from 18.11)
+
+Every new component, card and motion that goes live is meant to stand as a master's best work in look, design and
+motion. Each piece is checked against the list below before it ships; a piece that misses any line waits, and a round
+ships fewer pieces rather than weaker ones. The first piece made to this bar is
+[`<mo-watch-crown>`](./watch-crown.md).
+
+从 18.11 起，每一件上线的组件、卡片和动效，都要做到审美、设计、动效大师级的水准。上线前逐条对照下面的清单；差一条就先不上，
+一轮宁可少做几件。第一件按这个标准做的是 [`<mo-watch-crown>`](./watch-crown.md)。
+
+1. **One idea, said in a sentence.** A real object and its signature move ("set the time the way you set a watch: pull
+   the crown, roll it, push it home"). If it takes two sentences it is two pieces, or none.
+   一个想法，一句话说得清：真实参照物加招牌动作。要两句话才说得清，就是两件，或者一件都不是。
+2. **It holds up as a still frame.** Pause it anywhere: composition, spacing, proportion and type are right without the
+   motion. One accent (ice to cobalt) at most, on the part that matters.
+   任何一帧停下来都好看：构图、留白、比例和字体不靠动效撑。强调色最多一处，用在关键的地方。
+3. **Motion has weight.** Anticipation before a move, overlap between parts, a settle at the end. Springs, not curves:
+   a move can be caught and turned mid-flight, and what you drag stays under your finger.
+   动作有分量：动之前有预备，零件之间有先后，结尾有落定。用弹簧不用曲线：动到一半能被接住、改方向，拖着的东西始终跟着手指。
+4. **Light and material are believable.** One lamp (top left) for every part. Metal, glass and paper read as what they
+   are; shadows have a contact layer and an ambient layer.
+   光和材质可信：所有零件共用一盏左上方的灯。金属、玻璃、纸看起来就是它本身；阴影有接触层和环境层两层。
+5. **Every state is designed.** Rest, hover, press, drag, release, the end state, disabled and keyboard focus each have
+   a look of their own; the change between them is part of the piece.
+   每个状态都设计过：静止、悬停、按下、拖动、松开、结束、禁用、键盘焦点各有样子，状态之间的过渡也是作品的一部分。
+6. **No generic AI look.** No purple-blue gradients, glow on everything, glass for its own sake, emoji or filler copy.
+   If it could be any product's, it is not done.
+   没有“AI 味”：不要紫蓝渐变、处处发光、为玻璃而玻璃、表情符号和凑数的文字。放到哪个产品里都一样，就是还没做完。
+7. **The 18 rules still hold.** At rest only volume, depth or light changes (one breath, ±3 %); reduced motion sets
+   every part at once; 60 fps on a mid phone; keys and a screen reader do everything a pointer does.
+   18 的规矩照旧：静止时只变体积、深度或光（一口气，±3%）；减少动态效果时直接到位；中端手机 60 帧；键盘和读屏能做指针能做的一切。
+8. **Looked at, frame by frame.** The rendered piece is reviewed on key poses at phone and desktop size, and reworked
+   until each pose passes the lines above. What was reworked is written down with the release.
+   逐帧看过：在手机和桌面两种尺寸下看关键姿态，返工到每一帧都过得了上面几条。返工了什么，随版本写下来。
+
 ## Using it with an AI · 配合 AI 使用
 
 Open a card in the [library](https://harrisoncn.github.io/Motionary/showcase/library.html), press **Copy pack**, paste it

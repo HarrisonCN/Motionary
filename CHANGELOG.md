@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `<mo-watch-crown>` (18.11): a time picker you set like a mechanical watch. Hold the crown and it comes out, roll it and the hands sweep through a gear train (the hour hand at a twelfth, a day-and-night disc at 6 o'clock at a twenty-fourth), let go and it runs on with the flick, settles on the step and seats with a glint. Also turn the hands with a finger, the wheel or the keys (it is a slider, 0–1439 minutes). `value`, `step`, `clock`, `label`; `usa:input` / `usa:change` `{ value, minutes }`; demo `showcase/watch-crown.html`, docs `docs/watch-crown.md`.
+- `docs/design-spec.md` "The bar": the checklist every new component, card and motion is held to before it ships (one idea, a still frame that holds, motion with weight, believable light, every state designed, no generic AI look, the 18 rules, a frame-by-frame review). `<mo-watch-crown>` is the first piece made to it.
+
 ### Changed
 - Sixteen collection pages (sewing room, darkroom, post office, field kit, quiet room, everyday machines, workbench, shape studio, spatial & material, retro gadgets, desk toys, yuidot, the two guanmo pages, inspired and celebrate) import each part from its own entry (`dist/widgets/<name>.js`) instead of the whole widget library (`dist/components/widgets.js`, about 660 files and 6.3 MB unminified). A page now loads 12 to 56 files (140 KB to 1.4 MB), so on a first visit the parts appear at once instead of after several seconds of empty cards.
 - Store home page (`showcase/index.html`): the Collections section ("Try every release right here") now has tabs for the five newest release pages too, Sewing room 18.10, Darkroom 18.9, Post office 18.8, Field kit 18.6 and A quiet room 17.34, eight live widgets each. They were only in the link row under the tabs, so the newest 60 widgets could not be tried from the home page.
@@ -26,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Library: more live cards load only their own code (the light path from #262). It now covers `<mo-fx>` (the element, its built-in effects and an entry per other effect the demo names), components that live in a category module such as `components/text.js` or `components/cards.js` (listed in the generated `showcase/catalog/light-entries.js`, `npm run gen:light-entries`), and components that build other components inside them (Moment Grid's tiles: the inner entries load in a second pass). 639 of the 749 library cards take it now, up from 469; they load 97 kB of JS on average (82 kB median) instead of the whole library's 7.5 MB. A card whose wiring needs the library's helpers, or whose effect lives only in a pack, still loads the whole library.
 
 ### Tests
+- `test/watch-crown-18-11.test.ts`: the watch crown's arithmetic (time, gear train, facet light, crown roll, fling), the element (keys, crown, hands, wheel, code, disabled, its own SVG ids), the 18 rest and reduced motion, the catalog entry, its page and the bar in the design spec.
 - `test/collection-pages-own-entries.test.ts`: no showcase page imports the whole widget library only to call `defineWidgets()`, every per-part import names a real entry and is used, and every widget a page shows is registered by that page.
 - `test/css-class-clash.test.ts`: no class is defined by two component style sheets, apart from the kit base classes that are shared on purpose and pins that each renamed class now has one style sheet.
 - `test/browser/visible-fixes-18-r8.spec.mjs`: the library top bar at 1120, 1280 and 1440 px keeps the links, search and buttons apart, on one line, with no sideways scroll.
