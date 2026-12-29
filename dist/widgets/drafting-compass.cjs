@@ -7,7 +7,7 @@ var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
 var watchCrownKit18 = require('../chunks/watch-crown-kit-18-1RIidsHm.cjs');
 var draftingKit18 = require('../chunks/drafting-kit-18-DO2XB6n3.cjs');
 
-var css = ":is(usa-drafting-compass,mo-drafting-compass){display:inline-block;vertical-align:middle;min-width:0;max-width:100%}.usa-dcmp{--dc-accent:var(--usa-compass-accent,var(--mo-kit-accent,#2456E8));--dc-ink:var(--usa-compass-ink,#17191d);--dc-paper:var(--usa-compass-paper,#F8F9FB);--dc-mute:color-mix(in srgb,currentColor 52%,transparent);position:relative;box-sizing:border-box;display:inline-grid;justify-items:center;gap:12px;font:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.usa-dcmp *,.usa-dcmp *::before,.usa-dcmp *::after{box-sizing:border-box}.usa-dcmp .usa-field-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}.usa-dcmp[data-disabled]{opacity:.55}.usa-dcmp-sheet{--_s:min(var(--size,300px),calc(100vw - 32px));position:relative;width:var(--_s);height:var(--_s);font-size:calc(var(--_s) / 300);outline:none;cursor:crosshair;touch-action:none;border-radius:10em;filter:drop-shadow(0 .6em .7em rgb(18 19 22 / .14)) drop-shadow(0 10em 14em rgb(18 19 22 / .1))}.usa-dcmp[data-held] .usa-dcmp-sheet{cursor:grabbing}.usa-dcmp-sheet:focus-visible{outline:2px solid var(--dc-accent);outline-offset:4px}.usa-dcmp[data-disabled] .usa-dcmp-sheet{cursor:not-allowed}.usa-dcmp-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.usa-dcmp-paper{fill:var(--dc-paper);stroke:color-mix(in srgb,var(--dc-ink) 10%,transparent);stroke-width:.6}.usa-dcmp-grid{fill:none;stroke:color-mix(in srgb,var(--dc-ink) 5.5%,transparent);stroke-width:.5}.usa-dcmp-grid5{fill:none;stroke:color-mix(in srgb,var(--dc-ink) 11%,transparent);stroke-width:.6}.usa-dcmp-mark{fill:none;stroke:color-mix(in srgb,var(--dc-ink) 50%,transparent);stroke-width:.5}.usa-dcmp-arc{fill:none;stroke:#3a3c41;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.86}.usa-dcmp-ghost{fill:none;stroke:#3a3c41;stroke-width:.7;opacity:.2}.usa-dcmp[data-closed] .usa-dcmp-arc{animation:usa-dcmp-close 640ms cubic-bezier(.2,.7,.15,1) both}@keyframes usa-dcmp-close{0%{stroke-width:1;opacity:.86}30%{stroke-width:1.5;opacity:1}100%{stroke-width:1;opacity:.86}}.usa-dcmp-shade polygon,.usa-dcmp-shinge{fill:#0b0c0e;opacity:.2}.usa-dcmp-contact polygon{fill:#0b0c0e;opacity:.24}.usa-dcmp-f{fill:#8e959e}.usa-dcmp-lit{fill:#f7f8fa;fill-opacity:.82}.usa-dcmp-clamp{fill:#5b6068;stroke:rgb(255 255 255 / .35);stroke-width:.4}.usa-dcmp-lead{fill:#2b2d31}.usa-dcmp-point{fill:#2b2d31}.usa-dcmp-hrim{fill:none;stroke:rgb(18 19 22 / .32);stroke-width:.45}.usa-dcmp-grip{stroke:rgb(18 19 22 / .25);stroke-width:.35}.usa-dcmp-knurl{fill:none;stroke:rgb(18 19 22 / .28);stroke-width:.7;stroke-dasharray:.55 .55}.usa-dcmp-glow{position:absolute;left:0;top:0;width:18em;height:18em;border-radius:50%;pointer-events:none;transform-origin:50% 50%;background:radial-gradient(circle at 34% 30%,rgb(255 255 255 / .9) 0 9%,rgb(255 255 255 / 0) 34%)}.usa-dcmp [data-mo-rest=\"glow\"]{animation:usa-dcmp-rest var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}html[data-mo-breath=\"rest\"] .usa-dcmp [data-mo-rest]{--mo-rest-depth:.5}html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) .usa-dcmp [data-mo-rest]{--mo-rest-depth:0;animation-play-state:paused}@keyframes usa-dcmp-rest{0%,100%{opacity:calc(1 - .06 * var(--mo-rest-depth,1));animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{opacity:1;animation-timing-function:cubic-bezier(.3,.2,.1,1)}}.usa-dcmp-read{display:grid;justify-items:center;gap:2px}.usa-dcmp-label{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dc-mute)}.usa-dcmp-line{display:flex;align-items:baseline;gap:5px}.usa-dcmp-num{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .28s}.usa-dcmp-unit{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--dc-mute)}.usa-dcmp-dia{margin-left:8px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--dc-mute)}.usa-dcmp-dia::after{content:\" mm\"}.usa-dcmp[data-held] .usa-dcmp-num{color:var(--dc-accent)}@media (prefers-reduced-motion:reduce){.usa-dcmp-arc{animation:none !important}.usa-dcmp-num{transition:none}}";
+var css = ":is(usa-drafting-compass,mo-drafting-compass){display:inline-block;vertical-align:middle;min-width:0;width:min(var(--size,300px),100%);max-width:100%}.usa-dcmp{--dc-accent:var(--usa-compass-accent,var(--mo-kit-accent,#2456E8));--dc-ink:var(--usa-compass-ink,#17191d);--dc-paper:var(--usa-compass-paper,#F8F9FB);--dc-mute:color-mix(in srgb,currentColor 52%,transparent);position:relative;box-sizing:border-box;display:grid;width:100%;justify-items:center;gap:12px;container-type:inline-size;font:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.usa-dcmp *,.usa-dcmp *::before,.usa-dcmp *::after{box-sizing:border-box}.usa-dcmp .usa-field-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}.usa-dcmp[data-disabled]{opacity:.55}.usa-dcmp-sheet{position:relative;width:100%;height:100cqw;font-size:calc(100cqw / 300);outline:none;cursor:crosshair;touch-action:none;border-radius:10em;filter:drop-shadow(0 .6em .7em rgb(18 19 22 / .14)) drop-shadow(0 10em 14em rgb(18 19 22 / .1))}.usa-dcmp[data-held] .usa-dcmp-sheet{cursor:grabbing}.usa-dcmp-sheet:focus-visible{outline:2px solid var(--dc-accent);outline-offset:4px}.usa-dcmp[data-disabled] .usa-dcmp-sheet{cursor:not-allowed}.usa-dcmp-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.usa-dcmp-paper{fill:var(--dc-paper);stroke:color-mix(in srgb,var(--dc-ink) 10%,transparent);stroke-width:.6}.usa-dcmp-grid{fill:none;stroke:color-mix(in srgb,var(--dc-ink) 5.5%,transparent);stroke-width:.5}.usa-dcmp-grid5{fill:none;stroke:color-mix(in srgb,var(--dc-ink) 11%,transparent);stroke-width:.6}.usa-dcmp-mark{fill:none;stroke:color-mix(in srgb,var(--dc-ink) 50%,transparent);stroke-width:.5}.usa-dcmp-arc{fill:none;stroke:#3a3c41;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.86}.usa-dcmp-ghost{fill:none;stroke:#3a3c41;stroke-width:.7;opacity:.2}.usa-dcmp[data-closed] .usa-dcmp-arc{animation:usa-dcmp-close 640ms cubic-bezier(.2,.7,.15,1) both}@keyframes usa-dcmp-close{0%{stroke-width:1;opacity:.86}30%{stroke-width:1.5;opacity:1}100%{stroke-width:1;opacity:.86}}.usa-dcmp-shade polygon,.usa-dcmp-shinge{fill:#0b0c0e;opacity:.17}.usa-dcmp-contact ellipse{fill:#0b0c0e;opacity:.32}.usa-dcmp-f{fill:#878e97}.usa-dcmp-lit{fill:#f7f8fa;fill-opacity:.86}.usa-dcmp-holder{fill:#54595f;stroke:rgb(255 255 255 / .3);stroke-width:.4}.usa-dcmp-lead{fill:#2b2d31}.usa-dcmp-point{fill:#2b2d31}.usa-dcmp-handle{stroke:rgb(18 19 22 / .28);stroke-width:.4}.usa-dcmp-knurl{fill:none;stroke:rgb(18 19 22 / .22);stroke-width:.55}.usa-dcmp-hrim{fill:none;stroke:rgb(18 19 22 / .32);stroke-width:.45}.usa-dcmp-pin{fill:#c9cdd3;stroke:rgb(18 19 22 / .35);stroke-width:.4}.usa-dcmp-glow{position:absolute;left:0;top:0;width:18em;height:18em;border-radius:50%;pointer-events:none;transform-origin:50% 50%;background:radial-gradient(circle at 34% 30%,rgb(255 255 255 / .9) 0 9%,rgb(255 255 255 / 0) 34%)}.usa-dcmp [data-mo-rest=\"glow\"]{animation:usa-dcmp-rest var(--mo-rest-period,5500ms) var(--mo-rest-delay,0ms) infinite}html[data-mo-breath=\"rest\"] .usa-dcmp [data-mo-rest]{--mo-rest-depth:.5}html:is([data-mo-breath=\"sleep\"],[data-mo-breath=\"still\"]) .usa-dcmp [data-mo-rest]{--mo-rest-depth:0;animation-play-state:paused}@keyframes usa-dcmp-rest{0%,100%{opacity:calc(1 - .06 * var(--mo-rest-depth,1));animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{opacity:1;animation-timing-function:cubic-bezier(.3,.2,.1,1)}}.usa-dcmp-read{display:grid;justify-items:center;gap:2px}.usa-dcmp-label{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dc-mute)}.usa-dcmp-line{display:flex;align-items:baseline;gap:5px}.usa-dcmp-num{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .28s}.usa-dcmp-unit{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--dc-mute)}.usa-dcmp-dia{margin-left:8px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--dc-mute)}.usa-dcmp-dia::after{content:\" mm\"}.usa-dcmp[data-held] .usa-dcmp-num{color:var(--dc-accent)}@media (prefers-reduced-motion:reduce){.usa-dcmp-arc{animation:none !important}.usa-dcmp-num{transition:none}}";
 
 const MIN = 5, MAX = 60;
 const K = 2; // drawing units a millimetre
@@ -25,16 +25,23 @@ const GRID = /*#__PURE__*/ (() => {
     }
     return `<path class="usa-dcmp-grid" d="${thin}"/><path class="usa-dcmp-grid5" d="${bold}"/>`;
 })();
-/* a leg from (0, y0) to (0, y1) that narrows from w0 to w1, in two facets (left and right of its ridge) */
-const leg = (y0, y1, w0, w1) => [`0 ${y0} ${-w0} ${y0} ${-w1} ${y1} 0 ${y1}`, `0 ${y0} ${w0} ${y0} ${w1} ${y1} 0 ${y1}`];
+/* a leg from its point (ax, ay) to the hinge (bx, by), narrowing from w1 at the hinge to w0 at the point, in two facets
+   either side of its ridge; returns [left, right] as polygon points (left as you look from the point to the hinge) */
+function legFacets(ax, ay, bx, by, w0, w1) {
+    const len = Math.hypot(bx - ax, by - ay) || 1;
+    const nx = -(by - ay) / len, ny = (bx - ax) / len; // the right-hand normal on a screen whose y grows downwards
+    const f = (n) => Math.round(n * 100) / 100;
+    const side = (k) => `${f(ax)} ${f(ay)} ${f(ax + k * nx * w0)} ${f(ay + k * ny * w0)} ${f(bx + k * nx * w1)} ${f(by + k * ny * w1)} ${f(bx)} ${f(by)}`;
+    return [side(-1), side(1)];
+}
 const SHEET = `
 <defs>
   <radialGradient id="usa-dcmp-g-hinge" cx=".34" cy=".3" r=".78">
     <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d9dde2"/><stop offset=".86" stop-color="#9aa1a9"/><stop offset="1" stop-color="#7d848d"/>
   </radialGradient>
-  <radialGradient id="usa-dcmp-g-grip" cx=".38" cy=".32" r=".7">
-    <stop offset="0" stop-color="#f4f5f7"/><stop offset="1" stop-color="#a7adb5"/>
-  </radialGradient>
+  <linearGradient id="usa-dcmp-g-grip" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#e9ecef"/><stop offset=".32" stop-color="#ffffff"/><stop offset=".7" stop-color="#b9bec5"/><stop offset="1" stop-color="#8c939b"/>
+  </linearGradient>
   <filter id="usa-dcmp-g-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
   <filter id="usa-dcmp-g-tight" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation=".7"/></filter>
 </defs>
@@ -43,19 +50,18 @@ ${GRID}
 <path class="usa-dcmp-mark" d="M${C - 6} ${C}H${C - 2}M${C + 2} ${C}H${C + 6}M${C} ${C - 6}V${C - 2}M${C} ${C + 2}V${C + 6}"/>
 <path class="usa-dcmp-ghost" d=""/>
 <path class="usa-dcmp-arc" d=""/>
-<g class="usa-dcmp-shade" filter="url(#usa-dcmp-g-soft)"><g class="usa-dcmp-sleg"><polygon points=""/><polygon points=""/></g><circle class="usa-dcmp-shinge" r="9"/></g>
-<g class="usa-dcmp-contact" filter="url(#usa-dcmp-g-tight)"><g class="usa-dcmp-cleg"><polygon points=""/><polygon points=""/></g></g>
-<g class="usa-dcmp-legs">
-  <g class="usa-dcmp-needle"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/></g>
-  <g class="usa-dcmp-pencil"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/>
-    <rect class="usa-dcmp-clamp" x="-3.4" y="0" width="6.8" height="5" rx="1.4"/><path class="usa-dcmp-lead" d=""/></g>
-</g>
-<circle class="usa-dcmp-point" cx="${C}" cy="${C}" r="1.2"/>
+<g class="usa-dcmp-shade" filter="url(#usa-dcmp-g-soft)"><polygon class="usa-dcmp-sn" points=""/><polygon class="usa-dcmp-sp" points=""/><polygon class="usa-dcmp-sh" points=""/><circle class="usa-dcmp-shinge" r="9"/></g>
+<g class="usa-dcmp-contact" filter="url(#usa-dcmp-g-tight)"><ellipse class="usa-dcmp-cn" rx="2.2" ry="1.4"/><ellipse class="usa-dcmp-cp" rx="2.6" ry="1.6"/></g>
+<g class="usa-dcmp-needle"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/></g>
+<g class="usa-dcmp-pencil"><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-f" points=""/><polygon class="usa-dcmp-lit" data-side="l" points=""/><polygon class="usa-dcmp-lit" data-side="r" points=""/>
+  <polygon class="usa-dcmp-holder" points=""/><polygon class="usa-dcmp-lead" points=""/></g>
+<circle class="usa-dcmp-point" cx="${C}" cy="${C}" r="1.1"/>
 <g class="usa-dcmp-head">
+  <rect class="usa-dcmp-handle" x="-3.6" y="-19" width="7.2" height="19" rx="3.2" fill="url(#usa-dcmp-g-grip)"/>
+  <path class="usa-dcmp-knurl" d="M-3.6 -16.5H3.6M-3.6 -14.3H3.6M-3.6 -12.1H3.6M-3.6 -9.9H3.6M-3.6 -7.7H3.6"/>
   <circle class="usa-dcmp-hinge" r="9" fill="url(#usa-dcmp-g-hinge)"/>
   <circle class="usa-dcmp-hrim" r="9"/>
-  <circle class="usa-dcmp-grip" r="4.2" fill="url(#usa-dcmp-g-grip)"/>
-  <circle class="usa-dcmp-knurl" r="3.4"/>
+  <circle class="usa-dcmp-pin" r="2.4"/>
 </g>`;
 /* springs: the legs follow a hand closely and settle on spring.alive */
 const FOLLOW = { stiffness: 320, damping: 30, mass: 1 };
@@ -122,12 +128,13 @@ function defineDraftingCompass(tag = 'usa-drafting-compass') {
             this.append(root);
             const q = (s) => art.querySelector(s);
             const arc = q('.usa-dcmp-arc'), ghost = q('.usa-dcmp-ghost');
-            const legs = q('.usa-dcmp-legs'), shade = q('.usa-dcmp-shade'), contact = q('.usa-dcmp-contact');
-            const sleg = [...shade.querySelectorAll('polygon')], cleg = [...contact.querySelectorAll('polygon')];
+            const shade = q('.usa-dcmp-shade');
+            const sn = q('.usa-dcmp-sn'), sp = q('.usa-dcmp-sp'), sh = q('.usa-dcmp-sh');
             const shinge = q('.usa-dcmp-shinge');
+            const cn = q('.usa-dcmp-cn'), cp = q('.usa-dcmp-cp');
             const needle = [...q('.usa-dcmp-needle').querySelectorAll('polygon')];
-            const pencil = [...q('.usa-dcmp-pencil').querySelectorAll('polygon')];
-            const clamp = q('.usa-dcmp-clamp'), lead = q('.usa-dcmp-lead');
+            const pencil = [...q('.usa-dcmp-pencil').querySelectorAll('polygon:not(.usa-dcmp-holder):not(.usa-dcmp-lead)')];
+            const holder = q('.usa-dcmp-holder'), lead = q('.usa-dcmp-lead');
             const head = q('.usa-dcmp-head');
             /* state: `rT` is where the radius is going (mm) and `r` where the legs are; `aT` / `a` the same for the swing (degrees,
                not wrapped); `lift` is the lead, 0 on the paper and 1 lifted. `swept` is how far this line has been drawn. */
@@ -144,45 +151,58 @@ function defineDraftingCompass(tag = 'usa-drafting-compass') {
             let auto = 0, autoFrom = 0, autoT0 = 0; // a swing the keys asked for
             let frame = 0, last = 0;
             let held = false;
-            const setLeg = (polys, y0, y1, w0, w1) => {
-                const [l, rr] = leg(y0, y1, w0, w1);
-                polys[0].setAttribute('points', l);
-                polys[1].setAttribute('points', rr);
-                if (polys.length > 2) {
-                    polys[2].setAttribute('points', l);
-                    polys[3].setAttribute('points', rr);
-                }
+            const facets = (polys, lr, deg) => {
+                polys[0].setAttribute('points', lr[0]);
+                polys[1].setAttribute('points', lr[1]);
+                polys[2].setAttribute('points', lr[0]);
+                polys[3].setAttribute('points', lr[1]);
+                // the light on each facet is how far it faces the lamp at the top left (as on the watch crown's hands)
+                const fl = watchCrownKit18.facetLight(deg);
+                polys[2].style.opacity = String(fl.left);
+                polys[3].style.opacity = String(fl.right);
             };
+            const r2 = (n) => Math.round(n * 100) / 100;
+            /* the compass stands on the paper, seen from above and a little in front: the hinge rises up the sheet by its height
+               (RISE a unit of height) and its shadow falls down and to the right (SHADOW), both from the legs' midpoint */
+            const RISE = 0.42, SX = 0.22, SY = 0.32;
             const draw = () => {
                 const R = r * K;
                 const pose = draftingKit18.compassPose(r);
                 const deg = ((a % 360) + 360) % 360;
-                // legs in local units: the needle at (0, 0), the hinge at (0, -R/2), the lead at (0, -R)
-                setLeg(needle, 0, -R / 2, 0.6, 3.1);
-                setLeg(pencil, -R / 2, -R + 6, 3.1, 2.3);
-                clamp.setAttribute('y', String(Math.round((-R + 4) * 100) / 100));
-                lead.setAttribute('d', `M-1.5 ${-R + 4.2}L0 ${-R}L1.5 ${-R + 4.2}Z`);
-                legs.setAttribute('transform', `translate(${C} ${C}) rotate(${Math.round(deg * 100) / 100})`);
-                const fl = watchCrownKit18.facetLight(deg);
-                needle[2].style.opacity = pencil[2].style.opacity = String(fl.left);
-                needle[3].style.opacity = pencil[3].style.opacity = String(fl.right);
-                // the shadow: a soft one, cast further the higher the hinge stands, and a tight one where the points touch
-                const h = pose.shadow + 0.12 * lift;
-                const dx = 2 + 9 * h, dy = 3 + 14 * h;
-                setLeg(sleg, 0, -R / 2, 0.8, 3.4);
-                setLeg(cleg, 0, -R / 2, 0.5, 2.2);
-                const at = deg * Math.PI / 180;
-                const hx = C + (R / 2) * Math.sin(at), hy = C - (R / 2) * Math.cos(at);
-                shade.setAttribute('transform', `translate(${Math.round(dx * 100) / 100} ${Math.round(dy * 100) / 100})`);
-                sleg[0].parentElement.setAttribute('transform', `translate(${C} ${C}) rotate(${Math.round(deg * 100) / 100}) scale(1 ${Math.round((1 + h * 0.18) * 1000) / 1000})`);
-                shinge.setAttribute('cx', String(Math.round(hx * 100) / 100));
-                shinge.setAttribute('cy', String(Math.round(hy * 100) / 100));
-                shinge.setAttribute('r', String(Math.round(9 * pose.scale * 100) / 100));
-                contact.setAttribute('transform', 'translate(.8 1.2)');
-                cleg[0].parentElement.setAttribute('transform', `translate(${C} ${C}) rotate(${Math.round(deg * 100) / 100})`);
-                head.setAttribute('transform', `translate(${Math.round(hx * 100) / 100} ${Math.round(hy * 100) / 100}) scale(${pose.scale})`);
-                glow.style.left = `${Math.round((hx - 9) * 100) / 100}em`;
-                glow.style.top = `${Math.round((hy - 9) * 100) / 100}em`;
+                const at = (deg * Math.PI) / 180;
+                const px = C + R * Math.sin(at), py = C - R * Math.cos(at);
+                const mx = (C + px) / 2, my = (C + py) / 2;
+                const h = (pose.height + 2.5 * lift) * K; // the lead lifts a little off the paper
+                const hx = mx, hy = my - h * RISE;
+                // shadow: the legs from their points to the hinge's shadow, and the handle's beyond it
+                const shx = mx + h * SX, shy = my + h * SY;
+                sn.setAttribute('points', legFacets(C, C, shx, shy, 0.8, 3.6).join(' '));
+                sp.setAttribute('points', legFacets(px, py, shx, shy, 1.2, 3.6).join(' '));
+                sh.setAttribute('points', legFacets(shx, shy, shx + 19 * SX * 2.2, shy + 19 * SY * 2.2, 3.4, 3.2).join(' '));
+                shinge.setAttribute('cx', String(r2(shx)));
+                shinge.setAttribute('cy', String(r2(shy)));
+                shade.style.opacity = String(r2(0.72 + 0.28 * (1 - lift * 0.4)));
+                cn.setAttribute('cx', String(C + 0.6));
+                cn.setAttribute('cy', String(C + 0.8));
+                cp.setAttribute('cx', String(r2(px + 0.6)));
+                cp.setAttribute('cy', String(r2(py + 0.8)));
+                cp.style.opacity = String(r2(1 - lift));
+                // the legs, each lit by its own direction
+                facets(needle, legFacets(C, C, hx, hy, 0.7, 3.6), watchCrownKit18.angleOf(C, C, hx, hy));
+                const pdeg = watchCrownKit18.angleOf(px, py, hx, hy);
+                facets(pencil, legFacets(px, py, hx, hy, 2.6, 3.6), pdeg);
+                // the lead holder near the point, and the lead
+                const len = Math.hypot(hx - px, hy - py) || 1;
+                const ux = (hx - px) / len, uy = (hy - py) / len;
+                const quad = (d0, d1, w0, w1) => {
+                    const x0 = px + ux * d0, y0 = py + uy * d0, x1 = px + ux * d1, y1 = py + uy * d1;
+                    return `${r2(x0 + uy * w0)} ${r2(y0 - ux * w0)} ${r2(x1 + uy * w1)} ${r2(y1 - ux * w1)} ${r2(x1 - uy * w1)} ${r2(y1 + ux * w1)} ${r2(x0 - uy * w0)} ${r2(y0 + ux * w0)}`;
+                };
+                holder.setAttribute('points', quad(4.2, 14, 3, 3.3));
+                lead.setAttribute('points', `${r2(px)} ${r2(py)} ${r2(px + ux * 4.4 - uy * 1.5)} ${r2(py + uy * 4.4 + ux * 1.5)} ${r2(px + ux * 4.4 + uy * 1.5)} ${r2(py + uy * 4.4 - ux * 1.5)}`);
+                head.setAttribute('transform', `translate(${r2(hx)} ${r2(hy)}) scale(${pose.scale})`);
+                glow.style.left = `${r2(hx - 9)}em`;
+                glow.style.top = `${r2(hy - 9)}em`;
                 glow.style.scale = String(pose.scale);
                 arc.setAttribute('d', draftingKit18.arcPath(C, C, lineR * K, start + lo, hi - lo));
                 const shownR = Math.round(snap(r) * 10) / 10;
