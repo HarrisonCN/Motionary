@@ -20,8 +20,8 @@
 .usa-wcr-watch {--_s:min(var(--size, 220px), calc(100vw - 88px)); position:relative; width:var(--_s); height:var(--_s); font-size:calc(var(--_s) / 200); margin:17em 34em 19em}
 
 /* four lug horns, behind the case */
-.usa-wcr-lugs {position:absolute; left:50%; top:-15em; width:112em; height:230em; translate:-50% 0; filter:drop-shadow(0 .6em .6em rgb(18 19 22 / .22)) drop-shadow(0 8em 10em rgb(18 19 22 / .12))}
-.usa-wcr-lugs::before, .usa-wcr-lugs::after {content:""; position:absolute; top:0; bottom:0; width:24em; border-radius:8em;
+.usa-wcr-lugs {position:absolute; left:50%; top:-16em; width:104em; height:232em; translate:-50% 0; filter:drop-shadow(0 .6em .6em rgb(18 19 22 / .22)) drop-shadow(0 8em 10em rgb(18 19 22 / .12))}
+.usa-wcr-lugs::before, .usa-wcr-lugs::after {content:""; position:absolute; top:0; bottom:0; width:15em; border-radius:7.5em;
   background:
     linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / 0) 7%, rgb(255 255 255 / 0) 93%, rgb(18 19 22 / .25)),
     linear-gradient(90deg, #8f959d, #e9ebee 22%, #c2c7cd 46%, #fafbfc 64%, #a2a8b0 100%)}
@@ -39,7 +39,7 @@
     repeating-linear-gradient(to bottom, #fafbfc 0 1.1em, #858b94 1.1em 2.4em);
   background-position:0 0, 0 var(--roll, 0em);
   box-shadow:0 .8em 1.4em rgb(18 19 22 / .26), inset -.8em 0 1em rgb(18 19 22 / .18)}
-.usa-wcr-cap-end {position:absolute; right:1.4em; top:15em; width:2.4em; height:14em; border-radius:2em; background:var(--wc-accent);
+.usa-wcr-cap-end {position:absolute; left:1.4em; top:5em; width:2.2em; height:34em; border-radius:1.1em; background:var(--wc-accent);
   box-shadow:inset 0 .7em .8em rgb(255 255 255 / .38), inset 0 -.8em .9em rgb(0 0 0 / .28)}
 .usa-wcr[data-setting] .usa-wcr-crown {cursor:grabbing}
 
@@ -81,8 +81,8 @@ html:is([data-mo-breath="sleep"], [data-mo-breath="still"]) .usa-wcr [data-mo-re
 .usa-wcr-sun {fill:#fff4d2; stroke:#ffcf73; stroke-width:.9}
 .usa-wcr-moon {fill:#e6ebf6}
 .usa-wcr-star {fill:#dfe6f6}
-.usa-wcr-winshade {fill:none; stroke:rgb(0 0 0 / .24); stroke-width:2.6}
-.usa-wcr-winrim {fill:none; stroke:color-mix(in srgb, var(--wc-ink) 34%, transparent); stroke-width:.8; stroke-linejoin:round}
+.usa-wcr-winshade {fill:none; stroke:rgb(0 0 0 / .2); stroke-width:3.4}
+.usa-wcr-winrim {fill:none; stroke:color-mix(in srgb, var(--wc-ink) 26%, transparent); stroke-width:.5; stroke-linejoin:round}
 .usa-wcr-hs polygon {fill:#000; opacity:.3}
 .usa-wcr-f {fill:var(--wc-ink)}
 .usa-wcr-lit {fill:#fff; fill-opacity:.42}

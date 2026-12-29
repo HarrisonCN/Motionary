@@ -51,7 +51,7 @@ const shadow = (h: typeof HOUR, cls: string) => `<g class="usa-wcr-hs ${cls}"><p
 const DIAL = `
 <defs>
   <radialGradient id="usa-wcr-sky" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#9ccbff"/>
+    <stop offset="0" stop-color="#eef6ff"/><stop offset=".7" stop-color="#bcd9f7"/><stop offset="1" stop-color="#9fc4ec"/>
   </radialGradient>
   <filter id="usa-wcr-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
   <clipPath id="usa-wcr-win"><path d="M86 146a14 14 0 0 1 28 0z"/></clipPath>
