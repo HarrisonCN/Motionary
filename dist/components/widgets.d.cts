@@ -8630,6 +8630,12 @@ declare function defineMenu(tag?: string): CustomElementConstructor | undefined;
  * formatted number.
  *
  * Reduced motion: values switch without animation.
+ *
+ * 18.11 redo of `<usa-progress-ring>` (to "The bar" in docs/design-spec.md): the arc moves on a spring (about 4 %
+ * overshoot) instead of an ease-out-back curve, and a new value caught mid-flight carries on from where the arc is and
+ * how fast it is going, so it never jumps. The number counts on the same spring, so it stays with the arc (it never
+ * reads past the target), set in tabular figures with a smaller per-cent sign. The default colour is the Motionary
+ * cobalt; tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaProgressRingElement extends UsaElement {
     value: number | null;
@@ -8843,6 +8849,12 @@ declare function definePagination(tag?: string): CustomElementConstructor | unde
  * Home / End, roving tabindex). `value` is the selected index; `usa:change`
  * (`{ value, label }`). `variant="ios | pill | outline"`. Reduced motion:
  * the thumb jumps.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): the thumb's position and width ride springs, so a second pick catches
+ * it mid-flight; it stretches in proportion to its speed and settles back as it slows, rather than playing a fixed
+ * keyframe stretch. You can drag the thumb along the track and it stays under your finger, then lands on the nearest
+ * segment. Lit from the top left: a recessed track and a raised thumb with a contact and an ambient shadow. The default
+ * accent is the Motionary cobalt; tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaSegmentedElement extends UsaElement {
     value: number;
@@ -8860,6 +8872,12 @@ declare function defineSegmented(tag?: string): CustomElementConstructor | undef
  * property / attribute; inside a `<form>` with `name` it submits `value`
  * ("on") when checked. Event `usa:change` (`{ checked }`). Reduced motion:
  * no squash, bounce or pour — it just switches.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): the thumb rides a spring instead of a CSS curve, so a second tap
+ * catches it mid-flight and turns it round; you can drag the thumb and it stays under your finger, and a flick decides
+ * which side it lands on. The fill follows the thumb on a slower spring (it trails, then catches up), the bounce squash
+ * is shaped by the speed the thumb arrives with, and the thumb and track are lit from one lamp at the top left. The
+ * default colour is the Motionary cobalt; tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaSwitchElement extends UsaElement {
     checked: boolean;

@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_switch = require('../chunks/switch-DNcYeNhs.cjs');
+var widgets_switch = require('../chunks/switch-PiPTXQim.cjs');
 
 
 

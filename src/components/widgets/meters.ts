@@ -19,6 +19,12 @@ import css from './meters.css?raw';
  * formatted number.
  *
  * Reduced motion: values switch without animation.
+ *
+ * 18.11 redo of `<usa-progress-ring>` (to "The bar" in docs/design-spec.md): the arc moves on a spring (about 4 %
+ * overshoot) instead of an ease-out-back curve, and a new value caught mid-flight carries on from where the arc is and
+ * how fast it is going, so it never jumps. The number counts on the same spring, so it stays with the arc (it never
+ * reads past the target), set in tabular figures with a smaller per-cent sign. The default colour is the Motionary
+ * cobalt; tags, attributes, events and CSS variables are unchanged.
  */
 export interface UsaProgressRingElement extends UsaElement {
   value: number | null;
@@ -30,6 +36,25 @@ export interface UsaOdometerElement extends UsaElement {
 }
 
 export const PROGRESS_VARIANTS = ['ring', 'bar', 'semi'] as const;
+
+/**
+ * The arc's spring as a function of time: where a damped spring (damping ratio 0.72) started at 0 with speed `v0`
+ * (in units of the whole move per second) is at `t` seconds of a move that takes `dur` seconds, 0 → 1. Settles at 1;
+ * a move that is caught mid-flight passes its speed on as `v0`.
+ */
+export function ringSpring(t: number, dur: number, v0 = 0): number {
+  const zeta = 0.72;
+  const w = 7.2 / Math.max(0.05, dur); // natural frequency: settled to ~0.1 % by the end of `dur`
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const e = Math.exp(-zeta * w * t);
+  // x(t) = 1 - e^(-ζωt) (cos ωd t + ((ζω - v0) / ωd) sin ωd t), from x(0) = 0, x'(0) = v0
+  return 1 - e * (Math.cos(wd * t) + ((zeta * w - v0) / wd) * Math.sin(wd * t));
+}
+/** The spring's speed (same units as `ringSpring`'s `v0`). */
+export function ringSpringV(t: number, dur: number, v0 = 0): number {
+  const h = 1e-4;
+  return (ringSpring(t + h, dur, v0) - ringSpring(Math.max(0, t - h), dur, v0)) / (t > h ? 2 * h : h);
+}
 const NS = 'http://www.w3.org/2000/svg';
 
 export function defineProgressRing(tag = 'usa-progress-ring'): CustomElementConstructor | undefined {
@@ -41,6 +66,8 @@ export function defineProgressRing(tag = 'usa-progress-ring'): CustomElementCons
           return ['variant', 'value', 'max', 'gradient', 'no-label', 'duration'];
         }
         private _shown = 0;
+        private _now = 0; // where the arc is drawn now (fraction), and how fast it is going (fraction / s)
+        private _vel = 0;
         private _arc: SVGPathElement | SVGCircleElement | HTMLElement | null = null;
         private _label: HTMLElement | null = null;
         private _len = 1;
@@ -103,6 +130,8 @@ export function defineProgressRing(tag = 'usa-progress-ring'): CustomElementCons
           if (this.flag('no-label')) this._label.hidden = true;
           this.append(this._label);
           this._shown = 0;
+          this._now = 0;
+          this._vel = 0;
           this.onCleanup(() => {
             if (this._raf && typeof cancelAnimationFrame === 'function') scaf(this._raf);
           });
@@ -128,32 +157,57 @@ export function defineProgressRing(tag = 'usa-progress-ring'): CustomElementCons
           }
           const target = clampN(v, 0, max) / max;
           this.setAttribute('aria-valuenow', String(clampN(v, 0, max)));
-          const from = this._shown;
+          const prev = this._shown;
           this._shown = target;
+          // the number and a smaller per-cent sign (textContent stays "25%")
           const label = (f: number) => {
-            if (this._label) this._label.textContent = `${Math.round(f * 100)}%`;
+            const el = this._label;
+            if (!el) return;
+            const n = String(Math.round(clampN(f, 0, 1) * 100));
+            let val = el.firstElementChild as HTMLElement | null;
+            if (!val || !val.classList.contains('usa-pr-val') || val.firstChild?.nodeType !== 3) {
+              el.textContent = '';
+              val = part('span', 'usa-pr-val');
+              val.append(document.createTextNode(n), part('span', 'usa-pr-pct', {}, '%'));
+              el.append(val);
+            } else if (val.firstChild!.textContent !== n) val.firstChild!.textContent = n;
           };
           if (this._raf && typeof cancelAnimationFrame === 'function') scaf(this._raf);
+          this._raf = 0;
           if (this.reduced || typeof requestAnimationFrame !== 'function') {
+            this._now = target;
+            this._vel = 0;
             this.paint(target);
             label(target);
           } else {
+            // carry on from where the arc is now and how fast it moves, so a new value mid-flight never jumps
+            const from = this._now;
+            const span = target - from;
+            const dur = Math.max(60, this.num('duration', 900)) / 1000;
+            const v0 = Math.abs(span) > 1e-6 ? this._vel / span : 0;
             const t0 = performance.now();
-            const dur = this.num('duration', 900);
             const step = (now: number) => {
-              const k = Math.min(1, (now - t0) / dur);
-              // ease-out-back: a little overshoot, then settle
-              const c = 1.4;
-              const e = 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2);
-              const f = from + (target - from) * e;
-              this.paint(f);
-              label(from + (target - from) * Math.min(1, k * 1.15));
-              this._raf = k < 1 ? sraf(step) : 0;
-              if (k >= 1) this.paint(target);
+              const t = Math.max(0, (now - t0) / 1000);
+              const k = t / dur;
+              if (k >= 1 || Math.abs(span) < 1e-6) {
+                this._now = target;
+                this._vel = 0;
+                this.paint(target);
+                label(target);
+                this._raf = 0;
+                return;
+              }
+              const x = ringSpring(t, dur, v0);
+              this._now = from + span * x;
+              this._vel = span * ringSpringV(t, dur, v0);
+              this.paint(this._now);
+              // the number rides the same spring but never reads past where it is going
+              label(span >= 0 ? Math.min(target, this._now) : Math.max(target, this._now));
+              this._raf = sraf(step, this);
             };
             this._raf = sraf(step, this);
           }
-          if (target >= 1 && from < 1) this.emit('complete', { value: v });
+          if (target >= 1 && prev < 1) this.emit('complete', { value: v });
         }
       }
       return UsaProgressRing as unknown as CustomElementConstructor;
