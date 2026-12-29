@@ -12,3 +12,11 @@ defineWatchCrown();
 const p=document.querySelector('#pulled .usa-wcr-crown');
 p.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerId:5,clientY:0}));
 </script></body></html>
+<div class="g"><button id="roll">roll crown + fling</button><button id="turn">turn hands 90°</button></div>
+<script type="module">
+const w=document.querySelector('mo-watch-crown');
+const cr=w.querySelector('.usa-wcr-crown'), dial=w.querySelector('.usa-wcr-dial');
+const ev=(t,el,x,y)=>el.dispatchEvent(new PointerEvent(t,{bubbles:true,button:0,pointerId:9,clientX:x,clientY:y}));
+document.getElementById('roll').onclick=()=>{ev('pointerdown',cr,0,300);let i=0;const id=setInterval(()=>{i++;ev('pointermove',cr,0,300-i*6);if(i>=20){clearInterval(id);ev('pointerup',cr,0,300-i*6);}},16);};
+document.getElementById('turn').onclick=()=>{const r=dial.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width*.4;const at=a=>[cx+R*Math.sin(a),cy-R*Math.cos(a)];let a=0;ev('pointerdown',dial,...at(a));let i=0;const id=setInterval(()=>{i++;a=i*Math.PI/40;ev('pointermove',dial,...at(a));if(i>=20){clearInterval(id);setTimeout(()=>ev('pointerup',dial,...at(a)),300);}},16);};
+</script>

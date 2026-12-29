@@ -50,7 +50,7 @@
     conic-gradient(from 210deg, #dfe2e6, #fbfbfc 9%, #a9afb7 24%, #e6e9ec 38%, #b8bdc4 53%, #fdfdfe 67%, #9fa5ad 82%, #dfe2e6);
   box-shadow:0 1em 1.6em rgb(18 19 22 / .2), 0 24em 34em -18em rgb(18 19 22 / .46), inset 0 0 0 .6em rgb(255 255 255 / .6), inset 0 -2em 3em rgb(18 19 22 / .16)}
 .usa-wcr-dial {position:absolute; inset:9.5em; border-radius:50%; outline:none; cursor:grab; touch-action:none;
-  background:radial-gradient(circle at 36% 26%, #fff 0, var(--wc-dial) 52%, color-mix(in srgb, var(--wc-dial) 90%, var(--wc-ink)) 100%);
+  background:radial-gradient(circle at 36% 26%, color-mix(in srgb, var(--wc-dial) 70%, #fff) 0, var(--wc-dial) 52%, color-mix(in srgb, var(--wc-dial) 90%, var(--wc-ink)) 100%);
   box-shadow:0 0 0 .55em rgb(255 255 255 / .95), 0 0 0 1.5em rgb(18 19 22 / .14), inset 0 2.6em 3.4em -1.6em rgb(18 19 22 / .3), inset 0 0 0 .5em rgb(18 19 22 / .07)}
 .usa-wcr[data-setting] .usa-wcr-dial {cursor:grabbing}
 .usa-wcr-dial:focus-visible {outline:2px solid var(--wc-accent); outline-offset:13em}
