@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r18 after</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F8F9FB}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:22px;align-items:start}.c{background:#fff;border:1px solid #e4e6ec;border-radius:20px;padding:24px;display:grid;gap:16px;justify-items:center}.c small{font:11px ui-monospace,monospace;color:#888}.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}</style></head><body><div class="g">
+<div class="c"><div class="row"><mo-switch variant="ios" checked label="Wi-Fi"></mo-switch><mo-switch variant="daynight" label="Dark mode"></mo-switch><mo-switch variant="bounce" label="B"></mo-switch><mo-switch variant="liquid" checked label="L"></mo-switch></div><div class="row"><mo-switch variant="daynight" checked label="Night"></mo-switch><mo-switch variant="liquid" label="L2"></mo-switch></div><small>switch</small></div>
+<div class="c"><mo-segmented value="1"><button>Day</button><button>Week</button><button>Month</button></mo-segmented><mo-segmented variant="pill" value="1"><button>List</button><button>Grid</button></mo-segmented><mo-segmented variant="outline"><button>Map</button><button>Satellite</button></mo-segmented><small>segmented</small></div>
+<div class="c"><div class="row"><mo-progress-ring value="64"></mo-progress-ring><mo-progress-ring variant="semi" value="40"></mo-progress-ring></div><mo-progress-ring variant="bar" value="72" style="width:240px"></mo-progress-ring><small>progress-ring</small></div>
+</div><div class="row"><button id="go">change all</button></div>
+<script type="module">
+import { defineSwitch } from './js/entries/widgets/switch.js';
+import { defineSegmented } from './js/entries/widgets/segmented.js';
+import { defineProgressRing } from './js/entries/widgets/progress-ring.js';
+for (const [f,t] of [[defineSwitch,'switch'],[defineSegmented,'segmented'],[defineProgressRing,'progress-ring']]) { f('usa-'+t); f('mo-'+t); }
+document.getElementById('go').onclick=()=>{document.querySelectorAll('mo-switch').forEach(s=>s.click());document.querySelectorAll('mo-segmented').forEach(s=>s.value=(s.value+1)%s.segments.length);document.querySelectorAll('mo-progress-ring').forEach(p=>p.value=(p.value+37)%100);};
+</script></body></html>
