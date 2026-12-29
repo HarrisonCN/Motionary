@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;font-family:Inter,'SF Pro Text',system-ui,sans-serif;background:#fff;color:#121316}.s{display:grid;gap:14px;justify-items:center;padding:22px 12px;border-bottom:1px solid #eef0f3}.s:last-child{border:0}.s h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8a8e98}.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}</style></head><body>
+<div class="s"><h3>开关</h3><div class="row"><usa-switch variant="ios" checked label="Wi-Fi"></usa-switch><usa-switch variant="daynight" label="深色模式"></usa-switch><usa-switch variant="bounce" label="弹跳"></usa-switch><usa-switch variant="liquid" checked label="液态"></usa-switch></div></div>
+<div class="s"><h3>分段控件</h3><usa-segmented value="1"><button>日</button><button>周</button><button>月</button></usa-segmented><usa-segmented variant="pill" value="1"><button>列表</button><button>网格</button></usa-segmented><usa-segmented variant="outline"><button>地图</button><button>卫星</button></usa-segmented></div>
+<div class="s"><h3>进度环</h3><div class="row"><usa-progress-ring value="64"></usa-progress-ring><usa-progress-ring variant="semi" value="40"></usa-progress-ring></div><usa-progress-ring variant="bar" value="72" style="width:220px"></usa-progress-ring></div>
+<script type="module">
+import { defineSwitch } from './dist/widgets/switch.js';
+import { defineSegmented } from './dist/widgets/segmented.js';
+import { defineProgressRing } from './dist/widgets/progress-ring.js';
+defineSwitch(); defineSegmented(); defineProgressRing();
+addEventListener('message',(e)=>{if(e.data!=='change')return;document.querySelectorAll('usa-switch').forEach(s=>s.click());document.querySelectorAll('usa-segmented').forEach(s=>s.value=(s.value+1)%s.segments.length);document.querySelectorAll('usa-progress-ring').forEach(p=>p.value=(p.value+37)%100);});
+</script></body></html>
