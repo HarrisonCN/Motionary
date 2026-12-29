@@ -29,13 +29,13 @@ export interface UsaWatchCrownElement extends UsaElement {
 }
 
 /* the dial, in a 200-unit box: chapter ring, minute track, applied indices, the name, the day-and-night window */
-const TRACK = Array.from({ length: 60 }, (_, i) => {
+const TRACK = /*#__PURE__*/ Array.from({ length: 60 }, (_, i) => {
   if (i % 5 === 0) return '';
   const a = (i * 6 * Math.PI) / 180;
   const p = (r: number) => `${(100 + r * Math.sin(a)).toFixed(2)} ${(100 - r * Math.cos(a)).toFixed(2)}`;
   return `M${p(87.2)}L${p(90.6)}`;
 }).join('');
-const INDICES = Array.from({ length: 12 }, (_, i) => {
+const INDICES = /*#__PURE__*/ Array.from({ length: 12 }, (_, i) => {
   const bar = (dx: number) => `<rect x="${(98.4 + dx).toFixed(1)}" y="12.4" width="3.2" height="13.6" rx="1.6" transform="rotate(${i * 30} 100 100)"/>`;
   return i === 0 ? bar(-2.7) + bar(2.7) : bar(0);
 }).join('');
