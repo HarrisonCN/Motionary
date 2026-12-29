@@ -34,4 +34,14 @@ button.b{border:0;border-radius:9px;padding:8px 12px;background:#eceef2;font:600
 </div></section>
 <script type="module">
 import {defineTabBar} from './entries/widgets/tab-bar.js';import {defineStepper} from './entries/widgets/stepper.js';import {defineToastStack} from './entries/widgets/toast-stack.js';defineTabBar();defineStepper();defineToastStack();
+</script><section><h2>trace</h2><div class="row"><button class="b" id="tr1">tab 0→3</button><button class="b" id="tr2">tab 0→3, 120ms 后改 1</button><button class="b" id="tr3">stepper next</button><button class="b" id="tr4">toast in</button></div><pre id="out" style="font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;max-height:420px;overflow:auto"></pre></section>
+<script type="module">
+const out=document.getElementById('out');
+function rec(get,ms=900){return new Promise(r=>{const t0=performance.now(),rows=[];const f=n=>{rows.push([Math.round(n-t0),get()]);if(n-t0<ms)requestAnimationFrame(f);else r(rows)};requestAnimationFrame(f)})}
+const ink=()=>{const i=document.querySelector('#t1 .usa-tab-bar-ink');const m=/translateX\(([-\d.]+)px\)/.exec(i.style.transform);const l=m?+m[1]:0;const w=parseFloat(i.style.width);return [l.toFixed(1),(l+w).toFixed(1)].join('–')};
+const show=rows=>{out.textContent=rows.filter((_,i)=>i%2==0).map(r=>r[0]+'ms '+r[1]).join('\n')};
+tr1.onclick=async()=>{t1.select(0);await new Promise(r=>setTimeout(r,900));const p=rec(ink);t1.select(3);show(await p)};
+tr2.onclick=async()=>{t1.select(0);await new Promise(r=>setTimeout(r,900));const p=rec(ink,1100);t1.select(3);setTimeout(()=>t1.select(1),120);show(await p)};
+tr3.onclick=async()=>{s1.value=0;await new Promise(r=>setTimeout(r,900));const f=document.querySelector('#s1 .usa-st-fill'),d=document.querySelectorAll('#s1 .usa-st-dot')[1];const p=rec(()=>getComputedStyle(f).transform.split(',')[0].replace('matrix(','')+' dot '+getComputedStyle(d).transform+' '+getComputedStyle(d).boxShadow.slice(0,60));s1.next();show(await p)};
+tr4.onclick=async()=>{const p=rec(()=>{const l=document.querySelector('#ts .usa-tstack');return l?getComputedStyle(l).translate+' '+getComputedStyle(l).scale+' '+(+getComputedStyle(l).opacity).toFixed(2):'-'});ts.show({title:'已保存',message:'trace',type:'success'});show(await p)};
 </script></body></html>
