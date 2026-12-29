@@ -144,7 +144,7 @@ ships fewer pieces rather than weaker ones. The first piece made to this bar is
 
 Older pieces are brought up to the bar a few at a time, without changing how they are used (tags, attributes, events
 and CSS variables stay). Done so far: `<mo-switch>`, `<mo-segmented>`, `<mo-progress-ring>` (18.11).
-旧组件分批按这个标准重做，用法不变（标签、属性、事件和 CSS 变量都不动）。已重做：开关、分段控件、进度环（18.11）。
+旧组件分批按这个标准重做，用法不变（标签、属性、事件和 CSS 变量都不动）。已重做：开关、分段控件、进度环（18.11）；标签栏、步骤条、提示条（18.11，第二批）。
 
 ## Using it with an AI · 配合 AI 使用
 

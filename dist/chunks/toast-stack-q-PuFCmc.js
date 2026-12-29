@@ -3,10 +3,33 @@ import { w as watchViewport } from './viewport-CcxjOhV6.js';
 import { p as part } from './shared-ID-NeKim.js';
 import { b as delegateTriggers } from './sheet-BqhlbKsy.js';
 
-var css = "usa-toast-stack{position:fixed;z-index:2147482000;width:min(360px,calc(100vw - 24px));pointer-events:none;--usa-tstack-bg:#111827;--usa-tstack-fg:#f9fafb}usa-toast-stack[contained]{position:absolute;width:min(360px,calc(100% - 24px))}usa-toast-stack[data-position^=\"bottom\"]{bottom:calc(12px + var(--usa-kb,0px))}usa-toast-stack[data-position^=\"top\"]{top:12px}usa-toast-stack[data-position$=\"right\"]{right:12px}usa-toast-stack[data-position$=\"left\"]{left:12px}usa-toast-stack[data-position$=\"center\"]{left:50%;transform:translateX(-50%)}.usa-tstack-list{position:relative;list-style:none;margin:0;padding:0;min-height:1px;transition:height .3s}.usa-tstack{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:12px 12px 12px 14px;border-radius:14px;background:var(--usa-tstack-bg);color:var(--usa-tstack-fg);box-shadow:0 12px 32px -10px rgba(0,0,0,.45);font:500 14px/1.35 system-ui,sans-serif;pointer-events:auto;touch-action:pan-y;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s;user-select:none}usa-toast-stack[data-position^=\"bottom\"] .usa-tstack{bottom:0;transform-origin:50% 100%}usa-toast-stack[data-position^=\"top\"] .usa-tstack{top:0;transform-origin:50% 0}.usa-tstack-icon{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:800;background:#3b82f6;color:#fff}.usa-tstack-success .usa-tstack-icon{background:#22c55e}.usa-tstack-warning .usa-tstack-icon{background:#f59e0b}.usa-tstack-error .usa-tstack-icon{background:#ef4444}.usa-tstack-text{flex:1;min-width:0;display:flex;flex-direction:column}.usa-tstack-text strong{font-weight:700}.usa-tstack-action{border:0;border-radius:8px;padding:6px 10px;background:rgba(255,255,255,.14);color:inherit;font:600 13px system-ui,sans-serif;cursor:pointer}.usa-tstack-close{border:0;background:none;color:inherit;opacity:.6;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}.usa-tstack-close:hover{opacity:1}@media (prefers-reduced-motion:reduce){.usa-tstack,.usa-tstack-list{transition:none}}";
+var css = "usa-toast-stack{position:fixed;z-index:2147482000;width:min(360px,calc(100vw - 24px));pointer-events:none;--usa-tstack-bg:rgb(24 26 31/.95);--usa-tstack-fg:#f4f5f7}usa-toast-stack[contained]{position:absolute;width:min(360px,calc(100% - 24px))}usa-toast-stack[data-position^=\"bottom\"]{bottom:calc(12px + var(--usa-kb,0px))}usa-toast-stack[data-position^=\"top\"]{top:12px}usa-toast-stack[data-position$=\"right\"]{right:12px}usa-toast-stack[data-position$=\"left\"]{left:12px}usa-toast-stack[data-position$=\"center\"]{left:50%;transform:translateX(-50%)}.usa-tstack-list{position:relative;list-style:none;margin:0;padding:0;min-height:1px;transition:height .42s cubic-bezier(.3,1.15,.5,1)}.usa-tstack{position:absolute;left:0;right:0;display:flex;align-items:center;gap:11px;box-sizing:border-box;padding:11px 10px 11px 12px;border-radius:14px;overflow:hidden;background:linear-gradient(rgb(255 255 255/.07),rgb(255 255 255/0) 42%),var(--usa-tstack-bg);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:var(--usa-tstack-fg);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.1),inset 0 .5px 0 rgb(255 255 255/.14),0 1px 2px rgb(0 0 0/.2),0 14px 34px -12px rgb(0 0 0/.5);font:500 14px/1.38 system-ui,sans-serif;letter-spacing:-.003em;pointer-events:auto;touch-action:pan-y;transition:transform .5s cubic-bezier(.3,1.18,.5,1),opacity .3s;user-select:none}.usa-tstack[data-dragging]{transition:transform .5s cubic-bezier(.3,1.18,.5,1);cursor:grabbing}usa-toast-stack[data-position^=\"bottom\"] .usa-tstack{bottom:0;transform-origin:50% 100%}usa-toast-stack[data-position^=\"top\"] .usa-tstack{top:0;transform-origin:50% 0}.usa-tstack>*{transition:opacity .24s}.usa-tstack[data-behind]>*{opacity:0}.usa-tstack[data-behind]{box-shadow:inset 0 0 0 .5px rgb(255 255 255/.08),0 1px 2px rgb(0 0 0/.18),0 10px 24px -12px rgb(0 0 0/.4)}.usa-tstack-icon{--c:#6f97ff;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 34%,transparent);color:var(--c)}.usa-tstack-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.usa-tstack-success .usa-tstack-icon{--c:#45c98a}.usa-tstack-warning .usa-tstack-icon{--c:#f3b84a}.usa-tstack-error .usa-tstack-icon{--c:#f27a72}.usa-tstack-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.usa-tstack-text strong{font-weight:650}.usa-tstack-text strong+span{opacity:.68;font-size:13px}.usa-tstack-action{flex:none;border:0;border-radius:8px;padding:6px 10px;background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.12);color:inherit;font:600 13px system-ui,sans-serif;cursor:pointer;transition:background .18s,transform .18s}.usa-tstack-action:hover{background:rgb(255 255 255/.16)}.usa-tstack-action:active{transform:scale(.96)}.usa-tstack-close{flex:none;display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:7px;background:none;color:inherit;opacity:.5;font-size:17px;line-height:1;cursor:pointer;padding:0;transition:opacity .18s,background .18s}.usa-tstack-close:hover{opacity:.95;background:rgb(255 255 255/.08)}.usa-tstack-action:focus-visible,.usa-tstack-close:focus-visible{outline:2px solid #6f97ff;outline-offset:1px}.usa-tstack-time{position:absolute;left:16px;right:16px;bottom:0;height:1.5px;border-radius:1px;background:currentColor;opacity:.22;transform-origin:0 50%;animation:usa-tstack-time var(--usa-tstack-d,4s) linear forwards}usa-toast-stack[data-expanded] .usa-tstack-time{animation-play-state:paused}@keyframes usa-tstack-time{from{transform:scaleX(1)}to{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.usa-tstack,.usa-tstack-list,.usa-tstack>*{transition:none}.usa-tstack-time{animation:none;opacity:0}}";
 
 const TOAST_POSITIONS = ['bottom-right', 'bottom-left', 'bottom-center', 'top-right', 'top-left', 'top-center'];
 const ICONS = { info: 'ℹ', success: '✓', warning: '!', error: '✕' };
+const svg = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+/** Drawn glyphs for each type (the text glyphs above stay as the fallback text of the icon). */
+const GLYPHS = {
+    info: svg('M8 7.2v4.3M8 4.6v.1'),
+    success: svg('M4.3 8.4l2.4 2.3 5-5.2'),
+    warning: svg('M8 4.4v4.4M8 11.3v.1'),
+    error: svg('M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6'),
+};
+/** Positions of a damped spring from 0 to 1 at `n` even steps (a small overshoot, then it settles). */
+function toastSpring(n = 16, zeta = 0.7) {
+    const w = 10;
+    const wd = w * Math.sqrt(1 - zeta * zeta);
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+    }
+    return out;
+}
+/** Does a release with offset `dx` (px) and speed `v` (px/ms) throw the toast away? */
+function toastThrown(dx, v) {
+    return Math.abs(dx) > 80 || (Math.abs(v) > 0.5 && Math.abs(dx) > 12 && Math.sign(v) === Math.sign(dx));
+}
 let tid = 0;
 function defineToastStack(tag = 'usa-toast-stack') {
     installToastTriggers();
@@ -66,7 +89,9 @@ function defineToastStack(tag = 'usa-toast-stack') {
                 const id = `usa-tstack-${++tid}`;
                 const type = o.type && ICONS[o.type] ? o.type : 'info';
                 const li = part('li', `usa-tstack usa-tstack-${type}`, { id, role: type === 'error' ? 'alert' : 'status' });
-                li.append(part('span', 'usa-tstack-icon', { 'aria-hidden': 'true' }, ICONS[type]));
+                const icon = part('span', 'usa-tstack-icon', { 'aria-hidden': 'true' });
+                icon.innerHTML = GLYPHS[type];
+                li.append(icon);
                 const txt = part('div', 'usa-tstack-text');
                 if (o.title)
                     txt.append(Object.assign(document.createElement('strong'), { textContent: o.title }));
@@ -88,10 +113,17 @@ function defineToastStack(tag = 'usa-toast-stack') {
                 this.swipe(li, id);
                 this._list?.prepend(li);
                 const top = this.dataset.position?.startsWith('top');
-                this.motion(li, this.reduced ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: `0 ${top ? -110 : 110}%`, scale: '0.9' }, { opacity: 1, translate: '0 0', scale: '1' }], { duration: this.reduced ? 150 : 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+                const sign = top ? -1 : 1;
+                this.motion(li, this.reduced
+                    ? [{ opacity: 0 }, { opacity: 1 }]
+                    : toastSpring().map((k, i, all) => ({ opacity: Math.min(1, (i / (all.length - 1)) * 3), translate: `0 ${(sign * 120 * (1 - k)).toFixed(2)}%`, scale: (0.92 + 0.08 * k).toFixed(4) })), { duration: this.reduced ? 150 : 520, easing: 'linear' });
                 this.layout();
                 const dur = o.duration ?? this.num('duration', 4000);
                 if (dur > 0) {
+                    // the hairline at the foot runs down the time left; it stops with the timer while the stack is open
+                    const line = part('span', 'usa-tstack-time', { 'aria-hidden': 'true' });
+                    line.style.setProperty('--usa-tstack-d', `${dur}ms`);
+                    li.append(line);
                     this._timers.set(id, { left: dur, start: Date.now(), h: 0 });
                     if (!this._hover)
                         this.resume(id);
@@ -109,7 +141,18 @@ function defineToastStack(tag = 'usa-toast-stack') {
                     return;
                 li.setAttribute('data-leaving', '');
                 const dx = Number(li.dataset.dx || 0);
-                const a = this.motion(li, this.reduced ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: `translateX(${dx}px)` }, { opacity: 0, transform: `translateX(${dx >= 0 ? 120 : -120}%)` }], { duration: this.reduced ? 120 : 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+                const v = Number(li.dataset.v || 0);
+                const base = li.style.transform || 'none';
+                li.style.translate = '';
+                // thrown: off at the speed it was thrown (a slow push still leaves briskly); otherwise a short drift and fade
+                const thrown = reason === 'swipe';
+                const away = thrown ? Math.sign(dx || v || 1) * Math.max(li.offsetWidth || 360, 360) * 1.15 : 24;
+                const ms = thrown ? Math.max(160, Math.min(320, Math.abs(away - dx) / Math.max(1.6, Math.abs(v)))) : 280;
+                const a = this.motion(li, this.reduced
+                    ? [{ opacity: 1 }, { opacity: 0 }]
+                    : thrown
+                        ? [{ opacity: 1, translate: `${dx}px 0` }, { opacity: 0, translate: `${away}px 0` }]
+                        : [{ opacity: 1, transform: base, filter: 'blur(0px)' }, { opacity: 0, transform: `${base} translateY(${this.dataset.position?.startsWith('top') ? -8 : 8}px) scale(.97)`, filter: 'blur(2px)' }], { duration: this.reduced ? 120 : ms, easing: thrown ? 'cubic-bezier(.2,.6,.4,1)' : 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' });
                 const rm = () => {
                     li.remove();
                     this.layout();
@@ -138,37 +181,59 @@ function defineToastStack(tag = 'usa-toast-stack') {
                     li.style.zIndex = String(100 - k);
                     li.style.opacity = !this._hover && k >= max ? '0' : '';
                     li.toggleAttribute('inert', !this._hover && k > 0);
+                    li.toggleAttribute('data-behind', !this._hover && k > 0);
                     y += h + 10;
                 });
                 this._list.style.height = this._hover && items.length ? `${y}px` : '';
             }
             swipe(li, id) {
                 let x0 = NaN;
+                let last = { x: 0, t: 0 };
+                let v = 0;
+                let back = null;
                 li.addEventListener('pointerdown', (e) => {
                     if (e.target.closest('button'))
                         return;
+                    back?.cancel();
+                    back = null;
                     x0 = e.clientX;
+                    last = { x: e.clientX, t: e.timeStamp || Date.now() };
+                    v = 0;
                     li.setPointerCapture?.(e.pointerId);
                 });
                 li.addEventListener('pointermove', (e) => {
                     if (Number.isNaN(x0))
                         return;
                     const dx = e.clientX - x0;
+                    const t = e.timeStamp || Date.now();
+                    const dt = Math.max(1, t - last.t);
+                    // a light low-pass on the finger's speed (px/ms)
+                    v = v * 0.4 + ((e.clientX - last.x) / dt) * 0.6;
+                    last = { x: e.clientX, t };
                     li.dataset.dx = String(dx);
+                    li.dataset.v = String(v);
+                    li.toggleAttribute('data-dragging', true);
                     li.style.translate = `${dx}px 0`;
-                    li.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
+                    li.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 320));
                 });
                 const up = () => {
                     if (Number.isNaN(x0))
                         return;
                     x0 = NaN;
+                    li.removeAttribute('data-dragging');
                     const dx = Number(li.dataset.dx || 0);
+                    if (toastThrown(dx, v)) {
+                        li.style.opacity = '';
+                        this.dismiss(id, 'swipe');
+                        return;
+                    }
                     li.style.translate = '';
                     li.style.opacity = '';
-                    if (Math.abs(dx) > 80)
-                        this.dismiss(id, 'swipe');
-                    else
-                        li.dataset.dx = '0';
+                    li.dataset.dx = '0';
+                    li.dataset.v = '0';
+                    // a short drag springs back to its place
+                    if (dx && !this.reduced)
+                        back = this.motion(li, toastSpring(14, 0.62).map((k) => ({ translate: `${(dx * (1 - k)).toFixed(2)}px 0` })), { duration: 420, easing: 'linear' });
                 };
                 li.addEventListener('pointerup', up);
                 li.addEventListener('pointercancel', up);
@@ -205,4 +270,4 @@ function installToastTriggers() {
 }
 
 export { TOAST_POSITIONS as T, defineToastStack as d, stackToast as s };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/toast-stack-CnlLHQ-a.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/toast-stack-q-PuFCmc.js.map
