@@ -8,6 +8,8 @@ const mod = (n, m) => ((n % m) + m) % m;
 /** Rounds to three decimals; never returns -0. */
 const r3 = (n) => Math.round(n * 1000) / 1000 + 0;
 export const DAY = 1440;
+/** The friction's time constant (ms) of a flick of the crown. */
+export const FLING_TAU = 180;
 /** "HH:MM" (24 h, also "H:MM" and "HHMM") to minutes after midnight; `fallback` when it is not a time. */
 export function parseTime(s, fallback = 10 * 60 + 10) {
     const m = String(s ?? '').trim().match(/^(\d{1,2}):?(\d{2})$/);
@@ -68,13 +70,14 @@ export const crownMinutes = (dy, size = 220) => r3((-fin(dy, 0) * 0.9 * 220) / M
 export const crownRoll = (minutes) => r3(mod(fin(minutes, 0) * 0.7, 2.4));
 /**
  * The fling after a turn of the crown is let go: the time keeps going at `v` (minutes a second) and slows on a friction
- * with time constant `tau` ms, so it travels `v * tau / 1000` minutes in all. Short, slow flicks (under 4 min/s) add nothing.
+ * with time constant `tau` ms, so it travels `v * tau / 1000` minutes in all (two hours at most). Slow flicks (under 8 min/s)
+ * add nothing.
  */
-export function flingMinutes(v, tau = 260) {
+export function flingMinutes(v, tau = FLING_TAU) {
     const s = fin(v, 0);
-    if (Math.abs(s) < 4)
+    if (Math.abs(s) < 8)
         return 0;
-    return r3(Math.max(-360, Math.min(360, (s * fin(tau, 260)) / 1000)));
+    return r3(Math.max(-120, Math.min(120, (s * fin(tau, FLING_TAU)) / 1000)));
 }
 /** The angle (0 = 12 o'clock, clockwise) of the point (x, y) seen from (cx, cy). */
 export const angleOf = (cx, cy, x, y) => r3(mod((Math.atan2(x - cx, cy - y) * 180) / Math.PI, 360));

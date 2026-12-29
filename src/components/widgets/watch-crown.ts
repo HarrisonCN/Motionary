@@ -4,7 +4,7 @@ import { tick } from './micro-kit-16';
 import { el, svgOf, liveNote, fieldGlow, springStep, fclamp } from './field-kit-18';
 import {
   DAY, parseTime, timeValue, timeText, timePhrase, handAngles, snapMinutes, hoursCrossed, facetLight, crownMinutes,
-  crownRoll, flingMinutes, angleOf, turnBy,
+  crownRoll, flingMinutes, angleOf, turnBy, FLING_TAU,
 } from './watch-crown-kit-18';
 import css from './watch-crown-18.css?raw';
 
@@ -199,8 +199,8 @@ export function defineWatchCrown(tag = 'usa-watch-crown'): CustomElementConstruc
         last = t;
         if (fling) {
           // the time runs on with the flick and slows on friction, then snaps to the step
-          const k = Math.exp(-dt / 260);
-          const d = (flingV * (1 - k) * 260) / 1000;
+          const k = Math.exp(-dt / FLING_TAU);
+          const d = (flingV * (1 - k) * FLING_TAU) / 1000;
           flingV *= k;
           target += d;
           if (Math.abs(flingV) < 1.5) {
@@ -228,7 +228,7 @@ export function defineWatchCrown(tag = 'usa-watch-crown'): CustomElementConstruc
       const run = () => {
         if (this.reduced || typeof requestAnimationFrame === 'undefined') {
           if (fling) {
-            target = snapMinutes(target + flingV * 0.26, step);
+            target = snapMinutes(target + flingMinutes(flingV), step);
             fling = 0;
             flingV = 0;
           }
@@ -334,9 +334,10 @@ export function defineWatchCrown(tag = 'usa-watch-crown'): CustomElementConstruc
         holding = Math.max(0, holding - 1);
         const [t0, m0] = samples[0] || [0, target], [t1, m1] = samples[samples.length - 1] || [0, target];
         const v = t1 > t0 ? ((m1 - m0) / (t1 - t0)) * 1000 : 0;
-        if (flingMinutes(v) && !this.reduced) {
+        const run$ = flingMinutes(v);
+        if (run$ && !this.reduced) {
           fling = 1;
-          flingV = v;
+          flingV = (run$ * 1000) / FLING_TAU; // the capped run, as a speed
           spring = FOLLOW;
         } else {
           target = snapMinutes(target, step);
@@ -344,7 +345,7 @@ export function defineWatchCrown(tag = 'usa-watch-crown'): CustomElementConstruc
         }
         run();
         input();
-        seatSoon(fling ? 520 : 140);
+        seatSoon(fling ? 460 : 140);
       };
       this.listen(crown, 'pointerup', crownUp);
       this.listen(crown, 'pointercancel', crownUp);
