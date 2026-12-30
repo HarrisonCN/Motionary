@@ -8,7 +8,24 @@ import css from './reactions.css?raw';
  * copies float up. A ＋ button opens a small picker that springs open. Each
  * pill is a `button` with `aria-pressed` and a label ("❤️ 2 reactions").
  * `usa:react` (`{ emoji, on, count }`). Reduced motion: no pop, roll or float.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a reaction that lands. The emoji pops on a spring
+ * with a small tilt that settles; the old count rolls out as the new one rolls in, up when you add and down when
+ * you take back; a few copies drift up on gentle curves and fade; the picker unfolds from the ＋ button with its
+ * emoji coming in one after another, and each grows a little under the pointer.
  */
+/** A damped spring from 0 to 1 at `n + 1` even steps, ending exactly at 1. */
+export function rxSpring(n = 18, zeta = 0.42): number[] {
+  const w = 11;
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const out: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+  }
+  return out;
+}
+const SMILE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="10" r="6.4"/><path d="M6.6 11.6a3 3 0 0 0 4.8 0"/><path d="M15.6 2.6v4.2M13.5 4.7h4.2"/><circle class="usa-rx-eye" cx="7" cy="8.6" r=".6"/><circle class="usa-rx-eye" cx="11" cy="8.6" r=".6"/></svg>';
 export interface UsaReactionsElement extends UsaElement {
   /** emoji → count */
   readonly counts: Record<string, number>;
@@ -45,7 +62,7 @@ export function defineReactions(tag = 'usa-reactions'): CustomElementConstructor
           this.setAttribute('role', 'group');
           if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', 'Reactions');
           this._c = new Map(parseReactions(this.str('emojis', '👍,❤️,😂,🎉'), this.str('counts', '')));
-          this.insertAdjacentHTML('beforeend', '<span class="usa-rx-row" data-usa-part></span><button type="button" class="usa-rx-add" data-usa-part aria-label="Add reaction" aria-expanded="false">＋</button><span class="usa-rx-picker" data-usa-part hidden></span>');
+          this.insertAdjacentHTML('beforeend', '<span class="usa-rx-row" data-usa-part></span><button type="button" class="usa-rx-add" data-usa-part aria-label="Add reaction" aria-expanded="false">' + SMILE + '</button><span class="usa-rx-picker" data-usa-part hidden></span>');
           const picker = this.querySelector('.usa-rx-picker') as HTMLElement;
           for (const e of this.str('picker', '👍,❤️,😂,🎉,😮,😢,🔥,👀').split(',').map((s) => s.trim()).filter(Boolean)) {
             const b = document.createElement('button');
@@ -64,7 +81,14 @@ export function defineReactions(tag = 'usa-reactions'): CustomElementConstructor
           const p = this.querySelector('.usa-rx-picker') as HTMLElement;
           p.hidden = !open;
           this.querySelector('.usa-rx-add')!.setAttribute('aria-expanded', String(open));
-          if (open && !this.reduced) this.motion(p, [{ transform: 'scale(.4) translateY(8px)', opacity: 0 }, { transform: 'scale(1.05)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'ease-out' });
+          const add = this.querySelector('.usa-rx-add') as HTMLElement;
+          p.style.transformOrigin = `${(add.offsetLeft + add.offsetWidth / 2).toFixed(0)}px 100%`;
+          if (open && !this.reduced) {
+            // the picker unfolds from the ＋ button; its emoji come in one after another
+            const k = rxSpring(16, 0.6);
+            this.motion(p, k.map((v, i, a) => ({ transform: `translateY(${(8 * (1 - v)).toFixed(2)}px) scale(${(0.6 + 0.4 * v).toFixed(4)})`, opacity: Math.min(1, (i / (a.length - 1)) * 3) })), { duration: 380, easing: 'linear' });
+            Array.from(p.children).forEach((b, i) => this.motion(b as HTMLElement, k.map((v) => ({ transform: `translateY(${(6 * (1 - v)).toFixed(2)}px) scale(${(0.5 + 0.5 * v).toFixed(4)})`, opacity: Math.min(1, v * 1.4) })), { duration: 360, delay: 40 + i * 22, easing: 'linear', fill: 'backwards' }));
+          }
         }
 
         toggle(emoji: string, on?: boolean): void {
@@ -98,24 +122,49 @@ export function defineReactions(tag = 'usa-reactions'): CustomElementConstructor
             const num = b.querySelector('.usa-rx-n') as HTMLElement;
             num.textContent = String(n);
             if (changed === e && !this.reduced) {
-              this.motion(b.querySelector('.usa-rx-emo')!, [{ transform: 'scale(1)' }, { transform: 'scale(1.6) rotate(-12deg)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
-              this.motion(num, [{ transform: `translateY(${up ? 10 : -10}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' });
+              const k = rxSpring();
+              // the emoji pops with a small tilt that settles
+              this.motion(b.querySelector('.usa-rx-emo')!, k.map((v, i, a) => {
+                const t = i / (a.length - 1);
+                const sc = up ? 0.55 + 0.45 * v : 1 - 0.18 * Math.sin(Math.PI * t);
+                return { transform: `scale(${sc.toFixed(4)}) rotate(${(up ? -14 * (1 - v) : 0).toFixed(2)}deg)` };
+              }), { duration: 520, easing: 'linear' });
+              // the old count rolls out while the new one rolls in
+              const ghost = document.createElement('span');
+              ghost.className = 'usa-rx-n usa-rx-old';
+              ghost.setAttribute('aria-hidden', 'true');
+              ghost.textContent = String(up ? n - 1 : n + 1);
+              num.after(ghost);
+              const out = this.motion(ghost, [{ transform: 'none', opacity: 1 }, { transform: `translateY(${up ? -100 : 100}%)`, opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+              if (out) out.finished.then(() => ghost.remove(), () => ghost.remove());
+              else ghost.remove();
+              this.motion(num, rxSpring(14, 0.7).map((v, i, a) => ({ transform: `translateY(${((up ? 100 : -100) * (1 - v)).toFixed(1)}%)`, opacity: Math.min(1, (i / (a.length - 1)) * 2.5) })), { duration: 340, delay: 40, easing: 'linear', fill: 'backwards' });
               if (up) this.float(b, e);
             }
           }
         }
 
         private float(b: HTMLElement, e: string): void {
-          for (let i = 0; i < 3; i++) {
+          // a few copies drift up on gentle curves, each its own way, and fade
+          const paths = [[-16, -44, 0.9], [4, -54, 1], [18, -40, 0.8]];
+          paths.forEach(([dx, dy, sc], i) => {
             const s = document.createElement('span');
             s.className = 'usa-rx-float';
             s.setAttribute('aria-hidden', 'true');
             s.textContent = e;
             b.appendChild(s);
-            const a = this.motion(s, [{ transform: 'translate(-50%,0) scale(.5)', opacity: 1 }, { transform: `translate(${-50 + (i - 1) * 60}%,-42px) scale(1)`, opacity: 0 }], { duration: 700, delay: i * 70, easing: 'ease-out' });
+            const n = 20;
+            const frames: Keyframe[] = [];
+            for (let j = 0; j <= n; j++) {
+              const t = j / n;
+              const rise = 1 - Math.pow(1 - t, 2.2);
+              const x = dx * Math.sin(t * Math.PI * 0.5) + 3 * Math.sin(t * Math.PI * 2 + i);
+              frames.push({ transform: `translate(calc(-50% + ${x.toFixed(2)}px), ${(dy * rise).toFixed(2)}px) scale(${(0.5 + (sc - 0.5) * Math.min(1, t * 3)).toFixed(3)})`, opacity: t < 0.55 ? 1 : Math.max(0, 1 - (t - 0.55) / 0.45) });
+            }
+            const a = this.motion(s, frames, { duration: 820 + i * 60, delay: i * 70, easing: 'linear', fill: 'backwards' });
             if (a) a.finished.then(() => s.remove(), () => s.remove());
             else s.remove();
-          }
+          });
         }
       }
       return UsaReactions as unknown as CustomElementConstructor;

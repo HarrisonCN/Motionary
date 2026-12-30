@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_reactions = require('../chunks/reactions-B-OApmun.cjs');
+var widgets_reactions = require('../chunks/reactions-CanwPYR_.cjs');
 
 
 

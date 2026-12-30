@@ -1,10 +1,15 @@
 usa-add-to-cart{display:inline-block}
-.usa-atc-btn{position:relative;display:inline-grid;place-items:center;min-width:var(--usa-atc-w,150px);padding:11px 18px;border:0;border-radius:999px;background:var(--usa-atc-bg,#7c5cff);color:#fff;font:700 14px/1 system-ui,sans-serif;cursor:pointer;overflow:hidden;transition:background .3s}
-.usa-atc-btn>span{grid-area:1/1;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.usa-atc-btn{position:relative;display:inline-grid;place-items:center;min-width:var(--usa-atc-w,150px);padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(rgb(255 255 255/.14),rgb(255 255 255/0) 55%),var(--usa-atc-bg,#2456E8);color:#fff;font:650 14px/1 system-ui,sans-serif;letter-spacing:.005em;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 1px 2px rgb(18 19 22/.16),0 8px 18px -10px color-mix(in srgb,var(--usa-atc-bg,#2456E8) 80%,transparent);transition:box-shadow .3s,transform .16s cubic-bezier(.3,1.5,.5,1)}
+.usa-atc-btn:active{transform:scale(.96)}
+.usa-atc-fill{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(255 255 255/.14),rgb(255 255 255/0) 55%),var(--usa-atc-ok,#2FA36B);opacity:0;pointer-events:none}
+usa-add-to-cart[data-added] .usa-atc-fill{opacity:1}
+usa-add-to-cart[data-added] .usa-atc-btn{box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 1px 2px rgb(18 19 22/.16),0 8px 18px -10px color-mix(in srgb,var(--usa-atc-ok,#2FA36B) 80%,transparent)}
+.usa-atc-btn>span{grid-area:1/1;display:inline-flex;align-items:center;gap:6px}
 .usa-atc-done{transform:translateY(120%);opacity:0}
-usa-add-to-cart[data-added] .usa-atc-btn{background:var(--usa-atc-ok,#16a34a)}
 usa-add-to-cart[data-added] .usa-atc-label{transform:translateY(-120%);opacity:0}
 usa-add-to-cart[data-added] .usa-atc-done{transform:none;opacity:1}
-.usa-atc-btn:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+.usa-atc-check{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14}
+usa-add-to-cart[data-added] .usa-atc-check{stroke-dashoffset:0;transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .14s}
+.usa-atc-btn:focus-visible{outline:2px solid var(--usa-atc-bg,#2456E8);outline-offset:3px}
 .usa-atc-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.usa-atc-btn>span{transition:none}}
+@media (prefers-reduced-motion:reduce){.usa-atc-btn{transition:none}usa-add-to-cart[data-added] .usa-atc-check{transition:none}}
