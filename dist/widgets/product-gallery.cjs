@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_productGallery = require('../chunks/product-gallery-DsFtqPvF.cjs');
+var widgets_productGallery = require('../chunks/product-gallery-C5swF_E4.cjs');
 
 
 
