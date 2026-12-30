@@ -8994,6 +8994,12 @@ declare function definePullCord(tag?: string): CustomElementConstructor | undefi
  * outside the range. `value` (ISO), `first-day` (0 = Sunday, 1 = Monday,
  * default 1), `locale`. Event `usa:change` (`{ value, date }`). Reduced
  * motion: no slide or pop.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a selection you can follow. The chosen day is one disc
+ * that travels to the day you pick on a spring, stretching a little along the way, instead of a fresh circle popping
+ * up; changing month, the old month slides away while the new one comes in from the side of travel (both on screen
+ * for a moment, so the eye keeps its place) and the month name rolls. Cobalt by default, lit disc, quieter weekday
+ * row. Tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaDatePickerElement extends UsaElement {
     value: string;
@@ -9031,6 +9037,11 @@ declare function defineColorPicker(tag?: string): CustomElementConstructor | und
  * `setProgress(index, 0–1)`, or `simulate` fakes it for demos; a finished
  * file draws a check. Attributes `accept`, `multiple`, `label`. Event
  * `usa:files` (`{ files }`). Reduced motion: no ants, lift or fly-in.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a tray that leans in to take the file. While a file is
+ * over it the tray lifts, its edge firms up and the arrow bobs toward it; a dropped file is set down in the list on
+ * a spring, one after another; when it finishes the bar gives way to a drawn check in a soft green ring. Drawn tray
+ * icon, cobalt by default. Tags, attributes, events and CSS variables are unchanged.
  */
 interface UsaFileDropElement extends UsaElement {
     readonly files: File[];
@@ -9363,6 +9374,12 @@ interface BellNotice {
  * `aria-expanded` and a label including the unread count; the list is a
  * labelled region. `usa:notify`, `usa:read`. Reduced motion: no swing, bump
  * or slide.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a real bell. The body swings from its crown as a damped
+ * pendulum and the clapper, a separate part, swings the other way a beat late and strikes, so the ring has weight
+ * and overlap; the badge pops on a spring; the list opens out of the bell with the newest notice settling in at the
+ * top. Cobalt unread marks, a calmer panel with a hairline edge. Tags, attributes, events and CSS variables are
+ * unchanged.
  */
 interface UsaNotificationBellElement extends UsaElement {
     readonly unread: number;
