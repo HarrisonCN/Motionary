@@ -8766,16 +8766,6 @@ interface UsaCubeGalleryElement extends UsaElement {
 }
 declare function defineCubeGallery(tag?: string): CustomElementConstructor | undefined;
 
-/**
- * `<usa-dock>` (6.6) — a macOS-style dock: items magnify with a smooth
- * cosine falloff as the pointer moves along it, neighbours make room, and a
- * click bounces the item (`bounce`). Children are the items (`<a>` /
- * `<button>`, each with an accessible name); `data-label` shows a tooltip
- * label above the hovered item. Attributes: `magnify` (max scale, 1.9),
- * `range` (px of influence, 140), `orientation="horizontal | vertical"`.
- * Keyboard focus magnifies the focused item. Reduced motion: no
- * magnification or bounce (labels still show).
- */
 interface UsaDockElement extends UsaElement {
     readonly items: HTMLElement[];
 }
@@ -9229,15 +9219,6 @@ interface UsaKpiElement extends UsaElement {
 }
 declare function defineKpi(tag?: string): CustomElementConstructor | undefined;
 
-/**
- * `<usa-add-to-cart>` (7.3) — a buy button: on click a ghost of the product
- * (`from` selector, default the closest `[data-product]` image) flies into
- * the cart (`cart` selector, default `[data-cart]`, or a `<usa-cart-drawer>`
- * whose `add()` is called with `item` JSON), then the button morphs into a
- * ✓ "Added" state for `hold` ms. `usa:add` (`{ item }`). A real `<button>`
- * inside; `aria-live` announces "Added to cart". Reduced motion: no flight
- * or morph — the cart just bumps.
- */
 interface UsaAddToCartElement extends UsaElement {
     add(): void;
 }
@@ -9340,14 +9321,6 @@ interface UsaMessageListElement extends UsaElement {
 }
 declare function defineMessageList(tag?: string): CustomElementConstructor | undefined;
 
-/**
- * `<usa-reactions>` (7.4) — an emoji reaction bar (Slack / iMessage style).
- * `emojis` ("👍,❤️,😂,🎉") with optional `counts` ("3,1,0,0"). Clicking a pill
- * toggles your reaction: the count rolls up / down, the emoji pops and a few
- * copies float up. A ＋ button opens a small picker that springs open. Each
- * pill is a `button` with `aria-pressed` and a label ("❤️ 2 reactions").
- * `usa:react` (`{ emoji, on, count }`). Reduced motion: no pop, roll or float.
- */
 interface UsaReactionsElement extends UsaElement {
     /** emoji → count */
     readonly counts: Record<string, number>;
