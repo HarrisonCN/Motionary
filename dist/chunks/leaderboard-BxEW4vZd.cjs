@@ -1,12 +1,24 @@
-import { f as defineElement, r as raf } from './base-CyfWSCZg.js';
+'use strict';
 
-var css = "usa-leaderboard{display:block;width:var(--usa-lb-w,320px);max-width:100%;font:500 14px/1.2 system-ui,sans-serif}.usa-lb-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}.usa-lb-row{display:grid;grid-template-columns:28px 30px 1fr auto auto;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--usa-lb-bg,rgba(15,23,42,.04));position:relative}.usa-lb-row[data-me]{box-shadow:inset 0 0 0 2px var(--usa-lb-accent,#7c5cff)}.usa-lb-rank{text-align:center;font-weight:800;font-size:15px}.usa-lb-av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#22d3ee) center/cover;color:#fff;font-weight:700;font-size:13px}.usa-lb-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.usa-lb-delta{font:700 11px/1 system-ui,sans-serif;font-style:normal}.usa-lb-row[data-move=up] .usa-lb-delta{color:#16a34a}.usa-lb-row[data-move=down] .usa-lb-delta{color:#dc2626}.usa-lb-score{font-variant-numeric:tabular-nums;font-weight:800}.usa-lb-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}";
+var base = require('./base-Gf7P220y.cjs');
+
+var css = "usa-leaderboard{display:block;width:var(--usa-lb-w,320px);max-width:100%;font:500 14px/1.2 system-ui,sans-serif}.usa-lb-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}.usa-lb-row{display:grid;grid-template-columns:28px 32px 1fr auto auto;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:12px;background:var(--usa-lb-bg,color-mix(in srgb,currentColor 4%,transparent));position:relative}.usa-lb-row[data-me]{background:var(--usa-lb-bg,color-mix(in srgb,var(--usa-lb-accent,#2456E8) 7%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--usa-lb-accent,#2456E8) 50%,transparent)}.usa-lb-rank{text-align:center;font-weight:700;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}.usa-lb-row:nth-child(n+4) .usa-lb-rank{font-size:14px;color:color-mix(in srgb,currentColor 55%,transparent)}.usa-lb-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(160deg,#6E95F8,#2456E8) center/cover;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),0 1px 2px rgb(18 19 22/.14);color:#fff;font-weight:650;font-size:13px}.usa-lb-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}.usa-lb-delta{display:inline-block;padding:3px 6px;border-radius:99px;font:700 10.5px/1 system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}.usa-lb-delta:empty{display:none}.usa-lb-row[data-move=up] .usa-lb-delta{color:#1E8A55;background:rgb(47 163 107/.13)}.usa-lb-row[data-move=down] .usa-lb-delta{color:#C93B40;background:rgb(229 72 77/.12)}.usa-lb-score{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.01em}.usa-lb-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}";
 
 /** Sort rows by score desc, then name (7.5). */
 const rankRows = (rows) => [...rows].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 const MEDAL = ['🥇', '🥈', '🥉'];
+/** A damped spring from 0 to 1 at `n + 1` even steps, ending exactly at 1. */
+function lbSpring(n = 22, zeta = 0.7, w = 8) {
+    const wd = w * Math.sqrt(1 - zeta * zeta);
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+    }
+    return out;
+}
 function defineLeaderboard(tag = 'usa-leaderboard') {
-    return defineElement(tag, (Base) => {
+    return base.defineElement(tag, (Base) => {
         class UsaLeaderboard extends Base {
             constructor() {
                 super(...arguments);
@@ -53,6 +65,7 @@ function defineLeaderboard(tag = 'usa-leaderboard') {
                 });
                 const me = this.str('me', '');
                 const moves = [];
+                const later = [];
                 ranked.forEach((r, i) => {
                     const prev = old.get(r.name);
                     old.delete(r.name);
@@ -85,16 +98,33 @@ function defineLeaderboard(tag = 'usa-leaderboard') {
                         delete li.dataset.move;
                         delta.textContent = '';
                     }
-                    if (!this.reduced && prev) {
-                        const dy = prev.top - li.getBoundingClientRect().top;
-                        if (dy)
-                            this.motion(li, [{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1)' });
-                        if (li.dataset.move)
-                            this.motion(li, [{ backgroundColor: li.dataset.move === 'up' ? 'rgba(34,197,94,.25)' : 'rgba(239,68,68,.2)' }, { backgroundColor: 'transparent' }], { duration: 1200, composite: 'add' });
-                    }
+                    if (prev)
+                        later.push([li, prev.top, delta]);
                     this.roll(sc, prev ? prev.score : r.score, r.score);
                 });
                 old.forEach(({ li }) => li.remove());
+                // measure only once every row is in its new place (measuring while rows are still being moved gave wrong distances)
+                for (const [li, top0, delta] of later) {
+                    if (!this.reduced) {
+                        const dy = top0 - li.getBoundingClientRect().top;
+                        const climb = li.dataset.move === 'up';
+                        // the climber lifts off and moves on a firm spring; the rows it passes slide aside more softly
+                        if (dy) {
+                            const k = climb ? lbSpring(24, 0.62, 9) : lbSpring(20, 0.85, 7);
+                            this.motion(li, k.map((v, j, a) => {
+                                const t = j / (a.length - 1);
+                                const lift = climb ? Math.sin(Math.PI * Math.min(1, t * 1.25)) : 0;
+                                return { transform: `translateY(${(dy * (1 - v)).toFixed(2)}px) scale(${(1 + 0.025 * lift).toFixed(4)})`, boxShadow: `0 ${(10 * lift).toFixed(1)}px ${(24 * lift).toFixed(1)}px -10px rgb(18 19 22/${(0.32 * lift).toFixed(3)})`, zIndex: climb ? 2 : 0 };
+                            }), { duration: climb ? 640 : 560, easing: 'linear' });
+                        }
+                        if (li.dataset.move) {
+                            // only the climber gets a tint: rows it passed just show their chip, so one change reads as one change
+                            if (climb)
+                                this.motion(li, [{ backgroundColor: 'rgb(36 86 232/.14)' }, { backgroundColor: 'rgb(36 86 232/0)' }], { duration: 1400, delay: 200, easing: 'ease-out', composite: 'add' });
+                            this.motion(delta, lbSpring(16, 0.5, 11).map((v) => ({ transform: `scale(${(0.4 + 0.6 * v).toFixed(4)})`, opacity: Math.min(1, v * 1.6) })), { duration: 420, delay: 260, easing: 'linear', fill: 'backwards' });
+                        }
+                    }
+                }
                 if (moves.length)
                     this.querySelector('.usa-lb-live').textContent = moves.join('; ');
             }
@@ -103,17 +133,18 @@ function defineLeaderboard(tag = 'usa-leaderboard') {
                     return void (el.textContent = to.toLocaleString());
                 const t0 = performance.now();
                 const f = (now) => {
-                    const k = Math.min(1, (now - t0) / 600);
-                    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))).toLocaleString();
+                    const k = Math.min(1, (now - t0) / 800);
+                    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4))).toLocaleString();
                     if (k < 1)
-                        raf(f);
+                        base.raf(f);
                 };
-                raf(f);
+                base.raf(f);
             }
         }
         return UsaLeaderboard;
     }, { id: 'leaderboard', text: css });
 }
 
-export { defineLeaderboard as d, rankRows as r };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/leaderboard-Dzok5E5J.js.map
+exports.defineLeaderboard = defineLeaderboard;
+exports.rankRows = rankRows;
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/leaderboard-BxEW4vZd.cjs.map

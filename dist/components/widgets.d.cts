@@ -9394,6 +9394,11 @@ interface LeaderRow {
  * Top three get 🥇🥈🥉. `limit`, `me` (name to highlight). An ordered list
  * whose items read "1. Ada, 980 points"; rank changes are announced politely.
  * `usa:rank` (`{ name, from, to }`). Reduced motion: rows jump, no flash or roll.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a race you can follow. A row that climbs lifts off
+ * the list with a shadow and moves on a spring while the rows it passes slide aside more softly; its rank change
+ * pops in as a small chip; the score counts up on an easing that slows into the final number; a soft tint of
+ * cobalt fades behind the row that climbed.
  */
 interface UsaLeaderboardElement extends UsaElement {
     rows: LeaderRow[];
@@ -9403,15 +9408,6 @@ interface UsaLeaderboardElement extends UsaElement {
 declare const rankRows: (rows: LeaderRow[]) => LeaderRow[];
 declare function defineLeaderboard(tag?: string): CustomElementConstructor | undefined;
 
-/**
- * `<usa-xp-bar>` (7.5) — an experience bar: `level`, `xp`, `per` (XP per
- * level, default 100). `add(n)` fills the bar smoothly; when it overflows the
- * bar fills to the end, the level badge pops (“Level up!”) and the bar restarts
- * with the remainder — several levels in a row if needed. A `progressbar`
- * labelled "Level 3, 40 of 100 XP"; level-ups are announced politely.
- * `usa:xp` (`{ level, xp, gained }`), `usa:levelup` (`{ level }`).
- * Reduced motion: the bar and level change at once, no pop.
- */
 interface UsaXpBarElement extends UsaElement {
     level: number;
     xp: number;
