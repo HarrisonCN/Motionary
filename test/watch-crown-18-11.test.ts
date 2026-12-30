@@ -110,7 +110,7 @@ describe('18.11 watch crown element', () => {
   });
 
   it('registers under 18.11 with mo-* and usa-* names', () => {
-    expect(Object.keys(WIDGETS['18.11'])).toEqual(['usa-watch-crown']);
+    expect(Object.keys(WIDGETS['18.11'])).toContain('usa-watch-crown');
     expect(customElements.get('mo-watch-crown')).toBeTruthy();
     expect(customElements.get('usa-watch-crown')).toBeTruthy();
   });

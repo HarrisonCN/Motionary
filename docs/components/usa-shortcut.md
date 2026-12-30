@@ -6,7 +6,7 @@
 
 7.9: keyboard-shortcut hints as keycaps (⌘ on Apple, Ctrl elsewhere); press the combination anywhere and the caps press down one after another and usa:trigger fires.
 
-- **Category:** ui · **since** 7.9
+- **Category:** ui · **since** 7.9 · **changed in** 18.11
 - **Import:** `import { defineShortcut } from 'motionary/components/widgets'` then `defineShortcut();`
 - **CDN:** `<script src="https://unpkg.com/motionary@18/dist/widgets.umd.js"></script>`
 - **Attributes:** `keys`, `label`, `listen`, `for`

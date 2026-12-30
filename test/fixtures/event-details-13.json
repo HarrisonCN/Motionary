@@ -3944,6 +3944,36 @@
       "usa:change": [
         "{lock, value, word}"
       ]
+    },
+    "usa-drafting-compass": {
+      "usa:change": [
+        "{diameter, radius}"
+      ],
+      "usa:circle": [
+        "{radius}"
+      ],
+      "usa:input": [
+        "{diameter, radius}"
+      ]
+    },
+    "usa-slide-rule": {
+      "usa:change": [
+        "{a, b, product}"
+      ],
+      "usa:input": [
+        "{a, b, product}"
+      ]
+    },
+    "usa-vernier-caliper": {
+      "usa:change": [
+        "{value}"
+      ],
+      "usa:input": [
+        "{value}"
+      ],
+      "usa:lock": [
+        "{locked}"
+      ]
     }
   }
 }

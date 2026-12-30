@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>制图桌 Drafting table · Motionary</title>
+  <meta name="description" content="Motionary 18.11 制图桌：游标卡尺量长度、圆规设半径、计算尺算乘法。三件按上线标准做的组件，每一件都是真实的工具和它的招牌动作。">
+  <style>
+    * {box-sizing:border-box}
+    :root {font-family:Inter,'SF Pro Text',system-ui,sans-serif; color:#121316; background:#F8F9FB; --cobalt:#2456E8; --line:#e4e6ec; --mute:#5f636d}
+    body {margin:0}
+    main,nav.top,footer {width:min(1040px,calc(100% - 40px)); margin-inline:auto}
+    nav.top {display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:.9rem}
+    a {color:var(--cobalt); text-underline-offset:.25em}
+    h1,h2,p {margin:0}
+    .intro {padding:clamp(40px,7vw,80px) 0 8px}
+    h1 {font-size:clamp(34px,6vw,64px); font-weight:600; letter-spacing:-.035em; line-height:1.05}
+    h2 {font-size:1rem; font-weight:600; margin:48px 0 14px; letter-spacing:-.01em}
+    p {max-width:44em; line-height:1.65; color:var(--mute)}
+    .intro p {margin-top:16px}
+    .hero {display:grid; place-items:center; min-height:min(70vh,600px); margin-top:28px; border-radius:28px; background:#fff; border:1px solid var(--line)}
+    .hero > div {display:grid; gap:14px; justify-items:center; padding:24px 12px; max-width:100%}
+    .pieces {display:grid; gap:18px; margin-top:28px}
+    .piece {display:grid; gap:18px; padding:clamp(20px,4vw,40px) clamp(12px,3vw,32px); border-radius:28px; background:#fff; border:1px solid var(--line); justify-items:center}
+    .piece h2 {margin:0; justify-self:start}
+    .piece > p {justify-self:start}
+    output.log {display:block; min-height:1.4em; font:12px ui-monospace,'SF Mono',Menlo,monospace; font-variant-numeric:tabular-nums; color:var(--mute); text-align:center}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px}
+    article {display:grid; align-content:space-between; gap:16px; padding:22px; border-radius:22px; background:#fff; border:1px solid var(--line); min-width:0}
+    article.dark {background:#050608; border-color:#050608; color:#e8ebf2}
+    article.dark > p {color:#9aa0ab}
+    article .stage {display:flex; justify-content:center; padding:12px 0}
+    article > p {font-size:.85rem}
+    .row {display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+    .row button {padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:.85rem; cursor:pointer}
+    .row button:hover {border-color:var(--cobalt); color:var(--cobalt)}
+    button:focus-visible,a:focus-visible {outline:2px solid var(--cobalt); outline-offset:4px}
+    .how {display:grid; gap:10px; margin-top:12px; padding:18px 20px; border-radius:18px; background:#fff; border:1px solid var(--line); font-size:.88rem; color:var(--mute); line-height:1.65}
+    .how b {color:#121316; font-weight:600}
+    pre {margin:0; padding:16px; border-radius:16px; background:#050608; color:#e8ebf2; font:12.5px/1.6 ui-monospace,'SF Mono',Menlo,monospace; overflow-x:auto}
+    footer {margin-top:56px; margin-bottom:40px; font-size:.8rem; color:#8a8e98}
+    @media(max-width:430px) {main,nav.top,footer {width:calc(100% - 28px)}}
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="页面导航"><a href="./">Motionary</a><span><a href="watch-crown.html">表冠调时（18.11）</a> · <a href="components.html">组件目录 ↗</a></span></nav>
+  <main id="top">
+    <header class="intro">
+      <h1>制图桌</h1>
+      <p>三件制图桌上的老工具，各自只做一件事：游标卡尺量长度，圆规设半径，计算尺算乘法。每一件的手感都来自那件实物本身的招牌动作，光从左上方来，强调色只用在最要紧的那一处。</p>
+    </header>
+
+    <div class="pieces">
+      <section class="piece" id="caliper" aria-labelledby="h-caliper">
+        <h2 id="h-caliper">游标卡尺</h2>
+        <p>拖动活动量爪，或者上下滚动拇指轮微调，每格 0.05 毫米。整毫米看主尺，零点几看游标：和主尺对齐的那根游标刻线会亮起来，量爪移动时这点光沿着游标跑。点一下滑块上的螺丝能锁住量爪。</p>
+        <mo-vernier-caliper id="vc" value="23.45" label="宽度" haptics></mo-vernier-caliper>
+        <output class="log" data-log="vc">拖动量爪，或滚动拇指轮</output>
+      </section>
+
+      <section class="piece" id="compass" aria-labelledby="h-compass">
+        <h2 id="h-compass">圆规</h2>
+        <p>按住铅芯往外拉或往里推，两腿张开或合拢；绕着针尖转一圈，纸上画出圆，半径就定了。两腿越合拢，铰链立得越高，影子落得越远。上一个圆会留成淡淡的辅助线。</p>
+        <mo-drafting-compass id="dc" value="24" label="半径" haptics></mo-drafting-compass>
+        <output class="log" data-log="dc">拉开圆规，再转一圈</output>
+      </section>
+
+      <section class="piece" id="rule" aria-labelledby="h-rule">
+        <h2 id="h-rule">计算尺</h2>
+        <p>拖动中间的滑尺，让 C 尺的指标对准 D 尺上的第一个数；再拖动游标，让细线对准 C 尺上的第二个数，细线下 D 尺的读数就是积。乘积超出尺端时，像真的计算尺一样改用右端的指标。</p>
+        <mo-slide-rule id="sr" a="2" b="3" label="乘法" haptics></mo-slide-rule>
+        <output class="log" data-log="sr">2 × 3 = 6</output>
+        <div class="row"><button type="button" data-ab="2.5,3">2.5 × 3</button><button type="button" data-ab="4,5">4 × 5</button><button type="button" data-ab="1.5,6.2">1.5 × 6.2</button></div>
+      </section>
+    </div>
+
+    <div class="how">
+      <span><b>一个想法：</b>量长度、设大小、算乘法，这三件事都有一个人人见过的实物。手感全部来自它们：量爪推开又合上，圆规张开再转一圈，滑尺对上指标、游标对上刻度。</span>
+      <span><b>光：</b>一盏灯在左上方。卡尺的钢件和滚花、圆规每条腿的两个棱面、计算尺的尺身和游标玻璃都按这一盏灯打光，影子分接触阴影和环境阴影两层；圆规转动时棱面的亮暗会自己换边。静止时每件只有一处反光随整页呼吸（±3%），什么都不动。</span>
+      <span><b>动：</b>手拖着的部件始终跟着手指，用较紧的弹簧，有分量不晃；松手后按摩擦再滑一点，最后落在 spring.alive 上（约 3% 回弹），停在能读出的最近刻度。卡尺合拢、游标碰到尺端都会轻轻碰一下。打开“减少动态效果”时一切直接到位。</span>
+    </div>
+
+    <h2>更多用法</h2>
+    <section class="grid" aria-label="更多用法">
+      <article>
+        <div class="stage"><mo-drafting-compass value="12" step="0.5" label="圆角" style="--size:220px"></mo-drafting-compass></div>
+        <p>每次 0.5 毫米：<code>step="0.5"</code>。<code>--size</code> 改纸面大小，所有零件一起缩放。</p>
+      </article>
+      <article class="dark">
+        <div class="stage"><mo-vernier-caliper value="8.6" label="线径" style="--size:280px"></mo-vernier-caliper></div>
+        <p>黑色舞台上照样是一把钢尺：卡尺的材质、刻线和光不变，读数跟着页面的文字颜色走。</p>
+      </article>
+    </section>
+
+    <h2>代码</h2>
+    <pre><code>&lt;mo-vernier-caliper value="23.45" label="Width"&gt;&lt;/mo-vernier-caliper&gt;
+&lt;mo-drafting-compass value="24" label="Radius"&gt;&lt;/mo-drafting-compass&gt;
+&lt;mo-slide-rule a="2" b="3"&gt;&lt;/mo-slide-rule&gt;
+&lt;script type="module"&gt;
+  import { defineVernierCaliper } from 'motionary/widgets/vernier-caliper';
+  import { defineDraftingCompass } from 'motionary/widgets/drafting-compass';
+  import { defineSlideRule } from 'motionary/widgets/slide-rule';
+  defineVernierCaliper(); defineDraftingCompass(); defineSlideRule();
+  document.querySelector('mo-slide-rule')
+    .addEventListener('usa:change', (e) =&gt; console.log(e.detail)); // { a: 2, b: 3, product: 6 }
+&lt;/script&gt;</code></pre>
+  </main>
+  <footer>Motionary · 原创实现，不包含第三方代码、字体或素材。说明见 <a href="https://github.com/HarrisonCN/Motionary/blob/main/docs/drafting-table.md">docs/drafting-table.md</a>。</footer>
+  <script type="module" src="./code-drawer.js" data-auto></script>
+  <script type="module">
+    import { defineMoAliases } from '../dist/components/mo.js';
+    import { defineVernierCaliper } from '../dist/widgets/vernier-caliper.js';
+    import { defineDraftingCompass } from '../dist/widgets/drafting-compass.js';
+    import { defineSlideRule } from '../dist/widgets/slide-rule.js';
+    defineMoAliases();
+    defineVernierCaliper();
+    defineDraftingCompass();
+    defineSlideRule();
+
+    const log = (id) => document.querySelector(`[data-log="${id}"]`);
+    const vc = document.getElementById('vc');
+    vc.addEventListener('usa:input', (e) => { log('vc').textContent = `正在量：${e.detail.value.toFixed(2)} 毫米`; });
+    vc.addEventListener('usa:change', (e) => { log('vc').textContent = `量好了：${e.detail.value.toFixed(2)} 毫米`; });
+    vc.addEventListener('usa:lock', (e) => { log('vc').textContent = e.detail.locked ? '量爪锁住了' : '量爪松开了'; });
+    const dc = document.getElementById('dc');
+    dc.addEventListener('usa:input', (e) => { log('dc').textContent = `半径 ${e.detail.radius} 毫米`; });
+    dc.addEventListener('usa:change', (e) => { log('dc').textContent = `半径 ${e.detail.radius} 毫米，直径 ${e.detail.diameter} 毫米`; });
+    dc.addEventListener('usa:circle', (e) => { log('dc').textContent = `画好一个圆：半径 ${e.detail.radius} 毫米`; });
+    const sr = document.getElementById('sr');
+    const say = (d) => d.b === null ? `${d.a} × —（游标不在滑尺上）` : `${d.a} × ${d.b} = ${d.product}`;
+    sr.addEventListener('usa:input', (e) => { log('sr').textContent = say(e.detail); });
+    sr.addEventListener('usa:change', (e) => { log('sr').textContent = say(e.detail); });
+    document.querySelectorAll('[data-ab]').forEach((b) => b.addEventListener('click', () => {
+      const [a, c] = b.dataset.ab.split(',');
+      sr.setAttribute('a', a);
+      sr.setAttribute('b', c);
+      log('sr').textContent = `${a} × ${c}`;
+    }));
+  </script>
+</body>
+</html>

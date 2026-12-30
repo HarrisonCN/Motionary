@@ -247,4 +247,4 @@ exports.swingPath = swingPath;
 exports.tickLift = tickLift;
 exports.wavePeaks = wavePeaks;
 exports.zoomText = zoomText;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/moments-kit-23-wN5G3c8z.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/moments-kit-23-wN5G3c8z.cjs.map

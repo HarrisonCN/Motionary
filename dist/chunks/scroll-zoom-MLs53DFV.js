@@ -91,4 +91,4 @@ function defineScrollZoom(tag = 'usa-scroll-zoom') {
 }
 
 export { defineScrollZoom as d, zoomAt as z };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/scroll-zoom-MLs53DFV.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/scroll-zoom-MLs53DFV.js.map

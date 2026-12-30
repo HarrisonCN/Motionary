@@ -1,4 +1,4 @@
-# Motionary components (631)
+# Motionary components (634)
 
 One page per `<usa-*>` element, generated from the source. Machine-readable: `motionary/tooling/manifest.json` · Pages `/components.json` · `/llms.txt` · `/llms-full.txt`. How to use these with an AI assistant: [AGENTS.md](../../AGENTS.md) and [the prompt guide](../ai-prompt-guide.md).
 
@@ -85,6 +85,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-dotlottie>`](usa-dotlottie.md) — Interactive dotLottie (themes + state machine) · Requires: motionary/runtime/vector + motionary/runtime/lottie-state
 - [`<mo-download-glow>`](usa-download-glow.md) — Download Glow
 - [`<mo-download-menu>`](usa-download-menu.md) — Download menu
+- [`<mo-drafting-compass>`](usa-drafting-compass.md) — Drafting compass
 - [`<mo-drawer>`](usa-drawer.md) — Drawer
 - [`<mo-drop-control>`](usa-drop-control.md) — One Drop
 - [`<mo-drum-pad>`](usa-drum-pad.md) — Drum pad
@@ -331,6 +332,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-size-chart>`](usa-size-chart.md) — Size chart
 - [`<mo-sketch-chart>`](usa-sketch-chart.md) — Sketch chart
 - [`<mo-slide-confirm>`](usa-slide-confirm.md) — Slide to confirm
+- [`<mo-slide-rule>`](usa-slide-rule.md) — Slide rule
 - [`<mo-slider>`](usa-slider.md) — Slider
 - [`<mo-sliding-puzzle>`](usa-sliding-puzzle.md) — Sliding puzzle
 - [`<mo-snap-carousel>`](usa-snap-carousel.md) — Snap carousel (drag · inertia · snap) · Requires: motionary/runtime/drag-snap
@@ -418,6 +420,7 @@ One page per `<usa-*>` element, generated from the source. Machine-readable: `mo
 - [`<mo-upload-progress>`](usa-upload-progress.md) — Upload progress
 - [`<mo-validation-summary>`](usa-validation-summary.md) — Validation summary
 - [`<mo-vending-machine>`](usa-vending-machine.md) — Vending machine
+- [`<mo-vernier-caliper>`](usa-vernier-caliper.md) — Vernier caliper
 - [`<mo-video-card>`](usa-video-card.md) — Video card
 - [`<mo-vital-wave>`](usa-vital-wave.md) — Vital dot wave
 - [`<mo-voice-button>`](usa-voice-button.md) — Voice button

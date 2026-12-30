@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var sewKit18 = require('../chunks/sew-kit-18-RQ5Pjujo.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-CsmTJCeO.cjs');
 
 const MAX = 9;
 function defineThreadTension(tag = 'usa-thread-tension') {
@@ -123,4 +123,4 @@ function defineThreadTension(tag = 'usa-thread-tension') {
 }
 
 exports.defineThreadTension = defineThreadTension;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/thread-tension.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/thread-tension.cjs.map

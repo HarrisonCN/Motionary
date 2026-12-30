@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
 var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-CsmTJCeO.cjs');
 
 function defineEnlargerTimer(tag = 'usa-enlarger-timer') {
     const ctor = base.defineElement(tag, (Base) => class EnlargerTimer extends Base {
@@ -171,4 +171,4 @@ function defineEnlargerTimer(tag = 'usa-enlarger-timer') {
 }
 
 exports.defineEnlargerTimer = defineEnlargerTimer;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/enlarger-timer.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/enlarger-timer.cjs.map

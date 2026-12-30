@@ -128,4 +128,4 @@ function defineSplitPane(tag = 'usa-split-pane') {
 
 exports.clampSplit = clampSplit;
 exports.defineSplitPane = defineSplitPane;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/split-pane-Zc5uED9p.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/split-pane-Zc5uED9p.cjs.map

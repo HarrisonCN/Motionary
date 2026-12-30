@@ -937,6 +937,13 @@ interface LegacyAttributes {
         size?: string | boolean | number;
     };
     'usa-download-menu': {};
+    'usa-drafting-compass': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        step?: string | boolean | number;
+        value?: string | boolean | number;
+    };
     'usa-draggable': {
         axis?: string | boolean | number;
         bounds?: string | boolean | number;
@@ -3656,6 +3663,13 @@ interface LegacyAttributes {
         label?: string | boolean | number;
         threshold?: string | boolean | number;
     };
+    'usa-slide-rule': {
+        a?: string | boolean | number;
+        b?: string | boolean | number;
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+    };
     'usa-slider': {
         disabled?: string | boolean | number;
         label?: string | boolean | number;
@@ -4626,6 +4640,13 @@ interface LegacyAttributes {
         haptics?: string | boolean | number;
         items?: string | boolean | number;
         label?: string | boolean | number;
+    };
+    'usa-vernier-caliper': {
+        disabled?: string | boolean | number;
+        haptics?: string | boolean | number;
+        label?: string | boolean | number;
+        locked?: string | boolean | number;
+        value?: string | boolean | number;
     };
     'usa-video-card': {
         duration?: string | boolean | number;

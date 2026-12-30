@@ -299,6 +299,9 @@ var widgets_embroideryHoop = require('../widgets/embroidery-hoop.cjs');
 var widgets_knittingCounter = require('../widgets/knitting-counter.cjs');
 var widgets_buttonGauge = require('../widgets/button-gauge.cjs');
 var widgets_watchCrown = require('../widgets/watch-crown.cjs');
+var widgets_vernierCaliper = require('../widgets/vernier-caliper.cjs');
+var widgets_draftingCompass = require('../widgets/drafting-compass.cjs');
+var widgets_slideRule = require('../widgets/slide-rule.cjs');
 var widgets_grainline = require('../widgets/grainline.cjs');
 var widgets_buttonSewing = require('../widgets/button-sewing.cjs');
 var widgets_compass = require('../widgets/compass.cjs');
@@ -337,14 +340,14 @@ var widgets_glassButton = require('../widgets/glass-button.cjs');
 var widgets_glassActionButton = require('../widgets/glass-action-button.cjs');
 var widgets_glassSweep = require('../widgets/glass-sweep.cjs');
 var widgets_glassTabs = require('../widgets/glass-tabs.cjs');
-var widgets_glassBadge = require('../chunks/glass-badge-XHDpLte5.cjs');
+var widgets_glassBadge = require('../chunks/glass-badge-CN340X3Z.cjs');
 var widgets_glassSlideConfirm = require('../widgets/glass-slide-confirm.cjs');
 var widgets_glassCard = require('../widgets/glass-card.cjs');
-var widgets_glassSlider = require('../chunks/glass-slider-D6M2ENEe.cjs');
-var widgets_glassSwitch = require('../chunks/glass-switch-VBtUVklB.cjs');
-var widgets_glassCheckbox = require('../chunks/glass-checkbox-C5-VRU-9.cjs');
+var widgets_glassSlider = require('../chunks/glass-slider-9N1QftCZ.cjs');
+var widgets_glassSwitch = require('../chunks/glass-switch-DrCaQSVr.cjs');
+var widgets_glassCheckbox = require('../chunks/glass-checkbox-pHpUWbGx.cjs');
 var widgets_glassSelect = require('../chunks/glass-select-DIitWIVj.cjs');
-var widgets_glassButtonGroup = require('../chunks/glass-button-group-BGlZ4Oh5.cjs');
+var widgets_glassButtonGroup = require('../chunks/glass-button-group-CWzehwzV.cjs');
 var widgets_glassDropdown = require('../widgets/glass-dropdown.cjs');
 var widgets_glassPopover = require('../chunks/glass-popover-Xi69YJwy.cjs');
 var widgets_glassMenu = require('../chunks/glass-menu-Dyokys8w.cjs');
@@ -380,7 +383,7 @@ var widgets_rangeSlider = require('../widgets/range-slider.cjs');
 var widgets_consent = require('../widgets/consent.cjs');
 var widgets_ctaPopup = require('../widgets/cta-popup.cjs');
 var widgets_validationSummary = require('../widgets/validation-summary.cjs');
-var widgets_carousel = require('../chunks/carousel-B-j5Kf1V.cjs');
+var widgets_carousel = require('../chunks/carousel-9bvdvpsE.cjs');
 var widgets_tabBar = require('../chunks/tab-bar-BgLBx1ae.cjs');
 var widgets_disclosure = require('../widgets/disclosure.cjs');
 var widgets_stories = require('../widgets/stories.cjs');
@@ -478,20 +481,20 @@ var widgets_motionSpec = require('../widgets/motion-spec.cjs');
 var widgets_nativePreview = require('../widgets/native-preview.cjs');
 var widgets_pluginCard = require('../widgets/plugin-card.cjs');
 var widgets_installButton = require('../widgets/install-button.cjs');
-var widgets_scrollScene = require('../chunks/scroll-scene-6hTsSEqm.cjs');
+var widgets_scrollScene = require('../chunks/scroll-scene-BZnBTz0c.cjs');
 var widgets_motionInspector = require('../widgets/motion-inspector.cjs');
 var widgets_routeTransition = require('../widgets/route-transition.cjs');
 var widgets_textSplitter = require('../widgets/text-splitter.cjs');
 var widgets_scrollRing = require('../widgets/scroll-ring.cjs');
 var widgets_parallaxLayers = require('../widgets/parallax-layers.cjs');
 var widgets_smoothScroll = require('../widgets/smooth-scroll.cjs');
-var widgets_glScene = require('../chunks/gl-scene-Bd4o8RkO.cjs');
+var widgets_glScene = require('../chunks/gl-scene-TK59U2nw.cjs');
 var widgets_gpuParticles = require('../chunks/gpu-particles-BNeNYjzn.cjs');
 var widgets_shaderBackdrop = require('../chunks/shader-backdrop-nPGiwRKT.cjs');
-var widgets_lottiePlayer = require('../chunks/lottie-player-Bt9ie4QY.cjs');
+var widgets_lottiePlayer = require('../chunks/lottie-player-YZgXsfOh.cjs');
 var widgets_rive = require('../chunks/rive-DBylV2qX.cjs');
 var widgets_tokenEditor = require('../widgets/token-editor.cjs');
-var widgets_physicsPlayground = require('../chunks/physics-playground-BXwWcYfB.cjs');
+var widgets_physicsPlayground = require('../chunks/physics-playground-93_L-CMd.cjs');
 var widgets_fileTree = require('../widgets/file-tree.cjs');
 var widgets_downloadMenu = require('../widgets/download-menu.cjs');
 var widgets_titleSequence = require('../widgets/title-sequence.cjs');
@@ -539,7 +542,7 @@ var momentsKit23 = require('../chunks/moments-kit-23-wN5G3c8z.cjs');
 var toyKit24 = require('../chunks/toy-kit-24-DJKoz3sg.cjs');
 var toyFace = require('../chunks/toy-face-BvBlrUVE.cjs');
 var scenes18 = require('../chunks/scenes-18-Cqm6z6NM.cjs');
-var quietKit34 = require('../chunks/quiet-kit-34-QBNvyQAE.cjs');
+var quietKit34 = require('../chunks/quiet-kit-34-DsHajLVs.cjs');
 var kit$1 = require('../chunks/kit-C_3DI3OU.cjs');
 var actionButton = require('../chunks/action-button-1udXblzI.cjs');
 var button$1 = require('../chunks/button-kG77zm7m.cjs');
@@ -566,7 +569,7 @@ var kit12 = require('../chunks/kit-12-AciliMoc.cjs');
 var kit15 = require('../chunks/kit-15-MEzLrdpE.cjs');
 var kit13 = require('../chunks/kit-13-DMaXRfXE.cjs');
 var kit = require('../chunks/kit-CQHL2NRT.cjs');
-var loaders = require('../chunks/loaders-Dbedrqgm.cjs');
+var loaders = require('../chunks/loaders-B4lR5qin.cjs');
 var viewport = require('../chunks/viewport-5zWD9mRI.cjs');
 
 /** Collects what a demo makes, to start it once it is in the page and destroy it all at once. */
@@ -3163,7 +3166,7 @@ const WIDGETS = {
     '10.6': { 'usa-lottie-player': widgets_lottiePlayer.defineLottiePlayer, 'usa-rive': widgets_rive.defineRive, 'usa-token-editor': widgets_tokenEditor.defineTokenEditor },
     '10.7': { 'usa-physics-playground': widgets_physicsPlayground.definePhysicsPlayground, 'usa-motion-prompt': widgets_motionPrompt.defineMotionPrompt },
     '17.3': { 'usa-mega-menu': widgets_megaMenu.defineMegaMenu, 'usa-nav-flyout': widgets_megaMenu.defineNavFlyout, 'usa-fullscreen-menu': widgets_fullscreenMenu.defineFullscreenMenu, 'usa-breadcrumbs': widgets_breadcrumbs.defineBreadcrumbs, 'usa-file-tree': widgets_fileTree.defineFileTree, 'usa-download-menu': widgets_downloadMenu.defineDownloadMenu, 'usa-title-sequence': widgets_titleSequence.defineTitleSequence },
-    '18.11': { 'usa-watch-crown': widgets_watchCrown.defineWatchCrown },
+    '18.11': { 'usa-watch-crown': widgets_watchCrown.defineWatchCrown, 'usa-vernier-caliper': widgets_vernierCaliper.defineVernierCaliper, 'usa-drafting-compass': widgets_draftingCompass.defineDraftingCompass, 'usa-slide-rule': widgets_slideRule.defineSlideRule },
     '18.10': { 'usa-sewing-machine': widgets_sewingMachine.defineSewingMachine, 'usa-thread-tension': widgets_threadTension.defineThreadTension, 'usa-steam-iron': widgets_steamIron.defineSteamIron, 'usa-bobbin-winder': widgets_bobbinWinder.defineBobbinWinder, 'usa-seam-gauge': widgets_seamGauge.defineSeamGauge, 'usa-size-chart': widgets_sizeChart.defineSizeChart, 'usa-fabric-bolt': widgets_fabricBolt.defineFabricBolt, 'usa-embroidery-hoop': widgets_embroideryHoop.defineEmbroideryHoop, 'usa-knitting-counter': widgets_knittingCounter.defineKnittingCounter, 'usa-button-gauge': widgets_buttonGauge.defineButtonGauge, 'usa-grainline': widgets_grainline.defineGrainline, 'usa-button-sewing': widgets_buttonSewing.defineButtonSewing },
     '18.9': { 'usa-enlarger-timer': widgets_enlargerTimer.defineEnlargerTimer, 'usa-safelight': widgets_safelight.defineSafelight, 'usa-process-trays': widgets_processTrays.defineProcessTrays, 'usa-film-advance': widgets_filmAdvance.defineFilmAdvance, 'usa-step-wedge': widgets_stepWedge.defineStepWedge, 'usa-negative-carrier': widgets_negativeCarrier.defineNegativeCarrier, 'usa-test-strip': widgets_testStrip.defineTestStrip, 'usa-lens-aperture': widgets_lensAperture.defineLensAperture, 'usa-chem-thermometer': widgets_chemThermometer.defineChemThermometer, 'usa-enlarging-easel': widgets_enlargingEasel.defineEnlargingEasel, 'usa-paper-trimmer': widgets_paperTrimmer.definePaperTrimmer, 'usa-paper-safe': widgets_paperSafe.definePaperSafe },
     '18.8': { 'usa-postage-scale': widgets_postageScale.definePostageScale, 'usa-wax-seal': widgets_waxSeal.defineWaxSeal, 'usa-postmark': widgets_postmark.definePostmark, 'usa-pigeonholes': widgets_pigeonholes.definePigeonholes, 'usa-po-box': widgets_poBox.definePoBox, 'usa-stamp-sheet': widgets_stampSheet.defineStampSheet, 'usa-franking-meter': widgets_frankingMeter.defineFrankingMeter, 'usa-pneumatic-tube': widgets_pneumaticTube.definePneumaticTube, 'usa-parcel-twine': widgets_parcelTwine.defineParcelTwine, 'usa-letter-opener': widgets_letterOpener.defineLetterOpener, 'usa-mail-bag': widgets_mailBag.defineMailBag, 'usa-mail-slot': widgets_mailSlot.defineMailSlot },
@@ -3603,6 +3606,9 @@ exports.defineEmbroideryHoop = widgets_embroideryHoop.defineEmbroideryHoop;
 exports.defineKnittingCounter = widgets_knittingCounter.defineKnittingCounter;
 exports.defineButtonGauge = widgets_buttonGauge.defineButtonGauge;
 exports.defineWatchCrown = widgets_watchCrown.defineWatchCrown;
+exports.defineVernierCaliper = widgets_vernierCaliper.defineVernierCaliper;
+exports.defineDraftingCompass = widgets_draftingCompass.defineDraftingCompass;
+exports.defineSlideRule = widgets_slideRule.defineSlideRule;
 exports.defineGrainline = widgets_grainline.defineGrainline;
 exports.defineButtonSewing = widgets_buttonSewing.defineButtonSewing;
 exports.defineCompass = widgets_compass.defineCompass;
@@ -4525,4 +4531,4 @@ exports.lookTokens = lookTokens;
 exports.looksCss = looksCss;
 exports.mountGlassDemo = mountGlassDemo;
 exports.setGlassTempo = setGlassTempo;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/components/widgets.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/components/widgets.cjs.map

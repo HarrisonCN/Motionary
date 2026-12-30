@@ -1,6 +1,6 @@
-# Motionary 18.10.0
+# Motionary 18.11.0
 
-> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 631 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
+> Motionary is a zero-dependency motion library: scroll animations, 200+ presets and 634 animated Web Components (<mo-*>; the legacy <usa-*> names still work) that work in plain HTML and every framework, plus motionary/runtime — its own tween/timeline engine and format loaders.
 
 Install: `npm i motionary` · CDN: https://unpkg.com/motionary@18/dist/components.umd.js (+ https://unpkg.com/motionary@18/dist/widgets.umd.js for 6.x+ widgets) · Manifest: https://harrisoncn.github.io/Motionary/components.json · Full text: https://harrisoncn.github.io/Motionary/llms-full.txt
 
@@ -166,6 +166,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-download-button>` (legacy `<usa-download-button>`; motionary/components/widgets): A button that fills with progress, reads it out in tens and ends on a drawn tick.
 - `<mo-download-glow>` (legacy `<usa-download-glow>`; motionary/components/widgets): A dark glass download card: a counter from 0% and a comet running along the track while the rim catches its light; at 100% the button turns to Open.
 - `<mo-download-menu>` (legacy `<usa-download-menu>`; motionary/components/widgets): Choose a download format. Escape closes the picker and returns focus.
+- `<mo-drafting-compass>` (legacy `<usa-drafting-compass>`; motionary/components/widgets): A radius you set with a drafting compass, seen from above on drafting paper with a 5 mm grid. Pull the lead outwards or inwards and the legs open or close by th
 - `<mo-draggable>` (legacy `<usa-draggable>`; motionary/components/physics): Drag with mouse, touch, pen or arrow keys. spring-back returns home with a wobble; inertia glides after a flick; snap to a grid or points; rubber-band bounds.
 - `<mo-draw>` (legacy `<usa-draw>`; motionary/components/svg): Every stroke of the SVG inside draws itself — on view, hover, click or scrubbed with scroll — staggered between shapes, optional fill afterwards. No getTotalLen
 - `<mo-drawer>` (legacy `<usa-drawer>`; motionary/components/ui): A side panel that springs in, drags / swipes closed, traps the page behind a backdrop and returns focus on close. Left, right, top or bottom.
@@ -523,6 +524,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-skeleton-reveal>` (legacy `<usa-skeleton-reveal>`; motionary/components/widgets): 6.4: the skeleton is generated from the real content — one bar per rendered text line, blocks for images and marked elements — with one synchronized shimmer (wa
 - `<mo-sketch-chart>` (legacy `<usa-sketch-chart>`; motionary/components/widgets): 8.5: a hand-drawn chart — wobbly pencil axes with hatched bars or a sketchy line, sketched in stroke by stroke when it scrolls into view.
 - `<mo-slide-confirm>` (legacy `<usa-slide-confirm>`; motionary/components/widgets): A knob that follows the finger with rubber past the end, wobbles back if let go early and rides to the end past the threshold or on a hard flick. Enter confirms
+- `<mo-slide-rule>` (legacy `<usa-slide-rule>`; motionary/components/widgets): Multiplication on a slide rule, by adding lengths. Slide the C scale so its index stands over the first number on D, move the cursor's hairline to the second nu
 - `<mo-slider>` (legacy `<usa-slider>`; motionary/components/ui): A form-associated range slider: spring-following thumb, value bubble, full keyboard support (arrows, Page Up/Down, Home/End).
 - `<mo-sliding-puzzle>` (legacy `<usa-sliding-puzzle>`; motionary/components/widgets): A sliding tile puzzle. Tap or swipe a tile next to the gap and it slides across; the arrow keys push tiles into the gap. Shuffle only makes legal moves from the
 - `<mo-slope-chart>` (legacy `<usa-slope-chart>`; motionary/components/widgets): Lines from before to after show rises and falls; end labels never overlap and each item reports its change.
@@ -646,6 +648,7 @@ Rules for using a component: (1) import its define function from `import.path` a
 - `<mo-upload-progress>` (legacy `<usa-upload-progress>`; motionary/components/widgets): 7.7: a file row whose bar eases to value with a running shine; at 100 it turns into a check that draws itself, on error it shakes and offers Retry.
 - `<mo-validation-summary>` (legacy `<usa-validation-summary>`; motionary/components/widgets): Native validity messages become links to the actual fields; no values are emitted.
 - `<mo-vending-machine>` (legacy `<usa-vending-machine>`; motionary/components/widgets): A vending machine: put coins in, then press a slot or type its code on the keypad. With enough money the item drops into the tray and the change falls into the 
+- `<mo-vernier-caliper>` (legacy `<usa-vernier-caliper>`; motionary/components/widgets): A length you measure with a vernier caliper. Slide the jaw open and it stays under your finger, runs on a little with a push and closes onto the fixed jaw with 
 - `<mo-video-card>` (legacy `<usa-video-card>`; motionary/components/widgets): 9.4: a video thumbnail card — hover or focus plays a muted preview with a progress line, a play badge and a duration chip; without a video the poster drifts (Ke
 - `<mo-view-switch>` (legacy `<usa-view-switch>`; motionary/components/transitions): One view at a time with direction-aware slide, fade, scale or drill transitions — tabs, wizards, app pages.
 - `<mo-virtual-list>` (legacy `<usa-virtual-list>`; motionary/components/widgets): Renders only the rows on screen, so tens of thousands of items scroll smoothly.

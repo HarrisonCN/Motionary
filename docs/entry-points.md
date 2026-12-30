@@ -12,7 +12,7 @@ registerPearlescent(); defineFx(); // <usa-fx effect="pearlescent">
 
 Notes: an effect entry imports its pack file (the effects of a pack share helpers), so its size is the pack’s, not the whole 6.x set. Runtime-powered widgets still need their prerequisites (`use(…)`, see the Requires badge). The group entries (`motionary/components/widgets`, `/fx2`, `/lite`) are unchanged.
 
-## Widgets (540)
+## Widgets (543)
 
 | Tag | Import | Define |
 |---|---|---|
@@ -139,6 +139,9 @@ Notes: an effect entry imports its pack file (the effects of a pack share helper
 | `<usa-download-menu>` | `motionary/widgets/download-menu` | `defineDownloadMenu()` |
 | `<usa-title-sequence>` | `motionary/widgets/title-sequence` | `defineTitleSequence()` |
 | `<usa-watch-crown>` | `motionary/widgets/watch-crown` | `defineWatchCrown()` |
+| `<usa-vernier-caliper>` | `motionary/widgets/vernier-caliper` | `defineVernierCaliper()` |
+| `<usa-drafting-compass>` | `motionary/widgets/drafting-compass` | `defineDraftingCompass()` |
+| `<usa-slide-rule>` | `motionary/widgets/slide-rule` | `defineSlideRule()` |
 | `<usa-sewing-machine>` | `motionary/widgets/sewing-machine` | `defineSewingMachine()` |
 | `<usa-thread-tension>` | `motionary/widgets/thread-tension` | `defineThreadTension()` |
 | `<usa-steam-iron>` | `motionary/widgets/steam-iron` | `defineSteamIron()` |

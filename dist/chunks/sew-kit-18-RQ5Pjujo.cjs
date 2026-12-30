@@ -209,4 +209,4 @@ exports.stitchKind = stitchKind;
 exports.stretchAt = stretchAt;
 exports.tensionWord = tensionWord;
 exports.windAfter = windAfter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/sew-kit-18-RQ5Pjujo.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/sew-kit-18-RQ5Pjujo.cjs.map

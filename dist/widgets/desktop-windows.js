@@ -1,2 +1,2 @@
 export { d as defineDesktopWindows } from '../chunks/desktop-windows-ZngSTIet.js';
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/desktop-windows.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/desktop-windows.js.map

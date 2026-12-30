@@ -2,7 +2,7 @@ import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
 import { d as defineMoName } from '../chunks/mo-name-BW3k-KHu.js';
 import { t as tick } from '../chunks/micro-kit-16-DUFWn9ek.js';
 import { c as css, f as cutLength, g as fabricCost, i as fabricArea } from '../chunks/sew-kit-18-CZPShGcT.js';
-import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-Czc8SUVd.js';
+import { f as fclamp, e as el, l as liveNote, j as fieldFollow, a as fieldPress, m as fieldDrag, n as sliderKey, o as ariaSlider } from '../chunks/field-kit-18-D7WbRb1A.js';
 
 function defineFabricBolt(tag = 'usa-fabric-bolt') {
     const ctor = defineElement(tag, (Base) => class FabricBolt extends Base {
@@ -107,4 +107,4 @@ function defineFabricBolt(tag = 'usa-fabric-bolt') {
 }
 
 export { defineFabricBolt };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/fabric-bolt.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/fabric-bolt.js.map

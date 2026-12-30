@@ -5,7 +5,7 @@ var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var darkKit18$1 = require('../chunks/dark-kit-18-leK6tV8E.cjs');
 var darkKit18 = require('../chunks/dark-kit-18-hjXDBQwC.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-CsmTJCeO.cjs');
 
 function defineProcessTrays(tag = 'usa-process-trays') {
     const ctor = base.defineElement(tag, (Base) => class ProcessTrays extends Base {
@@ -172,4 +172,4 @@ function defineProcessTrays(tag = 'usa-process-trays') {
 }
 
 exports.defineProcessTrays = defineProcessTrays;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/process-trays.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/process-trays.cjs.map

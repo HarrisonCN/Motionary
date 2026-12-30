@@ -195,4 +195,4 @@ exports.tempWord = tempWord;
 exports.thirdsRange = thirdsRange;
 exports.transmission = transmission;
 exports.turnQuarter = turnQuarter;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/dark-kit-18-leK6tV8E.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/dark-kit-18-leK6tV8E.cjs.map

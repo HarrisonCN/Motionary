@@ -274,4 +274,4 @@ function installToastTriggers() {
 exports.TOAST_POSITIONS = TOAST_POSITIONS;
 exports.defineToastStack = defineToastStack;
 exports.stackToast = stackToast;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/toast-stack-C-_JZELF.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/toast-stack-C-_JZELF.cjs.map

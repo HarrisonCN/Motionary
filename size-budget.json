@@ -2582,6 +2582,21 @@
     "limit": 0
   },
   {
+    "name": "import 'motionary/widgets/vernier-caliper' (per-entry, fixed)",
+    "import": "import { defineVernierCaliper } from 'pkg/widgets/vernier-caliper'; console.log(defineVernierCaliper);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/drafting-compass' (per-entry, fixed)",
+    "import": "import { defineDraftingCompass } from 'pkg/widgets/drafting-compass'; console.log(defineDraftingCompass);",
+    "limit": 0
+  },
+  {
+    "name": "import 'motionary/widgets/slide-rule' (per-entry, fixed)",
+    "import": "import { defineSlideRule } from 'pkg/widgets/slide-rule'; console.log(defineSlideRule);",
+    "limit": 0
+  },
+  {
     "name": "import 'motionary/widgets/sewing-machine' (per-entry, fixed)",
     "import": "import { defineSewingMachine } from 'pkg/widgets/sewing-machine'; console.log(defineSewingMachine);",
     "limit": 0

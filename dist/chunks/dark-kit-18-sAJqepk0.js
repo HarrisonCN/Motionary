@@ -157,4 +157,4 @@ const sheetsOf = (n) => Math.round(clamp(Number(n ?? 25), 0, 100));
 const sheetWord = (n) => (n === 1 ? '1 sheet' : `${Math.max(0, Math.round(fin(n, 0)))} sheets`);
 
 export { paperOf as A, densityAt as B, transmission as C, stepAt as D, stripTimes as E, F_STOPS as F, bandShade as G, PAPER_WORDS as P, SAFE_FILTERS as S, TRIM_MIN as T, WARM as W, thirdsRange as a, secText as b, stopText as c, devTimeAt as d, borderOf as e, easelMax as f, frameLabel as g, counterAngle as h, fIndex as i, sameExposure as j, fText as k, turnQuarter as l, mmss as m, sheetsOf as n, orientText as o, paperSize as p, sheetWord as q, radioKey as r, stopTime as s, tempWord as t, afterCut as u, parseTrays as v, bathAfter as w, imageUp as x, filterIndex as y, isSafe as z };
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/chunks/dark-kit-18-sAJqepk0.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/chunks/dark-kit-18-sAJqepk0.js.map

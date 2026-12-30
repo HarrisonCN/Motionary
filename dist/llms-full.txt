@@ -1,4 +1,4 @@
-# Motionary 18.10.0 — full component reference
+# Motionary 18.11.0 — full component reference
 
 Generated from the source. Machine-readable version: https://harrisoncn.github.io/Motionary/components.json (schema https://harrisoncn.github.io/Motionary/components.schema.json).
 
@@ -2497,6 +2497,19 @@ Choose a download format. Escape closes the picker and returns focus.
 
 ```html
 <usa-download-menu><details><summary>Download</summary><a download="palette.txt" href="data:text/plain,Ink%20%23181716">Text palette</a><a download="palette.json" href="data:application/json,%5B%22%23181716%22%5D">JSON palette</a></details></usa-download-menu>
+```
+
+### <mo-drafting-compass> (legacy <usa-drafting-compass>) — Drafting compass
+
+A radius you set with a drafting compass, seen from above on drafting paper with a 5 mm grid. Pull the lead outwards or inwards and the legs open or close by the same millimetres; swing it round and the graphite circle is drawn under it, and once it closes the radius is set. The hinge stands higher the closer the legs are, so its shadow falls further; each leg's two facets are lit from the top left as the compass turns. The last circle stays as a faint construction line. The keys open the legs and swing the circle for you.
+
+- Import: `import { defineDraftingCompass } from 'motionary/components/widgets'; defineDraftingCompass();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `step`, `label`, `disabled`, `haptics`
+- Events: `usa:circle`, `usa:change`, `usa:input`
+
+```html
+<mo-drafting-compass value="24" label="Radius"></mo-drafting-compass>
 ```
 
 ### <mo-draggable> (legacy <usa-draggable>) — Draggable
@@ -7788,6 +7801,19 @@ A knob that follows the finger with rubber past the end, wobbles back if let go 
 <mo-slide-confirm label="Slide to pay" done="Paid"></mo-slide-confirm>
 ```
 
+### <mo-slide-rule> (legacy <usa-slide-rule>) — Slide rule
+
+Multiplication on a slide rule, by adding lengths. Slide the C scale so its index stands over the first number on D, move the cursor's hairline to the second number on C, and read the product on D under the hairline; when the answer would run off the end the slide is set with its right index, as a slide rule is used. The slide and the cursor each settle on the nearest mark you could read there, and both are sliders for the keys. The only accent is the hairline; at rest only the reflection on the cursor glass breathes.
+
+- Import: `import { defineSlideRule } from 'motionary/components/widgets'; defineSlideRule();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `a`, `b`, `label`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:input`
+
+```html
+<mo-slide-rule a="2" b="3"></mo-slide-rule>
+```
+
 ### <mo-slider> (legacy <usa-slider>) — Slider
 
 A form-associated range slider: spring-following thumb, value bubble, full keyboard support (arrows, Page Up/Down, Home/End).
@@ -9596,6 +9622,19 @@ A vending machine: put coins in, then press a slot or type its code on the keypa
 
 ```html
 <mo-vending-machine items="水:1.5|可乐:2|果汁:2.5" currency="¥"></mo-vending-machine>
+```
+
+### <mo-vernier-caliper> (legacy <usa-vernier-caliper>) — Vernier caliper
+
+A length you measure with a vernier caliper. Slide the jaw open and it stays under your finger, runs on a little with a push and closes onto the fixed jaw with a small knock; roll the thumbwheel for 0.05 mm at a time. The millimetres read off the beam, the hundredths off the vernier: the one vernier line that stands on a beam line is lit in the accent colour, and as the jaw moves the light runs along the vernier from line to line. The lock screw holds the jaw. Steel, engraving and knurls are lit from the top left; the slider lifts a hair when held.
+
+- Import: `import { defineVernierCaliper } from 'motionary/components/widgets'; defineVernierCaliper();`
+- CDN: https://unpkg.com/motionary@18/dist/widgets.umd.js
+- Attributes: `value`, `label`, `locked`, `disabled`, `haptics`
+- Events: `usa:change`, `usa:input`, `usa:lock`
+
+```html
+<mo-vernier-caliper value="23.45" label="Width"></mo-vernier-caliper>
 ```
 
 ### <mo-video-card> (legacy <usa-video-card>) — Video card

@@ -1,7 +1,7 @@
 {
   "name": "motionary",
-  "version": "18.10.0",
-  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 631 animated Web Components (91 core, 540 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
+  "version": "18.11.0",
+  "description": "Motionary (formerly use-scroll-animate): dependency-free scroll animations + 634 animated Web Components (91 core, 543 widgets) — 214 scroll-reveal presets, physics, page transitions, generative backgrounds, Lottie, WebGL and a motion runtime. React, Vue, Svelte, Solid, Angular or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
   "unpkg": "dist/index.umd.js",
@@ -3318,6 +3318,36 @@
       "require": {
         "types": "./dist/widgets/watch-crown.d.cts",
         "default": "./dist/widgets/watch-crown.cjs"
+      }
+    },
+    "./widgets/vernier-caliper": {
+      "import": {
+        "types": "./dist/widgets/vernier-caliper.d.ts",
+        "default": "./dist/widgets/vernier-caliper.js"
+      },
+      "require": {
+        "types": "./dist/widgets/vernier-caliper.d.cts",
+        "default": "./dist/widgets/vernier-caliper.cjs"
+      }
+    },
+    "./widgets/drafting-compass": {
+      "import": {
+        "types": "./dist/widgets/drafting-compass.d.ts",
+        "default": "./dist/widgets/drafting-compass.js"
+      },
+      "require": {
+        "types": "./dist/widgets/drafting-compass.d.cts",
+        "default": "./dist/widgets/drafting-compass.cjs"
+      }
+    },
+    "./widgets/slide-rule": {
+      "import": {
+        "types": "./dist/widgets/slide-rule.d.ts",
+        "default": "./dist/widgets/slide-rule.js"
+      },
+      "require": {
+        "types": "./dist/widgets/slide-rule.d.cts",
+        "default": "./dist/widgets/slide-rule.cjs"
       }
     },
     "./widgets/sewing-machine": {

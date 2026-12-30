@@ -4,7 +4,7 @@ var base = require('../chunks/base-Gf7P220y.cjs');
 var moName = require('../chunks/mo-name-CzrokCbG.cjs');
 var microKit16 = require('../chunks/micro-kit-16-mpI5HSiw.cjs');
 var sewKit18 = require('../chunks/sew-kit-18-RQ5Pjujo.cjs');
-var fieldKit18 = require('../chunks/field-kit-18-DiLXT6pW.cjs');
+var fieldKit18 = require('../chunks/field-kit-18-CsmTJCeO.cjs');
 
 function defineFabricBolt(tag = 'usa-fabric-bolt') {
     const ctor = base.defineElement(tag, (Base) => class FabricBolt extends Base {
@@ -109,4 +109,4 @@ function defineFabricBolt(tag = 'usa-fabric-bolt') {
 }
 
 exports.defineFabricBolt = defineFabricBolt;
-//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.10.0/dist/widgets/fabric-bolt.cjs.map
+//# sourceMappingURL=https://raw.githubusercontent.com/HarrisonCN/Motionary/v18.11.0/dist/widgets/fabric-bolt.cjs.map

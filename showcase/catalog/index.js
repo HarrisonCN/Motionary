@@ -53,8 +53,9 @@ import * as postOffice from './post-office.js';
 import * as darkroom from './darkroom.js';
 import * as sewingRoom from './sewing-room.js';
 import * as watchCrown from './watch-crown.js';
+import * as draftingTable from './drafting-table.js';
 
-export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys, retroGadgets, spatialMaterial, shapeStudio, workbench, everydayMachines, celebrate, liquidGlassKit, quietRoom, guanmo18, fieldKit, sixScenes, postOffice, darkroom, sewingRoom, watchCrown];
+export const EXTENSIONS = [physics, cards, click, ui, page, v28, timeline, gesture, svg, webgl, depth, layout, packs, fx, widgets, luminous, activity, matter, forms, instruments, moments, tactile, kit, blocks, parts, studio, icons, toolkit, micro, springs, damped, fling, snap, force, inspired, guanmo, guanmoMore, yuidot, deskToys, retroGadgets, spatialMaterial, shapeStudio, workbench, everydayMachines, celebrate, liquidGlassKit, quietRoom, guanmo18, fieldKit, sixScenes, postOffice, darkroom, sewingRoom, watchCrown, draftingTable];
 
 /** item id → (stage, lib, T) => void: live-demo wiring contributed by the extensions. */
 export const WIRES = Object.assign({}, ...EXTENSIONS.map((e) => e.wire || {}));
