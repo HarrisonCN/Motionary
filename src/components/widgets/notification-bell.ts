@@ -40,7 +40,7 @@ export function bellSwing(amp: number, n = 24, cycles = 2.6, zeta = 0.16, lag = 
   const out: number[] = [];
   for (let i = 0; i <= n; i++) {
     const t = Math.max(0, i / n - lag);
-    out.push(i === n ? 0 : amp * Math.exp(-zeta * w * t * 1.6) * Math.sin(wd * t));
+    out.push(i === n ? 0 : amp * Math.exp(-zeta * w * t * 1.6) * Math.sin(wd * t) || 0);
   }
   return out;
 }
