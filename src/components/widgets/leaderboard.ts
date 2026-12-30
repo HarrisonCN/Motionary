@@ -15,6 +15,11 @@ export interface LeaderRow {
  * Top three get 🥇🥈🥉. `limit`, `me` (name to highlight). An ordered list
  * whose items read "1. Ada, 980 points"; rank changes are announced politely.
  * `usa:rank` (`{ name, from, to }`). Reduced motion: rows jump, no flash or roll.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a race you can follow. A row that climbs lifts off
+ * the list with a shadow and moves on a spring while the rows it passes slide aside more softly; its rank change
+ * pops in as a small chip; the score counts up on an easing that slows into the final number; a soft tint of
+ * cobalt fades behind the row that climbed.
  */
 export interface UsaLeaderboardElement extends UsaElement {
   rows: LeaderRow[];
@@ -25,6 +30,17 @@ export interface UsaLeaderboardElement extends UsaElement {
 export const rankRows = (rows: LeaderRow[]): LeaderRow[] => [...rows].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
 const MEDAL = ['🥇', '🥈', '🥉'];
+
+/** A damped spring from 0 to 1 at `n + 1` even steps, ending exactly at 1. */
+export function lbSpring(n = 22, zeta = 0.7, w = 8): number[] {
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const out: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+  }
+  return out;
+}
 
 export function defineLeaderboard(tag = 'usa-leaderboard'): CustomElementConstructor | undefined {
   return defineElement(
@@ -71,6 +87,7 @@ export function defineLeaderboard(tag = 'usa-leaderboard'): CustomElementConstru
           });
           const me = this.str('me', '');
           const moves: string[] = [];
+          const later: [HTMLElement, number, HTMLElement][] = [];
           ranked.forEach((r, i) => {
             const prev = old.get(r.name);
             old.delete(r.name);
@@ -102,14 +119,35 @@ export function defineLeaderboard(tag = 'usa-leaderboard'): CustomElementConstru
               delete li.dataset.move;
               delta.textContent = '';
             }
-            if (!this.reduced && prev) {
-              const dy = prev.top - li.getBoundingClientRect().top;
-              if (dy) this.motion(li, [{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1)' });
-              if (li.dataset.move) this.motion(li, [{ backgroundColor: li.dataset.move === 'up' ? 'rgba(34,197,94,.25)' : 'rgba(239,68,68,.2)' }, { backgroundColor: 'transparent' }], { duration: 1200, composite: 'add' } as KeyframeAnimationOptions);
-            }
+            if (prev) later.push([li, prev.top, delta]);
             this.roll(sc, prev ? prev.score : r.score, r.score);
           });
           old.forEach(({ li }) => li.remove());
+          // measure only once every row is in its new place (measuring while rows are still being moved gave wrong distances)
+          for (const [li, top0, delta] of later) {
+            if (!this.reduced) {
+              const dy = top0 - li.getBoundingClientRect().top;
+              const climb = li.dataset.move === 'up';
+              // the climber lifts off and moves on a firm spring; the rows it passes slide aside more softly
+              if (dy) {
+                const k = climb ? lbSpring(24, 0.62, 9) : lbSpring(20, 0.85, 7);
+                this.motion(
+                  li,
+                  k.map((v, j, a) => {
+                    const t = j / (a.length - 1);
+                    const lift = climb ? Math.sin(Math.PI * Math.min(1, t * 1.25)) : 0;
+                    return { transform: `translateY(${(dy * (1 - v)).toFixed(2)}px) scale(${(1 + 0.025 * lift).toFixed(4)})`, boxShadow: `0 ${(10 * lift).toFixed(1)}px ${(24 * lift).toFixed(1)}px -10px rgb(18 19 22/${(0.32 * lift).toFixed(3)})`, zIndex: climb ? 2 : 0 };
+                  }),
+                  { duration: climb ? 640 : 560, easing: 'linear' }
+                );
+              }
+              if (li.dataset.move) {
+                // only the climber gets a tint: rows it passed just show their chip, so one change reads as one change
+                if (climb) this.motion(li, [{ backgroundColor: 'rgb(36 86 232/.14)' }, { backgroundColor: 'rgb(36 86 232/0)' }], { duration: 1400, delay: 200, easing: 'ease-out', composite: 'add' } as KeyframeAnimationOptions);
+                this.motion(delta, lbSpring(16, 0.5, 11).map((v) => ({ transform: `scale(${(0.4 + 0.6 * v).toFixed(4)})`, opacity: Math.min(1, v * 1.6) })), { duration: 420, delay: 260, easing: 'linear', fill: 'backwards' });
+              }
+            }
+          }
           if (moves.length) (this.querySelector('.usa-lb-live') as HTMLElement).textContent = moves.join('; ');
         }
 
@@ -117,8 +155,8 @@ export function defineLeaderboard(tag = 'usa-leaderboard'): CustomElementConstru
           if (this.reduced || from === to || typeof requestAnimationFrame !== 'function') return void (el.textContent = to.toLocaleString());
           const t0 = performance.now();
           const f = (now: number) => {
-            const k = Math.min(1, (now - t0) / 600);
-            el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))).toLocaleString();
+            const k = Math.min(1, (now - t0) / 800);
+            el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4))).toLocaleString();
             if (k < 1) sraf(f);
           };
           sraf(f);

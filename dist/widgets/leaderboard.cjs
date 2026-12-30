@@ -1,6 +1,6 @@
 'use strict';
 
-var widgets_leaderboard = require('../chunks/leaderboard-DVFDG4Vr.cjs');
+var widgets_leaderboard = require('../chunks/leaderboard-BxEW4vZd.cjs');
 
 
 
