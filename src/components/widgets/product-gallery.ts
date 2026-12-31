@@ -10,7 +10,23 @@ import css from './product-gallery.css?raw';
  * property / attribute; `usa:change` (`{ index }`). The stage is a labelled
  * `group` whose label says "Image 2 of 4: alt". Reduced motion: images swap
  * instantly and the hover zoom is off.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a photo you can turn over in your hands. Changing
+ * photo, the new one slides in over the old from the side of travel on a spring, casting a soft shadow, while the
+ * old one drifts back a little and dims, as a page turned over a stack;
+ * the ring travels to the picked thumbnail, its front edge leading; the hover zoom eases in and follows the
+ * pointer softly instead of snapping; a small "2 / 4" plate on the stage says where you are.
  */
+/** A damped spring from 0 to 1 at `n + 1` even steps, ending exactly at 1. */
+export function pgSpring(n = 20, zeta = 0.78, w = 9): number[] {
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const out: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+  }
+  return out;
+}
 export interface UsaProductGalleryElement extends UsaElement {
   index: number;
   readonly count: number;
@@ -32,6 +48,7 @@ export function defineProductGallery(tag = 'usa-product-gallery'): CustomElement
         }
         private _i = 0;
         private _imgs: HTMLImageElement[] = [];
+        private _prev = '';
 
         get count(): number {
           return this._imgs.length;
@@ -47,7 +64,7 @@ export function defineProductGallery(tag = 'usa-product-gallery'): CustomElement
           this.querySelectorAll(':scope > [data-usa-part]').forEach((n) => n.remove());
           this._imgs = Array.from(this.querySelectorAll<HTMLImageElement>(':scope > img'));
           this._imgs.forEach((im) => (im.hidden = true));
-          this.insertAdjacentHTML('beforeend', '<div class="usa-pg2-stage" data-usa-part role="group" tabindex="0"><img class="usa-pg2-main" alt=""></div><div class="usa-pg2-thumbs" data-usa-part role="tablist" aria-label="Product images"></div>');
+          this.insertAdjacentHTML('beforeend', '<div class="usa-pg2-stage" data-usa-part role="group" tabindex="0"><img class="usa-pg2-main" alt=""><span class="usa-pg2-count" aria-hidden="true"></span></div><div class="usa-pg2-thumbs" data-usa-part role="tablist" aria-label="Product images"></div>');
           const thumbs = this.querySelector('.usa-pg2-thumbs') as HTMLElement;
           this._imgs.forEach((im, i) => {
             const b = document.createElement('button');
@@ -125,10 +142,44 @@ export function defineProductGallery(tag = 'usa-product-gallery'): CustomElement
           const t = thumbs[this._i];
           const ring = this.querySelector('.usa-pg2-ring') as HTMLElement;
           if (t && ring) {
-            ring.style.transform = `translateX(${t.offsetLeft}px)`;
-            ring.style.width = `${t.offsetWidth || 56}px`;
+            const x0 = parseFloat((ring.style.transform.match(/translateX\(([-\d.]+)px\)/) || [])[1] || 'NaN');
+            const w0 = parseFloat(ring.style.width) || 0;
+            const x1 = t.offsetLeft;
+            const w1 = t.offsetWidth || 56;
+            ring.style.transform = `translateX(${x1}px)`;
+            ring.style.width = `${w1}px`;
+            // the ring travels to the picked thumbnail, its front edge leading
+            if (dir && !this.reduced && Number.isFinite(x0) && x0 !== x1) {
+              const lead = pgSpring(18, 0.72, 12);
+              const trail = pgSpring(18, 0.8, 8);
+              this.motion(ring, lead.map((a, k) => {
+                const b = trail[k];
+                const l = x1 > x0 ? x0 + (x1 - x0) * b : x0 + (x1 - x0) * a;
+                const r = x1 > x0 ? x0 + w0 + (x1 + w1 - x0 - w0) * a : x0 + w0 + (x1 + w1 - x0 - w0) * b;
+                return { transform: `translateX(${l.toFixed(2)}px)`, width: `${Math.max(8, r - l).toFixed(2)}px` };
+              }), { duration: 460, easing: 'linear' });
+            }
           }
-          if (dir && !this.reduced) this.motion(main, [{ transform: `translateX(${dir * 18}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          const count = this.querySelector('.usa-pg2-count') as HTMLElement | null;
+          if (count) count.textContent = this.count > 1 ? `${this._i + 1} / ${this.count}` : '';
+          if (dir && !this.reduced) {
+            // the old photo slides away and dims while the new one comes in from the side of travel
+            const stage = this.querySelector('.usa-pg2-stage') as HTMLElement;
+            const ghost = main.cloneNode() as HTMLImageElement;
+            ghost.className = 'usa-pg2-main usa-pg2-ghost';
+            ghost.alt = '';
+            ghost.setAttribute('aria-hidden', 'true');
+            ghost.src = this._prev || '';
+            ghost.style.transform = '';
+            if (this._prev) {
+              stage.insertBefore(ghost, main);
+              const out = this.motion(ghost, [{ transform: 'none', filter: 'brightness(1)' }, { transform: `translateX(${-dir * 30}%)`, filter: 'brightness(.72)' }], { duration: 560, easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'forwards' });
+              if (out) out.finished.then(() => ghost.remove(), () => ghost.remove());
+              else ghost.remove();
+            }
+            this.motion(main, pgSpring(24, 0.92, 9).map((v) => ({ transform: `translateX(${(dir * 100 * (1 - Math.min(1, v))).toFixed(2)}%)`, boxShadow: `${(-dir * 18 * (1 - v)).toFixed(1)}px 0 28px rgb(0 0 0/${(0.22 * (1 - v)).toFixed(3)})` })), { duration: 560, easing: 'linear' });
+          }
+          this._prev = main.getAttribute('src') || '';
         }
       }
       return UsaProductGallery as unknown as CustomElementConstructor;

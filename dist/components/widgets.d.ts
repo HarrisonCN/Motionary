@@ -9254,16 +9254,6 @@ interface UsaCartDrawerElement extends UsaElement {
 declare const cartTotal: (items: CartItem[]) => number;
 declare function defineCartDrawer(tag?: string): CustomElementConstructor | undefined;
 
-/**
- * `<usa-product-gallery>` (7.3) — a product image gallery from its `<img>`
- * children: a large stage plus a thumbnail strip. Picking a thumbnail (click,
- * ←/→, swipe on touch) cross-slides the stage in the direction of travel; the
- * active thumbnail's ring glides to it. Hovering the stage zooms the photo
- * under the pointer (`zoom`, default 2; `nozoom` turns it off). `index`
- * property / attribute; `usa:change` (`{ index }`). The stage is a labelled
- * `group` whose label says "Image 2 of 4: alt". Reduced motion: images swap
- * instantly and the hover zoom is off.
- */
 interface UsaProductGalleryElement extends UsaElement {
     index: number;
     readonly count: number;
