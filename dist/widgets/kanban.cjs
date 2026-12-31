@@ -35,8 +35,8 @@ function kbSpring(n = 20, zeta = 0.82, w = 12) {
     }
     return out;
 }
-const KB_GLIDE = kbSpring(20, 0.86, 12);
-const KB_LAND = kbSpring(24, 0.7, 13);
+const KB_GLIDE = /*#__PURE__*/ kbSpring(20, 0.86, 12);
+const KB_LAND = /*#__PURE__*/ kbSpring(24, 0.7, 13);
 const KB_SHADOW = '0 0 0 1px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.06),0 2px 6px -2px rgba(15,23,42,.08)';
 const KB_LIFT = '0 0 0 1px rgba(15,23,42,.05),0 12px 24px -6px rgba(15,23,42,.22),0 30px 48px -18px rgba(15,23,42,.3)';
 function defineKanban(tag = 'usa-kanban') {
@@ -169,7 +169,7 @@ function defineKanban(tag = 'usa-kanban') {
                     card.style.left = px - ox + 'px';
                     card.style.top = py - oy + 'px';
                     card.style.transform = `rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-                    raf = requestAnimationFrame(frame);
+                    raf = base.raf(frame, card);
                 };
                 const onMove = (ev) => {
                     if (!started) {
@@ -189,7 +189,7 @@ function defineKanban(tag = 'usa-kanban') {
                         card.style.zIndex = '1000';
                         card.style.pointerEvents = 'none';
                         scale = 0.985;
-                        raf = requestAnimationFrame(frame);
+                        raf = base.raf(frame, card);
                     }
                     ev.preventDefault();
                     px = ev.clientX;
@@ -216,7 +216,7 @@ function defineKanban(tag = 'usa-kanban') {
                     card.classList.remove('usa-kb-press');
                     if (!started)
                         return;
-                    cancelAnimationFrame(raf);
+                    base.caf(raf);
                     this.over(null);
                     const to = ph.parentElement;
                     const from = card.parentElement;

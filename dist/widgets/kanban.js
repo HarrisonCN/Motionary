@@ -1,4 +1,4 @@
-import { f as defineElement } from '../chunks/base-CyfWSCZg.js';
+import { f as defineElement, r as raf, b as caf } from '../chunks/base-CyfWSCZg.js';
 import { o as ownChildren } from '../chunks/shared-ID-NeKim.js';
 
 var css = "usa-kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;max-width:100%;overflow-x:auto;padding:4px;scroll-snap-type:x proximity;scrollbar-width:thin;scroll-padding:4px;font:500 13px/1.4 Inter,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased}.usa-kb-col{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-height:88px;padding:10px;border-radius:16px;background:color-mix(in srgb,currentColor 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 6%,transparent);margin:0;list-style:none;transition:background-color .22s ease,box-shadow .22s ease}.usa-kb-col.usa-kb-over{background:color-mix(in srgb,#2456E8 7%,color-mix(in srgb,currentColor 4%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,#2456E8 22%,transparent)}.usa-kb-col>h1,.usa-kb-col>h2,.usa-kb-col>h3,.usa-kb-col>h4{margin:2px 4px 2px;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,currentColor 58%,transparent)}.usa-kb-card{padding:11px 12px;border-radius:11px;background:var(--usa-kb-card,#fff);color:#14161b;box-shadow:0 0 0 1px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.06),0 2px 6px -2px rgba(15,23,42,.08);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:2px;transform-origin:50% 40%;transition:box-shadow .2s ease,transform .14s cubic-bezier(.3,.7,.4,1)}@media (hover:hover){.usa-kb-card:hover{box-shadow:0 0 0 1px rgba(15,23,42,.07),0 2px 4px rgba(15,23,42,.07),0 6px 14px -6px rgba(15,23,42,.16)}}.usa-kb-card.usa-kb-press{transform:scale(.985)}.usa-kb-card:focus-visible{outline:2px solid #2456E8}.usa-kb-lifted{cursor:grabbing;transition:none;box-shadow:0 0 0 1px rgba(15,23,42,.05),0 12px 24px -6px rgba(15,23,42,.22),0 30px 48px -18px rgba(15,23,42,.3)}.usa-kb-held{outline:2px solid #2456E8;box-shadow:0 0 0 1px rgba(15,23,42,.05),0 10px 22px -8px rgba(36,86,232,.35),0 20px 36px -18px rgba(15,23,42,.28)}.usa-kb-ph{border-radius:11px;background:color-mix(in srgb,#2456E8 6%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#2456E8 30%,transparent),inset 0 2px 6px -2px color-mix(in srgb,#2456E8 22%,transparent)}.usa-kb-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (prefers-reduced-motion:reduce){.usa-kb-col,.usa-kb-card{transition:none}.usa-kb-card.usa-kb-press{transform:none}}";
@@ -33,8 +33,8 @@ function kbSpring(n = 20, zeta = 0.82, w = 12) {
     }
     return out;
 }
-const KB_GLIDE = kbSpring(20, 0.86, 12);
-const KB_LAND = kbSpring(24, 0.7, 13);
+const KB_GLIDE = /*#__PURE__*/ kbSpring(20, 0.86, 12);
+const KB_LAND = /*#__PURE__*/ kbSpring(24, 0.7, 13);
 const KB_SHADOW = '0 0 0 1px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.06),0 2px 6px -2px rgba(15,23,42,.08)';
 const KB_LIFT = '0 0 0 1px rgba(15,23,42,.05),0 12px 24px -6px rgba(15,23,42,.22),0 30px 48px -18px rgba(15,23,42,.3)';
 function defineKanban(tag = 'usa-kanban') {
@@ -149,7 +149,7 @@ function defineKanban(tag = 'usa-kanban') {
                 let scale = 1;
                 let sv = 0;
                 let last = 0;
-                let raf = 0;
+                let raf$1 = 0;
                 const ph = document.createElement('div');
                 ph.className = 'usa-kb-ph';
                 ph.setAttribute('data-usa-part', '');
@@ -167,7 +167,7 @@ function defineKanban(tag = 'usa-kanban') {
                     card.style.left = px - ox + 'px';
                     card.style.top = py - oy + 'px';
                     card.style.transform = `rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-                    raf = requestAnimationFrame(frame);
+                    raf$1 = raf(frame, card);
                 };
                 const onMove = (ev) => {
                     if (!started) {
@@ -187,7 +187,7 @@ function defineKanban(tag = 'usa-kanban') {
                         card.style.zIndex = '1000';
                         card.style.pointerEvents = 'none';
                         scale = 0.985;
-                        raf = requestAnimationFrame(frame);
+                        raf$1 = raf(frame, card);
                     }
                     ev.preventDefault();
                     px = ev.clientX;
@@ -214,7 +214,7 @@ function defineKanban(tag = 'usa-kanban') {
                     card.classList.remove('usa-kb-press');
                     if (!started)
                         return;
-                    cancelAnimationFrame(raf);
+                    caf(raf$1);
                     this.over(null);
                     const to = ph.parentElement;
                     const from = card.parentElement;
