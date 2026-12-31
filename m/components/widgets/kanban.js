@@ -133,6 +133,8 @@ export function defineKanban(tag = 'usa-kanban') {
                     return;
                 const r = card.getBoundingClientRect();
                 const ox = e.clientX - r.left;
+                // a wide card leans less, so its far edge never swings far
+                const maxTilt = Math.max(2.5, Math.min(8, 1300 / Math.max(r.width, 1)));
                 const oy = e.clientY - r.top;
                 let started = false;
                 let px = e.clientX;
@@ -155,7 +157,7 @@ export function defineKanban(tag = 'usa-kanban') {
                     last = now;
                     vx += ((px - lastX) / Math.max(dt, 1e-3) - vx) * 0.3;
                     lastX = px;
-                    const target = this.reduced ? 0 : Math.max(-9, Math.min(9, vx / 110));
+                    const target = this.reduced ? 0 : Math.max(-maxTilt, Math.min(maxTilt, vx / 140));
                     tv += (260 * (target - tilt) - 20 * tv) * dt;
                     tilt += tv * dt;
                     sv += (420 * ((this.reduced ? 1 : 1.045) - scale) - 30 * sv) * dt;
