@@ -8908,17 +8908,6 @@ interface UsaSwitchElement extends UsaElement {
 declare const SWITCH_VARIANTS: readonly ["ios", "daynight", "bounce", "liquid"];
 declare function defineSwitch(tag?: string): CustomElementConstructor | undefined;
 
-/**
- * `<usa-kanban>` (6.8) — a kanban board with drag-sort. Children are the
- * columns (any element; a `[data-title]` attribute or its first heading is
- * the title); the column's `[data-card]` children (or `<li>`s) are cards.
- * Drag a card (pointer or touch): it lifts and tilts toward the drag
- * direction, a placeholder opens where it will land, and the other cards
- * glide out of the way (FLIP). Keyboard: Space / Enter picks a card up,
- * arrows move it (← → between columns, ↑ ↓ within), Space drops, Esc cancels;
- * moves are announced politely. Event `usa:move` (`{ card, from, to, index }`).
- * Reduced motion: no tilt or glide.
- */
 interface UsaKanbanElement extends UsaElement {
     readonly columns: HTMLElement[];
     cardsOf(col: HTMLElement): HTMLElement[];
