@@ -12,7 +12,30 @@ import css from './kanban.css?raw';
  * arrows move it (← → between columns, ↑ ↓ within), Space drops, Esc cancels;
  * moves are announced politely. Event `usa:move` (`{ card, from, to, index }`).
  * Reduced motion: no tilt or glide.
+ *
+ * 18.11 redo (ninth batch, "The bar" in docs/design-spec.md): a card sinks a
+ * touch under the finger, then lifts on a spring and follows the finger
+ * exactly; its tilt is a damped spring on the drag speed, so it leans into a
+ * fast move and swings back when you stop. The column under the card lights
+ * up, the slot is a soft recessed well, and the other cards glide out of the
+ * way on a spring that can be caught mid-way. On release the card flies into
+ * its slot, its lean and its shadow settling as it lands. Cobalt by default.
+ * Usage (tag, attributes, events, `--usa-kb-card`) is unchanged.
  */
+/** A sampled damped spring, 0 → 1, ending exactly at 1. */
+export function kbSpring(n = 20, zeta = 0.82, w = 12): number[] {
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const out: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    out.push(i === n ? 1 : 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t)));
+  }
+  return out;
+}
+const KB_GLIDE = kbSpring(20, 0.86, 12);
+const KB_LAND = kbSpring(24, 0.7, 13);
+const KB_SHADOW = '0 0 0 1px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.06),0 2px 6px -2px rgba(15,23,42,.08)';
+const KB_LIFT = '0 0 0 1px rgba(15,23,42,.05),0 12px 24px -6px rgba(15,23,42,.22),0 30px 48px -18px rgba(15,23,42,.3)';
 export interface UsaKanbanElement extends UsaElement {
   readonly columns: HTMLElement[];
   cardsOf(col: HTMLElement): HTMLElement[];
@@ -77,10 +100,13 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
           return col.getAttribute('aria-label') || `column ${this._cols.indexOf(col) + 1}`;
         }
 
-        /** FLIP: run `change`, then glide every card from its old box. */
+        private _drag: HTMLElement | null = null;
+
+        /** FLIP on a spring: run `change`, then glide every card from where it is seen now. */
         private flip(change: () => void): void {
-          const cards = this._cols.flatMap((c) => this.cardsOf(c));
+          const cards = this._cols.flatMap((c) => this.cardsOf(c)).filter((c) => c !== this._drag);
           const before = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
+          for (const c of cards) c.getAnimations?.().forEach((a) => a.cancel());
           change();
           if (this.reduced) return;
           for (const c of cards) {
@@ -88,7 +114,7 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
             const b = c.getBoundingClientRect();
             const dx = a.left - b.left;
             const dy = a.top - b.top;
-            if ((dx || dy) && c !== this._held) this.motion(c, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            if (dx || dy) this.motion(c, KB_GLIDE.map((p) => ({ transform: `translate(${(dx * (1 - p)).toFixed(2)}px,${(dy * (1 - p)).toFixed(2)}px)` })), { duration: 420, easing: 'linear' });
           }
         }
 
@@ -104,40 +130,76 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
           this.emit('move', { card, from, to, index: i });
         }
 
+        private over(col: HTMLElement | null): void {
+          for (const c of this._cols) c.classList.toggle('usa-kb-over', c === col);
+        }
+
         private drag(e: PointerEvent): void {
           const card = (e.target as HTMLElement).closest?.('.usa-kb-card') as HTMLElement | null;
           if (!card || !this.contains(card) || e.button > 0) return;
           const r = card.getBoundingClientRect();
           const ox = e.clientX - r.left;
+          // a wide card leans less, so its far edge never swings far
+          const maxTilt = Math.max(2.5, Math.min(8, 1300 / Math.max(r.width, 1)));
           const oy = e.clientY - r.top;
           let started = false;
-          let lastX = e.clientX;
-          const ghost = card;
+          let px = e.clientX;
+          let py = e.clientY;
+          // springs: tilt follows the drag speed, scale lifts to 1.045
+          let tilt = 0;
+          let tv = 0;
+          let vx = 0;
+          let lastX = px;
+          let scale = 1;
+          let sv = 0;
+          let last = 0;
+          let raf = 0;
           const ph = document.createElement('div');
           ph.className = 'usa-kb-ph';
           ph.setAttribute('data-usa-part', '');
+          card.classList.add('usa-kb-press');
+          const frame = (now: number) => {
+            const dt = Math.min(0.034, last ? (now - last) / 1000 : 1 / 60);
+            last = now;
+            vx += ((px - lastX) / Math.max(dt, 1e-3) - vx) * 0.3;
+            lastX = px;
+            const target = this.reduced ? 0 : Math.max(-maxTilt, Math.min(maxTilt, vx / 140));
+            tv += (260 * (target - tilt) - 20 * tv) * dt;
+            tilt += tv * dt;
+            sv += (420 * ((this.reduced ? 1 : 1.045) - scale) - 30 * sv) * dt;
+            scale += sv * dt;
+            card.style.left = px - ox + 'px';
+            card.style.top = py - oy + 'px';
+            card.style.transform = `rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+            raf = requestAnimationFrame(frame);
+          };
           const onMove = (ev: PointerEvent) => {
             if (!started) {
               if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
               started = true;
+              this._drag = card;
+              card.classList.remove('usa-kb-press');
+              card.getAnimations?.().forEach((a) => a.cancel());
               ph.style.height = r.height + 'px';
               card.parentElement!.insertBefore(ph, card);
-              ghost.classList.add('usa-kb-lifted');
-              ghost.style.width = r.width + 'px';
-              ghost.style.position = 'fixed';
-              ghost.style.zIndex = '1000';
-              ghost.style.pointerEvents = 'none';
+              card.classList.add('usa-kb-lifted');
+              card.style.width = r.width + 'px';
+              card.style.left = r.left + 'px';
+              card.style.top = r.top + 'px';
+              card.style.position = 'fixed';
+              card.style.zIndex = '1000';
+              card.style.pointerEvents = 'none';
+              scale = 0.985;
+              raf = requestAnimationFrame(frame);
             }
             ev.preventDefault();
-            const tilt = this.reduced ? 0 : Math.max(-8, Math.min(8, (ev.clientX - lastX) * 0.8));
-            lastX = ev.clientX;
-            ghost.style.left = ev.clientX - ox + 'px';
-            ghost.style.top = ev.clientY - oy + 'px';
-            ghost.style.transform = `rotate(${tilt}deg) scale(${this.reduced ? 1 : 1.04})`;
+            px = ev.clientX;
+            py = ev.clientY;
             const col = this._cols.find((c) => {
               const b = c.getBoundingClientRect();
               return ev.clientX >= b.left && ev.clientX <= b.right;
             });
+            this.over(col || null);
             if (!col) return;
             const cards = this.cardsOf(col).filter((c) => c !== card);
             const at = cards.find((c) => {
@@ -150,19 +212,32 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', onUp);
             window.removeEventListener('pointercancel', onUp);
+            card.classList.remove('usa-kb-press');
             if (!started) return;
+            cancelAnimationFrame(raf);
+            this.over(null);
             const to = ph.parentElement as HTMLElement;
-            const index = this.cardsOf(to).filter((c) => c !== card).indexOf(ph.nextElementSibling as HTMLElement);
             const from = card.parentElement as HTMLElement;
-            const g = ghost.getBoundingClientRect();
+            const gx = parseFloat(card.style.left) || 0;
+            const gy = parseFloat(card.style.top) || 0;
+            const t0 = tilt;
+            const s0 = scale;
             to.insertBefore(card, ph);
             ph.remove();
-            ghost.classList.remove('usa-kb-lifted');
-            ghost.style.cssText = '';
+            card.classList.remove('usa-kb-lifted');
+            card.style.cssText = '';
+            this._drag = null;
             const b = card.getBoundingClientRect();
-            if (!this.reduced) this.motion(card, [{ transform: `translate(${g.left - b.left}px,${g.top - b.top}px) rotate(3deg)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+            if (!this.reduced) {
+              const dx = gx - b.left;
+              const dy = gy - b.top;
+              const k: Keyframe[] = KB_LAND.map((p) => ({ transform: `translate(${(dx * (1 - p)).toFixed(2)}px,${(dy * (1 - p)).toFixed(2)}px) rotate(${(t0 * (1 - p)).toFixed(2)}deg) scale(${(s0 + (1 - s0) * p).toFixed(4)})` }));
+              k[0].boxShadow = KB_LIFT;
+              k[k.length - 1].boxShadow = KB_SHADOW;
+              this.motion(card, k, { duration: 520, easing: 'linear' });
+            }
             const list = this.cardsOf(to);
-            this.emit('move', { card, from, to, index: index < 0 ? list.indexOf(card) : list.indexOf(card) });
+            this.emit('move', { card, from, to, index: list.indexOf(card) });
             this.say(`Moved to ${this.colName(to)}, position ${list.indexOf(card) + 1}`);
           };
           window.addEventListener('pointermove', onMove, { passive: false });
@@ -207,7 +282,7 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
           else return;
           e.preventDefault();
           this.move(card, to, i);
-          card.focus();
+          card.focus({ preventScroll: true });
           this.say(`${this.colName(to)}, position ${this.cardsOf(to).indexOf(card) + 1}`);
         }
       }
