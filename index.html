@@ -1,10 +1,15 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r26 bench</title>
 <style>body{margin:0;padding:24px;font-family:system-ui;background:#f4f5f7;color:#121316}</style></head><body>
 <usa-kanban label="Sprint"><section data-title="待办"><h3>待办</h3><div data-card>写发布说明</div><div data-card>首页插图</div><div data-card>修复登录跳转</div></section><section data-title="进行中"><h3>进行中</h3><div data-card>看板重做</div></section><section data-title="完成"><h3>完成</h3><div data-card>购物车抽屉</div></section></usa-kanban>
-<p><button id="mv">程序移动一张</button></p>
+<p><button id="mv">程序移动一张</button> <button id="dg">模拟拖到中途</button> <button id="dp">松手</button></p>
 <script type="module">
 import { defineKanban } from './m/entries/widgets/kanban.js';
 defineKanban();
 const k=document.querySelector('usa-kanban');
 document.getElementById('mv').onclick=()=>{const [a,b,c]=k.columns;const x=k.cardsOf(a)[0];if(x)k.move(x,c,0);else{const y=k.cardsOf(c)[0];k.move(y,a,0);}};
+const P=window.PointerEvent;let held=null;
+const ev=(t,el,x,y)=>el.dispatchEvent(new P(t,{bubbles:true,clientX:x,clientY:y,button:0,pointerId:1}));
+document.getElementById('dg').onclick=async()=>{const c=k.cardsOf(k.columns[0])[0];const r=c.getBoundingClientRect();let x=r.left+60,y=r.top+20;ev('pointerdown',c,x,y);held={x,y};
+for(let i=1;i<=24;i++){await new Promise(r=>requestAnimationFrame(r));x+=26;y+=3;ev('pointermove',window,x,y);held={x,y};}};
+document.getElementById('dp').onclick=()=>{if(held)ev('pointerup',window,held.x,held.y);held=null;};
 </script></body></html>
