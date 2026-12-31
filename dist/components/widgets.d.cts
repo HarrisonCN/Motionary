@@ -9240,6 +9240,11 @@ interface CartItem {
  * `usa:change` (`{ items, total }`), `usa:open`, `usa:close`. The panel is a
  * labelled `dialog`; the badge count is announced. Reduced motion: no slide,
  * bump or roll.
+ *
+ * 18.11 redo (to "The bar" in docs/design-spec.md): one idea, a bag that fills. Adding an item, the bag button takes
+ * it with a small dip and bounce and the badge pops on a spring; the drawer slides in on a firm spring over a
+ * blurred backdrop, its rows rising in one after another; a new row opens its space and slides in, a changed row
+ * glows softly while its count pops, and a removed row slides away as its space closes; drawn bag and close icons.
  */
 interface UsaCartDrawerElement extends UsaElement {
     items: CartItem[];
