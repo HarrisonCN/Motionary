@@ -1,4 +1,4 @@
-import { defineElement, type UsaElement } from '../base';
+import { defineElement, raf as sraf, caf as scaf, type UsaElement } from '../base';
 import { ownChildren } from './shared';
 import css from './kanban.css?raw';
 
@@ -32,8 +32,8 @@ export function kbSpring(n = 20, zeta = 0.82, w = 12): number[] {
   }
   return out;
 }
-const KB_GLIDE = kbSpring(20, 0.86, 12);
-const KB_LAND = kbSpring(24, 0.7, 13);
+const KB_GLIDE = /*#__PURE__*/ kbSpring(20, 0.86, 12);
+const KB_LAND = /*#__PURE__*/ kbSpring(24, 0.7, 13);
 const KB_SHADOW = '0 0 0 1px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.06),0 2px 6px -2px rgba(15,23,42,.08)';
 const KB_LIFT = '0 0 0 1px rgba(15,23,42,.05),0 12px 24px -6px rgba(15,23,42,.22),0 30px 48px -18px rgba(15,23,42,.3)';
 export interface UsaKanbanElement extends UsaElement {
@@ -171,7 +171,7 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
             card.style.left = px - ox + 'px';
             card.style.top = py - oy + 'px';
             card.style.transform = `rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-            raf = requestAnimationFrame(frame);
+            raf = sraf(frame, card);
           };
           const onMove = (ev: PointerEvent) => {
             if (!started) {
@@ -190,7 +190,7 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
               card.style.zIndex = '1000';
               card.style.pointerEvents = 'none';
               scale = 0.985;
-              raf = requestAnimationFrame(frame);
+              raf = sraf(frame, card);
             }
             ev.preventDefault();
             px = ev.clientX;
@@ -214,7 +214,7 @@ export function defineKanban(tag = 'usa-kanban'): CustomElementConstructor | und
             window.removeEventListener('pointercancel', onUp);
             card.classList.remove('usa-kb-press');
             if (!started) return;
-            cancelAnimationFrame(raf);
+            scaf(raf);
             this.over(null);
             const to = ph.parentElement as HTMLElement;
             const from = card.parentElement as HTMLElement;
