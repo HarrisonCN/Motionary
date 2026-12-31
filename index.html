@@ -1,14 +1,10 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r21 bench</title>
-<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4f2;color:#15171b;padding:24px}section{background:#fff;border-radius:18px;padding:22px;margin:0 0 16px;box-shadow:0 1px 2px rgb(0 0 0/.06)}h2{font-size:13px;margin:0 0 14px;color:#777;font-weight:600}.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}button.b{border:0;border-radius:9px;padding:8px 12px;background:#eceef2;font:600 13px system-ui;cursor:pointer}pre{font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;max-height:300px;overflow:auto}</style></head><body>
-<section><h2>usa-date-picker</h2><div class="row"><usa-date-picker id="dp" value="2026-12-29" locale="zh-CN"></usa-date-picker><div><button class="b" onclick="dp.value='2026-12-03'">选 3 号</button> <button class="b" onclick="dp.querySelector('[data-date=&quot;2026-12-17&quot;]').click()">点 17 号</button> <button class="b" onclick="dp.showMonth(1)">下个月</button></div></div></section>
-<section><h2>usa-file-drop</h2><div class="row"><usa-file-drop id="fd" multiple simulate></usa-file-drop><button class="b" onclick="fd.addFiles([new File(['x'.repeat(240000)],'设计稿-v3.fig'),new File(['y'.repeat(9000)],'备注.txt')])">加两个文件</button><button class="b" onclick="fd.toggleAttribute('data-over')">切换拖入状态</button></div></section>
-<section><h2>usa-notification-bell</h2><div class="row" style="min-height:300px"><usa-notification-bell id="nb"><li data-time="09:12">设计评审改到下午 3 点</li><li data-read data-time="昨天">周报已提交</li></usa-notification-bell><button class="b" onclick="nb.notify({text:'Winston 评论了你的稿子',time:'刚刚'})">来一条</button><button class="b" onclick="nb.open=!nb.open">开关列表</button></div></section>
-<section><h2>trace</h2><div class="row"><button class="b" id="t1">bell</button><button class="b" id="t2">disc 29→3</button></div><pre id="out"></pre></section>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r26 bench</title>
+<style>body{margin:0;padding:24px;font-family:system-ui;background:#f4f5f7;color:#121316}</style></head><body>
+<usa-kanban label="Sprint"><section data-title="待办"><h3>待办</h3><div data-card>写发布说明</div><div data-card>首页插图</div><div data-card>修复登录跳转</div></section><section data-title="进行中"><h3>进行中</h3><div data-card>看板重做</div></section><section data-title="完成"><h3>完成</h3><div data-card>购物车抽屉</div></section></usa-kanban>
+<p><button id="mv">程序移动一张</button></p>
 <script type="module">
-import {defineDatePicker} from './entries/widgets/date-picker.js';import {defineFileDrop} from './entries/widgets/file-drop.js';import {defineNotificationBell} from './entries/widgets/notification-bell.js';defineDatePicker();defineFileDrop();defineNotificationBell();
-const out=document.getElementById('out');
-function rec(get,ms=900){return new Promise(r=>{const t0=performance.now(),rows=[];const f=n=>{rows.push([Math.round(n-t0),get()]);if(n-t0<ms)requestAnimationFrame(f);else r(rows)};requestAnimationFrame(f)})}
-const show=rows=>out.textContent=rows.filter((_,i)=>i%2==0).map(r=>r[0]+'ms '+r[1]).join('\n');
-t1.onclick=async()=>{const b=nb.querySelector('.usa-nb-bell'),c=nb.querySelector('.usa-nb-clapper'),bd=nb.querySelector('.usa-nb-badge');const p=rec(()=>{const m=new DOMMatrix(getComputedStyle(b).transform);return (Math.atan2(m.b,m.a)*180/Math.PI).toFixed(1)+'° clap '+new DOMMatrix(getComputedStyle(c).transform).m41.toFixed(2)+' badge '+new DOMMatrix(getComputedStyle(bd).transform).a.toFixed(2)});nb.notify('trace');show(await p)};
-t2.onclick=async()=>{dp.querySelector('[data-date="2026-12-29"]').click();await new Promise(r=>setTimeout(r,700));const d=dp.querySelector('.usa-dp-disc');const p=rec(()=>{const m=new DOMMatrix(getComputedStyle(d).transform);return m.m41.toFixed(1)+','+m.m42.toFixed(1)+' a'+m.a.toFixed(2)+' d'+m.d.toFixed(2)+' o'+getComputedStyle(d).opacity});dp.querySelector('[data-date="2026-12-03"]').click();show(await p)};
+import { defineKanban } from './m/entries/widgets/kanban.js';
+defineKanban();
+const k=document.querySelector('usa-kanban');
+document.getElementById('mv').onclick=()=>{const [a,b,c]=k.columns;const x=k.cardsOf(a)[0];if(x)k.move(x,c,0);else{const y=k.cardsOf(c)[0];k.move(y,a,0);}};
 </script></body></html>
